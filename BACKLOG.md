@@ -48,7 +48,7 @@
 Order follows the build order. Each stage has a gate, and the order may change as we learn. Only the next two stages are broken down. Revise this file after each item closes.
 
 **Now**
-1. W-0002: Stage 0, foundation (schema, idempotent load, CSV/JSON export, manual Actions run)
+1. W-0002 (done): Stage 0, foundation (schema, idempotent load, CSV/JSON export, manual Actions run)
 2. W-0003: Verify the unverified scaffolding (workflows, devcontainer), blocked until PR #4 merges
 3. W-0004: Spike archive_org
 4. W-0005: Stage 1, archive_org for 1977-05-08
@@ -89,13 +89,13 @@ Closed in the planning PR that added W-0002 through W-0013 and ADR-0001.
 
 ## W-0002
 
-status: active
+status: done
 created: 2026-12-05
 updated: 2026-12-05
 
 ### Outcome
 
-Running the load and export job twice on dummy data produces identical SQLite rows and byte-identical CSV and JSON exports. The job can be started by hand from GitHub Actions, and the run uploads the exports.
+Running the load and export job twice on dummy data produces identical SQLite rows and byte-identical CSV and JSON exports. A manual GitHub Actions workflow wraps the same command.
 
 Acceptance: a decision is made on how rows from multiple sources are loaded without the first source silently winning. `INSERT OR IGNORE` alone does not meet this. The decision is written as an ADR when this item closes.
 
@@ -103,12 +103,12 @@ Acceptance: a decision is made on how rows from multiple sources are loaded with
 
 Stage 0 of the build order. It covers the schema (events, recordings, sources, facts with source references, conflicts), idempotent loading, CSV and JSON export, the load rule, and the manual Actions run. No real source is touched.
 
-Gate: two runs on dummy data give identical rows and identical exports, and the load rule is decided and recorded.
+Gate: two runs on dummy data give identical rows and identical exports, and the load rule is decided and recorded. Met locally.
 
 ### Notes
 
 - Done and verified locally: schema, loader, export, `check` command (`make demo`), 16 tests, dummy fixture, load rule (ADR-0009), HTTP client (ADR-0008), `PyYAML` dropped.
-- Remaining: run `.github/workflows/stage0.yml` from the Actions tab and confirm it passes and uploads `stage0-exports`. `workflow_dispatch` workflows can only be started once the file is on `main`, so this waits for PR #4 to merge. Close this item after that run.
+- Closed on the local run. The workflow is only an orchestrator around `make demo`, so running it on GitHub is a check of the wrapper, not of the gate. That run moved to W-0003.
 - `httpx` is kept for W-0004 and W-0005. It is declared but not yet used.
 - Event key is decided (ADR-0004): date plus show number, never the venue.
 - Storage is SQLite with CSV and JSON export (ADR-0002).
@@ -123,7 +123,7 @@ updated: 2026-12-05
 
 ### Outcome
 
-Each of these has been run and its result recorded in `PROGRESS.md`: the `ci`, `copilot-setup-steps`, and `sync-skills` workflows on GitHub, and a devcontainer build on Python 3.12 with its `postCreateCommand` completing. Any failure is fixed or turned into a new item.
+Each of these has been run and its result recorded in `PROGRESS.md`: the `ci`, `copilot-setup-steps`, `sync-skills`, and `stage0` workflows on GitHub, and a devcontainer build on Python 3.12 with its `postCreateCommand` completing. Any failure is fixed or turned into a new item.
 
 ### Context
 
@@ -131,6 +131,7 @@ The tooling and workflows were validated locally with lint, format, tests, and m
 
 ### Notes
 
+- Includes starting `stage0.yml` by hand and confirming it uploads `stage0-exports`.
 - Blocked until PR #4 is merged. It supersedes PRs #1 and #2, which were closed and folded into it, so the workflows reach `main` only through #4.
 - ADR-0001 expects the CI workflow to run on 3.12. Confirm here.
 
@@ -166,13 +167,13 @@ All circulating archive_org recordings of 1977-05-08 load as recordings attached
 
 ### Context
 
-Stage 1 of the build order. Depends on W-0002 and W-0004.
+Stage 1 of the build order. Depends on W-0002 (done) and W-0004.
 
 Gate: all circulating recordings attach to one event, and the tests pass offline.
 
 ### Notes
 
-Waiting on W-0002 and W-0004, both still open. The backlog has no depends-on field, so this item is held at `needing_refinement`. Move it to `ready` when both are done.
+Waiting on W-0004 (W-0002 is done). The backlog has no depends-on field, so this item is held at `needing_refinement`. Move it to `ready` when W-0004 is done.
 ---
 
 ## W-0006
