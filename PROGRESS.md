@@ -23,3 +23,9 @@ Planning and documentation only; no pipeline code. Branched from `setup/python-t
 - `README.md` and `.github/copilot-instructions.md`: added the project rules and the session start and end routine.
 - Checked locally on 3.12: `make check`, `make test`, `make typecheck` pass.
 - Not done: workflows, devcontainer build, and MCP servers are still unverified (W-0003).
+
+## 2026-12-05 — ADRs for decided design, drop MCP
+
+- Wrote ADR-0002 to ADR-0007 for decisions already made in the brief: storage, no LLM, event key, never-overwrite with a conflicts table, polite fetching, and no MCP. The load rule is the only design decision still open and has no ADR.
+- Removed all MCP config, the `mcp-server-*` dev dependencies, `.env.example`, and the devcontainer Node feature. Nothing in phase 1 uses them.
+- W-0002 and W-0003 notes updated to match. W-0003 no longer covers MCP.

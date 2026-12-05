@@ -14,3 +14,8 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 - The Research repo's `sync-skills` workflow pushes straight to `main`. This repo's version opens a PR instead, to respect the no-direct-commits rule.
 - Two design risks are recorded in the backlog before any schema exists: the event key must exclude the venue, and `INSERT OR IGNORE` would let the first source win silently.
 - When stacked PRs are unmerged, branch from the latest stacked branch and say so in the PR.
+
+## 2026-12-05 — ADRs and MCP
+
+- The first planning pass wrote only one ADR, reading "decisions actually made" too narrowly. Decisions stated in the brief count as made. Write the ADR when the decision is stated, and leave open only what is open.
+- Config copied from a sibling repo needs a named need in this repo. The MCP set had none, so it was removed.

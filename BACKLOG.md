@@ -38,8 +38,8 @@
 | grateful_stats | Paid key, deferred |
 
 **Design risks, to resolve in the items that own them**
-- The event key must not include the venue, because sources disagree on venue. Use date plus show number. Owned by W-0002.
-- Loading with `INSERT OR IGNORE` makes the first source silently win. The load rule must be decided before W-0007. Owned by W-0002 and W-0007.
+- The event key must not include the venue, because sources disagree on venue. Decided: date plus show number (ADR-0004).
+- Loading with `INSERT OR IGNORE` makes the first source silently win. The load rule is still open and must be decided before W-0007. Owned by W-0002 and W-0007.
 
 ---
 
@@ -105,10 +105,10 @@ Gate: two runs on dummy data give identical rows and identical exports.
 
 ### Notes
 
-- Decide the event key before writing the schema. It must not include the venue, because sources disagree on venue. Use date plus show number.
-- Decide the load rule before W-0007. `INSERT OR IGNORE` lets the first source silently win, which breaks the no-overwrite rule. Write an ADR when the rule is chosen.
+- Event key is decided (ADR-0004): date plus show number, never the venue. Build the schema on it.
+- Decide the load rule before W-0007. `INSERT OR IGNORE` lets the first source silently win, which breaks the no-overwrite rule (ADR-0005). Write an ADR when the rule is chosen. This is the one design decision still open.
 - Choose one HTTP client. `httpx` is in `pyproject.toml`; `requests` was the original plan. Drop any dependency nobody uses, including the runtime dependencies carried over from the scaffold.
-- Record the storage format (SQLite, CSV, JSON) in an ADR when the schema is settled.
+- Storage is SQLite with CSV and JSON export (ADR-0002).
 
 ---
 
@@ -120,16 +120,15 @@ updated: 2026-12-05
 
 ### Outcome
 
-Each of these has been run and its result recorded in `PROGRESS.md`: the `ci`, `copilot-setup-steps`, and `sync-skills` workflows on GitHub; a devcontainer build on Python 3.12 with its `postCreateCommand` completing; and each configured MCP server (fetch, sequential_thinking, time, memory, git, filesystem) starting. Any failure is fixed or turned into a new item.
+Each of these has been run and its result recorded in `PROGRESS.md`: the `ci`, `copilot-setup-steps`, and `sync-skills` workflows on GitHub, and a devcontainer build on Python 3.12 with its `postCreateCommand` completing. Any failure is fixed or turned into a new item.
 
 ### Context
 
-The scaffolding and tooling PRs were validated locally with lint, format, tests, and mypy only. These parts have never been run.
+The scaffolding and tooling PRs were validated locally with lint, format, tests, and mypy only. These parts have never been run. No MCP servers are configured (ADR-0007), so there is nothing to verify there.
 
 ### Notes
 
 - Needs the scaffolding and tooling PRs merged first, or the workflows will not exist on `main`.
-- The GitHub MCP entry was removed, so `.env.example` and the devcontainer step that copies it to `.env` now have no consumer. Decide whether to remove them.
 - ADR-0001 expects the CI workflow to run on 3.12. Confirm here.
 
 ---

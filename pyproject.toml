@@ -20,9 +20,6 @@ dev = [
     "ruff>=0.4.0",
     "mypy>=1.10.0",
     "types-PyYAML>=6.0.0",
-    "mcp-server-fetch",
-    "mcp-server-time",
-    "mcp-server-git",
 ]
 
 [tool.hatch.build.targets.wheel]

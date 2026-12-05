@@ -1,7 +1,7 @@
 {
   "name": "Dead Catalogue",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "postCreateCommand": "git submodule update --init .github/skills && pip install -e '.[dev]' && cp -n .env.example .env",
+  "postCreateCommand": "git submodule update --init .github/skills && pip install -e '.[dev]'",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -24,8 +24,7 @@
     }
   },
   "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/node:1": {}
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "remoteEnv": {
     "PYTHONDONTWRITEBYTECODE": "1"

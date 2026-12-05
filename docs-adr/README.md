@@ -5,3 +5,9 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | ADR | Title | Status |
 |---|---|---|
 | [0001](0001-python-3-12.md) | Python 3.12 as the project runtime | Accepted |
+| [0002](0002-sqlite-with-csv-json-export.md) | SQLite storage with CSV and JSON export | Accepted |
+| [0003](0003-deterministic-extraction-no-llm.md) | Deterministic extraction, no LLM | Accepted |
+| [0004](0004-event-key-date-and-show-number.md) | Event key is date plus show number | Accepted |
+| [0005](0005-never-overwrite-conflicts-table.md) | Never overwrite; record provenance and conflicts | Accepted |
+| [0006](0006-polite-fetching-offline-tests.md) | Polite fetching with offline tests | Accepted |
+| [0007](0007-no-mcp-servers.md) | No MCP servers configured | Accepted |
