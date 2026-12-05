@@ -49,3 +49,9 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Local checks pass: `make check`, `make test`, `make typecheck`, `make demo`.
 - Not done: the `stage0` workflow has not been run on GitHub. A `workflow_dispatch` workflow can only be started once the file is on `main`, so W-0002 stays `active` until PR #4 merges and the run passes.
 - W-0004 (archive_org spike) not started. This environment has no network access, so the live API cannot be reached here.
+
+## 2026-12-05: PR #4 merged, W-0004 archive_org spike done
+
+- PR #4 merged. On main: `ci`, `copilot-setup-steps`, and a manual `stage0` run all passed. W-0003 still has `sync-skills` and the devcontainer build to verify.
+- W-0004 closed. The spike ran as a workflow because the build environment has no network. Findings are in `learnings.md`; trimmed fixtures are in `tests/fixtures/archive_org/` (search result plus 23 metadata files).
+- W-0005 moved to `ready`.

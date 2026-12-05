@@ -10,6 +10,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
+- archive_org spike (W-0004): `scripts/spike_archive_org.sh`, a `spike-archive-org` workflow, and saved fixtures for 1977-05-08 in `tests/fixtures/archive_org/`.
 - Python tooling: `pyproject.toml`, `Makefile`, devcontainer, MCP config, and CI / Copilot setup / skills-sync workflows.
 - Stage 0 foundation (W-0002): SQLite schema, append-only loader with derived conflicts, deterministic CSV and JSON export, `python -m src.main load|export|check`, `make demo`, and a manual `stage0` workflow. Runs on dummy data only.
 - ADR-0008 (httpx) and ADR-0009 (append-only facts, derived conflicts).

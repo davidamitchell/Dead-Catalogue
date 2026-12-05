@@ -1,0 +1,486 @@
+{
+ "files": [
+  {
+   "format": "Item Tile",
+   "name": "__ia_thumb.jpg",
+   "size": "2601"
+  },
+  {
+   "format": "Checksums",
+   "name": "gd1977-05-08-d1.md5",
+   "size": "549"
+  },
+  {
+   "format": "Checksums",
+   "name": "gd1977-05-08-d2.md5",
+   "size": "244"
+  },
+  {
+   "format": "Checksums",
+   "name": "gd1977-05-08-d3.md5",
+   "size": "427"
+  },
+  {
+   "format": "Text",
+   "name": "gd1977-05-08.4982.txt",
+   "size": "2428"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd77-05-08.sbd.hicks.4982.sbeok.shnf_files.xml",
+   "size": null
+  },
+  {
+   "format": "Metadata",
+   "name": "gd77-05-08.sbd.hicks.4982.sbeok.shnf_meta.xml",
+   "size": "3511"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd77-05-08.sbd.hicks.4982.sbeok.shnf_reviews.xml",
+   "size": "834907"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d1t01.mp3",
+   "size": "8838656"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d1t01.ogg",
+   "size": "4267995"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d1t01.png",
+   "size": "9430"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d1t01.shn",
+   "size": "41028317"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d1t02.mp3",
+   "size": "11903488"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d1t02.ogg",
+   "size": "5649637"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d1t02.png",
+   "size": "11044"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d1t02.shn",
+   "size": "52754189"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d1t03.mp3",
+   "size": "7348736"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d1t03.ogg",
+   "size": "3460879"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d1t03.png",
+   "size": "9895"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d1t03.shn",
+   "size": "31475217"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d1t04.mp3",
+   "size": "12191232"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d1t04.ogg",
+   "size": "5984856"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d1t04.png",
+   "size": "9975"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d1t04.shn",
+   "size": "53101021"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d1t05.mp3",
+   "size": "10744832"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d1t05.ogg",
+   "size": "5242652"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d1t05.png",
+   "size": "9253"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d1t05.shn",
+   "size": "49137705"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d1t06.mp3",
+   "size": "9906176"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d1t06.ogg",
+   "size": "4885055"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d1t06.png",
+   "size": "9529"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d1t06.shn",
+   "size": "46261569"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d1t07.mp3",
+   "size": "12809216"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d1t07.ogg",
+   "size": "6152842"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d1t07.png",
+   "size": "10542"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d1t07.shn",
+   "size": "57484825"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d1t08.mp3",
+   "size": "9278464"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d1t08.ogg",
+   "size": "4536524"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d1t08.png",
+   "size": "9411"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d1t08.shn",
+   "size": "40110949"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d1t09.mp3",
+   "size": "4157440"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d1t09.ogg",
+   "size": "2011882"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d1t09.png",
+   "size": "11612"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d1t09.shn",
+   "size": "19052213"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d2t01.mp3",
+   "size": "18831360"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d2t01.ogg",
+   "size": "9093103"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d2t01.png",
+   "size": "10388"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d2t01.shn",
+   "size": "80261169"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d2t02.mp3",
+   "size": "23755776"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d2t02.ogg",
+   "size": "11287194"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d2t02.png",
+   "size": "7723"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d2t02.shn",
+   "size": "113866417"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d2t03.mp3",
+   "size": "2372096"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d2t03.ogg",
+   "size": "1169255"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d2t03.png",
+   "size": "6344"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d2t03.shn",
+   "size": "9287593"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d2t04.mp3",
+   "size": "38167040"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d2t04.ogg",
+   "size": "18460937"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d2t04.png",
+   "size": "8754"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d2t04.shn",
+   "size": "176785613"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d3t01.mp3",
+   "size": "14030336"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d3t01.ogg",
+   "size": "6844430"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d3t01.png",
+   "size": "10054"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d3t01.shn",
+   "size": "61785165"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d3t02.mp3",
+   "size": "6190080"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d3t02.ogg",
+   "size": "3009673"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d3t02.png",
+   "size": "5026"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d3t02.shn",
+   "size": "20755097"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d3t03.mp3",
+   "size": "6953984"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d3t03.ogg",
+   "size": "3327316"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d3t03.png",
+   "size": "10825"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d3t03.shn",
+   "size": "32774697"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d3t04.mp3",
+   "size": "23678976"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d3t04.ogg",
+   "size": "11237228"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d3t04.png",
+   "size": "8528"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d3t04.shn",
+   "size": "113434045"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d3t05.mp3",
+   "size": "2716160"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d3t05.ogg",
+   "size": "1300893"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d3t05.png",
+   "size": "12818"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d3t05.shn",
+   "size": "13841053"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d3t06.mp3",
+   "size": "19574784"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d3t06.ogg",
+   "size": "9287355"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d3t06.png",
+   "size": "9293"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d3t06.shn",
+   "size": "90738205"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08eaton-d3t07.mp3",
+   "size": "8556544"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08eaton-d3t07.ogg",
+   "size": "4122537"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08eaton-d3t07.png",
+   "size": "8349"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08eaton-d3t07.shn",
+   "size": "41463445"
+  },
+  {
+   "format": "Text",
+   "name": "shntool.txt",
+   "size": "1673"
+  }
+ ],
+ "files_count": 89,
+ "metadata": {
+  "access-restricted-item": "true",
+  "addeddate": "2004-04-09 14:43:28",
+  "adder": "jon@archive.org",
+  "backup_location": "ia903600_5",
+  "collection": [
+   "GratefulDead",
+   "etree",
+   "stream_only"
+  ],
+  "coverage": "Ithaca, NY",
+  "creator": "Grateful Dead",
+  "date": "1977-05-08",
+  "description": "Minglewood Blues, Loser, El Paso, They Love Each Other, Jack Straw, Deal, Lazy Lightning-> Supplication, Brown Eyed Women, Mama Tried, Row Jimmy, Dancin' In The Streets Scarlet Begonias-> Fire On The Mountain, Estimated Prophet, Saint Stephen-> Not Fade Away-> Saint Stephen-> Morning Dew, E: One More Saturday Night",
+  "discs": "3",
+  "filesxml": "Wed Mar 23 2:28:30 UTC 2011",
+  "has_mp3": "1",
+  "identifier": "gd77-05-08.sbd.hicks.4982.sbeok.shnf",
+  "mediatype": "etree",
+  "notes": "freshly remastered Betty Board with AUD splices, by Rob Eaton;\n\nBetty Board Portion -- Master 7\" Nagra reels 1/2 track @ 7.5ips>Sony PCM 501. Playback on Sony PCM 701>DAT (Digital Transfer) -- Rob Eaton DBX Decoding (Spring '99) Playback on Panasonic 4100 DAT>DB 924 D/A>Dolby 361's w/dbx K9-22 Cards>DB 124 A/D>Neve Capricorn (Digital mixing console)>DB 300S>Panasonic 4100 DAT>DAT>Digi Coax Cable>Tascam CD-RW 700>CDR (x1)>SHN (Rob Eaton remaster)\n\nAudience Portion -- Steve Maizner's Sony ECM-990>Sony TC-152 aud master>First Gen Reel>played directly to hard drive.  The excellent aud splices were normalized and patched using ProTools by Karen Hicks ",
+  "pick": "0",
+  "publicdate": "2004-04-09 14:43:28",
+  "publisher": "Steve Maizner",
+  "shndiscs": "2",
+  "source": "Matrix (see notes)",
+  "subject": "Live concert",
+  "taper": "Steve Maizner",
+  "title": "Grateful Dead Live at Barton Hall, Cornell University on 1977-05-08",
+  "transferer": "Rob Eaton",
+  "type": "sound",
+  "updatedate": "2005-11-13 05:18:39",
+  "updater": "Brad Leblanc",
+  "uploader": "jon@archive.org",
+  "venue": "Barton Hall, Cornell University",
+  "year": "1977"
+ }
+}

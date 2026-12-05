@@ -1,0 +1,704 @@
+{
+ "files": [
+  {
+   "format": "Item Tile",
+   "name": "__ia_thumb.jpg",
+   "size": "3036"
+  },
+  {
+   "format": "Checksums",
+   "name": "d1.md5",
+   "size": "550"
+  },
+  {
+   "format": "Checksums",
+   "name": "d2.md5",
+   "size": "385"
+  },
+  {
+   "format": "Checksums",
+   "name": "d3.md5",
+   "size": "440"
+  },
+  {
+   "format": "Text",
+   "name": "gd1977-05-08.266.txt",
+   "size": "1775"
+  },
+  {
+   "format": "Archive BitTorrent",
+   "name": "gd1977-05-08.sbd.cantor.sacks.266.shnf_archive.torrent",
+   "size": "12"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.sbd.cantor.sacks.266.shnf_files.xml",
+   "size": null
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.sbd.cantor.sacks.266.shnf_meta.xml",
+   "size": "3369"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.sbd.cantor.sacks.266.shnf_reviews.xml",
+   "size": "30043"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t01.afpk",
+   "size": "66976"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t01.mp3",
+   "size": "8603648"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t01.ogg",
+   "size": "4030814"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t01.png",
+   "size": "10266"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t01.shn",
+   "size": "32613129"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t02.afpk",
+   "size": "85648"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t02.mp3",
+   "size": "11874304"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t02.ogg",
+   "size": "5466289"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t02.png",
+   "size": "10506"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t02.shn",
+   "size": "42518777"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t03.afpk",
+   "size": "53000"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t03.mp3",
+   "size": "7151104"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t03.ogg",
+   "size": "3349653"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t03.png",
+   "size": "9785"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t03.shn",
+   "size": "26383857"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t04.afpk",
+   "size": "88176"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t04.mp3",
+   "size": "12045824"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t04.ogg",
+   "size": "5832170"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t04.png",
+   "size": "9052"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t04.shn",
+   "size": "45724165"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t05.afpk",
+   "size": "82056"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t05.mp3",
+   "size": "10825216"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t05.ogg",
+   "size": "5147941"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t05.png",
+   "size": "9381"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t05.shn",
+   "size": "42821325"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t06.afpk",
+   "size": "77744"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t06.mp3",
+   "size": "10006528"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t06.ogg",
+   "size": "4757041"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t06.png",
+   "size": "8978"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t06.shn",
+   "size": "40853389"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t07.afpk",
+   "size": "40304"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t07.mp3",
+   "size": "5426688"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t07.ogg",
+   "size": "2564025"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t07.png",
+   "size": "10976"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t07.shn",
+   "size": "22263025"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t08.afpk",
+   "size": "46048"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t08.mp3",
+   "size": "6008320"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t08.ogg",
+   "size": "2925953"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t08.png",
+   "size": "11484"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t08.shn",
+   "size": "23698313"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t09.afpk",
+   "size": "66888"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t09.mp3",
+   "size": "9261056"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t09.ogg",
+   "size": "4435751"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t09.png",
+   "size": "9277"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t09.shn",
+   "size": "35084641"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d1t10.afpk",
+   "size": "38112"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t10.mp3",
+   "size": "5073408"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t10.ogg",
+   "size": "2428357"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t10.png",
+   "size": "9036"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d1t10.shn",
+   "size": "19732933"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d2t01.afpk",
+   "size": "124792"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t01.mp3",
+   "size": "18289664"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t01.ogg",
+   "size": "8553278"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t01.png",
+   "size": "10361"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d2t01.shn",
+   "size": "68192769"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d2t02.afpk",
+   "size": "172528"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t02.mp3",
+   "size": "23325184"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t02.ogg",
+   "size": "10935980"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t02.png",
+   "size": "10857"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d2t02.shn",
+   "size": "100880305"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d2t03.afpk",
+   "size": "16648"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t03.mp3",
+   "size": "2553344"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t03.ogg",
+   "size": "1156552"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t03.png",
+   "size": "5401"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d2t03.shn",
+   "size": "7269229"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d2t04.afpk",
+   "size": "125064"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t04.mp3",
+   "size": "16742400"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t04.ogg",
+   "size": "8071636"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t04.png",
+   "size": "10106"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d2t04.shn",
+   "size": "63205537"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d2t05.afpk",
+   "size": "162328"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t05.mp3",
+   "size": "21678592"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t05.ogg",
+   "size": "10290117"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t05.png",
+   "size": "10250"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d2t05.shn",
+   "size": "82120177"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d2t06.afpk",
+   "size": "90784"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t06.mp3",
+   "size": "12695552"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t06.ogg",
+   "size": "6112303"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t06.png",
+   "size": "10668"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d2t06.shn",
+   "size": "47914741"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d2t07.afpk",
+   "size": "47944"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t07.mp3",
+   "size": "3904512"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t07.ogg",
+   "size": "2511111"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t07.png",
+   "size": "4458"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d2t07.shn",
+   "size": "13366349"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d3t01.afpk",
+   "size": "46392"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t01.mp3",
+   "size": "6650368"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t01.ogg",
+   "size": "3131155"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t01.png",
+   "size": "10950"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d3t01.shn",
+   "size": "27190141"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d3t02.afpk",
+   "size": "209024"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t02.mp3",
+   "size": "24453120"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t02.ogg",
+   "size": "11562587"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t02.png",
+   "size": "10742"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d3t02.shn",
+   "size": "103553725"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d3t03.afpk",
+   "size": "10600"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t03.mp3",
+   "size": "1339904"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t03.ogg",
+   "size": "629873"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t03.png",
+   "size": "11816"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d3t03.shn",
+   "size": "6030401"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d3t04.afpk",
+   "size": "141824"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t04.mp3",
+   "size": "20076032"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t04.ogg",
+   "size": "9405392"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t04.png",
+   "size": "9018"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d3t04.shn",
+   "size": "79129789"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d3t05.afpk",
+   "size": "61840"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t05.mp3",
+   "size": "6974976"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t05.ogg",
+   "size": "3364505"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t05.png",
+   "size": "10458"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d3t05.shn",
+   "size": "32044761"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d3t06.afpk",
+   "size": "108416"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t06.mp3",
+   "size": "14921216"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t06.ogg",
+   "size": "6763677"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t06.png",
+   "size": "10221"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d3t06.shn",
+   "size": "59197941"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d3t07.afpk",
+   "size": "86544"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t07.mp3",
+   "size": "10290176"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t07.ogg",
+   "size": "4677929"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t07.png",
+   "size": "10962"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d3t07.shn",
+   "size": "43048497"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd77-05-08d3t08.afpk",
+   "size": "78792"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t08.mp3",
+   "size": "11373056"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t08.ogg",
+   "size": "5391657"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t08.png",
+   "size": "9833"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd77-05-08d3t08.shn",
+   "size": "42440225"
+  }
+ ],
+ "files_count": 134,
+ "metadata": {
+  "access-restricted-item": "true",
+  "addeddate": "2008-03-18 13:39:23",
+  "backup_location": "ia903601_27",
+  "collection": [
+   "GratefulDead",
+   "etree",
+   "stream_only"
+  ],
+  "coverage": "Ithaca, NY",
+  "creator": "Grateful Dead",
+  "date": "1977-05-08",
+  "description": "Set 1\n\nNew Minglewood Blues  \nLoser  \nEl Paso  \nThey Love Each Other  \nJack Straw  \nDeal  \nLazy Lightnin'  ->\nSupplication  \nBrown Eyed Women  \nMama Tried  \nRow Jimmy  \nDancing In The Street  \n\nSet 2\n\nScarlet Begonias  ->\nFire On The Mountain  \nEstimated Prophet  \nSaint Stephen  ->\nNot Fade Away  ->\nSaint Stephen  ->\nMorning Dew  \n\nEncore\nOne More Saturday Night",
+  "identifier": "gd1977-05-08.sbd.cantor.sacks.266.shnf",
+  "mediatype": "etree",
+  "notes": "Audience Splices -- Teddy Goodbear's Panasonic AM/FM Stereo 'boom box' (w/condenser mics) > CM (Cassette Master) > various equalizers & editors > CD",
+  "publicdate": "2008-03-19 03:00:16",
+  "source": "WBOTB Source -- 7\" two track BBD reel encoded w/ DBX-1 noise reduction @ 7 1/2 ips > Sony PCM501ES @ 44.055 kHz.  Sony PCM501ES analog out > DBX-1 decoder > analog in PCM501ES.  PCM501ES analog out > Fostex D5 @ 48 kHz>DATs>ZA2>CDRs>EAC>SHN",
+  "subject": "Soundboard;Betty Cantor;Darrin Sacks;Teddy Goodbear",
+  "taper": "Betty Cantor",
+  "title": "Grateful Dead Live at Barton Hall - Cornell University on 1977-05-08",
+  "transferer": "Darrin Sacks",
+  "type": "sound",
+  "updatedate": "2008-03-19 03:07:10",
+  "updater": "Matthew Vernon",
+  "uploader": "mvernon54@yahoo.com",
+  "venue": "Barton Hall - Cornell University",
+  "year": "1977"
+ }
+}

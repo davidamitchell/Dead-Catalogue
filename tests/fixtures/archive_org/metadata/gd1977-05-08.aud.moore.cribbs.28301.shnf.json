@@ -1,0 +1,518 @@
+{
+ "files": [
+  {
+   "format": "Item Tile",
+   "name": "__ia_thumb.jpg",
+   "size": "3069"
+  },
+  {
+   "format": "Text",
+   "name": "gd1977-05-08.28301.txt",
+   "size": "3349"
+  },
+  {
+   "format": "Archive BitTorrent",
+   "name": "gd1977-05-08.aud.moore.cribbs.28301.shnf_archive.torrent",
+   "size": "46825"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.aud.moore.cribbs.28301.shnf_files.xml",
+   "size": null
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.aud.moore.cribbs.28301.shnf_meta.xml",
+   "size": "3665"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.aud.moore.cribbs.28301.shnf_reviews.xml",
+   "size": "6077"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored1t01.afpk",
+   "size": "59640"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored1t01.mp3",
+   "size": "7966208"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored1t01.ogg",
+   "size": "3811058"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored1t01.png",
+   "size": "11084"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored1t01.shn",
+   "size": "37022561"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored1t02.afpk",
+   "size": "75464"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored1t02.mp3",
+   "size": "11512832"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored1t02.ogg",
+   "size": "5482361"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored1t02.png",
+   "size": "10948"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored1t02.shn",
+   "size": "48939065"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored1t03.afpk",
+   "size": "50088"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored1t03.mp3",
+   "size": "7076352"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored1t03.ogg",
+   "size": "3430351"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored1t03.png",
+   "size": "11097"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored1t03.shn",
+   "size": "30695333"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored1t04.afpk",
+   "size": "74864"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored1t04.mp3",
+   "size": "11115520"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored1t04.ogg",
+   "size": "5294501"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored1t04.png",
+   "size": "11147"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored1t04.shn",
+   "size": "48300477"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored1t05.afpk",
+   "size": "73168"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored1t05.mp3",
+   "size": "10137600"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored1t05.ogg",
+   "size": "4939896"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored1t05.png",
+   "size": "9936"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored1t05.shn",
+   "size": "46230237"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored1t06.afpk",
+   "size": "76328"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored1t06.mp3",
+   "size": "10411520"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored1t06.ogg",
+   "size": "4935511"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored1t06.png",
+   "size": "9883"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored1t06.shn",
+   "size": "46306649"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored1t07.afpk",
+   "size": "91952"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored1t07.mp3",
+   "size": "13161984"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored1t07.ogg",
+   "size": "6187170"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored1t07.png",
+   "size": "11106"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored1t07.shn",
+   "size": "58869313"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored1t08.afpk",
+   "size": "60696"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored1t08.mp3",
+   "size": "8736256"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored1t08.ogg",
+   "size": "4202120"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored1t08.png",
+   "size": "11537"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored1t08.shn",
+   "size": "37642857"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored2t01.afpk",
+   "size": "38528"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored2t01.mp3",
+   "size": "5383168"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored2t01.ogg",
+   "size": "2607051"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored2t01.png",
+   "size": "10153"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored2t01.shn",
+   "size": "23403237"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored2t02.afpk",
+   "size": "116408"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored2t02.mp3",
+   "size": "17507328"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored2t02.ogg",
+   "size": "8252167"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored2t02.png",
+   "size": "12329"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored2t02.shn",
+   "size": "75079793"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored2t03.afpk",
+   "size": "180536"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored2t03.mp3",
+   "size": "24566784"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored2t03.ogg",
+   "size": "11956752"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored2t03.png",
+   "size": "9900"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored2t03.shn",
+   "size": "114529329"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored2t04.afpk",
+   "size": "298032"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored2t04.mp3",
+   "size": "38771712"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored2t04.ogg",
+   "size": "18134131"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored2t04.png",
+   "size": "10859"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored2t04.shn",
+   "size": "182050741"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored3t01.afpk",
+   "size": "102416"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored3t01.mp3",
+   "size": "14516224"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored3t01.ogg",
+   "size": "6826057"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored3t01.png",
+   "size": "10994"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored3t01.shn",
+   "size": "62648677"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored3t02.afpk",
+   "size": "48600"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored3t02.mp3",
+   "size": "6970880"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored3t02.ogg",
+   "size": "3367306"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored3t02.png",
+   "size": "11512"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored3t02.shn",
+   "size": "31773573"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored3t03.afpk",
+   "size": "207408"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored3t03.mp3",
+   "size": "25481728"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored3t03.ogg",
+   "size": "11816832"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored3t03.png",
+   "size": "10840"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored3t03.shn",
+   "size": "120435357"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored3t04.afpk",
+   "size": "10080"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored3t04.mp3",
+   "size": "1329152"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored3t04.ogg",
+   "size": "653878"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored3t04.png",
+   "size": "12594"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored3t04.shn",
+   "size": "6298725"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored3t05.afpk",
+   "size": "191976"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored3t05.mp3",
+   "size": "25763840"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored3t05.ogg",
+   "size": "12573504"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored3t05.png",
+   "size": "10526"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored3t05.shn",
+   "size": "113005249"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08moored3t06.afpk",
+   "size": "71320"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08moored3t06.mp3",
+   "size": "8196608"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08moored3t06.ogg",
+   "size": "3846167"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08moored3t06.png",
+   "size": "10071"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08moored3t06.shn",
+   "size": "40245821"
+  },
+  {
+   "format": "Checksums",
+   "name": "tot.md5",
+   "size": "1116"
+  }
+ ],
+ "files_count": 97,
+ "metadata": {
+  "addeddate": "2008-03-18 13:38:28",
+  "backup_location": "ia903601_27",
+  "collection": [
+   "GratefulDead",
+   "etree"
+  ],
+  "coverage": "Ithaca, NY",
+  "creator": "Grateful Dead",
+  "date": "1977-05-08",
+  "description": "Set 1\n\nNew Minglewood Blues  \nLoser  \nEl Paso  \nThey Love Each Other  \nJack Straw  \nDeal  \nLazy Lightnin'  ->\nSupplication  \nBrown Eyed Women  \nMama Tried  \nRow Jimmy  \nDancing In The Street  \n\nSet 2\n\nScarlet Begonias  ->\nFire On The Mountain  \nEstimated Prophet  \nSaint Stephen  ->\nNot Fade Away  ->\nSaint Stephen  ->\nMorning Dew  \n\nEncore\nOne More Saturday Night",
+  "identifier": "gd1977-05-08.aud.moore.cribbs.28301.shnf",
+  "mediatype": "etree",
+  "notes": "MAC>R>CD\nAudience Recording by Jerry Moore\n\nJerry: \"Lineage: Sony 153 master, w/ ECM 33P's, on Maxell UDXL-II's, Dolby B, copied via Teac AN-180 Dolby box onto Sony TC 755, Scotch Classic 10.5 inch reel, 7.5 ips, Dolby B - Transfer by Rob Berger (1/05), Sony TC 850>Teac AN-180>Sony SBM1 super bit mapper>Tascam CD-Rw4U.\n\nJust so, hopefully, nobody can misunderstand what they got: Came off my cassette master, except for Scarlet/Fire, on which my master had speed fluctuations. THAT part came off another cassette, that had been patched out of the 153 at the show. I took those two cassette masters, and made a 10 inch reel copy, 7.5 ips, Dolby B, this within a few days of the show itself. That reel, BTW, I would call a \"2nd generation\" copy, though most people would call it \"1st\" - rule of thumb, if you see one of my own old lineages, subtract a generation to translate to current taper-speak. That 10 inch reel copy is what Rob Berger transferred, and what a lot of you have, and are hopefully enjoying.\"\n\nEAC>WAV>SHN encoding by Sean Cribbs 2/19/2005.",
+  "publicdate": "2008-03-19 02:54:26",
+  "runtime": "165",
+  "source": "MAC>R>CD",
+  "subject": "Jerry Moore;Sean Cribbs",
+  "taper": "Jerry Moore",
+  "title": "Grateful Dead Live at Barton Hall - Cornell University on 1977-05-08",
+  "transferer": "Rob Berger and Sean Cribbs",
+  "type": "sound",
+  "updatedate": "2008-03-19 02:58:05",
+  "updater": "Matthew Vernon",
+  "uploader": "mvernon54@yahoo.com",
+  "venue": "Barton Hall - Cornell University",
+  "year": "1977"
+ }
+}

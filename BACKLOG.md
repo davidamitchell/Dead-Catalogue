@@ -132,14 +132,13 @@ The tooling and workflows were validated locally with lint, format, tests, and m
 ### Notes
 
 - Includes starting `stage0.yml` by hand and confirming it uploads `stage0-exports`.
-- Blocked until PR #4 is merged. It supersedes PRs #1 and #2, which were closed and folded into it, so the workflows reach `main` only through #4.
-- ADR-0001 expects the CI workflow to run on 3.12. Confirm here.
-
+- PR #4 is merged. On main so far: `ci`, `copilot-setup-steps` (push) and `stage0` (manual) all passed on 2026-12-05. Still unrun: `sync-skills` and the devcontainer build. ADR-0001 expects CI on 3.12; confirm in the `ci` log.
+- 
 ---
 
 ## W-0004
 
-status: ready
+status: done
 created: 2026-12-05
 updated: 2026-12-05
 
@@ -153,11 +152,13 @@ Hypothesis: archive_org has a public JSON API with recordings and tracklists. Th
 
 ### Notes
 
+- Done via the `spike-archive-org` workflow, since the build environment has no network. Findings are in `learnings.md`; fixtures are in `tests/fixtures/archive_org/`.
+
 ---
 
 ## W-0005
 
-status: needing_refinement
+status: ready
 created: 2026-12-05
 updated: 2026-12-05
 
@@ -167,13 +168,14 @@ All circulating archive_org recordings of 1977-05-08 load as recordings attached
 
 ### Context
 
-Stage 1 of the build order. Depends on W-0002 (done) and W-0004.
+Stage 1 of the build order. Depends on W-0002 and W-0004, both done.
 
 Gate: all circulating recordings attach to one event, and the tests pass offline.
 
 ### Notes
 
-Waiting on W-0004 (W-0002 is done). The backlog has no depends-on field, so this item is held at `needing_refinement`. Move it to `ready` when W-0004 is done.
+Unblocked. Fixtures: 23 recordings in `tests/fixtures/archive_org/`. Venue is spelled three ways across them, so the event key must stay venue-free (ADR-0004). Decide what "circulating" means: all 23 sit in the `etree` collection; 15 are also `stream_only`.
+
 ---
 
 ## W-0006

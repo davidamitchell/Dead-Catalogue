@@ -1,0 +1,287 @@
+{
+ "files": [
+  {
+   "format": "JPEG Thumb",
+   "name": "__ia_thumb.jpg",
+   "size": "39148"
+  },
+  {
+   "format": "Single Page Processed JPEG",
+   "name": "bgd5-8-77-MTX.jpg",
+   "size": "2955020"
+  },
+  {
+   "format": "Single Page Processed JPEG",
+   "name": "fgd5-8-77-MTX.jpg",
+   "size": "4253982"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.mtx.t01.afpk",
+   "size": "17952"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.mtx.t01.mp3",
+   "size": "2714112"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.mtx.t01.ogg",
+   "size": "1363530"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.mtx.t01.png",
+   "size": "7450"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.mtx.t01.shn",
+   "size": "10463873"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.mtx.t02.afpk",
+   "size": "115424"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.mtx.t02.mp3",
+   "size": "16062464"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.mtx.t02.ogg",
+   "size": "7943427"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.mtx.t02.png",
+   "size": "10319"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.mtx.t02.shn",
+   "size": "72143305"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.mtx.t03.afpk",
+   "size": "171424"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.mtx.t03.mp3",
+   "size": "23384064"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.mtx.t03.ogg",
+   "size": "11606228"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.mtx.t03.png",
+   "size": "10161"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.mtx.t03.shn",
+   "size": "107206373"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.mtx.t04.afpk",
+   "size": "98968"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.mtx.t04.mp3",
+   "size": "14456320"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.mtx.t04.ogg",
+   "size": "7226591"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.mtx.t04.png",
+   "size": "10328"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.mtx.t04.shn",
+   "size": "62306957"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.mtx.t05.afpk",
+   "size": "46632"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.mtx.t05.mp3",
+   "size": "6771712"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.mtx.t05.ogg",
+   "size": "3208997"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.mtx.t05.png",
+   "size": "11573"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.mtx.t05.shn",
+   "size": "31410349"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.mtx.t06.afpk",
+   "size": "195568"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.mtx.t06.mp3",
+   "size": "23481856"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.mtx.t06.ogg",
+   "size": "11268360"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.mtx.t06.png",
+   "size": "10605"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.mtx.t06.shn",
+   "size": "112156145"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.mtx.t07.afpk",
+   "size": "20264"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.mtx.t07.mp3",
+   "size": "2808320"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.mtx.t07.ogg",
+   "size": "1294866"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.mtx.t07.png",
+   "size": "12802"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.mtx.t07.shn",
+   "size": "13540905"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.mtx.t08.afpk",
+   "size": "136848"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.mtx.t08.mp3",
+   "size": "19325952"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.mtx.t08.ogg",
+   "size": "9252300"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.mtx.t08.png",
+   "size": "10395"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.mtx.t08.shn",
+   "size": "88963969"
+  },
+  {
+   "format": "Checksums",
+   "name": "gd1977-05-08-shn-md5.md5",
+   "size": "520"
+  },
+  {
+   "format": "Text",
+   "name": "gd1977-05-08.26857.txt",
+   "size": "2629"
+  },
+  {
+   "format": "Archive BitTorrent",
+   "name": "gd77-05-08.matrix.dan.26857.sbeok.flacf_archive.torrent",
+   "size": "12"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd77-05-08.matrix.dan.26857.sbeok.flacf_files.xml",
+   "size": null
+  },
+  {
+   "format": "Metadata",
+   "name": "gd77-05-08.matrix.dan.26857.sbeok.flacf_meta.xml",
+   "size": "6396"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd77-05-08.matrix.dan.26857.sbeok.flacf_reviews.xml",
+   "size": "49213"
+  }
+ ],
+ "files_count": 49,
+ "metadata": {
+  "access-restricted-item": "true",
+  "addeddate": "2005-06-23 13:35:46",
+  "adder": "jon@archive.org",
+  "backup_location": "ia903600_8",
+  "collection": [
+   "GratefulDead",
+   "etree",
+   "stream_only"
+  ],
+  "coverage": "Ithaca, NY",
+  "creator": "Grateful Dead",
+  "date": "1977-05-08",
+  "description": "Minglewood Blues, Loser, El Paso, They Love Each Other, Jack Straw, Deal, Lazy Lightning-> Supplication, Brown Eyed Women, Mama Tried, Row Jimmy, Dancin' In The Streets Scarlet Begonias-> Fire On The Mountain, Estimated Prophet, Saint Stephen-> Not Fade Away-> Saint Stephen-> Morning Dew, E: One More Saturday Night",
+  "discs": "3",
+  "identifier": "gd77-05-08.matrix.dan.26857.sbeok.flacf",
+  "mediatype": "etree",
+  "notes": "SBD\nSBD (Betty Board) > Master 7\" Nagra reels 1/2 track @ 7.5ips > Sony PCM501. Playback on Sony PCM 701>DAT (Digital Transfer) -- Rob Eaton DBX Decoding (Spring '99) Playback on Panasonic 4100 DAT > DB 924 D/A > Dolby 361's w/dbx K9-22 Cards > DB 124 A/D > Neve Capricorn (Digital mixing console) > DB 300S > Panasonic 4100 DAT>DAT>Digi Coax Cable > Tascam CD-RW700 > CDR (x1) > SHN (Rob Eaton remaster) \n\nAUD1 \nJerry Moore's MAC > Reel > CD Sony 153 master, w/ ECM 33P's, on Maxell UDXL-II's, Dolby B, copied via Teac AN-180 Dolby box onto Sony TC 755, Scotch Classic 10.5 inch reel, 7.5 ips, Dolby B - Transfer by Rob Berger (1/05), Sony TC 850>Teac AN-180>Sony SBM1 super bit mapper > Tascam CD-Rw4U > SHN\n\nAUD2\nSteve Maizner > Sony ECM-990 > Sony TC-152 aud master > First Gen Reel > Played directly to hard drive > CDR > SHN \n\nTech Notes: \n\nSHNs were decoded to wave and SF 6.0 was used to reassemble the tracks back to 1 long wave.  CEP2.0 was used to align & synch the SBD & both AUD sources.   CEP2.0 used to adjust the volume for the SBD & both AUDs. This is a 60% SBD, 20% AUD1, 20% AUD2 mix.  \n\n- Mixed by dan@am-dig.com\n- FLAC conversion 08-MAY-2005  \n- Artwork by dan@am-dig.com 300dpi - For best results print at the highest resolution onto glossy photo paper. Design for use with a clear slim double jewel case.\n\nNotes: \n\nI looked at the 4 pages of notes I had on this project and it made me sick to think about typing them up.  So, although not complete, you will get a good idea of what was done to bring these recordings to this point.\n\nALLOT of editing was done to keep the flow btwn songs.  Both AUD recordings suffered from btwn song pauses that not only cut the crowd cheer out but clipped the beginning of many songs. The 2 AUD source coverage allowed my to patch 1 with the other in some situations.  A couple spots I created a fake AUD recording by mixing crowd cheer with the SBD. This was effective at creating patches for the rear channels in the 5.1 presentation but also maintained a smooth quality in the stereo matrix mix as well.  These patches are numerous and I think completely smooth and most likely undetectable.\n\nd1t01 The first 16.041 seconds of Minglewood blues was cut on the SBD.  Starting this monster project with an unrecoverable flaw was unacceptable to me.  I decided to patch that opening portion with a SBD and AUD recording from 5-7-77.  As this patch ends you will hear some slight phasing as the stereo field moves.  The result, although not perfect, I think provides the listener with a more enjoyable and natural listening experience.  Maybe you disagree.  For those of you who would rather have a patch using a matrix mix of the 2 AUD sources please feel free to do it yourself :^)\n\nd1t07-08 The SBD is missing approx 34.361 from 42:47.001 - 43:16.362.  This was patched using a matrix mix of the 2 AUD sources and then EQ'ed to best match the sound spectrum of the SBD.  I also tried to match the volume on the SBD.  A switch in sources is obvious to the listener but this is still pretty good.  The switch back to SBD is actually \nreally good as there are no vocals at that point.\n\nd2t02 A tiny right channel digital sizzle at 12:18.418. This was fixed using a quick channel swap.   This is smooth and most likely undetectable.\n\nIf you play this DTS-Audio-CD and hear static it is b/c you didn't really read the text file, did you?",
+  "publicdate": "2005-06-23 18:38:54",
+  "shndiscs": "2",
+  "source": "Matrix - 3 Sources",
+  "subject": "Matrix; Dan",
+  "title": "Grateful Dead Live at Barton Hall, Cornell University on 1977-05-08",
+  "transferer": "Dan",
+  "type": "sound",
+  "updatedate": [
+   "2005-11-13 05:25:15",
+   "2008-12-12 04:39:44"
+  ],
+  "updater": [
+   "Brad Leblanc",
+   "Matthew Vernon"
+  ],
+  "uploader": "jon@archive.org",
+  "venue": "Barton Hall, Cornell University",
+  "year": "1977"
+ }
+}

@@ -1,0 +1,995 @@
+{
+ "files": [
+  {
+   "format": "Item Tile",
+   "name": "__ia_thumb.jpg",
+   "size": "2678"
+  },
+  {
+   "format": "Flac FingerPrint",
+   "name": "flac.ffp",
+   "size": "1334"
+  },
+  {
+   "format": "Text",
+   "name": "gd1977-05-08.29303.txt",
+   "size": "1138"
+  },
+  {
+   "format": "Archive BitTorrent",
+   "name": "gd1977-05-08.shure57.stevenson.29303.flac16_archive.torrent",
+   "size": "63478"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.shure57.stevenson.29303.flac16_files.xml",
+   "size": null
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.shure57.stevenson.29303.flac16_meta.xml",
+   "size": "3424"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.shure57.stevenson.29303.flac16_reviews.xml",
+   "size": "77118"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t01.afpk",
+   "size": "6056"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t01.flac",
+   "size": "3709628"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t01.mp3",
+   "size": "948224"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t01.ogg",
+   "size": "504460"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t01.png",
+   "size": "8644"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t01_esshigh.json.gz",
+   "size": "1823"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t01_esslow.json.gz",
+   "size": "21483"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t01_spectrogram.png",
+   "size": "279241"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t02.afpk",
+   "size": "58800"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t02.flac",
+   "size": "33730386"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t02.mp3",
+   "size": "7966720"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t02.ogg",
+   "size": "3891597"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t02.png",
+   "size": "10791"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t02_esshigh.json.gz",
+   "size": "1825"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t02_esslow.json.gz",
+   "size": "25482"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t02_spectrogram.png",
+   "size": "251820"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t03.afpk",
+   "size": "84816"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t03.flac",
+   "size": "52936108"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t03.mp3",
+   "size": "12690432"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t03.ogg",
+   "size": "6280602"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t03.png",
+   "size": "11274"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t03_esshigh.json.gz",
+   "size": "1840"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t03_esslow.json.gz",
+   "size": "28412"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t03_spectrogram.png",
+   "size": "250584"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t04.afpk",
+   "size": "52560"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t04.flac",
+   "size": "31891885"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t04.mp3",
+   "size": "7636480"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t04.ogg",
+   "size": "3850415"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t04.png",
+   "size": "10799"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t04_esshigh.json.gz",
+   "size": "1812"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t04_esslow.json.gz",
+   "size": "24560"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t04_spectrogram.png",
+   "size": "251660"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t05.afpk",
+   "size": "82064"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t05.flac",
+   "size": "51736334"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t05.mp3",
+   "size": "12453376"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t05.ogg",
+   "size": "6288008"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t05.png",
+   "size": "11113"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t05_esshigh.json.gz",
+   "size": "1837"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t05_esslow.json.gz",
+   "size": "28685"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t05_spectrogram.png",
+   "size": "249133"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t06.afpk",
+   "size": "81128"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t06.flac",
+   "size": "47652172"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t06.mp3",
+   "size": "11442176"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t06.ogg",
+   "size": "5719772"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t06.png",
+   "size": "10186"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t06_esshigh.json.gz",
+   "size": "1838"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t06_esslow.json.gz",
+   "size": "28053"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t06_spectrogram.png",
+   "size": "249684"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t07.afpk",
+   "size": "76056"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t07.flac",
+   "size": "45302027"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t07.mp3",
+   "size": "10773504"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t07.ogg",
+   "size": "5286479"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t07.png",
+   "size": "9549"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t07_esshigh.json.gz",
+   "size": "1831"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t07_esslow.json.gz",
+   "size": "27929"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t07_spectrogram.png",
+   "size": "252127"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t08.afpk",
+   "size": "82368"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t08.flac",
+   "size": "50449948"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t08.mp3",
+   "size": "11824640"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t08.ogg",
+   "size": "5685119"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t08.png",
+   "size": "10963"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t08_esshigh.json.gz",
+   "size": "1825"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t08_esslow.json.gz",
+   "size": "28889"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t08_spectrogram.png",
+   "size": "244528"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t09.afpk",
+   "size": "72072"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t09.flac",
+   "size": "43390246"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t09.mp3",
+   "size": "10419712"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t09.ogg",
+   "size": "5256207"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t09.png",
+   "size": "10462"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t09_esshigh.json.gz",
+   "size": "1837"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t09_esslow.json.gz",
+   "size": "27077"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t09_spectrogram.png",
+   "size": "250658"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t10.afpk",
+   "size": "39968"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t10.flac",
+   "size": "22965767"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t10.mp3",
+   "size": "5540864"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t10.ogg",
+   "size": "2779333"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t10.png",
+   "size": "10560"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t10_esshigh.json.gz",
+   "size": "1819"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t10_esslow.json.gz",
+   "size": "24248"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t10_spectrogram.png",
+   "size": "262759"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d01t11.afpk",
+   "size": "111176"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d01t11.flac",
+   "size": "69911222"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d01t11.mp3",
+   "size": "16737792"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d01t11.ogg",
+   "size": "8252286"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d01t11.png",
+   "size": "11236"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d01t11_esshigh.json.gz",
+   "size": "1839"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d01t11_esslow.json.gz",
+   "size": "29692"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d01t11_spectrogram.png",
+   "size": "241321"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d02t01.afpk",
+   "size": "13192"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d02t01.flac",
+   "size": "6765773"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d02t01.mp3",
+   "size": "1738752"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d02t01.ogg",
+   "size": "918301"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d02t01.png",
+   "size": "8186"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d02t01_esshigh.json.gz",
+   "size": "1822"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d02t01_esslow.json.gz",
+   "size": "22228"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d02t01_spectrogram.png",
+   "size": "245894"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d02t02.afpk",
+   "size": "163416"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d02t02.flac",
+   "size": "102975914"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d02t02.mp3",
+   "size": "24046592"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d02t02.ogg",
+   "size": "11850777"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d02t02.png",
+   "size": "10662"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d02t02_esshigh.json.gz",
+   "size": "1831"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d02t02_esslow.json.gz",
+   "size": "33724"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d02t02_spectrogram.png",
+   "size": "230666"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d02t03.afpk",
+   "size": "14024"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d02t03.flac",
+   "size": "8341475"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d02t03.mp3",
+   "size": "2042880"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d02t03.ogg",
+   "size": "1041700"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d02t03.png",
+   "size": "11149"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d02t03_esshigh.json.gz",
+   "size": "1825"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d02t03_esslow.json.gz",
+   "size": "22470"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d02t03_spectrogram.png",
+   "size": "270881"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d02t04.afpk",
+   "size": "88088"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d02t04.flac",
+   "size": "53537011"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d02t04.mp3",
+   "size": "12490752"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d02t04.ogg",
+   "size": "6158069"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d02t04.png",
+   "size": "10383"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d02t04_esshigh.json.gz",
+   "size": "1825"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d02t04_esslow.json.gz",
+   "size": "29836"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d02t04_spectrogram.png",
+   "size": "249157"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d02t05.afpk",
+   "size": "191672"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d02t05.flac",
+   "size": "116820472"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d02t05.mp3",
+   "size": "27264512"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d02t05.ogg",
+   "size": "13336796"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d02t05.png",
+   "size": "9943"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d02t05_esshigh.json.gz",
+   "size": "1833"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d02t05_esslow.json.gz",
+   "size": "40453"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d02t05_spectrogram.png",
+   "size": "236563"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d02t06.afpk",
+   "size": "87384"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d02t06.flac",
+   "size": "55030808"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d02t06.mp3",
+   "size": "12995072"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d02t06.ogg",
+   "size": "6407209"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d02t06.png",
+   "size": "10765"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d02t06_esshigh.json.gz",
+   "size": "1830"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d02t06_esslow.json.gz",
+   "size": "29566"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d02t06_spectrogram.png",
+   "size": "249586"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d03t01.afpk",
+   "size": "58120"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d03t01.flac",
+   "size": "36245111"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d03t01.mp3",
+   "size": "8552448"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d03t01.ogg",
+   "size": "4273305"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d03t01.png",
+   "size": "10403"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d03t01_esshigh.json.gz",
+   "size": "1841"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d03t01_esslow.json.gz",
+   "size": "26504"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d03t01_spectrogram.png",
+   "size": "260425"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d03t02.afpk",
+   "size": "159144"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d03t02.flac",
+   "size": "87526111"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d03t02.mp3",
+   "size": "20348416"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d03t02.ogg",
+   "size": "9655101"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d03t02.png",
+   "size": "9384"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d03t02_esshigh.json.gz",
+   "size": "1845"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d03t02_esslow.json.gz",
+   "size": "34360"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d03t02_spectrogram.png",
+   "size": "236264"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d03t03.afpk",
+   "size": "37792"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d03t03.flac",
+   "size": "23546272"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d03t03.mp3",
+   "size": "5519360"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d03t03.ogg",
+   "size": "2685173"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d03t03.png",
+   "size": "11212"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d03t03_esshigh.json.gz",
+   "size": "1819"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d03t03_esslow.json.gz",
+   "size": "24313"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d03t03_spectrogram.png",
+   "size": "262485"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d03t04.afpk",
+   "size": "10704"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d03t04.flac",
+   "size": "5868297"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d03t04.mp3",
+   "size": "1366528"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d03t04.ogg",
+   "size": "650680"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d03t04.png",
+   "size": "11925"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d03t04_esshigh.json.gz",
+   "size": "1818"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d03t04_esslow.json.gz",
+   "size": "22002"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d03t04_spectrogram.png",
+   "size": "280278"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d03t05.afpk",
+   "size": "154312"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d03t05.flac",
+   "size": "94914386"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d03t05.mp3",
+   "size": "22423552"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d03t05.ogg",
+   "size": "10988031"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d03t05.png",
+   "size": "11193"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d03t05_esshigh.json.gz",
+   "size": "1836"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d03t05_esslow.json.gz",
+   "size": "34150"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d03t05_spectrogram.png",
+   "size": "245908"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08d03t06.afpk",
+   "size": "66472"
+  },
+  {
+   "format": "Flac",
+   "name": "gd1977-05-08d03t06.flac",
+   "size": "34677903"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08d03t06.mp3",
+   "size": "8070656"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08d03t06.ogg",
+   "size": "3786160"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08d03t06.png",
+   "size": "10021"
+  },
+  {
+   "format": "Essentia High GZ",
+   "name": "gd1977-05-08d03t06_esshigh.json.gz",
+   "size": "1825"
+  },
+  {
+   "format": "Essentia Low GZ",
+   "name": "gd1977-05-08d03t06_esslow.json.gz",
+   "size": "26617"
+  },
+  {
+   "format": "Spectrogram",
+   "name": "gd1977-05-08d03t06_spectrogram.png",
+   "size": "250106"
+  }
+ ],
+ "files_count": 191,
+ "metadata": {
+  "addeddate": "2008-03-18 13:39:59",
+  "backup_location": "ia903601_27",
+  "collection": [
+   "GratefulDead",
+   "etree"
+  ],
+  "coverage": "Ithaca, NY",
+  "creator": "Grateful Dead",
+  "date": "1977-05-08",
+  "description": "Set 1\n\nNew Minglewood Blues  \nLoser  \nEl Paso  \nThey Love Each Other  \nJack Straw  \nDeal  \nLazy Lightnin'  ->\nSupplication  \nBrown Eyed Women  \nMama Tried  \nRow Jimmy  \nDancing In The Street  \n\nSet 2\n\nScarlet Begonias  ->\nFire On The Mountain  \nEstimated Prophet  \nSaint Stephen  ->\nNot Fade Away  ->\nSaint Stephen  ->\nMorning Dew  \n\nEncore\nOne More Saturday Night",
+  "identifier": "gd1977-05-08.shure57.stevenson.29303.flac16",
+  "lineage": "MC>CDR>EAC>WAV>FLAC",
+  "mediatype": "etree",
+  "notes": "Notes:10 Feet From Stage=Great Instrement Pickup,\nVocals A Bit Lower Than Moore's Copy.\nA Few Pauses But Not Many,Tape Filp After D01T08,D03T03\nFlip Durning NFA Crossfaded And Is Barely Noticeable,\nProbably Lost 3-4 Sec's \nMinimal Crowd Chatter, But With Handheld Mic's, Up Front,\nThere Are A Few Spots Where In An Ideal World, A Few People\nWould Have Been Standing Somewhere Else.\nif Anyone Wants To  Matrix This Feel Free, I'd Love To Hear It!",
+  "pick": "1",
+  "publicdate": "2008-03-19 03:00:24",
+  "source": "Handheld Shure 57's,10 Feet From Stage,DFC>TC152>MC",
+  "subject": "Jeff Stevenson",
+  "taper": "Jeff Stevenson",
+  "title": "Grateful Dead Live at Barton Hall - Cornell University on 1977-05-08",
+  "transferer": "Jeff Stevenson",
+  "type": "sound",
+  "updatedate": [
+   "2008-03-19 03:09:26",
+   "2008-03-28 13:42:46"
+  ],
+  "updater": [
+   "Matthew Vernon",
+   "Matthew Vernon"
+  ],
+  "uploader": "mvernon54@yahoo.com",
+  "venue": "Barton Hall - Cornell University",
+  "year": "1977"
+ }
+}

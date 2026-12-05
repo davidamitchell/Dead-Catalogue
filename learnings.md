@@ -28,3 +28,17 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 - Deriving conflicts from the facts table after each load is simpler and order-independent compared with writing them during load.
 - A `workflow_dispatch` workflow cannot be run until its file is on the default branch, so manual-run gates can only close after merge.
 - The cloud environment used for this work has no outbound network, so source spikes that need live requests cannot run there.
+
+## 2026-12-05: archive_org spike (W-0004)
+
+The build environment has no network, so the spike ran as the `spike-archive-org` workflow on a GitHub runner. Raw output is trimmed into `tests/fixtures/archive_org/`.
+
+- **Hypothesis confirmed.** No key is needed. `advancedsearch.php?q=collection:GratefulDead AND date:1977-05-08&output=json` returned 23 items in one call. `/metadata/<identifier>` returned full JSON for each. All requests returned 200 at 1.5 seconds apart.
+- **robots.txt** allows the paths used. It disallows `/control/` and `/report/`.
+- **Grouping.** There is no show or event field. Items group by the `date` field (`1977-05-08` in all 23). Show number must come from elsewhere; this date has one show.
+- **Venue disagrees inside one source.** Three spellings across 23 items: "Barton Hall - Cornell University", "Barton Hall", "Barton Hall, Cornell University". This confirms ADR-0004: keep the venue out of the event key.
+- **Fields per item.** `identifier`, `title`, `date`, `venue`, `coverage` (city), `source`, `lineage`, `taper`, `transferer`, `subject` (first token gives source type, e.g. Soundboard, Matrix, Audience), `description` (tracklist as free text with set headings), `collection`, and a `files` list with name, format and size. Not every field is present on every item.
+- **Tracklists** are free text in `description`, not structured. Parsing needs a deterministic rule per format and will be partial.
+- **"Circulating"** is undefined by the API. All 23 are in `etree`; 15 are also `stream_only`; 8 have `access-restricted-item`. W-0005 must pick a rule.
+- **Size.** Full metadata is 3.3 MB for 23 items, mostly `md5s` and file lists. Fixtures drop `md5s`, `reviews`, and per-file hashes.
+- **Rate limits** were not hit at 23 sequential requests. No limit headers were recorded, so the limit is still unknown.
