@@ -50,7 +50,7 @@ Order follows the build order. Each stage has a gate, and the order may change a
 **Now**
 1. W-0002 (done): Stage 0, foundation (schema, idempotent load, CSV/JSON export, manual Actions run)
 2. W-0003: Verify the unverified scaffolding (workflows, devcontainer), blocked until PR #4 merges
-3. W-0004: Spike archive_org
+3. W-0004 (done): Spike archive_org
 4. W-0005: Stage 1, archive_org for 1977-05-08
 
 **Next**
