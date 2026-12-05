@@ -13,3 +13,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0007](0007-no-mcp-servers.md) | No MCP servers configured | Accepted |
 | [0008](0008-httpx-http-client.md) | httpx as the HTTP client | Accepted |
 | [0009](0009-append-only-facts-derived-conflicts.md) | Append-only facts with derived conflicts | Accepted |
+| [0010](0010-obey-server-signals-then-back-off.md) | Obey server signals first, back off only when they are missing | Accepted |

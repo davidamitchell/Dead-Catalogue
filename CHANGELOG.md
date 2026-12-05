@@ -10,6 +10,8 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
+- Polite fetch client (W-0014): `src/fetch.py` with per-host throttle, response cache, robots.txt including `Crawl-delay`, `Retry-After` and `RateLimit` header handling, and exponential backoff as the fallback. ADR-0010.
+- Source exploration (W-0015, slice 1): `src/explore.py`, `scripts/explore_sources.py` and an `explore-sources` workflow that capture status, headers and bodies from each source.
 - archive_org spike (W-0004): `scripts/spike_archive_org.sh`, a `spike-archive-org` workflow, and saved fixtures for 1977-05-08 in `tests/fixtures/archive_org/`.
 - Python tooling: `pyproject.toml`, `Makefile`, devcontainer, MCP config, and CI / Copilot setup / skills-sync workflows.
 - Stage 0 foundation (W-0002): SQLite schema, append-only loader with derived conflicts, deterministic CSV and JSON export, `python -m src.main load|export|check`, `make demo`, and a manual `stage0` workflow. Runs on dummy data only.

@@ -19,6 +19,8 @@ Read `BACKLOG.md` first, before anything else. At the end of every task, update 
 - When sources disagree, never overwrite. Record both values and both sources in a conflicts table.
 - Re-running a job gives the same rows and the same exports.
 - Be polite to sites: cache responses, throttle (default 1.5 seconds between requests), and respect robots.txt. Tests run offline on saved fixtures.
+- Read every response, status and headers as well as the body. Obey the server first: `Retry-After` on 429 and 503, `RateLimit-*` and `X-RateLimit-*` headers, and robots.txt `Crawl-delay`. Use exponential backoff only when a retryable status carries no usable header (ADR-0010). All fetching goes through `src/fetch.py`; source modules do not call `httpx` directly.
+- Sources differ in what they describe. archive_org and etree describe recordings: one show has many, and their metadata is typed by uploaders, so treat it as lower trust. Recordings attach to an event; they do not define it. Each source's strengths are recorded in `docs/sources.md`; consult it before choosing where a field comes from.
 - Secrets come from environment secrets only.
 - The event key does not include the venue, because sources disagree on venue. Use date plus show number.
 - Do not load with `INSERT OR IGNORE` where it would let the first source win silently.
@@ -104,6 +106,15 @@ Before marking any backlog item `done`:
 
 ---
 
+## Repository Layout
+
+- `src/`: package code, one module per concern. Source modules (one per data source) come later.
+- `scripts/`: small helpers run by workflows and spikes. Logic with branches belongs in `src/` with tests.
+- `tests/`: pytest. Saved responses live in `tests/fixtures/<source>/`, trimmed to what tests use.
+- `docs/`: reference that is not a decision (`docs/sources.md`). Decisions go in `docs-adr/`.
+- Root holds only the mandated files (`BACKLOG.md`, `PROGRESS.md`, `learnings.md`, `CHANGELOG.md`, `README.md`, agent files) and tool config.
+- `build/` and `data/` are generated output and are gitignored.
+
 ## Language Constraints
 
 Python 3.12+ (see `.python-version`, `pyproject.toml`, ADR-0001). Configuration in YAML. Do not introduce other languages or runtimes without an ADR.
@@ -117,3 +128,5 @@ Never inline multi-line scripts in a workflow `run:` block beyond a short comman
 ## Git Workflow
 
 Never commit or push directly to `main`. Use a feature branch and open a pull request.
+
+Keep one open PR at a time. Continue on its branch and update its description. Do not open a second PR unless the first is merged or the user asks for one.

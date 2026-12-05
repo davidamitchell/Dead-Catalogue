@@ -55,3 +55,11 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - PR #4 merged. On main: `ci`, `copilot-setup-steps`, and a manual `stage0` run all passed. W-0003 still has `sync-skills` and the devcontainer build to verify.
 - W-0004 closed. The spike ran as a workflow because the build environment has no network. Findings are in `learnings.md`; trimmed fixtures are in `tests/fixtures/archive_org/` (search result plus 23 metadata files).
 - W-0005 moved to `ready`.
+
+## 2026-12-05: fetch client and source exploration (W-0014, W-0015)
+
+- Added `src/fetch.py` and `tests/test_fetch.py`: header-first pacing (`Retry-After`, `RateLimit-*`, `Crawl-delay`), exponential backoff as the fallback, robots.txt per RFC 9309, manual redirects with a robots recheck, and a response cache. ADR-0010 records the rule and extends ADR-0006.
+- Added `src/explore.py`, `scripts/explore_sources.py`, `tests/test_explore.py` and the `explore-sources` workflow. It captures status, headers and body from each source through the fetch client, for W-0015.
+- Backlog: W-0014 added and done, W-0015 added as ready, stack renumbered. Policy now says recordings attach to events and that archive_org and etree metadata is uploader-typed.
+- Instructions: header-handling rule, source-role rule, repository layout, and one open PR. README gained a layout note.
+- Work continues on PR #5's branch, so there is still one PR.

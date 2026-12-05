@@ -1,0 +1,33 @@
+name: explore-sources
+
+# W-0015: capture status, headers and bodies from each source via src/fetch.py.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/explore_sources.py
+      - src/explore.py
+      - src/fetch.py
+      - .github/workflows/explore-sources.yml
+
+permissions:
+  contents: read
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install .
+      - run: python scripts/explore_sources.py
+        env:
+          PYTHONPATH: .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: explore-sources
+          path: build/explore

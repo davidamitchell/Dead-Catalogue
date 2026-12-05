@@ -17,7 +17,8 @@
 - When sources disagree, never overwrite. Record both values and both sources in a conflicts table.
 - Re-running a job gives the same rows and the same exports.
 - Be polite to sites: cache responses, throttle (default 1.5 seconds between requests), and respect robots.txt. Tests run offline on saved fixtures.
-- Secrets come from environment secrets only.
+- Read status and headers, not just the body. Obey `Retry-After` and rate-limit headers first; back off only when they are missing (ADR-0010).
+- Sources describe different things. archive_org and etree describe recordings (many per show, with uploader-typed metadata); others describe shows, setlists, or personnel. Recordings attach to an event and do not define it. What each source is good at is recorded in `docs/sources.md`.- Secrets come from environment secrets only.
 
 **Explicit trade-offs, what phase 1 does not do:**
 - No analysis, scoring, or recommendations.
@@ -49,18 +50,20 @@ Order follows the build order. Each stage has a gate, and the order may change a
 
 **Now**
 1. W-0002 (done): Stage 0, foundation (schema, idempotent load, CSV/JSON export, manual Actions run)
-2. W-0003: Verify the unverified scaffolding (workflows, devcontainer), blocked until PR #4 merges
+2. W-0003: Verify the unverified scaffolding (`sync-skills`, devcontainer)
 3. W-0004 (done): Spike archive_org
-4. W-0005: Stage 1, archive_org for 1977-05-08
+4. W-0014 (done): Polite fetch client (header-driven pacing, robots.txt, cache)
+5. W-0015: Explore the sources and record what each is good at
+6. W-0005: Stage 1, archive_org for 1977-05-08
 
 **Next**
-5. W-0006: Spike jerrybase
-6. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
+7. W-0006: Spike jerrybase
+8. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
 
 **Later, not yet broken down**
-7. W-0008, W-0009, W-0010: Spikes for etree, jerrygarcia, deadlists
-8. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
-9. W-0013: Stage 4, scale to May 1977 through GitHub Actions
+9. W-0008, W-0009, W-0010: Spikes for etree, jerrygarcia, deadlists
+10. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
+11. W-0013: Stage 4, scale to May 1977 through GitHub Actions
 
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
@@ -131,9 +134,7 @@ The tooling and workflows were validated locally with lint, format, tests, and m
 
 ### Notes
 
-- Includes starting `stage0.yml` by hand and confirming it uploads `stage0-exports`.
-- PR #4 is merged. On main so far: `ci`, `copilot-setup-steps` (push) and `stage0` (manual) all passed on 2026-12-05. Still unrun: `sync-skills` and the devcontainer build. ADR-0001 expects CI on 3.12; confirm in the `ci` log.
-- 
+- PR #4 is merged. Verified on main on 2026-12-05: `ci`, `copilot-setup-steps` (on push) and `stage0` (manual run, uploads `stage0-exports`). Still unrun: `sync-skills` and the devcontainer build. Confirm in the `ci` log that it runs on Python 3.12 (ADR-0001).
 ---
 
 ## W-0004
@@ -174,7 +175,7 @@ Gate: all circulating recordings attach to one event, and the tests pass offline
 
 ### Notes
 
-Unblocked. Fixtures: 23 recordings in `tests/fixtures/archive_org/`. Venue is spelled three ways across them, so the event key must stay venue-free (ADR-0004). Decide what "circulating" means: all 23 sit in the `etree` collection; 15 are also `stream_only`.
+Unblocked, and W-0014 (fetch client) is done: fetch through `src/fetch.py`. Fixtures: 23 recordings in `tests/fixtures/archive_org/`. Venue is spelled three ways across them, so the event key must stay venue-free (ADR-0004). Decide what "circulating" means: all 23 sit in the `etree` collection; 15 are also `stream_only`.
 
 ---
 
@@ -331,3 +332,50 @@ Stage 4 of the build order. Depends on W-0011. Not yet broken down.
 Gate: a full May 1977 run through GitHub Actions with run log and exports, repeatable.
 
 ### Notes
+
+---
+
+## W-0014
+
+status: done
+created: 2026-12-05
+updated: 2026-12-05
+
+### Outcome
+
+Every source module fetches through one client that reads status and headers as well as the body. It obeys `Retry-After` on 429 and 503, spent `RateLimit-*` and `X-RateLimit-*` quotas, and robots.txt (including `Crawl-delay`), and falls back to exponential backoff when a retryable response has no usable header. Responses are cached, and a cache hit makes no request. Offline tests cover each rule.
+
+### Context
+
+Added when the polite-fetching rule was tightened to cover response handling (ADR-0010). It comes before W-0005 so that no source module carries its own retry logic. W-0004 saw no rate-limit headers from archive.org, so the header rules come from the specs and still need a real source to confirm them.
+
+Gate: `tests/test_fetch.py` passes with the network disabled.
+
+### Notes
+
+- Built in `src/fetch.py` on `httpx` (ADR-0008). Time and sleep are injected so tests run instantly.
+- Not yet run against a live site. The W-0015 exploration run is the first check; record the headers each source sends in `docs/sources.md`.
+- Cached responses never expire. Add a refresh option when a source needs one.
+
+---
+
+## W-0015
+
+status: ready
+created: 2026-12-05
+updated: 2026-12-05
+
+### Outcome
+
+`docs/sources.md` has one row per source saying what it is good at (events, setlists, personnel, venues, recordings, identifiers), what it is weak at, how trustworthy its data is, what a lookup costs, and which rate-limit headers it sends. It is based on real responses captured through `src/fetch.py` by a workflow run, not on guesses. The spikes W-0006, W-0008, W-0009 and W-0010 start from it.
+
+### Context
+
+archive_org and etree describe recordings: one show has many, and the metadata is typed by uploaders, so it is lower trust. The other sources describe shows. Knowing which source to believe for which field comes before writing loaders for them. The build environment has no network, so the exploration runs as a workflow, like the W-0004 spike.
+
+Gate: `docs/sources.md` covers all five free sources with evidence (saved headers and sample pages in the run artifact), and each spike item names the fields it will take from its source.
+
+### Notes
+
+- Slice 1: a workflow fetches robots.txt and the home page of each source through the fetch client and saves status, headers and body. Slice 2: follow what it finds to a show page for 1977-05-08 and 1970-02-14.
+- grateful_stats is out of scope until W-0012.

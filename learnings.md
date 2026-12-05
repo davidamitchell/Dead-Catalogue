@@ -42,3 +42,12 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - **"Circulating"** is undefined by the API. All 23 are in `etree`; 15 are also `stream_only`; 8 have `access-restricted-item`. W-0005 must pick a rule.
 - **Size.** Full metadata is 3.3 MB for 23 items, mostly `md5s` and file lists. Fixtures drop `md5s`, `reviews`, and per-file hashes.
 - **Rate limits** were not hit at 23 sequential requests. No limit headers were recorded, so the limit is still unknown.
+
+## 2026-12-05: response handling and source roles (W-0014, W-0015)
+
+- The spike saw no rate-limit headers from archive.org, so the header handling in `src/fetch.py` comes from the specs (RFC 9110 `Retry-After`, RFC 9309 robots.txt, the IETF `RateLimit` draft, the common `X-RateLimit-*` names). It is unit-tested with a mock transport and has not met a real server yet.
+- `urllib.robotparser` provides `can_fetch()` and `crawl_delay()`, so no robots dependency is needed. It does not apply RFC 9309 status rules; the fetcher adds them (4xx means allow all, 5xx means disallow).
+- A mock `httpx.Client` with an injected clock and sleep makes throttle and backoff tests instant and exact. Reuse the pattern for source modules.
+- archive_org and etree describe recordings, not shows. One show has many recordings and the metadata is typed by uploaders, so it is lower trust: venue was spelled three ways inside archive_org alone. Recordings attach to an event; they do not define it. W-0015 records what each other source is better at in `docs/sources.md`.
+- Keep one PR open and add to its branch. Extra PRs cost review effort and left four closed PRs earlier on 2026-12-05.
+- The shell tool blocks commands that combine several `$(...)` substitutions. Write files with the edit tools and keep shell commands simple.
