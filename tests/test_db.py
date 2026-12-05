@@ -1,0 +1,150 @@
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from src.db import DatasetError, connect, load_dataset
+from src.export import export_all, table_rows
+from src.main import check, main
+
+DUMMY = Path(__file__).parent / "fixtures" / "dummy.json"
+
+
+@pytest.fixture
+def dummy() -> dict:
+    return json.loads(DUMMY.read_text(encoding="utf-8"))
+
+
+def _rows(conn, table):
+    return table_rows(conn, table)[1]
+
+
+def test_loading_twice_changes_nothing(dummy):
+    conn = connect(":memory:")
+    first = load_dataset(conn, dummy)
+    snapshot = {t: _rows(conn, t) for t in ("events", "facts", "recordings", "conflicts")}
+    second = load_dataset(conn, dummy)
+    assert first == second
+    assert snapshot == {t: _rows(conn, t) for t in snapshot}
+
+
+def test_disagreeing_sources_keep_both_values_and_log_a_conflict(dummy):
+    conn = connect(":memory:")
+    load_dataset(conn, dummy)
+    venues = conn.execute(
+        "SELECT value, source_id FROM facts WHERE field='venue' AND show_date='2000-01-01'"
+        " ORDER BY source_id"
+    ).fetchall()
+    assert venues == [("Venue One", "dummy_a"), ("Venue 1", "dummy_b")]
+    conflicts = conn.execute(
+        "SELECT field, value_a, source_a, value_b, source_b FROM conflicts"
+    ).fetchall()
+    assert conflicts == [("venue", "Venue 1", "dummy_b", "Venue One", "dummy_a")]
+
+
+def test_agreeing_sources_log_no_conflict(dummy):
+    conn = connect(":memory:")
+    load_dataset(conn, dummy)
+    assert conn.execute("SELECT COUNT(*) FROM conflicts WHERE field='city'").fetchone()[0] == 0
+
+
+def test_first_source_does_not_win_and_order_does_not_matter(dummy):
+    a_only = copy.deepcopy(dummy)
+    b_only = copy.deepcopy(dummy)
+    a_only["facts"] = [f for f in dummy["facts"] if f["source_id"] == "dummy_a"]
+    b_only["facts"] = [f for f in dummy["facts"] if f["source_id"] == "dummy_b"]
+
+    forward, backward = connect(":memory:"), connect(":memory:")
+    load_dataset(forward, a_only)
+    load_dataset(forward, b_only)
+    load_dataset(backward, b_only)
+    load_dataset(backward, a_only)
+    for table in ("facts", "conflicts"):
+        assert _rows(forward, table) == _rows(backward, table)
+
+
+def test_a_source_changing_its_value_adds_a_row_and_a_conflict(dummy):
+    conn = connect(":memory:")
+    load_dataset(conn, dummy)
+    changed = copy.deepcopy(dummy)
+    changed["facts"] = [dict(dummy["facts"][0], value="Venue Uno")]
+    load_dataset(conn, changed)
+    values = {
+        v
+        for (v,) in conn.execute(
+            "SELECT value FROM facts WHERE field='venue' AND source_id='dummy_a' AND show_date='2000-01-01'"
+        )
+    }
+    assert values == {"Venue One", "Venue Uno"}
+
+
+def test_early_and_late_shows_are_separate_events(dummy):
+    conn = connect(":memory:")
+    load_dataset(conn, dummy)
+    events = conn.execute(
+        "SELECT show_number FROM events WHERE show_date='2000-02-02' ORDER BY 1"
+    ).fetchall()
+    assert events == [(1,), (2,)]
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda d: d["facts"][0].update(show_date="not-a-date"),
+        lambda d: d["facts"][0].update(show_number=0),
+        lambda d: d["facts"][0].pop("source_ref"),
+        lambda d: d["facts"][0].update(value=""),
+    ],
+)
+def test_bad_record_loads_nothing(dummy, mutate):
+    mutate(dummy)
+    conn = connect(":memory:")
+    with pytest.raises(DatasetError):
+        load_dataset(conn, dummy)
+    assert conn.execute("SELECT COUNT(*) FROM facts").fetchone()[0] == 0
+    assert conn.execute("SELECT COUNT(*) FROM sources").fetchone()[0] == 0
+
+
+def test_fact_for_unknown_source_is_rejected(dummy):
+    dummy["facts"][0]["source_id"] = "nobody"
+    conn = connect(":memory:")
+    with pytest.raises(Exception):  # noqa: B017 - sqlite3.IntegrityError
+        load_dataset(conn, dummy)
+    assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
+
+
+def test_exports_are_byte_identical_across_runs(dummy, tmp_path):
+    conn = connect(":memory:")
+    load_dataset(conn, dummy)
+    first = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "a")}
+    load_dataset(conn, dummy)
+    second = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "b")}
+    assert first == second
+    assert set(first) == {
+        "sources.csv",
+        "events.csv",
+        "facts.csv",
+        "recordings.csv",
+        "conflicts.csv",
+        "catalogue.json",
+    }
+    assert json.loads(first["catalogue.json"])["conflicts"][0]["field"] == "venue"
+
+
+def test_check_command_passes_on_dummy_data(tmp_path):
+    assert check(DUMMY, tmp_path) == 0
+
+
+def test_cli_load_and_export(tmp_path):
+    db = tmp_path / "c.db"
+    assert main(["load", str(DUMMY), "--db", str(db)]) == 0
+    assert main(["export", "--db", str(db), "--out", str(tmp_path / "out")]) == 0
+    assert (tmp_path / "out" / "facts.csv").read_text().startswith("show_date,show_number,field")
+
+
+def test_cli_reports_bad_dataset(tmp_path, capsys):
+    bad = tmp_path / "bad.json"
+    bad.write_text('{"facts": [{"show_date": "x"}]}')
+    assert main(["load", str(bad), "--db", str(tmp_path / "c.db")]) == 2
+    assert "error:" in capsys.readouterr().err

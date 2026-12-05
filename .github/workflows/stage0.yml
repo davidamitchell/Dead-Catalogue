@@ -1,0 +1,30 @@
+name: Stage 0 check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  stage0:
+    name: Load dummy data twice and export
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Load twice and compare rows and exports
+        run: python -m src.main check tests/fixtures/dummy.json --out build
+
+      - name: Upload exports
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage0-exports
+          path: build/run2

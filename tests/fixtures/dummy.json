@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {"source_id": "dummy_a", "name": "Dummy source A"},
+    {"source_id": "dummy_b", "name": "Dummy source B"}
+  ],
+  "events": [
+    {"show_date": "2000-01-01", "show_number": 1}
+  ],
+  "facts": [
+    {"show_date": "2000-01-01", "show_number": 1, "field": "venue", "value": "Venue One", "source_id": "dummy_a", "source_ref": "a/1"},
+    {"show_date": "2000-01-01", "show_number": 1, "field": "venue", "value": "Venue 1", "source_id": "dummy_b", "source_ref": "b/1"},
+    {"show_date": "2000-01-01", "show_number": 1, "field": "city", "value": "Testville", "source_id": "dummy_a", "source_ref": "a/1"},
+    {"show_date": "2000-01-01", "show_number": 1, "field": "city", "value": "Testville", "source_id": "dummy_b", "source_ref": "b/1"},
+    {"show_date": "2000-02-02", "show_number": 1, "field": "venue", "value": "Early Hall", "source_id": "dummy_a", "source_ref": "a/2"},
+    {"show_date": "2000-02-02", "show_number": 2, "field": "venue", "value": "Early Hall", "source_id": "dummy_a", "source_ref": "a/3"}
+  ],
+  "recordings": [
+    {"source_id": "dummy_a", "recording_id": "rec-001", "show_date": "2000-01-01", "show_number": 1, "source_ref": "a/rec-001"},
+    {"source_id": "dummy_a", "recording_id": "rec-002", "show_date": "2000-01-01", "show_number": 1, "source_ref": "a/rec-002"}
+  ]
+}

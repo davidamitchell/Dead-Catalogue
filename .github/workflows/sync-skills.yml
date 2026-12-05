@@ -1,0 +1,41 @@
+name: Update Skills Submodule
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  update:
+    name: Open PR bumping .github/skills to latest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Update submodule to latest upstream commit
+        run: git submodule update --remote .github/skills
+
+      - name: Open pull request if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- .github/skills; then
+            echo "Skills submodule already up to date"
+            exit 0
+          fi
+          branch="chore/update-skills-$(date +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add .github/skills
+          git commit -m "chore: update skills submodule to latest"
+          git push -f origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "chore: update skills submodule" \
+            --body "Automated bump of .github/skills to the latest davidamitchell/Skills commit." \
+            || echo "PR already exists"
