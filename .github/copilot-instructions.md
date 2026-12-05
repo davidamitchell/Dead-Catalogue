@@ -75,12 +75,23 @@ Record non-trivial decisions as ADRs in `docs-adr/NNNN-short-title.md` using the
 Before marking any backlog item `done`:
 
 - [ ] Work is committed on a feature branch (never directly on `main`)
-- [ ] Tests/checks pass (once tooling exists)
+- [ ] `make check` passes (ruff lint + format)
+- [ ] `make test` passes
 - [ ] `PROGRESS.md` updated (append-only)
 - [ ] `learnings.md` updated if anything was learned
 - [ ] `CHANGELOG.md` updated if user-facing change
 - [ ] Required ADRs written and indexed
 - [ ] `README.md` updated if user-facing behaviour changed
+
+---
+
+## Language Constraints
+
+Python 3.11+ (see `.python-version`, `pyproject.toml`). Configuration in YAML. Do not introduce other languages or runtimes without an ADR.
+
+## GitHub Actions Conventions
+
+Never inline multi-line scripts in a workflow `run:` block beyond a short command; put logic in `scripts/` with tests in `tests/`. Workflows never push to `main`; they open PRs.
 
 ---
 
