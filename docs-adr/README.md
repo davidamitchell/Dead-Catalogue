@@ -4,4 +4,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 
 | ADR | Title | Status |
 |---|---|---|
-| _none yet_ | | |
+| [0001](0001-python-3-12.md) | Python 3.12 as the project runtime | Accepted |

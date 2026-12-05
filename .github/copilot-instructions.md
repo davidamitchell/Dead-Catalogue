@@ -2,7 +2,26 @@
 
 ## Purpose
 
-This repository stores and analyses dead shows. It is a data and analysis repo: collect, structure, and interpret the material, and record what was learned along the way.
+This repository collects historical Grateful Dead live performance data from several public sources, keeps it in SQLite, and exports it as CSV and JSON. Phase 1 is storage only. Analysis is a later phase and is not yet in the backlog. The Guiding Policy in `BACKLOG.md` is the authority on scope.
+
+---
+
+## Session Start and End
+
+Read `BACKLOG.md` first, before anything else. At the end of every task, update `BACKLOG.md`, `PROGRESS.md`, and `learnings.md`.
+
+---
+
+## Project Rules
+
+- Extract with APIs and deterministic parsers (BeautifulSoup, lxml, regex). No LLM in extraction.
+- Every fact records the source it came from.
+- When sources disagree, never overwrite. Record both values and both sources in a conflicts table.
+- Re-running a job gives the same rows and the same exports.
+- Be polite to sites: cache responses, throttle (default 1.5 seconds between requests), and respect robots.txt. Tests run offline on saved fixtures.
+- Secrets come from environment secrets only.
+- The event key does not include the venue, because sources disagree on venue. Use date plus show number.
+- Do not load with `INSERT OR IGNORE` where it would let the first source win silently.
 
 ---
 
@@ -87,7 +106,7 @@ Before marking any backlog item `done`:
 
 ## Language Constraints
 
-Python 3.11+ (see `.python-version`, `pyproject.toml`). Configuration in YAML. Do not introduce other languages or runtimes without an ADR.
+Python 3.12+ (see `.python-version`, `pyproject.toml`, ADR-0001). Configuration in YAML. Do not introduce other languages or runtimes without an ADR.
 
 ## GitHub Actions Conventions
 

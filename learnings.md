@@ -7,3 +7,10 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 ## 2026-12-05 — Initial setup
 
 - Nothing learned yet beyond the scaffolding itself. The `backlog-worker` skill appends here at the end of each cycle.
+
+## 2026-12-05 — Planning pass
+
+- The Python 3.11 pin was copied from the sibling repos, not chosen. Version settings live in five places (`.python-version`, `requires-python`, ruff, mypy, devcontainer image) and must change together, because CI reads `.python-version`.
+- The Research repo's `sync-skills` workflow pushes straight to `main`. This repo's version opens a PR instead, to respect the no-direct-commits rule.
+- Two design risks are recorded in the backlog before any schema exists: the event key must exclude the venue, and `INSERT OR IGNORE` would let the first source win silently.
+- When stacked PRs are unmerged, branch from the latest stacked branch and say so in the PR.

@@ -11,3 +11,15 @@ Added the `.github/skills` submodule (davidamitchell/Skills), `.github/copilot-i
 ## 2026-12-05 — Python tooling
 
 Added `pyproject.toml` (ruff, pytest, mypy), `Makefile`, `.devcontainer/`, `.mcp.json` and `.github/mcp.json`, `.env.example`, and workflows (`ci`, `copilot-setup-steps`, `sync-skills`). The skills sync opens a PR rather than pushing to `main`, unlike the Research repo.
+
+## 2026-12-05 — Project definition and backlog
+
+Planning and documentation only; no pipeline code. Branched from `setup/python-tooling` because PRs #1 and #2 were not merged.
+
+- `BACKLOG.md`: wrote the Guiding Policy and Priority Stack, closed W-0001, and seeded W-0002 to W-0013 (one per build stage, one spike per source, one verification item).
+- `docs-adr/0001-python-3-12.md`: recorded the Python 3.12 decision.
+- `pyproject.toml`, `.python-version`, `.devcontainer/devcontainer.json`: moved to Python 3.12. `.python-version` and the devcontainer image changed too because CI reads the first and the three must agree.
+- `.mcp.json`, `.github/mcp.json`: removed the GitHub entry.
+- `README.md` and `.github/copilot-instructions.md`: added the project rules and the session start and end routine.
+- Checked locally on 3.12: `make check`, `make test`, `make typecheck` pass.
+- Not done: workflows, devcontainer build, and MCP servers are still unverified (W-0003).
