@@ -39,7 +39,7 @@
 
 **Design risks, to resolve in the items that own them**
 - The event key must not include the venue, because sources disagree on venue. Decided: date plus show number (ADR-0004).
-- Loading with `INSERT OR IGNORE` makes the first source silently win. The load rule is still open and must be decided before W-0007. Owned by W-0002 and W-0007.
+- Loading with `INSERT OR IGNORE` makes the first source silently win. The load rule is decided in W-0002, which W-0007 depends on.
 
 ---
 
@@ -49,7 +49,7 @@ Order follows the build order. Each stage has a gate, and the order may change a
 
 **Now**
 1. W-0002: Stage 0, foundation (schema, idempotent load, CSV/JSON export, manual Actions run)
-2. W-0003: Verify the unverified scaffolding (workflows, devcontainer, MCP servers)
+2. W-0003: Verify the unverified scaffolding (workflows, devcontainer), blocked until PR #4 merges
 3. W-0004: Spike archive_org
 4. W-0005: Stage 1, archive_org for 1977-05-08
 
@@ -97,16 +97,18 @@ updated: 2026-12-05
 
 Running the load and export job twice on dummy data produces identical SQLite rows and byte-identical CSV and JSON exports. The job can be started by hand from GitHub Actions, and the run uploads the exports.
 
+Acceptance: a decision is made on how rows from multiple sources are loaded without the first source silently winning. `INSERT OR IGNORE` alone does not meet this. The decision is written as an ADR when this item closes.
+
 ### Context
 
-Stage 0 of the build order. It covers the schema (events, recordings, sources, facts with source references, conflicts), idempotent loading, CSV and JSON export, and the manual Actions run. No real source is touched.
+Stage 0 of the build order. It covers the schema (events, recordings, sources, facts with source references, conflicts), idempotent loading, CSV and JSON export, the load rule, and the manual Actions run. No real source is touched.
 
-Gate: two runs on dummy data give identical rows and identical exports.
+Gate: two runs on dummy data give identical rows and identical exports, and the load rule is decided and recorded.
 
 ### Notes
 
 - Event key is decided (ADR-0004): date plus show number, never the venue. Build the schema on it.
-- Decide the load rule before W-0007. `INSERT OR IGNORE` lets the first source silently win, which breaks the no-overwrite rule (ADR-0005). Write an ADR when the rule is chosen. This is the one design decision still open.
+- This item owns the load rule. It must satisfy the no-overwrite rule (ADR-0005) and give the same result whichever order sources load. W-0007 depends on this item and does not decide it again.
 - Choose one HTTP client. `httpx` is in `pyproject.toml`; `requests` was the original plan. Drop any dependency nobody uses, including the runtime dependencies carried over from the scaffold.
 - Storage is SQLite with CSV and JSON export (ADR-0002).
 
@@ -124,11 +126,11 @@ Each of these has been run and its result recorded in `PROGRESS.md`: the `ci`, `
 
 ### Context
 
-The scaffolding and tooling PRs were validated locally with lint, format, tests, and mypy only. These parts have never been run. No MCP servers are configured (ADR-0007), so there is nothing to verify there.
+The tooling and workflows were validated locally with lint, format, tests, and mypy only. The workflows and the devcontainer have never been run. No MCP servers are configured (ADR-0007), so there is nothing to verify there.
 
 ### Notes
 
-- Needs the scaffolding and tooling PRs merged first, or the workflows will not exist on `main`.
+- Blocked until PR #4 is merged. It supersedes PRs #1 and #2, which were closed and folded into it, so the workflows reach `main` only through #4.
 - ADR-0001 expects the CI workflow to run on 3.12. Confirm here.
 
 ---
@@ -153,7 +155,7 @@ Hypothesis: archive_org has a public JSON API with recordings and tracklists. Th
 
 ## W-0005
 
-status: ready
+status: needing_refinement
 created: 2026-12-05
 updated: 2026-12-05
 
@@ -169,6 +171,7 @@ Gate: all circulating recordings attach to one event, and the tests pass offline
 
 ### Notes
 
+Waiting on W-0002 and W-0004, both still open. The backlog has no depends-on field, so this item is held at `needing_refinement`. Move it to `ready` when both are done.
 ---
 
 ## W-0006
@@ -203,14 +206,13 @@ jerrybase data for 1977-05-08 and 1970-02-14 is loaded. Where jerrybase and arch
 
 ### Context
 
-Stage 2 of the build order. Depends on W-0005 and W-0006.
+Stage 2 of the build order. Depends on W-0002 (load rule), W-0005, and W-0006.
 
 Gate: differences land in the conflicts table with nothing overwritten, and 1970-02-14 gives two separate events.
 
 ### Notes
 
-- The load rule must be decided and recorded in an ADR before this item starts. See W-0002.
-- The event key is date plus show number, never the venue.
+- The event key is date plus show number, never the venue (ADR-0004).
 
 ---
 

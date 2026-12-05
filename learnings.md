@@ -19,3 +19,5 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 
 - The first planning pass wrote only one ADR, reading "decisions actually made" too narrowly. Decisions stated in the brief count as made. Write the ADR when the decision is stated, and leave open only what is open.
 - Config copied from a sibling repo needs a named need in this repo. The MCP set had none, so it was removed.
+- A decision needs one owning item. The load rule was noted in two items and owned by neither; it now lives in W-0002 only, and W-0007 depends on it.
+- The backlog format cannot express dependencies. Hold an item with unmet dependencies at `needing_refinement` and name the blockers in its notes, so `ready` always means startable.
