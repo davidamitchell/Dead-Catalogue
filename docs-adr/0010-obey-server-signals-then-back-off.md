@@ -28,6 +28,7 @@ Further rules:
 - Other 4xx responses are not retried. A 4xx robots.txt means no restrictions; a robots.txt that cannot be fetched (5xx) means the host is treated as disallowed (RFC 9309).
 - Redirects are followed by hand, up to 5 hops, and robots.txt is checked again on each hop.
 - A requested wait above 300 seconds stops the run with an error instead of holding a CI job open.
+- A 2xx response that is a human-verification page (Cloudflare Turnstile or interstitial, or `cf-mitigated: challenge`) is an error and is not cached. We stop and record it; we do not try to pass the check.
 - Only successful responses are cached. The cache keeps the body, status and headers.
 
 ## Consequences

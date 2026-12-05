@@ -9,6 +9,7 @@ import httpx
 import pytest
 
 from src.fetch import (
+    ChallengeError,
     Fetcher,
     FetchError,
     RobotsDisallowedError,
@@ -233,3 +234,30 @@ def test_redirect_is_followed_and_rechecked(tmp_path: Path) -> None:
     assert f.get("https://a.test/old").text == "new"
     with pytest.raises(RobotsDisallowedError):
         f.get("https://a.test/hop")
+
+
+def test_challenge_page_is_an_error_and_not_cached(tmp_path: Path) -> None:
+    page = '<html><div class="cf-turnstile"></div></html>'
+
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        return httpx.Response(200, text=page, headers={"content-type": "text/html"})
+
+    f, _, seen = make(tmp_path, handler)
+    with pytest.raises(ChallengeError):
+        f.get("https://a.test/p")
+    with pytest.raises(ChallengeError):
+        f.get("https://a.test/p")
+    assert seen.count("/p") == 2
+
+
+def test_cf_mitigated_header_is_a_challenge(tmp_path: Path) -> None:
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        return httpx.Response(200, text="x", headers={"cf-mitigated": "challenge"})
+
+    f, _, _ = make(tmp_path, handler)
+    with pytest.raises(ChallengeError):
+        f.get("https://a.test/p")

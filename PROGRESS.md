@@ -63,3 +63,10 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Backlog: W-0014 added and done, W-0015 added as ready, stack renumbered. Policy now says recordings attach to events and that archive_org and etree metadata is uploader-typed.
 - Instructions: header-handling rule, source-role rule, repository layout, and one open PR. README gained a layout note.
 - Work continues on PR #5's branch, so there is still one PR.
+
+## 2026-12-05: first exploration run, challenge detection (W-0015, W-0016)
+
+- Read the `explore-sources` artifact. All five sources answered 200 with no rate-limit headers. etreedb.org served a Turnstile challenge, so the etree hypothesis (W-0008) is now in doubt. deadlists is server-rendered, which corrects its "client-side" hypothesis (W-0010).
+- Filled in `docs/sources.md` with roles, access rules and lookup patterns. Added findings to the contexts of W-0006, W-0008 and W-0010.
+- W-0016 added and done: the fetch client raises `ChallengeError` on a 2xx challenge page and does not cache it. Two tests added (35 total). ADR-0010 updated.
+- W-0015 is `active`. Slice 2 (show pages for 1977-05-08 and 1970-02-14) is next.

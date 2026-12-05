@@ -51,3 +51,14 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - archive_org and etree describe recordings, not shows. One show has many recordings and the metadata is typed by uploaders, so it is lower trust: venue was spelled three ways inside archive_org alone. Recordings attach to an event; they do not define it. W-0015 records what each other source is better at in `docs/sources.md`.
 - Keep one PR open and add to its branch. Extra PRs cost review effort and left four closed PRs earlier on 2026-12-05.
 - The shell tool blocks commands that combine several `$(...)` substitutions. Write files with the edit tools and keep shell commands simple.
+
+## 2026-12-05: first exploration run (W-0015 slice 1)
+
+- Workflows on a PR ran without the Approve button once the workflows existed on `main`. The approval gate applied only to the first runs from the automated actor.
+- All five sources returned 200 for robots.txt and the home page. None sent `Retry-After` or `RateLimit` headers on these requests, so the header handling is still unproven on a live server. 429 behaviour is unknown until a source throttles us.
+- **etree**: `db.etree.org` now serves etreedb.org, which returns a Cloudflare Turnstile verification page with status 200. A script cannot pass it and we do not try. The fetcher cached it as a success, which is why W-0016 added challenge detection. A 200 status does not mean content; check the body.
+- **SHNIDs live in archive.org free text** (`shnid=4982` in descriptions, `shnid:117027` in source lines) and in some identifiers. Seven of 23 items mention one. They are typed by uploaders, so they can be wrong or missing.
+- **jerrybase** is server-rendered, with `/events?year=YYYY`. robots.txt disallows `/*sources*`, `/*images*` and `/event_sources`, which may cover the SHNID pairs.
+- **jerrygarcia** is WordPress with `/show/<date>-<venue-slug>/` pages and a sitemap. robots.txt allows everything.
+- **deadlists** has server-rendered `browse.php?year=` and `browse.php?date=` links, which contradicts the "client-side loaded" hypothesis. Its robots.txt has comments only.
+- Four of five sources are behind Cloudflare. Other challenge pages may appear on show pages.

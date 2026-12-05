@@ -53,17 +53,18 @@ Order follows the build order. Each stage has a gate, and the order may change a
 2. W-0003: Verify the unverified scaffolding (`sync-skills`, devcontainer)
 3. W-0004 (done): Spike archive_org
 4. W-0014 (done): Polite fetch client (header-driven pacing, robots.txt, cache)
-5. W-0015: Explore the sources and record what each is good at
-6. W-0005: Stage 1, archive_org for 1977-05-08
+5. W-0015 (active): Explore the sources and record what each is good at
+6. W-0016 (done): Treat challenge pages as errors, not content
+7. W-0005: Stage 1, archive_org for 1977-05-08
 
 **Next**
-7. W-0006: Spike jerrybase
-8. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
+8. W-0006: Spike jerrybase
+9. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
 
 **Later, not yet broken down**
-9. W-0008, W-0009, W-0010: Spikes for etree, jerrygarcia, deadlists
-10. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
-11. W-0013: Stage 4, scale to May 1977 through GitHub Actions
+10. W-0008, W-0009, W-0010: Spikes for etree, jerrygarcia, deadlists
+11. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
+12. W-0013: Stage 4, scale to May 1977 through GitHub Actions
 
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
@@ -193,6 +194,8 @@ A written spike result in `learnings.md` confirms or corrects the jerrybase hypo
 
 Hypothesis: server-rendered HTML with setlists, personnel, and SHNID to Archive.org pairs. Needed before W-0007.
 
+Exploration (W-0015, slice 1): the home page is server-rendered and links `/events?year=1977` and `/acts/grateful-dead`. robots.txt disallows `/*sources*`, `/*images*` and `/event_sources`, so the SHNID to Archive.org pairs may sit on a disallowed path. The spike must check each path against robots.txt before fetching, and say so if the pairs are out of reach.
+
 ### Notes
 
 Refine to `ready` once W-0005 is underway.
@@ -235,6 +238,8 @@ A written spike result in `learnings.md` confirms or corrects the etree hypothes
 
 Hypothesis: look up by SHNID only, never crawl by date. SHNIDs come from jerrybase (W-0006).
 
+Exploration (W-0015, slice 1) corrected part of this: `db.etree.org` redirects to etreedb.org, whose home page returns a Cloudflare Turnstile verification page to a script. That is a human check. The spike must not try to get around it. It should find out whether any route works without one (a documented API, an export, or the SHNIDs that archive.org items already carry), and if none does, recommend dropping etree. archive.org items already hold SHNIDs in free text (`shnid=4982`) and some identifiers carry the number.
+
 ### Notes
 
 ---
@@ -270,6 +275,8 @@ A written spike result in `learnings.md` identifies the underlying detail endpoi
 ### Context
 
 Hypothesis: the pages load client-side, so scraping the HTML returns nothing useful.
+
+Exploration (W-0015, slice 1) suggests otherwise: the home page is server-rendered with links like `browse.php?year=1975` and `browse.php?date=`. The spike should check whether a date page holds the setlist in the HTML before looking for a hidden endpoint.
 
 ### Notes
 
@@ -361,7 +368,7 @@ Gate: `tests/test_fetch.py` passes with the network disabled.
 
 ## W-0015
 
-status: ready
+status: active
 created: 2026-12-05
 updated: 2026-12-05
 
@@ -377,5 +384,29 @@ Gate: `docs/sources.md` covers all five free sources with evidence (saved header
 
 ### Notes
 
-- Slice 1: a workflow fetches robots.txt and the home page of each source through the fetch client and saves status, headers and body. Slice 2: follow what it finds to a show page for 1977-05-08 and 1970-02-14.
+- Slice 1 done (run 47579681319): all five sources returned 200 for robots.txt and the home page. No rate-limit headers anywhere. Findings are in `docs/sources.md`. etree returned a Turnstile challenge page.
+- Slice 2 next: follow the links found to a show page for 1977-05-08 and 1970-02-14 on jerrybase, jerrygarcia and deadlists, and one archive_org search response, keeping headers.
+- The fetcher cached the etree challenge page as a success. W-0016 fixes that.
 - grateful_stats is out of scope until W-0012.
+
+---
+
+## W-0016
+
+status: done
+created: 2026-12-05
+updated: 2026-12-05
+
+### Outcome
+
+A 2xx response that is a human-verification page is raised as an error by the fetch client and is not cached, so no parser ever reads a challenge page as content. The client does not try to pass the check.
+
+### Context
+
+Found by the W-0015 exploration: etreedb.org returned a Cloudflare Turnstile page with status 200, and the client cached it as a success.
+
+Gate: `tests/test_fetch.py` covers a Turnstile body and a `cf-mitigated: challenge` header.
+
+### Notes
+
+- Detection is by header and by markers in the first 20 KB of an HTML body. Extend the markers when a spike meets another interstitial.

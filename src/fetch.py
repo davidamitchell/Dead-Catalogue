@@ -45,6 +45,23 @@ class RobotsDisallowedError(FetchError):
     """robots.txt does not allow this URL for our user agent."""
 
 
+class ChallengeError(FetchError):
+    """The site answered with a human-verification page. We stop; we do not try to pass it."""
+
+
+def is_challenge(response: httpx.Response) -> bool:
+    """True for a 2xx that is a bot-check page (Cloudflare Turnstile or interstitial)."""
+    if response.headers.get("cf-mitigated", "").lower() == "challenge":
+        return True
+    if "html" not in response.headers.get("content-type", "").lower():
+        return False
+    head = response.text[:20000].lower()
+    return any(
+        marker in head
+        for marker in ("cf-turnstile", "challenges.cloudflare.com", "just a moment...")
+    )
+
+
 @dataclass(frozen=True)
 class Page:
     url: str
@@ -187,6 +204,8 @@ class Fetcher:
                     raise RobotsDisallowedError(url)
                 continue
             if 200 <= response.status_code < 300:
+                if is_challenge(response):
+                    raise ChallengeError(f"{url} returned a verification challenge, not content")
                 return Page(
                     url,
                     response.status_code,
