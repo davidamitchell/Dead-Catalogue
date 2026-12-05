@@ -13,7 +13,7 @@ Collects historical Grateful Dead live performance data from several public sour
 
 ## How to run
 
-No collection code exists yet. The repo is set up and planned; see the backlog.
+No collection code exists yet. The foundation (SQLite schema, loader, CSV and JSON export) runs on dummy data only; real sources come next (see the backlog).
 
 Clone with the skills submodule, then use the Makefile (Python 3.12):
 
@@ -22,6 +22,14 @@ git clone --recurse-submodules https://github.com/davidamitchell/Dead-Catalogue.
 make dev-install
 make check   # ruff lint and format check
 make test    # pytest
+make demo    # load dummy data twice, confirm identical rows and exports, write build/
+```
+
+Load and export by hand:
+
+```bash
+python -m src.main load tests/fixtures/dummy.json --db data/catalogue.db
+python -m src.main export --db data/catalogue.db --out data/export
 ```
 
 The devcontainer sets up the same environment.

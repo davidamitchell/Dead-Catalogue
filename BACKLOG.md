@@ -39,7 +39,7 @@
 
 **Design risks, to resolve in the items that own them**
 - The event key must not include the venue, because sources disagree on venue. Decided: date plus show number (ADR-0004).
-- Loading with `INSERT OR IGNORE` makes the first source silently win. The load rule is decided in W-0002, which W-0007 depends on.
+- Loading with `INSERT OR IGNORE` makes the first source silently win. Decided in W-0002: facts are append-only and conflicts are derived (ADR-0009).
 
 ---
 
@@ -89,7 +89,7 @@ Closed in the planning PR that added W-0002 through W-0013 and ADR-0001.
 
 ## W-0002
 
-status: ready
+status: active
 created: 2026-12-05
 updated: 2026-12-05
 
@@ -107,9 +107,10 @@ Gate: two runs on dummy data give identical rows and identical exports, and the 
 
 ### Notes
 
-- Event key is decided (ADR-0004): date plus show number, never the venue. Build the schema on it.
-- This item owns the load rule. It must satisfy the no-overwrite rule (ADR-0005) and give the same result whichever order sources load. W-0007 depends on this item and does not decide it again.
-- Choose one HTTP client. `httpx` is in `pyproject.toml`; `requests` was the original plan. Drop any dependency nobody uses, including the runtime dependencies carried over from the scaffold.
+- Done and verified locally: schema, loader, export, `check` command (`make demo`), 16 tests, dummy fixture, load rule (ADR-0009), HTTP client (ADR-0008), `PyYAML` dropped.
+- Remaining: run `.github/workflows/stage0.yml` from the Actions tab and confirm it passes and uploads `stage0-exports`. `workflow_dispatch` workflows can only be started once the file is on `main`, so this waits for PR #4 to merge. Close this item after that run.
+- `httpx` is kept for W-0004 and W-0005. It is declared but not yet used.
+- Event key is decided (ADR-0004): date plus show number, never the venue.
 - Storage is SQLite with CSV and JSON export (ADR-0002).
 
 ---

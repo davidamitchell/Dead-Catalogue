@@ -1,4 +1,4 @@
-.PHONY: install dev-install test test-cov lint format typecheck check clean skills
+.PHONY: install dev-install test test-cov lint format typecheck check demo clean skills
 
 install:
 	pip install .
@@ -23,6 +23,9 @@ typecheck:
 
 check:
 	ruff check . && ruff format --check .
+
+demo:
+	python -m src.main check tests/fixtures/dummy.json --out build
 
 skills:
 	git submodule update --init --remote .github/skills

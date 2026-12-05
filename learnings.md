@@ -21,3 +21,10 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 - Config copied from a sibling repo needs a named need in this repo. The MCP set had none, so it was removed.
 - A decision needs one owning item. The load rule was noted in two items and owned by neither; it now lives in W-0002 only, and W-0007 depends on it.
 - The backlog format cannot express dependencies. Hold an item with unmet dependencies at `needing_refinement` and name the blockers in its notes, so `ready` always means startable.
+
+## 2026-12-05 — Stage 0
+
+- `INSERT OR IGNORE` is safe once the primary key includes the value and the source. It then skips only exact duplicates, and a differing value always inserts. The earlier worry applied to keys of event and field alone.
+- Deriving conflicts from the facts table after each load is simpler and order-independent compared with writing them during load.
+- A `workflow_dispatch` workflow cannot be run until its file is on the default branch, so manual-run gates can only close after merge.
+- The cloud environment used for this work has no outbound network, so source spikes that need live requests cannot run there.

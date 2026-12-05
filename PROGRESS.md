@@ -39,3 +39,13 @@ Backlog edits only.
 - W-0002 now owns the load rule, with an acceptance line and an ADR due when it closes. W-0007 depends on W-0002 and no longer carries its own copy of the decision.
 - W-0003 is blocked until PR #4 merges. #4 supersedes #1 and #2, which were closed, so the workflows reach `main` only through #4.
 - Priority Stack and the design-risk note updated to match.
+
+## 2026-12-05 — W-0002 Stage 0 foundation
+
+Built the foundation on dummy data only. Sources, events, facts, recordings, and conflicts tables in SQLite; a validating loader; deterministic CSV and JSON export; `python -m src.main load|export|check`; `make demo`; a manual `stage0` workflow; 16 tests; `tests/fixtures/dummy.json`.
+
+- Load rule decided and recorded as ADR-0009: facts are append-only, keyed by event, field, source, value, and source reference, and conflicts are rebuilt from facts after each load. This keeps `INSERT OR IGNORE` safe and makes the result independent of load order.
+- HTTP client decided as `httpx` (ADR-0008). `PyYAML` and `types-PyYAML` dropped as unused.
+- Local checks pass: `make check`, `make test`, `make typecheck`, `make demo`.
+- Not done: the `stage0` workflow has not been run on GitHub. A `workflow_dispatch` workflow can only be started once the file is on `main`, so W-0002 stays `active` until PR #4 merges and the run passes.
+- W-0004 (archive_org spike) not started. This environment has no network access, so the live API cannot be reached here.
