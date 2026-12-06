@@ -74,10 +74,9 @@ Order follows the build order. Each stage has a gate, and the order may change a
 
 **Now** (hardening and decisions before more sources)
 1. W-0002, W-0004, W-0014, W-0016, W-0015, W-0017, W-0018, W-0019, W-0025, W-0006, W-0010 (all done): foundation, archive_org spike, fetch client, challenge detection, instructions aligned with the skills, fetch client at the etiquette checklist, storage ADR-0011, `docs/quality.md`
-2. W-0003: Verify the unverified scaffolding (`sync-skills`, devcontainer)
 
 **Next** (build order stages 1 and 2)
-3. W-0005: Stage 1, archive_org for 1977-05-08
+2. W-0005: Stage 1, archive_org for 1977-05-08
 4. W-0020: Schema v2 (setlist performances, act, run table, unattached records)
 5. W-0031: Show matching (records to events, two-show dates, unattached records)
 6. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
@@ -150,7 +149,7 @@ Gate: two runs on dummy data give identical rows and identical exports, and the 
 
 ## W-0003
 
-status: ready
+status: done
 created: 2026-12-05
 updated: 2026-12-05
 
@@ -163,6 +162,8 @@ Each of these has been run and its result recorded in `PROGRESS.md`: the `ci`, `
 The tooling and workflows were validated locally with lint, format, tests, and mypy only. The workflows and the devcontainer have never been run. No MCP servers are configured (ADR-0007), so there is nothing to verify there.
 
 ### Notes
+
+- Done 2026-12-06: `sync-skills` (run 47591826879, no bump needed, no PR opened) and the new `devcontainer` workflow (run 47591824609, builds the image, prints Python version, runs `make check` and `make test` inside it) both succeeded by manual dispatch.
 
 - PR #4 is merged. Verified on main on 2026-12-05: `ci`, `copilot-setup-steps` (on push) and `stage0` (manual run, uploads `stage0-exports`). Still unrun: `sync-skills` and the devcontainer build. Confirm in the `ci` log that it runs on Python 3.12 (ADR-0001).
 ---

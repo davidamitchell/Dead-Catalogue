@@ -94,3 +94,7 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 
 - Ran `explore-sources` twice with show-list and show-page seeds. Saved trimmed fixtures in `tests/fixtures/jerrybase/`, `jerrygarcia/` and `deadlists/`. `docs/sources.md` now has per-source strengths, access rules, song-name variants and show numbering.
 - W-0015, W-0006 and W-0010 done; W-0009 is ready (1970-02-14 labelling on jerrygarcia still to check). Priority stack renumbered.
+
+## 2026-12-06: W-0003 done
+
+- Added `.github/workflows/devcontainer.yml`. Manual runs of it and `sync-skills` both passed. PR-triggered runs from the bot need approval, so dispatch with `gh workflow run <file> --ref <branch>`.
