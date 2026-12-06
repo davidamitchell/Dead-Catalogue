@@ -83,7 +83,7 @@ Order follows the build order. Each stage has a gate, and the order may change a
 6. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
 
 **Later, not yet broken down** (revise when the items above close)
-7. W-0008, W-0009, W-0010: Spikes for etree, jerrygarcia, deadlists
+7. W-0008, W-0009: Spikes for etree and jerrygarcia
 8. W-0032: Song identity (aliases, normalisation, unresolved list)
 9. W-0021: Source precedence per field
 10. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
