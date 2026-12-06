@@ -159,3 +159,22 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - Agreement between lineages only confirms a setlist if the lineages are independent. Test it: a pair that is identical on 96% of shared shows (JerryBase and Deadlists) against 60 to 80% for all others is a copy. deadbot's canonical CSVs are a gdshowsdb copy (`source_key` column).
 - A lineage with no segue markers (deadlyarchive) or few (setlist.fm) lets segue-linked pairs through as affinity when run alone, so single-lineage validation of those two is not comparable with the others.
 - Pin `PYTHONHASHSEED` before any run that uses sets; unpinned runs differ in list order only, but not bit for bit.
+
+## 2026-12-06 — GitHub data source audit
+
+- Most public Dead datasets descend from a few roots (deadlists.com, jerrybase, setlist.fm, CMU archive, GratefulStats). Agreement between copies is not independent evidence.
+- A consensus spine (shows present in at least 4 of 9 datasets) is a usable proxy for truth; 1975 correctly shows only 4 shows.
+- Several repos document columns that are empty (maximinus BPM, gdql rating). Check non-null rates before trusting a schema.
+- `matthewepler/deadlists` carries personal e-mail addresses; never ingest the caretaker field.
+- `gh search` hits rate limits quickly; space queries out.
+
+## 2026-12-06 — Wider sweep
+
+- Keyword search for "grateful dead" misses most data repos; `gh search code` on song-title strings and source names (jerrybase, deadlists, headyversion) finds far more. Topic and name variants add the rest.
+- Three more upstream sources exist: gratefulsets.net, jerrygarcia.com, deadiverse.com. A jerrybase SQLite dump (including Garcia side projects and cancelled/placeholder flags) is public.
+- Cancelled and placeholder events appear in jerrybase and deadiverse data; keep a status field.
+- Recent agent-built Dead repos tend to carry per-row source ids (deadbot) but still keep a single winning value; none models disagreement.
+
+## 2026-12-06 — Concurrent backlog IDs
+
+- Parallel branches can assign the same backlog ID to different work. Preserve both items and assign the incoming item the next unused ID when merging.

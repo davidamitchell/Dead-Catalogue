@@ -73,7 +73,7 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0034, W-0035.
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0034, W-0035, W-0041.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
@@ -1063,3 +1063,25 @@ A decision on which third-party datasets in `Claude-investigation/data/` become 
 `Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos and `data/` holds 35 pinned copies. `Claude-investigation/reports/PHASE2_REPORT.md` shows setlist.fm is the only new lineage that looks independent; JerryBase is a 96% copy of Deadlists and deadbot is a gdshowsdb copy. Not yet broken down. (Added on main as W-0014; renumbered because that ID was already used.)
 
 ### Notes
+
+---
+
+## W-0041
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+`github-datasources/` holds an audit of public GitHub repos with Grateful Dead and related-band setlist data: a CSV index, a readable index with completeness and authorship findings, and an analysis-ideas document.
+
+### Context
+
+Requested outside the build order. Documentation only; nothing is ingested. Discovery was rate-limited, so the index is broad, not exhaustive.
+
+### Notes
+
+Originally W-0014 on the audit branch; renumbered during the merge because main already used that ID.
+
+Follow-up candidates, not scheduled: fork the repos listed in REPO_INDEX §7, and check W-0007 source choices against the lineage map. A second wider sweep added 30 repos and three new upstream sources.

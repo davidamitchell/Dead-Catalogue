@@ -172,3 +172,15 @@ One-off analysis in `Claude-investigation/`, kept apart from the Phase 1 pipelin
 - Added SF (setlist.fm), JB (JerryBase) and DA (deadlyarchive) to `Claude-investigation`, rebuilt, and reran primary, sensitivity and validation with the hash seed pinned. Change C8 is logged.
 - JB is a 96% copy of DL and does not confirm it. 1970s affinity (11 survivors in Phase 1) drops to 0; most played songs are unchanged.
 - Added `code/profile_gaps.py` (coverage gaps per repo) and `code/compare_phases.py`. Index now has a coverage column. Backlog item W-0014 added. No PR opened.
+
+## 2026-12-06 — W-0014 GitHub data sources audit
+
+Added `github-datasources/` (`README.md`, `repos.csv`, `REPO_INDEX.md`, `ANALYSIS_IDEAS.md`). It indexes 47 repos across all of GitHub: data location, format, sources, dimensions, gaps, commit count, first and last commit, and an LLM-authorship assessment. Completeness is measured against a consensus spine of 2,120 shows. No code or data pipeline changed.
+
+## 2026-12-06 — W-0014 follow-up: wider GitHub sweep
+
+Widened discovery (topics, name variants, code search; about 450 candidates screened) and added 30 repos: 76 rows in `repos.csv`. Notable finds: deadbot (canonical CSVs with per-row source ids), grateful-dead-touring-map (cleaned and geocoded), a full jerrybase SQLite mirror (jvmjr), and three new sources (gratefulsets.net, jerrygarcia.com, deadiverse.com). Sweep 2 spine figures are against a recomputed date-level consensus, noted in the README.
+
+## 2026-12-06 — Merge main into GitHub data sources audit
+
+Preserved both branches' backlog items and journal entries. The audit item was renumbered from W-0014 to W-0041 because main had already assigned W-0014.
