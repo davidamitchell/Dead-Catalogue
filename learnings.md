@@ -89,3 +89,7 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 ## 2026-12-06: archive.org adapter
 
 - archive.org gives a date but no show number, so the adapter takes `show_number` from the caller; two-show dates need W-0031 first. Venue is spelled several ways across recordings, so venue stays a per-source fact and never part of the key.
+
+## 2026-12-06: schema v2
+
+- SQLite cannot `ALTER TABLE ADD COLUMN` with a foreign key and a non-null default on a populated table, so `events.act_id` has no foreign key. Reusing a loop variable named `key` in `load_dataset` caused a mypy type clash; keep event keys and field names in separate variables.

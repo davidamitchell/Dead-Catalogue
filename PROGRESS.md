@@ -102,3 +102,8 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 ## 2026-12-06: W-0005 done
 
 - Added `src/sources/archive_org.py` and tests on the 23 saved 1977-05-08 recordings: one event, 23 recordings, facts with source references, identical rows and exports on a second load. 56 tests pass.
+
+## 2026-12-06: review fixes and W-0020 done
+
+- Review of PR 5 by a sub-agent: fixed a merged bullet and a stale cache note in BACKLOG.md, a wrong decision number in ADR-0011, and W-0007 dependencies (now W-0020 and W-0031).
+- Schema v2 (ADR-0012): setlist versions and performances, songs and aliases, acts and `events.act_id`, runs, unattached records, `user_version` migration. 63 tests pass.

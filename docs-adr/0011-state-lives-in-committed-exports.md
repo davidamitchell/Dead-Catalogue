@@ -60,7 +60,7 @@ Size estimate: about 2,300 shows, with setlists from up to four sources and a ha
 ### GitHub release asset as the store
 
 - **ALT-005**: **Description**: Publish the database as a release asset and fetch it next run.
-- **ALT-006**: **Rejection Reason**: It works, but changes are not reviewable and recovery needs manual asset handling. Kept only as the optional snapshot in decision 6.
+- **ALT-006**: **Rejection Reason**: It works, but changes are not reviewable and recovery needs manual asset handling. Kept only as the optional snapshot in decision 8.
 
 ## Implementation Notes
 

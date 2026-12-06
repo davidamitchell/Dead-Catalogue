@@ -19,7 +19,8 @@
 - Be polite to sites: cache responses, throttle (default 1.5 seconds between requests), and respect robots.txt. Tests run offline on saved fixtures.
 - Read status and headers, not just the body. Follow the `remote-client-etiquette` skill for every outbound call: server signals first, bounded backoff as the fallback (ADR-0010). The skill is the source of the rules; do not restate them here.
 - Where sources disagree, a precedence table says which source wins per field. Precedence picks the value shown in the resolved view. It never deletes the losing value or the conflict (ADR-0005, W-0021).
-- Sources describe different things. archive_org and etree describe recordings (many per show, with uploader-typed metadata); others describe shows, setlists, or personnel. Recordings attach to an event and do not define it. What each source is good at is recorded in `docs/sources.md`.- Secrets come from environment secrets only.
+- Sources describe different things. archive_org and etree describe recordings (many per show, with uploader-typed metadata); others describe shows, setlists, or personnel. Recordings attach to an event and do not define it. What each source is good at is recorded in `docs/sources.md`.
+- Secrets come from environment secrets only.
 
 **Phase 1 is done when all of these are true** (set 2026-12-06; each has backlog items, see the stack; revise this list when findings change it):
 1. Load pipelines for each retained source are built and tested offline.
@@ -73,25 +74,24 @@
 Order follows the build order. Each stage has a gate, and the order may change as we learn. Only the next two stages are broken down. Revise this file after each item closes.
 
 **Now** (hardening and decisions before more sources)
-1. W-0002 to W-0006, W-0010, W-0014 to W-0019, W-0025 (all done): foundation, archive_org spike, fetch client, challenge detection, instructions aligned with the skills, fetch client at the etiquette checklist, storage ADR-0011, `docs/quality.md`
+1. W-0002 to W-0006, W-0020, W-0010, W-0014 to W-0019, W-0025 (all done): foundation, archive_org spike, fetch client, challenge detection, instructions aligned with the skills, fetch client at the etiquette checklist, storage ADR-0011, `docs/quality.md`
 
 **Next** (build order stages 1 and 2)
-2. W-0020: Schema v2 (setlist performances, act, run table, unattached records)
-3. W-0031: Show matching (records to events, two-show dates, unattached records)
-4. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
+2. W-0031: Show matching (records to events, two-show dates, unattached records)
+3. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
 
 **Later, not yet broken down** (revise when the items above close)
-5. W-0008, W-0009: Spikes for etree and jerrygarcia
-6. W-0032: Song identity (aliases, normalisation, unresolved list)
-7. W-0021: Source precedence per field
-8. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
-9. W-0022, W-0023, W-0033: Incremental load (gaps and changes), run logging, resumable batches
-10. W-0013: Stage 4, May 1977 through GitHub Actions
-11. W-0027, W-0026: Verification queries on fixtures, then performance tests and tuning
-12. W-0024: Weekly schedule
-13. W-0028: Full historical load, then W-0027 gate 2 (queries on the loaded database)
-14. W-0029: Dead & Company extension plan
-15. W-0030: Phase 1 completion review against the eleven conditions
+4. W-0008, W-0009: Spikes for etree and jerrygarcia
+5. W-0032: Song identity (aliases, normalisation, unresolved list)
+6. W-0021: Source precedence per field
+7. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
+8. W-0022, W-0023, W-0033: Incremental load (gaps and changes), run logging, resumable batches
+9. W-0013: Stage 4, May 1977 through GitHub Actions
+10. W-0027, W-0026: Verification queries on fixtures, then performance tests and tuning
+11. W-0024: Weekly schedule
+12. W-0028: Full historical load, then W-0027 gate 2 (queries on the loaded database)
+13. W-0029: Dead & Company extension plan
+14. W-0030: Phase 1 completion review against the eleven conditions
 
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
@@ -247,7 +247,7 @@ jerrybase data for 1977-05-08 and 1970-02-14 is loaded. Where jerrybase and arch
 
 ### Context
 
-Stage 2 of the build order. Depends on W-0002 (load rule), W-0005, and W-0006.
+Stage 2 of the build order. Depends on W-0002 (load rule), W-0005, W-0006, W-0020 (schema v2) and W-0031 (show matching).
 
 Gate: differences land in the conflicts table with nothing overwritten, and 1970-02-14 gives two separate events.
 
@@ -398,8 +398,7 @@ Gate: `tests/test_fetch.py` passes with the network disabled.
 ### Notes
 
 - Built in `src/fetch.py` on `httpx` (ADR-0008). Time and sleep are injected so tests run instantly.
-- Not yet run against a live site. The W-0015 exploration run is the first check; record the headers each source sends in `docs/sources.md`.
-- Cached responses never expire. Add a refresh option when a source needs one.
+- Exercised live by the W-0015 exploration runs; headers per source are in `docs/sources.md`. Cache expiry and revalidation were added under W-0018 (ADR-0010).
 
 ---
 
@@ -536,7 +535,7 @@ Failure gates: who approves and merges the PR that publishes state, what happens
 
 ## W-0020
 
-status: needing_refinement
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -551,6 +550,8 @@ Stage 0 stores everything as generic facts. A most-played or affinity query over
 Depends on W-0006 (jerrybase setlist structure) and W-0015 slice 2 (real setlist pages), and informs W-0007. Song identity is split out to W-0032 and show matching to W-0031.
 
 ### Notes
+
+- Done 2026-12-06 (ADR-0012). Schema v2 in `src/db.py`: `acts`, `songs`, `song_aliases`, `setlist_versions`, `performances`, `runs`, `unattached`, and `events.act_id`. Migration by `PRAGMA user_version`, tested on a v1 database with rows kept. Setlist versions are identified by content hash, so A, B, A is two versions. `act_id` has no foreign key (SQLite limit); checking it against `acts` moves to W-0021 and W-0029. Song resolution (`song_id`) is W-0032, and attaching records to events is W-0031. Dataset keys added: `acts`, `songs`, `setlists`, `runs`, `unattached`.
 
 - Acts are rows loaded from YAML config, not constants in code (see W-0029).
 - Decide whether performances are facts in the existing append-only model or a typed table fed by facts. Record it as an ADR. Setlists from different sources are competing ordered lists: store each source's setlist as its own version with its own identity, so resolution (W-0021) never mixes entries from two versions.
