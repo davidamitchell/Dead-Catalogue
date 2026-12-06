@@ -18,3 +18,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0012](0012-typed-setlist-tables-from-source-versions.md) | Setlists are typed tables holding one version per source | Accepted |
 | [0013](0013-beautifulsoup-for-html-parsing.md) | BeautifulSoup for HTML parsing | Accepted |
 | [0014](0014-yaml-configuration-for-acts.md) | YAML configuration for acts, with PyYAML | Accepted |
+| [0015](0015-fetch-side-dedupe-by-stored-data.md) | Fetch-side dedupe decided from stored data, with a rolling recheck | Accepted |
