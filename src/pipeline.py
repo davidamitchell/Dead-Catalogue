@@ -12,7 +12,7 @@ from typing import Any
 from src.config import Config
 from src.fetch import Fetcher
 from src.matching import build_assigner
-from src.sources import archive_org, jerrybase
+from src.sources import archive_org, deadlists, jerrybase
 
 MATCHER_ID = "catalogue"
 
@@ -48,6 +48,14 @@ def build_month(
         if reason.startswith("date")
     ]
     _merge(data, {"unattached": undated})
+    names = {a.act_id: a.name for a in config.acts}
+    wanted = [
+        (e["show_date"], e["show_number"], names.get(e.get("act_id", ""), ""))
+        for e in data["events"]
+    ]
+    part, not_added = deadlists.collect(fetcher, year, wanted)
+    _merge(data, part)
+    skipped += [(date, f"deadlists: {reason}") for date, reason in not_added]
     return data, skipped
 
 

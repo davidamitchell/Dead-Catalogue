@@ -97,6 +97,8 @@ def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path
         url = request.url
         if url.path == "/robots.txt":
             return httpx.Response(404)
+        if url.host == "www.deadlists.com":
+            return httpx.Response(200, text="<html></html>")
         if url.host == "jerrybase.com" and url.path == "/events":
             return httpx.Response(200, text=year_html)
         if url.host == "jerrybase.com":
@@ -116,7 +118,8 @@ def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path
     )
     fetcher = Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
     data, skipped = build_month(fetcher, cfg.load(), 1970, 2)
-    assert skipped == [("19700215-01", "category Canceled")]
+    assert skipped[0] == ("19700215-01", "category Canceled")
+    assert all(reason.startswith("deadlists:") for _, reason in skipped[1:])
     assert {(e["show_number"], e["act_id"]) for e in data["events"]} == {
         (1, "grateful_dead"),
         (2, "grateful_dead"),
