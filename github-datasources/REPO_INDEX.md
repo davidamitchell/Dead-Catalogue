@@ -59,11 +59,40 @@ Advertised vs actual: maximinus README promises BPM and measured time, but both 
 - `deadlists.com` → matthewepler/deadlists (raw scrape, 2015) and gdshowsdb (parser) → docxology, dead-db, alexscott812, maximinus (merged).
 - `jerrybase.com` → luke-galt, goudarooni (JGB), lilbud, maximinus (partial).
 - GratefulStats API → Conair94, bobvinyl. This is the paid source deferred in this repo as W-0012.
+- `gratefulsets.net` → LunarDrift/gddb. `jerrygarcia.com` → ds17f/dead-metadata → deadly-monorepo, dead. `deadiverse.com` → circlecube/grateful-dead-iverse. jerrybase DB mirror → jvmjr, jasonumd.
+- gdshowsdb descendants: deadbot, grateful-dead-touring-map, dead-setlist-flow, dead-tracker, docxology, dead-db.
 - `setlist.fm` → darkstar → deadrank, alabama_gitaway (copy); steal-your-stats; adart1002.
 - `cs.cmu.edu` (Mark Leone archive) → WalrusQuant, jerryPycia → cdhaskett; bmeulebroeck.
 - `setlists.net` → Classifier, McLain.
 - Identical history: strangehoney/grateful-database-project = jrdonovan/grateful-dead-api.
 - Book-derived and independent: jasonumd (DeadBase XI OCR), koryhurst (DeadBase-format text). Copyright caution.
+
+## 2b. Sweep 2: additional corpora
+
+Found by widening the search (topics, name variants, code search). Full fields are in `repos.csv` (A23–A33, B15–B30, C12–C14).
+
+| ID | Repo | Data location | Format | Shows | Song rows | Why it matters | AI-written? |
+|---|---|---|---|---|---|---|---|
+| A23 | markdavenport328/deadbot | `data/canonical/*.csv` (26 files) | CSV → SQLite | 2,358 | 39,649 | **Closest to this project's design**: every row has `source_key` + `source_record_id`, hand fixes are logged in `CORRECTIONS.md` with evidence, plus personnel (26k show-performer rows), equipment, 18k recordings, 347 official releases. Single winning source (gdshowsdb); conflicts not modelled yet | Confirmed (hundreds of Claude trailers) |
+| A24 | grateful-dead-touring-map | `data/shows-clean.csv`, `setlist-entries.csv`, `venues.csv`, `cleaning-log.csv`, `build/decision-log.md` | CSV | 2,357 | 39,774 | Cleaned gdshowsdb with 100% geocoding (confidence + method + source URL), per-show keyboardist, archive.org cross-check, 74 logged edits, 32-show setlist spot check. Best published example of auditable cleaning | Possible |
+| A25 | LunarDrift/gddb | `data/data.json` | JSON (+ Postgres) | 2,309 | n/a | **New source: Grateful Sets (gratefulsets.net)**, with song footnotes (debuts etc.) | Unclear |
+| A26 | agtilden/grateful-dead-db | `seed.sql` (26 MB) | raw SQL | 2,288 | 148k (track-level) | archive.org-centred: 7,199 recordings with stream rows, GDAO cover art | Confirmed |
+| A27 | jvmjr/GratefulDeadAutoTagger | `JerryBase.db` | SQLite | 3,232 GD events (116 acts, 5,652 events) | 40,239 GD / 55,189 all | **Full jerrybase mirror including Garcia side projects**, with `certainty`, `canceled`, `placeholder`, `public` flags, segue, soundcheck/acoustic flags | Likely |
+| A28 | ds17f/dead-metadata | `data.zip` | JSON | 2,313 | 38,887 | **New source: jerrygarcia.com** (lineup, supporting acts, ticket images, photos) plus 17.8k archive.org recordings with ratings | Confirmed |
+| A29 | circlecube/grateful-dead-iverse | `data/shows/YYYY/MM/*.md` | Markdown + YAML | 2,487 | 33,199 (95% with duration) | **New source: deadiverse.com**; per-song durations; carries a `cancelled` flag (31 shows after 1995-07-09 are cancelled dates) | Likely |
+| A30 | jeffscottbrown/gratefuldeadshows | `data/gd/shows/YYYY/*.json`, `data/dac/shows/` | JSON | 1,807 GD dates with songs; 290 Dead & Company (2015–2025) | 35,425 | Longest Dead & Company coverage found (to 2025) | Unclear |
+| A31 | noahgorstein/truckin-through-time | `database.db` | SQLite | 1,604 (1972–95) | 31,546 | CMU data normalised into a relational schema; **uses a local LLM in extraction** | Unlikely |
+| A32 | jgrosch510/GDeadSetLists | `Data/GD-Shows.sqlite` | SQLite + JSON | 2,610 | text | Unparsed set text; shows comments such as openers | Unlikely |
+| A33 | ambimorph/deadsets | `shows/M-D-YY.txt` | text | 1,604 (1972–95) | n/a | CMU scrape, 2015 | Unlikely |
+
+New sources not seen in sweep 1: **gratefulsets.net**, **jerrygarcia.com**, **deadiverse.com**. Related-band finds: Furthur setlists (krueger-matt/dead-tracker, SQL), Dead & Company to 2025 (jeffscottbrown), Widespread Panic predictions (neilgolson), JRAD URLs only (Ushkow).
+
+Dead-adjacent additions (B15–B30): the `ds17f` family (deadly-monorepo, dead, annotatedDead; all agent-built), fifteen-songs-dataset (2,617 audio versions of 15 songs with tuning ratios, a rare MIR research set), Grateful-Network (songwriter network, CC0), staylor/dead-scripts and annotatedDead (lyrics, copyright caution), setbreak (Rust jam-band audio feature DB), jerry-in-a-box (chord progressions), YADD (studio albums), dead-setlist-flow and timemachine (derivatives), plus several agent-built apps.
+
+Findings from this sweep:
+- Authorship: agent-built Dead repos are now the majority of recent activity (deadbot, deadly-monorepo, dead-metadata, iverse, setbreak, ship-of-fools, DeadSet, grateful-dead-db). The more agents are involved, the more likely a repo documents provenance (deadbot, touring-map), but also the more likely the README promises more than the data holds.
+- Lineage: deadbot, touring-map, dead-setlist-flow, dead-tracker and docxology all start from gdshowsdb, so agreement among them is not independent.
+- jerrybase gap: the `JerryBase.db` mirror shows that a ready SQLite dump of jerrybase exists on GitHub (events, sets, songs, venues, certainty flags), more complete than the CSV exports in sweep 1.
 
 ## 3. Dead-adjacent (tier B)
 
@@ -86,7 +115,7 @@ Method in README. Confidence: **Confirmed** = trailers or author names in git hi
 
 | Verdict | Repos | Evidence |
 |---|---|---|
-| Confirmed AI-written | gdql (≥88/101), steal-your-stats (≥164/269), grrbear/dead-db (≥27/35), DeadRecs (11/25 authored by "Claude"), postmillennium/1977 (24/28), Deadhead-Concierge (≥14), phish-predict (13/13), dedhed (38 "SUBCULT Agent" + 25 Claude), moberlin8 (bot persona, cron) | Co-authored-by trailers, bot author names |
+| Confirmed AI-written | gdql (≥88/101), steal-your-stats (≥164/269), grrbear/dead-db (≥27/35), DeadRecs (11/25 authored by "Claude"), postmillennium/1977 (24/28), Deadhead-Concierge (≥14), phish-predict (13/13), dedhed (38 "SUBCULT Agent" + 25 Claude), moberlin8 (bot persona, cron); sweep 2: deadbot (367 commits, hundreds of Claude trailers), ds17f/deadly-monorepo and ds17f/dead, ds17f/dead-metadata, agtilden/grateful-dead-db, ship-of-fools, DeadSet, setbreak, joedef wiki | Co-authored-by trailers, bot author names |
 | Confirmed AI-assisted | RelistenApi (≥90 recent Claude Opus 5.5 trailers), gdshowsdb (17 minor maintenance commits) | trailers |
 | Likely | Conair94, docxology, WalrusQuant, luke-galt (disclosed Claude cleaning), bobvinyl | AGENTS/CLAUDE/GEMINI.md, formulaic docs |
 | Unclear / Possible | adart1002, cdhaskett, JPretz, goudarooni, GonGitNow | no markers; short or generic history |
@@ -105,7 +134,7 @@ Implication: for the AI-written repos, check data quality independently. For exa
 
 gdshowsdb, dead-db, gdql, grateful-dead-exploratory-analysis, Grateful-Dead-Setlist-Dynamics, GratefulDeadProject, GratefulDead (mwshumway), grateful-database-project, Grateful-Dead-Setlist-Classifier, Grateful-Dead-Datamining.
 
-**Worth forking next** (not already forked, unique content): alxndr/almost-dead-net, matthewepler/deadlists, maximinus/GratefulDeadDatabase, ednunezg/deadlyarchive-data, docxology/grateful_data, nathanhbsimmons/steal-your-stats, jwenerd/phish_setlists, goudarooni/jerrygarciaband-setlistdata.
+**Worth forking next** (not already forked, unique content): markdavenport328/deadbot, grateful-dead-touring-map, jvmjr/GratefulDeadAutoTagger (jerrybase DB), ds17f/dead-metadata (jerrygarcia.com), circlecube/grateful-dead-iverse, LunarDrift/gddb, alxndr/almost-dead-net, matthewepler/deadlists, maximinus/GratefulDeadDatabase, ednunezg/deadlyarchive-data, docxology/grateful_data, nathanhbsimmons/steal-your-stats, jwenerd/phish_setlists, goudarooni/jerrygarciaband-setlistdata.
 
 ## 8. Excluded
 

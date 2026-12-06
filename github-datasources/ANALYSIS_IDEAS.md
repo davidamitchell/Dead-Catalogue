@@ -25,6 +25,15 @@ Phase 1 of Dead-Catalogue is storage only. Everything below is context for a lat
 | Category-theory interpretation + claim ledger | docxology | Performances as morphisms, every claim linked to evidence | Strong provenance idea; heavy theory |
 | Fan-recording corpus mining | moberlin8 | IA reviews, GDAO tree and podcast transcripts embedded into a FAISS index | 234 shows only |
 | Lyric NLP | GonGitNow | Lyric features per song | No data committed |
+| Model-composed pages over a verified catalog | deadbot | LLM plans a page; server validates every entity against the DB before rendering; evals folder | Editorial-layer idea; all facts traceable to rows |
+| Data-cleanup case study with decision log | grateful-dead-touring-map | Geocode confidence tiers, 74 logged edits, 32-show spot check against recordings, travel-distance estimate (~850k miles) | Best auditability seen |
+| Setlist flow visualisations | dead-setlist-flow | Bow-tie, position Sankey, icicle and merged graph of every setlist | Derived from gdshowsdb |
+| Song-structure and tuning research | fifteen-songs-dataset | 2,617 soundboard versions of 15 songs aligned and retuned from audio | Audio MIR, not setlists |
+| Songwriter network | Grateful-Network | 26 writers x 183 originals as an igraph network | CC0 data |
+| Jam-quality scoring from audio | setbreak | 180+ spectral features per track, jam scores, segue chains | Needs your own tapes |
+| Chord-progression song identification | jerry-in-a-box | Matches played chords to a Garcia/Dead progression DB | Songs only |
+| Recording ratings and best-tape choice | dead-metadata | Per-show average rating, best recording, SBD/AUD source types across 17.8k recordings | jerrygarcia.com + archive.org |
+| Setlist prediction for other bands | panic-setlist-predictor, concert-setlist-oracle | Walk-forward backtests of next-show prediction | Widespread Panic and generic |
 
 ## 2. Ideas this audit suggests for later phases
 
@@ -40,9 +49,13 @@ Each is feasible from data that Phase 1 will already hold, so none needs a new s
 8. **Cross-band comparison.** Reuse the same schema for JGB, Dead & Co, JRAD and Phish to compare repertoire overlap and jam-band set structure.
 9. **Recording-quality join.** archive.org source types (SBD/AUD) against ratings (Headyversion) to ask which show features predict highly rated recordings.
 10. **Lineage-aware deduplication.** Many repos are copies (see REPO_INDEX §2). Any later benchmark should dedupe by lineage, otherwise it counts one source several times.
+11. **Cancelled / placeholder audit.** jerrybase mirrors and deadiverse list cancelled dates; comparing them to the setlist sources shows which "shows" never happened.
+12. **Show-level recording quality as a fact.** dead-metadata and deadbot both attach recordings and ratings per show; storing them as facts with a source fits the existing recordings table.
 
 ## 3. Pitfalls other repos show
 
+- Cancelled and placeholder events mixed with real shows (jerrybase DB, deadiverse). Keep a status field and filter at export.
+- Per-row provenance with a single winning source (deadbot) does not capture disagreement; this project's conflicts table does.
 - Documented columns that are empty (maximinus BPM, gdql rating). Test non-null rates in CI.
 - Date formats mixed within one file (deadrank). Normalise to ISO at load.
 - Venue, city and state in a single string (luke-galt, goudarooni). Keep the raw string and parse separately.

@@ -348,4 +348,4 @@ Requested outside the build order. Documentation only; nothing is ingested. Disc
 
 ### Notes
 
-Follow-up candidates, not scheduled: fork the repos listed in REPO_INDEX §7, and check W-0007 source choices against the lineage map.
+Follow-up candidates, not scheduled: fork the repos listed in REPO_INDEX §7, and check W-0007 source choices against the lineage map. A second wider sweep added 30 repos and three new upstream sources.

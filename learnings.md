@@ -36,3 +36,10 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 - Several repos document columns that are empty (maximinus BPM, gdql rating). Check non-null rates before trusting a schema.
 - `matthewepler/deadlists` carries personal e-mail addresses; never ingest the caretaker field.
 - `gh search` hits rate limits quickly; space queries out.
+
+## 2026-12-06 — Wider sweep
+
+- Keyword search for "grateful dead" misses most data repos; `gh search code` on song-title strings and source names (jerrybase, deadlists, headyversion) finds far more. Topic and name variants add the rest.
+- Three more upstream sources exist: gratefulsets.net, jerrygarcia.com, deadiverse.com. A jerrybase SQLite dump (including Garcia side projects and cancelled/placeholder flags) is public.
+- Cancelled and placeholder events appear in jerrybase and deadiverse data; keep a status field.
+- Recent agent-built Dead repos tend to carry per-row source ids (deadbot) but still keep a single winning value; none models disagreement.

@@ -4,13 +4,13 @@ Snapshot date: **2026-12-06**. Scope: public GitHub repositories holding Gratefu
 
 | File | Contents |
 |---|---|
-| [`repos.csv`](repos.csv) | Machine-readable index: one row per repo (47 rows) |
+| [`repos.csv`](repos.csv) | Machine-readable index: one row per repo (76 rows; sweep 2 added 30) |
 | [`REPO_INDEX.md`](REPO_INDEX.md) | Readable index, completeness findings, authorship assessment |
 | [`ANALYSIS_IDEAS.md`](ANALYSIS_IDEAS.md) | Analysis ideas the repos are pursuing, and ideas for later phases |
 
 ## Method
 
-1. Discovery: `gh search repos` and `gh search code` across all of GitHub (not only forks) for Grateful Dead / setlist / jerrybase / deadlists / gdshowsdb / setlist.fm terms, plus a sweep of the user's forks. Search hit API rate limits partway, so discovery is broad but **not exhaustive**.
+1. Discovery (two sweeps): sweep 1 and sweep 2 used `gh search repos` (keywords, topics, name/description variants, sorted by update) and `gh search code` (song-title strings, source names such as jerrybase, deadlists, setlist.fm, headyversion) across all of GitHub, not only forks. About 450 candidate repos were screened by name, description, size and file listing; those holding data were cloned. Search hit API rate limits partway, so discovery is broad but **not exhaustive**. Not covered: private repos, GitLab and other hosts (alxndr moved almost-dead-net to GitLab), Kaggle, Hugging Face, Zenodo.
 2. Each candidate was cloned in full (not shallow) and its data files located and profiled with deterministic scripts (row, show, date range, schema).
 3. Git stats come from `git log` (commit count, first and last commit date).
 4. Authorship assessment is heuristic. Evidence used: `Co-authored-by` trailers naming AI models, author names such as "Claude", and agent files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.cursor`, `.claude`). Repos with none of these and pre-2023 history are marked "Unlikely". "Likely/Possible/Unclear" are judgement calls.
@@ -35,3 +35,4 @@ Snapshot date: **2026-12-06**. Scope: public GitHub repositories holding Gratefu
 - `matthewepler/deadlists` contains personal e-mail addresses (caretaker field). Do not ingest that field.
 - Scratch clones and the profiling script were kept outside the repo; they can be added on request.
 - This audit is Phase 1 context only. Nothing here is ingested into Dead-Catalogue.
+- Sweep 2 rows (A23–A33, B15–B30, C12–C14) report their own counts. Their spine percentages were not recomputed against the original 2,120-show spine: against a recomputed date-level consensus of 2,298 dates, dead-metadata reaches about 86%, deadiverse 85% and jeffscottbrown 78% (dates with songs).

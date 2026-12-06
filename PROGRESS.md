@@ -53,3 +53,7 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 ## 2026-12-06 — W-0014 GitHub data sources audit
 
 Added `github-datasources/` (`README.md`, `repos.csv`, `REPO_INDEX.md`, `ANALYSIS_IDEAS.md`). It indexes 47 repos across all of GitHub: data location, format, sources, dimensions, gaps, commit count, first and last commit, and an LLM-authorship assessment. Completeness is measured against a consensus spine of 2,120 shows. No code or data pipeline changed.
+
+## 2026-12-06 — W-0014 follow-up: wider GitHub sweep
+
+Widened discovery (topics, name variants, code search; about 450 candidates screened) and added 30 repos: 76 rows in `repos.csv`. Notable finds: deadbot (canonical CSVs with per-row source ids), grateful-dead-touring-map (cleaned and geocoded), a full jerrybase SQLite mirror (jvmjr), and three new sources (gratefulsets.net, jerrygarcia.com, deadiverse.com). Sweep 2 spine figures are against a recomputed date-level consensus, noted in the README.
