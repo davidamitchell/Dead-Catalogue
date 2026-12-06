@@ -1056,11 +1056,11 @@ updated: 2026-12-06
 
 ### Outcome
 
-A decision on which third-party datasets in `Claude-investigation/data/` become sources in the Phase 1 pipeline, with the derivation of each recorded.
+The local third-party datasets in `Claude-investigation/data/` seed the database, and each of those sources can later be read from its origin by changing `config/sources.yaml` only. A seed run and a regular run use the same pipeline and the existing conflict process (ADR-0016).
 
 ### Context
 
-`Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos and `data/` holds 35 pinned copies. `Claude-investigation/reports/PHASE2_REPORT.md` shows setlist.fm is the only new lineage that looks independent; JerryBase is a 96% copy of Deadlists and deadbot is a gdshowsdb copy. Not yet broken down. (Added on main as W-0014; renumbered because that ID was already used.)
+`data/` holds 35 pinned copies; `Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos. Candidates to seed first: gdshowsdb (YAML, 2,298 dates, date plus show number keys) and deadlyarchive-data (CSV, 2,574 shows, archive.org ids). Plan: a local reader and a remote reader per source returning the same normalised dataset; config picks one. Steps: config schema, one source end to end (local reader, test on a fixture, seed run, idempotency check), then the remote reader, then the next source. (Added on main as W-0014; renumbered because that ID was already used.)
 
 ### Notes
 

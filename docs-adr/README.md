@@ -19,3 +19,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0013](0013-beautifulsoup-for-html-parsing.md) | BeautifulSoup for HTML parsing | Accepted |
 | [0014](0014-yaml-configuration-for-acts.md) | YAML configuration for acts, with PyYAML | Accepted |
 | [0015](0015-fetch-side-dedupe-by-stored-data.md) | Fetch-side dedupe decided from stored data, with a rolling recheck | Accepted |
+| [0016](0016-local-seed-then-source-by-configuration.md) | Seed from local data, then pull from the source; switch by configuration | Proposed |
