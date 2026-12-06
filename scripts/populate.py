@@ -11,6 +11,7 @@ loaded, written out, then loaded a second time to prove the files do not change.
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import sys
 from pathlib import Path
@@ -22,6 +23,7 @@ from src.db import connect, counts, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
 from src.pipeline import build_month
+from src.queries import per_decade
 
 COMMITTED = Path("data")
 UA = "Dead-Catalogue/0.1 (+https://github.com/davidamitchell/Dead-Catalogue)"
@@ -43,6 +45,7 @@ def main(argv: list[str]) -> int:
         print(f"skipped: {skipped}")
     db = out / "catalogue.db"
     db.unlink(missing_ok=True)
+    (out / "restart.db").unlink(missing_ok=True)
     conn = connect(db)
     try:
         if COMMITTED.exists():
@@ -51,6 +54,19 @@ def main(argv: list[str]) -> int:
         one = _digest(export_all(conn, out / "data"))
         second = load_dataset(conn, data)
         two = _digest(export_all(conn, out / "data_rerun"))
+        stats = per_decade(conn)
+        (out / "queries.json").write_text(
+            json.dumps(stats, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        # restart pass: a fresh database built only from the written files, then loaded again
+        fresh = connect(out / "restart.db")
+        try:
+            import_all(fresh, out / "data")
+            load_dataset(fresh, data)
+            three = _digest(export_all(fresh, out / "data_restart"))
+            stats_again = per_decade(fresh)
+        finally:
+            fresh.close()
         print(first)
         print(
             "per date:",
@@ -66,10 +82,10 @@ def main(argv: list[str]) -> int:
         print(f"counts: {counts(conn)}")
     finally:
         conn.close()
-    if first != second or one != two:
-        print("FAIL: second load changed rows or exports", file=sys.stderr)
+    if first != second or one != two or one != three or stats != stats_again:
+        print("FAIL: a rerun or a restart changed rows, files or query results", file=sys.stderr)
         return 1
-    print("OK: second load gave identical rows and exports")
+    print("OK: rerun, restart-from-files and query results are identical")
     return 0
 
 
