@@ -1,0 +1,1157 @@
+{
+ "ednunezg/deadlyarchive-data": {
+  "url": "https://github.com/ednunezg/deadlyarchive-data",
+  "commit": "8014ba3fbb2aa4e9c9a53bb97fa7f4b1c01251bc",
+  "commit_date": "2024-11-12T11:09:05-08:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "setlists.csv",
+    "bytes": 2055586,
+    "sha256": "92fa9050675e9f50777bcc6d1673057a5eadde518f4fc709827428a8a9675550",
+    "format": "csv",
+    "role": "setlist rows 1965-95 (etree / archive.org derived)"
+   },
+   {
+    "path": "shows.csv",
+    "bytes": 1931424,
+    "sha256": "8245b63c5ac791f26de676667ff9b7f06385b0382f71d9b21a018b5b712c292a",
+    "format": "csv",
+    "role": "shows with etree comments and archive.org source ids"
+   },
+   {
+    "path": "media.csv",
+    "bytes": 677022,
+    "sha256": "5b397c60a15b99431057e58a96162b11aae07445d77b557e22e28311d48efc3c",
+    "format": "csv",
+    "role": "media references"
+   }
+  ]
+ },
+ "maximinus/ArchiveDownload": {
+  "url": "https://github.com/maximinus/ArchiveDownload",
+  "commit": "c9c495643aa03cf4d5dc8302bc8e5285313ee96e",
+  "commit_date": "2021-04-09T21:15:28+01:00",
+  "license_file": "LICENSE",
+  "files": [
+   {
+    "path": "data/archive_parsed/grateful_dead_60s.json",
+    "bytes": 649585,
+    "sha256": "a173024ad6639e88fd5b43aedfcca62309ea061f055549982916d26704f85a1e",
+    "format": "json",
+    "role": "archive.org item tracklists parsed, by decade"
+   },
+   {
+    "path": "data/archive_parsed/grateful_dead_70s.json",
+    "bytes": 7250723,
+    "sha256": "5bbd83a321bf97e3e61b7dbff4d79214b849178de604dfa0b3b142384e084f2b",
+    "format": "json",
+    "role": "archive.org item tracklists parsed, by decade"
+   },
+   {
+    "path": "data/archive_parsed/grateful_dead_80s.json",
+    "bytes": 15101351,
+    "sha256": "305fce8755cea80ffab87fc101ea714ec729f989aeb04981a3a5f703fa9d7aed",
+    "format": "json",
+    "role": "archive.org item tracklists parsed, by decade"
+   },
+   {
+    "path": "data/archive_parsed/grateful_dead_90s.json",
+    "bytes": 7115070,
+    "sha256": "e8e3bf252bdf3136ada7f68f75ca12e9ac7f61589d788d2f495581be44652e70",
+    "format": "json",
+    "role": "archive.org item tracklists parsed, by decade"
+   },
+   {
+    "path": "data/db_parsed/grateful_dead_60s.json",
+    "bytes": 455317,
+    "sha256": "080efbf7657331e5522fd9dfe03d823a5dfe11b5e9b78c67bb1a70561056bb6a",
+    "format": "json",
+    "role": "database-parsed shows by decade"
+   },
+   {
+    "path": "data/db_parsed/grateful_dead_70s.json",
+    "bytes": 2984855,
+    "sha256": "2011e122703c759a932d3489f788a84a0a597c868f3121f73418e6a32c6c35ef",
+    "format": "json",
+    "role": "database-parsed shows by decade"
+   },
+   {
+    "path": "data/db_parsed/grateful_dead_80s.json",
+    "bytes": 3419660,
+    "sha256": "548911b1d293635cbe045828272b5e17420289edd005231f70d61b93f777127c",
+    "format": "json",
+    "role": "database-parsed shows by decade"
+   },
+   {
+    "path": "data/db_parsed/grateful_dead_90s.json",
+    "bytes": 1797893,
+    "sha256": "20c410ce8f1463a99634f99661a212113bd1f3583ab3bfa5c569566c13a7e879",
+    "format": "json",
+    "role": "database-parsed shows by decade"
+   },
+   {
+    "path": "data/etree_links/shows.json",
+    "bytes": 1104279,
+    "sha256": "20623a21db9efc8e791de5b40842f95dbedf23e0415fb7e1aa7567fb7a1fefaa",
+    "format": "json",
+    "role": "etree show links"
+   }
+  ]
+ },
+ "maximinus/GratefulDeadDatabase": {
+  "url": "https://github.com/maximinus/GratefulDeadDatabase",
+  "commit": "9467abcc1901b77bdea7cc79d3229cef4adeaa3d",
+  "commit_date": "2024-02-23T07:28:15+00:00",
+  "license_file": "LICENSE",
+  "files": [
+   {
+    "path": "GDD/database/gd.db",
+    "bytes": 6144000,
+    "sha256": "f24669e60d17e8c289d14f536e4f50fa4986e719f6d20a1159fe4c331d3e8a59",
+    "format": "sqlite",
+    "role": "merged DB: shows, songs, venues, weather, timings"
+   },
+   {
+    "path": "GDD/database/venues.json",
+    "bytes": 97297,
+    "sha256": "808b1977c34cc073e294989bde5c29e0dcded39a2ec1b36af5c50b4316343eaf",
+    "format": "json",
+    "role": "venues with coordinates"
+   },
+   {
+    "path": "GDD/database/songs.json",
+    "bytes": 71846,
+    "sha256": "a6f9aeab0ef34e1449f115db8913eebc5d34f49efa4e4138250f7def549cffd9",
+    "format": "json",
+    "role": "songs with writers"
+   }
+  ]
+ },
+ "agtilden/grateful-dead-db": {
+  "url": "https://github.com/agtilden/grateful-dead-db",
+  "commit": "283e7bc76e9c62a38c12db379360bd1330d50459",
+  "commit_date": "2026-06-16T23:32:35-04:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "seed.sql",
+    "bytes": 26618021,
+    "sha256": "c2aee6af37c7aee27bffb7dc7dbcc666e95f8a51d38ad415f3207d5710582bb2",
+    "format": "sql",
+    "role": "archive.org concerts, recordings, tracklists"
+   },
+   {
+    "path": "schema.sql",
+    "bytes": 3259,
+    "sha256": "9d99d32f6ef96e29777bb0906db702c8e0ac583243b18dc394391529e35558a6",
+    "format": "sql",
+    "role": "schema for seed.sql"
+   }
+  ]
+ },
+ "jefmsmit/gdshowsdb": {
+  "url": "https://github.com/jefmsmit/gdshowsdb",
+  "commit": "2ccd86c1f0db284ed1f3967df17f8defc80a387e",
+  "commit_date": "2026-02-27T12:50:56-07:00",
+  "license_file": "LICENSE.txt",
+  "files": [
+   {
+    "path": "data/gdshowsdb/1965.yaml",
+    "bytes": 2046,
+    "sha256": "e162107bb7e03b5eeb0db2c1d143456b6bd2a7fd2e894568d49bdeeb01248e42",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1966.yaml",
+    "bytes": 42989,
+    "sha256": "ff1a221c141a8739e56474b7407b18dc8fcb12bee279d3b63593992f9a008a10",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1967.yaml",
+    "bytes": 43647,
+    "sha256": "0fac84039e265f31400bfcf5c3f45171e014a5109c3d363b023f6ccda85e46d6",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1968.yaml",
+    "bytes": 75934,
+    "sha256": "03114d726a3ff2b455d8618d4f3acee7f331c9302d25e7498078a5fef781f931",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1969.yaml",
+    "bytes": 183821,
+    "sha256": "d81587ffc24afa34744ed4b94951db9a436eb8edbb11e9868b7df170a153c579",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1970.yaml",
+    "bytes": 239994,
+    "sha256": "f36f85b662e62ec9eaab8f408d6d2e2dfcb9943d5a66330320a5de152b8e8ecc",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1971.yaml",
+    "bytes": 199869,
+    "sha256": "58651ed6da636019ce76c5db6d6d1df1136670c99b0bd0ed1ea076e00f90a78f",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1972.yaml",
+    "bytes": 247277,
+    "sha256": "2af76f59894453dc42b3a7b89251378c26468d5b8ee681f74db25665a1495668",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1973.yaml",
+    "bytes": 209647,
+    "sha256": "cc954e443d5a55f4a1a69444bcb68d822adbcfc35df2d39e45fed2d7c151b7e3",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1974.yaml",
+    "bytes": 118002,
+    "sha256": "09b4cea5bf8f39f1ff8b1c2ed9a3652bb497f27f909e63a5d083da9280f46ca7",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1975.yaml",
+    "bytes": 6430,
+    "sha256": "06a3c25cd75cae0e8d343de62f5b312b5b38b689803efd4b0f2cad00922a3956",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1976.yaml",
+    "bytes": 105262,
+    "sha256": "ff45f2ad7be680ede39cea3ee4447864df929686076782b0f21646464332c544",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1977.yaml",
+    "bytes": 140105,
+    "sha256": "892db39b5fe1ff4007904879298a3245affeb60a6719b3096cfd3ca828793d20",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1978.yaml",
+    "bytes": 180675,
+    "sha256": "671e47c0a98c21eecff1399ddc3f72fb92c6e4759e197a7c9def1b714d70063a",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1979.yaml",
+    "bytes": 179758,
+    "sha256": "33c15a9a9edf4f2c3a882dee41b4d8be20693c2facd21995e8dbae8d5b989b25",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1980.yaml",
+    "bytes": 235375,
+    "sha256": "a6ea7846af64df8ac1f7d9e962dfb78b6af6288b3d9304d01546dcda41d45012",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1981.yaml",
+    "bytes": 206632,
+    "sha256": "dec15f2c348a5cb47ac9ac370e355589d0059dd9691977251fc720298ea88ab7",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1982.yaml",
+    "bytes": 148307,
+    "sha256": "06582a1d9ab85d32e0f610bda7820112a645ef4fa8a760a48906e16e15a308ce",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1983.yaml",
+    "bytes": 154805,
+    "sha256": "762d01c4f8b11d851039847b3572f4edd67209194eca17eb5d2008fded379a3c",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1984.yaml",
+    "bytes": 146622,
+    "sha256": "baf2d25e90759a2df37d053d824c2828e4f6fd7be556b0a3b41faef13993346a",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1985.yaml",
+    "bytes": 161017,
+    "sha256": "35ff79bd79ffcf07ac7fa8d383679e045501adad53cc6b1fd5e592be2ca6e412",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1986.yaml",
+    "bytes": 101506,
+    "sha256": "0c57bbbdefdfa8b1c9508fef642d2cac1d81e1eca00ab6edcf2b73b020ab414d",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1987.yaml",
+    "bytes": 194273,
+    "sha256": "1b93367b93b1b46ee85ac3352fa6ea64da35cd3ad5f6c07ae9563cbc8c6efa87",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1988.yaml",
+    "bytes": 181578,
+    "sha256": "f9be03bc3dc26ea167180dee9b652eac125b08ffd522a69d35eb65156eaaa27d",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1989.yaml",
+    "bytes": 167522,
+    "sha256": "a47066c1dc9fb34d1d431ee0963f5bc0bcee92beda3bfd4b7b8266812d30961d",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1990.yaml",
+    "bytes": 170889,
+    "sha256": "48a94f4276f069c794903ff91fcbeb766ca9d87ded216337d68952c4e7c7fdd6",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1991.yaml",
+    "bytes": 169238,
+    "sha256": "f8e28aa288f82a9f91af4ee99a7f450f7173430956c1372bf0e104f40e017eed",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1992.yaml",
+    "bytes": 117151,
+    "sha256": "ff534ab87facf77c6f3501f557c7ed3bb96940b99e45ce18d22d1f8f5de95f23",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1993.yaml",
+    "bytes": 178324,
+    "sha256": "25cfe6e5b3441f0b10ab263571d9dc641ec4c84509942661607c6293e1a4653e",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1994.yaml",
+    "bytes": 182782,
+    "sha256": "d57ff583ed2f025c9bec0790714d2c290eb8b1fb192dde0cfaaff7672b1b6dae",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/1995.yaml",
+    "bytes": 100539,
+    "sha256": "b53566d353e6144d93ee66770a3496c5787c772b03132df252a7e48fcf456faa",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/shows-debug.yaml",
+    "bytes": 4304,
+    "sha256": "e90760958d901bba08a20b07994ca55afdbe02706a0095a81227c3c6e631f718",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   },
+   {
+    "path": "data/gdshowsdb/song_refs.yaml",
+    "bytes": 30339,
+    "sha256": "166b6d5e574b573ba9421a55222daf8f7619f504ed821426fcc4f8a84f897f32",
+    "format": "yaml",
+    "role": "Deadlists-derived shows with segue flags"
+   }
+  ]
+ },
+ "WalrusQuant/gdScraper": {
+  "url": "https://github.com/WalrusQuant/gdScraper",
+  "commit": "cdcf895f2edc3f6fd7c149aa0085fc34ad134567",
+  "commit_date": "2026-08-11T03:11:04+00:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "grateful_dead_setlists.json",
+    "bytes": 1702971,
+    "sha256": "7117c502bf9c5137ba306510922ce785206d99c649a3f62fb74bc445c27fd597",
+    "format": "json",
+    "role": "CMU / Leone archive scrape 1972-95"
+   }
+  ]
+ },
+ "jgrosch510/GDeadSetLists": {
+  "url": "https://github.com/jgrosch510/GDeadSetLists",
+  "commit": "20a54100fad9321e751670b59eeab7c6ec5ea635",
+  "commit_date": "2024-05-17T12:22:15-07:00",
+  "license_file": "LICENSE",
+  "files": [
+   {
+    "path": "Data/setlists.json",
+    "bytes": 2308668,
+    "sha256": "378d94ac68d2224f3afaa62de62d59847461a268128857ebbc5abf773b1bbebe",
+    "format": "json",
+    "role": "user-submitted setlist DB"
+   },
+   {
+    "path": "Data/GD-Shows.sqlite",
+    "bytes": 1544192,
+    "sha256": "d530754449719d8cdc70fc09813652f192070a26a83c4b8652feac760702d3fd",
+    "format": "sqlite",
+    "role": "same, SQLite, with shnid links"
+   }
+  ]
+ },
+ "gdql/gdql": {
+  "url": "https://github.com/gdql/gdql",
+  "commit": "416e611d65a2eeb03ab7c00f6bf58737cb8f8430",
+  "commit_date": "2026-04-23T23:12:03-07:00",
+  "license_file": "LICENSE",
+  "files": [
+   {
+    "path": "shows_with_lengths.json",
+    "bytes": 3168224,
+    "sha256": "1af3bb21933238797fa6ccf9e9dbde267abc7b5c65b4f9ef6d5c4829ebac3e50",
+    "format": "json",
+    "role": "Relisten-derived shows with track lengths"
+   },
+   {
+    "path": "run/embeddb/default.db",
+    "bytes": 7077888,
+    "sha256": "7f8b8420bfec79701843fa5aaa7291764693369f8f7605994f77afc354418f26",
+    "format": "sqlite",
+    "role": "GDQL SQLite: shows, songs, venues"
+   }
+  ]
+ },
+ "koryhurst/WebSite-deadbase.koryhurst.com": {
+  "url": "https://github.com/koryhurst/WebSite-deadbase.koryhurst.com",
+  "commit": "78ae6cac99e063aae3179fbb7982c9a8f95c4053",
+  "commit_date": "2019-09-16T23:57:25-07:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "dbbuild/NewSetList2ndPass.csv",
+    "bytes": 1242846,
+    "sha256": "0f7014c98fcfa0ce7c0611ccee0653f8179584556fd0a66861a31ed830592933",
+    "format": "csv",
+    "role": "DeadBase-style setlist text rows"
+   }
+  ]
+ },
+ "jzimmerman135/deadrank": {
+  "url": "https://github.com/jzimmerman135/deadrank",
+  "commit": "1562b099cfff550268cabfd287080d142db96e17",
+  "commit_date": "2024-06-18T17:45:44-04:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "data/setlist.json",
+    "bytes": 12417836,
+    "sha256": "bccd430ed9f095e51e21b3d86d458167923a7e0ad245d2411373183c98436631",
+    "format": "json",
+    "role": "setlist.fm API dump 1970-95"
+   },
+   {
+    "path": "data/shows.csv",
+    "bytes": 2992188,
+    "sha256": "3b34abe6bb65c0a05f3cc29eb7b62bef02adb604eda3a40cfb7a023fb10935ff",
+    "format": "csv",
+    "role": "show/track rows"
+   }
+  ]
+ },
+ "matthewepler/deadlists": {
+  "url": "https://github.com/matthewepler/deadlists",
+  "commit": "941afd9ec03d4f75dee325f6cae652ef409fd02f",
+  "commit_date": "2015-03-18T17:03:45-07:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "node/scrape/output/1965.JSON",
+    "bytes": 10616,
+    "sha256": "fc4c298041f3ab81882f9806307d520d4d981f513b2fc7a94fdb96026d3e4791",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1966.JSON",
+    "bytes": 180077,
+    "sha256": "1c0a58357a268d2a0bb2b5f7458a10bc21afc2b5c496d1477f6397179596575f",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1967.JSON",
+    "bytes": 181028,
+    "sha256": "e6e68894b1d9f9ab566916522b161f2bcaa5bc3297ccfb046d5940578354eb98",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1968.JSON",
+    "bytes": 192210,
+    "sha256": "0428bed2e86615c31d1c46ea637eb61fe55e5699183f1b8d867bed537264126d",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1969.JSON",
+    "bytes": 298092,
+    "sha256": "8d9d50ee3f6d518781d52f0ece69ddc8be20ac40a4718a94b6f2a4e9b109d7b0",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1970.JSON",
+    "bytes": 442102,
+    "sha256": "76b02b35f404605ef41c26b657acea0ce7dd08096a20de649780630c1a361645",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1971.JSON",
+    "bytes": 215717,
+    "sha256": "cb59dacdbec82e9e8c037f9eb638e7c4d03ba140fd030e71b4ca9e66b228b8e4",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1972.JSON",
+    "bytes": 267279,
+    "sha256": "508dcfdfbdc9aa15be403c6852f0e5ff41626059304e980e4c26ec88c2ead70a",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1973.JSON",
+    "bytes": 216207,
+    "sha256": "59cb5c0ad8394f4c6fc1415c8dc5291e728ffc754f0f1d543f8fc037d1860020",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1974.JSON",
+    "bytes": 111809,
+    "sha256": "b94012998d512ecb9c1e96502d8d019a028796d435d0da76ce0442d6e2019112",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1975.JSON",
+    "bytes": 8799,
+    "sha256": "b4ce81a17a051ac11f3ad9aa569ac4cf891c93b9533bd18498df2262832524d6",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1976.JSON",
+    "bytes": 120953,
+    "sha256": "c5251c5721c59ad2527fe1ef1ba632698dcaada52d4e117cc2d38085ba6da349",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1977.JSON",
+    "bytes": 141594,
+    "sha256": "258c5218bd271319b88f6d8e8962eec0997a0176c497d6b3601f654ef3260bfc",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1978.JSON",
+    "bytes": 187826,
+    "sha256": "b5582575ef4488761ae2125cb9611805d13ad2cc99d74d9b52ab44cd72b701cb",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1979.JSON",
+    "bytes": 175201,
+    "sha256": "27dfc356e3294ebd433e1e5dad24f6cfe110b4bc0d22491810a8b3346548df47",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1980.JSON",
+    "bytes": 211389,
+    "sha256": "0e3da3324b14da2a75ac1dc63c24b869fcf0aa4f5fdd8904f903715ab643cb0e",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1981.JSON",
+    "bytes": 187318,
+    "sha256": "2b77892c1fe338c8b82303632334451b7dcac283b1a03f7ec1d909b73fd1689d",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1982.JSON",
+    "bytes": 137657,
+    "sha256": "58df4db262bdba0070eb99a25056c59adc126f4eb8e49ace5f2c447a3a6a2f44",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1983.JSON",
+    "bytes": 156152,
+    "sha256": "ae6b9cb77ca9e32dc7e6ac38fe226f862bc60ba4776a84726360b671146c23af",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1984.JSON",
+    "bytes": 150702,
+    "sha256": "f03136c8eed99cd6feef16b481d485cfefe361556169b341c7617083da90de4b",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1985.JSON",
+    "bytes": 164197,
+    "sha256": "9253d303263c7e5fc1bf1ada5c058047f4c44892e57e90a4945fc2bcf8ac8317",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1986.JSON",
+    "bytes": 106049,
+    "sha256": "a6c3e8c41c562008177e2f7a195900285b23c38793d35c081bc82ef2ca23990e",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1987.JSON",
+    "bytes": 216759,
+    "sha256": "f92c66a742ee6522e44917f94d1e3afc340677bfb7992696d9b6dfe2de5b0e08",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1988.JSON",
+    "bytes": 169700,
+    "sha256": "5c84543b72ab6177ee4d1a16a5178d7793a54e0093835450c59331f75caac9e1",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1989.JSON",
+    "bytes": 173805,
+    "sha256": "dbbfb9e71f9cb9a82467845e55cdddf18dd56d66970d5b22cb3d0ed0f07d4598",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1990.JSON",
+    "bytes": 178690,
+    "sha256": "a2498b30dab929d858597575c4f4869c2320c4ec0c131d24f470eee6434544c1",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1991.JSON",
+    "bytes": 161169,
+    "sha256": "75e9703e3a5a7f6f67f7c32c6571b5ecfc64f9bc4eb8716ce185db59c757417c",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1992.JSON",
+    "bytes": 100668,
+    "sha256": "60ce00dcc56bb05fe9a031a57f779b4d177fadde197d170213e7f5a62e8a7401",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1993.JSON",
+    "bytes": 160541,
+    "sha256": "a3eeed0cd4b0baa95eed600ab98dcb130cf5bd8651ceb5f79e3567bd4cc6f138",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1994.JSON",
+    "bytes": 155644,
+    "sha256": "8f3ae4d65366839c97cb04f210cf7f3ca259a9d76b8445aee90df357812d72cd",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   },
+   {
+    "path": "node/scrape/output/1995.JSON",
+    "bytes": 89297,
+    "sha256": "9dd712276e3550e7395ffd1bbe063503509deacd7fbf8b5712fd565065d83579",
+    "format": "json",
+    "role": "Deadlists.com scrape by year (2015)"
+   }
+  ]
+ },
+ "bmeulebroeck/gd_setlists": {
+  "url": "https://github.com/bmeulebroeck/gd_setlists",
+  "commit": "3e96fb5778cd57b05b11e0acac25a546980e8cd3",
+  "commit_date": "2021-11-07T14:22:40-06:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "setlists_72to95.csv",
+    "bytes": 2147884,
+    "sha256": "44f748f63dcb0d9d4ac0e7401c4e832548841d695b4dfa4c58e399b95a35671f",
+    "format": "csv",
+    "role": "song/concert/year rows 1972-95"
+   }
+  ]
+ },
+ "joseph-dixon/Grateful-Dead-Setlist-Classifier": {
+  "url": "https://github.com/joseph-dixon/Grateful-Dead-Setlist-Classifier",
+  "commit": "b57283a87b2df669a132994f0f9612365833e2f2",
+  "commit_date": "2020-11-29T16:35:28-07:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "cleaned_dead_setlists.csv",
+    "bytes": 592318,
+    "sha256": "d397f54eaaa570fca381a66bb2e6c83b96c1e5aca1c20b3207138afd815c70bc",
+    "format": "csv",
+    "role": "date and setlist text"
+   }
+  ]
+ },
+ "luke-galt/grateful-dead-exploratory-analysis": {
+  "url": "https://github.com/luke-galt/grateful-dead-exploratory-analysis",
+  "commit": "03552e2697e9209da032c56eaf01ecbdd0510a67",
+  "commit_date": "2026-12-02T15:05:19+00:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "data/jerrybase_setlists_precleaned.csv",
+    "bytes": 3783671,
+    "sha256": "10b5cd811051b7c68ee804993b7cf3d2e080ec146c8c1e10357a515cbcd7ca20",
+    "format": "csv",
+    "role": "JerryBase setlists with segue flag"
+   }
+  ]
+ },
+ "goudarooni/jerrygarciaband-setlistdata": {
+  "url": "https://github.com/goudarooni/jerrygarciaband-setlistdata",
+  "commit": "69da3ca218c590cd9f887cacc7119da55ffd730f",
+  "commit_date": "2026-08-25T12:59:40-05:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "jerrygarciaband-setlistdata-jerrybase-csv.csv",
+    "bytes": 678029,
+    "sha256": "0e48af3d0aa1068a81e8b1a291d88ec692509fcbfff2ece4d4cffbe3b79c7cb5",
+    "format": "csv",
+    "role": "JerryBase Jerry Garcia Band setlists"
+   }
+  ]
+ },
+ "jvmjr/GratefulDeadAutoTagger": {
+  "url": "https://github.com/jvmjr/GratefulDeadAutoTagger",
+  "commit": "d384ad6d9f977228df0b5b8938aaba5223053f56",
+  "commit_date": "2026-02-12T11:16:02-06:00",
+  "license_file": "LICENSE",
+  "files": [
+   {
+    "path": "JerryBase.db",
+    "bytes": 2867200,
+    "sha256": "15c45d925ae3c450df363117128c65e1e662a46788b7a2cc87ed32bc5f1a1b4b",
+    "format": "sqlite",
+    "role": "JerryBase relational DB: acts, venues, sets, songs"
+   }
+  ]
+ },
+ "krueger-matt/dead-tracker": {
+  "url": "https://github.com/krueger-matt/dead-tracker",
+  "commit": "f9c9108c03a0320b1c64f649d88196fe545bfc6e",
+  "commit_date": "2026-02-27T23:38:39-08:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "data/furthur-setlists.sql",
+    "bytes": 622839,
+    "sha256": "45df817cf4dcb9765677b6f4eb4e50fbc18319480f9125911b1d8c01801fa7b1",
+    "format": "sql",
+    "role": "Furthur setlists"
+   }
+  ]
+ },
+ "LunarDrift/gddb": {
+  "url": "https://github.com/LunarDrift/gddb",
+  "commit": "4c73ec37e3456b5c30a0ce935f2a93dd0e2f8617",
+  "commit_date": "2026-12-05T19:00:50-06:00",
+  "license_file": "LICENSE",
+  "files": [
+   {
+    "path": "data/data.json",
+    "bytes": 2138796,
+    "sha256": "eab49930816518bf88199178872bf7a05b2474413ab6958bcd782fad51232052",
+    "format": "json",
+    "role": "shows by year with setlists and footnotes"
+   }
+  ]
+ },
+ "iancarlson33/dead-archive": {
+  "url": "https://github.com/iancarlson33/dead-archive",
+  "commit": "17aa09568f3cded51ed5334dd77d98924780df72",
+  "commit_date": "2026-11-10T20:28:51-08:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "dead_data.json",
+    "bytes": 6519179,
+    "sha256": "1b6ca14c47e6bda9489fa5f7cb3dd84db5452c51cf68ec0d1a351b4340a22913",
+    "format": "json",
+    "role": "setlists, JerryBase songs, official releases, archive views"
+   }
+  ]
+ },
+ "grateful-dead-touring-map/grateful-dead-touring-map": {
+  "url": "https://github.com/grateful-dead-touring-map/grateful-dead-touring-map",
+  "commit": "59e157d2e72433710bbbf3ade32a8a4146e15b85",
+  "commit_date": "2026-12-01T11:47:22-05:00",
+  "license_file": "LICENSE-DATA.md",
+  "files": [
+   {
+    "path": "data/setlist-entries.csv",
+    "bytes": 2780054,
+    "sha256": "87d15d9abb5bb5beec844af43c4fa596d3a8718ffb20eb02a697c04570722a5a",
+    "format": "csv",
+    "role": "setlist entries with segue_out and variants"
+   },
+   {
+    "path": "data/shows-clean.csv",
+    "bytes": 1063442,
+    "sha256": "9fe7b07e32b37226970d045e364b621fbdc9dd2c962517eef80e2a0fb888a6e2",
+    "format": "csv",
+    "role": "shows with venue, keyboardist"
+   }
+  ]
+ },
+ "Conair94/Grateful-Dead-Setlist-Dynamics": {
+  "url": "https://github.com/Conair94/Grateful-Dead-Setlist-Dynamics",
+  "commit": "8bc9193ef6299c2ffb170e4e69f01fb4427a6ba4",
+  "commit_date": "2026-11-19T16:13:36-05:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "data/raw/grateful_dead.db",
+    "bytes": 9744384,
+    "sha256": "fdb63ca5b03a23cefb647c7d55f33695173c1e4cc77a8c8bc74d83590e27cb73",
+    "format": "sqlite",
+    "role": "SQLite: shows, songs, show_songs with segue"
+   }
+  ]
+ },
+ "katzgrau/jerry-picker": {
+  "url": "https://github.com/katzgrau/jerry-picker",
+  "commit": "770366aaaf39df0ffefe48928f07145bdca0b7b3",
+  "commit_date": "2025-08-08T09:03:03-04:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "assets/data/grateful-dead.json",
+    "bytes": 20331401,
+    "sha256": "91d6052d5260d42026554ce187c0d5bdf133ae898612a830afd2b1696b012aaa",
+    "format": "json",
+    "role": "archive.org items with setlists, 4,687 items"
+   }
+  ]
+ },
+ "adart1002/grateful-dead": {
+  "url": "https://github.com/adart1002/grateful-dead",
+  "commit": "0d8e49a591eb59700fbc05fc851516d2ec00e783",
+  "commit_date": "2026-08-24T15:41:38-05:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "data-pipeline/output/shows.json",
+    "bytes": 1952758,
+    "sha256": "77fa2b31643b2a65c9c1d572c2a419f02ce9bd64900bb4a92507626150950682",
+    "format": "json",
+    "role": "shows with coordinates, archive id, audio flag"
+   }
+  ]
+ },
+ "mclainwilkinson/Grateful-Dead-Datamining": {
+  "url": "https://github.com/mclainwilkinson/Grateful-Dead-Datamining",
+  "commit": "61904411272dc75c3ffa57f13c63c0839e0eb016",
+  "commit_date": "2018-02-06T20:35:37-05:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "setlists.sqlite",
+    "bytes": 770048,
+    "sha256": "9379657f7f070be25b819c20424324aa85dc4e0555c4a183792c285a751080a7",
+    "format": "sqlite",
+    "role": "SQLite GD_SHOWS"
+   }
+  ]
+ },
+ "noahgorstein/truckin-through-time": {
+  "url": "https://github.com/noahgorstein/truckin-through-time",
+  "commit": "caa79efa5d75cf1eb80fa63ea537de7c14632659",
+  "commit_date": "2024-07-12T09:13:57-04:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "database.db",
+    "bytes": 638976,
+    "sha256": "a35663b422860f251088c47a85d06444905f2ad8404104a340335e6b77b92b41",
+    "format": "sqlite",
+    "role": "SQLite concert / setlist / song with transition"
+   }
+  ]
+ },
+ "JackStrawFromWichita/all-the-grateful-dead": {
+  "url": "https://github.com/JackStrawFromWichita/all-the-grateful-dead",
+  "commit": "cca3ef425934dde707700a64320cb056d6cf794b",
+  "commit_date": "2019-11-20T16:48:49-05:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "14000.csv",
+    "bytes": 663206,
+    "sha256": "393be9db76a723c8eba0894371839e6672effd68223457503da48f9156130ea3",
+    "format": "csv",
+    "role": "archive.org recording identifiers"
+   }
+  ]
+ },
+ "strangehoney/grateful-database-project": {
+  "url": "https://github.com/strangehoney/grateful-database-project",
+  "commit": "ed9a351872fa7634f1157f13eb96d3948410af07",
+  "commit_date": "2018-04-26T14:23:25-04:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "dates.txt",
+    "bytes": 65320,
+    "sha256": "0e6f68a538798a13e6fee17ff3a8bf339d3fd1edb4312358617fcbcc79f13d67",
+    "format": "text",
+    "role": "show dates and venues 1965-"
+   }
+  ]
+ },
+ "kammererN/Yet-Another-Dead-Database": {
+  "url": "https://github.com/kammererN/Yet-Another-Dead-Database",
+  "commit": "579348b312eea10ccc0f0a84482c7689e4666049",
+  "commit_date": "2023-02-22T19:49:03-05:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "flaskr/yadd.db",
+    "bytes": 45056,
+    "sha256": "55c29643510256e37529db6656929693adf7259a6eca9eaaf39bbfd935dc122a",
+    "format": "sqlite",
+    "role": "songs with writer, lead singer, album"
+   }
+  ]
+ },
+ "mwshumway/GratefulDead": {
+  "url": "https://github.com/mwshumway/GratefulDead",
+  "commit": "c3c8ef6a7009388f6b4efbd499b4c032dec08dd1",
+  "commit_date": "2024-06-14T16:22:32-06:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "setlists.csv",
+    "bytes": 92884,
+    "sha256": "382507f27a773c64b5911ace9ffd3c2d338b7b7f9e03a24405009512e9520f43",
+    "format": "csv",
+    "role": "Dead and Company setlists"
+   }
+  ]
+ },
+ "jasonumd/Grateful-Dead-Deadbase-XI": {
+  "url": "https://github.com/jasonumd/Grateful-Dead-Deadbase-XI",
+  "commit": "ee48c33bb9c446b3866650218a7a428b83829c6a",
+  "commit_date": "2026-02-05T13:53:18-05:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "Deadbase XI (GD Setlists 1959-1995) 2025-01-05 New OCR.txt",
+    "bytes": 1766338,
+    "sha256": "0e3e5b8be718bcd7d6d96a7537ab7e425265ef23004fe17de53c633ae998c7f0",
+    "format": "text",
+    "role": "DeadBase XI OCR text 1959-1995"
+   }
+  ]
+ },
+ "kedardes/grateful-web-base": {
+  "url": "https://github.com/kedardes/grateful-web-base",
+  "commit": "3728180aa0455ca8f8f96f353f1a5033eadbc65f",
+  "commit_date": "2013-07-27T19:01:37-04:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "data/deadTour.json",
+    "bytes": 196367,
+    "sha256": "e50e46afd211a4317d67b80a73646cb336892b4f1e224eae591bf39ee860977f",
+    "format": "json",
+    "role": "tour dates and venues"
+   }
+  ]
+ },
+ "BNewborn/data-of-the-dead": {
+  "url": "https://github.com/BNewborn/data-of-the-dead",
+  "commit": "b2d84cd4f042a178124b95ad2e8da354fbabc642",
+  "commit_date": "2019-06-09T21:06:49-04:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "dead_json.json",
+    "bytes": 61081,
+    "sha256": "fe210dc5c883db1b0cc8ead112395715b0b810b881dd8863f940a30e7b2e3936",
+    "format": "json",
+    "role": "Dead and Company setlists"
+   }
+  ]
+ },
+ "mjrouser/deadbox": {
+  "url": "https://github.com/mjrouser/deadbox",
+  "commit": "2cd781f045ba81b6e25f88495599619d4bc24a70",
+  "commit_date": "2026-06-17T22:08:20-04:00",
+  "license_file": "LICENSE",
+  "files": [
+   {
+    "path": "timemachine/metadata/set_breaks.csv",
+    "bytes": 1993142,
+    "sha256": "d5e6d17d0fc32b6a873391a061de749a39252fd6ba526f83d76a02d8ba7747e1",
+    "format": "csv",
+    "role": "song rows with set breaks"
+   }
+  ]
+ },
+ "wyvernkalyx/DeadEditor": {
+  "url": "https://github.com/wyvernkalyx/DeadEditor",
+  "commit": "5dee188ae23638bff5b2892dcf17eda2731bfe39",
+  "commit_date": "2026-05-22T14:42:29-04:00",
+  "license_file": "LICENSE",
+  "files": [
+   {
+    "path": "DeadEditor/Data/shows.json",
+    "bytes": 4246183,
+    "sha256": "1a21105a38efc61b9c4d4dd2cb13bc0c0d2bbfcff814090f52aac16b4ad9233b",
+    "format": "json",
+    "role": "shows with venue, city"
+   }
+  ]
+ },
+ "markdavenport328/deadbot": {
+  "url": "https://github.com/markdavenport328/deadbot",
+  "commit": "5329f1e7f843435febfd699adae03024191cd1fa",
+  "commit_date": "2026-12-04T09:21:08-05:00",
+  "license_file": null,
+  "files": [
+   {
+    "path": "data/canonical/shows.csv",
+    "bytes": 613468,
+    "sha256": "67376f406b101fb3dc6dda42270400c0795b67dddb6c99d76eaac94bde04a543",
+    "format": "csv",
+    "role": "canonical shows"
+   },
+   {
+    "path": "data/canonical/songs.csv",
+    "bytes": 104609,
+    "sha256": "f001887c9a2aa8cd961e1c0fde35b100b23727c4f956a6c4b2e664acaab34ef9",
+    "format": "csv",
+    "role": "canonical songs"
+   },
+   {
+    "path": "data/canonical/venues.csv",
+    "bytes": 97062,
+    "sha256": "725832cb7e1f4c101d61b9e6b0eed00f8787695d1e951156dfdd6dda528042ed",
+    "format": "csv",
+    "role": "canonical venues"
+   },
+   {
+    "path": "data/canonical/performances.csv",
+    "bytes": 8780104,
+    "sha256": "55c73380c956741ad66bff87712881a6119a851412e4605b417960392ba51435",
+    "format": "csv",
+    "role": "song performances"
+   },
+   {
+    "path": "data/canonical/recordings.csv",
+    "bytes": 6626520,
+    "sha256": "ac885173eb05a7f37c3e02061be29ccbb51dc8fbeef9d74eeb5b7d77832eda93",
+    "format": "csv",
+    "role": "recordings"
+   },
+   {
+    "path": "data/canonical/official_releases.csv",
+    "bytes": 204844,
+    "sha256": "5cc0f51c7c2a3c687c699ee7d443ca53897effd67fc90d9e8a27ba278112b20b",
+    "format": "csv",
+    "role": "official releases"
+   },
+   {
+    "path": "data/canonical/official_release_tracks.csv",
+    "bytes": 3057675,
+    "sha256": "0327f4c7f2d322c8d3606aa6e32ba6c553d58098a6386764f75edf5c0708c51b",
+    "format": "csv",
+    "role": "official release tracklists"
+   },
+   {
+    "path": "data/canonical/people.csv",
+    "bytes": 44488,
+    "sha256": "54f8623bc6c5b831fd83c5f1f15bb948634b2226bffbfca501b9c20f068e3301",
+    "format": "csv",
+    "role": "people"
+   },
+   {
+    "path": "data/canonical/song_writers.csv",
+    "bytes": 90371,
+    "sha256": "2bd405638b911ffac5283f9fcb47dcc161c3a77f9f27afd4bcb4adfec762c3dc",
+    "format": "csv",
+    "role": "song writers"
+   },
+   {
+    "path": "data/canonical/band_memberships.csv",
+    "bytes": 8260,
+    "sha256": "9b4a7fd77616e99a6c6282d336e0b6889b4ba4fc123bb4c9f170cb2a7eadc3ca",
+    "format": "csv",
+    "role": "band membership by date"
+   },
+   {
+    "path": "data/canonical/CORRECTIONS.md",
+    "bytes": 3865,
+    "sha256": "747c5750a417df6eb6d31e956f051a506a292b66dc3eb5b00bfc52415d4e85de",
+    "format": "markdown",
+    "role": "dataset README and corrections log"
+   },
+   {
+    "path": "data/canonical/README.md",
+    "bytes": 5412,
+    "sha256": "701506173c196c3a3ceb5d7b6f1817605e76384d9797932166880c3b9383c965",
+    "format": "markdown",
+    "role": "dataset README and corrections log"
+   }
+  ]
+ }
+}

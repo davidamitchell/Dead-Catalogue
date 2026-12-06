@@ -49,3 +49,23 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Local checks pass: `make check`, `make test`, `make typecheck`, `make demo`.
 - Not done: the `stage0` workflow has not been run on GitHub. A `workflow_dispatch` workflow can only be started once the file is on `main`, so W-0002 stays `active` until PR #4 merges and the run passes.
 - W-0004 (archive_org spike) not started. This environment has no network access, so the live API cannot be reached here.
+
+## 2026-12-06 — Claude investigation: per-decade setlist statistics
+
+One-off analysis in `Claude-investigation/`, kept apart from the Phase 1 pipeline. It answers per decade: most played song, least played songs, song-pair affinity and anti-affinity. Findings are in `Claude-investigation/reports/REPORT.md`.
+
+- Origin sites (archive.org, setlist.fm, Relisten, Deadlists, CMU) were blocked by the environment proxy. The data came from GitHub mirrors at pinned commits, listed in the investigation README.
+- Four partly independent lineages: Deadlists (gdshowsdb), CMU (gdScraper), a setlists.net-style user DB (GDeadSetLists), and archive.org tracklists (grateful-dead-db).
+- Three other repos turned out to be copies or derivatives of these and were not counted as lineages: gdql (Relisten), cdhaskett (CMU copy) and the "Deadbase XI" OCR (Deadlists format).
+- Not done: Tier A (official release) sources, tour-level strata, and a pinned hash seed for the Monte Carlo nulls.
+
+## 2026-12-06 Repo discovery and dataset pull (Claude-investigation)
+- Searched GitHub (repo and code search). 418 strict-relevance repos cloned and enriched (commits, authors, agent signals, data files, shared blobs). 135 code-search-only repos kept but not cloned; 704 dropped as noise.
+- 35 repos, 125 files, 205 MB copied into `Claude-investigation/data/` at pinned commits with sha256 manifest (`code/pull_datasets.py`).
+- Index in `reports/REPO_INDEX.md` (`code/build_repo_index.py`), ideas in `reports/IDEAS.md`. Inputs in `discovery/`.
+- Not copied: 15 giant repos and ds17f/dead-metadata. LLM-authorship labels are heuristic.
+
+## 2026-12-06 Phase 2 setlist rerun with three added lineages
+- Added SF (setlist.fm), JB (JerryBase) and DA (deadlyarchive) to `Claude-investigation`, rebuilt, and reran primary, sensitivity and validation with the hash seed pinned. Change C8 is logged.
+- JB is a 96% copy of DL and does not confirm it. 1970s affinity (11 survivors in Phase 1) drops to 0; most played songs are unchanged.
+- Added `code/profile_gaps.py` (coverage gaps per repo) and `code/compare_phases.py`. Index now has a coverage column. Backlog item W-0014 added. No PR opened.

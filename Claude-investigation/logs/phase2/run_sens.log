@@ -1,0 +1,32 @@
+1960s include_PARTIAL 6s
+1960s drums_space_items 2s
+1960s alt_title_split 2s
+1960s adjacent_only_segue 2s
+1960s set_level 2s
+1960s year_half_strata(tour substitute) 2s
+1960s exclude_uncertain_dates 2s
+1960s strict_all_lineages_agree 1s
+1970s include_PARTIAL 26s
+1970s drums_space_items 15s
+1970s alt_title_split 14s
+1970s adjacent_only_segue 15s
+1970s set_level 22s
+1970s year_half_strata(tour substitute) 15s
+1970s exclude_uncertain_dates 15s
+1970s strict_all_lineages_agree 8s
+1980s include_PARTIAL 28s
+1980s drums_space_items 24s
+1980s alt_title_split 21s
+1980s adjacent_only_segue 22s
+1980s set_level 32s
+1980s year_half_strata(tour substitute) 22s
+1980s exclude_uncertain_dates 22s
+1980s strict_all_lineages_agree 13s
+1990s include_PARTIAL 15s
+1990s drums_space_items 10s
+1990s alt_title_split 10s
+1990s adjacent_only_segue 10s
+1990s set_level 15s
+1990s year_half_strata(tour substitute) 10s
+1990s exclude_uncertain_dates 10s
+1990s strict_all_lineages_agree 5s
