@@ -49,3 +49,12 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Local checks pass: `make check`, `make test`, `make typecheck`, `make demo`.
 - Not done: the `stage0` workflow has not been run on GitHub. A `workflow_dispatch` workflow can only be started once the file is on `main`, so W-0002 stays `active` until PR #4 merges and the run passes.
 - W-0004 (archive_org spike) not started. This environment has no network access, so the live API cannot be reached here.
+
+## 2026-12-06 — Claude investigation: per-decade setlist statistics
+
+One-off analysis in `Claude-investigation/`, kept apart from the Phase 1 pipeline. It answers per decade: most played song, least played songs, song-pair affinity and anti-affinity. Findings are in `Claude-investigation/reports/REPORT.md`.
+
+- Origin sites (archive.org, setlist.fm, Relisten, Deadlists, CMU) were blocked by the environment proxy. The data came from GitHub mirrors at pinned commits, listed in the investigation README.
+- Four partly independent lineages: Deadlists (gdshowsdb), CMU (gdScraper), a setlists.net-style user DB (GDeadSetLists), and archive.org tracklists (grateful-dead-db).
+- Three other repos turned out to be copies or derivatives of these and were not counted as lineages: gdql (Relisten), cdhaskett (CMU copy) and the "Deadbase XI" OCR (Deadlists format).
+- Not done: Tier A (official release) sources, tour-level strata, and a pinned hash seed for the Monte Carlo nulls.

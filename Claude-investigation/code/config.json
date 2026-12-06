@@ -1,0 +1,83 @@
+{
+ "frozen_at": "2026-12-06 (before any result computed)",
+ "decades": {
+  "1960s": [
+   1965,
+   1969
+  ],
+  "1970s": [
+   1970,
+   1979
+  ],
+  "1980s": [
+   1980,
+   1989
+  ],
+  "1990s": [
+   1990,
+   1995
+  ]
+ },
+ "last_show_check": "max date across lineages must be 1995-07-09; shows after 1995-07-09 dropped",
+ "tiers": {
+  "AO": "B",
+  "DL": "C",
+  "CMU": "C",
+  "SN": "C"
+ },
+ "complete_rule": "consensus setlist = setlist of highest-tier lineage present (AO>others); if >1 lineage at that top tier and their canonical song sets differ -> PARTIAL; COMPLETE iff consensus song set non-empty AND equals the canonical song set of >=1 other independent lineage AND no incompleteness keyword in any lineage notes AND no placeholder ('N songs') AND date not multi-show-ambiguous. Lineage covering a show with empty setlist does not count as agreement.",
+ "complete_rule_strict_sensitivity": "all lineages with non-empty setlist (>=2) agree exactly",
+ "incomplete_note_regex": "\\b(incomplete|partial|cut|cuts|missing|fragment|fragments|not on tape|tape ends|unknown)\\b|\\?\\?",
+ "ao_show_rule": "AO show = union of canonical songs over all recordings of the concert; segue-linked if linked in any recording; combined-title tracks split and treated as segue-linked",
+ "consensus_segue_rule": "pair segue-linked in a show if linked in ANY lineage with segue info (DL, SN, AO) for that show",
+ "most_played": {
+  "top_n": 10,
+  "bootstrap_draws": 10000,
+  "tie_threshold": 0.95,
+  "wilson_z": 1.959964,
+  "tied_set_rule": "songs with bootstrap P(rank 1) >= 0.01 when the leader has P < 0.95",
+  "bootstrap_draws_sensitivity_validation": 2000
+ },
+ "least_played_confirm_min_lineages": 2,
+ "affinity": {
+  "min_song_appearances": 20,
+  "min_observed": 10,
+  "min_expected": 5,
+  "segue_pair_exclusion_share": 0.5,
+  "segue_sensitivity": [
+   0.25,
+   0.75
+  ],
+  "null": "curveball within year",
+  "n_rand_primary": 5000,
+  "n_rand_validation_and_sensitivity": 1000,
+  "fdr": 0.05,
+  "top_n": 20,
+  "rank_by": "(obs-null_mean)/null_sd",
+  "p_value": "(1+#{null>=obs})/(1+R) upper; (1+#{null<=obs})/(1+R) lower",
+  "curveball": "per stratum: burn-in 10*n_rows trades, then one sample every n_rows trades",
+  "tested_set": "affinity FDR family = pairs passing song>=20, obs>=10, null_mean>=5; anti-affinity FDR family = pairs passing song>=20, null_mean>=5"
+ },
+ "anti_affinity": {
+  "min_expected": 5,
+  "slot_share": 0.8,
+  "slot_classes": [
+   "opener",
+   "set_closer",
+   "encore",
+   "post_drums"
+  ]
+ },
+ "set_structure_source": "DL sets; encore = last set if >=2 sets and last set has <=3 song items; post_drums = first song item after a Drums/Space item within a set",
+ "tour_strata": "no tour field in any reachable source; substitute year-half (Jan-Jun / Jul-Dec) strata, labelled as substitute",
+ "uncertain_date_rule": "show uncertain if any lineage note contains '?' or 'uncertain' or 'circa' or dates disagree",
+ "least_played": {
+  "career_span_source": "all consensus shows with a setlist (COMPLETE+PARTIAL), 1965-1995",
+  "categories": "debut_and_drop_within_decade: first and last appearance both inside decade; played_once_ever: 1 appearance in all shows; mainly_other_decades: >50% of all-shows appearances outside this decade; else other"
+ },
+ "validation": {
+  "per_lineage": "each lineage alone, all its non-empty shows in the decade, own segue info (CMU: none, no segue exclusion possible)",
+  "kendall": "tau-b on appearance counts of consensus top-50 songs",
+  "jaccard": "top-20 lists"
+ }
+}
