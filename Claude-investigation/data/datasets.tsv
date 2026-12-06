@@ -1,0 +1,57 @@
+# repo	path glob (fnmatch on full path, case-insensitive)	role
+ednunezg/deadlyarchive-data	setlists.csv	setlist rows 1965-95 (etree / archive.org derived)
+ednunezg/deadlyarchive-data	shows.csv	shows with etree comments and archive.org source ids
+ednunezg/deadlyarchive-data	media.csv	media references
+maximinus/ArchiveDownload	data/archive_parsed/*.json	archive.org item tracklists parsed, by decade
+maximinus/ArchiveDownload	data/db_parsed/*.json	database-parsed shows by decade
+maximinus/ArchiveDownload	data/etree_links/shows.json	etree show links
+maximinus/GratefulDeadDatabase	GDD/database/gd.db	merged DB: shows, songs, venues, weather, timings
+maximinus/GratefulDeadDatabase	GDD/database/venues.json	venues with coordinates
+maximinus/GratefulDeadDatabase	GDD/database/songs.json	songs with writers
+agtilden/grateful-dead-db	seed.sql	archive.org concerts, recordings, tracklists
+agtilden/grateful-dead-db	schema.sql	schema for seed.sql
+jefmsmit/gdshowsdb	data/gdshowsdb/*.yaml	Deadlists-derived shows with segue flags
+WalrusQuant/gdScraper	grateful_dead_setlists.json	CMU / Leone archive scrape 1972-95
+jgrosch510/GDeadSetLists	Data/setlists.json	user-submitted setlist DB
+jgrosch510/GDeadSetLists	Data/GD-Shows.sqlite	same, SQLite, with shnid links
+gdql/gdql	shows_with_lengths.json	Relisten-derived shows with track lengths
+gdql/gdql	run/embeddb/default.db	GDQL SQLite: shows, songs, venues
+koryhurst/WebSite-deadbase.koryhurst.com	dbbuild/NewSetList2ndPass.csv	DeadBase-style setlist text rows
+jzimmerman135/deadrank	data/setlist.json	setlist.fm API dump 1970-95
+jzimmerman135/deadrank	data/shows.csv	show/track rows
+matthewepler/deadlists	node/scrape/output/*.json	Deadlists.com scrape by year (2015)
+bmeulebroeck/gd_setlists	setlists_72to95.csv	song/concert/year rows 1972-95
+joseph-dixon/Grateful-Dead-Setlist-Classifier	cleaned_dead_setlists.csv	date and setlist text
+luke-galt/grateful-dead-exploratory-analysis	data/jerrybase_setlists_precleaned.csv	JerryBase setlists with segue flag
+goudarooni/jerrygarciaband-setlistdata	*.csv	JerryBase Jerry Garcia Band setlists
+jvmjr/GratefulDeadAutoTagger	JerryBase.db	JerryBase relational DB: acts, venues, sets, songs
+krueger-matt/dead-tracker	data/furthur-setlists.sql	Furthur setlists
+LunarDrift/gddb	data/data.json	shows by year with setlists and footnotes
+iancarlson33/dead-archive	dead_data.json	setlists, JerryBase songs, official releases, archive views
+grateful-dead-touring-map/grateful-dead-touring-map	data/setlist-entries.csv	setlist entries with segue_out and variants
+grateful-dead-touring-map/grateful-dead-touring-map	data/shows-clean.csv	shows with venue, keyboardist
+Conair94/Grateful-Dead-Setlist-Dynamics	data/raw/grateful_dead.db	SQLite: shows, songs, show_songs with segue
+katzgrau/jerry-picker	assets/data/grateful-dead.json	archive.org items with setlists, 4,687 items
+adart1002/grateful-dead	data-pipeline/output/shows.json	shows with coordinates, archive id, audio flag
+mclainwilkinson/Grateful-Dead-Datamining	setlists.sqlite	SQLite GD_SHOWS
+noahgorstein/truckin-through-time	database.db	SQLite concert / setlist / song with transition
+JackStrawFromWichita/all-the-grateful-dead	14000.csv	archive.org recording identifiers
+strangehoney/grateful-database-project	dates.txt	show dates and venues 1965-
+kammererN/Yet-Another-Dead-Database	flaskr/yadd.db	songs with writer, lead singer, album
+mwshumway/GratefulDead	setlists.csv	Dead and Company setlists
+jasonumd/Grateful-Dead-Deadbase-XI	*New OCR.txt	DeadBase XI OCR text 1959-1995
+kedardes/grateful-web-base	data/deadTour.json	tour dates and venues
+BNewborn/data-of-the-dead	dead_json.json	Dead and Company setlists
+mjrouser/deadbox	timemachine/metadata/set_breaks.csv	song rows with set breaks
+wyvernkalyx/DeadEditor	DeadEditor/Data/shows.json	shows with venue, city
+markdavenport328/deadbot	data/canonical/shows.csv	canonical shows
+markdavenport328/deadbot	data/canonical/songs.csv	canonical songs
+markdavenport328/deadbot	data/canonical/venues.csv	canonical venues
+markdavenport328/deadbot	data/canonical/performances.csv	song performances
+markdavenport328/deadbot	data/canonical/recordings.csv	recordings
+markdavenport328/deadbot	data/canonical/official_releases.csv	official releases
+markdavenport328/deadbot	data/canonical/official_release_tracks.csv	official release tracklists
+markdavenport328/deadbot	data/canonical/people.csv	people
+markdavenport328/deadbot	data/canonical/song_writers.csv	song writers
+markdavenport328/deadbot	data/canonical/band_memberships.csv	band membership by date
+markdavenport328/deadbot	data/canonical/*.md	dataset README and corrections log

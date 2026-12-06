@@ -1,0 +1,592 @@
+{
+ "files": [
+  {
+   "format": "JPEG",
+   "name": "Vol40_gd770508_back.jpg",
+   "size": "313016"
+  },
+  {
+   "format": "JPEG Thumb",
+   "name": "Vol40_gd770508_back_thumb.jpg",
+   "size": "7031"
+  },
+  {
+   "format": "JPEG",
+   "name": "Vol40_gd770508_bookletcontents.jpg",
+   "size": "947387"
+  },
+  {
+   "format": "JPEG Thumb",
+   "name": "Vol40_gd770508_bookletcontents_thumb.jpg",
+   "size": "4292"
+  },
+  {
+   "format": "JPEG",
+   "name": "Vol40_gd770508_bookletcover.jpg",
+   "size": "513107"
+  },
+  {
+   "format": "JPEG Thumb",
+   "name": "Vol40_gd770508_bookletcover_thumb.jpg",
+   "size": "2932"
+  },
+  {
+   "format": "JPEG",
+   "name": "Vol40_gd770508_front1.jpg",
+   "size": "278271"
+  },
+  {
+   "format": "JPEG Thumb",
+   "name": "Vol40_gd770508_front1_thumb.jpg",
+   "size": "4175"
+  },
+  {
+   "format": "JPEG",
+   "name": "Vol40_gd770508_front2.jpg",
+   "size": "292630"
+  },
+  {
+   "format": "JPEG Thumb",
+   "name": "Vol40_gd770508_front2_thumb.jpg",
+   "size": "3438"
+  },
+  {
+   "format": "Item Tile",
+   "name": "__ia_thumb.jpg",
+   "size": "12483"
+  },
+  {
+   "format": "Flac FingerPrint",
+   "name": "ffp.ffp",
+   "size": "1159"
+  },
+  {
+   "format": "Checksums",
+   "name": "flac-md5.md5",
+   "size": "1180"
+  },
+  {
+   "format": "Flac FingerPrint",
+   "name": "gd1977-05-08.111493.mtx.seamons.sbeok.flac16.ffp",
+   "size": "1138"
+  },
+  {
+   "format": "Checksums",
+   "name": "gd1977-05-08.111493.mtx.seamons.sbeok.flac16.md5",
+   "size": "1159"
+  },
+  {
+   "format": "Archive BitTorrent",
+   "name": "gd1977-05-08.111493.mtx.seamons.sbeok.flac16_archive.torrent",
+   "size": "12"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.111493.mtx.seamons.sbeok.flac16_files.xml",
+   "size": null
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.111493.mtx.seamons.sbeok.flac16_meta.xml",
+   "size": "5011"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd1977-05-08.111493.mtx.seamons.sbeok.flac16_reviews.xml",
+   "size": "25122"
+  },
+  {
+   "format": "Text",
+   "name": "gd1977-05-08.111493.txt",
+   "size": "4466"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t01.flac",
+   "size": "39684802"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t01.mp3",
+   "size": "9914873"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t01.ogg",
+   "size": "4700990"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t01.png",
+   "size": "10011"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t02.flac",
+   "size": "50600705"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t02.mp3",
+   "size": "12727913"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t02.ogg",
+   "size": "6236441"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t02.png",
+   "size": "11180"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t03.flac",
+   "size": "30260978"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t03.mp3",
+   "size": "7679523"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t03.ogg",
+   "size": "3858246"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t03.png",
+   "size": "10227"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t04.flac",
+   "size": "50776564"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t04.mp3",
+   "size": "12729746"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t04.ogg",
+   "size": "6493965"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t04.png",
+   "size": "10187"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t05.flac",
+   "size": "47012077"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t05.mp3",
+   "size": "11374969"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t05.ogg",
+   "size": "5769712"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t05.png",
+   "size": "9731"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t06.flac",
+   "size": "44190496"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t06.mp3",
+   "size": "10515779"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t06.ogg",
+   "size": "5343548"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t06.png",
+   "size": "9718"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t07.flac",
+   "size": "21808730"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t07.mp3",
+   "size": "5186025"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t07.ogg",
+   "size": "2489030"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t07.png",
+   "size": "11847"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t08.fix.flac",
+   "size": "32253557"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t08.fix.mp3",
+   "size": "8148637"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t08.fix.ogg",
+   "size": "3932303"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t08.fix.png",
+   "size": "10367"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t09.flac",
+   "size": "38943559"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t09.mp3",
+   "size": "9844773"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t09.ogg",
+   "size": "4942737"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t09.png",
+   "size": "9790"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t10.flac",
+   "size": "21830789"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t10.mp3",
+   "size": "5524923"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t10.ogg",
+   "size": "2767118"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t10.png",
+   "size": "10014"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d1t11.flac",
+   "size": "74853514"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d1t11.mp3",
+   "size": "19286050"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d1t11.ogg",
+   "size": "9382709"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d1t11.png",
+   "size": "10505"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d2t01.flac",
+   "size": "106045801"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t01.mp3",
+   "size": "24051679"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t01.ogg",
+   "size": "11675118"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t01.png",
+   "size": "8995"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d2t02.flac",
+   "size": "9190676"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t02.mp3",
+   "size": "2546606"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t02.ogg",
+   "size": "1294774"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t02.png",
+   "size": "7516"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d2t03.flac",
+   "size": "69352833"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t03.mp3",
+   "size": "16012830"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t03.ogg",
+   "size": "7999616"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t03.png",
+   "size": "10219"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d2t04.flac",
+   "size": "102776857"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t04.mp3",
+   "size": "23830646"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t04.ogg",
+   "size": "11774194"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t04.png",
+   "size": "9353"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d2t05.flac",
+   "size": "59864311"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d2t05.mp3",
+   "size": "14845372"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d2t05.ogg",
+   "size": "7388287"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d2t05.png",
+   "size": "9849"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d3t01.flac",
+   "size": "29989364"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t01.mp3",
+   "size": "6978601"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t01.ogg",
+   "size": "3382475"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t01.png",
+   "size": "11311"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d3t02.flac",
+   "size": "106398071"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t02.mp3",
+   "size": "24310098"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t02.ogg",
+   "size": "11765618"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t02.png",
+   "size": "9459"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d3t03.flac",
+   "size": "13008584"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t03.mp3",
+   "size": "2811295"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t03.ogg",
+   "size": "1372226"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t03.png",
+   "size": "13094"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d3t04.flac",
+   "size": "92690366"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t04.mp3",
+   "size": "22530792"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t04.ogg",
+   "size": "10898963"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t04.png",
+   "size": "9885"
+  },
+  {
+   "format": "Flac",
+   "name": "gd77-05-08d3t05.flac",
+   "size": "35115539"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd77-05-08d3t05.mp3",
+   "size": "7773288"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd77-05-08d3t05.ogg",
+   "size": "3747121"
+  },
+  {
+   "format": "PNG",
+   "name": "gd77-05-08d3t05.png",
+   "size": "10251"
+  },
+  {
+   "format": "JPEG",
+   "name": "gd770508_originalback.jpg",
+   "size": "576033"
+  },
+  {
+   "format": "JPEG Thumb",
+   "name": "gd770508_originalback_thumb.jpg",
+   "size": "5520"
+  },
+  {
+   "format": "JPEG",
+   "name": "gd770508_originalfront.jpg",
+   "size": "815305"
+  },
+  {
+   "format": "JPEG Thumb",
+   "name": "gd770508_originalfront_thumb.jpg",
+   "size": "9756"
+  },
+  {
+   "format": "JPEG",
+   "name": "gd770508_originalposter.jpg",
+   "size": "238286"
+  },
+  {
+   "format": "JPEG Thumb",
+   "name": "gd770508_originalposter_thumb.jpg",
+   "size": "8198"
+  }
+ ],
+ "files_count": 110,
+ "metadata": {
+  "access-restricted-item": "true",
+  "addeddate": "2011-01-11 02:26:08",
+  "backup_location": "ia903608_12",
+  "collection": [
+   "GratefulDead",
+   "etree",
+   "stream_only"
+  ],
+  "coverage": "Ithaca, NY",
+  "creator": "Grateful Dead",
+  "date": "1977-05-08",
+  "description": "Set 1\n\nMinglewood Blues, Loser, El Paso, They Love Each Other, Jack Straw, Deal, Lazy Lightning > Supplication, Brown Eyed Women, Mama Tried, Row Jimmy, Dancin' In The Streets\n\nSet 2\n\nScarlet Begonias > Fire On The Mountain, Estimated Prophet, Saint Stephen > Not Fade Away > Saint Stephen > Morning Dew \n\nE: One More Saturday Night\n\nCornell University",
+  "identifier": "gd1977-05-08.111493.mtx.seamons.sbeok.flac16",
+  "mediatype": "etree",
+  "notes": "1) Warning: this might steal your face - the sound is impeccable, thanks to truly excellent sources for a matrix.\n\n\nJerry Garcia - Lead Guitar, Vocals\nDonna Jean Godchaux - Vocals\nKeith Godchaux - Keyboards\nMickey Hart - Drums\nBill Kreutzmann - Drums\nPhil Lesh - Electric Bass, Vocals\nBob Weir - Rhythm Guitar, Vocals\n\n\n\n*40th Matrix* \n\n----------------------------------------------------\nSBD (shnid=4982):\n\nBetty Board -- Master 7\" Nagra reels 1/2 track @ 7.5ips>Sony PCM 501. Playback on Sony PCM 701>DAT (Digital Transfer) -- Rob Eaton DBX Decoding (Spring '99) Playback on Panasonic 4100 DAT>DB 924 D/A>Dolby 361's w/dbx K9-22 Cards>DB 124 A/D>Neve Capricorn (Digital mixing console)>DB 300S>Panasonic 4100 DAT>DAT>Digi Coax Cable>Tascam CD-RW 700>CDR (x1)>SHN (Rob Eaton remaster)\n\n----------------------------------------------------\nAUD (shnid=29303):\n\nHandheld Shure 57's, 10 Feet From Stage, DFC>TC152>MC\nMC>CDR>EAC>WAV>FLAC\n\nNotes: 10 Feet From Stage = Great Instrument Pickup,\nVocals A Bit Lower Than Moore's Copy.\nA Few Pauses But Not Many, Tape Filp After Supplication,\nFlip During NFA Crossfaded And Is Barely Noticeable,\nProbably Lost 3-4 Sec's,\nMinimal Crowd Chatter, But With Handheld Mic's, Up Front,\nThere Are A Few Spots Where In An Ideal World, A Few People\nWould Have Been Standing Somewhere Else.\nIf Anyone Wants To Matrix This Feel Free, I'd Love To Hear It!\n\nRecording And Transfer: Jeff Stevenson\n\n---------------------------------------------------\nThank you to Rob Eaton for the SBD transfer,\nand to Jeff Stevenson for recording this all-time great show.\n\nMatrix by Hunter Seamons using Final Cut Pro (SHN & FLAC>AIFF>Final Cut>WAV>FLAC) \n\nI removed a \"click\" sound I mistakenly added to the AUD-only portion of Supplication at 0:06. I fixed this by patching in the unscathed AUD there, rather than using a de-clicker filter. This \"click\" had always driven me nuts and warranted a fixing.\n\nThank you for your continued patience and support.\n\n-Hunter\n\nFebruary 14, 2010",
+  "publicdate": "2011-01-11 12:48:12",
+  "runtime": "176:41.31",
+  "source": "Matrix by Hunter Seamons using Final Cut Pro (SHN & FLAC>AIFF>Final Cut>WAV>FLAC); this source fixes a flaw in d1t08 from <a href=\"http://db.etree.org/shn/97274\">source ID 97274</a>",
+  "subject": "Matrix;Soundboard;Hunter Seamons",
+  "title": "Grateful Dead Live at Barton Hall on 1977-05-08",
+  "transferer": "Hunter Seamons",
+  "type": "sound",
+  "updatedate": [
+   "2011-01-11 12:49:09",
+   "2011-03-24 03:51:34",
+   "2011-03-24 04:06:54"
+  ],
+  "updater": [
+   "Matthew Vernon",
+   "Matthew Vernon",
+   "Matthew Vernon"
+  ],
+  "uploader": "mvernon54@yahoo.com",
+  "venue": "Barton Hall",
+  "year": "1977"
+ }
+}

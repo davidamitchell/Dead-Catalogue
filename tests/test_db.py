@@ -1,10 +1,11 @@
 import copy
 import json
+import sqlite3
 from pathlib import Path
 
 import pytest
 
-from src.db import DatasetError, connect, load_dataset
+from src.db import TABLES, DatasetError, connect, load_dataset
 from src.export import export_all, table_rows
 from src.main import check, main
 
@@ -121,14 +122,7 @@ def test_exports_are_byte_identical_across_runs(dummy, tmp_path):
     load_dataset(conn, dummy)
     second = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "b")}
     assert first == second
-    assert set(first) == {
-        "sources.csv",
-        "events.csv",
-        "facts.csv",
-        "recordings.csv",
-        "conflicts.csv",
-        "catalogue.json",
-    }
+    assert set(first) == {f"{t}.csv" for t in TABLES} | {"catalogue.json"}
     assert json.loads(first["catalogue.json"])["conflicts"][0]["field"] == "venue"
 
 
@@ -148,3 +142,93 @@ def test_cli_reports_bad_dataset(tmp_path, capsys):
     bad.write_text('{"facts": [{"show_date": "x"}]}')
     assert main(["load", str(bad), "--db", str(tmp_path / "c.db")]) == 2
     assert "error:" in capsys.readouterr().err
+
+
+def _setlist(songs, source="jerrybase", number=1):
+    return {
+        "show_date": "1970-02-14",
+        "show_number": number,
+        "source_id": source,
+        "source_ref": f"https://example.test/{source}/{number}",
+        "songs": songs,
+    }
+
+
+def _src(name="jerrybase"):
+    return {"sources": [{"source_id": name, "name": name}]}
+
+
+A = [
+    {"set": "Set 1", "position": 1, "song": "Dark Star", "segue": True},
+    {"set": "Set 1", "position": 2, "song": "St. Stephen"},
+]
+
+
+def test_setlist_loads_as_one_version_with_ordered_performances_and_segues():
+    conn = connect(":memory:")
+    load_dataset(conn, {**_src(), "setlists": [_setlist(list(reversed(A)))]})
+    rows = conn.execute("SELECT position, song_raw, segue FROM performances ORDER BY position")
+    assert rows.fetchall() == [(1, "Dark Star", 1), (2, "St. Stephen", 0)]
+    assert conn.execute("SELECT COUNT(*) FROM setlist_versions").fetchone()[0] == 1
+
+
+def test_changed_setlist_is_a_second_version_and_nothing_is_overwritten():
+    conn = connect(":memory:")
+    b = [{**A[0], "segue": False}, A[1]]
+    for songs in (A, b, A):  # A, then B, then A again
+        load_dataset(conn, {**_src(), "setlists": [_setlist(songs)]})
+    assert conn.execute("SELECT COUNT(*) FROM setlist_versions").fetchone()[0] == 2
+    assert conn.execute("SELECT COUNT(*) FROM performances").fetchone()[0] == 4
+
+
+def test_two_shows_one_date_are_two_events_with_default_act():
+    conn = connect(":memory:")
+    load_dataset(
+        conn,
+        {**_src(), "setlists": [_setlist(A, number=1), _setlist(A, number=2)]},
+    )
+    assert conn.execute("SELECT show_number, act_id FROM events ORDER BY 1").fetchall() == [
+        (1, "grateful_dead"),
+        (2, "grateful_dead"),
+    ]
+
+
+def test_changing_an_events_act_is_rejected():
+    conn = connect(":memory:")
+    ev = {"show_date": "1970-02-14", "show_number": 1}
+    load_dataset(conn, {"events": [{**ev, "act_id": "dead_and_company"}]})
+    with pytest.raises(DatasetError):
+        load_dataset(conn, {"events": [{**ev, "act_id": "grateful_dead"}]})
+
+
+def test_alias_cannot_move_to_another_song():
+    conn = connect(":memory:")
+    load_dataset(conn, {"songs": [{"song_id": "a", "name": "A", "aliases": ["Alpha"]}]})
+    with pytest.raises(DatasetError):
+        load_dataset(conn, {"songs": [{"song_id": "b", "name": "B", "aliases": ["Alpha"]}]})
+
+
+def test_bad_setlist_loads_nothing():
+    conn = connect(":memory:")
+    bad = _setlist([A[0], {**A[1], "position": 1}])
+    with pytest.raises(DatasetError):
+        load_dataset(conn, {**_src(), "setlists": [bad]})
+    assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
+
+
+def test_v1_database_is_migrated_with_rows_kept(tmp_path):
+    path = tmp_path / "v1.db"
+    old = sqlite3.connect(path)
+    old.executescript(
+        "CREATE TABLE sources (source_id TEXT PRIMARY KEY, name TEXT NOT NULL);"
+        "CREATE TABLE events (show_date TEXT NOT NULL, show_number INTEGER NOT NULL,"
+        " PRIMARY KEY (show_date, show_number));"
+        "INSERT INTO events VALUES ('1970-02-14', 2);"
+    )
+    old.commit()
+    old.close()
+    conn = connect(path)
+    assert conn.execute("SELECT show_date, show_number, act_id FROM events").fetchall() == [
+        ("1970-02-14", 2, "grateful_dead")
+    ]
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == 2

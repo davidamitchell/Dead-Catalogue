@@ -1,0 +1,415 @@
+[
+ {
+  "decade": "1960s",
+  "pair": "DL-CMU",
+  "note": "no overlap (coverage)"
+ },
+ {
+  "decade": "1960s",
+  "pair": "DL-SN",
+  "shows_a": 539,
+  "shows_b": 549,
+  "aligned": 439,
+  "align_rate_vs_smaller": 0.814,
+  "both_nonempty": 190,
+  "exact_match_rate": 0.511,
+  "precision_b_vs_a": 0.891,
+  "recall_b_vs_a": 0.87,
+  "segue_adj_jaccard": 0.777,
+  "disagreement_types": {
+   "larger disagreement": 35,
+   "SN subset (songs missing in SN)": 35,
+   "DL subset (songs missing in DL)": 16,
+   "1-2 song swap/title mismatch": 7
+  }
+ },
+ {
+  "decade": "1960s",
+  "pair": "DL-AO",
+  "shows_a": 539,
+  "shows_b": 459,
+  "aligned": 399,
+  "align_rate_vs_smaller": 0.869,
+  "both_nonempty": 126,
+  "exact_match_rate": 0.492,
+  "precision_b_vs_a": 0.894,
+  "recall_b_vs_a": 0.871,
+  "segue_adj_jaccard": 0.512,
+  "disagreement_types": {
+   "AO subset (songs missing in AO)": 35,
+   "DL subset (songs missing in DL)": 14,
+   "larger disagreement": 14,
+   "1-2 song swap/title mismatch": 1
+  }
+ },
+ {
+  "decade": "1960s",
+  "pair": "CMU-SN",
+  "note": "no overlap (coverage)"
+ },
+ {
+  "decade": "1960s",
+  "pair": "CMU-AO",
+  "note": "no overlap (coverage)"
+ },
+ {
+  "decade": "1960s",
+  "pair": "SN-AO",
+  "shows_a": 549,
+  "shows_b": 459,
+  "aligned": 422,
+  "align_rate_vs_smaller": 0.919,
+  "both_nonempty": 140,
+  "exact_match_rate": 0.479,
+  "precision_b_vs_a": 0.895,
+  "recall_b_vs_a": 0.887,
+  "segue_adj_jaccard": 0.504,
+  "disagreement_types": {
+   "larger disagreement": 27,
+   "AO subset (songs missing in AO)": 25,
+   "SN subset (songs missing in SN)": 17,
+   "1-2 song swap/title mismatch": 4
+  }
+ },
+ {
+  "decade": "1970s",
+  "pair": "DL-CMU",
+  "shows_a": 685,
+  "shows_b": 462,
+  "aligned": 458,
+  "align_rate_vs_smaller": 0.991,
+  "both_nonempty": 449,
+  "exact_match_rate": 0.639,
+  "precision_b_vs_a": 0.992,
+  "recall_b_vs_a": 0.95,
+  "segue_adj_jaccard": 0.0,
+  "disagreement_types": {
+   "CMU subset (songs missing in CMU)": 113,
+   "DL subset (songs missing in DL)": 19,
+   "larger disagreement": 16,
+   "1-2 song swap/title mismatch": 14
+  }
+ },
+ {
+  "decade": "1970s",
+  "pair": "DL-SN",
+  "shows_a": 685,
+  "shows_b": 730,
+  "aligned": 659,
+  "align_rate_vs_smaller": 0.962,
+  "both_nonempty": 638,
+  "exact_match_rate": 0.643,
+  "precision_b_vs_a": 0.968,
+  "recall_b_vs_a": 0.952,
+  "segue_adj_jaccard": 0.911,
+  "disagreement_types": {
+   "SN subset (songs missing in SN)": 110,
+   "larger disagreement": 68,
+   "DL subset (songs missing in DL)": 32,
+   "1-2 song swap/title mismatch": 18
+  }
+ },
+ {
+  "decade": "1970s",
+  "pair": "DL-AO",
+  "shows_a": 685,
+  "shows_b": 672,
+  "aligned": 659,
+  "align_rate_vs_smaller": 0.981,
+  "both_nonempty": 587,
+  "exact_match_rate": 0.589,
+  "precision_b_vs_a": 0.961,
+  "recall_b_vs_a": 0.937,
+  "segue_adj_jaccard": 0.742,
+  "disagreement_types": {
+   "AO subset (songs missing in AO)": 139,
+   "DL subset (songs missing in DL)": 67,
+   "larger disagreement": 29,
+   "1-2 song swap/title mismatch": 6
+  }
+ },
+ {
+  "decade": "1970s",
+  "pair": "CMU-SN",
+  "shows_a": 462,
+  "shows_b": 730,
+  "aligned": 460,
+  "align_rate_vs_smaller": 0.996,
+  "both_nonempty": 450,
+  "exact_match_rate": 0.758,
+  "precision_b_vs_a": 0.959,
+  "recall_b_vs_a": 0.991,
+  "segue_adj_jaccard": 0.0,
+  "disagreement_types": {
+   "CMU subset (songs missing in CMU)": 58,
+   "larger disagreement": 24,
+   "1-2 song swap/title mismatch": 17,
+   "SN subset (songs missing in SN)": 10
+  }
+ },
+ {
+  "decade": "1970s",
+  "pair": "CMU-AO",
+  "shows_a": 462,
+  "shows_b": 672,
+  "aligned": 458,
+  "align_rate_vs_smaller": 0.991,
+  "both_nonempty": 426,
+  "exact_match_rate": 0.601,
+  "precision_b_vs_a": 0.955,
+  "recall_b_vs_a": 0.961,
+  "segue_adj_jaccard": 0.0,
+  "disagreement_types": {
+   "CMU subset (songs missing in CMU)": 81,
+   "AO subset (songs missing in AO)": 47,
+   "larger disagreement": 31,
+   "1-2 song swap/title mismatch": 11
+  }
+ },
+ {
+  "decade": "1970s",
+  "pair": "SN-AO",
+  "shows_a": 730,
+  "shows_b": 672,
+  "aligned": 663,
+  "align_rate_vs_smaller": 0.987,
+  "both_nonempty": 592,
+  "exact_match_rate": 0.552,
+  "precision_b_vs_a": 0.949,
+  "recall_b_vs_a": 0.941,
+  "segue_adj_jaccard": 0.715,
+  "disagreement_types": {
+   "AO subset (songs missing in AO)": 104,
+   "SN subset (songs missing in SN)": 85,
+   "larger disagreement": 61,
+   "1-2 song swap/title mismatch": 15
+  }
+ },
+ {
+  "decade": "1980s",
+  "pair": "DL-CMU",
+  "shows_a": 716,
+  "shows_b": 722,
+  "aligned": 715,
+  "align_rate_vs_smaller": 0.999,
+  "both_nonempty": 715,
+  "exact_match_rate": 0.894,
+  "precision_b_vs_a": 0.99,
+  "recall_b_vs_a": 0.995,
+  "segue_adj_jaccard": 0.0,
+  "disagreement_types": {
+   "CMU subset (songs missing in CMU)": 43,
+   "DL subset (songs missing in DL)": 26,
+   "1-2 song swap/title mismatch": 4,
+   "larger disagreement": 3
+  }
+ },
+ {
+  "decade": "1980s",
+  "pair": "DL-SN",
+  "shows_a": 716,
+  "shows_b": 749,
+  "aligned": 716,
+  "align_rate_vs_smaller": 1.0,
+  "both_nonempty": 716,
+  "exact_match_rate": 0.838,
+  "precision_b_vs_a": 0.987,
+  "recall_b_vs_a": 0.988,
+  "segue_adj_jaccard": 0.896,
+  "disagreement_types": {
+   "SN subset (songs missing in SN)": 46,
+   "DL subset (songs missing in DL)": 34,
+   "larger disagreement": 21,
+   "1-2 song swap/title mismatch": 15
+  }
+ },
+ {
+  "decade": "1980s",
+  "pair": "DL-AO",
+  "shows_a": 716,
+  "shows_b": 723,
+  "aligned": 715,
+  "align_rate_vs_smaller": 0.999,
+  "both_nonempty": 713,
+  "exact_match_rate": 0.79,
+  "precision_b_vs_a": 0.979,
+  "recall_b_vs_a": 0.994,
+  "segue_adj_jaccard": 0.825,
+  "disagreement_types": {
+   "DL subset (songs missing in DL)": 93,
+   "AO subset (songs missing in AO)": 35,
+   "larger disagreement": 12,
+   "1-2 song swap/title mismatch": 10
+  }
+ },
+ {
+  "decade": "1980s",
+  "pair": "CMU-SN",
+  "shows_a": 722,
+  "shows_b": 749,
+  "aligned": 720,
+  "align_rate_vs_smaller": 0.997,
+  "both_nonempty": 720,
+  "exact_match_rate": 0.857,
+  "precision_b_vs_a": 0.993,
+  "recall_b_vs_a": 0.988,
+  "segue_adj_jaccard": 0.0,
+  "disagreement_types": {
+   "SN subset (songs missing in SN)": 32,
+   "CMU subset (songs missing in CMU)": 31,
+   "larger disagreement": 23,
+   "1-2 song swap/title mismatch": 17
+  }
+ },
+ {
+  "decade": "1980s",
+  "pair": "CMU-AO",
+  "shows_a": 722,
+  "shows_b": 723,
+  "aligned": 717,
+  "align_rate_vs_smaller": 0.993,
+  "both_nonempty": 716,
+  "exact_match_rate": 0.788,
+  "precision_b_vs_a": 0.985,
+  "recall_b_vs_a": 0.994,
+  "segue_adj_jaccard": 0.0,
+  "disagreement_types": {
+   "CMU subset (songs missing in CMU)": 102,
+   "AO subset (songs missing in AO)": 27,
+   "larger disagreement": 12,
+   "1-2 song swap/title mismatch": 11
+  }
+ },
+ {
+  "decade": "1980s",
+  "pair": "SN-AO",
+  "shows_a": 749,
+  "shows_b": 723,
+  "aligned": 717,
+  "align_rate_vs_smaller": 0.992,
+  "both_nonempty": 715,
+  "exact_match_rate": 0.744,
+  "precision_b_vs_a": 0.978,
+  "recall_b_vs_a": 0.991,
+  "segue_adj_jaccard": 0.762,
+  "disagreement_types": {
+   "SN subset (songs missing in SN)": 97,
+   "larger disagreement": 35,
+   "AO subset (songs missing in AO)": 33,
+   "1-2 song swap/title mismatch": 18
+  }
+ },
+ {
+  "decade": "1990s",
+  "pair": "DL-CMU",
+  "shows_a": 418,
+  "shows_b": 420,
+  "aligned": 416,
+  "align_rate_vs_smaller": 0.995,
+  "both_nonempty": 416,
+  "exact_match_rate": 0.707,
+  "precision_b_vs_a": 0.981,
+  "recall_b_vs_a": 0.984,
+  "segue_adj_jaccard": 0.351,
+  "disagreement_types": {
+   "DL subset (songs missing in DL)": 50,
+   "CMU subset (songs missing in CMU)": 32,
+   "1-2 song swap/title mismatch": 30,
+   "larger disagreement": 10
+  }
+ },
+ {
+  "decade": "1990s",
+  "pair": "DL-SN",
+  "shows_a": 418,
+  "shows_b": 432,
+  "aligned": 418,
+  "align_rate_vs_smaller": 1.0,
+  "both_nonempty": 418,
+  "exact_match_rate": 0.794,
+  "precision_b_vs_a": 0.987,
+  "recall_b_vs_a": 0.985,
+  "segue_adj_jaccard": 0.761,
+  "disagreement_types": {
+   "SN subset (songs missing in SN)": 29,
+   "1-2 song swap/title mismatch": 26,
+   "larger disagreement": 16,
+   "DL subset (songs missing in DL)": 15
+  }
+ },
+ {
+  "decade": "1990s",
+  "pair": "DL-AO",
+  "shows_a": 418,
+  "shows_b": 420,
+  "aligned": 417,
+  "align_rate_vs_smaller": 0.998,
+  "both_nonempty": 416,
+  "exact_match_rate": 0.856,
+  "precision_b_vs_a": 0.986,
+  "recall_b_vs_a": 0.996,
+  "segue_adj_jaccard": 0.778,
+  "disagreement_types": {
+   "DL subset (songs missing in DL)": 37,
+   "AO subset (songs missing in AO)": 21,
+   "larger disagreement": 2
+  }
+ },
+ {
+  "decade": "1990s",
+  "pair": "CMU-SN",
+  "shows_a": 420,
+  "shows_b": 432,
+  "aligned": 419,
+  "align_rate_vs_smaller": 0.998,
+  "both_nonempty": 419,
+  "exact_match_rate": 0.652,
+  "precision_b_vs_a": 0.976,
+  "recall_b_vs_a": 0.969,
+  "segue_adj_jaccard": 0.387,
+  "disagreement_types": {
+   "SN subset (songs missing in SN)": 52,
+   "1-2 song swap/title mismatch": 45,
+   "larger disagreement": 30,
+   "CMU subset (songs missing in CMU)": 19
+  }
+ },
+ {
+  "decade": "1990s",
+  "pair": "CMU-AO",
+  "shows_a": 420,
+  "shows_b": 420,
+  "aligned": 417,
+  "align_rate_vs_smaller": 0.993,
+  "both_nonempty": 416,
+  "exact_match_rate": 0.673,
+  "precision_b_vs_a": 0.974,
+  "recall_b_vs_a": 0.981,
+  "segue_adj_jaccard": 0.305,
+  "disagreement_types": {
+   "AO subset (songs missing in AO)": 50,
+   "CMU subset (songs missing in CMU)": 44,
+   "1-2 song swap/title mismatch": 29,
+   "larger disagreement": 13
+  }
+ },
+ {
+  "decade": "1990s",
+  "pair": "SN-AO",
+  "shows_a": 432,
+  "shows_b": 420,
+  "aligned": 418,
+  "align_rate_vs_smaller": 0.995,
+  "both_nonempty": 417,
+  "exact_match_rate": 0.767,
+  "precision_b_vs_a": 0.973,
+  "recall_b_vs_a": 0.987,
+  "segue_adj_jaccard": 0.673,
+  "disagreement_types": {
+   "SN subset (songs missing in SN)": 42,
+   "1-2 song swap/title mismatch": 24,
+   "larger disagreement": 16,
+   "AO subset (songs missing in AO)": 15
+  }
+ }
+]

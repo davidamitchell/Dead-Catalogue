@@ -1,0 +1,11 @@
+# Acts to collect. Add a band here to collect it; no code change is needed.
+# `jerrybase` says how this act appears in a jerrybase year list.
+include_categories: [Public]
+# A stored page is fetched again once every this many weeks; the sites do not say when a page changes.
+recheck_weeks: 8
+acts:
+  - act_id: grateful_dead
+    name: Grateful Dead
+    jerrybase:
+      band: Grateful Dead
+      act_type: GD

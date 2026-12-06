@@ -1,0 +1,25 @@
+name: devcontainer
+
+# W-0003: build the devcontainer and run the checks inside it, so the dev environment is proven.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .devcontainer/**
+      - pyproject.toml
+      - Makefile
+      - .github/workflows/devcontainer.yml
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: python --version && make check && make test

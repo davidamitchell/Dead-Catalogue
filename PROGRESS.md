@@ -50,6 +50,129 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Not done: the `stage0` workflow has not been run on GitHub. A `workflow_dispatch` workflow can only be started once the file is on `main`, so W-0002 stays `active` until PR #4 merges and the run passes.
 - W-0004 (archive_org spike) not started. This environment has no network access, so the live API cannot be reached here.
 
+## 2026-12-05: PR #4 merged, W-0004 archive_org spike done
+
+- PR #4 merged. On main: `ci`, `copilot-setup-steps`, and a manual `stage0` run all passed. W-0003 still has `sync-skills` and the devcontainer build to verify.
+- W-0004 closed. The spike ran as a workflow because the build environment has no network. Findings are in `learnings.md`; trimmed fixtures are in `tests/fixtures/archive_org/` (search result plus 23 metadata files).
+- W-0005 moved to `ready`.
+
+## 2026-12-05: fetch client and source exploration (W-0014, W-0015)
+
+- Added `src/fetch.py` and `tests/test_fetch.py`: header-first pacing (`Retry-After`, `RateLimit-*`, `Crawl-delay`), exponential backoff as the fallback, robots.txt per RFC 9309, manual redirects with a robots recheck, and a response cache. ADR-0010 records the rule and extends ADR-0006.
+- Added `src/explore.py`, `scripts/explore_sources.py`, `tests/test_explore.py` and the `explore-sources` workflow. It captures status, headers and body from each source through the fetch client, for W-0015.
+- Backlog: W-0014 added and done, W-0015 added as ready, stack renumbered. Policy now says recordings attach to events and that archive_org and etree metadata is uploader-typed.
+- Instructions: header-handling rule, source-role rule, repository layout, and one open PR. README gained a layout note.
+- Work continues on PR #5's branch, so there is still one PR.
+
+## 2026-12-05: first exploration run, challenge detection (W-0015, W-0016)
+
+- Read the `explore-sources` artifact. All five sources answered 200 with no rate-limit headers. etreedb.org served a Turnstile challenge, so the etree hypothesis (W-0008) is now in doubt. deadlists is server-rendered, which corrects its "client-side" hypothesis (W-0010).
+- Filled in `docs/sources.md` with roles, access rules and lookup patterns. Added findings to the contexts of W-0006, W-0008 and W-0010.
+- W-0016 added and done: the fetch client raises `ChallengeError` on a 2xx challenge page and does not cache it. Two tests added (35 total). ADR-0010 updated.
+- W-0015 is `active`. Slice 2 (show pages for 1977-05-08 and 1970-02-14) is next.
+
+## 2026-12-06: skills update and phase-1 plan (W-0017 to W-0033)
+
+- Updated the skills submodule (adds `remote-client-etiquette`, cross-references in `swe`, `tdd`, `code-review`). Reviewed the repo against it; gaps are in W-0017 (instructions) and W-0018 (fetch client).
+- Backlog: added the eleven phase-1 completion conditions, assumptions A1 to A8, a rewritten stack, and items W-0017 to W-0033.
+- A `rubber-duck` review of the plan produced twelve findings. Added W-0031 (show matching), W-0032 (song identity), W-0033 (resumable batches). Amended W-0020, W-0021, W-0022, W-0019, W-0025, W-0026, W-0027 and W-0028.
+- No code changed. Building waits for the user to confirm the plan and answer the open questions (A3 affinity definition, ISO claim wording, database storage, config format).
+
+## 2026-12-06: plan decisions confirmed
+
+- User confirmed the A3 affinity definition and the ISO "aligned assessment" wording. Config format is YAML, and bands must be addable by configuration with no code change (W-0020, W-0021, W-0029). Database storage is still open for W-0019; the user asked if it can be committed.
+
+## 2026-12-06: W-0017, W-0018, W-0019, W-0025 done
+
+- W-0018: `src/fetch.py` now meets the `remote-client-etiquette` checklist: jitter (added on top of server waits), per-request deadline, shared retry budget, per-host circuit breaker, conditional requests with `Cache-Control` and entry expiry, both draft `RateLimit` syntaxes with low-quota slowing, 24 hour robots.txt (60 seconds when it failed), enforced `User-Agent` contact, and `Fetcher.signals`. 19 tests added (54 total); the checklist-to-test map is at the top of `tests/test_fetch.py`. A code-review sub-agent found four issues (a huge quota reset slept for an hour, a failed robots fetch cached for a day, multi-policy `RateLimit`, the wall clock not injected); all fixed with tests. The curl spike script and its workflow are removed.
+- W-0017: instructions list the new skills, point at `remote-client-etiquette` instead of restating it, add `data/` to the layout and a review chain; README and ADR-0010 trimmed to project choices.
+- W-0019: ADR-0011 (committed exports are the state; database rebuilt each run; one `data/weekly` PR; change-only history). It amends ADR-0002. A rubber-duck sub-agent found publication races, an unmerged-PR data loss, a history contradiction, a CI-approval gap and a growth claim that did not hold; the ADR was rewritten.
+- W-0025: `docs/quality.md`. Characteristic names are from memory (no network) and are to be checked in W-0030.
+- Next: W-0015 slice 2 and W-0003, then Stage 1.
+
+## 2026-12-06: source exploration finished (W-0015, W-0006, W-0010)
+
+- Ran `explore-sources` twice with show-list and show-page seeds. Saved trimmed fixtures in `tests/fixtures/jerrybase/`, `jerrygarcia/` and `deadlists/`. `docs/sources.md` now has per-source strengths, access rules, song-name variants and show numbering.
+- W-0015, W-0006 and W-0010 done; W-0009 is ready (1970-02-14 labelling on jerrygarcia still to check). Priority stack renumbered.
+
+## 2026-12-06: W-0003 done
+
+- Added `.github/workflows/devcontainer.yml`. Manual runs of it and `sync-skills` both passed. PR-triggered runs from the bot need approval, so dispatch with `gh workflow run <file> --ref <branch>`.
+
+## 2026-12-06: W-0005 done
+
+- Added `src/sources/archive_org.py` and tests on the 23 saved 1977-05-08 recordings: one event, 23 recordings, facts with source references, identical rows and exports on a second load. 56 tests pass.
+
+## 2026-12-06: review fixes and W-0020 done
+
+- Review of PR 5 by a sub-agent: fixed a merged bullet and a stale cache note in BACKLOG.md, a wrong decision number in ADR-0011, and W-0007 dependencies (now W-0020 and W-0031).
+- Schema v2 (ADR-0012): setlist versions and performances, songs and aliases, acts and `events.act_id`, runs, unattached records, `user_version` migration. 63 tests pass.
+
+## 2026-12-06: thin vertical slice 1 live (W-0031, W-0034)
+
+- Built `src/sources/jerrybase.py`, `src/matching.py`, `src/pipeline.py`, `scripts/populate.py` and the `populate` workflow. Live run 47594052211 populated 3 events, 61 recordings, 48 performances; second load identical. Added `recording_facts`, `SINGLE_VALUED_FIELDS`, ADR-0013 (BeautifulSoup) and an ADR-0012 addendum. Reorganised the backlog into thin slices (stack rewritten; W-0034 and W-0035 added). 72 tests pass.
+
+## 2026-12-06 — May 1977 populated live; exports committed; tests renamed by function
+
+- Live `populate` 1977 5 (run 47594397573): 19 events, 288 recordings, 781 recording facts, 402 performances, 0 conflicts, 0 skipped, 0 unattached; rerun identical. About 8 minutes of archive.org searches at the 1.5 second floor plus server delay.
+- Committed the exports to `data/` (ADR-0011: exports are the stored state; the `.db` is a build product and is not committed). Until now they existed only as workflow artifacts.
+- Renamed `tests/test_slice2.py` to `tests/test_event_selection.py`; tests are named for the function they cover, not the delivery slice.
+
+## 2026-12-06 — Backlog review, `data/` rename, state restored between runs (W-0038)
+
+- Renamed the committed folder `exports/` to `data/` (user's naming) and updated references.
+- A sub-agent reviewed the backlog, learnings and schema. Fixed: stack order against dependencies, W-0035 note under the wrong item, W-0036 scoped down to a practical refactor, dependency of W-0021 narrowed to the sources in use, close-out gates named. Added W-0038 and the slice 2b paragraph; archive-only dates noted for W-0028.
+- Built W-0038: `import_all`, `populate` restores `data/` before loading. Live June 1977 run added 4 public shows to the 19 from May; both months are in `data/` and the rerun was identical.
+- Open from the review: song identity is empty (W-0032), setlist completeness and current-version state for the queries (W-0021, W-0022), segue exclusion rule needs one definition (W-0027).
+
+## 2026-12-06 — deadlists second source, per-decade queries, restart idempotency (W-0037)
+
+- Built the deadlists adapter and loaded it live for May 1977 (19 setlists, 5 venue conflicts).
+- Added `src/queries.py` (per-decade most/least played, affinity, anti-affinity) as an end-to-end smoke inside `populate`; correctness is deliberately not evaluated yet.
+- `populate` now proves three things per run: a reload changes nothing, a fresh database rebuilt only from the written files then reloaded gives identical files, and the query results repeat.
+
+## 2026-12-06 — widened to all of 1977
+
+- `populate` now takes a year and several months (or `all`), shares one fetcher, and writes the data after each month.
+- Live run 47600744567 for 1977, all months: 60 events, 830 recordings, 120 setlist versions, 2478 performances, 37 conflicts (33 venue, 4 location), 0 unattached. Rerun, restart-from-files and query results identical. Committed `data/`.
+- Skipped by jerrybase category: Private and Canceled dates. Months 7 and 8 have no shows.
+- The run finished well inside the timeout, so a full year is practical at this request volume; a multi-year load is not yet measured (W-0028, W-0033).
+
+## 2026-12-06 — song identity (W-0032) and fetch-side dedupe spike (W-0039)
+
+- `src/songs.py` fills `performances.song_id`: jerrybase song id, then curated alias (`config/songs.yaml`), then a unique normalised-name match; otherwise NULL. 1977: 83 songs, 6 curated aliases, 3 unresolved names, all deadlists-only. `song_aliases` now records each alias's source (ADR-0012 amended). Tests in `tests/test_songs.py`, written red first. The committed `data/` was regenerated offline from the files.
+- Spike run 47606543532 on revalidation: no source sends ETag or Last-Modified on the pages we use, and neither jerrybase nor deadlists has a sitemap, so conditional requests and a persisted HTTP cache would save nothing. archive.org supports one query per year and an `addeddate` since-last-run query. Added W-0039 (fetch-side dedupe from our own stored data) and put it first in slice 5.
+
+## 2026-12-06 — fetch-side dedupe, archive.org (W-0039 rules 1 and 2)
+
+- `archive_org.search_year` replaces the per-date search; `collect(known=...)` skips metadata for stored recordings; `build_month`/`build_dataset` take `archive_index` and `known_recordings`; `populate` logs requests made per host.
+- Live run 47606969228 (1977, all months, over committed data): archive.org requests 475 -> 2, `data/` byte-identical to the committed files, idempotency checks OK. jerrybase (73) and deadlists (62) are still fully fetched; rule 3 is next.
+
+## 2026-12-06 — fetch-side dedupe, jerrybase and deadlists (W-0039 rule 3)
+
+- Added `src/recheck.py` (`due`, `held_pages`), `held_events`/`held_shows` in `build_month`, `deadlists.collect(held=...)`, `Fetcher(reuse_for)`, config `recheck_weeks`.
+- Live run 47608426161 over committed 1977 data: archive.org 2, jerrybase 12, deadlists 12 requests (from 475/73/62); `data/` byte-identical; idempotency checks OK.
+
+## 2026-12-06 — Claude investigation: per-decade setlist statistics
+
+One-off analysis in `Claude-investigation/`, kept apart from the Phase 1 pipeline. It answers per decade: most played song, least played songs, song-pair affinity and anti-affinity. Findings are in `Claude-investigation/reports/REPORT.md`.
+
+- Origin sites (archive.org, setlist.fm, Relisten, Deadlists, CMU) were blocked by the environment proxy. The data came from GitHub mirrors at pinned commits, listed in the investigation README.
+- Four partly independent lineages: Deadlists (gdshowsdb), CMU (gdScraper), a setlists.net-style user DB (GDeadSetLists), and archive.org tracklists (grateful-dead-db).
+- Three other repos turned out to be copies or derivatives of these and were not counted as lineages: gdql (Relisten), cdhaskett (CMU copy) and the "Deadbase XI" OCR (Deadlists format).
+- Not done: Tier A (official release) sources, tour-level strata, and a pinned hash seed for the Monte Carlo nulls.
+
+## 2026-12-06 Repo discovery and dataset pull (Claude-investigation)
+- Searched GitHub (repo and code search). 418 strict-relevance repos cloned and enriched (commits, authors, agent signals, data files, shared blobs). 135 code-search-only repos kept but not cloned; 704 dropped as noise.
+- 35 repos, 125 files, 205 MB copied into `Claude-investigation/data/` at pinned commits with sha256 manifest (`code/pull_datasets.py`).
+- Index in `reports/REPO_INDEX.md` (`code/build_repo_index.py`), ideas in `reports/IDEAS.md`. Inputs in `discovery/`.
+- Not copied: 15 giant repos and ds17f/dead-metadata. LLM-authorship labels are heuristic.
+
+## 2026-12-06 Phase 2 setlist rerun with three added lineages
+- Added SF (setlist.fm), JB (JerryBase) and DA (deadlyarchive) to `Claude-investigation`, rebuilt, and reran primary, sensitivity and validation with the hash seed pinned. Change C8 is logged.
+- JB is a 96% copy of DL and does not confirm it. 1970s affinity (11 survivors in Phase 1) drops to 0; most played songs are unchanged.
+- Added `code/profile_gaps.py` (coverage gaps per repo) and `code/compare_phases.py`. Index now has a coverage column. Backlog item W-0014 added. No PR opened.
+
 ## 2026-12-06 — W-0014 GitHub data sources audit
 
 Added `github-datasources/` (`README.md`, `repos.csv`, `REPO_INDEX.md`, `ANALYSIS_IDEAS.md`). It indexes 47 repos across all of GitHub: data location, format, sources, dimensions, gaps, commit count, first and last commit, and an LLM-authorship assessment. Completeness is measured against a consensus spine of 2,120 shows. No code or data pipeline changed.
@@ -57,3 +180,7 @@ Added `github-datasources/` (`README.md`, `repos.csv`, `REPO_INDEX.md`, `ANALYSI
 ## 2026-12-06 — W-0014 follow-up: wider GitHub sweep
 
 Widened discovery (topics, name variants, code search; about 450 candidates screened) and added 30 repos: 76 rows in `repos.csv`. Notable finds: deadbot (canonical CSVs with per-row source ids), grateful-dead-touring-map (cleaned and geocoded), a full jerrybase SQLite mirror (jvmjr), and three new sources (gratefulsets.net, jerrygarcia.com, deadiverse.com). Sweep 2 spine figures are against a recomputed date-level consensus, noted in the README.
+
+## 2026-12-06 — Merge main into GitHub data sources audit
+
+Preserved both branches' backlog items and journal entries. The audit item was renumbered from W-0014 to W-0041 because main had already assigned W-0014.

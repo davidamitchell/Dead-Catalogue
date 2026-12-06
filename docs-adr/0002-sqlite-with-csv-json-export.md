@@ -10,7 +10,7 @@ superseded_by: ""
 
 ## Status
 
-Accepted
+Accepted. Amended by [ADR-0011](0011-state-lives-in-committed-exports.md): between runs the committed exports, not the database file, are the stored state.
 
 ## Context
 
