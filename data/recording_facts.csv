@@ -599,6 +599,99 @@ archive_org,gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16,recording_source,S
 archive_org,gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16,stream_only,yes,https://archive.org/metadata/gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16
 archive_org,gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16,transferer,Jay Ashley,https://archive.org/metadata/gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16
 archive_org,gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16,venue,Hartford Civic Center,https://archive.org/metadata/gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16
+archive_org,gd1977-06-04.fob.menke.motb-0096.97140.flac24,lineage,MAC  >> Nakamichi CR7a => Korg MR-1000 >> DSF [1-bit 5.6448 MHz Stereo] >> Korg MR-1000 => Korg AudioGate >> WAV [24/96],https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24
+archive_org,gd1977-06-04.fob.menke.motb-0096.97140.flac24,location,"Inglewood, CA",https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24
+archive_org,gd1977-06-04.fob.menke.motb-0096.97140.flac24,recording_source,2 x AKG 224E => Sony TC-15XSD >> MAC,https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24
+archive_org,gd1977-06-04.fob.menke.motb-0096.97140.flac24,taper,Bob Menke,https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24
+archive_org,gd1977-06-04.fob.menke.motb-0096.97140.flac24,transferer,Derek McCabe,https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24
+archive_org,gd1977-06-04.fob.menke.motb-0096.97140.flac24,venue,The Forum,https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24
+archive_org,gd1977-06-04.fob.menke.motb-0096.97183.flac16,lineage,MAC  >> Nakamichi CR7a => Korg MR-1000 >> DSF [1-bit 5.6448 MHz Stereo] >> Korg MR-1000 => Korg AudioGate >> WAV [24/96],https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16
+archive_org,gd1977-06-04.fob.menke.motb-0096.97183.flac16,location,"Inglewood, CA",https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16
+archive_org,gd1977-06-04.fob.menke.motb-0096.97183.flac16,recording_source,2 x AKG 224E => Sony TC-158SD >> MAC,https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16
+archive_org,gd1977-06-04.fob.menke.motb-0096.97183.flac16,taper,Bob Menke,https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16
+archive_org,gd1977-06-04.fob.menke.motb-0096.97183.flac16,transferer,Derek McCabe,https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16
+archive_org,gd1977-06-04.fob.menke.motb-0096.97183.flac16,venue,The Forum,https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16
+archive_org,gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496,recording_source,Source: AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller; Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith; Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24; edited and mastered SIRMick March 2018,https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496,taper,Sandy Troy,https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496,transferer,Charlie Miller and SIRMick and Matt Smith,https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,lineage,Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24,https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,recording_source,AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller,https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,taper,Sandy Troy,https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,transferer,"Matt Smith, Charlie Miller, Sirmick",https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-07.aud.bertrando.31951.flac16,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-07.aud.bertrando.31951.flac16
+archive_org,gd1977-06-07.aud.bertrando.31951.flac16,recording_source,"AUD, Likely: MAR > Reel > DAT > CDs (See note below)",https://archive.org/metadata/gd1977-06-07.aud.bertrando.31951.flac16
+archive_org,gd1977-06-07.aud.bertrando.31951.flac16,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-07.aud.bertrando.31951.flac16
+archive_org,gd1977-06-07.mtx.seamons.99001.sbeok.flac16,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16
+archive_org,gd1977-06-07.mtx.seamons.99001.sbeok.flac16,recording_source,Matrix by Hunter Seamons using Final Cut Pro (FLAC>AIFF>Final Cut>WAV>FLAC),https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16
+archive_org,gd1977-06-07.mtx.seamons.99001.sbeok.flac16,stream_only,yes,https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16
+archive_org,gd1977-06-07.mtx.seamons.99001.sbeok.flac16,transferer,Hunter Seamons,https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16
+archive_org,gd1977-06-07.mtx.seamons.99001.sbeok.flac16,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16
+archive_org,gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496,recording_source,Source: AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller; Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith; Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24; edited and mastered SIRMick 2018,https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496,taper,Sandy Troy,https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496,transferer,Charlie Miller and SIRMick and Matt Smith,https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,lineage,Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24,https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,recording_source,AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller,https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,taper,Sandy Troy,https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,transferer,"Matt Smith, Rob Bertrando, Charlie Miller, Sirmick",https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-08.mtx.seamons.95361.sbeok.flac16,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16
+archive_org,gd1977-06-08.mtx.seamons.95361.sbeok.flac16,recording_source,Matrix mix (SBD/AUD),https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16
+archive_org,gd1977-06-08.mtx.seamons.95361.sbeok.flac16,stream_only,yes,https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16
+archive_org,gd1977-06-08.mtx.seamons.95361.sbeok.flac16,transferer,Hunter Seamons,https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16
+archive_org,gd1977-06-08.mtx.seamons.95361.sbeok.flac16,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16
+archive_org,gd1977-06-08.sbd.parmer.4184.sbefail.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf
+archive_org,gd1977-06-08.sbd.parmer.4184.sbefail.shnf,recording_source,SBDMR > PCM > DAT > CDR > EAC > SHN,https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf
+archive_org,gd1977-06-08.sbd.parmer.4184.sbefail.shnf,stream_only,yes,https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf
+archive_org,gd1977-06-08.sbd.parmer.4184.sbefail.shnf,transferer,EAC > SHN by Jason Parmer,https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf
+archive_org,gd1977-06-08.sbd.parmer.4184.sbefail.shnf,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf
+archive_org,gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496,recording_source,Source: AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller; Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith; Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24; edited and mastered SIRMick March 2018,https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496,taper,Sandy Troy,https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496,transferer,Charlie Miller and SIRMick and Matt Smith,https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496
+archive_org,gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,lineage,Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24,https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,recording_source,AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller,https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,taper,Sandy Troy,https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,transferer,"Matt Smith, Rob Bertrando, Charlie Miller, Sirmick",https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644
+archive_org,gd1977-06-09.28614.sbeok.flac16,lineage,SBD -> Master Reel (7 inch Master Reels @ 7.5ips 1/2trk) -> Dat -> CD -> EAC -> Samplitude Profesional v8.0 -> FLAC,https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16
+archive_org,gd1977-06-09.28614.sbeok.flac16,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16
+archive_org,gd1977-06-09.28614.sbeok.flac16,recording_source,Soundboard,https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16
+archive_org,gd1977-06-09.28614.sbeok.flac16,stream_only,yes,https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16
+archive_org,gd1977-06-09.28614.sbeok.flac16,transferer,Charlie Miller,https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16
+archive_org,gd1977-06-09.28614.sbeok.flac16,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16
+archive_org,gd1977-06-09.mtx.seamons.98801.sbeok.flac16,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16
+archive_org,gd1977-06-09.mtx.seamons.98801.sbeok.flac16,recording_source,Matrix mix (SBD/AUD),https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16
+archive_org,gd1977-06-09.mtx.seamons.98801.sbeok.flac16,stream_only,yes,https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16
+archive_org,gd1977-06-09.mtx.seamons.98801.sbeok.flac16,transferer,Hunter Seamons,https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16
+archive_org,gd1977-06-09.mtx.seamons.98801.sbeok.flac16,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16
+archive_org,gd1977-06-09.sbd.dauria.3372.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf
+archive_org,gd1977-06-09.sbd.dauria.3372.shnf,recording_source,Master Reels>PCM>DAT>Delta DiO 2496>Sound Forge 4.5>CDWAV>SHN,https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf
+archive_org,gd1977-06-09.sbd.dauria.3372.shnf,stream_only,yes,https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf
+archive_org,gd1977-06-09.sbd.dauria.3372.shnf,transferer,John D'Auria,https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf
+archive_org,gd1977-06-09.sbd.dauria.3372.shnf,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf
+archive_org,gd1977-06-09.sbd.fishman.3869.sbeok.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf
+archive_org,gd1977-06-09.sbd.fishman.3869.sbeok.shnf,recording_source,Reel SBD>Reel>PCM>DAT>DAT>CD,https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf
+archive_org,gd1977-06-09.sbd.fishman.3869.sbeok.shnf,stream_only,yes,https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf
+archive_org,gd1977-06-09.sbd.fishman.3869.sbeok.shnf,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf
+archive_org,gd1977-06-09.sbd.john-dauria.1409.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf
+archive_org,gd1977-06-09.sbd.john-dauria.1409.shnf,recording_source,Master Reels>PCM>DAT>Delta DiO 2496>Sound Forge 4.5>CDWAV>SH,https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf
+archive_org,gd1977-06-09.sbd.john-dauria.1409.shnf,stream_only,yes,https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf
+archive_org,gd1977-06-09.sbd.john-dauria.1409.shnf,transferer,John D'Auria,https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf
+archive_org,gd1977-06-09.sbd.john-dauria.1409.shnf,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf
+archive_org,gd1977-06-09.sbd.miller-day.125857.sbeok.flac16,location,"San Francisco, CA",https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16
+archive_org,gd1977-06-09.sbd.miller-day.125857.sbeok.flac16,recording_source,Recording Info: Sbd -> Master Reel -> Dat -> Cd; Patch Source: AKG D224 -> Master Reel -> Reel -> DAT -> CD (shnid 26450); Transfer Info - Most Tracks: CD -> EAC -> Samplitude Profesional -> FLAC (shnid 28614); Transfer Info - d2t05: CD -> EAC -> Samplitude Profesional -> FLAC -> WAV -> Peak Dv4 -> WAV -> FLAC; Transfer Info - d3t02 and d3t07: CD -> EAC -> Samplitude Profesional -> FLAC -> WAV -> ProTools LE -> WAV -> FLAC; This is a partial upgrade to shnid 28614 (Charlie Miller's 2005 remaster) with three tracks repaired by Duane Day,https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16
+archive_org,gd1977-06-09.sbd.miller-day.125857.sbeok.flac16,stream_only,yes,https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16
+archive_org,gd1977-06-09.sbd.miller-day.125857.sbeok.flac16,transferer,Charlie Miller and Duane Day,https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16
+archive_org,gd1977-06-09.sbd.miller-day.125857.sbeok.flac16,venue,Winterland Arena,https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16
 archive_org,gd77-05-01.aud.goodbear.11941.sbeok.shnf,lineage,Aud Cass master > Reel > PCM > DAT > CD-R > EAC > .SHN:(Loge 1st row AUD center>Cm>Blake Reel (maxell ??? @ 3.75ips) > PCM R500 w/SBM > DAT @ 48 kHz > computer > DAT @ 44.1 kHz or CDRs.,https://archive.org/metadata/gd77-05-01.aud.goodbear.11941.sbeok.shnf
 archive_org,gd77-05-01.aud.goodbear.11941.sbeok.shnf,location,"NYC, NY",https://archive.org/metadata/gd77-05-01.aud.goodbear.11941.sbeok.shnf
 archive_org,gd77-05-01.aud.goodbear.11941.sbeok.shnf,recording_source,Audience Recording,https://archive.org/metadata/gd77-05-01.aud.goodbear.11941.sbeok.shnf
@@ -780,3 +873,38 @@ archive_org,gd77-05-28.sbd.sacks.4983.sbefail.shnf,location,"Hartford, CT",https
 archive_org,gd77-05-28.sbd.sacks.4983.sbefail.shnf,recording_source,Soundboard,https://archive.org/metadata/gd77-05-28.sbd.sacks.4983.sbefail.shnf
 archive_org,gd77-05-28.sbd.sacks.4983.sbefail.shnf,stream_only,yes,https://archive.org/metadata/gd77-05-28.sbd.sacks.4983.sbefail.shnf
 archive_org,gd77-05-28.sbd.sacks.4983.sbefail.shnf,venue,Hartford Civic Center,https://archive.org/metadata/gd77-05-28.sbd.sacks.4983.sbefail.shnf
+archive_org,gd77-06-04.bertrando.goodbear.3417.sbeok.shnf,lineage,FOB akg D224Es > Sony TC-153 cassette > CDR? > DAT > Computer (no edit) > SHN,https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf
+archive_org,gd77-06-04.bertrando.goodbear.3417.sbeok.shnf,location,"Inglewood, CA",https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf
+archive_org,gd77-06-04.bertrando.goodbear.3417.sbeok.shnf,recording_source,Audience Recording: AKG D224Es,https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf
+archive_org,gd77-06-04.bertrando.goodbear.3417.sbeok.shnf,taper,Rob Bertrando,https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf
+archive_org,gd77-06-04.bertrando.goodbear.3417.sbeok.shnf,venue,The Forum,https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf
+archive_org,gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf
+archive_org,gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf,recording_source,SBD>MR>DAT with AMR>DAT Patches,https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf
+archive_org,gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf,stream_only,yes,https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf
+archive_org,gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf,venue,Winterland Arena,https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf
+archive_org,gd77-06-07.sbd.sacks.1861.sbeok.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf
+archive_org,gd77-06-07.sbd.sacks.1861.sbeok.shnf,recording_source,Soundboard -> Vault Reels ->DAT ->  David Gans' Sonic Solutions Digital Editing -> CDR -> EAC -> CDR -> EAC -> SHN> unknown steps > shn,https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf
+archive_org,gd77-06-07.sbd.sacks.1861.sbeok.shnf,stream_only,yes,https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf
+archive_org,gd77-06-07.sbd.sacks.1861.sbeok.shnf,venue,Winterland Arena,https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf
+archive_org,gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf,lineage,AUD> MR> Reel> DAT> CD(s)> EAC> SHN,https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf
+archive_org,gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf
+archive_org,gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf,recording_source,Audience Recording: AKGD220s,https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf
+archive_org,gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf,taper,"Bob Menke, Reinhardt Hollwein",https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf
+archive_org,gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf,venue,Winterland Arena,https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf
+archive_org,gd77-06-08.sbd.clugston.15421.sbeok.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf
+archive_org,gd77-06-08.sbd.clugston.15421.sbeok.shnf,recording_source,Master Soundboard Reel > Reel to Reel > PCM> DAT > CDR,https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf
+archive_org,gd77-06-08.sbd.clugston.15421.sbeok.shnf,stream_only,yes,https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf
+archive_org,gd77-06-08.sbd.clugston.15421.sbeok.shnf,venue,Winterland Arena,https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf
+archive_org,gd77-06-08.sbd.miller.25621.sbeok.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf
+archive_org,gd77-06-08.sbd.miller.25621.sbeok.shnf,recording_source,Recording Info: SBD -> Master Reel (7 inch Master Reels @ 7.5ips 1/2trk) -> Dat -> CD Transfer Info: CD -> EAC -> Samplitude v7.02 Profesional -> SHNTransferred and Edited By Charlie Miller,https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf
+archive_org,gd77-06-08.sbd.miller.25621.sbeok.shnf,stream_only,yes,https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf
+archive_org,gd77-06-08.sbd.miller.25621.sbeok.shnf,venue,Winterland Arena,https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf
+archive_org,gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf,lineage,AUD> MR> Reel> DAT> CD(s)> EAC> SHN,https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf
+archive_org,gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf
+archive_org,gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf,recording_source,Audience Recording: AKG D220s,https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf
+archive_org,gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf,taper,Rob Bertrando,https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf
+archive_org,gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf,venue,Winterland Arena,https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf
+archive_org,gd77-06-09.sbd.murphy.5597.sbefail.shnf,location,"San Francisco, CA",https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf
+archive_org,gd77-06-09.sbd.murphy.5597.sbefail.shnf,recording_source,"SBD hybrid source, including encore: retracking of <a href= ""http://db.etree.org/shninfo_detail.php?shnid=3869"">previous</a> shn set with encore patched in from <a href= ""http://db.etree.org/shninfo_detail.php?shnid=3372"">another previous</a> shn set",https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf
+archive_org,gd77-06-09.sbd.murphy.5597.sbefail.shnf,stream_only,yes,https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf
+archive_org,gd77-06-09.sbd.murphy.5597.sbefail.shnf,venue,Winterland Arena,https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf

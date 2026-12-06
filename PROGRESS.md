@@ -117,3 +117,10 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Live `populate` 1977 5 (run 47594397573): 19 events, 288 recordings, 781 recording facts, 402 performances, 0 conflicts, 0 skipped, 0 unattached; rerun identical. About 8 minutes of archive.org searches at the 1.5 second floor plus server delay.
 - Committed the exports to `data/` (ADR-0011: exports are the stored state; the `.db` is a build product and is not committed). Until now they existed only as workflow artifacts.
 - Renamed `tests/test_slice2.py` to `tests/test_event_selection.py`; tests are named for the function they cover, not the delivery slice.
+
+## 2026-12-06 — Backlog review, `data/` rename, state restored between runs (W-0038)
+
+- Renamed the committed folder `exports/` to `data/` (user's naming) and updated references.
+- A sub-agent reviewed the backlog, learnings and schema. Fixed: stack order against dependencies, W-0035 note under the wrong item, W-0036 scoped down to a practical refactor, dependency of W-0021 narrowed to the sources in use, close-out gates named. Added W-0038 and the slice 2b paragraph; archive-only dates noted for W-0028.
+- Built W-0038: `import_all`, `populate` restores `data/` before loading. Live June 1977 run added 4 public shows to the 19 from May; both months are in `data/` and the rerun was identical.
+- Open from the review: song identity is empty (W-0032), setlist completeness and current-version state for the queries (W-0021, W-0022), segue exclusion rule needs one definition (W-0027).

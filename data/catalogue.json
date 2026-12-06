@@ -101,6 +101,26 @@
       "act_id": "grateful_dead",
       "show_date": "1977-05-28",
       "show_number": 1
+    },
+    {
+      "act_id": "grateful_dead",
+      "show_date": "1977-06-04",
+      "show_number": 1
+    },
+    {
+      "act_id": "grateful_dead",
+      "show_date": "1977-06-07",
+      "show_number": 1
+    },
+    {
+      "act_id": "grateful_dead",
+      "show_date": "1977-06-08",
+      "show_number": 1
+    },
+    {
+      "act_id": "grateful_dead",
+      "show_date": "1977-06-09",
+      "show_number": 1
     }
   ],
   "facts": [
@@ -2831,6 +2851,534 @@
       "source_id": "jerrybase",
       "source_ref": "https://jerrybase.com/events/19770528-01",
       "value": "Hartford Civic Center"
+    },
+    {
+      "field": "location",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "value": "Inglewood, CA"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "value": "Bill Kreutzmann - drums, percussion"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "value": "Bob Weir - electric guitar (rhythm), vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "value": "Donna Jean Godchaux - vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "value": "Jerry Garcia - electric guitar (lead), vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "value": "Keith Godchaux - keyboards"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "value": "Mickey Hart - drums, percussion"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "value": "Phil Lesh - electric bass"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "value": "gd1977-06-04.fob.menke.motb-0096.97140.flac24: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "value": "gd1977-06-04.fob.menke.motb-0096.97183.flac16: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "value": "gd77-06-04.bertrando.goodbear.3417.sbeok.shnf: linked by jerrybase"
+    },
+    {
+      "field": "venue",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "value": "Great Western Forum"
+    },
+    {
+      "field": "location",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "Bill Kreutzmann - drums, percussion"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "Bob Weir - electric guitar (rhythm), vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "Donna Jean Godchaux - vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "Jerry Garcia - electric guitar (lead), vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "Keith Godchaux - keyboards"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "Mickey Hart - drums, percussion"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "Phil Lesh - electric bass"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.aud.bertrando.31951.flac16",
+      "value": "gd1977-06-07.aud.bertrando.31951.flac16: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "value": "gd1977-06-07.mtx.seamons.99001.sbeok.flac16: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "value": "gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "value": "gd77-06-07.sbd.sacks.1861.sbeok.shnf: linked by jerrybase"
+    },
+    {
+      "field": "tag",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "official-release"
+    },
+    {
+      "field": "venue",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "value": "Winterland"
+    },
+    {
+      "field": "location",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "Bill Kreutzmann - drums, percussion"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "Bob Weir - electric guitar (rhythm), vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "Donna Jean Godchaux - vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "Jerry Garcia - electric guitar (lead), vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "Keith Godchaux - keyboards"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "Mickey Hart - drums, percussion"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "Phil Lesh - electric bass"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "value": "gd1977-06-08.mtx.seamons.95361.sbeok.flac16: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "value": "gd1977-06-08.sbd.parmer.4184.sbefail.shnf: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "value": "gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "value": "gd77-06-08.sbd.clugston.15421.sbeok.shnf: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "value": "gd77-06-08.sbd.miller.25621.sbeok.shnf: linked by jerrybase"
+    },
+    {
+      "field": "tag",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "official-release"
+    },
+    {
+      "field": "venue",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "value": "Winterland"
+    },
+    {
+      "field": "location",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "Bill Kreutzmann - drums, percussion"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "Bob Weir - electric guitar (rhythm), vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "Donna Jean Godchaux - vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "Jerry Garcia - electric guitar (lead), vocals"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "Keith Godchaux - keyboards"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "Mickey Hart - drums, percussion"
+    },
+    {
+      "field": "personnel",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "Phil Lesh - electric bass"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16",
+      "value": "gd1977-06-09.28614.sbeok.flac16: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "value": "gd1977-06-09.mtx.seamons.98801.sbeok.flac16: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf",
+      "value": "gd1977-06-09.sbd.dauria.3372.shnf: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "value": "gd1977-06-09.sbd.fishman.3869.sbeok.shnf: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "value": "gd1977-06-09.sbd.john-dauria.1409.shnf: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "value": "gd1977-06-09.sbd.miller-day.125857.sbeok.flac16: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "value": "gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf: linked by jerrybase"
+    },
+    {
+      "field": "recording_attachment",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "catalogue",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "value": "gd77-06-09.sbd.murphy.5597.sbefail.shnf: linked by jerrybase"
+    },
+    {
+      "field": "tag",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "birthday-joke"
+    },
+    {
+      "field": "tag",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "official-release"
+    },
+    {
+      "field": "venue",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "value": "Winterland"
     }
   ],
   "performances": [
@@ -8059,6 +8607,1202 @@
       "source_id": "jerrybase",
       "source_ref": "https://jerrybase.com/events/19770528-01",
       "source_song_ref": "/songs/1151"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 1,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Promised Land",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/707"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 2,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Tennessee Jed",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1118"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 3,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "El Paso",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/213"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 4,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Peggy-O",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/759"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 5,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Jack Straw",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1119"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 6,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Friend Of The Devil",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/159"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 7,
+      "segue": 1,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Lazy Lightning",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1164"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 8,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Supplication",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1165"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 9,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Candyman",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/155"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 10,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Minglewood Blues",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1012"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 11,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Brown Eyed Women",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1117"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 12,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "The Music Never Stopped",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/599"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 13,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Samson And Delilah",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1166"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 14,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Ship Of Fools",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1153"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 15,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Estimated Prophet",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1170"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 16,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Eyes Of The World",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1143"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 17,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Drums",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/26"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 18,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Good Lovin'",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/834"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 19,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Terrapin Station",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1169"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 20,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Playing In The Band",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1110"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 21,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Franklin's Tower",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1161"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 22,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Space",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/389"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 23,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "China Doll",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/795"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 24,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Not Fade Away",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/483"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 25,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Playing In The Band",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1110"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "position": 26,
+      "segue": 0,
+      "set_label": "Encore",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "One More Saturday Night",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01",
+      "source_song_ref": "/songs/1121"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 1,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Bertha",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/230"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 2,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Jack Straw",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1119"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 3,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Tennessee Jed",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1118"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 4,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Looks Like Rain",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1128"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 5,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Peggy-O",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/759"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 6,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "El Paso",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/213"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 7,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Friend Of The Devil",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/159"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 8,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "The Music Never Stopped",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/599"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 9,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Scarlet Begonias",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/667"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 10,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Fire On The Mountain",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/608"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 11,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Good Lovin'",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/834"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 12,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Candyman",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/155"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 13,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Estimated Prophet",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1170"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 14,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "He's Gone",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1135"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 15,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Drums",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/26"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 16,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Samson And Delilah",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1166"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 17,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Terrapin Station",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1169"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 18,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Morning Dew",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1045"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 19,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Around And Around",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1100"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 20,
+      "segue": 0,
+      "set_label": "Encore",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Uncle John's Band",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/161"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "position": 21,
+      "segue": 0,
+      "set_label": "Encore",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "U.S. Blues",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01",
+      "source_song_ref": "/songs/1151"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 1,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Minglewood Blues",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1012"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 2,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Sugaree",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/268"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 3,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Mexicali Blues",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/798"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 4,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Row Jimmy",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1140"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 5,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Passenger",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1175"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 6,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Sunrise",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1174"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 7,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Brown Eyed Women",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1117"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 8,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "It's All Over Now",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1076"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 9,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Jack-A-Roe",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/744"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 10,
+      "segue": 1,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Lazy Lightning",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1164"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 11,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Supplication",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1165"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 12,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Bertha",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/230"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 13,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Good Lovin'",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/834"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 14,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Ramble On Rose",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1122"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 15,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Estimated Prophet",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1170"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 16,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Eyes Of The World",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1143"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 17,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Drums",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/26"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 18,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "The Other One",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1049"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 19,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Wharf Rat",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1108"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 20,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Not Fade Away",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/483"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 21,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Goin' Down The Road Feelin' Bad",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/187"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 22,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Johnny B. Goode",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/133"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "position": 23,
+      "segue": 0,
+      "set_label": "Encore",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Brokedown Palace",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01",
+      "source_song_ref": "/songs/1095"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 1,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Mississippi Half Step",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1137"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 2,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Jack Straw",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1119"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 3,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "They Love Each Other",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/653"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 4,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Cassidy",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/786"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 5,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Sunrise",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1174"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 6,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Deal",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/269"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 7,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Looks Like Rain",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1128"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 8,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Loser",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/241"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 9,
+      "segue": 0,
+      "set_label": "Set 1",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "The Music Never Stopped",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/599"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 10,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Samson And Delilah",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1166"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 11,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Help On The Way",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1159"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 12,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Slipknot!",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1160"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 13,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Franklin's Tower",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1161"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 14,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Estimated Prophet",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1170"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 15,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Saint Stephen",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/28"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 16,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Not Fade Away",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/483"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 17,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Drums",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/26"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 18,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Saint Stephen",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/28"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 19,
+      "segue": 1,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Terrapin Station",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1169"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 20,
+      "segue": 0,
+      "set_label": "Set 2",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "Sugar Magnolia",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1089"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 21,
+      "segue": 0,
+      "set_label": "Encore",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "U.S. Blues",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1151"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "position": 22,
+      "segue": 0,
+      "set_label": "Encore",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "song_id": null,
+      "song_raw": "One More Saturday Night",
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01",
+      "source_song_ref": "/songs/1121"
     }
   ],
   "recording_facts": [
@@ -12264,6 +14008,657 @@
     },
     {
       "field": "lineage",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "value": "MAC  >> Nakamichi CR7a => Korg MR-1000 >> DSF [1-bit 5.6448 MHz Stereo] >> Korg MR-1000 => Korg AudioGate >> WAV [24/96]"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "value": "Inglewood, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "value": "2 x AKG 224E => Sony TC-15XSD >> MAC"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "value": "Bob Menke"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "value": "Derek McCabe"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "value": "The Forum"
+    },
+    {
+      "field": "lineage",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "value": "MAC  >> Nakamichi CR7a => Korg MR-1000 >> DSF [1-bit 5.6448 MHz Stereo] >> Korg MR-1000 => Korg AudioGate >> WAV [24/96]"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "value": "Inglewood, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "value": "2 x AKG 224E => Sony TC-158SD >> MAC"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "value": "Bob Menke"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "value": "Derek McCabe"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "value": "The Forum"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Source: AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller; Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith; Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24; edited and mastered SIRMick March 2018"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Sandy Troy"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Charlie Miller and SIRMick and Matt Smith"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "lineage",
+      "recording_id": "gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Sandy Troy"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Matt Smith, Charlie Miller, Sirmick"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-07.aud.bertrando.31951.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.aud.bertrando.31951.flac16",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-07.aud.bertrando.31951.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.aud.bertrando.31951.flac16",
+      "value": "AUD, Likely: MAR > Reel > DAT > CDs (See note below)"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-07.aud.bertrando.31951.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.aud.bertrando.31951.flac16",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "value": "Matrix by Hunter Seamons using Final Cut Pro (FLAC>AIFF>Final Cut>WAV>FLAC)"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "value": "yes"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "value": "Hunter Seamons"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Source: AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller; Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith; Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24; edited and mastered SIRMick 2018"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Sandy Troy"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Charlie Miller and SIRMick and Matt Smith"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "lineage",
+      "recording_id": "gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Sandy Troy"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Matt Smith, Rob Bertrando, Charlie Miller, Sirmick"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "value": "Matrix mix (SBD/AUD)"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "value": "yes"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "value": "Hunter Seamons"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "value": "SBDMR > PCM > DAT > CDR > EAC > SHN"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "value": "yes"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "value": "EAC > SHN by Jason Parmer"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Source: AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller; Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith; Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24; edited and mastered SIRMick March 2018"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Sandy Troy"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Charlie Miller and SIRMick and Matt Smith"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "lineage",
+      "recording_id": "gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Transfer: Master reel > Technics 1506 w/Lamb Labs Dolby decoder > Apogee Mini Me > wav 24/96 - Transferred by Matt Smith Lineage: Wav > Adobe Audition 1.5 > iZotope RX6 Advanced >iZotope Ozone 5 Advanced > CD Wave > TLH > Flac 24"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "AKG D224s > Tandberg 10X > 10 in Master Reel @ 7.5 ips - Taped by Sandy Troy and provided by Charlie Miller"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Sandy Troy"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Matt Smith, Rob Bertrando, Charlie Miller, Sirmick"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "lineage",
+      "recording_id": "gd1977-06-09.28614.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16",
+      "value": "SBD -> Master Reel (7 inch Master Reels @ 7.5ips 1/2trk) -> Dat -> CD -> EAC -> Samplitude Profesional v8.0 -> FLAC"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-09.28614.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-09.28614.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16",
+      "value": "Soundboard"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd1977-06-09.28614.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16",
+      "value": "yes"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-09.28614.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16",
+      "value": "Charlie Miller"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-09.28614.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "value": "Matrix mix (SBD/AUD)"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "value": "yes"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "value": "Hunter Seamons"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-09.sbd.dauria.3372.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-09.sbd.dauria.3372.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf",
+      "value": "Master Reels>PCM>DAT>Delta DiO 2496>Sound Forge 4.5>CDWAV>SHN"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd1977-06-09.sbd.dauria.3372.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf",
+      "value": "yes"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-09.sbd.dauria.3372.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf",
+      "value": "John D'Auria"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-09.sbd.dauria.3372.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "value": "Reel SBD>Reel>PCM>DAT>DAT>CD"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "value": "yes"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "value": "Master Reels>PCM>DAT>Delta DiO 2496>Sound Forge 4.5>CDWAV>SH"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "value": "yes"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "value": "John D'Auria"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "value": "Recording Info: Sbd -> Master Reel -> Dat -> Cd; Patch Source: AKG D224 -> Master Reel -> Reel -> DAT -> CD (shnid 26450); Transfer Info - Most Tracks: CD -> EAC -> Samplitude Profesional -> FLAC (shnid 28614); Transfer Info - d2t05: CD -> EAC -> Samplitude Profesional -> FLAC -> WAV -> Peak Dv4 -> WAV -> FLAC; Transfer Info - d3t02 and d3t07: CD -> EAC -> Samplitude Profesional -> FLAC -> WAV -> ProTools LE -> WAV -> FLAC; This is a partial upgrade to shnid 28614 (Charlie Miller's 2005 remaster) with three tracks repaired by Duane Day"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "value": "yes"
+    },
+    {
+      "field": "transferer",
+      "recording_id": "gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "value": "Charlie Miller and Duane Day"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "lineage",
       "recording_id": "gd77-05-01.aud.goodbear.11941.sbeok.shnf",
       "source_id": "archive_org",
       "source_ref": "https://archive.org/metadata/gd77-05-01.aud.goodbear.11941.sbeok.shnf",
@@ -13528,6 +15923,251 @@
       "source_id": "archive_org",
       "source_ref": "https://archive.org/metadata/gd77-05-28.sbd.sacks.4983.sbefail.shnf",
       "value": "Hartford Civic Center"
+    },
+    {
+      "field": "lineage",
+      "recording_id": "gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "value": "FOB akg D224Es > Sony TC-153 cassette > CDR? > DAT > Computer (no edit) > SHN"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "value": "Inglewood, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "value": "Audience Recording: AKG D224Es"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "value": "Rob Bertrando"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "value": "The Forum"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "value": "SBD>MR>DAT with AMR>DAT Patches"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "value": "yes"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "value": "Soundboard -> Vault Reels ->DAT ->  David Gans' Sonic Solutions Digital Editing -> CDR -> EAC -> CDR -> EAC -> SHN> unknown steps > shn"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "value": "yes"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "lineage",
+      "recording_id": "gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "value": "AUD> MR> Reel> DAT> CD(s)> EAC> SHN"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "value": "Audience Recording: AKGD220s"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "value": "Bob Menke, Reinhardt Hollwein"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "value": "Master Soundboard Reel > Reel to Reel > PCM> DAT > CDR"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "value": "yes"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "value": "Recording Info: SBD -> Master Reel (7 inch Master Reels @ 7.5ips 1/2trk) -> Dat -> CD Transfer Info: CD -> EAC -> Samplitude v7.02 Profesional -> SHNTransferred and Edited By Charlie Miller"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "value": "yes"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "lineage",
+      "recording_id": "gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "value": "AUD> MR> Reel> DAT> CD(s)> EAC> SHN"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "value": "Audience Recording: AKG D220s"
+    },
+    {
+      "field": "taper",
+      "recording_id": "gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "value": "Rob Bertrando"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "value": "Winterland Arena"
+    },
+    {
+      "field": "location",
+      "recording_id": "gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "value": "San Francisco, CA"
+    },
+    {
+      "field": "recording_source",
+      "recording_id": "gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "value": "SBD hybrid source, including encore: retracking of <a href= \"http://db.etree.org/shninfo_detail.php?shnid=3869\">previous</a> shn set with encore patched in from <a href= \"http://db.etree.org/shninfo_detail.php?shnid=3372\">another previous</a> shn set"
+    },
+    {
+      "field": "stream_only",
+      "recording_id": "gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "value": "yes"
+    },
+    {
+      "field": "venue",
+      "recording_id": "gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "value": "Winterland Arena"
     }
   ],
   "recordings": [
@@ -14295,6 +16935,132 @@
       "source_ref": "https://archive.org/metadata/gd1977-05-28.sbd.ashley-bertha.12827.sbeok.flac16"
     },
     {
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97140.flac24"
+    },
+    {
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-04.fob.menke.motb-0096.97183.flac16"
+    },
+    {
+      "recording_id": "gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496"
+    },
+    {
+      "recording_id": "gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644"
+    },
+    {
+      "recording_id": "gd1977-06-07.aud.bertrando.31951.flac16",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.aud.bertrando.31951.flac16"
+    },
+    {
+      "recording_id": "gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-07.mtx.seamons.99001.sbeok.flac16"
+    },
+    {
+      "recording_id": "gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496"
+    },
+    {
+      "recording_id": "gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644"
+    },
+    {
+      "recording_id": "gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.mtx.seamons.95361.sbeok.flac16"
+    },
+    {
+      "recording_id": "gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-08.sbd.parmer.4184.sbefail.shnf"
+    },
+    {
+      "recording_id": "gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496"
+    },
+    {
+      "recording_id": "gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644"
+    },
+    {
+      "recording_id": "gd1977-06-09.28614.sbeok.flac16",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.28614.sbeok.flac16"
+    },
+    {
+      "recording_id": "gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.mtx.seamons.98801.sbeok.flac16"
+    },
+    {
+      "recording_id": "gd1977-06-09.sbd.dauria.3372.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.dauria.3372.shnf"
+    },
+    {
+      "recording_id": "gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.fishman.3869.sbeok.shnf"
+    },
+    {
+      "recording_id": "gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.john-dauria.1409.shnf"
+    },
+    {
+      "recording_id": "gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd1977-06-09.sbd.miller-day.125857.sbeok.flac16"
+    },
+    {
       "recording_id": "gd77-05-01.aud.goodbear.11941.sbeok.shnf",
       "show_date": "1977-05-01",
       "show_number": 1,
@@ -14538,6 +17304,62 @@
       "show_number": 1,
       "source_id": "archive_org",
       "source_ref": "https://archive.org/metadata/gd77-05-28.sbd.sacks.4983.sbefail.shnf"
+    },
+    {
+      "recording_id": "gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-04.bertrando.goodbear.3417.sbeok.shnf"
+    },
+    {
+      "recording_id": "gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf"
+    },
+    {
+      "recording_id": "gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-07.sbd.sacks.1861.sbeok.shnf"
+    },
+    {
+      "recording_id": "gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf"
+    },
+    {
+      "recording_id": "gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.clugston.15421.sbeok.shnf"
+    },
+    {
+      "recording_id": "gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-08.sbd.miller.25621.sbeok.shnf"
+    },
+    {
+      "recording_id": "gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf"
+    },
+    {
+      "recording_id": "gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "archive_org",
+      "source_ref": "https://archive.org/metadata/gd77-06-09.sbd.murphy.5597.sbefail.shnf"
     },
     {
       "recording_id": "gd1977-05-01.141830.sony.ecm33p.moore.dalton.miller.clugston.flac1644",
@@ -15303,6 +18125,132 @@
       "source_ref": "https://jerrybase.com/events/19770528-01"
     },
     {
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97140.flac24",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01"
+    },
+    {
+      "recording_id": "gd1977-06-04.fob.menke.motb-0096.97183.flac16",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01"
+    },
+    {
+      "recording_id": "gd1977-06-07.141358.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01"
+    },
+    {
+      "recording_id": "gd1977-06-07.144910.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01"
+    },
+    {
+      "recording_id": "gd1977-06-07.aud.bertrando.31951.flac16",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01"
+    },
+    {
+      "recording_id": "gd1977-06-07.mtx.seamons.99001.sbeok.flac16",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01"
+    },
+    {
+      "recording_id": "gd1977-06-08.141359.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01"
+    },
+    {
+      "recording_id": "gd1977-06-08.144923.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01"
+    },
+    {
+      "recording_id": "gd1977-06-08.mtx.seamons.95361.sbeok.flac16",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01"
+    },
+    {
+      "recording_id": "gd1977-06-08.sbd.parmer.4184.sbefail.shnf",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01"
+    },
+    {
+      "recording_id": "gd1977-06-09.141360.akg-d224.troy.miller.smith.sirmick.flac2496",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
+    },
+    {
+      "recording_id": "gd1977-06-09.144956.akg.d224.bertrando.troy.miller.smith.sirmick.flac1644",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
+    },
+    {
+      "recording_id": "gd1977-06-09.28614.sbeok.flac16",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
+    },
+    {
+      "recording_id": "gd1977-06-09.mtx.seamons.98801.sbeok.flac16",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
+    },
+    {
+      "recording_id": "gd1977-06-09.sbd.dauria.3372.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
+    },
+    {
+      "recording_id": "gd1977-06-09.sbd.fishman.3869.sbeok.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
+    },
+    {
+      "recording_id": "gd1977-06-09.sbd.john-dauria.1409.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
+    },
+    {
+      "recording_id": "gd1977-06-09.sbd.miller-day.125857.sbeok.flac16",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
+    },
+    {
       "recording_id": "gd77-05-01.aud.goodbear.11941.sbeok.shnf",
       "show_date": "1977-05-01",
       "show_number": 1,
@@ -15546,6 +18494,62 @@
       "show_number": 1,
       "source_id": "jerrybase",
       "source_ref": "https://jerrybase.com/events/19770528-01"
+    },
+    {
+      "recording_id": "gd77-06-04.bertrando.goodbear.3417.sbeok.shnf",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01"
+    },
+    {
+      "recording_id": "gd77-06-07.sbd.hollister-bode.24291.sbeok.shnf",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01"
+    },
+    {
+      "recording_id": "gd77-06-07.sbd.sacks.1861.sbeok.shnf",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01"
+    },
+    {
+      "recording_id": "gd77-06-08.bertrando-Hollwein.winters.26342.sbeok.shnf",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01"
+    },
+    {
+      "recording_id": "gd77-06-08.sbd.clugston.15421.sbeok.shnf",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01"
+    },
+    {
+      "recording_id": "gd77-06-08.sbd.miller.25621.sbeok.shnf",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01"
+    },
+    {
+      "recording_id": "gd77-06-09.akg-bertrando.winters.26450.sbeok.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
+    },
+    {
+      "recording_id": "gd77-06-09.sbd.murphy.5597.sbefail.shnf",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
     }
   ],
   "runs": [],
@@ -15682,6 +18686,34 @@
       "show_number": 1,
       "source_id": "jerrybase",
       "source_ref": "https://jerrybase.com/events/19770528-01"
+    },
+    {
+      "content_hash": "c77d116de082b38d",
+      "show_date": "1977-06-04",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770604-01"
+    },
+    {
+      "content_hash": "15faaa13166b7a87",
+      "show_date": "1977-06-07",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770607-01"
+    },
+    {
+      "content_hash": "b8e012abddef6a00",
+      "show_date": "1977-06-08",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770608-01"
+    },
+    {
+      "content_hash": "dcd76d5d4dd73fc8",
+      "show_date": "1977-06-09",
+      "show_number": 1,
+      "source_id": "jerrybase",
+      "source_ref": "https://jerrybase.com/events/19770609-01"
     }
   ],
   "song_aliases": [],

@@ -103,3 +103,11 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - Test files and docstrings describe behaviour (event selection, matching, loading), never a backlog slice. Slices are a planning device and go stale.
 - Populate runs wrote only to workflow artifacts, so the PR showed no data. Per ADR-0011 the exports are the stored state and belong in `data/` in a commit; the `.db` stays out. Commit the exports after each live run until the weekly job (W-0024) does it.
 - The HTML files in `tests/fixtures/` are saved site responses so tests run offline. They are inputs to tests, not data of the catalogue.
+
+## 2026-12-06: backlog review after May 1977
+
+- A populate run that deletes the database and loads one month silently replaces the committed data. Restore `data/` first (`import_all`), then load; test it with a restore-then-reload comparison. This should have been built with ADR-0011, not after the first live month.
+- Blank `song_id` in `performances` is expected until W-0032; queries on songs cannot run before it. The live data showed this, so slice 4 stays ahead of any query claim.
+- ISO 25010 wording is now confirmed by the user's request (A4 in `PROGRESS.md`); W-0030 still verifies the characteristic names.
+- A review by a second agent again found ordering contradictions in the backlog stack (a slice listed before its own dependency). Check item dependencies against the stack order after every rewrite.
+- The committed folder is `data/`, not `exports/`: the user's naming. Code still uses "export" for the action.

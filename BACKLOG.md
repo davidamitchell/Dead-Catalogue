@@ -972,7 +972,7 @@ Fixtures exist in `tests/fixtures/deadlists/`. Depends on W-0021 (precedence con
 
 ## W-0038
 
-status: ready
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -992,4 +992,6 @@ ADR-0011 makes the committed files the stored state. `scripts/populate.py` curre
 - `scripts/populate.py` uses it, so a live run for a new month extends the data. Rerunning a month changes nothing.
 - The run log stays outside the byte-for-byte comparison (see slice 5).
 - W-0031's untested late-found second show case gets a test here or a follow-up item is added.
+
+- Done 2026-12-06. `import_all` in `src/export.py`; `scripts/populate.py` restores `data/` first. Tests in `tests/test_data_files.py` and `tests/test_pipeline.py`: export, import, export is byte-identical; the committed `data/` round trips unchanged; reloading a dataset on restored files changes nothing. Live run 47596067388 (June 1977) restored 1854 rows, added 4 public shows (the other June rows are Private and skipped), 23 events in all, and the rerun was identical. The venue comparison (W-0007) and the late-found second show test remain open.
 

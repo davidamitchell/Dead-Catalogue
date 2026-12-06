@@ -9,6 +9,10 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+### Added
+- `data/`: committed CSV and JSON of the loaded catalogue (May 1977 first). `src/export.py` `import_all` restores these files into an empty database, and `scripts/populate.py` restores them before loading a new month (W-0038, ADR-0011).
+- `config/acts.yaml` with PyYAML (ADR-0014); `build_month` and a month input on the `populate` workflow.
+
 ### Changed
 - Fetch client (W-0018) now meets the `remote-client-etiquette` checklist: jitter, per-request deadline, shared retry budget, circuit breaker, conditional requests with `Cache-Control` and cache expiry, current-draft `RateLimit` headers with low-quota slowing, 24-hour robots.txt, enforced `User-Agent` contact, and a record of limit headers seen per host.
 - Instructions, README and ADR-0010 reference the skill instead of restating it (W-0017).
