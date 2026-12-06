@@ -10,7 +10,7 @@ import httpx
 import pytest
 
 from src.db import connect, load_dataset
-from src.export import export_all
+from src.export import export_all, import_all
 from src.fetch import Fetcher
 from src.pipeline import build_dataset
 
@@ -148,3 +148,13 @@ def test_second_load_and_second_build_give_identical_exports(tmp_path, loaded):
     assert one == two
     again = build_dataset(_fetcher(tmp_path / "second"), EVENTS)
     assert again == data
+
+
+def test_loading_the_same_data_on_top_of_restored_files_changes_nothing(tmp_path, loaded):
+    conn, data = loaded
+    one = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "a")}
+    restored = connect(tmp_path / "restored.db")
+    import_all(restored, tmp_path / "a")
+    load_dataset(restored, data)
+    two = {p.name: p.read_bytes() for p in export_all(restored, tmp_path / "b")}
+    assert one == two

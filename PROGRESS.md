@@ -85,7 +85,7 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 ## 2026-12-06: W-0017, W-0018, W-0019, W-0025 done
 
 - W-0018: `src/fetch.py` now meets the `remote-client-etiquette` checklist: jitter (added on top of server waits), per-request deadline, shared retry budget, per-host circuit breaker, conditional requests with `Cache-Control` and entry expiry, both draft `RateLimit` syntaxes with low-quota slowing, 24 hour robots.txt (60 seconds when it failed), enforced `User-Agent` contact, and `Fetcher.signals`. 19 tests added (54 total); the checklist-to-test map is at the top of `tests/test_fetch.py`. A code-review sub-agent found four issues (a huge quota reset slept for an hour, a failed robots fetch cached for a day, multi-policy `RateLimit`, the wall clock not injected); all fixed with tests. The curl spike script and its workflow are removed.
-- W-0017: instructions list the new skills, point at `remote-client-etiquette` instead of restating it, add `exports/` to the layout and a review chain; README and ADR-0010 trimmed to project choices.
+- W-0017: instructions list the new skills, point at `remote-client-etiquette` instead of restating it, add `data/` to the layout and a review chain; README and ADR-0010 trimmed to project choices.
 - W-0019: ADR-0011 (committed exports are the state; database rebuilt each run; one `data/weekly` PR; change-only history). It amends ADR-0002. A rubber-duck sub-agent found publication races, an unmerged-PR data loss, a history contradiction, a CI-approval gap and a growth claim that did not hold; the ADR was rewritten.
 - W-0025: `docs/quality.md`. Characteristic names are from memory (no network) and are to be checked in W-0030.
 - Next: W-0015 slice 2 and W-0003, then Stage 1.
@@ -115,5 +115,5 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 ## 2026-12-06 — May 1977 populated live; exports committed; tests renamed by function
 
 - Live `populate` 1977 5 (run 47594397573): 19 events, 288 recordings, 781 recording facts, 402 performances, 0 conflicts, 0 skipped, 0 unattached; rerun identical. About 8 minutes of archive.org searches at the 1.5 second floor plus server delay.
-- Committed the exports to `exports/` (ADR-0011: exports are the stored state; the `.db` is a build product and is not committed). Until now they existed only as workflow artifacts.
+- Committed the exports to `data/` (ADR-0011: exports are the stored state; the `.db` is a build product and is not committed). Until now they existed only as workflow artifacts.
 - Renamed `tests/test_slice2.py` to `tests/test_event_selection.py`; tests are named for the function they cover, not the delivery slice.

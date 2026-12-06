@@ -1,10 +1,11 @@
-"""Fetch one month of shows live, build the database and exports under build/populate/.
+"""Fetch one month of shows live, build the database and data files under build/populate/.
 
 Usage: populate.py [YEAR MONTH]  (default 1977 5)
 
 Every configured act's public shows in the month come from jerrybase, with the
-archive.org recordings for their dates matched to events. The data is loaded,
-exported, then loaded a second time to prove the exports do not change.
+archive.org recordings for their dates matched to events. The committed `data/`
+files are restored first (ADR-0011), so earlier months are kept. The new month is
+loaded, written out, then loaded a second time to prove the files do not change.
 """
 
 from __future__ import annotations
@@ -18,10 +19,11 @@ import httpx
 
 from src import config
 from src.db import connect, counts, load_dataset
-from src.export import export_all
+from src.export import export_all, import_all
 from src.fetch import Fetcher
 from src.pipeline import build_month
 
+COMMITTED = Path("data")
 UA = "Dead-Catalogue/0.1 (+https://github.com/davidamitchell/Dead-Catalogue)"
 
 
@@ -43,10 +45,12 @@ def main(argv: list[str]) -> int:
     db.unlink(missing_ok=True)
     conn = connect(db)
     try:
+        if COMMITTED.exists():
+            print(f"restored {import_all(conn, COMMITTED)} rows from {COMMITTED}/")
         first = load_dataset(conn, data)
-        one = _digest(export_all(conn, out / "exports"))
+        one = _digest(export_all(conn, out / "data"))
         second = load_dataset(conn, data)
-        two = _digest(export_all(conn, out / "exports_rerun"))
+        two = _digest(export_all(conn, out / "data_rerun"))
         print(first)
         print(
             "per date:",

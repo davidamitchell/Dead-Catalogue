@@ -101,5 +101,5 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 ## 2026-12-06 — Tests are named for function; data must be committed
 
 - Test files and docstrings describe behaviour (event selection, matching, loading), never a backlog slice. Slices are a planning device and go stale.
-- Populate runs wrote only to workflow artifacts, so the PR showed no data. Per ADR-0011 the exports are the stored state and belong in `exports/` in a commit; the `.db` stays out. Commit the exports after each live run until the weekly job (W-0024) does it.
+- Populate runs wrote only to workflow artifacts, so the PR showed no data. Per ADR-0011 the exports are the stored state and belong in `data/` in a commit; the `.db` stays out. Commit the exports after each live run until the weekly job (W-0024) does it.
 - The HTML files in `tests/fixtures/` are saved site responses so tests run offline. They are inputs to tests, not data of the catalogue.

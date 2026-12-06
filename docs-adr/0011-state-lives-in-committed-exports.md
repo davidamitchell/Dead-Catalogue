@@ -20,8 +20,8 @@ Size estimate: about 2,300 shows, with setlists from up to four sources and a ha
 
 ## Decision
 
-1. **The committed exports are the stored state.** CSV and JSON files in `exports/` on `main` hold every table, including the append-only facts and the observation history (W-0022). They are deterministic, so a diff shows exactly what changed.
-2. **The SQLite file is a build product.** Each run rebuilds the database from `exports/`, runs the load on top, and writes new exports. The `.db` file is never committed. A test must show that loading the exports into an empty database and exporting again gives identical files (the round trip).
+1. **The committed exports are the stored state.** CSV and JSON files in `data/` on `main` hold every table, including the append-only facts and the observation history (W-0022). They are deterministic, so a diff shows exactly what changed.
+2. **The SQLite file is a build product.** Each run rebuilds the database from `data/`, runs the load on top, and writes new exports. The `.db` file is never committed. A test must show that loading the exports into an empty database and exporting again gives identical files (the round trip).
 3. **Publication is a pull request from one fixed branch.** A run that passes its checks pushes `data/weekly` and opens or updates the single PR from it. The workflow runs in one concurrency group, so two runs never publish at once, and it pushes only if the branch head is the one it started from (`--force-with-lease`).
 4. **Unmerged work is built on, not discarded.** A run starts from `data/weekly` when that branch exists and descends from `main`, otherwise from `main`. Observations in an unmerged PR therefore survive the next run. Closing the PR without merging and deleting the branch is the deliberate way to discard them. If `main` has moved (the PR was merged, or someone changed exports), the run rebuilds from the new `main`, then applies the same load; the append-only facts make a union of observations safe and all derived tables are regenerated, never merged by text.
 5. **A failed or cancelled run leaves `main` and `data/weekly` as they were.** Nothing is pushed until the run's checks pass. Logs are uploaded as an artifact in a step that runs `if: always()`; a hard runner loss can still lose them, so a missing weekly PR or run record is itself the alert (W-0023, W-0024). The checks run inside the weekly workflow, so correctness does not depend on PR CI, which GitHub may hold for approval when the PR is opened with `GITHUB_TOKEN`. The human merging reads those results.
@@ -64,7 +64,7 @@ Size estimate: about 2,300 shows, with setlists from up to four sources and a ha
 
 ## Implementation Notes
 
-- **IMP-001**: W-0020 defines the export layout under `exports/` and the loader that reads it back. W-0024 builds the workflow and the single-PR publication.
+- **IMP-001**: W-0020 defines the export layout under `data/` and the loader that reads it back. W-0024 builds the workflow and the single-PR publication.
 - **IMP-002**: Success criteria: the round-trip test passes (database to exports to database to exports, with A to B to A, withdrawal and partial-fetch cases); a dry run with a failing step leaves both branches unchanged and still uploads logs; tests cover merge-during-run and overlapping runs.
 - **IMP-003**: A sub-agent challenge of the first draft changed decisions 3 to 7; see `learnings.md`.
 

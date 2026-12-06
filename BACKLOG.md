@@ -73,23 +73,25 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031 (see slice 1).
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0034, W-0035.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
-**Slice 2: all of May 1977** (W-0035, then W-0013). The jerrybase year list gives every show in one request; archive.org search for each date. New difficulty: more two-show dates, late-found events, recordings with no link, resumable batches (W-0033), run ledger (W-0023).
+**Slice 2 (done): all of May 1977** (W-0035). 19 events, 288 recordings, rerun identical, data committed in `data/`.
 
-**Slice 3: a second setlist source and precedence** (W-0021, W-0037). deadlists joins jerrybase. New difficulty: competing setlist versions, per-field precedence in YAML config, setlist conflicts.
+**Slice 2b: state survives between runs** (W-0038). Load `data/` into an empty database, add a new month, write `data/` again; both months must be present and an unchanged rerun must change nothing (the ADR-0011 round trip). Until this exists every populate run overwrites the committed data, so it comes before any wider load. Also covers the venue comparison (W-0007) and archive-only dates: enumerate archive.org by date range as well as per jerrybase date, so recordings of shows jerrybase lacks are kept (feeds W-0028).
 
-**Slice 4: song identity and the first real queries** (W-0032, W-0027 on the slice 3 data). Aliases resolved, most and least played, affinity and anti-affinity per decade on loaded data.
+**Slice 3: a second setlist source and precedence** (W-0037, with W-0021). deadlists joins jerrybase. W-0021 depends only on the sources in use, not on W-0008 and W-0009. New difficulty: competing setlist versions, per-field precedence in YAML config, setlist conflicts, completeness and current-version state (needed by W-0027).
 
-**Slice 5: change over time** (W-0022, W-0024). Gap-fill and change handling on a second run with altered input, then the weekly schedule and the `data/weekly` PR (ADR-0011).
+**Slice 4: song identity and the first real queries** (W-0032, W-0027). Aliases resolved (performances now have blank `song_id`), most and least played, affinity and anti-affinity per decade on loaded data.
 
-**Slice 6: scale** (W-0011 for etree and jerrygarcia after their spikes W-0008 and W-0009, then W-0028 the full historical load, W-0026 performance tests and tuning).
+**Slice 5: change over time** (W-0022, W-0023, W-0033, W-0024). Gap-fill and change handling on a second run with altered input (including a late-found second show attaching recordings), run log, resumable batches, then the weekly schedule and the `data/weekly` PR (ADR-0011). Idempotency applies to the catalogue tables; the run log is kept apart from that comparison.
 
-**Architecture pass** (W-0036), after slice 3 and before slice 5: SOLID, pluggable sources, staged pipeline, swappable persistence.
+**Slice 6: scale** (W-0008 and W-0009 spikes, W-0011 for etree and jerrygarcia, W-0013 the 1977 loaded across all sources, W-0028 the full historical load, W-0026 performance tests and tuning).
 
-**Close-out**: W-0029 (Dead & Company plan), W-0030 (completion review against the eleven conditions and the ISO check).
+**Targeted refactor** (W-0036), after slice 3 and before slice 5. Practical, not a rewrite: only what the second source showed was needed.
+
+**Close-out**: W-0029 (Dead & Company plan), W-0030 (completion review against the eleven conditions and the ISO check). W-0030 gates on the items named in the slices above; deferred items (W-0012) are not gates.
 
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
@@ -916,6 +918,8 @@ Follows W-0034. Uses `/events?year=1977` to list shows (one request) and the eve
 
 - Check how many requests a month costs against the 1.5 second floor before widening (W-0026).
 
+- Done 2026-12-06. Live run 47594397573 for May 1977: 19 events, 288 recordings, 781 recording facts, 402 performances, 0 conflicts, 0 skipped, 0 unattached; a second load gave identical rows and exports. Exports committed to `data/`. The year list needs the configured band, act type and Public category, and day-less dates go to `unattached` (config in `config/acts.yaml`, ADR-0014). Cost: about 8 minutes of archive.org searches for one month, so the full history needs resumable batches (W-0033, W-0026).
+
 ---
 
 ## W-0036
@@ -936,7 +940,7 @@ Added at the user's request. Pick it up at a natural seam: after slice 3 (a seco
 
 - A source is a plug-in behind one interface (for example `Source` with discover, fetch and parse steps returning the dataset shape). Adding a source means adding a module and a YAML entry; `pipeline.py` and `matching.py` do not change.
 - The pipeline is split into decoupled stages (extract, parse, normalise, match, resolve conflicts, load, export). Each stage takes and returns plain data, can be run and tested alone, and the stage list is explicit.
-- Persistence sits behind an interface (a repository or store port) that the pipeline depends on, not `sqlite3` directly. SQLite is one adapter. A second in-memory adapter in the tests proves it can be swapped with no change to sources or stages.
+- Persistence sits behind a narrow interface (load a dataset, read rows for export) that the pipeline depends on, not `sqlite3` directly. SQLite is the one real adapter; a small in-memory test double proves the seam. Do not build more than that.
 - Dependency inversion: high-level modules depend on abstractions (`Protocol` or ABC); concrete fetcher, store and clock are injected at the entry points (`scripts/`).
 - Single responsibility: modules and functions are small and named for one job; no source-specific rules in shared code (for example, the early/late rule and `SINGLE_VALUED_FIELDS` come from config or the source).
 - A sub-agent review checks each SOLID principle against the code and lists violations; findings are fixed or logged as new items.
@@ -944,10 +948,9 @@ Added at the user's request. Pick it up at a natural seam: after slice 3 (a seco
 
 ### Notes
 
-- Do not refactor ahead of need. Do it as a thin slice with the golden-export comparison as the safety net.
+- Do not refactor ahead of need; a practical result beats a perfect one. Do it as a thin slice with the golden-export comparison as the safety net.
 - Related: W-0021 (precedence config), W-0029 (Dead & Company: new acts and sources by config only), W-0030 (ISO 25010 maintainability and portability).
 
-- Done 2026-12-06. Live run 47594397573 for May 1977: 19 events, 288 recordings, 781 recording facts, 402 performances, 0 conflicts, 0 skipped, 0 unattached; a second load gave identical rows and exports. Exports committed to `exports/`. The year list needs the configured band, act type and Public category, and day-less dates go to `unattached` (config in `config/acts.yaml`, ADR-0014). Cost: about 8 minutes of archive.org searches for one month, so the full history needs resumable batches (W-0033, W-0026).
 
 ---
 
@@ -964,4 +967,29 @@ Slice 3: deadlists is loaded as a second setlist source for the May 1977 shows, 
 ### Context
 
 Fixtures exist in `tests/fixtures/deadlists/`. Depends on W-0021 (precedence config). Note: the architecture pass (W-0036) follows this item, so keep the second adapter simple and let W-0036 extract the interface.
+
+---
+
+## W-0038
+
+status: ready
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A run starts from the committed `data/` files, adds what it fetches, and writes `data/` again, so earlier months are never lost, and an unchanged rerun produces byte-identical files.
+
+### Context
+
+ADR-0011 makes the committed files the stored state. `scripts/populate.py` currently deletes the database and loads one month, so each live run replaces the data. Found in the 2026-12-06 backlog review.
+
+### Acceptance
+
+- `load_data(conn, dir)` reads every `data/*.csv` back into an empty database (all tables, original ids kept).
+- Round trip test: export, load, export again gives identical files.
+- Test: load May 1977 from `data/`, add a different month from saved fixtures, export; both months are present.
+- `scripts/populate.py` uses it, so a live run for a new month extends the data. Rerunning a month changes nothing.
+- The run log stays outside the byte-for-byte comparison (see slice 5).
+- W-0031's untested late-found second show case gets a test here or a follow-up item is added.
 

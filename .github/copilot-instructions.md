@@ -117,7 +117,7 @@ Before marking any backlog item `done`:
 - `tests/`: pytest. Saved responses live in `tests/fixtures/<source>/`, trimmed to what tests use.
 - `docs/`: reference that is not a decision (`docs/sources.md`). Decisions go in `docs-adr/`.
 - Root holds only the mandated files (`BACKLOG.md`, `PROGRESS.md`, `learnings.md`, `CHANGELOG.md`, `README.md`, agent files) and tool config.
-- `exports/`: committed CSV and JSON, the stored state between runs (ADR-0011). Written only by the pipeline.
+- `data/`: committed CSV and JSON, the stored state between runs (ADR-0011). Written only by the pipeline.
 - `build/` and `data/` are generated output and are gitignored.
 
 ## Language Constraints

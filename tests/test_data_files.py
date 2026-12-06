@@ -1,0 +1,45 @@
+"""Committed data files: loading them back and extending them (ADR-0011)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from src.db import connect, load_dataset
+from src.export import export_all, import_all
+
+ROOT = Path(__file__).parent.parent
+DUMMY = Path(__file__).parent / "fixtures" / "dummy.json"
+
+
+def _bytes(files):
+    return {p.name: p.read_bytes() for p in files}
+
+
+def test_export_import_export_gives_identical_files(tmp_path):
+    conn = connect(tmp_path / "a.db")
+    load_dataset(conn, json.loads(DUMMY.read_text()))
+    first = export_all(conn, tmp_path / "one")
+    fresh = connect(tmp_path / "b.db")
+    import_all(fresh, tmp_path / "one")
+    second = export_all(fresh, tmp_path / "two")
+    assert _bytes(first) == _bytes(second)
+
+
+def test_committed_data_round_trips_unchanged(tmp_path):
+    conn = connect(tmp_path / "c.db")
+    assert import_all(conn, ROOT / "data") > 0
+    again = export_all(conn, tmp_path / "out")
+    committed = {p.name: p.read_bytes() for p in (ROOT / "data").iterdir()}
+    assert {p.name: p.read_bytes() for p in again} == committed
+
+
+def test_a_new_load_extends_the_committed_data(tmp_path):
+    conn = connect(tmp_path / "d.db")
+    import_all(conn, ROOT / "data")
+    before = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+    load_dataset(conn, json.loads(DUMMY.read_text()))
+    after = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+    assert after > before
+    may = conn.execute("SELECT COUNT(*) FROM events WHERE show_date LIKE '1977-05-%'").fetchone()[0]
+    assert may == 19
