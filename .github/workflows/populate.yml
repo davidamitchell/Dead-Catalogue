@@ -6,7 +6,8 @@ on:
     inputs:
       year:
         default: "1977"
-      month:
+      months:
+        description: "Space-separated month numbers, or all"
         default: "5"
   pull_request:
     paths:
@@ -25,14 +26,14 @@ permissions:
 jobs:
   populate:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
       - run: pip install .
-      - run: python scripts/populate.py ${{ inputs.year }} ${{ inputs.month }}
+      - run: python scripts/populate.py ${{ inputs.year }} ${{ inputs.months }}
         env:
           PYTHONPATH: .
       - uses: actions/upload-artifact@v4
