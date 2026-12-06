@@ -13,11 +13,26 @@ from src.fetch import Fetcher, FetchError
 SEEDS: dict[str, list[str]] = {
     "archive_org": [
         "https://archive.org/metadata/gd1977-05-08.sbd.cube.87486.flac16",
+        "https://archive.org/advancedsearch.php?q=collection%3AGratefulDead+AND+date%3A1970-02-14&fl%5B%5D=identifier&rows=50&output=json",
     ],
-    "jerrybase": ["https://www.jerrybase.com/"],
+    "jerrybase": [
+        "https://www.jerrybase.com/",
+        "https://www.jerrybase.com/events?year=1977",
+        "https://www.jerrybase.com/events?year=1970",
+        "https://www.jerrybase.com/sitemap.xml.gz",
+    ],
     "etree": ["http://db.etree.org/"],
-    "jerrygarcia": ["https://jerrygarcia.com/"],
-    "deadlists": ["https://www.deadlists.com/"],
+    "jerrygarcia": [
+        "https://jerrygarcia.com/",
+        "https://jerrygarcia.com/shows/",
+        "https://jerrygarcia.com/sitemap_index.xml",
+    ],
+    "deadlists": [
+        "https://www.deadlists.com/",
+        "https://www.deadlists.com/browse.php?year=1977",
+        "https://www.deadlists.com/browse.php?date=1977-05-08",
+        "https://www.deadlists.com/browse.php?year=1970",
+    ],
 }
 
 
