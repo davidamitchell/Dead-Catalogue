@@ -8,7 +8,7 @@ Collects historical Grateful Dead live performance data from several public sour
 - Every fact records its source.
 - When sources disagree, both values and both sources are kept in a conflicts table. Nothing is overwritten.
 - Re-running a job gives the same rows and the same exports.
-- Requests are cached, throttled (1.5 seconds by default), and respect robots.txt. Tests run offline on saved fixtures.
+- Requests are cached, throttled (1.5 seconds by default), and respect robots.txt. Pacing follows the `remote-client-etiquette` skill and [ADR-0010](docs-adr/0010-obey-server-signals-then-back-off.md). Tests run offline on saved fixtures.
 - Secrets come from environment secrets only.
 
 ## How to run
@@ -33,6 +33,10 @@ python -m src.main export --db data/catalogue.db --out data/export
 ```
 
 The devcontainer sets up the same environment.
+
+## Layout
+
+`src/` code, `scripts/` helpers, `tests/` with `tests/fixtures/<source>/`, `docs/` source notes, `docs-adr/` decisions. `build/` and `data/` are generated and ignored.
 
 ## Plan
 

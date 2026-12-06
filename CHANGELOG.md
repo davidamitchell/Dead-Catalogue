@@ -10,6 +10,30 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
+- Fetch-side dedupe for jerrybase and deadlists: stored pages are skipped except on a rolling recheck (`recheck_weeks` in `config/acts.yaml`); repeat URLs within a run are not re-requested (W-0039).
+- Fetch-side dedupe for archive.org: one year search instead of one per date, and no metadata request for a stored recording (W-0039).
+- Song identity (W-0032): `performances.song_id` filled by rule; curated aliases in `config/songs.yaml`; `song_aliases` gains `source_id`.
+- `scripts/explore_revalidation.py` spike for fetch-side dedupe (W-0039).
+- `data/` now covers all of 1977 (60 events). `populate` accepts a year and several months, writing after each month.
+- deadlists adapter (`src/sources/deadlists.py`): second setlist source and venue facts (W-0037).
+- `src/queries.py`: per-decade most and least played songs, affinity and anti-affinity (smoke, W-0027); `populate` writes `queries.json` and also proves a restart from the written files.
+- `data/`: committed CSV and JSON of the loaded catalogue (May 1977 first). `src/export.py` `import_all` restores these files into an empty database, and `scripts/populate.py` restores them before loading a new month (W-0038, ADR-0011).
+- `config/acts.yaml` with PyYAML (ADR-0014); `build_month` and a month input on the `populate` workflow.
+
+### Changed
+- Fetch client (W-0018) now meets the `remote-client-etiquette` checklist: jitter, per-request deadline, shared retry budget, circuit breaker, conditional requests with `Cache-Control` and cache expiry, current-draft `RateLimit` headers with low-quota slowing, 24-hour robots.txt, enforced `User-Agent` contact, and a record of limit headers seen per host.
+- Instructions, README and ADR-0010 reference the skill instead of restating it (W-0017).
+
+### Removed
+- The curl-based archive_org spike script and its workflow (W-0018); the fetch client replaces them.
+
+### Added
+- ADR-0011 (stored state is the committed exports, database rebuilt each run) and `docs/quality.md` (ISO/IEC 25010-aligned quality plan) (W-0019, W-0025).
+- The explore script prints the limit-related headers each host sent.
+- Polite fetch client (W-0014): `src/fetch.py` with per-host throttle, response cache, robots.txt including `Crawl-delay`, `Retry-After` and `RateLimit` header handling, and exponential backoff as the fallback. ADR-0010.
+- Source exploration (W-0015, slice 1): `src/explore.py`, `scripts/explore_sources.py` and an `explore-sources` workflow that capture status, headers and bodies from each source. `docs/sources.md` records what each source is good at.
+- The fetch client stops on a human-verification page instead of caching it (W-0016).
+- archive_org spike (W-0004): saved fixtures for 1977-05-08 in `tests/fixtures/archive_org/`.
 - Python tooling: `pyproject.toml`, `Makefile`, devcontainer, MCP config, and CI / Copilot setup / skills-sync workflows.
 - Stage 0 foundation (W-0002): SQLite schema, append-only loader with derived conflicts, deterministic CSV and JSON export, `python -m src.main load|export|check`, `make demo`, and a manual `stage0` workflow. Runs on dummy data only.
 - ADR-0008 (httpx) and ADR-0009 (append-only facts, derived conflicts).
@@ -26,3 +50,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ### Removed
 - `PyYAML` and `types-PyYAML` dependencies (unused).
 - All MCP configuration: `.mcp.json`, `.github/mcp.json`, `.env.example`, the `mcp-server-*` dev dependencies, and the devcontainer Node feature (ADR-0007). This supersedes the earlier removal of only the GitHub entry.
+- `devcontainer` workflow added: builds the devcontainer and runs the checks in it.
+- `src/sources/archive_org.py`: loads archive.org recordings and their metadata as facts.
+- Schema v2: setlist versions and performances, songs and aliases, acts (`events.act_id`), runs, unattached records. `data/` gains one CSV per new table. Old databases migrate in place.
+- `populate` workflow and `scripts/populate.py`: live build of a three-show slice. New `recording_facts` table; `performances.source_song_ref`; `beautifulsoup4` dependency.

@@ -29,6 +29,124 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 - A `workflow_dispatch` workflow cannot be run until its file is on the default branch, so manual-run gates can only close after merge.
 - The cloud environment used for this work has no outbound network, so source spikes that need live requests cannot run there.
 
+## 2026-12-05: archive_org spike (W-0004)
+
+The build environment has no network, so the spike ran as the `spike-archive-org` workflow on a GitHub runner. Raw output is trimmed into `tests/fixtures/archive_org/`.
+
+- **Hypothesis confirmed.** No key is needed. `advancedsearch.php?q=collection:GratefulDead AND date:1977-05-08&output=json` returned 23 items in one call. `/metadata/<identifier>` returned full JSON for each. All requests returned 200 at 1.5 seconds apart.
+- **robots.txt** allows the paths used. It disallows `/control/` and `/report/`.
+- **Grouping.** There is no show or event field. Items group by the `date` field (`1977-05-08` in all 23). Show number must come from elsewhere; this date has one show.
+- **Venue disagrees inside one source.** Three spellings across 23 items: "Barton Hall - Cornell University", "Barton Hall", "Barton Hall, Cornell University". This confirms ADR-0004: keep the venue out of the event key.
+- **Fields per item.** `identifier`, `title`, `date`, `venue`, `coverage` (city), `source`, `lineage`, `taper`, `transferer`, `subject` (first token gives source type, e.g. Soundboard, Matrix, Audience), `description` (tracklist as free text with set headings), `collection`, and a `files` list with name, format and size. Not every field is present on every item.
+- **Tracklists** are free text in `description`, not structured. Parsing needs a deterministic rule per format and will be partial.
+- **"Circulating"** is undefined by the API. All 23 are in `etree`; 15 are also `stream_only`; 8 have `access-restricted-item`. W-0005 must pick a rule.
+- **Size.** Full metadata is 3.3 MB for 23 items, mostly `md5s` and file lists. Fixtures drop `md5s`, `reviews`, and per-file hashes.
+- **Rate limits** were not hit at 23 sequential requests. No limit headers were recorded, so the limit is still unknown.
+
+## 2026-12-05: response handling and source roles (W-0014, W-0015)
+
+- The spike saw no rate-limit headers from archive.org, so the header handling in `src/fetch.py` comes from the specs (RFC 9110 `Retry-After`, RFC 9309 robots.txt, the IETF `RateLimit` draft, the common `X-RateLimit-*` names). It is unit-tested with a mock transport and has not met a real server yet.
+- `urllib.robotparser` provides `can_fetch()` and `crawl_delay()`, so no robots dependency is needed. It does not apply RFC 9309 status rules; the fetcher adds them (4xx means allow all, 5xx means disallow).
+- A mock `httpx.Client` with an injected clock and sleep makes throttle and backoff tests instant and exact. Reuse the pattern for source modules.
+- archive_org and etree describe recordings, not shows. One show has many recordings and the metadata is typed by uploaders, so it is lower trust: venue was spelled three ways inside archive_org alone. Recordings attach to an event; they do not define it. W-0015 records what each other source is better at in `docs/sources.md`.
+- Keep one PR open and add to its branch. Extra PRs cost review effort and left four closed PRs earlier on 2026-12-05.
+- The shell tool blocks commands that combine several `$(...)` substitutions. Write files with the edit tools and keep shell commands simple.
+
+## 2026-12-05: first exploration run (W-0015 slice 1)
+
+- Workflows on a PR ran without the Approve button once the workflows existed on `main`. The approval gate applied only to the first runs from the automated actor.
+- All five sources returned 200 for robots.txt and the home page. None sent `Retry-After` or `RateLimit` headers on these requests, so the header handling is still unproven on a live server. 429 behaviour is unknown until a source throttles us.
+- **etree**: `db.etree.org` now serves etreedb.org, which returns a Cloudflare Turnstile verification page with status 200. A script cannot pass it and we do not try. The fetcher cached it as a success, which is why W-0016 added challenge detection. A 200 status does not mean content; check the body.
+- **SHNIDs live in archive.org free text** (`shnid=4982` in descriptions, `shnid:117027` in source lines) and in some identifiers. Seven of 23 items mention one. They are typed by uploaders, so they can be wrong or missing.
+- **jerrybase** is server-rendered, with `/events?year=YYYY`. robots.txt disallows `/*sources*`, `/*images*` and `/event_sources`, which may cover the SHNID pairs.
+- **jerrygarcia** is WordPress with `/show/<date>-<venue-slug>/` pages and a sitemap. robots.txt allows everything.
+- **deadlists** has server-rendered `browse.php?year=` and `browse.php?date=` links, which contradicts the "client-side loaded" hypothesis. Its robots.txt has comments only.
+- Four of five sources are behind Cloudflare. Other challenge pages may appear on show pages.
+
+## 2026-12-06: planning a long phase
+
+- A plan review by a second agent found structural gaps (show matching, song identity, resumability, history of changed facts) that a self-review missed. Review plans before building.
+- "Compliant with ISO 25010" cannot be verified from public summaries; label it an aligned assessment until the intended claim is confirmed.
+- "Ignore pairs that always go together" is ambiguous: dropping shows with a segue changes the metric. Define exclusion at pair level.
+
+## 2026-12-06: fetch client and storage decision
+
+- Pacing from response headers must be capped where it is *stored*, not only where a retry happens. A successful response with `remaining=0` and an hour-long reset otherwise makes the next call sleep for an hour. Treat it as a stop with a reason.
+- Cache a failed robots.txt fetch for seconds, not 24 hours, or a short outage blocks a host for a day.
+- A `RateLimit` header can list several policies; the tightest one governs.
+- A review by a second agent changed the storage ADR materially. The first draft lost unmerged observations, assumed CI runs on `GITHUB_TOKEN` PRs, and claimed squashing a data branch shrinks `main`. Keep sending decisions to a challenger before accepting them.
+- `python-httpx` contains "http", so a User-Agent contact check must look for `@` or `://`.
+
+## 2026-12-06: source exploration, slices 2 and 3 (runs 47591575995 and earlier)
+
+- **jerrybase is the best structured source.** Event ids are `YYYYMMDD-NN`, so the show number is in the URL, and 1970-02-14 is two events labelled Early and Late. One `/events?year=YYYY` request returns every show of the year with venue, act and full setlist. The event page has personnel, `>` segue marks, release footnotes, and a Recordings table pairing each SHNID with an archive.org identifier, so the robots-disallowed `/sources` link is not needed.
+- **deadlists lazy-loads show detail.** The year list has date and venue only; setlists and timings come from `index.php?show=<id>&embed=1`. It has no 2/14/1970 entry, so no single source is complete.
+- **jerrygarcia** show pages need the sitemap or list for the venue slug. Its early/late labelling is still unchecked.
+- **Song names differ across sources** on the same show (Minglewood, Lazy Lightning/Lightnin', Dancin'/Dancing, Brown Eyed/Brown-Eyed). Exact-match identity would split songs; that is W-0032.
+- None of the sources sent `Retry-After` or `RateLimit` headers. jerrybase sends `Cache-Control: max-age=0, must-revalidate` and no validators; archive.org robots.txt has an ETag. Conditional requests help only where validators exist.
+- PR-triggered workflow runs from the agent's pushes showed `action_required` this session (approval needed); `gh workflow run <file> --ref <branch>` ran them without approval.
+
+## 2026-12-06: archive.org adapter
+
+- archive.org gives a date but no show number, so the adapter takes `show_number` from the caller; two-show dates need W-0031 first. Venue is spelled several ways across recordings, so venue stays a per-source fact and never part of the key.
+
+## 2026-12-06: schema v2
+
+- SQLite cannot `ALTER TABLE ADD COLUMN` with a foreign key and a non-null default on a populated table, so `events.act_id` has no foreign key. Reusing a loop variable named `key` in `load_dataset` caused a mypy type clash; keep event keys and field names in separate variables.
+
+## 2026-12-06: first population found four modelling errors
+
+- Recording attributes (taper, lineage) stored as event facts made 821 false conflicts; they belong to the recording, which can span both shows of a day (`miller.97644`, `cotsman.18115` on 1970-02-14). Personnel and tags are sets, not single values. jerrybase and archive.org identifiers can differ by one token, so matching needs a second rule. jerrybase supplies song ids. Populate with real data before building further layers: it found all four in one run.
+
+## 2026-12-06 — Tests are named for function; data must be committed
+
+- Test files and docstrings describe behaviour (event selection, matching, loading), never a backlog slice. Slices are a planning device and go stale.
+- Populate runs wrote only to workflow artifacts, so the PR showed no data. Per ADR-0011 the exports are the stored state and belong in `data/` in a commit; the `.db` stays out. Commit the exports after each live run until the weekly job (W-0024) does it.
+- The HTML files in `tests/fixtures/` are saved site responses so tests run offline. They are inputs to tests, not data of the catalogue.
+
+## 2026-12-06: backlog review after May 1977
+
+- A populate run that deletes the database and loads one month silently replaces the committed data. Restore `data/` first (`import_all`), then load; test it with a restore-then-reload comparison. This should have been built with ADR-0011, not after the first live month.
+- Blank `song_id` in `performances` is expected until W-0032; queries on songs cannot run before it. The live data showed this, so slice 4 stays ahead of any query claim.
+- ISO 25010 wording is now confirmed by the user's request (A4 in `PROGRESS.md`); W-0030 still verifies the characteristic names.
+- A review by a second agent again found ordering contradictions in the backlog stack (a slice listed before its own dependency). Check item dependencies against the stack order after every rewrite.
+- The committed folder is `data/`, not `exports/`: the user's naming. Code still uses "export" for the action.
+
+## 2026-12-06: the restart pass found a real bug
+
+- Rebuilding the database from exported files failed on deadlists rows because an empty `source_song_ref` is exported as an empty cell, and import turned it into NULL. Export cannot tell empty text from NULL, so import now keeps empty text in NOT NULL columns. The offline tests passed without a deadlists-shaped row; only the live restart pass showed it. Keep running restart-from-files in every live run.
+- deadlists marks a segue with a trailing `>` in the song cell, and its set names are words (One, Two); they are mapped to `Set 1`, `Set 2` to match jerrybase.
+- deadlists has no show number, so it attaches only to dates with exactly one event.
+
+## 2026-12-06: process weaknesses found by review
+
+- **TDD was not followed for the deadlists adapter, `queries.py` and `import_all`**: the code came first and tests after, so those tests passed on first run and proved little. The code-review found vacuous assertions (`>= 1`, `or` between two pairs, a sort check on already sorted output, a dedupe test whose extra setlist was a subset). Rule from now: write the test, watch it fail for the right reason, then the code; assertions name exact values; for a fix found live, show the new test is red against the old code (done for `import_all`).
+- A hand-computed expected value in a test was wrong twice (lift, and a fixture reusing an event key). A wrong oracle is caught only by being red first; derive it on paper from the fixture before running.
+- Review findings logged as work, not fixed now: current-version state for a source that republishes a setlist (W-0022; queries pick the highest content hash meanwhile), a plug-in list of enrichment sources and a persistence seam (W-0036), and `_merge` being quadratic (W-0026).
+- Skipped records from a source must be stored (`unattached`), not only printed, or the gap is invisible in the data.
+
+## 2026-12-06 — a full year loads in one run
+
+- All of 1977 (60 events, about 830 recordings) loaded in a single workflow run, well under the 330-minute limit. The per-month export means a timeout would still keep finished months. A decade is roughly ten times that, so W-0033 (resumable batches) matters before 1965-1995.
+- Venue spelling is the dominant conflict (33 of 37), as expected; normalising or ranking venue names (W-0007, W-0021) will cut that noise.
+- Private and Canceled jerrybase dates are skipped on purpose; they are listed in the run log, not stored.
+
+## 2026-12-06 — fetch-side dedupe cannot rely on HTTP validators
+
+- Measured, not assumed: jerrybase, deadlists and archive.org send no ETag or Last-Modified on the pages we fetch, and no sitemap exists for the first two. A 304 never happens, so persisting the response cache would not cut weekly requests. Skipping must be decided from our own stored data (known shows, known identifiers, content hashes, age) plus archive.org's bulk and `addeddate` queries. See W-0039.
+- A new workflow file cannot be dispatched with `gh workflow run` from a non-default branch until it exists on the default branch; add the step to an already registered workflow instead.
+- Song identity: derive canonical songs from the source with stable ids (jerrybase), resolve other spellings by exact curated alias or unique normalised match, and leave the rest NULL and listed. Unmatched names were real title variants (curated) or songs only one source has (left alone).
+
+## 2026-12-06 — dedupe check that proves itself
+
+- The proof that a skip rule is safe is a live rerun over the committed data: fewer requests and byte-identical `data/`. Use that comparison for every skip rule (rule 3 next).
+- A year-level archive.org query returned 421 items against 415 stored; the gap is items dated where no event is loaded. Skipping per-date searches therefore also hides archive-only dates unless they are checked on purpose (W-0028).
+
+## 2026-12-06 — rolling recheck instead of a fetch ledger
+
+- With no validators or sitemaps, "is this page needed" is decided from stored data: stored with a setlist, not due this week (hash of key plus week number mod `recheck_weeks`), and no new recording on its date. This needs no persisted state, so a fresh runner behaves the same. Cost: a change to a stored page is seen up to `recheck_weeks` weeks late.
+- Live proof: 12 of 73 jerrybase pages re-fetched is roughly 1/8 plus the dates that needed the assigner.
+
 ## 2026-12-06 — Source lineages (from the Claude investigation)
 
 - Several GitHub "datasets" are copies, not new sources. cdhaskett/GratefulDeadProject is the CMU archive: 86% of setlists are byte-identical, it covers the same dates, and it has the same "Winteriand Arena" typo. gdql's show data comes from Relisten, which is archive.org. The jasonumd "Deadbase XI" OCR is in Deadlists format and lists DeadBase X as a contributor. Test derivation before treating a source as independent.

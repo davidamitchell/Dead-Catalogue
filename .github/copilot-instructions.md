@@ -19,6 +19,8 @@ Read `BACKLOG.md` first, before anything else. At the end of every task, update 
 - When sources disagree, never overwrite. Record both values and both sources in a conflicts table.
 - Re-running a job gives the same rows and the same exports.
 - Be polite to sites: cache responses, throttle (default 1.5 seconds between requests), and respect robots.txt. Tests run offline on saved fixtures.
+- All outbound HTTP goes through `src/fetch.py`; source modules never call `httpx` directly. Follow the `remote-client-etiquette` skill for how to read responses and pace calls, and ADR-0010 for this project's constants. Project floor: 1.5 seconds per host. A challenge page (Turnstile or similar) is a stop, not something to get past.
+- Sources differ in what they describe. archive_org and etree describe recordings: one show has many, and their metadata is typed by uploaders, so treat it as lower trust. Recordings attach to an event; they do not define it. Each source's strengths are recorded in `docs/sources.md`; consult it before choosing where a field comes from.
 - Secrets come from environment secrets only.
 - The event key does not include the venue, because sources disagree on venue. Use date plus show number.
 - Do not load with `INSERT OR IGNORE` where it would let the first source win silently.
@@ -44,11 +46,14 @@ Load the relevant skill at the start of any task that matches its description �
 | `swe` | Implementing features and making design decisions. |
 | `tdd` | Writing tests before or alongside implementation. |
 | `code-review` | Reviewing completed code. Apply at the end of every `backlog-worker` cycle. |
+| `remote-client-etiquette` | Any code or review touching outbound HTTP: headers, retries, rate limits, robots.txt, caching. |
+| `adversarial-review` | Reviewing plans and phase-end results for hidden risks. |
+| `peer-reviewer` / `research-reviewer` | Auditing a finished research item or spike write-up before marking it done. |
 | `technical-writer` | Writing documentation (`README.md`, `PROGRESS.md`, `learnings.md`, ADRs). |
-| `adr` / `decisions` | Recording significant decisions in `docs-adr/`. |
+| `adr` / `decisions` | Recording significant decisions in `docs-adr/`. Use `adr` to write the record; `decisions` when weighing options first. |
 | `feedback` | Evaluating non-code outputs before marking an item done. |
 
-Skills compose — `backlog-worker` orchestrates `swe`, `tdd`, `code-review`, `technical-writer`, and `feedback` as needed.
+Skills compose — `backlog-worker` orchestrates `swe`, `tdd`, `code-review`, `technical-writer`, and `feedback` as needed. Reviews run in a sub-agent, not in the context that wrote the work.
 
 ---
 
@@ -61,9 +66,10 @@ Guidance for non-trivial work only; skip for minor config or doc edits.
 | Research a topic before acting | `research` → findings → decide |
 | Turn research into a plan | `research` → `strategy-author` → `backlog-manager` |
 | Work the backlog | `backlog-manager` (refine to `ready`) → `backlog-worker` (execute to `done`) |
-| Implement a feature or fix a bug | `swe` → `tdd` → `code-review` |
+| Implement a feature or fix a bug | `swe` → `tdd` → `code-review` (add `remote-client-etiquette` when it makes outbound calls) |
+| Review a plan or the end of a phase | `adversarial-review` in a sub-agent → revise the backlog |
 | Write or improve documentation | `technical-writer` → `feedback` |
-| Write an ADR | `decisions` |
+| Write an ADR | `decisions` (if options are open) → `adr` |
 
 ---
 
@@ -85,7 +91,7 @@ Record every user-facing change to data schema, pipeline, or outputs under `## [
 
 ## ADR Mandate
 
-Record non-trivial decisions as ADRs in `docs-adr/NNNN-short-title.md` using the `decisions` skill, and index them in `docs-adr/README.md`. Required for new dependencies, choosing between viable approaches, new persistent data formats, and changes to build/test/deploy or agent configuration.
+Record non-trivial decisions as ADRs in `docs-adr/NNNN-short-title.md` using the `adr` skill, and index them in `docs-adr/README.md`. Required for new dependencies, choosing between viable approaches, new persistent data formats, and changes to build/test/deploy or agent configuration.
 
 ---
 
@@ -104,6 +110,16 @@ Before marking any backlog item `done`:
 
 ---
 
+## Repository Layout
+
+- `src/`: package code, one module per concern. Source modules (one per data source) come later.
+- `scripts/`: small helpers run by workflows and spikes. Logic with branches belongs in `src/` with tests.
+- `tests/`: pytest. Saved responses live in `tests/fixtures/<source>/`, trimmed to what tests use.
+- `docs/`: reference that is not a decision (`docs/sources.md`). Decisions go in `docs-adr/`.
+- Root holds only the mandated files (`BACKLOG.md`, `PROGRESS.md`, `learnings.md`, `CHANGELOG.md`, `README.md`, agent files) and tool config.
+- `data/`: committed CSV and JSON, the stored state between runs (ADR-0011). Written only by the pipeline.
+- `build/` and `data/` are generated output and are gitignored.
+
 ## Language Constraints
 
 Python 3.12+ (see `.python-version`, `pyproject.toml`, ADR-0001). Configuration in YAML. Do not introduce other languages or runtimes without an ADR.
@@ -117,3 +133,5 @@ Never inline multi-line scripts in a workflow `run:` block beyond a short comman
 ## Git Workflow
 
 Never commit or push directly to `main`. Use a feature branch and open a pull request.
+
+Keep one open PR at a time. Continue on its branch and update its description. Do not open a second PR unless the first is merged or the user asks for one.

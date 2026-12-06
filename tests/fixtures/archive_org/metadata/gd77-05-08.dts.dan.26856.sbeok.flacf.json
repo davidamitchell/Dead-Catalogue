@@ -1,0 +1,287 @@
+{
+ "files": [
+  {
+   "format": "Item Tile",
+   "name": "__ia_thumb.jpg",
+   "size": "39441"
+  },
+  {
+   "format": "Single Page Processed JPEG",
+   "name": "bgd5-8-77-DTS.jpg",
+   "size": "3094511"
+  },
+  {
+   "format": "Single Page Processed JPEG",
+   "name": "fgd5-8-77-DTS.jpg",
+   "size": "4259528"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.dts.t01.afpk",
+   "size": "48504"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.dts.t01.mp3",
+   "size": "2734592"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.dts.t01.ogg",
+   "size": "1308193"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.dts.t01.png",
+   "size": "8949"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.dts.t01.shn",
+   "size": "18282957"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.dts.t02.afpk",
+   "size": "262984"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.dts.t02.mp3",
+   "size": "14792704"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.dts.t02.ogg",
+   "size": "7627080"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.dts.t02.png",
+   "size": "8273"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.dts.t02.shn",
+   "size": "102586245"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.dts.t03.afpk",
+   "size": "422560"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.dts.t03.mp3",
+   "size": "21945344"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.dts.t03.ogg",
+   "size": "11090918"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.dts.t03.png",
+   "size": "8102"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.dts.t03.shn",
+   "size": "152634829"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.dts.t04.afpk",
+   "size": "257240"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.dts.t04.mp3",
+   "size": "13702144"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.dts.t04.ogg",
+   "size": "6909819"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.dts.t04.png",
+   "size": "8534"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.dts.t04.shn",
+   "size": "95009757"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.dts.t05.afpk",
+   "size": "117128"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.dts.t05.mp3",
+   "size": "6572544"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.dts.t05.ogg",
+   "size": "3097238"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.dts.t05.png",
+   "size": "7282"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.dts.t05.shn",
+   "size": "45097401"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.dts.t06.afpk",
+   "size": "418760"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.dts.t06.mp3",
+   "size": "22416896"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.dts.t06.ogg",
+   "size": "10894777"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.dts.t06.png",
+   "size": "8082"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.dts.t06.shn",
+   "size": "155882905"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.dts.t07.afpk",
+   "size": "46120"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.dts.t07.mp3",
+   "size": "2679808"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.dts.t07.ogg",
+   "size": "1253649"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.dts.t07.png",
+   "size": "9087"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.dts.t07.shn",
+   "size": "17871629"
+  },
+  {
+   "format": "Columbia Peaks",
+   "name": "gd1977-05-08-set2.dts.t08.afpk",
+   "size": "357192"
+  },
+  {
+   "format": "VBR MP3",
+   "name": "gd1977-05-08-set2.dts.t08.mp3",
+   "size": "18733568"
+  },
+  {
+   "format": "Ogg Vorbis",
+   "name": "gd1977-05-08-set2.dts.t08.ogg",
+   "size": "8911003"
+  },
+  {
+   "format": "PNG",
+   "name": "gd1977-05-08-set2.dts.t08.png",
+   "size": "8363"
+  },
+  {
+   "format": "Shorten",
+   "name": "gd1977-05-08-set2.dts.t08.shn",
+   "size": "130195897"
+  },
+  {
+   "format": "Checksums",
+   "name": "gd1977-05-08-shn-md5.md5",
+   "size": "520"
+  },
+  {
+   "format": "Text",
+   "name": "gd1977-05-08.26856.txt",
+   "size": "3807"
+  },
+  {
+   "format": "Archive BitTorrent",
+   "name": "gd77-05-08.dts.dan.26856.sbeok.flacf_archive.torrent",
+   "size": "12"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd77-05-08.dts.dan.26856.sbeok.flacf_files.xml",
+   "size": null
+  },
+  {
+   "format": "Metadata",
+   "name": "gd77-05-08.dts.dan.26856.sbeok.flacf_meta.xml",
+   "size": "3854"
+  },
+  {
+   "format": "Metadata",
+   "name": "gd77-05-08.dts.dan.26856.sbeok.flacf_reviews.xml",
+   "size": "12401"
+  }
+ ],
+ "files_count": 49,
+ "metadata": {
+  "addeddate": "2005-09-13 17:11:31",
+  "adder": "jon@archive.org",
+  "backup_location": "ia903600_9",
+  "collection": [
+   "GratefulDead",
+   "etree",
+   "stream_only"
+  ],
+  "coverage": "Ithaca, NY",
+  "creator": "Grateful Dead",
+  "date": "1977-05-08",
+  "description": "Minglewood Blues, Loser, El Paso, They Love Each Other, Jack Straw, Deal, Lazy Lightning-> Supplication, Brown Eyed Women, Mama Tried, Row Jimmy, Dancin' In The Streets Scarlet Begonias-> Fire On The Mountain, Estimated Prophet, Saint Stephen-> Not Fade Away-> Saint Stephen-> Morning Dew, E: One More Saturday Night",
+  "identifier": "gd77-05-08.dts.dan.26856.sbeok.flacf",
+  "mediatype": "etree",
+  "notes": "<b>Lossies (including stream version) removed because 5.1 channel files do not properly encode to 2 channel MP3's - the result is static.</b>\n\n<b>DTS Audio 5.1</b>: SBD (Betty Board) > Master 7\" Nagra reels 1/2 track @ 7.5ips > Sony PCM501. Playback on Sony PCM 701>DAT (Digital Transfer) -- Rob Eaton DBX Decoding (Spring '99) Playback on Panasonic 4100 DAT > DB 924 D/A > Dolby 361's w/dbx K9-22 Cards > DB 124 A/D > Neve Capricorn (Digital mixing console) > DB 300S > Panasonic 4100 DAT> DAT> Digi Coax Cable > Tascam CD-RW700 > CDR (x1) > SHN (Rob Eaton remaster) AUD (Steve Maizner) > Sony ECM-990 > Sony TC-152 aud master > First Gen Reel > Played directly to hard drive > CDR > SHN; see pub comments re additional reflac version",
+  "post_text": "This source is DTS and cannot be converted to streamable mp3s.",
+  "publicdate": "2005-09-13 19:06:07",
+  "shndiscs": "1",
+  "source": "<b>DTS Audio 5.1</b>: Soundboard (Betty Board) > Master 7",
+  "subject": "Live concert",
+  "title": "Grateful Dead Live at Barton Hall, Cornell University on 1977-05-08",
+  "type": "sound",
+  "updatedate": [
+   "2006-04-23 15:05:33",
+   "2008-12-12 04:39:00",
+   "2008-12-12 04:51:18"
+  ],
+  "updater": [
+   "Diana Hamilton",
+   "Matthew Vernon",
+   "Matthew Vernon"
+  ],
+  "uploader": "jon@archive.org",
+  "venue": "Barton Hall, Cornell University",
+  "year": "1977"
+ }
+}
