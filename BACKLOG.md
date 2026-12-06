@@ -73,7 +73,7 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045.
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045, W-0046.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
@@ -1168,3 +1168,23 @@ Owner's model: sources feed connectors that check, clean and transform; the outp
 
 Older logs (`learnings.md`, `PROGRESS.md`) still carry counts as dated records; they are history, not reference documentation.
 
+
+---
+
+## W-0046
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+The core runs connectors chosen in `config/sources.yaml` through a port it owns, and imports no source module. A fake connector runs through the pipeline with no core change, and a test fails if a core module imports `src.sources`.
+
+### Context
+
+The pipeline imported each source by name, so the architecture in ADR-0018 was documented but not true of the code. ADR-0019 records the design.
+
+### Notes
+
+Open: the `local` reader (W-0040, ADR-0016); act-mapping fields for one source still sit in `config/acts.yaml`. A live populate run on the branch is needed to confirm `data/` is unchanged apart from unattached reason text.

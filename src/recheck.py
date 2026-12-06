@@ -12,26 +12,23 @@ import hashlib
 import sqlite3
 from datetime import date
 
+from src.connector import Stored
+
 
 def due(key: str, today: date, weeks: int) -> bool:
     offset = int(hashlib.sha256(key.encode()).hexdigest()[:8], 16)
     return (offset + (today.toordinal() - 1) // 7) % weeks == 0
 
 
-def held_pages(
-    conn: sqlite3.Connection, today: date, weeks: int
-) -> tuple[set[str], set[tuple[str, int]]]:
-    """(jerrybase event ids, deadlists (date, show number)) that are stored and not due."""
-    events: set[str] = set()
-    shows: set[tuple[str, int]] = set()
+def stored_state(conn: sqlite3.Connection, today: date, weeks: int) -> Stored:
+    """Stored pages not due for a recheck, and stored recordings, each keyed by source."""
+    pages: dict[str, set[tuple[str, int]]] = {}
     for day, number, source in conn.execute(
         "SELECT DISTINCT show_date, show_number, source_id FROM setlist_versions"
     ):
-        event_id = f"{day.replace('-', '')}-{number:02d}"
-        if due(event_id, today, weeks):
-            continue
-        if source == "jerrybase":
-            events.add(event_id)
-        elif source == "deadlists":
-            shows.add((day, number))
-    return events, shows
+        if not due(f"{day.replace('-', '')}-{number:02d}", today, weeks):
+            pages.setdefault(source, set()).add((day, number))
+    recordings: dict[str, set[str]] = {}
+    for source, recording in conn.execute("SELECT source_id, recording_id FROM recordings"):
+        recordings.setdefault(source, set()).add(recording)
+    return Stored(pages=pages, recordings=recordings)

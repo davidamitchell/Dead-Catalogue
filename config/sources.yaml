@@ -1,0 +1,12 @@
+# Which connectors run, and in what order. A connector is built by its factory
+# ("module:function"). Shows connectors run first, in this order, then recordings.
+# `reader` chooses where a connector reads from (remote now; local is for ADR-0016).
+sources:
+  - id: jerrybase
+    factory: "src.sources.jerrybase:create"
+  - id: deadlists
+    factory: "src.sources.deadlists:create"
+  - id: archive_org
+    factory: "src.sources.archive_org:create"
+    options:
+      year_index: true

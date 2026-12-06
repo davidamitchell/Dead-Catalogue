@@ -9,10 +9,14 @@ from pathlib import Path
 import httpx
 import pytest
 
+from src import config as cfg
+from src.connector import Period, ReadContext, ShowRef, Stored
 from src.db import connect, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
-from src.pipeline import build_dataset
+from src.pipeline import _merge
+from src.sources import jerrybase
+from src.sources.archive_org import ArchiveOrgConnector
 
 FIX = Path(__file__).parent / "fixtures"
 EVENTS = ["19700214-01", "19700214-02", "19770508-01"]
@@ -47,6 +51,25 @@ def _fetcher(tmp_path: Path, seen: list[str] | None = None) -> Fetcher:
         headers={"user-agent": "dead-catalogue-test (+https://example.test/contact)"},
     )
     return Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
+
+
+def build_dataset(fetcher, event_ids, *, archive_index=None, known_recordings=()):
+    """Shows from saved jerrybase pages, then their recordings through the archive.org connector."""
+    events = jerrybase.collect(fetcher, event_ids)
+    data = jerrybase.to_dataset(events)
+    shows = [
+        ShowRef("jerrybase", e.show_date, e.show_number, "", e.label, tuple(e.archive_ids))
+        for e in events
+    ]
+    stored = Stored(recordings={"archive_org": set(known_recordings)})
+    connector = ArchiveOrgConnector(year_index=archive_index is not None, index=archive_index)
+    ctx = ReadContext(fetcher, cfg.load(), stored, shows)
+    for year in sorted({e.show_date[:4] for e in events}):
+        for month in sorted({e.show_date[5:7] for e in events if e.show_date[:4] == year}):
+            period = Period(int(year), int(month))
+            ctx = ReadContext(fetcher, cfg.load(), stored, shows, connector.new_dates(period, ctx))
+            _merge(data, connector.read(period, ctx).data)
+    return data
 
 
 @pytest.fixture

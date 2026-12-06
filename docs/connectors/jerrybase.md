@@ -2,6 +2,10 @@
 
 **Describes:** shows (events). **Trust:** curated, not uploader-typed.
 
+## Connector
+
+Kind: shows. Class `JerrybaseConnector` in `src/sources/jerrybase.py`, built by `create` and listed in `config/sources.yaml`. It selects the configured acts' rows from the year list, fetches event pages (skipping stored ones unless a recordings connector reports new recordings for the date), and emits one `ShowRef` per selected show with its linked recording ids.
+
 ## Lookup
 
 - `/events?year=YYYY` lists the year's shows with date, venue, act and the full setlist on one page.

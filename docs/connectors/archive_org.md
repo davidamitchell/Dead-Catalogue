@@ -2,6 +2,10 @@
 
 **Describes:** recordings. A recording attaches to an event; it does not define one. **Trust:** lower, metadata is typed by uploaders.
 
+## Connector
+
+Kind: recordings. Class `ArchiveOrgConnector` in `src/sources/archive_org.py`, built by `create` and listed in `config/sources.yaml`. It lists the year once (option `year_index`), reports dates with new recordings, and attaches each recording to a show using the core matching rules.
+
 ## Lookup
 
 - JSON search by date or year, then `/metadata/<identifier>`. No key.

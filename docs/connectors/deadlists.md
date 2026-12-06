@@ -2,6 +2,10 @@
 
 **Describes:** shows. **Trust:** not yet known.
 
+## Connector
+
+Kind: shows (follower). Class `DeadlistsConnector` in `src/sources/deadlists.py`, built by `create` and listed in `config/sources.yaml`. It reads the `ShowRef`s of earlier connectors and fetches a setlist only where the date maps to one show here; it emits no shows of its own.
+
 ## Lookup
 
 - `browse.php?year=YYYY` lists ids with date (M/D/YYYY) and venue.

@@ -8,9 +8,13 @@ import httpx
 import pytest
 
 from src import config as cfg
+from src.connector import Stored
 from src.fetch import Fetcher
 from src.pipeline import build_month
 from src.sources import jerrybase
+from src.sources.archive_org import ArchiveOrgConnector
+from src.sources.deadlists import DeadlistsConnector
+from src.sources.jerrybase import JerrybaseConnector
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -128,9 +132,17 @@ def _month_fetcher(tmp_path, seen):
     return Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
 
 
+def _month(fetcher, index=None, held=()):
+    """One month through the three connectors; `index` stands in for the archive.org year list."""
+    archive = ArchiveOrgConnector(year_index=index is not None, index=index)
+    stored = Stored(pages={"jerrybase": set(held)})
+    connectors = [JerrybaseConnector(), DeadlistsConnector(), archive]
+    return build_month(fetcher, cfg.load(), connectors, 1970, 2, stored)
+
+
 def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path):
     fetcher = _month_fetcher(tmp_path, [])
-    data, skipped = build_month(fetcher, cfg.load(), 1970, 2)
+    data, skipped = _month(fetcher)
     assert skipped[0] == ("19700215-01", "category Canceled")
     assert all(reason.startswith("deadlists:") for _, reason in skipped[1:])
     assert {(e["show_number"], e["act_id"]) for e in data["events"]} == {
@@ -140,7 +152,7 @@ def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path
     assert data["acts"] == [{"act_id": "grateful_dead", "name": "Grateful Dead"}]
 
 
-HELD = {"19700214-01", "19700214-02"}
+HELD = {("1970-02-14", 1), ("1970-02-14", 2)}
 
 
 def _event_pages(seen):
@@ -149,27 +161,15 @@ def _event_pages(seen):
 
 def test_a_stored_event_with_no_new_recording_is_not_fetched_again(tmp_path):
     seen: list[str] = []
-    data, _ = build_month(
-        _month_fetcher(tmp_path, seen),
-        cfg.load(),
-        1970,
-        2,
-        archive_index={},
-        held_events=HELD,
-    )
+    data, _ = _month(_month_fetcher(tmp_path, seen), index={}, held=HELD)
     assert _event_pages(seen) == []
     assert data["events"] == []
 
 
 def test_a_new_recording_on_the_date_brings_its_events_back(tmp_path):
     seen: list[str] = []
-    data, _ = build_month(
-        _month_fetcher(tmp_path, seen),
-        cfg.load(),
-        1970,
-        2,
-        archive_index={"1970-02-14": ["gd1970-02-14.new"]},
-        held_events=HELD,
+    data, _ = _month(
+        _month_fetcher(tmp_path, seen), index={"1970-02-14": ["gd1970-02-14.new"]}, held=HELD
     )
     assert sorted(_event_pages(seen)) == [
         "jerrybase.com/events/19700214-01",
@@ -180,5 +180,5 @@ def test_a_new_recording_on_the_date_brings_its_events_back(tmp_path):
 
 def test_stored_events_are_ignored_without_a_year_index(tmp_path):
     seen: list[str] = []
-    build_month(_month_fetcher(tmp_path, seen), cfg.load(), 1970, 2, held_events=HELD)
+    _month(_month_fetcher(tmp_path, seen), held=HELD)
     assert len(_event_pages(seen)) == 2

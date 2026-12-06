@@ -10,6 +10,7 @@ A connector:
 - checks, cleans and transforms the source's data into the normalised record described in [`../architecture.md`](../architecture.md);
 - keeps its identifiers, naming, numbering and quirks to itself;
 - records the source on every fact;
+- implements the `Connector` port in `src/connector.py` and is built by a factory named in `config/sources.yaml`;
 - has fixtures in `tests/fixtures/<source>/` and tests that run offline.
 
 ## Page template
@@ -25,5 +26,7 @@ Each connector page covers: what the source describes, how to look it up, identi
 | deadlists | Shows | [deadlists.md](deadlists.md) |
 | jerrygarcia | Shows | [jerrygarcia.md](jerrygarcia.md) |
 | etree | Recordings | [etree.md](etree.md) |
+
+Only archive_org, jerrybase and deadlists are built as connectors; the others are documented from investigation.
 
 Local dataset connectors (ADR-0016) get a page each when they are built.

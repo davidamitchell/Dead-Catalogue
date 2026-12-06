@@ -29,14 +29,25 @@ A connector turns one source into normalised records and does all of the followi
 
 Everything particular to a source stays inside its connector: identifier formats, how it numbers several shows on a day, spelling of songs and venues, what counts as a concert in that source, what it leaves out. The common stage never branches on the source.
 
-Each source can have two readers behind one connector: `local` (files in the repository) and `remote` (the origin). Configuration chooses which one runs, so moving from a seed run to a regular run is a configuration change.
+### The port
+
+The core owns the connector contract in `src/connector.py`. A connector module implements it; the core never imports a connector. This is dependency inversion: the core defines what it needs (`Connector`, `Period`, `ShowRef`, `Stored`, `ReadContext`, `Batch`) and connectors depend on that, not the other way round.
+
+- **Kinds.** A `shows` connector produces events. A `recordings` connector describes recordings and attaches them to events found by others.
+- **Run order.** Shows connectors run first in configured order, each seeing the shows of those before it. Recordings connectors then run, seeing every show.
+- **`ShowRef`.** The only description of a show that crosses the boundary: source, date, show number, act name, label, linked recording ids. The matching rules in `src/matching.py` work on it alone.
+- **`Stored`.** What the catalogue already holds, so a connector can skip requests. It is keyed by source id; the core attaches no meaning to the keys.
+- **Choice and order** come from `config/sources.yaml`. Each entry names a factory as `module:function`; `src/registry.py` imports it from that text. Adding or removing a source is a configuration entry.
+- **Readers.** Each entry has a `reader` of `remote` or `local`. A factory rejects a reader it does not implement. Only `remote` is implemented; `local` is the seed reader of ADR-0016.
+
+Design record: [ADR-0019](../docs-adr/0019-connector-port-and-registry.md).
 
 ## Normalised record
 
 A connector returns records of a fixed shape, whatever the source:
 
 - the source it came from and the source's own reference for the record (opaque to the common stage);
-- the date and any within-date discriminator the connector could determine, stated as the connector's own claim;
+- the date, and the show number as the connector's own claim (the connector decides how its source numbers several shows on a day);
 - attributes (venue, city, personnel, tags) as facts with their source;
 - setlists, one version per source;
 - recordings, where the source describes recordings.
@@ -64,8 +75,19 @@ CSV and JSON files in `data/` are the stored state between runs ([ADR-0011](../d
 
 ## Adding a source
 
-Add one connector under `src/sources/`, one page under `docs/connectors/`, one fixture folder under `tests/fixtures/<source>/`, and one entry in the sources configuration. No change to the common stage, the store or the exports.
+1. Add a module under `src/sources/` with a connector class and a `create(source_id, reader, options)` factory.
+2. Add an entry to `config/sources.yaml`.
+3. Add one page under `docs/connectors/` and fixtures under `tests/fixtures/<source>/`.
+
+`src/pipeline.py`, `src/matching.py` and the store are not edited. `tests/test_connector_port.py` runs a fake connector through the pipeline to show this, and fails if a core module imports `src.sources`.
 
 ## Status
 
-The connector boundary, loader checks, conflict derivation and exports exist. Event-id resolution (ADR-0017) and the per-source `local` and `remote` readers (ADR-0016) are proposed and tracked in [`BACKLOG.md`](../BACKLOG.md). Until the event id exists the loader keys events by date and show number as supplied by the connector.
+Built: the connector port, the registry and `config/sources.yaml`, connectors for the three sources in use, loader checks, conflict derivation and exports.
+
+Not built:
+
+- The `local` reader (ADR-0016).
+- Event-id resolution (ADR-0017). The loader still keys events by date and show number as the connector supplies it.
+- Source names left in core code outside the run path: the source preference list in `src/queries.py` and a source name in `src/songs.py`. Both belong in configuration.
+- Act mapping per source. `config/acts.yaml` still carries one source's selection fields inside each act; moving them into that connector's options is open work.

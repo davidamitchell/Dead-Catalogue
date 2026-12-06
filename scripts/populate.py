@@ -28,8 +28,8 @@ from src.export import export_all, import_all
 from src.fetch import Fetcher
 from src.pipeline import build_month
 from src.queries import per_decade
-from src.recheck import held_pages
-from src.sources import archive_org
+from src.recheck import stored_state
+from src.registry import load_sources, make_connectors
 
 COMMITTED = Path("data")
 UA = "Dead-Catalogue/0.1 (+https://github.com/davidamitchell/Dead-Catalogue)"
@@ -68,29 +68,16 @@ def main(argv: list[str]) -> int:
             headers={"user-agent": UA}, timeout=30, event_hooks={"response": [count]}
         ) as client:
             fetcher = Fetcher(client, out / "_cache", reuse_for=3600.0)
-            # one archive.org search for the year, and no metadata request for a stored recording
-            index = archive_org.search_year(fetcher, year)
-            known = {
-                r[0]
-                for r in conn.execute(
-                    "SELECT recording_id FROM recordings WHERE source_id = 'archive_org'"
-                )
-            }
-            print(
-                f"archive.org year index: {sum(map(len, index.values()))} items, {len(known)} stored"
-            )
+            connectors = make_connectors(load_sources())
             weeks = config.load().recheck_weeks
             for month in months:
-                held_events, held_shows = held_pages(conn, date.today(), weeks)
                 data, skipped = build_month(
                     fetcher,
                     config.load(),
+                    connectors,
                     year,
                     month,
-                    archive_index=index,
-                    known_recordings=known,
-                    held_events=held_events,
-                    held_shows=held_shows,
+                    stored_state(conn, date.today(), weeks),
                 )
                 datasets.append(data)
                 result = load_dataset(conn, data)

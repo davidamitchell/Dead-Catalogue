@@ -13,7 +13,8 @@ from typing import Any
 
 from bs4 import BeautifulSoup, Tag
 
-from src.config import Config
+from src.config import Config, ConfigError
+from src.connector import Batch, Kind, Period, ReadContext, ShowRef
 from src.fetch import Fetcher
 
 SOURCE_ID = "jerrybase"
@@ -235,3 +236,66 @@ def to_dataset(events: list[Event], acts: dict[str, str] | None = None) -> dict[
 
 def collect(fetcher: Fetcher, event_ids: list[str]) -> list[Event]:
     return [parse_event(fetcher.get(event_url(i)).text, i) for i in event_ids]
+
+
+class JerrybaseConnector:
+    """Shows connector: the shows of every configured act, from the year list and event pages."""
+
+    kind: Kind = "shows"
+
+    def __init__(self, source_id: str = SOURCE_ID) -> None:
+        self.source_id = source_id
+
+    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
+        return set()
+
+    def read(self, period: Period, ctx: ReadContext) -> Batch:
+        rows = parse_year(ctx.fetcher.get(year_url(period.year)).text)
+        chosen, skipped = select_events(rows, ctx.config, period.prefix)
+        names = {a.act_id: a.name for a in ctx.config.acts}
+        held = ctx.stored.held(self.source_id)
+
+        def needed(event_id: str) -> bool:
+            if ctx.attach_dates is None:
+                return True
+            day = _event_date(event_id)
+            return (day, int(event_id[-2:])) not in held or day in ctx.attach_dates
+
+        acts = dict(chosen)
+        events = collect(ctx.fetcher, [i for i, _ in chosen if needed(i)])
+        by_id = {e.ref.rsplit("/", 1)[-1]: e for e in events}
+        data = to_dataset(events, acts)
+        data["unattached"] = [
+            {
+                "source_id": SOURCE_ID,
+                "source_ref": event_url(event_id),
+                "show_date": period.prefix,
+                "reason": reason,
+            }
+            for event_id, reason in skipped
+            if reason.startswith("date")
+        ]
+        shows = []
+        for event_id, act in chosen:
+            found = by_id.get(event_id)
+            shows.append(
+                ShowRef(
+                    self.source_id,
+                    _event_date(event_id),
+                    int(event_id[-2:]),
+                    names.get(act, ""),
+                    found.label if found else "",
+                    tuple(found.archive_ids) if found else (),
+                )
+            )
+        return Batch(data=data, shows=shows, skipped=skipped)
+
+
+def _event_date(event_id: str) -> str:
+    return f"{event_id[:4]}-{event_id[4:6]}-{event_id[6:8]}"
+
+
+def create(source_id: str, reader: str, options: dict[str, Any]) -> JerrybaseConnector:
+    if reader != "remote":
+        raise ConfigError(f"{source_id}: the {reader} reader is not built yet")
+    return JerrybaseConnector(source_id)

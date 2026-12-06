@@ -36,7 +36,7 @@ The devcontainer sets up the same environment.
 
 ## Architecture
 
-Each source has a connector that fetches, checks, cleans and transforms its data into one normalised record shape. A common stage checks, deduplicates and stages the records from all connectors, then loads them by upsert. All source-specific detail lives with the connector. See [`docs/architecture.md`](docs/architecture.md), [`docs/sources.md`](docs/sources.md) and [`docs/connectors/`](docs/connectors/README.md).
+Each source has a connector that fetches, checks, cleans and transforms its data into one normalised record shape. A common stage checks, deduplicates and stages the records from all connectors, then loads them by upsert. All source-specific detail lives with the connector. The core defines the connector port and never imports a connector; `config/sources.yaml` chooses and orders them (ADR-0019). See [`docs/architecture.md`](docs/architecture.md), [`docs/sources.md`](docs/sources.md) and [`docs/connectors/`](docs/connectors/README.md).
 
 ## Layout
 

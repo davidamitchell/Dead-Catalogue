@@ -201,3 +201,9 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-06 — architecture documented; connector detail moved out of core docs (W-0045)
 
 - Added `docs/architecture.md` and ADR-0018 (connector per source, common stage, upsert load). Split `docs/sources.md` into a brief summary plus one page per connector in `docs/connectors/`; removed data tables and counts from reference docs. Rewrote ADR-0017 so identity is resolved from normalised fields and source-specific numbering stays in connectors. Added the architecture and no-data-in-docs rules to the Copilot instructions.
+
+## 2026-12-06 — connector port and registry (W-0046)
+
+- Designed (ADR-0019), documented, then built: `src/connector.py` (port), `src/registry.py`, `config/sources.yaml`, a connector class and `create` factory in each of jerrybase, deadlists and archive_org. `src/pipeline.py`, `src/matching.py`, `src/recheck.py` and `scripts/populate.py` no longer name a source.
+- `tests/test_connector_port.py` covers ordering, a fake connector, config validation, the matching rules on `ShowRef`, and an import check on core modules. Older pipeline tests were moved onto the connectors with the same assertions.
+- Corrected `docs/architecture.md` (it claimed a boundary the code lacked) and made ADR-0017 source-neutral.

@@ -206,3 +206,8 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-06 — documentation boundary
 
 - Reference documents must not contain counts or data values, and source-specific detail belongs on the connector's own page. Dated logs are the place for evidence; ADRs and architecture pages state rules only.
+
+## 2026-12-06 — a documented boundary is not a built one
+
+- ADR-0018 and the architecture page described a connector boundary while `pipeline.py` imported three sources by name and `matching.py` imported one source's type. Check the imports before writing that a boundary exists; `tests/test_connector_port.py` now does.
+- The old unattached reason counted events loaded in that run, so it changed when stored pages were skipped. It now counts shows known on the date, which does not depend on the run.

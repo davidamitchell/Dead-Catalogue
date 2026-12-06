@@ -21,12 +21,12 @@ The architecture ([`docs/architecture.md`](../docs/architecture.md)) keeps every
 ## Decision
 
 1. An event has one universal id, minted by us, carrying no meaning and no dependence on any source. Once minted it is kept and never reused or changed.
-2. A connector reports, for each record, its own opaque reference, the date, and any within-date discriminator it can determine (for example early or late, or its own ordinal), each stated as that connector's claim. The connector does all source-specific interpretation.
+2. A connector reports, for each record, its own opaque reference, the date, and its own claim about which show of the day it is (a label or ordinal the connector interprets itself). The connector does all source-specific interpretation.
 3. The common stage stores a crosswalk: `source`, `source_reference`, `event_id`, `match_rule`, `evidence`. A reference with no evidence for a match stays unmatched with the reason; it is never forced.
 4. The deduplicate step matches records from different connectors using only normalised fields, in this order, each recorded as `match_rule`:
    - `shared_reference`: a connector declares that its reference is another source's reference.
    - `single_show_date`: each side reports one show on the date.
-   - `multi_show_date`: matched on the same ordered setlist, else on an agreed discriminator. If neither fits, unmatched.
+   - `multi_show_date`: matched on the same ordered setlist, else on the shows' own claims, where they agree. If neither fits, unmatched.
 5. A date that only one source reports is accepted as a new event only if its connector marks it as a concert and its ordered setlist is not equal to another date's setlist. A repeated setlist on two dates is flagged for review.
 6. Venue is never part of identity. Date and show number remain attributes.
 
