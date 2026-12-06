@@ -10,6 +10,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
+- Fetch-side dedupe for jerrybase and deadlists: stored pages are skipped except on a rolling recheck (`recheck_weeks` in `config/acts.yaml`); repeat URLs within a run are not re-requested (W-0039).
 - Fetch-side dedupe for archive.org: one year search instead of one per date, and no metadata request for a stored recording (W-0039).
 - Song identity (W-0032): `performances.song_id` filled by rule; curated aliases in `config/songs.yaml`; `song_aliases` gains `source_id`.
 - `scripts/explore_revalidation.py` spike for fetch-side dedupe (W-0039).

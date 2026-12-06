@@ -147,3 +147,8 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 
 - `archive_org.search_year` replaces the per-date search; `collect(known=...)` skips metadata for stored recordings; `build_month`/`build_dataset` take `archive_index` and `known_recordings`; `populate` logs requests made per host.
 - Live run 47606969228 (1977, all months, over committed data): archive.org requests 475 -> 2, `data/` byte-identical to the committed files, idempotency checks OK. jerrybase (73) and deadlists (62) are still fully fetched; rule 3 is next.
+
+## 2026-12-06 — fetch-side dedupe, jerrybase and deadlists (W-0039 rule 3)
+
+- Added `src/recheck.py` (`due`, `held_pages`), `held_events`/`held_shows` in `build_month`, `deadlists.collect(held=...)`, `Fetcher(reuse_for)`, config `recheck_weeks`.
+- Live run 47608426161 over committed 1977 data: archive.org 2, jerrybase 12, deadlists 12 requests (from 475/73/62); `data/` byte-identical; idempotency checks OK.

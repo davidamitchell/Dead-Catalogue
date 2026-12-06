@@ -141,3 +141,8 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 
 - The proof that a skip rule is safe is a live rerun over the committed data: fewer requests and byte-identical `data/`. Use that comparison for every skip rule (rule 3 next).
 - A year-level archive.org query returned 421 items against 415 stored; the gap is items dated where no event is loaded. Skipping per-date searches therefore also hides archive-only dates unless they are checked on purpose (W-0028).
+
+## 2026-12-06 — rolling recheck instead of a fetch ledger
+
+- With no validators or sitemaps, "is this page needed" is decided from stored data: stored with a setlist, not due this week (hash of key plus week number mod `recheck_weeks`), and no new recording on its date. This needs no persisted state, so a fresh runner behaves the same. Cost: a change to a stored page is seen up to `recheck_weeks` weeks late.
+- Live proof: 12 of 73 jerrybase pages re-fetched is roughly 1/8 plus the dates that needed the assigner.
