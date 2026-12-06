@@ -1062,7 +1062,7 @@ The local third-party datasets in `Claude-investigation/data/` seed the database
 
 ### Context
 
-`data/` holds 35 pinned copies; `Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos. Candidates to seed first: gdshowsdb (YAML, 2,298 dates, date plus show number keys) and deadlyarchive-data (CSV, 2,574 shows, archive.org ids). Spike W-0042 findings: dates agree; gdshowsdb (with a segue flag, zero-based show numbers on multi-show days) matches our venue and setlists closely; deadlyarchive has one row per date with no show number and two sets only. Open before any seed: how our show number (the jerrybase suffix) maps to dataset numbering. Plan: a local reader and a remote reader per source returning the same normalised dataset; config picks one. Steps: config schema, one source end to end (local reader, test on a fixture, seed run, idempotency check), then the remote reader, then the next source. (Added on main as W-0014; renumbered because that ID was already used.)
+`data/` holds 35 pinned copies; `Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos. Spike W-0042 compared two datasets with our loaded data. The owner corrected the method (2026-12-06): compare source data with source data, not with the canonical data, and cover every candidate dataset, not two. Each source is first read into its own staged tables exactly as delivered; conforming to the canonical store comes after, through the universal event id (W-0043). A date a source adds is included if it is a concert and its setlist does not repeat another date's. A repeated setlist is flagged: gdshowsdb has none across 2,006 dates, deadlyarchive has one pair (1981-02-17 and 1981-03-04). Two deadlyarchive 1977 dates are Terrapin Station studio outtakes at Sound City, not concerts. Plan: a local reader and a remote reader per source returning the same normalised dataset; config picks one. Steps: config schema, one source end to end (local reader, test on a fixture, seed run, idempotency check), then the remote reader, then the next source. (Added on main as W-0014; renumbered because that ID was already used.)
 
 ### Notes
 
@@ -1107,3 +1107,23 @@ Discovery for W-0040. `scripts/explore_local_datasets.py` compares both datasets
 ### Notes
 
 Done. W-0040, W-0021 and W-0028 can now be refined from the findings.
+
+---
+
+## W-0043
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+Every real-world concert has one universal event id that does not depend on any source. Each source's own identifier (jerrybase `19770508-01`, gdshowsdb `1977/05/08`, a deadlyarchive date) maps to it in a crosswalk table that records the source, the source's id and the rule used to match. A source id that cannot be matched with evidence stays unmatched and is never forced.
+
+### Context
+
+Today our show number is copied from the jerrybase link suffix. In the jerrybase 1970 list, `19700107-02` appears with no `-01`, so the suffix is jerrybase's own order among that day's events, not "the Nth Grateful Dead show of the day" as ADR-0004 says. gdshowsdb numbers multi-show days from 0; deadlyarchive has no number. The same string in two sources is not assumed to mean the same thing. If adopted this replaces the show-number part of ADR-0004.
+
+### Notes
+
+Needs discovery across all candidate datasets before design. Duplicate guard: the same ordered setlist on two dates is flagged.
