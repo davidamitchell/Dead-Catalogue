@@ -939,7 +939,7 @@ The architecture follows SOLID and clean-code practice, so a new source or a dif
 
 ### Context
 
-Added at the user's request. Pick it up at a natural seam: after slice 3 (a second setlist source) is live, because two real sources show where the current shape strains, and before slice 5 (change over time) builds more on `src/pipeline.py` and `src/db.py`. Write an ADR when closing.
+Added at the user's request. Pick it up at a natural break: after slice 3 (a second setlist source) is live, because two real sources show where the current shape strains, and before slice 5 (change over time) builds more on `src/pipeline.py` and `src/db.py`. Write an ADR when closing.
 
 ### Acceptance
 
