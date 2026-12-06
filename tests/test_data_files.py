@@ -41,8 +41,8 @@ def test_a_new_load_extends_the_committed_data(tmp_path):
     load_dataset(conn, json.loads(DUMMY.read_text()))
     after = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
     assert after > before
-    may = conn.execute("SELECT COUNT(*) FROM events WHERE show_date LIKE '1977-05-%'").fetchone()[0]
-    assert may == 19
+    committed = (ROOT / "data" / "events.csv").read_text().splitlines()
+    assert before == len(committed) - 1
 
 
 def test_empty_text_in_a_required_column_survives_the_round_trip(tmp_path):

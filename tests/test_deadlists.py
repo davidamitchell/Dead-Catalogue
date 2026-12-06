@@ -16,12 +16,14 @@ SHOW = (FIX / "deadlists" / "show_1114_embed.html").read_text(encoding="utf-8")
 YEAR = (FIX / "deadlists" / "year_1977_may.html").read_text(encoding="utf-8")
 
 
-def _fetcher(tmp_path, show_html=SHOW):
+def _fetcher(tmp_path, show_html=SHOW, show_status=200):
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/robots.txt":
             return httpx.Response(404)
         if request.url.path == "/browse.php":
             return httpx.Response(200, text=YEAR)
+        if show_status != 200:
+            return httpx.Response(show_status)
         return httpx.Response(200, text=show_html)
 
     client = httpx.Client(
@@ -103,3 +105,20 @@ def test_two_sources_give_two_setlist_versions_and_no_first_source_wins(tmp_path
     }
     assert len(venues) >= 2
     assert conn.execute("SELECT COUNT(*) FROM conflicts WHERE field = 'venue'").fetchone()[0] >= 1
+
+
+def test_a_failing_show_page_is_skipped_and_recorded_not_fatal(tmp_path):
+    f = _fetcher(tmp_path, show_status=404)
+    part, skipped = deadlists.collect(f, 1977, [("1977-05-08", 1, "Grateful Dead")])
+    assert part["setlists"] == [] and "fetch failed" in skipped[0][1]
+    assert part["unattached"][0]["show_date"] == "1977-05-08"
+    assert part["unattached"][0]["source_id"] == "deadlists"
+
+
+def test_every_skip_is_kept_as_an_unattached_record(tmp_path):
+    part, skipped = deadlists.collect(
+        _fetcher(tmp_path), 1977, [("1977-02-01", 1, "Grateful Dead")]
+    )
+    assert [(u["show_date"], u["reason"]) for u in part["unattached"]] == [
+        (date, reason) for date, reason in skipped
+    ]

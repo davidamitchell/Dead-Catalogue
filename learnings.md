@@ -117,3 +117,10 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - Rebuilding the database from exported files failed on deadlists rows because an empty `source_song_ref` is exported as an empty cell, and import turned it into NULL. Export cannot tell empty text from NULL, so import now keeps empty text in NOT NULL columns. The offline tests passed without a deadlists-shaped row; only the live restart pass showed it. Keep running restart-from-files in every live run.
 - deadlists marks a segue with a trailing `>` in the song cell, and its set names are words (One, Two); they are mapped to `Set 1`, `Set 2` to match jerrybase.
 - deadlists has no show number, so it attaches only to dates with exactly one event.
+
+## 2026-12-06: process weaknesses found by review
+
+- **TDD was not followed for the deadlists adapter, `queries.py` and `import_all`**: the code came first and tests after, so those tests passed on first run and proved little. The code-review found vacuous assertions (`>= 1`, `or` between two pairs, a sort check on already sorted output, a dedupe test whose extra setlist was a subset). Rule from now: write the test, watch it fail for the right reason, then the code; assertions name exact values; for a fix found live, show the new test is red against the old code (done for `import_all`).
+- A hand-computed expected value in a test was wrong twice (lift, and a fixture reusing an event key). A wrong oracle is caught only by being red first; derive it on paper from the fixture before running.
+- Review findings logged as work, not fixed now: current-version state for a source that republishes a setlist (W-0022; queries pick the highest content hash meanwhile), a plug-in list of enrichment sources and a persistence seam (W-0036), and `_merge` being quadratic (W-0026).
+- Skipped records from a source must be stored (`unattached`), not only printed, or the gap is invisible in the data.

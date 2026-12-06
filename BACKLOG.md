@@ -611,6 +611,7 @@ Depends on W-0019, W-0020, W-0018.
 - Resumability is W-0033, not assumed here.
 
 ---
+- From the slice 3 code review: a source that republishes a corrected setlist gives two versions for one event. Record which is current (explicit state), and test two versions from one source. `src/queries.py` picks the highest content hash until then.
 
 ## W-0023
 
@@ -702,6 +703,7 @@ Depends on W-0020 and W-0027 (the queries are what gets timed).
 - Keep the benchmark offline and deterministic: seeded synthetic data.
 
 ---
+- From the slice 3 code review: `_merge` in `src/pipeline.py` scans a list per row (quadratic). Fine for a month; dedupe by key before the full load.
 
 ## W-0027
 
@@ -953,6 +955,7 @@ Added at the user's request. Pick it up at a natural seam: after slice 3 (a seco
 
 
 ---
+- From the slice 3 code review: `build_month` calls deadlists directly and a new source needs an edit there; make enrichment sources a list with a common call and a failure that is recorded, not fatal. Persistence: `populate.py` and `queries.py` use `sqlite3.Connection` directly. Deadlists now records its skips in `unattached` and a failed page no longer aborts the month.
 
 ## W-0037
 

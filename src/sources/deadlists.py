@@ -15,7 +15,7 @@ from typing import Any
 
 from bs4 import BeautifulSoup
 
-from src.fetch import Fetcher
+from src.fetch import Fetcher, FetchError
 
 SOURCE_ID = "deadlists"
 SOURCE_NAME = "The Deadlists Project"
@@ -117,7 +117,26 @@ def collect(
 
     Returns (dataset part, skipped [(date, reason)]).
     """
-    rows = parse_year(fetcher.get(year_url(year)).text)
+    data: dict[str, Any] = {
+        "sources": [{"source_id": SOURCE_ID, "name": SOURCE_NAME}],
+        "facts": [],
+        "setlists": [],
+        "unattached": [],
+    }
+    skipped: list[tuple[str, str]] = []
+
+    def skip(date: str, reason: str, ref: str) -> None:
+        skipped.append((date, reason))
+        data["unattached"].append(
+            {"source_id": SOURCE_ID, "source_ref": ref, "show_date": date, "reason": reason}
+        )
+
+    try:
+        rows = parse_year(fetcher.get(year_url(year)).text)
+    except FetchError as exc:
+        for date, _number, _band in wanted:
+            skip(date, f"year list fetch failed: {exc}", year_url(year))
+        return data, skipped
     by_date: dict[str, list[YearRow]] = {}
     for row in rows:
         by_date.setdefault(row.show_date, []).append(row)
@@ -125,29 +144,25 @@ def collect(
     for date, _number, _band in wanted:
         events_per_date[date] = events_per_date.get(date, 0) + 1
 
-    data: dict[str, Any] = {
-        "sources": [{"source_id": SOURCE_ID, "name": SOURCE_NAME}],
-        "facts": [],
-        "setlists": [],
-    }
-    skipped: list[tuple[str, str]] = []
     for date, number, band in wanted:
         cards = by_date.get(date, [])
         if events_per_date[date] != 1:
-            skipped.append((date, "several events on the date; deadlists has no show number"))
+            skip(date, "several events on the date; deadlists has no show number", year_url(year))
             continue
         if len(cards) != 1:
-            skipped.append((date, f"{len(cards)} deadlists shows on the date"))
+            skip(date, f"{len(cards)} deadlists shows on the date", year_url(year))
             continue
         ref = show_url(cards[0].show_id)
-        show = parse_show(fetcher.get(ref).text, cards[0].show_id)
+        try:
+            show = parse_show(fetcher.get(ref).text, cards[0].show_id)
+        except FetchError as exc:
+            skip(date, f"fetch failed: {exc}", ref)
+            continue
         if show.band != band:
-            skipped.append((date, f"band is {show.band!r}, not {band!r}"))
+            skip(date, f"band is {show.band!r}, not {band!r}", ref)
             continue
         if not show.songs or show.declared_total != len(show.songs):
-            skipped.append(
-                (date, f"parsed {len(show.songs)} songs, page says {show.declared_total}")
-            )
+            skip(date, f"parsed {len(show.songs)} songs, page says {show.declared_total}", ref)
             continue
         key = {"show_date": date, "show_number": number}
         data["setlists"].append(
