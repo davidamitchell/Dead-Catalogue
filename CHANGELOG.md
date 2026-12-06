@@ -42,3 +42,4 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 - `devcontainer` workflow added: builds the devcontainer and runs the checks in it.
 - `src/sources/archive_org.py`: loads archive.org recordings and their metadata as facts.
 - Schema v2: setlist versions and performances, songs and aliases, acts (`events.act_id`), runs, unattached records. `exports/` gains one CSV per new table. Old databases migrate in place.
+- `populate` workflow and `scripts/populate.py`: live build of a three-show slice. New `recording_facts` table; `performances.source_song_ref`; `beautifulsoup4` dependency.

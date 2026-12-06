@@ -93,3 +93,7 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 ## 2026-12-06: schema v2
 
 - SQLite cannot `ALTER TABLE ADD COLUMN` with a foreign key and a non-null default on a populated table, so `events.act_id` has no foreign key. Reusing a loop variable named `key` in `load_dataset` caused a mypy type clash; keep event keys and field names in separate variables.
+
+## 2026-12-06: first population found four modelling errors
+
+- Recording attributes (taper, lineage) stored as event facts made 821 false conflicts; they belong to the recording, which can span both shows of a day (`miller.97644`, `cotsman.18115` on 1970-02-14). Personnel and tags are sets, not single values. jerrybase and archive.org identifiers can differ by one token, so matching needs a second rule. jerrybase supplies song ids. Populate with real data before building further layers: it found all four in one run.

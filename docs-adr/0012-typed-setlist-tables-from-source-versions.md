@@ -25,6 +25,8 @@ The verification queries (most and least played song, affinity, anti-affinity pe
 5. **Run and unattached tables.** `runs` records one row per load run for the ledger of ADR-0011. `unattached` holds source records that match no event (W-0031).
 6. **Migration by `PRAGMA user_version`.** `connect()` creates missing tables and adds `events.act_id` to a version 1 database, then sets the version to 2. No rows are touched.
 
+7. **Added after the first population (W-0034).** Recording attributes (taper, lineage, source description, venue spelling) live in `recording_facts`, keyed by recording, not in event `facts`, because one recording can span two shows and its uploader-typed values are not claims about the show. Conflicts are derived only for single-valued event fields (`SINGLE_VALUED_FIELDS`); personnel and tags are sets. `performances.source_song_ref` keeps a source's own song id (for example `/songs/1052`) for W-0032.
+
 ## Consequences
 
 ### Positive

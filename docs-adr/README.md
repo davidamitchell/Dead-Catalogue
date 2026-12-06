@@ -16,3 +16,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0010](0010-obey-server-signals-then-back-off.md) | Obey server signals first, back off only when they are missing | Accepted |
 | [0011](0011-state-lives-in-committed-exports.md) | Stored state is the committed exports; the database is rebuilt from them | Accepted |
 | [0012](0012-typed-setlist-tables-from-source-versions.md) | Setlists are typed tables holding one version per source | Accepted |
+| [0013](0013-beautifulsoup-for-html-parsing.md) | BeautifulSoup for HTML parsing | Accepted |

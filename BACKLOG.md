@@ -71,27 +71,23 @@
 
 ## Priority Stack
 
-Order follows the build order. Each stage has a gate, and the order may change as we learn. Only the next two stages are broken down. Revise this file after each item closes.
+Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Now** (hardening and decisions before more sources)
-1. W-0002 to W-0006, W-0020, W-0010, W-0014 to W-0019, W-0025 (all done): foundation, archive_org spike, fetch client, challenge detection, instructions aligned with the skills, fetch client at the etiquette checklist, storage ADR-0011, `docs/quality.md`
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031 (see slice 1).
 
-**Next** (build order stages 1 and 2)
-2. W-0031: Show matching (records to events, two-show dates, unattached records)
-3. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
+**Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
-**Later, not yet broken down** (revise when the items above close)
-4. W-0008, W-0009: Spikes for etree and jerrygarcia
-5. W-0032: Song identity (aliases, normalisation, unresolved list)
-6. W-0021: Source precedence per field
-7. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
-8. W-0022, W-0023, W-0033: Incremental load (gaps and changes), run logging, resumable batches
-9. W-0013: Stage 4, May 1977 through GitHub Actions
-10. W-0027, W-0026: Verification queries on fixtures, then performance tests and tuning
-11. W-0024: Weekly schedule
-12. W-0028: Full historical load, then W-0027 gate 2 (queries on the loaded database)
-13. W-0029: Dead & Company extension plan
-14. W-0030: Phase 1 completion review against the eleven conditions
+**Slice 2: all of May 1977** (W-0035, then W-0013). The jerrybase year list gives every show in one request; archive.org search for each date. New difficulty: more two-show dates, late-found events, recordings with no link, resumable batches (W-0033), run ledger (W-0023).
+
+**Slice 3: a second setlist source and precedence** (W-0021, W-0036). deadlists joins jerrybase. New difficulty: competing setlist versions, per-field precedence in YAML config, setlist conflicts.
+
+**Slice 4: song identity and the first real queries** (W-0032, W-0027 on the slice 3 data). Aliases resolved, most and least played, affinity and anti-affinity per decade on loaded data.
+
+**Slice 5: change over time** (W-0022, W-0024). Gap-fill and change handling on a second run with altered input, then the weekly schedule and the `data/weekly` PR (ADR-0011).
+
+**Slice 6: scale** (W-0011 for etree and jerrygarcia after their spikes W-0008 and W-0009, then W-0028 the full historical load, W-0026 performance tests and tuning).
+
+**Close-out**: W-0029 (Dead & Company plan), W-0030 (completion review against the eleven conditions and the ISO check).
 
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
@@ -806,7 +802,7 @@ Depends on everything above.
 
 ## W-0031
 
-status: needing_refinement
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -821,6 +817,8 @@ Found by the plan review on 2026-12-06. ADR-0004 fixes the key as date plus show
 Depends on W-0004 (done), W-0006 and W-0015 slice 2 (how sources label early and late shows). Informs W-0005: Stage 1 has one show on its date, so it can proceed, but must not hard-code the assumption.
 
 ### Notes
+
+- Done for slice 1 on 2026-12-06: `src/matching.py` decides by (1) jerrybase link, (2) the only event on the date, (3) early/late in the identifier, else unattached with the method recorded as a `recording_attachment` fact. Tested on 1970-02-14 and 1977-05-08. Still to test in slice 2: a second show discovered after the first load, and a record that moves; reconciliation must record a reason.
 
 - Tests: two-show date, unlabeled recording on that date, late-discovered second show, unattached record, rerun stability.
 - May need a schema change for unattached records (W-0020) and an ADR.
@@ -870,3 +868,50 @@ Depends on W-0019 (where state lives) and W-0020 (run table).
 
 - Atomic publication: write to a new file and replace it only when the batch passes its checks.
 - The request budget and server-requested waits from `src/fetch.py` (W-0018) set how many batches fit in a job.
+
+## W-0034
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+Slice 1 runs live: jerrybase events 19700214-01, 19700214-02 and 19770508-01, with archive.org recordings for both dates, are matched, loaded into SQLite and exported by the `populate` workflow, and a second load changes no rows and no export bytes. The result is inspected for missing links.
+
+### Context
+
+The user asked for the database to be built and populated now, so critical linkage gaps and bad assumptions surface while the data is small. Code and offline tests exist (`src/sources/jerrybase.py`, `src/matching.py`, `src/pipeline.py`, `tests/test_pipeline.py`, 72 tests).
+
+### Notes
+
+- Findings from the first local population, from saved fixtures:
+  - jerrybase lists the archive.org items per show, and all 23 items for 1977-05-08 matched by identifier. Linking by identifier is the strongest matching rule.
+  - A recording can span both shows of a day (`miller.97644`, `cotsman.18115`). Recording-to-event is many to many; the `recordings` table already allows it.
+  - jerrybase and archive.org identifiers can differ by a token (`...fixed.flac1644` against `...clugston.flac1644`); a second rule (early/late in the identifier) caught it.
+  - Taper, lineage and recording source describe a recording, not a show. Storing them as event facts produced 821 false conflicts. They now go in `recording_facts`.
+  - Personnel and tags are sets, not single values. Conflicts are derived only for single-valued fields (`SINGLE_VALUED_FIELDS`, moving to YAML in W-0021).
+  - jerrybase gives its own song id (`/songs/1052`), kept as `source_song_ref` for W-0032.
+- Done 2026-12-06. Live `populate` run 47594052211 succeeded: 3 events, 61 recordings (23 for 1977-05-08; 2 and 6 for the early and late shows, with two recordings counted on both), 161 recording facts, 63 event facts, 3 setlist versions, 48 performances, 0 conflicts, 0 unattached, and a second load gave identical rows and exports. Most-played and affinity-style queries run on the loaded data.
+
+---
+
+## W-0035
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+Slice 2: every jerrybase show in May 1977 and its archive.org recordings are loaded through the same pipeline, live, with the same idempotency proof, and the two-show dates and unattached recordings in that month are listed.
+
+### Context
+
+Follows W-0034. Uses `/events?year=1977` to list shows (one request) and the event pages for detail. Adds the late-discovered-second-show and rerun-stability tests that W-0031 listed. Feeds W-0013.
+
+### Notes
+
+- Check how many requests a month costs against the 1.5 second floor before widening (W-0026).
+
+---

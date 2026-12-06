@@ -107,3 +107,7 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 
 - Review of PR 5 by a sub-agent: fixed a merged bullet and a stale cache note in BACKLOG.md, a wrong decision number in ADR-0011, and W-0007 dependencies (now W-0020 and W-0031).
 - Schema v2 (ADR-0012): setlist versions and performances, songs and aliases, acts and `events.act_id`, runs, unattached records, `user_version` migration. 63 tests pass.
+
+## 2026-12-06: thin vertical slice 1 live (W-0031, W-0034)
+
+- Built `src/sources/jerrybase.py`, `src/matching.py`, `src/pipeline.py`, `scripts/populate.py` and the `populate` workflow. Live run 47594052211 populated 3 events, 61 recordings, 48 performances; second load identical. Added `recording_facts`, `SINGLE_VALUED_FIELDS`, ADR-0013 (BeautifulSoup) and an ADR-0012 addendum. Reorganised the backlog into thin slices (stack rewritten; W-0034 and W-0035 added). 72 tests pass.
