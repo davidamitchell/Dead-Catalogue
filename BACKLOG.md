@@ -87,6 +87,8 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Slice 6: scale** (W-0011 for etree and jerrygarcia after their spikes W-0008 and W-0009, then W-0028 the full historical load, W-0026 performance tests and tuning).
 
+**Architecture pass** (W-0036), after slice 3 and before slice 5: SOLID, pluggable sources, staged pipeline, swappable persistence.
+
 **Close-out**: W-0029 (Dead & Company plan), W-0030 (completion review against the eleven conditions and the ISO check).
 
 **Deferred**
@@ -915,3 +917,32 @@ Follows W-0034. Uses `/events?year=1977` to list shows (one request) and the eve
 - Check how many requests a month costs against the 1.5 second floor before widening (W-0026).
 
 ---
+
+## W-0036
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+The architecture follows SOLID and clean-code practice, so a new source or a different persistence layer can be added without changing the core logic, and each pipeline step can be tested alone.
+
+### Context
+
+Added at the user's request. Pick it up at a natural seam: after slice 3 (a second setlist source) is live, because two real sources show where the current shape strains, and before slice 5 (change over time) builds more on `src/pipeline.py` and `src/db.py`. Write an ADR when closing.
+
+### Acceptance
+
+- A source is a plug-in behind one interface (for example `Source` with discover, fetch and parse steps returning the dataset shape). Adding a source means adding a module and a YAML entry; `pipeline.py` and `matching.py` do not change.
+- The pipeline is split into decoupled stages (extract, parse, normalise, match, resolve conflicts, load, export). Each stage takes and returns plain data, can be run and tested alone, and the stage list is explicit.
+- Persistence sits behind an interface (a repository or store port) that the pipeline depends on, not `sqlite3` directly. SQLite is one adapter. A second in-memory adapter in the tests proves it can be swapped with no change to sources or stages.
+- Dependency inversion: high-level modules depend on abstractions (`Protocol` or ABC); concrete fetcher, store and clock are injected at the entry points (`scripts/`).
+- Single responsibility: modules and functions are small and named for one job; no source-specific rules in shared code (for example, the early/late rule and `SINGLE_VALUED_FIELDS` come from config or the source).
+- A sub-agent review checks each SOLID principle against the code and lists violations; findings are fixed or logged as new items.
+- Behaviour is unchanged: all tests pass and a populate run produces identical exports before and after.
+
+### Notes
+
+- Do not refactor ahead of need. Do it as a thin slice with the golden-export comparison as the safety net.
+- Related: W-0021 (precedence config), W-0029 (Dead & Company: new acts and sources by config only), W-0030 (ISO 25010 maintainability and portability).
