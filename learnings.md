@@ -202,3 +202,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 - **Dates held by one source (180 of about 2,500).** Mostly not concerts: gdql studio and rehearsal entries on the first of a month, JerryBase csv studio and cancelled rows (107, the csv is unfiltered), Terrapin Station outtakes in deadlyarchive. A date being new is not enough; check it is a concert.
 - Non-year files in the gdshowsdb folder (`shows-debug.yaml`, `song_refs.yaml`) must be skipped; deadlyarchive `order` can be "# 1".
 - Not done: song-title agreement between sources, venue agreement between sources, 1959 to 1964 and Dead and Company data, DeadBase OCR text, SQL dumps (agtilden, krueger-matt). The ArchiveDownload `db_parsed` setlist songs are not plain strings, so its setlist column reads 0.
+
+## 2026-12-06 — documentation boundary
+
+- Reference documents must not contain counts or data values, and source-specific detail belongs on the connector's own page. Dated logs are the place for evidence; ADRs and architecture pages state rules only.

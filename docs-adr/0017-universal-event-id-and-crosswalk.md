@@ -1,5 +1,5 @@
 ---
-title: "ADR-0017: One universal event id, with a crosswalk from each source's own id"
+title: "ADR-0017: One universal event id, with a crosswalk from each source's own reference"
 status: "Proposed"
 date: "2026-12-06"
 authors: "David Mitchell"
@@ -14,59 +14,52 @@ Proposed. If accepted it replaces the show-number rule in ADR-0004 (the rule tha
 
 ## Context
 
-Comparing 22 pinned datasets with each other (`scripts/compare_sources.py`, 1965 to 1995) showed that no two sources identify a show the same way:
+Sources identify and number shows differently, and the same string or number in two sources does not mean the same show. Sources also disagree on how many shows a date had, and some datasets copy another's identifiers, so agreement between them is not independent evidence. How each source does this is documented in its connector page under `docs/connectors/`. ADR-0004 keys an event by date plus a show number supplied by a source, which only means something inside that source.
 
-- jerrybase uses `YYYYMMDD-NN`. NN is jerrybase's own counter for that date, not a count of Dead shows. `19660201` has `-01` and `-06`; `19700103` has `-02` and `-03` with no `-01`; `19700107-02` is a cancelled show. Private, studio and cancelled events share the counter.
-- gdshowsdb uses `YYYY/MM/DD`, with `/0` and `/1` appended on multi-show days, and also a UUID per show.
-- deadlyarchive-data appends `_2` to the date for a second show and has no `_1`.
-- DeadEditor appends `(Early)` and `(Late)`. Several sources have an opaque id of their own.
-- Sources disagree on how many shows a date had. After setting aside archive.org (one row per recording), 124 dates have a different show count in different sources.
-
-The same number or string in two sources therefore does not mean the same show. Separately, many datasets copy gdshowsdb and carry its UUID: all but one of deadbot's 2,358 shows, and most Setlist-Dynamics and ArchiveDownload `db_parsed` shows. That is lineage, not independent agreement.
-
-ADR-0004 keys an event by date plus a show number, and our loaded number is the jerrybase suffix, so it does not mean what ADR-0004 says.
+The architecture ([`docs/architecture.md`](../docs/architecture.md)) keeps every source-specific detail inside its connector. The common stage therefore needs an identity that no source defines.
 
 ## Decision
 
-1. An event has one universal id, minted by us, with no meaning inside it and no dependence on any source. The id is kept once minted and never reused or changed.
-2. Each source's own id is stored as it was delivered in a crosswalk table: `source`, `source_event_key`, `event_id`, `match_rule`, `evidence`. A source id may be left without an `event_id`; it is then listed as unmatched with the reason, never forced.
-3. Matching runs source against source on the staged data, before anything is conformed. Rules, in order, each recorded in `match_rule`:
-   - `shared_id`: the source carries another source's id (for example the gdshowsdb UUID).
-   - `single_show_date`: both sources have exactly one show on the date.
-   - `multi_show_date`: both have several, matched on the same ordered setlist, else on a stated early/late label. If neither fits, unmatched.
-4. A date a source adds is accepted as a new event only if it is a concert and its ordered setlist does not equal the setlist of another date. A repeated setlist on two dates is flagged for review. The flag has held up as a duplicate and typo detector: gdshowsdb and deadbot have no repeats; gdql has `1981-10-04` and `1991-10-04`, a probable date typo.
-5. Date and show number stay as attributes of an event. Venue is still never part of identity.
+1. An event has one universal id, minted by us, carrying no meaning and no dependence on any source. Once minted it is kept and never reused or changed.
+2. A connector reports, for each record, its own opaque reference, the date, and any within-date discriminator it can determine (for example early or late, or its own ordinal), each stated as that connector's claim. The connector does all source-specific interpretation.
+3. The common stage stores a crosswalk: `source`, `source_reference`, `event_id`, `match_rule`, `evidence`. A reference with no evidence for a match stays unmatched with the reason; it is never forced.
+4. The deduplicate step matches records from different connectors using only normalised fields, in this order, each recorded as `match_rule`:
+   - `shared_reference`: a connector declares that its reference is another source's reference.
+   - `single_show_date`: each side reports one show on the date.
+   - `multi_show_date`: matched on the same ordered setlist, else on an agreed discriminator. If neither fits, unmatched.
+5. A date that only one source reports is accepted as a new event only if its connector marks it as a concert and its ordered setlist is not equal to another date's setlist. A repeated setlist on two dates is flagged for review.
+6. Venue is never part of identity. Date and show number remain attributes.
 
 ## Consequences
 
 ### Positive
 
-- **POS-001**: A source can be added or switched (ADR-0016) without touching event identity.
-- **POS-002**: A wrong source id costs one crosswalk row, not a wrong event.
-- **POS-003**: Rules are explicit and testable on fixtures.
+- **POS-001**: A source can be added or switched (ADR-0016) without touching identity or the common stage.
+- **POS-002**: A wrong source reference costs one crosswalk row, not a wrong event.
+- **POS-003**: Matching rules are explicit and testable on fixtures.
 
 ### Negative
 
 - **NEG-001**: A new persistent table, and ids committed in `data/`.
 - **NEG-002**: Multi-show dates that cannot be matched stay unmatched until evidence is added.
-- **NEG-003**: Existing data in `data/` needs ids assigned once, by migration.
+- **NEG-003**: Existing stored events need ids assigned once, by migration.
 
 ## Alternatives Considered
 
 ### Date plus show number (ADR-0004)
 
-- **ALT-001**: **Description**: Key on date and a number.
-- **ALT-002**: **Rejection Reason**: No two sources number alike, so the number only means something inside one source.
+- **ALT-001**: **Description**: Key on date and a source-supplied number.
+- **ALT-002**: **Rejection Reason**: Sources do not number alike.
 
-### Adopt the gdshowsdb UUID as the id
+### Adopt one source's existing id
 
-- **ALT-003**: **Description**: Reuse an existing id carried by many datasets.
-- **ALT-004**: **Rejection Reason**: It makes one source authoritative, it does not cover shows only other sources hold, and the 2,358 ids stop at 1995.
+- **ALT-003**: **Description**: Reuse an identifier already carried by many datasets.
+- **ALT-004**: **Rejection Reason**: It makes one source authoritative and does not cover shows only other sources hold.
 
 ## Implementation Notes
 
-- **IMP-001**: Open for the owner: whether the id is a random UUID or a stable hash; whether crosswalk and ids are committed under `data/`.
-- **IMP-002**: Evidence is in `build/source_comparison.md`, regenerated by `python -m scripts.compare_sources`.
+- **IMP-001**: Open for the owner: whether the id is a random UUID or a stable hash, and whether the crosswalk is committed under `data/`.
+- **IMP-002**: Source-against-source evidence comes from `python -m scripts.compare_sources`; findings are in `learnings.md`.
 
 ## References
 

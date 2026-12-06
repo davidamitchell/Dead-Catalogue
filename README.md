@@ -34,9 +34,13 @@ python -m src.main export --db data/catalogue.db --out data/export
 
 The devcontainer sets up the same environment.
 
+## Architecture
+
+Each source has a connector that fetches, checks, cleans and transforms its data into one normalised record shape. A common stage checks, deduplicates and stages the records from all connectors, then loads them by upsert. All source-specific detail lives with the connector. See [`docs/architecture.md`](docs/architecture.md), [`docs/sources.md`](docs/sources.md) and [`docs/connectors/`](docs/connectors/README.md).
+
 ## Layout
 
-`src/` code, `scripts/` helpers, `tests/` with `tests/fixtures/<source>/`, `docs/` source notes, `docs-adr/` decisions. `build/` and `data/` are generated and ignored.
+`src/` code, `scripts/` helpers, `tests/` with `tests/fixtures/<source>/`, `docs/` architecture, sources and per-connector pages, `docs-adr/` decisions. `build/` and `data/` are generated and ignored.
 
 ## Plan
 

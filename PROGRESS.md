@@ -197,3 +197,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Added `scripts/inventory_datasets.py` (structure of all 93 pinned files) and `scripts/compare_sources.py` (22 datasets compared with each other, not with our data). Findings in `learnings.md`, which also corrects the W-0042 entry.
 - Wrote ADR-0017 (Proposed): a universal event id with a crosswalk from each source's own id, matched by explicit rules; refined W-0043 from the evidence. No data or pipeline change.
+
+## 2026-12-06 — architecture documented; connector detail moved out of core docs (W-0045)
+
+- Added `docs/architecture.md` and ADR-0018 (connector per source, common stage, upsert load). Split `docs/sources.md` into a brief summary plus one page per connector in `docs/connectors/`; removed data tables and counts from reference docs. Rewrote ADR-0017 so identity is resolved from normalised fields and source-specific numbering stays in connectors. Added the architecture and no-data-in-docs rules to the Copilot instructions.

@@ -21,6 +21,8 @@ Read `BACKLOG.md` first, before anything else. At the end of every task, update 
 - Be polite to sites: cache responses, throttle (default 1.5 seconds between requests), and respect robots.txt. Tests run offline on saved fixtures.
 - All outbound HTTP goes through `src/fetch.py`; source modules never call `httpx` directly. Follow the `remote-client-etiquette` skill for how to read responses and pace calls, and ADR-0010 for this project's constants. Project floor: 1.5 seconds per host. A challenge page (Turnstile or similar) is a stop, not something to get past.
 - Sources differ in what they describe. archive_org and etree describe recordings: one show has many, and their metadata is typed by uploaders, so treat it as lower trust. Recordings attach to an event; they do not define it. Each source's strengths are recorded in `docs/sources.md`; consult it before choosing where a field comes from.
+- Architecture: one connector per source (fetch, check, clean, transform), then a common stage (check, deduplicate, stage) and an upsert load. Source-specific detail lives only in the connector and its page in `docs/connectors/`; core docs keep a brief summary and link. See `docs/architecture.md` and ADR-0018.
+- Documentation holds no counts, sums or data values, nor anything else that depends on the data itself.
 - Secrets come from environment secrets only.
 - The event key does not include the venue, because sources disagree on venue. Use date plus show number.
 - Do not load with `INSERT OR IGNORE` where it would let the first source win silently.

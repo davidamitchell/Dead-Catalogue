@@ -73,7 +73,7 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044.
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
@@ -1147,4 +1147,24 @@ Redo of W-0042 on the method the owner set: source data against source data, eve
 ### Notes
 
 Done for dates, show identifiers and repeated setlists. Not yet compared between sources: song titles, venues, 1959 to 1964, SQL dumps and the DeadBase OCR text. Those belong with W-0040 refinement.
+
+---
+
+## W-0045
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+The architecture (connector per source, common stage, upsert load) is documented in `docs/architecture.md` and ADR-0018. Source-specific details are on per-connector pages in `docs/connectors/`; core documents hold only a brief summary and links. Documentation contains no counts or data values.
+
+### Context
+
+Owner's model: sources feed connectors that check, clean and transform; the output goes through check, deduplicate and stage, then an upsert load. Numbering and naming complexity belongs to each connector. ADR-0017 was rewritten to match and its data counts removed.
+
+### Notes
+
+Older logs (`learnings.md`, `PROGRESS.md`) still carry counts as dated records; they are history, not reference documentation.
 
