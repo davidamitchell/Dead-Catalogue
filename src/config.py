@@ -28,6 +28,7 @@ class Config:
     acts: list[Act]
     include_categories: list[str]
     songs: list[dict[str, Any]] = field(default_factory=list)
+    recheck_weeks: int = 8
 
 
 def load(path: Path = DEFAULT_PATH) -> Config:
@@ -53,7 +54,11 @@ def load(path: Path = DEFAULT_PATH) -> Config:
     categories = raw.get("include_categories", ["Public"])
     if not isinstance(categories, list) or not categories:
         raise ConfigError(f"{path}: include_categories must be a non-empty list")
+    weeks = raw.get("recheck_weeks", 8)
+    if not isinstance(weeks, int) or isinstance(weeks, bool) or weeks < 1:
+        raise ConfigError(f"{path}: recheck_weeks must be a positive whole number")
     return Config(
+        recheck_weeks=weeks,
         acts=acts,
         include_categories=[str(c) for c in categories],
         songs=_load_songs(path.with_name("songs.yaml")),

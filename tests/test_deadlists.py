@@ -122,3 +122,14 @@ def test_every_skip_is_kept_as_an_unattached_record(tmp_path):
     assert [(u["show_date"], u["reason"]) for u in part["unattached"]] == [
         (date, reason) for date, reason in skipped
     ]
+
+
+def test_a_stored_show_page_is_not_requested_again(tmp_path):
+    wanted = [("1977-05-08", 1, "Grateful Dead")]
+    # the show page always fails, so any request for it would show up as a skip
+    _, asked = deadlists.collect(_fetcher(tmp_path / "a", show_status=500), 1977, wanted)
+    part, skipped = deadlists.collect(
+        _fetcher(tmp_path / "b", show_status=500), 1977, wanted, held={("1977-05-08", 1)}
+    )
+    assert len(asked) == 1
+    assert skipped == [] and part["setlists"] == [] and part["unattached"] == []

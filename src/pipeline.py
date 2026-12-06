@@ -7,7 +7,7 @@ as a fact so a later run can show why a recording sits where it does.
 
 from __future__ import annotations
 
-from collections.abc import Collection
+from collections.abc import Collection, Container
 from typing import Any
 
 from src.config import Config
@@ -34,6 +34,8 @@ def build_month(
     *,
     archive_index: dict[str, list[str]] | None = None,
     known_recordings: Collection[str] = (),
+    held_events: Collection[str] = (),
+    held_shows: Container[tuple[str, int]] = (),
 ) -> tuple[dict[str, Any], list[tuple[str, str]]]:
     """Collect every configured act's shows in one month. Returns (dataset, skipped).
 
@@ -44,7 +46,10 @@ def build_month(
     acts = dict(chosen)
     data = build_dataset(
         fetcher,
-        [event_id for event_id, _ in chosen],
+        [
+            event_id
+            for event_id, _ in _pages_needed(chosen, archive_index, known_recordings, held_events)
+        ],
         acts,
         archive_index=archive_index,
         known_recordings=known_recordings,
@@ -63,14 +68,33 @@ def build_month(
     ]
     _merge(data, {"unattached": undated})
     names = {a.act_id: a.name for a in config.acts}
-    wanted = [
-        (e["show_date"], e["show_number"], names.get(e.get("act_id", ""), ""))
-        for e in data["events"]
-    ]
-    part, not_added = deadlists.collect(fetcher, year, wanted)
+    wanted = [(f"{i[:4]}-{i[4:6]}-{i[6:8]}", int(i[-2:]), names.get(act, "")) for i, act in chosen]
+    part, not_added = deadlists.collect(fetcher, year, wanted, held_shows)
     _merge(data, part)
     skipped += [(date, f"deadlists: {reason}") for date, reason in not_added]
     return data, skipped
+
+
+def _pages_needed(
+    chosen: list[tuple[str, str]],
+    archive_index: dict[str, list[str]] | None,
+    known_recordings: Collection[str],
+    held_events: Collection[str],
+) -> list[tuple[str, str]]:
+    """Leave out a stored event page unless a recording new to its date needs matching.
+
+    Without a year index every event is needed: matching cannot tell what is new.
+    """
+    if archive_index is None:
+        return chosen
+    new_dates = {
+        d for d, ids in archive_index.items() if any(i not in known_recordings for i in ids)
+    }
+    return [
+        (i, act)
+        for i, act in chosen
+        if i not in held_events or f"{i[:4]}-{i[4:6]}-{i[6:8]}" in new_dates
+    ]
 
 
 def build_dataset(

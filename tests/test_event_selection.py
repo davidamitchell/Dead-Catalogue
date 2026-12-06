@@ -78,7 +78,15 @@ def test_a_band_is_added_by_config_alone(tmp_path):
     assert chosen == [("19700216-01", "nrps")]
 
 
-@pytest.mark.parametrize("text", ["acts: []", "nothing: 1", "acts: [{act_id: a}]"])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "acts: []",
+        "nothing: 1",
+        "acts: [{act_id: a}]",
+        "recheck_weeks: 0\nacts: [{act_id: a, name: A, jerrybase: {band: A, act_type: A}}]",
+    ],
+)
 def test_bad_config_is_rejected(tmp_path, text):
     path = tmp_path / "acts.yaml"
     path.write_text(text)
@@ -86,7 +94,7 @@ def test_bad_config_is_rejected(tmp_path, text):
         cfg.load(path)
 
 
-def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path):
+def _month_fetcher(tmp_path, seen):
     year_html = _year(
         _row("19700214-01", "1970-02-14 [Sat] Early", "Grateful Dead", "Public", "GD"),
         _row("19700214-02", "1970-02-14 [Sat] Late", "Grateful Dead", "Public", "GD"),
@@ -97,6 +105,7 @@ def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path
         url = request.url
         if url.path == "/robots.txt":
             return httpx.Response(404)
+        seen.append(f"{url.host}{url.path}")
         if url.host == "www.deadlists.com":
             return httpx.Response(200, text="<html></html>")
         if url.host == "jerrybase.com" and url.path == "/events":
@@ -116,7 +125,11 @@ def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path
     client = httpx.Client(
         transport=httpx.MockTransport(handler), headers={"user-agent": "t (+https://x.test)"}
     )
-    fetcher = Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
+    return Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
+
+
+def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path):
+    fetcher = _month_fetcher(tmp_path, [])
     data, skipped = build_month(fetcher, cfg.load(), 1970, 2)
     assert skipped[0] == ("19700215-01", "category Canceled")
     assert all(reason.startswith("deadlists:") for _, reason in skipped[1:])
@@ -125,3 +138,47 @@ def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path
         (2, "grateful_dead"),
     }
     assert data["acts"] == [{"act_id": "grateful_dead", "name": "Grateful Dead"}]
+
+
+HELD = {"19700214-01", "19700214-02"}
+
+
+def _event_pages(seen):
+    return [u for u in seen if u.startswith("jerrybase.com/events/")]
+
+
+def test_a_stored_event_with_no_new_recording_is_not_fetched_again(tmp_path):
+    seen: list[str] = []
+    data, _ = build_month(
+        _month_fetcher(tmp_path, seen),
+        cfg.load(),
+        1970,
+        2,
+        archive_index={},
+        held_events=HELD,
+    )
+    assert _event_pages(seen) == []
+    assert data["events"] == []
+
+
+def test_a_new_recording_on_the_date_brings_its_events_back(tmp_path):
+    seen: list[str] = []
+    data, _ = build_month(
+        _month_fetcher(tmp_path, seen),
+        cfg.load(),
+        1970,
+        2,
+        archive_index={"1970-02-14": ["gd1970-02-14.new"]},
+        held_events=HELD,
+    )
+    assert sorted(_event_pages(seen)) == [
+        "jerrybase.com/events/19700214-01",
+        "jerrybase.com/events/19700214-02",
+    ]
+    assert len(data["events"]) == 2
+
+
+def test_stored_events_are_ignored_without_a_year_index(tmp_path):
+    seen: list[str] = []
+    build_month(_month_fetcher(tmp_path, seen), cfg.load(), 1970, 2, held_events=HELD)
+    assert len(_event_pages(seen)) == 2

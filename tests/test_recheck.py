@@ -1,0 +1,36 @@
+"""Rolling recheck: a stored page is fetched again once every N weeks, with no state kept."""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+
+from src.recheck import due
+
+KEYS = [f"19770{m}{d:02d}-01" for m in range(1, 10) for d in range(1, 29)]
+
+
+def _week(n: int) -> date:
+    return date(2026, 1, 5) + timedelta(weeks=n)
+
+
+def test_a_key_is_due_exactly_once_in_every_period():
+    for key in KEYS[:20]:
+        flags = [due(key, _week(n), 8) for n in range(32)]
+        assert flags.count(True) == 4
+        assert all(sum(flags[i : i + 8]) == 1 for i in range(0, 32, 8))
+
+
+def test_keys_are_spread_over_the_weeks_not_all_due_together():
+    per_week = [sum(due(k, _week(n), 8) for k in KEYS) for n in range(8)]
+    assert sum(per_week) == len(KEYS)
+    assert max(per_week) < len(KEYS) / 4
+
+
+def test_a_period_of_one_week_means_always_due():
+    assert all(due(k, _week(3), 1) for k in KEYS[:10])
+
+
+def test_the_same_day_gives_the_same_answer_for_the_whole_week():
+    monday = _week(5)
+    for key in KEYS[:20]:
+        assert len({due(key, monday + timedelta(days=d), 8) for d in range(7)}) == 1

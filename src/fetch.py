@@ -223,6 +223,7 @@ class Fetcher:
         max_wait: float = MAX_WAIT,
         deadline: float = DEADLINE,
         default_ttl: float = DEFAULT_TTL,
+        reuse_for: float = 0.0,
         circuit_threshold: int = CIRCUIT_THRESHOLD,
         circuit_cooloff: float = CIRCUIT_COOLOFF,
         sleep: Callable[[float], None] = time.sleep,
@@ -240,6 +241,8 @@ class Fetcher:
         self.max_wait = max_wait
         self.deadline = deadline
         self.default_ttl = default_ttl
+        # a page fetched this recently is not requested again, whatever its Cache-Control
+        self.reuse_for = reuse_for
         self.circuit_threshold = circuit_threshold
         self.circuit_cooloff = circuit_cooloff
         self._sleep = sleep
@@ -261,7 +264,10 @@ class Fetcher:
 
     def get(self, url: str, *, check_robots: bool = True) -> Page:
         entry = self._read_cache(url)
-        if entry and self._wall() < entry[0]["expires_at"]:
+        if entry and (
+            self._wall() < entry[0]["expires_at"]
+            or self._wall() - entry[0].get("fetched_at", float("-inf")) < self.reuse_for
+        ):
             return entry[1]
         if check_robots and not self.allowed(url):
             raise RobotsDisallowedError(url)
@@ -475,6 +481,7 @@ class Fetcher:
             "url": page.url,
             "status": page.status,
             "headers": page.headers,
+            "fetched_at": self._wall(),
             "expires_at": self._wall() + ttl,
         }
         base.with_suffix(".json").write_text(

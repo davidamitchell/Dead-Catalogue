@@ -10,6 +10,7 @@ returned as skipped with a reason, not guessed.
 from __future__ import annotations
 
 import re
+from collections.abc import Container
 from dataclasses import dataclass
 from typing import Any
 
@@ -111,9 +112,14 @@ def parse_show(html: str, show_id: str) -> Show:
 
 
 def collect(
-    fetcher: Fetcher, year: int, wanted: list[tuple[str, int, str]]
+    fetcher: Fetcher,
+    year: int,
+    wanted: list[tuple[str, int, str]],
+    held: Container[tuple[str, int]] = (),
 ) -> tuple[dict[str, Any], list[tuple[str, str]]]:
     """Setlists and venue facts for the wanted (date, show number, band name) shows.
+
+    A show in `held` is already stored, so its page is not requested again.
 
     Returns (dataset part, skipped [(date, reason)]).
     """
@@ -151,6 +157,8 @@ def collect(
             continue
         if len(cards) != 1:
             skip(date, f"{len(cards)} deadlists shows on the date", year_url(year))
+            continue
+        if (date, number) in held:
             continue
         ref = show_url(cards[0].show_id)
         try:

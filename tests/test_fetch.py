@@ -527,3 +527,33 @@ def test_failed_robots_fetch_is_retried_soon_not_after_a_day(tmp_path: Path) -> 
     state["up"] = True
     clock.now += 61
     assert f.get("https://a.test/p").status == 200
+
+
+def test_reuse_window_skips_a_repeat_request_even_when_the_server_says_revalidate(
+    tmp_path: Path,
+) -> None:
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        return ok("x", **{"cache-control": "max-age=0, must-revalidate"})
+
+    f, clock, seen = make(tmp_path, handler, reuse_for=600.0)
+    f.get("https://a.test/p")
+    clock.now += 599
+    assert f.get("https://a.test/p").from_cache
+    assert seen.count("/p") == 1
+    clock.now += 2
+    f.get("https://a.test/p")
+    assert seen.count("/p") == 2
+
+
+def test_without_a_reuse_window_max_age_zero_is_asked_again(tmp_path: Path) -> None:
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        return ok("x", **{"cache-control": "max-age=0"})
+
+    f, _, seen = make(tmp_path, handler)
+    f.get("https://a.test/p")
+    f.get("https://a.test/p")
+    assert seen.count("/p") == 2

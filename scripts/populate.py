@@ -16,6 +16,7 @@ import logging
 import sqlite3
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +28,7 @@ from src.export import export_all, import_all
 from src.fetch import Fetcher
 from src.pipeline import build_month
 from src.queries import per_decade
+from src.recheck import held_pages
 from src.sources import archive_org
 
 COMMITTED = Path("data")
@@ -65,7 +67,7 @@ def main(argv: list[str]) -> int:
         with httpx.Client(
             headers={"user-agent": UA}, timeout=30, event_hooks={"response": [count]}
         ) as client:
-            fetcher = Fetcher(client, out / "_cache")
+            fetcher = Fetcher(client, out / "_cache", reuse_for=3600.0)
             # one archive.org search for the year, and no metadata request for a stored recording
             index = archive_org.search_year(fetcher, year)
             known = {
@@ -77,7 +79,9 @@ def main(argv: list[str]) -> int:
             print(
                 f"archive.org year index: {sum(map(len, index.values()))} items, {len(known)} stored"
             )
+            weeks = config.load().recheck_weeks
             for month in months:
+                held_events, held_shows = held_pages(conn, date.today(), weeks)
                 data, skipped = build_month(
                     fetcher,
                     config.load(),
@@ -85,6 +89,8 @@ def main(argv: list[str]) -> int:
                     month,
                     archive_index=index,
                     known_recordings=known,
+                    held_events=held_events,
+                    held_shows=held_shows,
                 )
                 datasets.append(data)
                 result = load_dataset(conn, data)
