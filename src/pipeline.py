@@ -7,6 +7,7 @@ as a fact so a later run can show why a recording sits where it does.
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from typing import Any
 
 from src.config import Config
@@ -26,7 +27,13 @@ def _merge(into: dict[str, Any], part: dict[str, Any]) -> None:
 
 
 def build_month(
-    fetcher: Fetcher, config: Config, year: int, month: int
+    fetcher: Fetcher,
+    config: Config,
+    year: int,
+    month: int,
+    *,
+    archive_index: dict[str, list[str]] | None = None,
+    known_recordings: Collection[str] = (),
 ) -> tuple[dict[str, Any], list[tuple[str, str]]]:
     """Collect every configured act's shows in one month. Returns (dataset, skipped).
 
@@ -35,7 +42,13 @@ def build_month(
     rows = jerrybase.parse_year(fetcher.get(jerrybase.year_url(year)).text)
     chosen, skipped = jerrybase.select_events(rows, config, f"{year:04d}-{month:02d}")
     acts = dict(chosen)
-    data = build_dataset(fetcher, [event_id for event_id, _ in chosen], acts)
+    data = build_dataset(
+        fetcher,
+        [event_id for event_id, _ in chosen],
+        acts,
+        archive_index=archive_index,
+        known_recordings=known_recordings,
+    )
     _merge(data, {"acts": [{"act_id": a.act_id, "name": a.name} for a in config.acts]})
     _merge(data, {"songs": config.songs})
     undated = [
@@ -61,8 +74,15 @@ def build_month(
 
 
 def build_dataset(
-    fetcher: Fetcher, event_ids: list[str], acts: dict[str, str] | None = None
+    fetcher: Fetcher,
+    event_ids: list[str],
+    acts: dict[str, str] | None = None,
+    *,
+    archive_index: dict[str, list[str]] | None = None,
+    known_recordings: Collection[str] = (),
 ) -> dict[str, Any]:
+    """Fetch what is not already held: `archive_index` replaces the per-date archive.org
+    search, and a recording in `known_recordings` is not requested again."""
     events = jerrybase.collect(fetcher, event_ids)
     data: dict[str, Any] = {}
     _merge(data, jerrybase.to_dataset(events, acts))
@@ -78,7 +98,13 @@ def build_dataset(
             reasons[identifier] = decision.method
             return list(decision.show_numbers)
 
-        part = archive_org.collect(fetcher, show_date, decide)
+        part = archive_org.collect(
+            fetcher,
+            show_date,
+            decide,
+            identifiers=None if archive_index is None else archive_index.get(show_date, []),
+            known=known_recordings,
+        )
         for rec in part["recordings"]:
             part.setdefault("facts", []).append(
                 {

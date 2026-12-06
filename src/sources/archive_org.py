@@ -13,7 +13,7 @@ recording belongs to. An empty answer makes the recording unattached.
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from typing import Any
 from urllib.parse import quote
 
@@ -40,6 +40,31 @@ def search_url(show_date: str) -> str:
     return (
         f"{SEARCH_URL}?q={query}&fl%5B%5D=identifier&rows=100&sort%5B%5D=identifier+asc&output=json"
     )
+
+
+def year_search_url(year: int, rows: int, page: int) -> str:
+    query = quote(f"collection:GratefulDead AND date:[{year}-01-01 TO {year}-12-31]")
+    return (
+        f"{SEARCH_URL}?q={query}&fl%5B%5D=identifier&fl%5B%5D=date"
+        f"&rows={rows}&page={page}&sort%5B%5D=identifier+asc&output=json"
+    )
+
+
+def search_year(fetcher: Fetcher, year: int, rows: int = 1000) -> dict[str, list[str]]:
+    """Every item of one year in a few requests, grouped by show date (not one search per date)."""
+    found: dict[str, list[str]] = {}
+    seen = 0
+    page = 1
+    while True:
+        response = json.loads(fetcher.get(year_search_url(year, rows, page)).text)["response"]
+        docs = response["docs"]
+        for doc in docs:
+            if doc.get("date"):
+                found.setdefault(doc["date"][:10], []).append(doc["identifier"])
+        seen += len(docs)
+        if not docs or seen >= response["numFound"]:
+            return {d: sorted(ids) for d, ids in sorted(found.items())}
+        page += 1
 
 
 def parse_search(body: str) -> list[str]:
@@ -94,9 +119,21 @@ def _fact(identifier: str, field: str, value: str, ref: str) -> dict[str, Any]:
     }
 
 
-def collect(fetcher: Fetcher, show_date: str, assign: Callable[[str], list[int]]) -> dict[str, Any]:
-    """Fetch and parse every archive.org recording of one date into a dataset."""
-    identifiers = parse_search(fetcher.get(search_url(show_date)).text)
+def collect(
+    fetcher: Fetcher,
+    show_date: str,
+    assign: Callable[[str], list[int]],
+    *,
+    identifiers: list[str] | None = None,
+    known: Collection[str] = (),
+) -> dict[str, Any]:
+    """Fetch and parse the archive.org recordings of one date into a dataset.
+
+    `identifiers` skips the per-date search when a year search already listed them;
+    a recording in `known` is already stored, so its metadata is not requested again.
+    """
+    if identifiers is None:
+        identifiers = parse_search(fetcher.get(search_url(show_date)).text)
     data: dict[str, Any] = {
         "sources": [{"source_id": SOURCE_ID, "name": SOURCE_NAME}],
         "recording_facts": [],
@@ -104,6 +141,8 @@ def collect(fetcher: Fetcher, show_date: str, assign: Callable[[str], list[int]]
         "unattached": [],
     }
     for identifier in identifiers:
+        if identifier in known:
+            continue
         numbers = assign(identifier)
         ref = f"{METADATA_URL}{identifier}"
         if not numbers:

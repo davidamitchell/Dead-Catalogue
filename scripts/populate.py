@@ -15,6 +15,7 @@ import json
 import logging
 import sqlite3
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,7 @@ from src.export import export_all, import_all
 from src.fetch import Fetcher
 from src.pipeline import build_month
 from src.queries import per_decade
+from src.sources import archive_org
 
 COMMITTED = Path("data")
 UA = "Dead-Catalogue/0.1 (+https://github.com/davidamitchell/Dead-Catalogue)"
@@ -55,10 +57,35 @@ def main(argv: list[str]) -> int:
     try:
         if COMMITTED.exists():
             print(f"restored {import_all(conn, COMMITTED)} rows from {COMMITTED}/")
-        with httpx.Client(headers={"user-agent": UA}, timeout=30) as client:
+        requests: Counter[str] = Counter()
+
+        def count(response: httpx.Response) -> None:
+            requests[response.request.url.host] += 1
+
+        with httpx.Client(
+            headers={"user-agent": UA}, timeout=30, event_hooks={"response": [count]}
+        ) as client:
             fetcher = Fetcher(client, out / "_cache")
+            # one archive.org search for the year, and no metadata request for a stored recording
+            index = archive_org.search_year(fetcher, year)
+            known = {
+                r[0]
+                for r in conn.execute(
+                    "SELECT recording_id FROM recordings WHERE source_id = 'archive_org'"
+                )
+            }
+            print(
+                f"archive.org year index: {sum(map(len, index.values()))} items, {len(known)} stored"
+            )
             for month in months:
-                data, skipped = build_month(fetcher, config.load(), year, month)
+                data, skipped = build_month(
+                    fetcher,
+                    config.load(),
+                    year,
+                    month,
+                    archive_index=index,
+                    known_recordings=known,
+                )
                 datasets.append(data)
                 result = load_dataset(conn, data)
                 # written after every month so a timeout keeps the months already done
@@ -66,6 +93,7 @@ def main(argv: list[str]) -> int:
                 print(f"{year}-{month:02d}: skipped {skipped}")
                 print(f"{year}-{month:02d}: {result}")
             print(f"requests-signals: {dict(fetcher.signals)}")
+            print(f"requests made: {dict(requests)}")
         one = _digest(export_all(conn, out / "data"))
         _load_all(conn, datasets)
         two = _digest(export_all(conn, out / "data_rerun"))

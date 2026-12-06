@@ -18,9 +18,11 @@ FIX = Path(__file__).parent / "fixtures"
 EVENTS = ["19700214-01", "19700214-02", "19770508-01"]
 
 
-def _fetcher(tmp_path: Path) -> Fetcher:
+def _fetcher(tmp_path: Path, seen: list[str] | None = None) -> Fetcher:
     def handler(request: httpx.Request) -> httpx.Response:
         url = request.url
+        if seen is not None and url.path != "/robots.txt":
+            seen.append(f"{url.host}{url.path}")
         if url.path == "/robots.txt":
             return httpx.Response(404)
         if url.host == "jerrybase.com":
@@ -158,3 +160,24 @@ def test_loading_the_same_data_on_top_of_restored_files_changes_nothing(tmp_path
     load_dataset(restored, data)
     two = {p.name: p.read_bytes() for p in export_all(restored, tmp_path / "b")}
     assert one == two
+
+
+def test_stored_recordings_and_a_year_index_mean_no_archive_org_request(loaded, tmp_path):
+    conn, _ = loaded
+    rows = conn.execute(
+        "SELECT show_date, recording_id FROM recordings WHERE source_id = 'archive_org'"
+    ).fetchall()
+    index: dict[str, list[str]] = {}
+    for date, recording in rows:
+        index.setdefault(date, []).append(recording)
+    seen: list[str] = []
+    data = build_dataset(
+        _fetcher(tmp_path / "again", seen),
+        EVENTS,
+        archive_index=index,
+        known_recordings={r for _, r in rows},
+    )
+    assert not [u for u in seen if u.startswith("archive.org")]
+    assert [u for u in seen if u.startswith("jerrybase.com")]
+    assert data["events"]
+    assert not [r for r in data["recordings"] if r["source_id"] == "archive_org"]
