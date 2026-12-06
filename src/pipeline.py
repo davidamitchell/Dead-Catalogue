@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from src.config import Config
 from src.fetch import Fetcher
 from src.matching import build_assigner
 from src.sources import archive_org, jerrybase
@@ -24,10 +25,38 @@ def _merge(into: dict[str, Any], part: dict[str, Any]) -> None:
                 into[key].append(row)
 
 
-def build_dataset(fetcher: Fetcher, event_ids: list[str]) -> dict[str, Any]:
+def build_month(
+    fetcher: Fetcher, config: Config, year: int, month: int
+) -> tuple[dict[str, Any], list[tuple[str, str]]]:
+    """Collect every configured act's shows in one month. Returns (dataset, skipped).
+
+    Skipped rows (cancelled, private, no day) are returned with their reasons.
+    """
+    rows = jerrybase.parse_year(fetcher.get(jerrybase.year_url(year)).text)
+    chosen, skipped = jerrybase.select_events(rows, config, f"{year:04d}-{month:02d}")
+    acts = dict(chosen)
+    data = build_dataset(fetcher, [event_id for event_id, _ in chosen], acts)
+    _merge(data, {"acts": [{"act_id": a.act_id, "name": a.name} for a in config.acts]})
+    undated = [
+        {
+            "source_id": jerrybase.SOURCE_ID,
+            "source_ref": jerrybase.event_url(event_id),
+            "show_date": f"{year:04d}-{month:02d}",
+            "reason": reason,
+        }
+        for event_id, reason in skipped
+        if reason.startswith("date")
+    ]
+    _merge(data, {"unattached": undated})
+    return data, skipped
+
+
+def build_dataset(
+    fetcher: Fetcher, event_ids: list[str], acts: dict[str, str] | None = None
+) -> dict[str, Any]:
     events = jerrybase.collect(fetcher, event_ids)
     data: dict[str, Any] = {}
-    _merge(data, jerrybase.to_dataset(events))
+    _merge(data, jerrybase.to_dataset(events, acts))
     _merge(data, {"sources": [{"source_id": MATCHER_ID, "name": "Catalogue matching rules"}]})
     for show_date in sorted({e.show_date for e in events}):
         assign = build_assigner(events, show_date)

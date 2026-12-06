@@ -1,0 +1,124 @@
+"""Slice 2: year list parsing, act configuration, and month selection."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import httpx
+import pytest
+
+from src import config as cfg
+from src.fetch import Fetcher
+from src.pipeline import build_month
+from src.sources import jerrybase
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def _row(event_id: str, date: str, band: str, category: str, act_type: str) -> str:
+    return (
+        f'<tr><td><a href="/events/{event_id}">{date}</a></td><td>Hall</td><td>{band}</td>'
+        f"<td></td><td>{category}</td><td>{act_type}</td><td>x</td></tr>"
+    )
+
+
+def _year(*rows: str) -> str:
+    head = "".join(
+        f"<th>{h}</th>" for h in ("Date", "Venue", "Band", "Songs", "Category", "Act Type", "id")
+    )
+    return f"<table><thead><tr>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table>"
+
+
+def test_year_fixture_parses_early_and_late_rows():
+    rows = jerrybase.parse_year((FIX / "jerrybase" / "year_1970_jan_feb.html").read_text())
+    by_id = {r.event_id: r for r in rows}
+    assert by_id["19700214-01"].label == "Early" and by_id["19700214-02"].label == "Late"
+    assert {r.band for r in rows} >= {"Grateful Dead", "New Riders of the Purple Sage"}
+    assert {r.category for r in rows} >= {"Public", "Canceled"}
+
+
+def test_selection_uses_config_and_reports_skips():
+    html = _year(
+        _row("19700214-01", "1970-02-14 [Sat] Early", "Grateful Dead", "Public", "GD"),
+        _row("19700215-01", "1970-02-15 [Sun]", "Grateful Dead", "Canceled", "GD"),
+        _row(
+            "19700216-01",
+            "1970-02-16 [Mon]",
+            "New Riders of the Purple Sage",
+            "Public",
+            "Side-Project",
+        ),
+        _row("19700200-01", "1970-02-00 [Sun]", "Grateful Dead", "Public", "GD"),
+    )
+    chosen, skipped = jerrybase.select_events(jerrybase.parse_year(html), cfg.load(), "1970-02")
+    assert chosen == [("19700214-01", "grateful_dead")]
+    assert skipped == [
+        ("19700215-01", "category Canceled"),
+        ("19700200-01", "date has no day or month"),
+    ]
+
+
+def test_a_band_is_added_by_config_alone(tmp_path):
+    path = tmp_path / "acts.yaml"
+    path.write_text(
+        "acts:\n"
+        "  - {act_id: gd, name: Grateful Dead, jerrybase: {band: Grateful Dead, act_type: GD}}\n"
+        "  - {act_id: nrps, name: NRPS, jerrybase: {band: New Riders of the Purple Sage, act_type: Side-Project}}\n"
+    )
+    html = _year(
+        _row(
+            "19700216-01",
+            "1970-02-16 [Mon]",
+            "New Riders of the Purple Sage",
+            "Public",
+            "Side-Project",
+        ),
+    )
+    chosen, _ = jerrybase.select_events(jerrybase.parse_year(html), cfg.load(path))
+    assert chosen == [("19700216-01", "nrps")]
+
+
+@pytest.mark.parametrize("text", ["acts: []", "nothing: 1", "acts: [{act_id: a}]"])
+def test_bad_config_is_rejected(tmp_path, text):
+    path = tmp_path / "acts.yaml"
+    path.write_text(text)
+    with pytest.raises(cfg.ConfigError):
+        cfg.load(path)
+
+
+def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path):
+    year_html = _year(
+        _row("19700214-01", "1970-02-14 [Sat] Early", "Grateful Dead", "Public", "GD"),
+        _row("19700214-02", "1970-02-14 [Sat] Late", "Grateful Dead", "Public", "GD"),
+        _row("19700215-01", "1970-02-15 [Sun]", "Grateful Dead", "Canceled", "GD"),
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = request.url
+        if url.path == "/robots.txt":
+            return httpx.Response(404)
+        if url.host == "jerrybase.com" and url.path == "/events":
+            return httpx.Response(200, text=year_html)
+        if url.host == "jerrybase.com":
+            name = url.path.rsplit("/", 1)[-1]
+            return httpx.Response(
+                200, content=(FIX / "jerrybase" / f"event_{name}.html").read_bytes()
+            )
+        if url.path == "/advancedsearch.php":
+            return httpx.Response(
+                200, content=(FIX / "archive_org" / "search_1970-02-14.json").read_bytes()
+            )
+        name = url.path.rsplit("/", 1)[-1]
+        return httpx.Response(200, json={"metadata": {"identifier": name, "collection": ["etree"]}})
+
+    client = httpx.Client(
+        transport=httpx.MockTransport(handler), headers={"user-agent": "t (+https://x.test)"}
+    )
+    fetcher = Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
+    data, skipped = build_month(fetcher, cfg.load(), 1970, 2)
+    assert skipped == [("19700215-01", "category Canceled")]
+    assert {(e["show_number"], e["act_id"]) for e in data["events"]} == {
+        (1, "grateful_dead"),
+        (2, "grateful_dead"),
+    }
+    assert data["acts"] == [{"act_id": "grateful_dead", "name": "Grateful Dead"}]

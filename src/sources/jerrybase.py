@@ -13,6 +13,7 @@ from typing import Any
 
 from bs4 import BeautifulSoup, Tag
 
+from src.config import Config
 from src.fetch import Fetcher
 
 SOURCE_ID = "jerrybase"
@@ -36,6 +37,74 @@ class Event:
     songs: list[dict[str, Any]] = field(default_factory=list)
     archive_ids: list[str] = field(default_factory=list)
     shnids: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class YearRow:
+    event_id: str
+    date_text: str
+    label: str
+    venue: str
+    band: str
+    category: str
+    act_type: str
+
+
+def year_url(year: int) -> str:
+    return f"{BASE}/events?year={year}"
+
+
+def parse_year(html: str) -> list[YearRow]:
+    """Read a jerrybase year list. Rows are shows, sessions, private and cancelled events."""
+    soup = BeautifulSoup(html, "html.parser")
+    table = next((t for t in soup.find_all("table") if "Venue" in t.get_text()), None)
+    rows: list[YearRow] = []
+    if table is None:
+        return rows
+    for tr in table.select("tbody tr"):
+        cells = tr.find_all("td")
+        link = tr.find("a", href=re.compile(r"^/events/\d{8}-\d{2}$"))
+        if len(cells) < 6 or link is None:
+            continue
+        date_cell = " ".join(cells[0].get_text(" ", strip=True).split())
+        label = LABEL.search(date_cell)
+        rows.append(
+            YearRow(
+                event_id=str(link["href"]).rsplit("/", 1)[-1],
+                date_text=date_cell.split(" ")[0],
+                label=label.group(1) if label else "",
+                venue=cells[1].get_text(" ", strip=True),
+                band=cells[2].get_text(" ", strip=True),
+                category=cells[4].get_text(" ", strip=True),
+                act_type=cells[5].get_text(" ", strip=True),
+            )
+        )
+    return rows
+
+
+def select_events(
+    rows: list[YearRow], config: Config, month: str | None = None
+) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """Pick the rows to collect. Returns ([(event_id, act_id)], [(event_id, reason)]).
+
+    Skipped rows are returned with the reason, never dropped silently.
+    """
+    by_band = {(a.jerrybase_band, a.jerrybase_act_type): a.act_id for a in config.acts}
+    chosen: list[tuple[str, str]] = []
+    skipped: list[tuple[str, str]] = []
+    for row in rows:
+        if month and not row.date_text.startswith(month):
+            continue
+        act = by_band.get((row.band, row.act_type))
+        if act is None:
+            continue  # another band: out of scope by configuration, not a skipped show
+        if row.category not in config.include_categories:
+            skipped.append((row.event_id, f"category {row.category}"))
+        elif row.date_text.endswith("-00") or "-00-" in row.date_text:
+            skipped.append((row.event_id, "date has no day or month"))
+        else:
+            chosen.append((row.event_id, act))
+    return chosen, skipped
 
 
 def event_url(event_id: str) -> str:
@@ -120,7 +189,7 @@ def _parse_setlist(soup: BeautifulSoup) -> list[dict[str, Any]]:
     return songs
 
 
-def to_dataset(events: list[Event]) -> dict[str, Any]:
+def to_dataset(events: list[Event], acts: dict[str, str] | None = None) -> dict[str, Any]:
     """Turn parsed events into a loadable dataset. Everything cites the event page."""
     data: dict[str, Any] = {
         "sources": [{"source_id": SOURCE_ID, "name": SOURCE_NAME}],
@@ -131,7 +200,8 @@ def to_dataset(events: list[Event]) -> dict[str, Any]:
     }
     for e in events:
         key = {"show_date": e.show_date, "show_number": e.show_number}
-        data["events"].append(dict(key))
+        act_id = (acts or {}).get(e.ref.rsplit("/", 1)[-1])
+        data["events"].append({**key, "act_id": act_id} if act_id else dict(key))
 
         def fact(name: str, value: str, e: Event = e, key: dict[str, Any] = key) -> None:
             if value:
