@@ -184,3 +184,7 @@ Widened discovery (topics, name variants, code search; about 450 candidates scre
 ## 2026-12-06 — Merge main into GitHub data sources audit
 
 Preserved both branches' backlog items and journal entries. The audit item was renumbered from W-0014 to W-0041 because main had already assigned W-0014.
+## 2026-12-06 — PR #5 merged; slice 5 continues on a new branch
+
+- PR #5 (fetch-side dedupe, song identity, 1977 data) merged to main. Work continues on `slice/change-over-time` with W-0039 (since-last-run `addeddate` query, W-0028), then W-0027, W-0021, W-0022.
+- Phase 1 definition of done is not met: only idempotency (condition 3) is fully met; see BACKLOG W-0030.
