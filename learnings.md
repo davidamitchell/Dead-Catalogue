@@ -136,3 +136,8 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - Measured, not assumed: jerrybase, deadlists and archive.org send no ETag or Last-Modified on the pages we fetch, and no sitemap exists for the first two. A 304 never happens, so persisting the response cache would not cut weekly requests. Skipping must be decided from our own stored data (known shows, known identifiers, content hashes, age) plus archive.org's bulk and `addeddate` queries. See W-0039.
 - A new workflow file cannot be dispatched with `gh workflow run` from a non-default branch until it exists on the default branch; add the step to an already registered workflow instead.
 - Song identity: derive canonical songs from the source with stable ids (jerrybase), resolve other spellings by exact curated alias or unique normalised match, and leave the rest NULL and listed. Unmatched names were real title variants (curated) or songs only one source has (left alone).
+
+## 2026-12-06 — dedupe check that proves itself
+
+- The proof that a skip rule is safe is a live rerun over the committed data: fewer requests and byte-identical `data/`. Use that comparison for every skip rule (rule 3 next).
+- A year-level archive.org query returned 421 items against 415 stored; the gap is items dated where no event is loaded. Skipping per-date searches therefore also hides archive-only dates unless they are checked on purpose (W-0028).

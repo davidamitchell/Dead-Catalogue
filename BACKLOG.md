@@ -1009,7 +1009,7 @@ ADR-0011 makes the committed files the stored state. `scripts/populate.py` curre
 
 ## W-0039
 
-status: ready
+status: active
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -1039,5 +1039,7 @@ Rules to test, in order of cost saved (the pipeline decides from its own stored 
 5. Record a fetch ledger (url, fetched date, content hash) in `data/` so a restart or a fresh runner knows what was fetched; log requests made versus skipped per source.
 
 Risks: a rule that skips too much hides an edited page; the age-based recheck bounds that, and a test must show a changed page is found within the recheck period. Not yet probed: archive.org `item_last_updated` or `updatedate` as an edit signal. Follows `remote-client-etiquette`: obey server signals first; absence of signals is why these rules use our own data.
+
+**Progress (rules 1 and 2 done).** `archive_org.search_year` (paged year query) replaces the per-date search, and a recording already stored is not requested again (`known`). Live run 47606969228 over all of 1977 against the committed data: archive.org requests 475 -> 2, `data/` byte-identical, rerun/restart/query checks OK. 421 items in the year index, 415 stored; the 6 others are dated on days with no loaded event and are not examined (W-0028, archive-only dates). Known limit: a skipped recording is not re-attached if a late-found second show changes its attachment (W-0022 and the rolling recheck, rule 1). Still to do: rule 3 (jerrybase event pages 73 and deadlists show pages 62 per year still fetched; needs the stored-show check, the ledger and the age recheck, and a way to rebuild the event for archive matching from stored data), rule 4 is already true, rule 5 (ledger, per-source skipped counts; made-request counts per host are logged).
 
 Depends on W-0033 for batches (the ledger and the batch checkpoint can be one record). Do before W-0022 and W-0024.

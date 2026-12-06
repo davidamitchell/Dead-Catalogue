@@ -10,6 +10,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
+- Fetch-side dedupe for archive.org: one year search instead of one per date, and no metadata request for a stored recording (W-0039).
 - Song identity (W-0032): `performances.song_id` filled by rule; curated aliases in `config/songs.yaml`; `song_aliases` gains `source_id`.
 - `scripts/explore_revalidation.py` spike for fetch-side dedupe (W-0039).
 - `data/` now covers all of 1977 (60 events). `populate` accepts a year and several months, writing after each month.
