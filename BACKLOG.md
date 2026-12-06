@@ -73,7 +73,7 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0034, W-0035, W-0041.
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
@@ -83,7 +83,9 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Slice 3: a second setlist source and precedence** (W-0037, with W-0021). deadlists joins jerrybase. W-0021 depends only on the sources in use, not on W-0008 and W-0009. New difficulty: competing setlist versions, per-field precedence in YAML config, setlist conflicts, completeness and current-version state (needed by W-0027).
 
-**Loaded so far:** all of 1977 (60 events, run 47600744567), one run, within the timeout. Next widening is by year, after W-0033.
+**Loaded so far:** all of 1977 (60 events, run 47600744567), one run, within the timeout. Widening to 1965-1995 is by the local seed (W-0040, below), not by scraping year by year.
+
+**Slice 3b: seed from local data** (W-0040, after W-0021). The pinned third-party datasets in `Claude-investigation/data/` seed the database through a local reader per source; a config change later points each source at its origin instead (ADR-0016). Placed after W-0021 so the seed runs against the YAML precedence table (chosen by the user 2026-12-06). Overlaps W-0028 (full historical load) and W-0036 (plug-in sources); refine those when W-0040 is broken down.
 
 **Slice 4: song identity and the first real queries** (W-0032 done, W-0027). Aliases resolved, most and least played, affinity and anti-affinity per decade on loaded data.
 
