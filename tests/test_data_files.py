@@ -43,3 +43,22 @@ def test_a_new_load_extends_the_committed_data(tmp_path):
     assert after > before
     may = conn.execute("SELECT COUNT(*) FROM events WHERE show_date LIKE '1977-05-%'").fetchone()[0]
     assert may == 19
+
+
+def test_empty_text_in_a_required_column_survives_the_round_trip(tmp_path):
+    data = json.loads(DUMMY.read_text())
+    data["setlists"] = [
+        {
+            "show_date": "1977-05-08",
+            "show_number": 1,
+            "source_id": data["sources"][0]["source_id"],
+            "source_ref": "https://example.test/x",
+            "songs": [{"set": "Set 1", "position": 1, "song": "Dark Star"}],
+        }
+    ]
+    conn = connect(tmp_path / "e.db")
+    load_dataset(conn, data)
+    one = _bytes(export_all(conn, tmp_path / "one"))
+    fresh = connect(tmp_path / "f.db")
+    import_all(fresh, tmp_path / "one")
+    assert _bytes(export_all(fresh, tmp_path / "two")) == one

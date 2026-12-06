@@ -49,7 +49,7 @@ def export_all(conn: sqlite3.Connection, out_dir: str | Path) -> list[Path]:
 def import_all(conn: sqlite3.Connection, data_dir: str | Path) -> int:
     """Load every table's CSV from ``data_dir`` into the database. Returns rows read.
 
-    Empty cells become NULL, which is how export writes them. The database should be
+    Empty cells become NULL, except in NOT NULL columns, where they stay empty text. The database should be
     empty. Conflicts are derived, so they are rebuilt from the facts, not trusted.
     """
     data = Path(data_dir)
@@ -64,7 +64,18 @@ def import_all(conn: sqlite3.Connection, data_dir: str | Path) -> int:
                 columns = next(reader, None)
                 if columns is None:
                     continue
-                rows = [[cell if cell != "" else None for cell in row] for row in reader]
+                required = {
+                    r[1]
+                    for r in conn.execute(f"PRAGMA table_info({table})")
+                    if r[3] and r[4] is None
+                }
+                rows = [
+                    [
+                        "" if cell == "" and col in required else (None if cell == "" else cell)
+                        for col, cell in zip(columns, row, strict=True)
+                    ]
+                    for row in reader
+                ]
             marks = ", ".join("?" for _ in columns)
             conn.executemany(
                 f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({marks})",
