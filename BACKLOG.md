@@ -79,7 +79,7 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Slice 2: all of May 1977** (W-0035, then W-0013). The jerrybase year list gives every show in one request; archive.org search for each date. New difficulty: more two-show dates, late-found events, recordings with no link, resumable batches (W-0033), run ledger (W-0023).
 
-**Slice 3: a second setlist source and precedence** (W-0021, W-0036). deadlists joins jerrybase. New difficulty: competing setlist versions, per-field precedence in YAML config, setlist conflicts.
+**Slice 3: a second setlist source and precedence** (W-0021, W-0037). deadlists joins jerrybase. New difficulty: competing setlist versions, per-field precedence in YAML config, setlist conflicts.
 
 **Slice 4: song identity and the first real queries** (W-0032, W-0027 on the slice 3 data). Aliases resolved, most and least played, affinity and anti-affinity per decade on loaded data.
 
@@ -900,7 +900,7 @@ The user asked for the database to be built and populated now, so critical linka
 
 ## W-0035
 
-status: needing_refinement
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -946,3 +946,22 @@ Added at the user's request. Pick it up at a natural seam: after slice 3 (a seco
 
 - Do not refactor ahead of need. Do it as a thin slice with the golden-export comparison as the safety net.
 - Related: W-0021 (precedence config), W-0029 (Dead & Company: new acts and sources by config only), W-0030 (ISO 25010 maintainability and portability).
+
+- Done 2026-12-06. Live run 47594397573 for May 1977: 19 events, 288 recordings, 781 recording facts, 402 performances, 0 conflicts, 0 skipped, 0 unattached; a second load gave identical rows and exports. Exports committed to `exports/`. The year list needs the configured band, act type and Public category, and day-less dates go to `unattached` (config in `config/acts.yaml`, ADR-0014). Cost: about 8 minutes of archive.org searches for one month, so the full history needs resumable batches (W-0033, W-0026).
+
+---
+
+## W-0037
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+Slice 3: deadlists is loaded as a second setlist source for the May 1977 shows, with per-field precedence in YAML config, and any setlist difference from jerrybase is a recorded conflict, not an overwrite.
+
+### Context
+
+Fixtures exist in `tests/fixtures/deadlists/`. Depends on W-0021 (precedence config). Note: the architecture pass (W-0036) follows this item, so keep the second adapter simple and let W-0036 extract the interface.
+
