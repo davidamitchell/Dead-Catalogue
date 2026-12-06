@@ -10,6 +10,8 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
+- Song identity (W-0032): `performances.song_id` filled by rule; curated aliases in `config/songs.yaml`; `song_aliases` gains `source_id`.
+- `scripts/explore_revalidation.py` spike for fetch-side dedupe (W-0039).
 - `data/` now covers all of 1977 (60 events). `populate` accepts a year and several months, writing after each month.
 - deadlists adapter (`src/sources/deadlists.py`): second setlist source and venue facts (W-0037).
 - `src/queries.py`: per-decade most and least played songs, affinity and anti-affinity (smoke, W-0027); `populate` writes `queries.json` and also proves a restart from the written files.

@@ -137,3 +137,8 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Live run 47600744567 for 1977, all months: 60 events, 830 recordings, 120 setlist versions, 2478 performances, 37 conflicts (33 venue, 4 location), 0 unattached. Rerun, restart-from-files and query results identical. Committed `data/`.
 - Skipped by jerrybase category: Private and Canceled dates. Months 7 and 8 have no shows.
 - The run finished well inside the timeout, so a full year is practical at this request volume; a multi-year load is not yet measured (W-0028, W-0033).
+
+## 2026-12-06 — song identity (W-0032) and fetch-side dedupe spike (W-0039)
+
+- `src/songs.py` fills `performances.song_id`: jerrybase song id, then curated alias (`config/songs.yaml`), then a unique normalised-name match; otherwise NULL. 1977: 83 songs, 6 curated aliases, 3 unresolved names, all deadlists-only. `song_aliases` now records each alias's source (ADR-0012 amended). Tests in `tests/test_songs.py`, written red first. The committed `data/` was regenerated offline from the files.
+- Spike run 47606543532 on revalidation: no source sends ETag or Last-Modified on the pages we use, and neither jerrybase nor deadlists has a sitemap, so conditional requests and a persisted HTTP cache would save nothing. archive.org supports one query per year and an `addeddate` since-last-run query. Added W-0039 (fetch-side dedupe from our own stored data) and put it first in slice 5.

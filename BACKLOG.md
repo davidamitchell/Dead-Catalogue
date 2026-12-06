@@ -85,9 +85,9 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Loaded so far:** all of 1977 (60 events, run 47600744567), one run, within the timeout. Next widening is by year, after W-0033.
 
-**Slice 4: song identity and the first real queries** (W-0032, W-0027). Aliases resolved (performances now have blank `song_id`), most and least played, affinity and anti-affinity per decade on loaded data.
+**Slice 4: song identity and the first real queries** (W-0032 done, W-0027). Aliases resolved, most and least played, affinity and anti-affinity per decade on loaded data.
 
-**Slice 5: change over time** (W-0022, W-0023, W-0033, W-0024). Gap-fill and change handling on a second run with altered input (including a late-found second show attaching recordings), run log, resumable batches, then the weekly schedule and the `data/weekly` PR (ADR-0011). Idempotency applies to the catalogue tables; the run log is kept apart from that comparison.
+**Slice 5: change over time** (W-0039 first, then W-0022, W-0023, W-0033, W-0024). Gap-fill and change handling on a second run with altered input (including a late-found second show attaching recordings), run log, resumable batches, then the weekly schedule and the `data/weekly` PR (ADR-0011). Idempotency applies to the catalogue tables; the run log is kept apart from that comparison.
 
 **Slice 6: scale** (W-0008 and W-0009 spikes, W-0011 for etree and jerrygarcia, W-0013 the 1977 loaded across all sources, W-0028 the full historical load, W-0026 performance tests and tuning).
 
@@ -835,7 +835,7 @@ Depends on W-0004 (done), W-0006 and W-0015 slice 2 (how sources label early and
 
 ## W-0032
 
-status: needing_refinement
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -853,6 +853,7 @@ Depends on W-0006 and W-0015 slice 2 for real name variants, and on W-0020 for t
 
 - Report counts of names per song and names seen once; a long tail of singletons usually signals misspellings.
 - Never merge two names automatically on similarity alone; similarity may only propose a candidate for the review list.
+- Done: `src/songs.py` resolves in order jerrybase song id (`jb-N`), curated alias (`config/songs.yaml`), unique normalised-name match; anything else stays NULL and is listed by `unresolved()`. On 1977, 6 curated aliases leave 3 unresolved names (Funiculi Funicula, Beer Barrel Polka, Not Fade Away Jam), all only in deadlists; no jerrybase song exists to match, so they stay unresolved rather than gain a guessed id. `song_aliases` now records the source of each alias.
 
 ---
 
@@ -1004,3 +1005,39 @@ ADR-0011 makes the committed files the stored state. `scripts/populate.py` curre
 
 - 2026-12-06 smoke slice: `src/queries.py` (`per_decade`: most and least played, affinity as pair lift, anti-affinity as lowest lift, segue pairs left out, one setlist per event) runs inside `populate` and writes `queries.json`. Songs are normalised names until W-0032; source order is fixed until W-0021. The numbers have not been judged, only that the pipeline runs end to end and repeats. W-0027 stays open for the real definitions, thresholds and checks.
 
+
+
+## W-0039
+
+status: ready
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A run makes no request whose answer it already holds. Each source has a written rule, backed by the spike below, for how the pipeline tells a fetch is unneeded, and the pipeline applies it before the HTTP call, not only at load time. A second run over unchanged input makes only the requests the rules say are needed (counted and logged), and still finds new shows, new recordings and changed pages.
+
+### Context
+
+The user asked for deduplication on the fetch side, not only on load, and to investigate how to tell a fetch is not needed. Today `src/fetch.py` honours Cache-Control and sends If-None-Match or If-Modified-Since, but its cache lives in `build/` and is lost between runs, so every weekly run repeats every request.
+
+Spike (run 47606543532, `scripts/explore_revalidation.py`, report in the run artifact) found:
+
+- **No source gives a validator.** jerrybase pages: `Cache-Control: max-age=0, private, must-revalidate`, no ETag, no Last-Modified. deadlists: no validators and no Cache-Control. archive.org item metadata and search: no ETag or Last-Modified; search is `no-cache`. A conditional request cannot return 304 anywhere, so persisting the HTTP cache would not save requests.
+- **No sitemap** on jerrybase or deadlists (404), so there is no per-page change date.
+- **archive.org can be queried in bulk.** One advancedsearch for `collection:GratefulDead AND date:[1977-01-01 TO 1977-12-31]` returned 421 items with `identifier`, `date`, `addeddate`, `publicdate` in one request, replacing the per-date search (about 60 requests per year). `addeddate:[<last run> TO ...]` lists only items added since a date (499 in 2026 so far), so a weekly run can ask what is new in one request.
+- The year lists (jerrybase, deadlists) are one request per year and list every show, so the set of known shows is found cheaply.
+
+### Notes
+
+Rules to test, in order of cost saved (the pipeline decides from its own stored data, so the ledger lives in `data/`, ADR-0011):
+
+1. Skip an archive.org item metadata request when the identifier is already in `recordings`. Items can be edited, so recheck a rolling share of stored items each run (a rule set by age, recorded in config).
+2. Replace the per-date archive.org search with one query per year and, on later runs, one `addeddate` query since the last successful run. Check the 1000-row limit and paging for 1960s to 1990s years.
+3. Skip a jerrybase event page or deadlists show page when the show is already stored with a setlist and its content hash; recheck by age on a rolling schedule, because neither site signals change. New shows always fetch.
+4. The year lists are always fetched (one request each) and drive 3.
+5. Record a fetch ledger (url, fetched date, content hash) in `data/` so a restart or a fresh runner knows what was fetched; log requests made versus skipped per source.
+
+Risks: a rule that skips too much hides an edited page; the age-based recheck bounds that, and a test must show a changed page is found within the recheck period. Not yet probed: archive.org `item_last_updated` or `updatedate` as an edit signal. Follows `remote-client-etiquette`: obey server signals first; absence of signals is why these rules use our own data.
+
+Depends on W-0033 for batches (the ledger and the batch checkpoint can be one record). Do before W-0022 and W-0024.

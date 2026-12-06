@@ -130,3 +130,9 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - All of 1977 (60 events, about 830 recordings) loaded in a single workflow run, well under the 330-minute limit. The per-month export means a timeout would still keep finished months. A decade is roughly ten times that, so W-0033 (resumable batches) matters before 1965-1995.
 - Venue spelling is the dominant conflict (33 of 37), as expected; normalising or ranking venue names (W-0007, W-0021) will cut that noise.
 - Private and Canceled jerrybase dates are skipped on purpose; they are listed in the run log, not stored.
+
+## 2026-12-06 — fetch-side dedupe cannot rely on HTTP validators
+
+- Measured, not assumed: jerrybase, deadlists and archive.org send no ETag or Last-Modified on the pages we fetch, and no sitemap exists for the first two. A 304 never happens, so persisting the response cache would not cut weekly requests. Skipping must be decided from our own stored data (known shows, known identifiers, content hashes, age) plus archive.org's bulk and `addeddate` queries. See W-0039.
+- A new workflow file cannot be dispatched with `gh workflow run` from a non-default branch until it exists on the default branch; add the step to an already registered workflow instead.
+- Song identity: derive canonical songs from the source with stable ids (jerrybase), resolve other spellings by exact curated alias or unique normalised match, and leave the rest NULL and listed. Unmatched names were real title variants (curated) or songs only one source has (left alone).
