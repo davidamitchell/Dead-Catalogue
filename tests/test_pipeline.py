@@ -1,4 +1,4 @@
-"""End to end on saved responses: fetch, parse, match, load, export, query (W-0013 slice)."""
+"""End to end on saved responses: fetch, parse, match, load, export, query."""
 
 from __future__ import annotations
 

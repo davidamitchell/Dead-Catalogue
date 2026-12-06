@@ -111,3 +111,9 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 ## 2026-12-06: thin vertical slice 1 live (W-0031, W-0034)
 
 - Built `src/sources/jerrybase.py`, `src/matching.py`, `src/pipeline.py`, `scripts/populate.py` and the `populate` workflow. Live run 47594052211 populated 3 events, 61 recordings, 48 performances; second load identical. Added `recording_facts`, `SINGLE_VALUED_FIELDS`, ADR-0013 (BeautifulSoup) and an ADR-0012 addendum. Reorganised the backlog into thin slices (stack rewritten; W-0034 and W-0035 added). 72 tests pass.
+
+## 2026-12-06 — May 1977 populated live; exports committed; tests renamed by function
+
+- Live `populate` 1977 5 (run 47594397573): 19 events, 288 recordings, 781 recording facts, 402 performances, 0 conflicts, 0 skipped, 0 unattached; rerun identical. About 8 minutes of archive.org searches at the 1.5 second floor plus server delay.
+- Committed the exports to `exports/` (ADR-0011: exports are the stored state; the `.db` is a build product and is not committed). Until now they existed only as workflow artifacts.
+- Renamed `tests/test_slice2.py` to `tests/test_event_selection.py`; tests are named for the function they cover, not the delivery slice.

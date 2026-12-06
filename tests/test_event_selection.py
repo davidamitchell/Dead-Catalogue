@@ -1,4 +1,4 @@
-"""Slice 2: year list parsing, act configuration, and month selection."""
+"""Year-list parsing, act configuration and event selection."""
 
 from __future__ import annotations
 
