@@ -146,3 +146,16 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 
 - With no validators or sitemaps, "is this page needed" is decided from stored data: stored with a setlist, not due this week (hash of key plus week number mod `recheck_weeks`), and no new recording on its date. This needs no persisted state, so a fresh runner behaves the same. Cost: a change to a stored page is seen up to `recheck_weeks` weeks late.
 - Live proof: 12 of 73 jerrybase pages re-fetched is roughly 1/8 plus the dates that needed the assigner.
+
+## 2026-12-06 — Source lineages (from the Claude investigation)
+
+- Several GitHub "datasets" are copies, not new sources. cdhaskett/GratefulDeadProject is the CMU archive: 86% of setlists are byte-identical, it covers the same dates, and it has the same "Winteriand Arena" typo. gdql's show data comes from Relisten, which is archive.org. The jasonumd "Deadbase XI" OCR is in Deadlists format and lists DeadBase X as a contributor. Test derivation before treating a source as independent.
+- Shows where exactly two sources agree against the other two point to shared derivation: Deadlists and archive.org agree alone 66 times, CMU and the setlists.net-style DB 66 times, other pairs 14–34.
+- CMU's "->" segue markers exist only in its 1990s files. Do not treat CMU as segue-bearing before 1990.
+- archive.org tracklists include non-Grateful Dead sets and tape-flip markers inside titles ("Dru//ms"). The agtilden seed escapes "/" as "\/". The GDeadSetLists set strings use backslash line continuations that split titles mid-word.
+- gdshowsdb shows marked "15 songs" and similar are placeholders for unknown setlists, not songs.
+- Public GitHub repos are readable by `git clone` through the proxy even when the per-repo API is blocked. Full bare clones beat blobless clones when you need `ls-tree -l` on many repos.
+- The Co-Authored-By bot signal includes dependabot; check the author name before calling a repo agent-written.
+- Agreement between lineages only confirms a setlist if the lineages are independent. Test it: a pair that is identical on 96% of shared shows (JerryBase and Deadlists) against 60 to 80% for all others is a copy. deadbot's canonical CSVs are a gdshowsdb copy (`source_key` column).
+- A lineage with no segue markers (deadlyarchive) or few (setlist.fm) lets segue-linked pairs through as affinity when run alone, so single-lineage validation of those two is not comparable with the others.
+- Pin `PYTHONHASHSEED` before any run that uses sets; unpinned runs differ in list order only, but not bit for bit.

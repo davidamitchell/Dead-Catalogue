@@ -1045,3 +1045,21 @@ Risks: a rule that skips too much hides an edited page; the age-based recheck bo
 Depends on W-0033 for batches (the ledger and the batch checkpoint can be one record). Do before W-0022 and W-0024.
 
 **Progress (rule 3 done):** `src/recheck.py` holds the stateless rolling recheck (`recheck_weeks`, default 8, in `config/acts.yaml`): a stored page is re-fetched when its hash bucket is due that week, or when its date has a recording new to the DB. `Fetcher(reuse_for=3600)` stops repeat URLs within a run. Live run 47608426161 (1977, all months, over committed data): requests archive.org 2, jerrybase 12, deadlists 12 (was 475/73/62); `data/` byte-identical; idempotency OK. Rule 5 (fetch ledger) is deferred: the stateless recheck covers the need without new state. Remaining before done: since-last-run `addeddate` query (W-0028).
+
+---
+
+## W-0040
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A decision on which third-party datasets in `Claude-investigation/data/` become sources in the Phase 1 pipeline, with the derivation of each recorded.
+
+### Context
+
+`Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos and `data/` holds 35 pinned copies. `Claude-investigation/reports/PHASE2_REPORT.md` shows setlist.fm is the only new lineage that looks independent; JerryBase is a 96% copy of Deadlists and deadbot is a gdshowsdb copy. Not yet broken down. (Added on main as W-0014; renumbered because that ID was already used.)
+
+### Notes
