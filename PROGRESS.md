@@ -192,3 +192,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-06 — discovery spike on local datasets (W-0042)
 
 - Added `scripts/explore_local_datasets.py` (read-only) and W-0042. Findings in `learnings.md`: date agreement is full, venue and setlists agree closely for gdshowsdb, deadlyarchive has no show number, and our show number is the jerrybase suffix, which does not match dataset numbering. W-0040 refined from this.
+
+## 2026-12-06 — source-to-source discovery of the local datasets (W-0044), universal event id proposed
+
+- Added `scripts/inventory_datasets.py` (structure of all 93 pinned files) and `scripts/compare_sources.py` (22 datasets compared with each other, not with our data). Findings in `learnings.md`, which also corrects the W-0042 entry.
+- Wrote ADR-0017 (Proposed): a universal event id with a crosswalk from each source's own id, matched by explicit rules; refined W-0043 from the evidence. No data or pipeline change.

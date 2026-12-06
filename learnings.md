@@ -190,3 +190,15 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 - **Song count per show against our setlists.** Same count as jerrybase in 59 of 60 shows for gdshowsdb and 44 for deadlyarchive; against deadlists 47 and 49. gdshowsdb is described as Deadlists-derived, but in 1977 it agrees more with jerrybase. Not explained here.
 - **Recordings.** deadlyarchive names 407 archive.org identifiers for 1977; 402 are in our 416, 5 are not, and 14 of ours are not named.
 - **Not examined:** other years, personnel, remote origins, or how much of this is right. Agreement with us is not evidence of correctness.
+
+## 2026-12-06 — source against source, 22 datasets (W-0044); corrects the W-0042 entry
+
+`python -m scripts.inventory_datasets` lists every pinned file as delivered (93 files); `python -m scripts.compare_sources` compares 22 date-bearing datasets with each other for 1965 to 1995 and writes to stdout (redirect to `build/`).
+
+- **Correction to the W-0042 entry.** It compared two datasets with our loaded data, which is the wrong comparison, and it said deadlyarchive has no show number and that our numbers were "on days with a single show". deadlyarchive marks a second show with `_2` on the date (`1966-01-29_2`), and the jerrybase suffix is jerrybase's own counter (see below).
+- **Show identifiers do not line up.** jerrybase `-NN` is a counter over all that day's events: `19660201` has `-01` and `-06`, `19700103` has `-02` and `-03`, `19700107-02` is cancelled. Private (94), studio (335) and cancelled (451) events share it; only `type=show, public=1, canceled=0` events are concerts. gdshowsdb appends `/0` and `/1`, DeadEditor `(Early)`/`(Late)`, deadlyarchive `_2`. After removing archive.org (one row per recording), 124 dates have different show counts in different sources.
+- **Lineage.** deadbot (2,357 of 2,358 shows), Setlist-Dynamics (2,187 of 2,300) and ArchiveDownload `db_parsed` carry gdshowsdb UUIDs. Their agreement with gdshowsdb is copying, not confirmation.
+- **Repeated setlists.** No repeat in gdshowsdb, deadbot, touring-map, JerryBase, gd.db, LunarDrift or the CMU scrape. Repeats elsewhere are mostly errors: gdql `1981-10-04` and `1991-10-04`, deadlyarchive and gdql `1981-02-17` and `1981-03-04`, deadrank 6 pairs (consecutive nights duplicated), Setlist-Dynamics 3 pairs. The check finds source errors; it does not prove a show is real.
+- **Dates held by one source (180 of about 2,500).** Mostly not concerts: gdql studio and rehearsal entries on the first of a month, JerryBase csv studio and cancelled rows (107, the csv is unfiltered), Terrapin Station outtakes in deadlyarchive. A date being new is not enough; check it is a concert.
+- Non-year files in the gdshowsdb folder (`shows-debug.yaml`, `song_refs.yaml`) must be skipped; deadlyarchive `order` can be "# 1".
+- Not done: song-title agreement between sources, venue agreement between sources, 1959 to 1964 and Dead and Company data, DeadBase OCR text, SQL dumps (agtilden, krueger-matt). The ArchiveDownload `db_parsed` setlist songs are not plain strings, so its setlist column reads 0.
