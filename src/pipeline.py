@@ -37,6 +37,7 @@ def build_month(
     acts = dict(chosen)
     data = build_dataset(fetcher, [event_id for event_id, _ in chosen], acts)
     _merge(data, {"acts": [{"act_id": a.act_id, "name": a.name} for a in config.acts]})
+    _merge(data, {"songs": config.songs})
     undated = [
         {
             "source_id": jerrybase.SOURCE_ID,

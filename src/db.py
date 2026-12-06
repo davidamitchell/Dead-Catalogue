@@ -20,6 +20,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from src.songs import resolve_songs
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS sources (
     source_id TEXT PRIMARY KEY,
@@ -85,8 +87,10 @@ CREATE TABLE IF NOT EXISTS songs (
 );
 
 CREATE TABLE IF NOT EXISTS song_aliases (
-    alias TEXT PRIMARY KEY,
-    song_id TEXT NOT NULL REFERENCES songs (song_id)
+    alias TEXT NOT NULL,
+    source_id TEXT NOT NULL,
+    song_id TEXT NOT NULL REFERENCES songs (song_id),
+    PRIMARY KEY (alias, source_id)
 );
 
 CREATE TABLE IF NOT EXISTS setlist_versions (
@@ -384,6 +388,7 @@ def load_dataset(conn: sqlite3.Connection, data: dict[str, Any]) -> LoadResult:
             ],
         )
         rebuild_conflicts(conn)
+        resolve_songs(conn)
     return counts(conn)
 
 
@@ -422,11 +427,15 @@ def _load_reference(conn: sqlite3.Connection, data: dict[str, Any]) -> None:
         conn.execute("INSERT OR IGNORE INTO songs VALUES (?, ?)", (sg["song_id"], sg["name"]))
         for alias in sg.get("aliases", []):
             owner = conn.execute(
-                "SELECT song_id FROM song_aliases WHERE alias = ?", (alias,)
+                "SELECT song_id FROM song_aliases WHERE alias = ? AND source_id = 'catalogue'",
+                (alias,),
             ).fetchone()
             if owner is not None and owner[0] != sg["song_id"]:
                 raise DatasetError(f"alias {alias!r} already belongs to {owner[0]!r}")
-            conn.execute("INSERT OR IGNORE INTO song_aliases VALUES (?, ?)", (alias, sg["song_id"]))
+            conn.execute(
+                "INSERT OR IGNORE INTO song_aliases VALUES (?, 'catalogue', ?)",
+                (alias, sg["song_id"]),
+            )
 
 
 def _load_setlists(

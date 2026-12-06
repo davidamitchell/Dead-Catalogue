@@ -1,0 +1,9 @@
+# Curated song aliases: a source spelling that normalisation cannot match to a
+# jerrybase song. Each alias is exact. Add one only after checking the song.
+songs:
+  - {song_id: jb-1012, name: Minglewood Blues, aliases: [New Minglewood Blues]}
+  - {song_id: jb-1164, name: Lazy Lightning, aliases: ["Lazy Lightnin'"]}
+  - {song_id: jb-1172, name: "I Got My Mojo Workin'", aliases: [Got My Mojo Workin]}
+  - {song_id: jb-187, name: "Goin' Down The Road Feelin' Bad", aliases: ["Goin' Down The Road Feeling Bad"]}
+  - {song_id: jb-1013, name: "Dancin' In The Streets", aliases: [Dancing In The Street]}
+  - {song_id: jb-1137, name: Mississippi Half Step, aliases: [Mississippi Half-Step Uptown Toodeloo]}

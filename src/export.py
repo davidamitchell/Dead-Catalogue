@@ -12,6 +12,7 @@ import sqlite3
 from pathlib import Path
 
 from src.db import TABLES, rebuild_conflicts
+from src.songs import resolve_songs
 
 
 def table_rows(conn: sqlite3.Connection, table: str) -> tuple[list[str], list[tuple[object, ...]]]:
@@ -83,4 +84,5 @@ def import_all(conn: sqlite3.Connection, data_dir: str | Path) -> int:
             )
             total += len(rows)
     rebuild_conflicts(conn)
+    resolve_songs(conn)
     return total
