@@ -178,3 +178,15 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 ## 2026-12-06 — Concurrent backlog IDs
 
 - Parallel branches can assign the same backlog ID to different work. Preserve both items and assign the incoming item the next unused ID when merging.
+
+## 2026-12-06 — local datasets against loaded 1977 (W-0042)
+
+Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and deadlyarchive-data with our 60 events.
+
+- **Show identity.** Both datasets agree on dates with us: gdshowsdb 60 of 60; deadlyarchive 62 (two dates we do not have: 1977-02-17 and 1977-02-20). Neither has our show number. gdshowsdb keys a date as `YYYY/MM/DD` in 1977 and as `YYYY/MM/DD/0` and `/1` (zero-based) on 122 multi-show days from 1966. deadlyarchive has one row per date and no show number, so it cannot hold two shows on one day.
+- **Our show number is not "first or second show of the day".** In 1977 it is the jerrybase event suffix: 54 events are 1, and others are 2, 4 or 5 on days with a single show. The key in ADR-0004 (date plus show number) therefore does not line up with a dataset that numbers shows from 0 per day. This needs a decision before any seed.
+- **Venue and location.** gdshowsdb: venue equal to ours on 60 of 60, location on 59. deadlyarchive: venue equal on 46 of 60, location on 59. Equal means equal after lowercasing and dropping punctuation, against either of our two sources.
+- **Setlists.** gdshowsdb has 1,233 song rows and a segue flag; 1,232 titles match our songs (the one miss is "Alhambra"). deadlyarchive has 1,254 rows in two sets only ("Set I", "Set II"), 1,139 titles match, and 17 rows have no `song_id`. Unmatched deadlyarchive titles are mostly "&" for "and", a trailing ">" and spelling variants.
+- **Song count per show against our setlists.** Same count as jerrybase in 59 of 60 shows for gdshowsdb and 44 for deadlyarchive; against deadlists 47 and 49. gdshowsdb is described as Deadlists-derived, but in 1977 it agrees more with jerrybase. Not explained here.
+- **Recordings.** deadlyarchive names 407 archive.org identifiers for 1977; 402 are in our 416, 5 are not, and 14 of ours are not named.
+- **Not examined:** other years, personnel, remote origins, or how much of this is right. Agreement with us is not evidence of correctness.

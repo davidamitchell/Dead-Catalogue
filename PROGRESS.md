@@ -188,3 +188,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - PR #5 (fetch-side dedupe, song identity, 1977 data) merged to main. Work continues on `slice/change-over-time` with W-0039 (since-last-run `addeddate` query, W-0028), then W-0027, W-0021, W-0022.
 - Phase 1 definition of done is not met: only idempotency (condition 3) is fully met; see BACKLOG W-0030.
+
+## 2026-12-06 — discovery spike on local datasets (W-0042)
+
+- Added `scripts/explore_local_datasets.py` (read-only) and W-0042. Findings in `learnings.md`: date agreement is full, venue and setlists agree closely for gdshowsdb, deadlyarchive has no show number, and our show number is the jerrybase suffix, which does not match dataset numbering. W-0040 refined from this.

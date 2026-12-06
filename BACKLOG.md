@@ -73,7 +73,7 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041.
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
@@ -1062,7 +1062,7 @@ The local third-party datasets in `Claude-investigation/data/` seed the database
 
 ### Context
 
-`data/` holds 35 pinned copies; `Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos. Candidates to seed first: gdshowsdb (YAML, 2,298 dates, date plus show number keys) and deadlyarchive-data (CSV, 2,574 shows, archive.org ids). Plan: a local reader and a remote reader per source returning the same normalised dataset; config picks one. Steps: config schema, one source end to end (local reader, test on a fixture, seed run, idempotency check), then the remote reader, then the next source. (Added on main as W-0014; renumbered because that ID was already used.)
+`data/` holds 35 pinned copies; `Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos. Candidates to seed first: gdshowsdb (YAML, 2,298 dates, date plus show number keys) and deadlyarchive-data (CSV, 2,574 shows, archive.org ids). Spike W-0042 findings: dates agree; gdshowsdb (with a segue flag, zero-based show numbers on multi-show days) matches our venue and setlists closely; deadlyarchive has one row per date with no show number and two sets only. Open before any seed: how our show number (the jerrybase suffix) maps to dataset numbering. Plan: a local reader and a remote reader per source returning the same normalised dataset; config picks one. Steps: config schema, one source end to end (local reader, test on a fixture, seed run, idempotency check), then the remote reader, then the next source. (Added on main as W-0014; renumbered because that ID was already used.)
 
 ### Notes
 
@@ -1087,3 +1087,23 @@ Requested outside the build order. Documentation only; nothing is ingested. Disc
 Originally W-0014 on the audit branch; renumbered during the merge because main already used that ID.
 
 Follow-up candidates, not scheduled: fork the repos listed in REPO_INDEX §7, and check W-0007 source choices against the lineage map. A second wider sweep added 30 repos and three new upstream sources.
+
+---
+
+## W-0042
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A written result in `learnings.md` says, for gdshowsdb and deadlyarchive-data over 1977, which of our tables each fills, how each keys shows and songs, how far each agrees with the 1977 data already loaded, and where each is weak. It is read-only: nothing is written to the database.
+
+### Context
+
+Discovery for W-0040. `scripts/explore_local_datasets.py` compares both datasets with `data/`. Findings are in `learnings.md` (2026-12-06, local datasets).
+
+### Notes
+
+Done. W-0040, W-0021 and W-0028 can now be refined from the findings.
