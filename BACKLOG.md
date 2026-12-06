@@ -9,7 +9,7 @@
 
 **Diagnostic**: Grateful Dead live performance data is spread across several public sources. They overlap, they disagree on details such as venue and show boundaries, and none of them records where each fact came from. Nobody can analyse the shows reliably until the data sits in one place with its provenance and its disagreements intact.
 
-**Policy**: Phase 1 only stores. Collect historical Grateful Dead live performance data from public sources into SQLite, then export it as CSV and JSON. Analysis is a later phase and is not in this backlog.
+**Policy**: Phase 1 only stores. Collect historical Grateful Dead live performance data from public sources into SQLite, then export it as CSV and JSON. Analysis is a later phase and is not in this backlog. The completion conditions below say when phase 1 ends.
 
 **Rules**
 - Extraction uses APIs and deterministic parsers (BeautifulSoup, lxml, regex). No LLM in extraction.
@@ -17,11 +17,35 @@
 - When sources disagree, never overwrite. Record both values and both sources in a conflicts table.
 - Re-running a job gives the same rows and the same exports.
 - Be polite to sites: cache responses, throttle (default 1.5 seconds between requests), and respect robots.txt. Tests run offline on saved fixtures.
-- Read status and headers, not just the body. Obey `Retry-After` and rate-limit headers first; back off only when they are missing (ADR-0010).
+- Read status and headers, not just the body. Follow the `remote-client-etiquette` skill for every outbound call: server signals first, bounded backoff as the fallback (ADR-0010). The skill is the source of the rules; do not restate them here.
+- Where sources disagree, a precedence table says which source wins per field. Precedence picks the value shown in the resolved view. It never deletes the losing value or the conflict (ADR-0005, W-0021).
 - Sources describe different things. archive_org and etree describe recordings (many per show, with uploader-typed metadata); others describe shows, setlists, or personnel. Recordings attach to an event and do not define it. What each source is good at is recorded in `docs/sources.md`.- Secrets come from environment secrets only.
 
+**Phase 1 is done when all of these are true** (set 2026-12-06; each has backlog items, see the stack; revise this list when findings change it):
+1. Load pipelines for each retained source are built and tested offline.
+2. The database is loaded for the full scope (assumption A1).
+3. The load is tested for idempotency: a second run changes no rows and no exports.
+4. Conflicts are handled by precedence rules per source and per data item, because sources are better at different things. Losing values stay recorded.
+5. Later runs fill gaps and pick up changes.
+6. The job runs on a weekly schedule.
+7. Logs are kept for every run.
+8. The work is compliant with ISO/IEC 25010 (assumption A4), with evidence per characteristic.
+9. The database is tested for function and performance, and tuned where the tests show a need.
+10. Verification queries run against it: most and least played song per decade, and song affinity and anti-affinity per decade (assumptions A2 and A3).
+11. An extension plan for Dead & Company exists.
+
+**Assumptions, not yet confirmed.** Each is stated so it can be corrected. Items that depend on one say so.
+- **A1 Scope.** The full Grateful Dead touring career, 1965 to 1995. Dead & Company is a planned extension, not in scope.
+- **A2 Queries.** The queries in condition 10 verify the store works for analysis. They are saved and tested, but the results are not a product, and phase 2 analysis stays out of this backlog.
+- **A3 Affinity.** Two songs are affine in a decade when they appear in the same show more often than chance (lift above 1) across enough shows. Pairs that are linked by a segue in the setlist are left out, because one song leading into the other explains the pairing. Anti-affinity is lift below 1 with the same minimum support. The support threshold is set in W-0027 from the data.
+- **A4 ISO/IEC 25010.** The product quality model (2023 edition, nine characteristics). Compliance means a written requirement and evidence per characteristic, not an external certification. The standard is paywalled, so characteristic names come from public summaries and should be checked.
+- **A5 Schedule.** Weekly means a GitHub Actions cron trigger.
+- **A6 Config format.** Precedence is configuration, not code. TOML is likely because Python reads it with the standard library and PyYAML was dropped, but the instructions say YAML. W-0021 decides.
+- **A7 Storage between runs.** Gap-filling needs last week's database. Where it lives is undecided (W-0019).
+- **A8 Fewer sources.** etree may be dropped (Turnstile). Everything must work with the sources that survive.
+
 **Explicit trade-offs, what phase 1 does not do:**
-- No analysis, scoring, or recommendations.
+- No analysis products, scoring, or recommendations. Verification queries only (A2).
 - No LLM calls at any point in collection.
 - No crawling a source by date when it can be looked up by identifier (etree is looked up by SHNID only).
 - No paid sources until the free ones work (grateful_stats is deferred).
@@ -48,23 +72,34 @@
 
 Order follows the build order. Each stage has a gate, and the order may change as we learn. Only the next two stages are broken down. Revise this file after each item closes.
 
-**Now**
-1. W-0002 (done): Stage 0, foundation (schema, idempotent load, CSV/JSON export, manual Actions run)
-2. W-0003: Verify the unverified scaffolding (`sync-skills`, devcontainer)
-3. W-0004 (done): Spike archive_org
-4. W-0014 (done): Polite fetch client (header-driven pacing, robots.txt, cache)
-5. W-0015 (active): Explore the sources and record what each is good at
-6. W-0016 (done): Treat challenge pages as errors, not content
-7. W-0005: Stage 1, archive_org for 1977-05-08
+**Now** (hardening and decisions before more sources)
+1. W-0002, W-0004, W-0014, W-0016 (all done): foundation, archive_org spike, fetch client, challenge detection
+2. W-0017: Align instructions and docs with the updated skills
+3. W-0018: Bring the fetch client up to the `remote-client-etiquette` checklist
+4. W-0019: Decide where the database lives between weekly runs
+5. W-0025: ISO/IEC 25010 quality plan (requirements per characteristic)
+6. W-0015 (active): Explore the sources, slice 2 (show pages)
+7. W-0003: Verify the unverified scaffolding (`sync-skills`, devcontainer)
 
-**Next**
-8. W-0006: Spike jerrybase
-9. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
+**Next** (build order stages 1 and 2)
+8. W-0005: Stage 1, archive_org for 1977-05-08
+9. W-0006: Spike jerrybase
+10. W-0020: Schema v2 (setlist performances, act, run table, unattached records)
+11. W-0031: Show matching (records to events, two-show dates, unattached records)
+12. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
 
-**Later, not yet broken down**
-10. W-0008, W-0009, W-0010: Spikes for etree, jerrygarcia, deadlists
-11. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
-12. W-0013: Stage 4, scale to May 1977 through GitHub Actions
+**Later, not yet broken down** (revise when the items above close)
+13. W-0008, W-0009, W-0010: Spikes for etree, jerrygarcia, deadlists
+14. W-0032: Song identity (aliases, normalisation, unresolved list)
+15. W-0021: Source precedence per field
+16. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
+17. W-0022, W-0023, W-0033: Incremental load (gaps and changes), run logging, resumable batches
+18. W-0013: Stage 4, May 1977 through GitHub Actions
+19. W-0027, W-0026: Verification queries on fixtures, then performance tests and tuning
+20. W-0024: Weekly schedule
+21. W-0028: Full historical load, then W-0027 gate 2 (queries on the loaded database)
+22. W-0029: Dead & Company extension plan
+23. W-0030: Phase 1 completion review against the eleven conditions
 
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
@@ -410,3 +445,419 @@ Gate: `tests/test_fetch.py` covers a Turnstile body and a `cf-mitigated: challen
 ### Notes
 
 - Detection is by header and by markers in the first 20 KB of an HTML body. Extend the markers when a spike meets another interstitial.
+
+---
+
+## W-0017
+
+status: ready
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+The instructions and docs match the updated skills submodule. `.github/copilot-instructions.md` points to `remote-client-etiquette` instead of restating its rules, lists the new skills in its table, and its chains name `adr` and `decisions` correctly. ADR-0010 cites the skill and keeps only the project-specific choices.
+
+### Context
+
+The skills submodule moved from 17196c1 to 0e12343 on 2026-12-06. It added `remote-client-etiquette`, whose failure modes include "restating these rules in each repository's instructions instead of referencing this skill". Our instructions, README, policy and ADR-0010 all restate them. `swe`, `tdd` and `code-review` now reference the skill too. `adversarial-review` was added earlier and is not in our table.
+
+### Notes
+
+- Instructions changes: add `remote-client-etiquette` (outbound calls), `adversarial-review` (plans and phase-end review), `peer-reviewer`, `research-reviewer`; add the skill to the "Implement a feature" chain after `swe`; state that reviews use sub-agents.
+- Keep the project-specific rules the skill does not cover: one fetch client at `src/fetch.py`, the 1.5 second floor, challenge pages are a stop.
+- Remove the duplicated header text from README and the policy once the instructions point at the skill.
+- Check the skills table against `ls .github/skills` so it names only skills that exist.
+
+---
+
+## W-0018
+
+status: ready
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+`src/fetch.py` passes every line of the `remote-client-etiquette` section 5 checklist, each with an offline test, and the spike shell script that calls `curl` directly is gone.
+
+### Context
+
+A review of the client against the skill on 2026-12-06 found these gaps:
+- Backoff has no jitter, and a server-requested wait has none added on top.
+- No total deadline per request, no shared retry budget, no circuit breaker after repeated failures.
+- Conditional requests (`ETag`, `If-None-Match`, `Last-Modified`) and `Cache-Control` are not used. The cache never expires. This is also what W-0022 needs to detect changes cheaply.
+- Rate-limit headers are read only in the old names and only when remaining is 0. The current draft `RateLimit` and `RateLimit-Policy` fields are not read, and low remaining quota does not slow the client.
+- A malformed `Retry-After` falls back to backoff but is not logged as an anomaly.
+- `User-Agent` with a contact is set by the callers, not enforced by the client.
+- robots.txt is held for the life of the process, not bounded to 24 hours.
+- `scripts/spike_archive_org.sh` bypasses the client (checklist item 1). W-0004 is done, so remove it and its workflow.
+
+Gate: a table in `tests/test_fetch.py` or the PR maps each checklist line to the test that covers it.
+
+### Notes
+
+- Apply `swe`, then `tdd`, then `code-review` as the skill's composability section says.
+- Update ADR-0010 only for project choices (cap values, budget size); cite the skill for the rules.
+- Keep it one module. Do not add a second HTTP path.
+
+---
+
+## W-0019
+
+status: ready
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+An ADR records where the SQLite database lives between weekly runs, so a later run can fill gaps and detect changes, and how a failed run is prevented from damaging the stored copy.
+
+### Context
+
+Gap-filling and change detection need the previous database (assumption A7). A scheduled workflow starts from an empty runner. Rules to respect: workflows never push to `main` and open PRs instead; re-runs give the same rows.
+
+Options to weigh: a data branch updated by PR, a GitHub release asset, the Actions cache, a workflow artifact, or committing exports only and rebuilding the database from exports and the response cache. Each has size limits, retention, and review cost. A 90-day artifact limit and cache eviction are the likely reasons to avoid the last two.
+
+Failure gates: who approves and merges the PR that publishes state, what happens when no one does, what happens when an artifact expires or a run is cancelled, and how the previous good state is recovered. A test or dry run must show that a failed run leaves state intact and that logs are still uploaded.
+
+### Notes
+
+- Start with `research`, then `adr`. Ask a review sub-agent to challenge the choice before the ADR is accepted.
+- Estimate the size first: roughly 2,300 shows, with setlists, recordings and facts. The estimate belongs in the ADR.
+- Decide whether the response cache is stored too, since re-fetching everything weekly is impolite.
+
+---
+
+## W-0020
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+The schema holds what the verification queries need: one row per song performance in a show (event, set, position, song, whether it segues into the next song), a song table with an alias table so spelling variants resolve to one song, an `act` column on events, and a run table. Every new row records its source. Migration from the Stage 0 schema keeps the idempotency tests passing.
+
+### Context
+
+Stage 0 stores everything as generic facts. A most-played or affinity query over free-text facts would be slow and wrong. Song identity is a known hard problem: "Playing in the Band" and "Playin' in the Band" are one song. Resolution must be deterministic (an alias table or normalisation rules), not LLM-based (ADR-0003). Adding `act` now keeps the Dead & Company plan (W-0029) cheap. The event key stays date plus show number (ADR-0004).
+
+Depends on W-0006 (jerrybase setlist structure) and W-0015 slice 2 (real setlist pages), and informs W-0007. Song identity is split out to W-0032 and show matching to W-0031.
+
+### Notes
+
+- Decide whether performances are facts in the existing append-only model or a typed table fed by facts. Record it as an ADR. Setlists from different sources are competing ordered lists: store each source's setlist as its own version with its own identity, so resolution (W-0021) never mixes entries from two versions.
+- Facts need a defined identity so that a source reporting A, then B, then A again is represented (W-0022).
+- Segue markers (`>`, `->`) must survive parsing; affinity queries depend on them (A3).
+- Cover 1970-02-14 (two shows, one date) in the migration tests.
+
+---
+
+## W-0021
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A precedence table says, for each data item and each source, how much that source is trusted, for example venue from jerrybase over archive_org, recording lineage from archive_org over everyone, setlists from jerrybase over deadlists. A resolved view applies it and exposes one value per event and field with the winning source named. The losing values and the conflict rows stay in the database. Precedence changes take effect without reloading sources.
+
+### Context
+
+Sources are good at different things (`docs/sources.md`). archive_org and etree describe recordings and are uploader-typed, so they rank low for show-level facts and high for recording-level ones. Precedence must be evidence-based: each rule cites a conflict the data showed, not a guess. ADR-0005 forbids overwriting; ADR-0009 derives conflicts; this adds a view on top of both.
+
+Depends on W-0007 (real conflicts) and the spikes W-0008 to W-0010. Config format is assumption A6.
+
+### Notes
+
+- Apply `adr`. Decide the tie rule (two sources of equal rank disagree): leave unresolved and flag, never pick silently. Decide the same for one source that disagrees with itself over time.
+- Default for a field with no rule: unresolved, not first source wins. A field seen from only one source needs no conflict to justify a rule; the evidence rule is "cite a witnessed conflict, or the spike's finding about what the source is good at".
+- Recording-level fields (lineage, taper) resolve per recording, not per event.
+- Test with the 1977-05-08 venue disagreement, where archive_org alone has three spellings.
+
+---
+
+## W-0022
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A second run against a database that already has data fills fields that were missing and records fields a source has changed, without losing history and without touching unchanged rows. A run with no source changes adds no fact or conflict rows. A source that stops returning a fact is noted, not deleted.
+
+### Context
+
+Satisfies completion condition 5. ADR-0009 already adds a fact when a source changes its value, so history is kept. What is missing: knowing which facts a source still asserts (so a corrected value supersedes the old one in the resolved view), detecting change cheaply through conditional requests (W-0018), and keeping run timestamps out of the exported rows so exports stay byte-identical when nothing changed.
+
+Depends on W-0019, W-0020, W-0018.
+
+### Notes
+
+- Tests: unchanged rerun, field added upstream, field changed upstream, field removed upstream, value that goes A to B and back to A, page temporarily down, and a partial page (must not look like removal).
+- A failed or partial fetch is not a removal. Withdrawal is recorded only after a complete, successful snapshot of that source's page no longer holds the fact. Define "complete snapshot" per source in the ADR.
+- Keep observation history (which runs saw which fact) so a fact's state at any run can be answered. Run timestamps stay out of exports.
+- Resumability is W-0033, not assumed here.
+
+---
+
+## W-0023
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+Every run writes a structured log (one JSON line per event) and a run summary row: start, end, source, requests made, cache hits, throttling events with wait and signal, challenge and robots refusals, rows added, conflicts found, and exit status. Logs are uploaded as workflow artifacts and the retention period is stated. Secrets never appear in them.
+
+### Context
+
+Condition 7. `remote-client-etiquette` asks that every throttling event be logged so limits are observable. The fetch client logs through `logging` today with no format or storage.
+
+Depends on W-0020 (run table) and W-0018.
+
+### Notes
+
+- Decide whether logs are also kept in the repo or only as artifacts; artifacts expire. Tie to W-0019.
+- Test that a run's log can answer: what was fetched, what was refused, what changed.
+
+---
+
+## W-0024
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A workflow runs the load once a week on a cron trigger, can also be started by hand, stores its result where W-0019 decided, uploads logs, and opens a PR rather than pushing to `main`. A failed run leaves the stored database unchanged and reports why.
+
+### Context
+
+Condition 6, assumption A5. Cron schedules in GitHub Actions run only from the default branch and may be delayed or disabled after 60 days of repository inactivity; the plan must say how that is noticed. Per the instructions, logic goes in `scripts/` with tests, not inline in the workflow.
+
+Depends on W-0013 (a working end-to-end run), W-0022, W-0023.
+
+### Notes
+
+- Verify by a manual run first, then watch one scheduled run.
+- Concurrency group so two runs never overlap.
+
+---
+
+## W-0025
+
+status: ready
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+`docs/quality.md` states, for each ISO/IEC 25010 product quality characteristic, a testable requirement for this project, how it is measured, and which backlog item produces the evidence. Characteristics that do not apply say why. Gaps become backlog items.
+
+### Context
+
+Condition 8, assumption A4. The standard's text is not freely available, so this item cannot establish formal compliance on its own. Until the user confirms the intended claim, the deliverable is called an ISO/IEC 25010-aligned quality assessment, and the backlog uses "compliant" only in the user's words. Writing it early lets every later item carry its quality requirement instead of retrofitting evidence at the end. Candidate mapping to confirm: functional suitability (completeness against known show lists, correctness of conflicts), performance efficiency (W-0026), compatibility (CSV and JSON schemas stable and documented), reliability (idempotent re-run, failed run leaves data intact, W-0022 and W-0024), security (secrets only from environment, no credentials in logs, dependency pinning), maintainability (modular sources, tests, ADRs), portability (devcontainer, Python 3.12, CI), interaction capability (CLI and docs), safety (likely not applicable), flexibility (adding a source or act, W-0029).
+
+### Notes
+
+- Use `technical-writer`, and have a sub-agent review for gaps and for claims the evidence does not support. Use `speculation-control` wording for anything unmeasured.
+- Check characteristic names against a public source and cite it with `citation-discipline`; the standard text is not freely available.
+- Do not claim certification. Claim traceable evidence.
+
+---
+
+## W-0026
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A repeatable benchmark loads a synthetic database at full expected scale (about 2,300 shows, setlists and recordings, with margin) and times loads, exports and the verification queries. Query plans are read with `EXPLAIN QUERY PLAN`. Indexes and pragmas are added only where a measurement shows a need, and the before and after timings are recorded. Function tests confirm the tuned database returns the same results.
+
+### Context
+
+Condition 9. SQLite handles this size easily; the risk is the self-join that derives conflicts and the pairwise affinity query, which grows with pairs per decade. Measure before tuning.
+
+Depends on W-0020 and W-0027 (the queries are what gets timed).
+
+### Notes
+
+- Define the pass thresholds first (for example, each verification query under a stated time on the CI runner) and record them in `docs/quality.md`.
+- Keep the benchmark offline and deterministic: seeded synthetic data.
+
+---
+
+## W-0027
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+Saved, tested SQL queries return, per decade: the most played song, the least played song, the song pairs that appear together more than chance, and the pairs that appear together less than chance. Definitions are written down: ties, songs never played in a decade, minimum support, and the segue exclusion from assumption A3. Tests run on a small hand-built dataset with known answers.
+
+### Context
+
+Condition 10, assumptions A2 and A3. These queries are the check that the store is analysis-ready. They live in `queries/` (a new top-level folder, noted in the layout section when added) and are run by a command in the CLI.
+
+Two gates: (1) tested on a small hand-built dataset with known answers; (2) after W-0028, run on the loaded database with the output saved, so the condition is met on real data and not only fixtures. The second gate needs resolved, current setlists (W-0021, W-0022).
+
+Definitions to write down before building:
+- **Support** is defined separately for songs (shows in the decade containing the song) and for pairs. Never-co-occurring pairs are kept for anti-affinity; the song-level support threshold, not a pair threshold, filters noise.
+- **Eligible shows** are those with a complete setlist from the winning source; shows with partial setlists are excluded from denominators.
+- **Repeated songs** in one show count once.
+- **Segue exclusion** is pair-level. A pair is excluded when the songs are segue-linked in at least a set share of their co-occurrences (the share is chosen from the data and recorded). This reads "ignoring those that always go together because one leads into the other" as a property of the pair, not of single shows. Confirm with the user before building.
+
+Depends on W-0020; real results need W-0028.
+
+### Notes
+
+- Affinity is lift (observed co-occurrence over expected from each song's rate). The segue exclusion is pair-level as defined above.
+- Anti-affinity needs enough shows per decade to mean anything; 1965 has very few. Report decades with too few shows as "insufficient data".
+
+---
+
+## W-0028
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+The database holds the full scope (assumption A1) from every retained source, produced by Actions runs, with run logs and exports. The completeness check compares show and song counts against known totals and reports shows with no data from a source.
+
+### Context
+
+Condition 2. At 1.5 seconds per request, 2,300 shows across several sources is hours of runtime, which exceeds a comfortable single job. The load must be resumable and spread over runs, which is what W-0022 and W-0024 provide.
+
+Depends on W-0013, W-0022, W-0024, W-0033.
+
+### Notes
+
+- Acceptance test for coverage: for each retained source, enumerate its shows (pagination included) and compare with an independent inventory of the scope, for example year lists from jerrybase and deadlists against archive.org dates. Report shows missing from a source and duplicates. Count equality alone is not accepted.
+- An inaccessible source (a challenge page, a robots.txt refusal) is listed as such in the report; it is not silently treated as empty.
+- Estimate request counts per source from the spikes before the first run, and state the expected duration.
+- Work in year batches so a stop leaves a consistent state.
+
+---
+
+## W-0029
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A written plan, and an ADR if it changes the design, says how Dead & Company (2015 to 2023) is added: which sources cover it, what changes in the schema, event key, precedence table and song identity, what stays the same, and the steps as backlog items. It also says whether other acts (Phil Lesh and Friends, Jerry Garcia Band) would fit the same way.
+
+### Context
+
+Condition 11. The design should make a new act cheap: `act` on events (W-0020), precedence per source and act (W-0021), and sources that cover more than one act (jerrybase lists several acts under `/acts/`). Open questions: do shows by two acts on one date need a different event key, which sources cover D&C, and do song names overlap across acts.
+
+### Notes
+
+- Use `research` on source coverage; have a sub-agent challenge the plan.
+- No collection code for D&C in phase 1.
+
+---
+
+## W-0030
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A review confirms each of the eleven completion conditions with evidence (a test, a run, a log, a document) and lists any that are not met, each with a new backlog item. `adversarial-review` and `code-review` have been run by sub-agents on the whole repository, and findings are fixed or backlogged. The Guiding Policy is revised for what was learned.
+
+### Context
+
+Closes phase 1. It is the item that checks the goal was reached, not only that items were completed.
+
+Depends on everything above.
+
+### Notes
+
+- Run it as a checklist against the condition list in the Guiding Policy.
+- Condition 10 is met only by the saved query output from the loaded database (W-0027 gate 2), not by fixture tests.
+
+---
+
+## W-0031
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A deterministic rule assigns each source record (a recording, a setlist, a show-list row) to an event by date plus show number, and handles the cases the key cannot decide: a recording with no show number on a date with two shows, a second show found later, and a record that matches no event. Undecided records are kept as unattached, never forced onto an event and never dropped. Reconciliation is stable: running again never moves an attached record without a recorded reason.
+
+### Context
+
+Found by the plan review on 2026-12-06. ADR-0004 fixes the key as date plus show number, but archive.org items carry only a date (W-0004), and the schema requires an event link. 1970-02-14 has two shows on one date. A recording's timing or tracklist may be the only clue to which show it belongs to.
+
+Depends on W-0004 (done), W-0006 and W-0015 slice 2 (how sources label early and late shows). Informs W-0005: Stage 1 has one show on its date, so it can proceed, but must not hard-code the assumption.
+
+### Notes
+
+- Tests: two-show date, unlabeled recording on that date, late-discovered second show, unattached record, rerun stability.
+- May need a schema change for unattached records (W-0020) and an ADR.
+
+---
+
+## W-0032
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+Song names from every source resolve to one canonical song through deterministic rules: normalisation (case, punctuation, apostrophes, "The" prefixes), an alias table with a recorded source for each alias, and a list of ambiguous or unresolved names kept for review. Regression fixtures cover known variants. The unresolved list is empty, or each remaining name is justified, before the verification queries are run on real data.
+
+### Context
+
+Split from W-0020. Most-played and affinity queries (W-0027) are wrong if one song is counted as two. An alias table is only storage; filling and checking it is the work. LLM matching is not allowed (ADR-0003). Medleys, segues written as one title, "Jam" and "Drums" entries, untitled and partial songs need rules.
+
+Depends on W-0006 and W-0015 slice 2 for real name variants, and on W-0020 for the tables.
+
+### Notes
+
+- Report counts of names per song and names seen once; a long tail of singletons usually signals misspellings.
+- Never merge two names automatically on similarity alone; similarity may only propose a candidate for the review list.
+
+---
+
+## W-0033
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A load can stop at any point and be continued. Work is divided into batches (for example one year of one source), each batch commits atomically or not at all, and a checkpoint records which batches are complete. A restarted run skips completed batches and retries failed ones. Tests cover a kill mid-batch, a retry after a failed fetch, and publication of a consistent database only.
+
+### Context
+
+Found by the plan review. W-0022 and W-0024 do not provide resumability by themselves, and a full historical load (W-0028) is hours of requests at the 1.5 second floor. Waiting a week between batches is not acceptable, so batch runs must also be startable by hand.
+
+Depends on W-0019 (where state lives) and W-0020 (run table).
+
+### Notes
+
+- Atomic publication: write to a new file and replace it only when the batch passes its checks.
+- The request budget and server-requested waits from `src/fetch.py` (W-0018) set how many batches fit in a job.

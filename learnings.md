@@ -62,3 +62,9 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - **jerrygarcia** is WordPress with `/show/<date>-<venue-slug>/` pages and a sitemap. robots.txt allows everything.
 - **deadlists** has server-rendered `browse.php?year=` and `browse.php?date=` links, which contradicts the "client-side loaded" hypothesis. Its robots.txt has comments only.
 - Four of five sources are behind Cloudflare. Other challenge pages may appear on show pages.
+
+## 2026-12-06: planning a long phase
+
+- A plan review by a second agent found structural gaps (show matching, song identity, resumability, history of changed facts) that a self-review missed. Review plans before building.
+- "Compliant with ISO 25010" cannot be verified from public summaries; label it an aligned assessment until the intended claim is confirmed.
+- "Ignore pairs that always go together" is ambiguous: dropping shows with a segue changes the metric. Define exclusion at pair level.

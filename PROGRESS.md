@@ -70,3 +70,10 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Filled in `docs/sources.md` with roles, access rules and lookup patterns. Added findings to the contexts of W-0006, W-0008 and W-0010.
 - W-0016 added and done: the fetch client raises `ChallengeError` on a 2xx challenge page and does not cache it. Two tests added (35 total). ADR-0010 updated.
 - W-0015 is `active`. Slice 2 (show pages for 1977-05-08 and 1970-02-14) is next.
+
+## 2026-12-06: skills update and phase-1 plan (W-0017 to W-0033)
+
+- Updated the skills submodule (adds `remote-client-etiquette`, cross-references in `swe`, `tdd`, `code-review`). Reviewed the repo against it; gaps are in W-0017 (instructions) and W-0018 (fetch client).
+- Backlog: added the eleven phase-1 completion conditions, assumptions A1 to A8, a rewritten stack, and items W-0017 to W-0033.
+- A `rubber-duck` review of the plan produced twelve findings. Added W-0031 (show matching), W-0032 (song identity), W-0033 (resumable batches). Amended W-0020, W-0021, W-0022, W-0019, W-0025, W-0026, W-0027 and W-0028.
+- No code changed. Building waits for the user to confirm the plan and answer the open questions (A3 affinity definition, ISO claim wording, database storage, config format).
