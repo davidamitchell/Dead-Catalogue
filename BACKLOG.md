@@ -37,11 +37,11 @@
 **Assumptions, not yet confirmed.** Each is stated so it can be corrected. Items that depend on one say so.
 - **A1 Scope.** The full Grateful Dead touring career, 1965 to 1995. Dead & Company is a planned extension, not in scope.
 - **A2 Queries.** The queries in condition 10 verify the store works for analysis. They are saved and tested, but the results are not a product, and phase 2 analysis stays out of this backlog.
-- **A3 Affinity.** Two songs are affine in a decade when they appear in the same show more often than chance (lift above 1) across enough shows. Pairs that are linked by a segue in the setlist are left out, because one song leading into the other explains the pairing. Anti-affinity is lift below 1 with the same minimum support. The support threshold is set in W-0027 from the data.
-- **A4 ISO/IEC 25010.** The product quality model (2023 edition, nine characteristics). Compliance means a written requirement and evidence per characteristic, not an external certification. The standard is paywalled, so characteristic names come from public summaries and should be checked.
+- **A3 Affinity.** Two songs are affine in a decade when they appear in the same show more often than chance (lift above 1) across enough shows. Pairs that are linked by a segue in the setlist are left out, because one song leading into the other explains the pairing. Anti-affinity is lift below 1 with the same minimum support. The support threshold is set in W-0027 from the data. Confirmed by the user 2026-12-06.
+- **A4 ISO/IEC 25010.** The product quality model (2023 edition, nine characteristics). Compliance means a written requirement and evidence per characteristic, not an external certification (confirmed by the user 2026-12-06). The standard is paywalled, so characteristic names come from public summaries and should be checked.
 - **A5 Schedule.** Weekly means a GitHub Actions cron trigger.
-- **A6 Config format.** Precedence is configuration, not code. TOML is likely because Python reads it with the standard library and PyYAML was dropped, but the instructions say YAML. W-0021 decides.
-- **A7 Storage between runs.** Gap-filling needs last week's database. Where it lives is undecided (W-0019).
+- **A6 Config format.** Precedence is configuration, not code. Decided 2026-12-06: YAML (the user's choice, matching the instructions). W-0021 re-adds PyYAML and records an ADR. Bands, sources and precedence are all data: adding a band (for example Dead & Company) means editing config, never code.
+- **A7 Storage between runs.** Gap-filling needs last week's database. The user asked on 2026-12-06 whether it can be committed. It can; W-0019 weighs binary-history growth against exports-only and records the ADR.
 - **A8 Fewer sources.** etree may be dropped (Turnstile). Everything must work with the sources that survive.
 
 **Explicit trade-offs, what phase 1 does not do:**
@@ -547,6 +547,7 @@ Depends on W-0006 (jerrybase setlist structure) and W-0015 slice 2 (real setlist
 
 ### Notes
 
+- Acts are rows loaded from YAML config, not constants in code (see W-0029).
 - Decide whether performances are facts in the existing append-only model or a typed table fed by facts. Record it as an ADR. Setlists from different sources are competing ordered lists: store each source's setlist as its own version with its own identity, so resolution (W-0021) never mixes entries from two versions.
 - Facts need a defined identity so that a source reporting A, then B, then A again is represented (W-0022).
 - Segue markers (`>`, `->`) must survive parsing; affinity queries depend on them (A3).
@@ -763,7 +764,7 @@ A written plan, and an ADR if it changes the design, says how Dead & Company (20
 
 ### Context
 
-Condition 11. The design should make a new act cheap: `act` on events (W-0020), precedence per source and act (W-0021), and sources that cover more than one act (jerrybase lists several acts under `/acts/`). Open questions: do shows by two acts on one date need a different event key, which sources cover D&C, and do song names overlap across acts.
+Condition 11. The design should make a new act cheap: `act` on events (W-0020), precedence per source and act (W-0021), and sources that cover more than one act (jerrybase lists several acts under `/acts/`). Requirement (user, 2026-12-06): bands are added through YAML configuration (acts, source URLs and ids, precedence) with no code change; a test adds a fake act by config alone. Open questions: do shows by two acts on one date need a different event key, which sources cover D&C, and do song names overlap across acts.
 
 ### Notes
 

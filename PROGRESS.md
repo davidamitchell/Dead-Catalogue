@@ -77,3 +77,7 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Backlog: added the eleven phase-1 completion conditions, assumptions A1 to A8, a rewritten stack, and items W-0017 to W-0033.
 - A `rubber-duck` review of the plan produced twelve findings. Added W-0031 (show matching), W-0032 (song identity), W-0033 (resumable batches). Amended W-0020, W-0021, W-0022, W-0019, W-0025, W-0026, W-0027 and W-0028.
 - No code changed. Building waits for the user to confirm the plan and answer the open questions (A3 affinity definition, ISO claim wording, database storage, config format).
+
+## 2026-12-06: plan decisions confirmed
+
+- User confirmed the A3 affinity definition and the ISO "aligned assessment" wording. Config format is YAML, and bands must be addable by configuration with no code change (W-0020, W-0021, W-0029). Database storage is still open for W-0019; the user asked if it can be committed.
