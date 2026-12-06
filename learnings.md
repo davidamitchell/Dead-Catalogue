@@ -68,3 +68,11 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - A plan review by a second agent found structural gaps (show matching, song identity, resumability, history of changed facts) that a self-review missed. Review plans before building.
 - "Compliant with ISO 25010" cannot be verified from public summaries; label it an aligned assessment until the intended claim is confirmed.
 - "Ignore pairs that always go together" is ambiguous: dropping shows with a segue changes the metric. Define exclusion at pair level.
+
+## 2026-12-06: fetch client and storage decision
+
+- Pacing from response headers must be capped where it is *stored*, not only where a retry happens. A successful response with `remaining=0` and an hour-long reset otherwise makes the next call sleep for an hour. Treat it as a stop with a reason.
+- Cache a failed robots.txt fetch for seconds, not 24 hours, or a short outage blocks a host for a day.
+- A `RateLimit` header can list several policies; the tightest one governs.
+- A review by a second agent changed the storage ADR materially. The first draft lost unmerged observations, assumed CI runs on `GITHUB_TOKEN` PRs, and claimed squashing a data branch shrinks `main`. Keep sending decisions to a challenger before accepting them.
+- `python-httpx` contains "http", so a User-Agent contact check must look for `@` or `://`.

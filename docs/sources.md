@@ -24,3 +24,5 @@ What each source is good at, from real responses captured by the `explore-source
 Four of five sources sit behind Cloudflare. A challenge page is a stop, not something to get around.
 
 Evidence: `learnings.md` (2026-12-05 entries), `tests/fixtures/archive_org/`, and the `explore-sources` artifact.
+
+The fetch client records which limit-related headers each host sends in `Fetcher.signals`. The explore workflow output lists them; copy them here when a source starts sending any.

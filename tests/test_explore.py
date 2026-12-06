@@ -19,7 +19,9 @@ def test_records_headers_body_and_failures(tmp_path: Path) -> None:
             return httpx.Response(403)
         return httpx.Response(200, text="<html/>", headers={"RateLimit-Remaining": "9"})
 
-    client = httpx.Client(transport=httpx.MockTransport(handler))
+    client = httpx.Client(
+        transport=httpx.MockTransport(handler), headers={"user-agent": "t/1 (+https://x.test)"}
+    )
     fetcher = Fetcher(client, tmp_path / "c", sleep=lambda _s: None)
     seeds = {"good": ["https://good.test/"], "bad": ["https://bad.test/x"]}
     outcome = explore(fetcher, seeds, tmp_path / "out")

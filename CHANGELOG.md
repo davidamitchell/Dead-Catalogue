@@ -9,11 +9,20 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+### Changed
+- Fetch client (W-0018) now meets the `remote-client-etiquette` checklist: jitter, per-request deadline, shared retry budget, circuit breaker, conditional requests with `Cache-Control` and cache expiry, current-draft `RateLimit` headers with low-quota slowing, 24-hour robots.txt, enforced `User-Agent` contact, and a record of limit headers seen per host.
+- Instructions, README and ADR-0010 reference the skill instead of restating it (W-0017).
+
+### Removed
+- The curl-based archive_org spike script and its workflow (W-0018); the fetch client replaces them.
+
 ### Added
+- ADR-0011 (stored state is the committed exports, database rebuilt each run) and `docs/quality.md` (ISO/IEC 25010-aligned quality plan) (W-0019, W-0025).
+- The explore script prints the limit-related headers each host sent.
 - Polite fetch client (W-0014): `src/fetch.py` with per-host throttle, response cache, robots.txt including `Crawl-delay`, `Retry-After` and `RateLimit` header handling, and exponential backoff as the fallback. ADR-0010.
 - Source exploration (W-0015, slice 1): `src/explore.py`, `scripts/explore_sources.py` and an `explore-sources` workflow that capture status, headers and bodies from each source. `docs/sources.md` records what each source is good at.
 - The fetch client stops on a human-verification page instead of caching it (W-0016).
-- archive_org spike (W-0004): `scripts/spike_archive_org.sh`, a `spike-archive-org` workflow, and saved fixtures for 1977-05-08 in `tests/fixtures/archive_org/`.
+- archive_org spike (W-0004): saved fixtures for 1977-05-08 in `tests/fixtures/archive_org/`.
 - Python tooling: `pyproject.toml`, `Makefile`, devcontainer, MCP config, and CI / Copilot setup / skills-sync workflows.
 - Stage 0 foundation (W-0002): SQLite schema, append-only loader with derived conflicts, deterministic CSV and JSON export, `python -m src.main load|export|check`, `make demo`, and a manual `stage0` workflow. Runs on dummy data only.
 - ADR-0008 (httpx) and ADR-0009 (append-only facts, derived conflicts).

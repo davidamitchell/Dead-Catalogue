@@ -1,4 +1,18 @@
-"""Offline tests for the polite fetcher. No network: httpx.MockTransport and a fake clock."""
+"""Offline tests for the polite fetcher. No network: httpx.MockTransport and a fake clock.
+
+Map from the `remote-client-etiquette` section 5 checklist to tests:
+- One component for all calls: test_only_the_fetcher_uses_httpx_get
+- User-Agent with a contact: test_user_agent_must_name_a_contact
+- robots.txt obeyed: test_robots_*, test_crawl_delay_*, test_redirect_is_followed_and_rechecked
+- Status and headers read first: the 429, ratelimit and Retry-After tests
+- Server signals override defaults, floor never lowered: test_429_obeys_*, test_server_wait_gets_jitter_*,
+  test_low_quota_slows_the_next_request, test_crawl_delay_raises_the_interval
+- Malformed signals fall back to a conservative wait: test_malformed_retry_after_backs_off_and_logs
+- Retries bounded by attempts, deadline and budget, GET only: test_gives_up_*, test_deadline_*,
+  test_retry_budget_*, test_circuit_*
+- Waits capped and fail loudly: test_retry_after_above_limit_raises
+- Offline with an injected clock: every test uses `Clock`
+"""
 
 from __future__ import annotations
 
@@ -14,11 +28,14 @@ from src.fetch import (
     FetchError,
     RobotsDisallowedError,
     backoff,
+    freshness,
     parse_retry_after,
+    rate_limit_pace,
     rate_limit_wait,
 )
 
 ROBOTS_OK = httpx.Response(404)
+UA = "test-bot/1.0 (+mailto:test@example.com)"
 
 
 class Clock:
@@ -44,11 +61,16 @@ def make(
         seen.append(request.url.path)
         return handler(request)
 
-    client = httpx.Client(
-        transport=httpx.MockTransport(wrapped), headers={"user-agent": "test-bot"}
-    )
+    client = httpx.Client(transport=httpx.MockTransport(wrapped), headers={"user-agent": UA})
     return (
-        Fetcher(client, tmp_path / "cache", sleep=clock.sleep, clock=clock.time, **kw),
+        Fetcher(
+            client,
+            tmp_path / "cache",
+            sleep=clock.sleep,
+            clock=clock.time,
+            wall=clock.time,
+            **{"rng": lambda: 1.0, **kw},
+        ),
         clock,
         seen,
     )
@@ -109,9 +131,7 @@ def test_429_obeys_retry_after_over_backoff(tmp_path: Path) -> None:
 
     f, clock, _ = make(tmp_path, handler)
     assert f.get("https://a.test/p").status == 200
-    assert 11 in [pytest.approx(s) for s in clock.sleeps] or any(
-        abs(s - 11) < 0.01 for s in clock.sleeps
-    )
+    assert any(11 <= s <= 11 + 1.2 for s in clock.sleeps)
     assert 2.0 not in clock.sleeps
 
 
@@ -261,3 +281,249 @@ def test_cf_mitigated_header_is_a_challenge(tmp_path: Path) -> None:
     f, _, _ = make(tmp_path, handler)
     with pytest.raises(ChallengeError):
         f.get("https://a.test/p")
+
+
+# --- remote-client-etiquette checklist additions (W-0018) -------------------
+
+
+def _routes(**paths):
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        return paths[r.url.path](r) if callable(paths[r.url.path]) else paths[r.url.path]
+
+    return handler
+
+
+def test_user_agent_must_name_a_contact(tmp_path: Path) -> None:
+    client = httpx.Client(headers={"user-agent": "python-httpx"})
+    with pytest.raises(ValueError, match="contact"):
+        Fetcher(client, tmp_path)
+
+
+def test_server_wait_gets_jitter_on_top_never_below(tmp_path: Path) -> None:
+    for rng, expect in ((lambda: 0.0, 11.0), (lambda: 1.0, 12.1)):
+        calls = {"n": 0}
+
+        def handler(r: httpx.Request, calls: dict[str, int] = calls) -> httpx.Response:
+            if r.url.path == "/robots.txt":
+                return ROBOTS_OK
+            calls["n"] += 1
+            return httpx.Response(429, headers={"Retry-After": "11"}) if calls["n"] == 1 else ok()
+
+        f, clock, _ = make(tmp_path / str(expect), handler, rng=rng)
+        f.get("https://a.test/p")
+        assert any(abs(s - expect) < 0.01 for s in clock.sleeps)
+
+
+def test_backoff_uses_full_jitter(tmp_path: Path) -> None:
+    assert backoff(2, 0.5) == 4.0
+    calls = {"n": 0}
+
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        calls["n"] += 1
+        return httpx.Response(500) if calls["n"] == 1 else ok()
+
+    f, clock, _ = make(tmp_path, handler, rng=lambda: 0.5)
+    f.get("https://a.test/p")
+    # 0.5 * 2s = 1s, below the 1.5s floor, so the floor applies and the wait is never shorter
+    assert not any(s < 1.49 for s in clock.sleeps)
+
+
+def test_malformed_retry_after_backs_off_and_logs(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    calls = {"n": 0}
+
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        calls["n"] += 1
+        return httpx.Response(429, headers={"Retry-After": "soon"}) if calls["n"] == 1 else ok()
+
+    f, clock, _ = make(tmp_path, handler)
+    with caplog.at_level("WARNING"):
+        f.get("https://a.test/p")
+    assert "malformed Retry-After" in caplog.text
+    assert any(s >= 2.0 for s in clock.sleeps)
+
+
+def test_current_draft_ratelimit_header_spent_and_low() -> None:
+    spent = httpx.Headers({"RateLimit": "limit=100, remaining=0, reset=30"})
+    assert rate_limit_wait(spent) == 30
+    structured = httpx.Headers({"RateLimit": '"default";r=0;t=12'})
+    assert rate_limit_wait(structured) == 12
+    low = httpx.Headers({"RateLimit": "limit=100, remaining=5, reset=50"})
+    assert rate_limit_wait(low) is None
+    assert rate_limit_pace(low) == 10
+    plenty = httpx.Headers({"RateLimit": "limit=100, remaining=50, reset=50"})
+    assert rate_limit_pace(plenty) is None
+    assert rate_limit_pace(httpx.Headers({"RateLimit-Remaining": "1", "RateLimit-Reset": "8"})) == 8
+
+
+def test_low_quota_slows_the_next_request(tmp_path: Path) -> None:
+    f, clock, _ = make(
+        tmp_path,
+        _routes(
+            **{
+                "/1": ok(**{"RateLimit": "limit=100, remaining=5, reset=50"}),
+                "/2": ok(),
+            }
+        ),
+    )
+    f.get("https://a.test/1")
+    f.get("https://a.test/2")
+    assert any(abs(s - 10) < 0.01 for s in clock.sleeps)
+
+
+def test_deadline_stops_a_slow_request(tmp_path: Path) -> None:
+    f, _, _ = make(
+        tmp_path,
+        _routes(**{"/p": httpx.Response(503, headers={"Retry-After": "100"})}),
+        deadline=150,
+    )
+    with pytest.raises(FetchError, match="deadline"):
+        f.get("https://a.test/p")
+
+
+def test_retry_budget_is_shared_across_requests(tmp_path: Path) -> None:
+    f, _, _ = make(tmp_path, _routes(**{"/p": httpx.Response(500)}), max_retries=3)
+    f._retries = 100  # the client has already retried far more than a tenth of its traffic
+    with pytest.raises(FetchError, match="budget"):
+        f.get("https://a.test/p")
+
+
+def test_circuit_opens_after_repeated_failures_then_recovers(tmp_path: Path) -> None:
+    state = {"up": False}
+
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        return ok() if state["up"] else httpx.Response(500)
+
+    f, clock, seen = make(
+        tmp_path, handler, max_retries=1, circuit_threshold=2, circuit_cooloff=100
+    )
+    with pytest.raises(FetchError, match="gave up"):
+        f.get("https://a.test/p")
+    n = seen.count("/p")
+    with pytest.raises(FetchError, match="circuit open"):
+        f.get("https://a.test/q")
+    assert seen.count("/p") == n and "/q" not in seen
+    clock.now += 101
+    state["up"] = True
+    assert f.get("https://a.test/q").status == 200
+
+
+def test_robots_txt_is_refetched_after_24_hours(tmp_path: Path) -> None:
+    f, clock, seen = make(tmp_path, _routes(**{"/1": ok(), "/2": ok()}))
+    f.get("https://a.test/1")
+    f.get("https://a.test/2")
+    assert seen.count("/robots.txt") == 1
+    clock.now += 86401
+    f.allowed("https://a.test/3")
+    assert seen.count("/robots.txt") == 2
+
+
+def test_cache_control_rules() -> None:
+    assert freshness("max-age=60", 5) == 60
+    assert freshness("no-cache", 5) == 0
+    assert freshness("no-store", 5) is None
+    assert freshness(None, 5) == 5
+    assert freshness("max-age=abc", 5) == 5
+
+
+def test_stale_entry_is_revalidated_with_etag(tmp_path: Path) -> None:
+    sent: list[httpx.Headers] = []
+
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        sent.append(r.headers)
+        if r.headers.get("if-none-match") == '"v1"':
+            return httpx.Response(304, headers={"ETag": '"v1"'})
+        return ok("body", ETag='"v1"')
+
+    f, clock, _ = make(tmp_path, handler, default_ttl=10)
+    first = f.get("https://a.test/p")
+    assert f.get("https://a.test/p").from_cache and len(sent) == 1  # fresh: no request
+    clock.now += 11
+    again = f.get("https://a.test/p")
+    assert len(sent) == 2 and again.from_cache and again.body == first.body
+    assert sent[1]["if-none-match"] == '"v1"'
+
+
+def test_no_store_response_is_not_cached(tmp_path: Path) -> None:
+    f, _, seen = make(tmp_path, _routes(**{"/p": ok("x", **{"Cache-Control": "no-store"})}))
+    f.get("https://a.test/p")
+    f.get("https://a.test/p")
+    assert seen.count("/p") == 2
+
+
+def test_limit_headers_seen_are_recorded(tmp_path: Path) -> None:
+    f, _, _ = make(tmp_path, _routes(**{"/p": ok(**{"X-RateLimit-Limit": "9", "ETag": '"a"'})}))
+    f.get("https://a.test/p")
+    assert {"x-ratelimit-limit", "etag"} <= f.signals["https://a.test"]
+
+
+def test_only_the_fetcher_uses_httpx_get() -> None:
+    root = Path(__file__).resolve().parent.parent
+    offenders = [
+        str(p.relative_to(root))
+        for folder in ("src", "scripts")
+        for p in (root / folder).glob("*.py")
+        if p.name != "fetch.py" and "httpx.get(" in p.read_text(encoding="utf-8")
+    ]
+    assert offenders == []
+
+
+def test_huge_quota_reset_fails_loudly_instead_of_sleeping(tmp_path: Path) -> None:
+    f, clock, _ = make(
+        tmp_path,
+        _routes(
+            **{"/1": ok(**{"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "3600"}), "/2": ok()}
+        ),
+    )
+    f.get("https://a.test/1")
+    with pytest.raises(FetchError, match="above the"):
+        f.get("https://a.test/2")
+    assert not any(s > 300 for s in clock.sleeps)
+
+
+def test_tightest_ratelimit_policy_governs() -> None:
+    h = httpx.Headers({"RateLimit": '"burst";r=0;t=5, "daily";r=500;t=80000'})
+    assert rate_limit_wait(h) == 5
+
+
+def test_epoch_reset_uses_the_injected_clock(tmp_path: Path) -> None:
+    f, clock, _ = make(
+        tmp_path,
+        _routes(
+            **{
+                "/1": ok(**{"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1000000030"}),
+                "/2": ok(),
+            }
+        ),
+    )
+    clock.now = 1000000000.0
+    f.get("https://a.test/1")
+    f.get("https://a.test/2")
+    assert any(27 < s <= 30 for s in clock.sleeps)  # 30s epoch reset minus the 1.5s robots pause
+
+
+def test_failed_robots_fetch_is_retried_soon_not_after_a_day(tmp_path: Path) -> None:
+    state = {"up": False}
+
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return httpx.Response(200 if state["up"] else 503, text="")
+        return ok()
+
+    f, clock, _ = make(tmp_path, handler, max_retries=0)
+    with pytest.raises(RobotsDisallowedError):
+        f.get("https://a.test/p")
+    state["up"] = True
+    clock.now += 61
+    assert f.get("https://a.test/p").status == 200

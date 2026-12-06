@@ -18,18 +18,17 @@ ADR-0006 sets a fixed 1.5 second throttle, a cache, and robots.txt. It says noth
 
 ## Decision
 
-The fetcher in `src/fetch.py` reads every response, status and headers first, and decides the wait in this order:
+`src/fetch.py` follows the `remote-client-etiquette` skill (server signals first, then our floor, then jittered backoff, bounded retries, robots.txt, conditional requests). This ADR records only the project's choices:
 
-1. **The server's instruction.** On 429 and 503, `Retry-After` as delta-seconds or an HTTP-date (RFC 9110). When a response reports a spent quota (`RateLimit-Remaining` or `X-RateLimit-Remaining` at 0), wait for `RateLimit-Reset` or `X-RateLimit-Reset`, read as seconds or, above 1e9, as an epoch time. A robots.txt `Crawl-delay` raises that host's interval.
-2. **Our default interval**, 1.5 seconds between requests to a host, never lowered by a header.
-3. **Exponential backoff**, 2 seconds doubling to a 60 second cap, only for a retryable status (429, 500, 502, 503, 504) or a transport error that carries no usable header.
-
-Further rules:
-- Other 4xx responses are not retried. A 4xx robots.txt means no restrictions; a robots.txt that cannot be fetched (5xx) means the host is treated as disallowed (RFC 9309).
-- Redirects are followed by hand, up to 5 hops, and robots.txt is checked again on each hop.
-- A requested wait above 300 seconds stops the run with an error instead of holding a CI job open.
-- A 2xx response that is a human-verification page (Cloudflare Turnstile or interstitial, or `cf-mitigated: challenge`) is an error and is not cached. We stop and record it; we do not try to pass the check.
-- Only successful responses are cached. The cache keeps the body, status and headers.
+- **Floor:** 1.5 seconds between requests to a host. No header lowers it.
+- **Backoff:** 2 seconds doubling to a 60 second cap, with full jitter. A server-requested wait gets up to 10% jitter (at most 5 seconds) added on top, never subtracted.
+- **Bounds:** up to 5 retries per request, a 900 second deadline per request, a shared retry budget of 10 plus 10% of requests made, and a circuit that opens for 300 seconds after 10 consecutive failures from a host.
+- **Wait cap:** a requested wait above 300 seconds stops the run with an error.
+- **Rate-limit headers:** both draft syntaxes and the legacy `X-RateLimit-*` names. Quota at or below 10% of the limit (or 2 when the limit is unknown) spreads the remaining requests over the reset time.
+- **Cache:** successful responses only, with `ETag` and `Last-Modified` revalidation. `Cache-Control` is honoured (`no-store` is not stored, `no-cache` always revalidates); with no directive an entry is fresh for 24 hours. robots.txt is held for 24 hours.
+- **User-Agent:** the client refuses to start without a contact (an email or URL) in it.
+- **Challenge pages:** a 2xx Turnstile or interstitial page (or `cf-mitigated: challenge`) raises `ChallengeError` and is not cached. We stop and record it.
+- **Recording signals:** `Fetcher.signals` lists the limit-related headers each host sent; spikes copy them into `docs/sources.md`.
 
 ## Consequences
 
@@ -59,7 +58,7 @@ Further rules:
 ## Implementation Notes
 
 - **IMP-001**: Each source spike records which of these headers the source actually sends, and any it sends that this list misses.
-- **IMP-002**: Success criterion: the offline suite covers Retry-After (seconds and date), RateLimit headers, header-less 429, over-limit waits, transport errors, robots.txt cases and redirects.
+- **IMP-002**: Success criterion: the offline suite in `tests/test_fetch.py` covers each rule above and each line of the skill's section 4 and 5.
 
 ## References
 

@@ -41,7 +41,7 @@
 - **A4 ISO/IEC 25010.** The product quality model (2023 edition, nine characteristics). Compliance means a written requirement and evidence per characteristic, not an external certification (confirmed by the user 2026-12-06). The standard is paywalled, so characteristic names come from public summaries and should be checked.
 - **A5 Schedule.** Weekly means a GitHub Actions cron trigger.
 - **A6 Config format.** Precedence is configuration, not code. Decided 2026-12-06: YAML (the user's choice, matching the instructions). W-0021 re-adds PyYAML and records an ADR. Bands, sources and precedence are all data: adding a band (for example Dead & Company) means editing config, never code.
-- **A7 Storage between runs.** Gap-filling needs last week's database. The user asked on 2026-12-06 whether it can be committed. It can; W-0019 weighs binary-history growth against exports-only and records the ADR.
+- **A7 Storage between runs.** Decided in ADR-0011: the committed exports are the stored state and the database is rebuilt from them each run.
 - **A8 Fewer sources.** etree may be dropped (Turnstile). Everything must work with the sources that survive.
 
 **Explicit trade-offs, what phase 1 does not do:**
@@ -73,13 +73,9 @@
 Order follows the build order. Each stage has a gate, and the order may change as we learn. Only the next two stages are broken down. Revise this file after each item closes.
 
 **Now** (hardening and decisions before more sources)
-1. W-0002, W-0004, W-0014, W-0016 (all done): foundation, archive_org spike, fetch client, challenge detection
-2. W-0017: Align instructions and docs with the updated skills
-3. W-0018: Bring the fetch client up to the `remote-client-etiquette` checklist
-4. W-0019: Decide where the database lives between weekly runs
-5. W-0025: ISO/IEC 25010 quality plan (requirements per characteristic)
-6. W-0015 (active): Explore the sources, slice 2 (show pages)
-7. W-0003: Verify the unverified scaffolding (`sync-skills`, devcontainer)
+1. W-0002, W-0004, W-0014, W-0016, W-0017, W-0018, W-0019, W-0025 (all done): foundation, archive_org spike, fetch client, challenge detection, instructions aligned with the skills, fetch client at the etiquette checklist, storage ADR-0011, `docs/quality.md`
+2. W-0015 (active): Explore the sources, slice 2 (show pages)
+3. W-0003: Verify the unverified scaffolding (`sync-skills`, devcontainer)
 
 **Next** (build order stages 1 and 2)
 8. W-0005: Stage 1, archive_org for 1977-05-08
@@ -450,7 +446,7 @@ Gate: `tests/test_fetch.py` covers a Turnstile body and a `cf-mitigated: challen
 
 ## W-0017
 
-status: ready
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -473,7 +469,7 @@ The skills submodule moved from 17196c1 to 0e12343 on 2026-12-06. It added `remo
 
 ## W-0018
 
-status: ready
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -505,7 +501,7 @@ Gate: a table in `tests/test_fetch.py` or the PR maps each checklist line to the
 
 ## W-0019
 
-status: ready
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -600,7 +596,8 @@ Depends on W-0019, W-0020, W-0018.
 
 - Tests: unchanged rerun, field added upstream, field changed upstream, field removed upstream, value that goes A to B and back to A, page temporarily down, and a partial page (must not look like removal).
 - A failed or partial fetch is not a removal. Withdrawal is recorded only after a complete, successful snapshot of that source's page no longer holds the fact. Define "complete snapshot" per source in the ADR.
-- Keep observation history (which runs saw which fact) so a fact's state at any run can be answered. Run timestamps stay out of exports.
+- History is change-only (ADR-0011): record when a fact was first seen and when a complete snapshot stopped showing it, so a fact's state at any run can be answered from the run ledger. An unchanged week adds no rows. Run timestamps stay out of fact rows; the run ledger carries them.
+- The exports must round-trip: database to exports to database to exports gives identical files (ADR-0011).
 - Resumability is W-0033, not assumed here.
 
 ---
@@ -653,7 +650,7 @@ Depends on W-0013 (a working end-to-end run), W-0022, W-0023.
 
 ## W-0025
 
-status: ready
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -791,6 +788,7 @@ Depends on everything above.
 
 ### Notes
 
+- Check the characteristic names in `docs/quality.md` against a public source; they were written from memory because the standard is paywalled and the build environment had no network.
 - Run it as a checklist against the condition list in the Guiding Policy.
 - Condition 10 is met only by the saved query output from the loaded database (W-0027 gate 2), not by fixture tests.
 

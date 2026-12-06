@@ -81,3 +81,11 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 ## 2026-12-06: plan decisions confirmed
 
 - User confirmed the A3 affinity definition and the ISO "aligned assessment" wording. Config format is YAML, and bands must be addable by configuration with no code change (W-0020, W-0021, W-0029). Database storage is still open for W-0019; the user asked if it can be committed.
+
+## 2026-12-06: W-0017, W-0018, W-0019, W-0025 done
+
+- W-0018: `src/fetch.py` now meets the `remote-client-etiquette` checklist: jitter (added on top of server waits), per-request deadline, shared retry budget, per-host circuit breaker, conditional requests with `Cache-Control` and entry expiry, both draft `RateLimit` syntaxes with low-quota slowing, 24 hour robots.txt (60 seconds when it failed), enforced `User-Agent` contact, and `Fetcher.signals`. 19 tests added (54 total); the checklist-to-test map is at the top of `tests/test_fetch.py`. A code-review sub-agent found four issues (a huge quota reset slept for an hour, a failed robots fetch cached for a day, multi-policy `RateLimit`, the wall clock not injected); all fixed with tests. The curl spike script and its workflow are removed.
+- W-0017: instructions list the new skills, point at `remote-client-etiquette` instead of restating it, add `exports/` to the layout and a review chain; README and ADR-0010 trimmed to project choices.
+- W-0019: ADR-0011 (committed exports are the state; database rebuilt each run; one `data/weekly` PR; change-only history). It amends ADR-0002. A rubber-duck sub-agent found publication races, an unmerged-PR data loss, a history contradiction, a CI-approval gap and a growth claim that did not hold; the ADR was rewritten.
+- W-0025: `docs/quality.md`. Characteristic names are from memory (no network) and are to be checked in W-0030.
+- Next: W-0015 slice 2 and W-0003, then Stage 1.

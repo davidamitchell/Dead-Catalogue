@@ -18,9 +18,12 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     out = Path("build/explore")
     with httpx.Client(headers={"user-agent": UA}, timeout=30) as client:
-        outcome = explore(Fetcher(client, out / "_cache"), SEEDS, out)
+        fetcher = Fetcher(client, out / "_cache")
+        outcome = explore(fetcher, SEEDS, out)
     for url, result in outcome.items():
         print(f"{result}\t{url}")
+    for host, names in sorted(fetcher.signals.items()):
+        print(f"signals\t{host}\t{','.join(sorted(names))}")
     return 0
 
 
