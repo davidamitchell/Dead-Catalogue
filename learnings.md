@@ -38,3 +38,6 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 - gdshowsdb shows marked "15 songs" and similar are placeholders for unknown setlists, not songs.
 - Public GitHub repos are readable by `git clone` through the proxy even when the per-repo API is blocked. Full bare clones beat blobless clones when you need `ls-tree -l` on many repos.
 - The Co-Authored-By bot signal includes dependabot; check the author name before calling a repo agent-written.
+- Agreement between lineages only confirms a setlist if the lineages are independent. Test it: a pair that is identical on 96% of shared shows (JerryBase and Deadlists) against 60 to 80% for all others is a copy. deadbot's canonical CSVs are a gdshowsdb copy (`source_key` column).
+- A lineage with no segue markers (deadlyarchive) or few (setlist.fm) lets segue-linked pairs through as affinity when run alone, so single-lineage validation of those two is not comparable with the others.
+- Pin `PYTHONHASHSEED` before any run that uses sets; unpinned runs differ in list order only, but not bit for bit.

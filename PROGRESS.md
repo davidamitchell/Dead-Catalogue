@@ -64,3 +64,8 @@ One-off analysis in `Claude-investigation/`, kept apart from the Phase 1 pipelin
 - 35 repos, 125 files, 205 MB copied into `Claude-investigation/data/` at pinned commits with sha256 manifest (`code/pull_datasets.py`).
 - Index in `reports/REPO_INDEX.md` (`code/build_repo_index.py`), ideas in `reports/IDEAS.md`. Inputs in `discovery/`.
 - Not copied: 15 giant repos and ds17f/dead-metadata. LLM-authorship labels are heuristic.
+
+## 2026-12-06 Phase 2 setlist rerun with three added lineages
+- Added SF (setlist.fm), JB (JerryBase) and DA (deadlyarchive) to `Claude-investigation`, rebuilt, and reran primary, sensitivity and validation with the hash seed pinned. Change C8 is logged.
+- JB is a 96% copy of DL and does not confirm it. 1970s affinity (11 survivors in Phase 1) drops to 0; most played songs are unchanged.
+- Added `code/profile_gaps.py` (coverage gaps per repo) and `code/compare_phases.py`. Index now has a coverage column. Backlog item W-0014 added. No PR opened.

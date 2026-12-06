@@ -329,3 +329,20 @@ Stage 4 of the build order. Depends on W-0011. Not yet broken down.
 Gate: a full May 1977 run through GitHub Actions with run log and exports, repeatable.
 
 ### Notes
+
+## W-0014
+
+status: needing_refinement
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A decision on which third-party datasets in `Claude-investigation/data/` become sources in the Phase 1 pipeline, with the derivation of each recorded.
+
+### Context
+
+`Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos and `data/` holds 35 pinned copies. `Claude-investigation/reports/PHASE2_REPORT.md` shows setlist.fm (SF) is the only new lineage that looks independent; JerryBase (JB) is a 96% copy of Deadlists and deadbot is a gdshowsdb copy. Not yet broken down.
+
+### Notes
+

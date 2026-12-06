@@ -1,0 +1,474 @@
+{
+ "1960s": {
+  "gdql_shows": 201,
+  "consensus_shows_with_setlist": 397,
+  "rows": [
+   [
+    "turn on your lovelight",
+    145,
+    89,
+    -56
+   ],
+   [
+    "dark star",
+    126,
+    82,
+    -44
+   ],
+   [
+    "eleven",
+    115,
+    73,
+    -42
+   ],
+   [
+    "saint stephen",
+    114,
+    73,
+    -41
+   ],
+   [
+    "other one",
+    113,
+    71,
+    -42
+   ],
+   [
+    "cryptical envelopment",
+    106,
+    52,
+    -54
+   ],
+   [
+    "morning dew",
+    87,
+    48,
+    -39
+   ],
+   [
+    "good morning little schoolgirl",
+    85,
+    45,
+    -40
+   ],
+   [
+    "alligator",
+    80,
+    44,
+    -36
+   ],
+   [
+    "caution",
+    63,
+    37,
+    -26
+   ],
+   [
+    "viola lee blues",
+    60,
+    21,
+    -39
+   ],
+   [
+    "death dont have no mercy",
+    58,
+    39,
+    -19
+   ],
+   [
+    "china cat sunflower",
+    57,
+    36,
+    -21
+   ],
+   [
+    "cold rain and snow",
+    52,
+    32,
+    -20
+   ],
+   [
+    "me and my uncle",
+    49,
+    40,
+    -9
+   ]
+  ],
+  "gdql_top5": [
+   [
+    "turn on your lovelight",
+    89
+   ],
+   [
+    "dark star",
+    82
+   ],
+   [
+    "eleven",
+    73
+   ],
+   [
+    "saint stephen",
+    73
+   ],
+   [
+    "other one",
+    71
+   ]
+  ]
+ },
+ "1970s": {
+  "gdql_shows": 679,
+  "consensus_shows_with_setlist": 845,
+  "rows": [
+   [
+    "me and my uncle",
+    363,
+    319,
+    -44
+   ],
+   [
+    "sugar magnolia",
+    319,
+    295,
+    -24
+   ],
+   [
+    "playing in band",
+    299,
+    285,
+    -14
+   ],
+   [
+    "casey jones",
+    284,
+    235,
+    -49
+   ],
+   [
+    "el paso",
+    281,
+    253,
+    -28
+   ],
+   [
+    "not fade away",
+    277,
+    245,
+    -32
+   ],
+   [
+    "truckin",
+    273,
+    251,
+    -22
+   ],
+   [
+    "i know you rider",
+    271,
+    234,
+    -37
+   ],
+   [
+    "china cat sunflower",
+    261,
+    227,
+    -34
+   ],
+   [
+    "jack straw",
+    259,
+    240,
+    -19
+   ],
+   [
+    "good lovin",
+    247,
+    202,
+    -45
+   ],
+   [
+    "tennessee jed",
+    235,
+    214,
+    -21
+   ],
+   [
+    "other one",
+    231,
+    208,
+    -23
+   ],
+   [
+    "mexicali blues",
+    231,
+    219,
+    -12
+   ],
+   [
+    "bertha",
+    229,
+    211,
+    -18
+   ]
+  ],
+  "gdql_top5": [
+   [
+    "me and my uncle",
+    319
+   ],
+   [
+    "sugar magnolia",
+    295
+   ],
+   [
+    "playing in band",
+    285
+   ],
+   [
+    "el paso",
+    253
+   ],
+   [
+    "truckin",
+    251
+   ]
+  ]
+ },
+ "1980s": {
+  "gdql_shows": 749,
+  "consensus_shows_with_setlist": 758,
+  "rows": [
+   [
+    "minglewood blues",
+    231,
+    215,
+    -16
+   ],
+   [
+    "little red rooster",
+    208,
+    199,
+    -9
+   ],
+   [
+    "playing in band",
+    207,
+    199,
+    -8
+   ],
+   [
+    "not fade away",
+    206,
+    202,
+    -4
+   ],
+   [
+    "other one",
+    205,
+    197,
+    -8
+   ],
+   [
+    "sugar magnolia",
+    198,
+    194,
+    -4
+   ],
+   [
+    "estimated prophet",
+    198,
+    195,
+    -3
+   ],
+   [
+    "althea",
+    191,
+    182,
+    -9
+   ],
+   [
+    "i know you rider",
+    189,
+    183,
+    -6
+   ],
+   [
+    "looks like rain",
+    187,
+    176,
+    -11
+   ],
+   [
+    "china cat sunflower",
+    187,
+    181,
+    -6
+   ],
+   [
+    "truckin",
+    184,
+    181,
+    -3
+   ],
+   [
+    "cassidy",
+    183,
+    169,
+    -14
+   ],
+   [
+    "me and my uncle",
+    178,
+    172,
+    -6
+   ],
+   [
+    "throwing stones",
+    176,
+    174,
+    -2
+   ]
+  ],
+  "gdql_top5": [
+   [
+    "minglewood blues",
+    215
+   ],
+   [
+    "not fade away",
+    202
+   ],
+   [
+    "playing in band",
+    199
+   ],
+   [
+    "little red rooster",
+    199
+   ],
+   [
+    "other one",
+    197
+   ]
+  ]
+ },
+ "1990s": {
+  "gdql_shows": 427,
+  "consensus_shows_with_setlist": 442,
+  "rows": [
+   [
+    "playing in band",
+    110,
+    107,
+    -3
+   ],
+   [
+    "i need miracle",
+    100,
+    95,
+    -5
+   ],
+   [
+    "way to go home",
+    94,
+    89,
+    -5
+   ],
+   [
+    "throwing stones",
+    93,
+    92,
+    -1
+   ],
+   [
+    "sugar magnolia",
+    88,
+    84,
+    -4
+   ],
+   [
+    "when i paint my masterpiece",
+    88,
+    85,
+    -3
+   ],
+   [
+    "other one",
+    84,
+    85,
+    1
+   ],
+   [
+    "terrapin station",
+    82,
+    77,
+    -5
+   ],
+   [
+    "queen jane approximately",
+    81,
+    78,
+    -3
+   ],
+   [
+    "uncle johns band",
+    81,
+    80,
+    -1
+   ],
+   [
+    "not fade away",
+    80,
+    79,
+    -1
+   ],
+   [
+    "walkin blues",
+    79,
+    73,
+    -6
+   ],
+   [
+    "wang dang doodle",
+    79,
+    75,
+    -4
+   ],
+   [
+    "corrina",
+    79,
+    76,
+    -3
+   ],
+   [
+    "eyes of world",
+    78,
+    77,
+    -1
+   ]
+  ],
+  "gdql_top5": [
+   [
+    "playing in band",
+    107
+   ],
+   [
+    "i need miracle",
+    95
+   ],
+   [
+    "throwing stones",
+    92
+   ],
+   [
+    "way to go home",
+    89
+   ],
+   [
+    "when i paint my masterpiece",
+    85
+   ]
+  ]
+ }
+}

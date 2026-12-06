@@ -2,11 +2,14 @@
 
 import json, sys, os, collections, itertools
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lineages import LINS, SEGINFO
+
 OUT = sys.argv[1]
 F = json.load(open(os.path.join(OUT, "consensus_primary.json")))
 DEC = {"1960s": (1965, 1969), "1970s": (1970, 1979), "1980s": (1980, 1989), "1990s": (1990, 1995)}
 dec = lambda y: next(k for k, (a, b) in DEC.items() if a <= y <= b)
-L = ["DL", "CMU", "SN", "AO"]
+L = LINS
 rows = []
 for d in DEC:
     S = [r for r in F if dec(r["year"]) == d]
@@ -24,7 +27,7 @@ for d in DEC:
         nb = sum(len(r["by_lin"][b]["songs"]) for r in ne)
         # segue agreement: adjacent song pairs present in both lineages' song sets
         sa = sb = sab = 0
-        if all(x in ("DL", "CMU", "SN", "AO") for x in (a, b)):
+        if all(x in SEGINFO for x in (a, b)):
             for r in ne:
                 A = set(map(tuple, r["by_lin"][a]["adj"]))
                 B = set(map(tuple, r["by_lin"][b]["adj"]))
@@ -67,17 +70,23 @@ for d in DEC:
 json.dump(rows, open(os.path.join(OUT, "record_cv.json"), "w"), indent=1)
 for r in rows:
     print(r)
-# exclusive agreement test (shows covered non-empty by all 4 lineages)
+# exclusive agreement test: shows with >= 4 non-empty lineages (all four in the default run).
+# A pair agrees exclusively if its two song sets are equal and differ from every other present lineage.
 ex = collections.Counter()
+opp = collections.Counter()
 n4 = 0
 for r in F:
-    if len(r["by_lin"]) < 4:
+    present = [x for x in L if x in r["by_lin"]]
+    if len(present) < 4:
         continue
     n4 += 1
-    sets = {l: frozenset(r["by_lin"][l]["songs"]) for l in L}
-    for a, b in itertools.combinations(L, 2):
-        o = [x for x in L if x not in (a, b)]
-        if sets[a] == sets[b] and sets[a] != sets[o[0]] and sets[a] != sets[o[1]]:
+    sets = {l: frozenset(r["by_lin"][l]["songs"]) for l in present}
+    for a, b in itertools.combinations(present, 2):
+        opp[f"{a}-{b}"] += 1
+        if sets[a] == sets[b] and all(sets[a] != sets[o] for o in present if o not in (a, b)):
             ex[f"{a}-{b}"] += 1
-print("shows with all 4 lineages non-empty:", n4, "exclusive pairwise agreements:", dict(ex))
-json.dump(dict(n4=n4, exclusive=ex), open(os.path.join(OUT, "exclusive_agreement.json"), "w"))
+print("shows with >=4 lineages non-empty:", n4, "exclusive pairwise agreements:", dict(ex))
+json.dump(
+    dict(n4=n4, exclusive=ex, opportunities=opp),
+    open(os.path.join(OUT, "exclusive_agreement.json"), "w"),
+)

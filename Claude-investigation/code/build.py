@@ -7,14 +7,13 @@ import json, os, re, sys, collections, difflib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from norm import norm
+from lineages import LINS, SEGINFO, fam
 import canon as C
 
 OUT = sys.argv[1]
 VAR = sys.argv[2] if len(sys.argv) > 2 else "primary"
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json")))
 INC = re.compile(CFG["incomplete_note_regex"], re.I)
-LINS = ["DL", "CMU", "SN", "AO"]
-SEGINFO = {"DL", "CMU", "SN", "AO"}
 
 shows = {l: json.load(open(os.path.join(OUT, f"shows_{l}.json"))) for l in LINS}
 # reference vocabulary from DL raw titles
@@ -108,7 +107,7 @@ def chains(items):
 
 # C2: titles from AO count as songs only if the canonical id occurs in at least one other lineage
 OTHER_VOCAB = set()
-for _l in ("DL", "CMU", "SN"):
+for _l in [x for x in LINS if x != "AO"]:
     for _s in shows[_l]:
         for _st in _s["sets"]:
             for _i in _st:
@@ -294,6 +293,9 @@ for a in aligned:
             cons = tops[0]
             agree = [l for l in ne if l not in tops and tuple(ne[l]["songs"]) in topsets]
             agree += tops[1:]
+            agree = [
+                l for l in agree if fam(l) != fam(cons)
+            ]  # copies of the consensus source do not confirm it
             if (
                 agree
                 and not inc_note

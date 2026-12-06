@@ -3,9 +3,12 @@ Output: out/shows_<LIN>.json : list of {lin, date, venue, city, slot, sets:[[{t:
 Run: python3 -I load.py RAWDIR OUTDIR
 """
 
-import json, os, re, sys, html, yaml, sqlite3, collections, subprocess
+import json, os, re, sys, html, yaml, sqlite3, collections, subprocess, csv
 
 RAW, OUT = sys.argv[1], sys.argv[2]
+DATA = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data"
+)  # pinned copies in the repo
 
 
 def w(lin, shows):
@@ -167,5 +170,85 @@ def load_ao():
     w("AO", shows)
 
 
-for f in (load_dl, load_cmu, load_sn, load_ao):
+# ---- Phase 2 lineages, read from the pinned copies in data/ ----
+def load_sf():
+    """setlist.fm user DB via jzimmerman135/deadrank. eventDate is DD-MM-YYYY; info '>' marks a segue."""
+    d = json.load(open(os.path.join(DATA, "jzimmerman135__deadrank/data/setlist.json")))["setlists"]
+    shows = []
+    for x in d:
+        dd, mm, yy = x["eventDate"].split("-")
+        c = x["venue"].get("city", {})
+        sets = []
+        for st in x["sets"].get("set", []):
+            sets.append(
+                [
+                    {"t": s["name"], "seg": (s.get("info") or "").rstrip().endswith(">")}
+                    for s in st["song"]
+                ]
+            )
+        shows.append(
+            dict(
+                lin="SF",
+                date=f"{yy}-{mm}-{dd}",
+                venue=x["venue"]["name"],
+                city=c.get("name", ""),
+                slot=0,
+                sets=[s for s in sets if s],
+                notes="",
+                key=x["id"],
+            )
+        )
+    w("SF", shows)
+
+
+def load_jb():
+    """JerryBase via luke-galt/grateful-dead-exploratory-analysis (pre-cleaned CSV, one row per song)."""
+    g = collections.OrderedDict()
+    with open(
+        os.path.join(
+            DATA,
+            "luke-galt__grateful-dead-exploratory-analysis/data/jerrybase_setlists_precleaned.csv",
+        ),
+        newline="",
+    ) as f:
+        for r in csv.DictReader(f):
+            g.setdefault((r["date"][:10], r["venue"]), collections.OrderedDict()).setdefault(
+                r["set_label"], []
+            ).append(r)
+    shows = []
+    for (date, venue), sl in g.items():
+        sets = [
+            [
+                {"t": r["song"], "seg": r["is_segue_into_next"] == "True"}
+                for r in sorted(rows, key=lambda r: int(r["position_in_set"]))
+            ]
+            for rows in sl.values()
+        ]
+        shows.append(dict(lin="JB", date=date, venue=venue, city="", slot=0, sets=sets, notes=""))
+    w("JB", shows)
+
+
+def load_da():
+    """deadlyarchive-data (etree / archive.org derived). No segue information."""
+    g = collections.OrderedDict()
+    with open(os.path.join(DATA, "ednunezg__deadlyarchive-data/setlists.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            if not r["show_date"] or not r["order"].strip().isdigit():  # '# ...' commented-out rows
+                continue
+            g.setdefault(r["show_date"], collections.OrderedDict()).setdefault(
+                r["set_name"], []
+            ).append(r)
+    shows = []
+    for date, sl in g.items():
+        sets = [
+            [{"t": r["title"], "seg": False} for r in sorted(rows, key=lambda r: int(r["order"]))]
+            for rows in sl.values()
+        ]
+        shows.append(dict(lin="DA", date=date, venue="", city="", slot=0, sets=sets, notes=""))
+    w("DA", shows)
+
+
+PHASE1 = (load_dl, load_cmu, load_sn, load_ao)
+PHASE2 = (load_sf, load_jb, load_da)
+for f in PHASE1 + PHASE2:
     f()

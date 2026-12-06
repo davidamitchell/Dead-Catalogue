@@ -66,7 +66,25 @@ def llm_ev(r):
     return "; ".join(ev) or "none"
 
 
-def row(r, schemas):
+def gap_text(name, gaps):
+    g = gaps.get(name)
+    if g is None:
+        return "not copied, unprofiled"
+    if not g["n_dates"]:
+        return "dates not recognised, unprofiled"
+    t = f"{g['n_dates']} dates {g['first'][:4]}-{g['last'][:4]}"
+    if g["years_missing"]:
+        t += f"; no dates in {','.join(map(str, g['years_missing']))}"
+    if g["years_sparse"]:
+        t += f"; under 10 dates in {','.join(map(str, g['years_sparse']))}"
+    if g["segue_columns"] or g["arrow_markers"] > 100:
+        t += "; segue info present"
+    else:
+        t += "; no segue info detected"
+    return t
+
+
+def row(r, schemas, gaps):
     sc = schemas.get(r["name"], [])
     loc = (
         re.sub(r"^[\d.]+MB\s+", "", sc[0].split("|")[0].strip())
@@ -84,6 +102,7 @@ def row(r, schemas):
 def main():
     repos, short, schemas = load()
     man = json.load(open(ROOT / "data/MANIFEST.json"))
+    gaps = json.load(open(ROOT / "discovery/gaps.json"))
     out = [
         "# Grateful Dead data repositories: index",
         "",
@@ -100,7 +119,7 @@ def main():
         "| repo | primary data file | format | commits | first | last | LLM/agent | sources |",
         "|---|---|---|---|---|---|---|---|",
     ]
-    out += [row(repos[n], schemas) for n in short if n in repos]
+    out += [row(repos[n], schemas, gaps) for n in short if n in repos]
     out += ["", "## Per-repo detail (shortlist)", ""]
     for n in short:
         r = repos.get(n)
@@ -111,6 +130,7 @@ def main():
             f"- {r['desc'] or 'no description'} ({r['stars']} stars, {r['lang']}, created {r['created']})",
             f"- authors: {r['n_authors']}; copies: {', '.join(r['shares_blobs_with'][:3]) or 'none detected'}",
         ]
+        out.append(f"- coverage: {gap_text(n, gaps)}")
         if n in NOTES:
             out.append(f"- note: {NOTES[n]}")
         m = man.get(n)
@@ -131,7 +151,7 @@ def main():
         "| repo | primary data file | format | commits | first | last | LLM/agent | sources |",
         "|---|---|---|---|---|---|---|---|",
     ]
-    out += [row(r, schemas) for r in rest]
+    out += [row(r, schemas, gaps) for r in rest]
     (ROOT / "reports/REPO_INDEX.md").write_text("\n".join(out) + "\n")
     print(len(short), len(rest))
 

@@ -23,7 +23,10 @@
   "AO": "B",
   "DL": "C",
   "CMU": "C",
-  "SN": "C"
+  "SN": "C",
+  "SF": "C",
+  "JB": "C",
+  "DA": "C"
  },
  "complete_rule": "consensus setlist = setlist of highest-tier lineage present (AO>others); if >1 lineage at that top tier and their canonical song sets differ -> PARTIAL; COMPLETE iff consensus song set non-empty AND equals the canonical song set of >=1 other independent lineage AND no incompleteness keyword in any lineage notes AND no placeholder ('N songs') AND date not multi-show-ambiguous. Lineage covering a show with empty setlist does not count as agreement.",
  "complete_rule_strict_sensitivity": "all lineages with non-empty setlist (>=2) agree exactly",

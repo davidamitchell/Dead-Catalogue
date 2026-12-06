@@ -7,6 +7,7 @@ import json, os, sys, collections, time, math, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from stats import most_played, pair_test, bh, wilson
+from lineages import LINS
 from scipy.stats import kendalltau
 
 OUT, MODE = sys.argv[1], sys.argv[2]
@@ -129,7 +130,7 @@ def lineage_segue_share(shows, pairs_needed):
     """per lineage share of co-occurrences that are segue-linked (full chain) -> pair -> max share over lineages."""
     best = collections.defaultdict(float)
     detail = collections.defaultdict(dict)
-    for lin in ("DL", "CMU", "SN", "AO"):
+    for lin in LINS:
         co = collections.Counter()
         sg = collections.Counter()
         for r in shows:
@@ -319,7 +320,7 @@ if MODE == "primary":
 
 def lineage_segue_share_def(shows, pairs, segdef):
     best = collections.defaultdict(float)
-    for lin in ("DL", "CMU", "SN", "AO"):
+    for lin in LINS:
         co = collections.Counter()
         sg = collections.Counter()
         for r in shows:
@@ -462,7 +463,7 @@ if MODE in ("sens", "valid"):
                     tau50=1.0,
                 )
         else:
-            for lin in ("DL", "CMU", "SN", "AO"):
+            for lin in LINS:
                 t0 = time.time()
                 S = [r for r in F if decade_of(r["year"]) == dec and lin in r["by_lin"]]
                 if len(S) < 30:
