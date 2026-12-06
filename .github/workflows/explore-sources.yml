@@ -26,8 +26,14 @@ jobs:
       - run: python scripts/explore_sources.py
         env:
           PYTHONPATH: .
+      # W-0039: revalidation and discovery probes
+      - run: python scripts/explore_revalidation.py
+        env:
+          PYTHONPATH: .
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: explore-sources
-          path: build/explore
+          path: |
+            build/explore
+            build/revalidation
