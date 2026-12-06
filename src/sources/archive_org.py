@@ -5,14 +5,15 @@ is user supplied, so every value is stored as a fact with its source reference
 and none is treated as authoritative. "Circulating" means every item in the
 GratefulDead search result for the date (all sit in the etree collection).
 
-The Internet Archive gives a date but no show number. Until show matching
-(W-0031) exists, `show_number` is passed in by the caller, so a two-show date
-must not be loaded through this adapter yet.
+The Internet Archive gives a date but no show number, so the caller supplies an
+`assign` function (src/matching.py, W-0031) that returns the show numbers a
+recording belongs to. An empty answer makes the recording unattached.
 """
 
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from typing import Any
 from urllib.parse import quote
 
@@ -52,46 +53,70 @@ def _as_text(value: Any) -> str:
     return str(value).strip()
 
 
-def parse_metadata(body: str, show_date: str, show_number: int) -> dict[str, list[dict[str, Any]]]:
-    """Turn one item's metadata into a recording row and facts."""
+def parse_metadata(
+    body: str, show_date: str, show_numbers: list[int]
+) -> dict[str, list[dict[str, Any]]]:
+    """Turn one item's metadata into recording rows (one per show) and recording facts.
+
+    The values describe the recording, not the show, so they go in `recording_facts`
+    once per item however many shows the recording covers.
+    """
     meta = json.loads(body)["metadata"]
     identifier = meta["identifier"]
     ref = f"{METADATA_URL}{identifier}"
-    key = {"show_date": show_date, "show_number": show_number}
-    facts = []
+    facts: list[dict[str, Any]] = []
     for src_key, field in FIELDS.items():
         value = _as_text(meta[src_key]) if src_key in meta else ""
         if value:
-            facts.append(
-                {**key, "field": field, "value": value, "source_id": SOURCE_ID, "source_ref": ref}
-            )
-    collections = meta.get("collection", [])
-    if "stream_only" in collections:
-        facts.append(
-            {
-                **key,
-                "field": "stream_only",
-                "value": "yes",
-                "source_id": SOURCE_ID,
-                "source_ref": ref,
-            }
-        )
-    recording = {**key, "source_id": SOURCE_ID, "recording_id": identifier, "source_ref": ref}
-    return {"facts": facts, "recordings": [recording]}
+            facts.append(_fact(identifier, field, value, ref))
+    if "stream_only" in meta.get("collection", []):
+        facts.append(_fact(identifier, "stream_only", "yes", ref))
+    recordings = [
+        {
+            "show_date": show_date,
+            "show_number": n,
+            "source_id": SOURCE_ID,
+            "recording_id": identifier,
+            "source_ref": ref,
+        }
+        for n in show_numbers
+    ]
+    return {"recording_facts": facts, "recordings": recordings}
 
 
-def collect(fetcher: Fetcher, show_date: str, show_number: int = 1) -> dict[str, Any]:
+def _fact(identifier: str, field: str, value: str, ref: str) -> dict[str, Any]:
+    return {
+        "source_id": SOURCE_ID,
+        "recording_id": identifier,
+        "field": field,
+        "value": value,
+        "source_ref": ref,
+    }
+
+
+def collect(fetcher: Fetcher, show_date: str, assign: Callable[[str], list[int]]) -> dict[str, Any]:
     """Fetch and parse every archive.org recording of one date into a dataset."""
     identifiers = parse_search(fetcher.get(search_url(show_date)).text)
     data: dict[str, Any] = {
         "sources": [{"source_id": SOURCE_ID, "name": SOURCE_NAME}],
-        "facts": [],
+        "recording_facts": [],
         "recordings": [],
+        "unattached": [],
     }
     for identifier in identifiers:
-        part = parse_metadata(
-            fetcher.get(f"{METADATA_URL}{identifier}").text, show_date, show_number
-        )
-        data["facts"].extend(part["facts"])
+        numbers = assign(identifier)
+        ref = f"{METADATA_URL}{identifier}"
+        if not numbers:
+            data["unattached"].append(
+                {
+                    "source_id": SOURCE_ID,
+                    "source_ref": ref,
+                    "show_date": show_date,
+                    "reason": "no event could be decided",
+                }
+            )
+            continue
+        part = parse_metadata(fetcher.get(ref).text, show_date, numbers)
+        data["recording_facts"].extend(part["recording_facts"])
         data["recordings"].extend(part["recordings"])
     return data

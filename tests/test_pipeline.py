@@ -1,0 +1,150 @@
+"""End to end on saved responses: fetch, parse, match, load, export, query (W-0013 slice)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import httpx
+import pytest
+
+from src.db import connect, load_dataset
+from src.export import export_all
+from src.fetch import Fetcher
+from src.pipeline import build_dataset
+
+FIX = Path(__file__).parent / "fixtures"
+EVENTS = ["19700214-01", "19700214-02", "19770508-01"]
+
+
+def _fetcher(tmp_path: Path) -> Fetcher:
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = request.url
+        if url.path == "/robots.txt":
+            return httpx.Response(404)
+        if url.host == "jerrybase.com":
+            name = url.path.rsplit("/", 1)[-1]
+            return httpx.Response(
+                200, content=(FIX / "jerrybase" / f"event_{name}.html").read_bytes()
+            )
+        if url.path == "/advancedsearch.php":
+            q = url.params["q"]
+            file = "search_1970-02-14.json" if "1970-02-14" in q else "search.json"
+            return httpx.Response(200, content=(FIX / "archive_org" / file).read_bytes())
+        name = url.path.rsplit("/", 1)[-1]
+        saved = FIX / "archive_org" / "metadata" / f"{name}.json"
+        if saved.exists():
+            return httpx.Response(200, content=saved.read_bytes())
+        # 1970 items were never saved in full; give them the minimum metadata
+        body = {"metadata": {"identifier": name, "collection": ["etree"]}}
+        return httpx.Response(200, content=json.dumps(body).encode())
+
+    client = httpx.Client(
+        transport=httpx.MockTransport(handler),
+        headers={"user-agent": "dead-catalogue-test (+https://example.test/contact)"},
+    )
+    return Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
+
+
+@pytest.fixture
+def loaded(tmp_path: Path):
+    data = build_dataset(_fetcher(tmp_path), EVENTS)
+    conn = connect(tmp_path / "c.db")
+    load_dataset(conn, data)
+    return conn, data
+
+
+def test_three_events_two_on_one_date(loaded):
+    conn, _ = loaded
+    rows = conn.execute("SELECT show_date, show_number FROM events ORDER BY 1, 2").fetchall()
+    assert rows == [("1970-02-14", 1), ("1970-02-14", 2), ("1977-05-08", 1)]
+
+
+def test_every_1977_recording_attaches_to_the_one_event(loaded):
+    conn, _ = loaded
+    n = conn.execute(
+        "SELECT COUNT(DISTINCT recording_id) FROM recordings "
+        "WHERE source_id = 'archive_org' AND show_date = '1977-05-08' AND show_number = 1"
+    ).fetchone()[0]
+    assert n == 23
+
+
+def test_recording_spanning_both_1970_shows_attaches_to_both(loaded):
+    conn, _ = loaded
+    rows = conn.execute(
+        "SELECT show_number FROM recordings WHERE source_id = 'archive_org' "
+        "AND recording_id LIKE 'gd70-02-14.early-late%' ORDER BY 1"
+    ).fetchall()
+    assert rows == [(1,), (2,)]
+
+
+def test_label_in_identifier_decides_when_jerrybase_has_no_link(loaded):
+    conn, _ = loaded
+    row = conn.execute(
+        "SELECT value FROM facts WHERE field = 'recording_attachment' "
+        "AND value LIKE '%clugston.flac1644: %'"
+    ).fetchall()
+    assert row and all("label late in identifier" in r[0] for r in row)
+
+
+def test_setlist_has_segues_and_source_song_ids(loaded):
+    conn, _ = loaded
+    got = conn.execute(
+        "SELECT song_raw, segue, source_song_ref FROM performances "
+        "WHERE show_date = '1970-02-14' AND show_number = 1 ORDER BY position"
+    ).fetchall()
+    assert [g[0] for g in got] == [
+        "Cold Rain And Snow",
+        "Dark Star",
+        "Saint Stephen",
+        "The Eleven",
+        "Turn On Your Lovelight",
+    ]
+    assert [g[1] for g in got] == [0, 1, 1, 1, 0]
+    assert got[1][2] == "/songs/1052"
+
+
+def test_most_played_song_query_runs_on_loaded_data(loaded):
+    conn, _ = loaded
+    top = conn.execute(
+        "SELECT source_song_ref, COUNT(*) c FROM performances "
+        "GROUP BY source_song_ref ORDER BY c DESC, source_song_ref LIMIT 1"
+    ).fetchone()
+    assert top[1] >= 2  # Saint Stephen is played twice at Cornell and once in 1970
+
+
+def test_personnel_are_whole_lines_and_do_not_create_conflicts(loaded):
+    conn, _ = loaded
+    lines = {
+        r[0]
+        for r in conn.execute(
+            "SELECT value FROM facts WHERE field = 'personnel' AND show_date = '1977-05-08'"
+        )
+    }
+    assert "Jerry Garcia - electric guitar (lead), vocals" in lines
+    assert conn.execute("SELECT COUNT(*) FROM conflicts").fetchone()[0] == 0
+
+
+def test_recording_details_belong_to_the_recording_not_the_event(loaded):
+    conn, _ = loaded
+    # the venue is spelled several ways across recordings; none of that is an event conflict
+    venues = conn.execute(
+        "SELECT COUNT(DISTINCT value) FROM recording_facts WHERE field = 'venue'"
+    ).fetchone()[0]
+    assert venues > 1
+    assert conn.execute("SELECT COUNT(*) FROM facts WHERE field = 'taper'").fetchone()[0] == 0
+
+
+def test_second_load_and_second_build_give_identical_exports(tmp_path, loaded):
+    conn, data = loaded
+    one = {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in export_all(conn, tmp_path / "a")
+    }
+    load_dataset(conn, data)
+    two = {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in export_all(conn, tmp_path / "b")
+    }
+    assert one == two
+    again = build_dataset(_fetcher(tmp_path / "second"), EVENTS)
+    assert again == data

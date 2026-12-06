@@ -33,19 +33,21 @@ def _fetcher(tmp_path: Path) -> Fetcher:
 
 
 def test_all_recordings_attach_to_one_event(tmp_path: Path) -> None:
-    data = collect(_fetcher(tmp_path), "1977-05-08")
+    data = collect(_fetcher(tmp_path), "1977-05-08", lambda _i: [1])
     assert len(data["recordings"]) == 23
     assert {(r["show_date"], r["show_number"]) for r in data["recordings"]} == {("1977-05-08", 1)}
-    assert {r["source_id"] for r in data["recordings"] + data["facts"]} == {"archive_org"}
-    assert all(r["source_ref"].startswith("https://archive.org/metadata/") for r in data["facts"])
+    assert {r["source_id"] for r in data["recordings"] + data["recording_facts"]} == {"archive_org"}
+    assert all(
+        r["source_ref"].startswith("https://archive.org/metadata/") for r in data["recording_facts"]
+    )
     # the venue is spelled several ways; each spelling is kept, none dropped
-    venues = {f["value"] for f in data["facts"] if f["field"] == "venue"}
+    venues = {f["value"] for f in data["recording_facts"] if f["field"] == "venue"}
     assert len(venues) > 1
-    assert sum(1 for f in data["facts"] if f["field"] == "stream_only") == 15
+    assert sum(1 for f in data["recording_facts"] if f["field"] == "stream_only") == 15
 
 
 def test_second_run_gives_same_rows_and_exports(tmp_path: Path) -> None:
-    data = collect(_fetcher(tmp_path), "1977-05-08")
+    data = collect(_fetcher(tmp_path), "1977-05-08", lambda _i: [1])
     conn = connect(tmp_path / "c.db")
     first = load_dataset(conn, data)
     one = {

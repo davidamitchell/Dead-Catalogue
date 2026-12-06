@@ -1,0 +1,35 @@
+name: populate
+
+# W-0013 slice: build and load the database from live sources, then re-load to prove idempotency.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/populate.py
+      - src/pipeline.py
+      - src/fetch.py
+      - src/sources/**
+      - src/matching.py
+      - .github/workflows/populate.yml
+
+permissions:
+  contents: read
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install .
+      - run: python scripts/populate.py
+        env:
+          PYTHONPATH: .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: populate
+          path: build/populate

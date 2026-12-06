@@ -54,6 +54,15 @@ CREATE TABLE IF NOT EXISTS recordings (
     FOREIGN KEY (show_date, show_number) REFERENCES events (show_date, show_number)
 );
 
+CREATE TABLE IF NOT EXISTS recording_facts (
+    source_id TEXT NOT NULL REFERENCES sources (source_id),
+    recording_id TEXT NOT NULL,
+    field TEXT NOT NULL,
+    value TEXT NOT NULL,
+    source_ref TEXT NOT NULL,
+    PRIMARY KEY (source_id, recording_id, field, value, source_ref)
+);
+
 CREATE TABLE IF NOT EXISTS conflicts (
     show_date TEXT NOT NULL,
     show_number INTEGER NOT NULL,
@@ -100,6 +109,7 @@ CREATE TABLE IF NOT EXISTS performances (
     set_label TEXT NOT NULL,
     song_raw TEXT NOT NULL,
     song_id TEXT REFERENCES songs (song_id),
+    source_song_ref TEXT NOT NULL,
     segue INTEGER NOT NULL CHECK (segue IN (0, 1)),
     PRIMARY KEY (show_date, show_number, source_id, source_ref, content_hash, position),
     FOREIGN KEY (show_date, show_number, source_id, source_ref, content_hash)
@@ -127,12 +137,18 @@ CREATE TABLE IF NOT EXISTS unattached (
 SCHEMA_VERSION = 2
 DEFAULT_ACT = "grateful_dead"
 
+# Event fields that have one true value, so two values are a conflict. Other
+# fields (personnel, tags) are sets and never conflict. This list moves to the
+# YAML configuration with the precedence rules (W-0021).
+SINGLE_VALUED_FIELDS = ("venue", "city", "location", "show_label")
+
 TABLES = (
     "sources",
     "acts",
     "events",
     "facts",
     "recordings",
+    "recording_facts",
     "conflicts",
     "songs",
     "song_aliases",
@@ -154,6 +170,7 @@ class LoadResult:
     facts: int
     recordings: int
     conflicts: int
+    recording_facts: int = 0
     acts: int = 0
     songs: int = 0
     song_aliases: int = 0
@@ -204,8 +221,17 @@ def _check_setlist(setlist: dict[str, Any]) -> list[dict[str, Any]]:
         segue = song.get("segue", False)
         if not isinstance(segue, bool):
             raise DatasetError(f"setlist song has an invalid segue: {song!r}")
+        ref = song.get("source_song_ref", "")
+        if not isinstance(ref, str):
+            raise DatasetError(f"setlist song has an invalid source_song_ref: {song!r}")
         clean.append(
-            {"set": song["set"], "position": position, "song": song["song"], "segue": segue}
+            {
+                "set": song["set"],
+                "position": position,
+                "song": song["song"],
+                "segue": segue,
+                "source_song_ref": ref,
+            }
         )
     if len({c["position"] for c in clean}) != len(clean):
         raise DatasetError(f"setlist repeats a position: {setlist!r}")
@@ -264,6 +290,12 @@ def load_dataset(conn: sqlite3.Connection, data: dict[str, Any]) -> LoadResult:
         for key in ("source_id", "recording_id", "source_ref"):
             _text(r, key, "recording")
     acts_by_event: dict[tuple[str, int], str] = {}
+    for rf in data.get("recording_facts", []):
+        _require(
+            rf, ("source_id", "recording_id", "field", "value", "source_ref"), "recording fact"
+        )
+        for key in ("source_id", "recording_id", "field", "value", "source_ref"):
+            _text(rf, key, "recording fact")
     for e in data.get("events", []):
         _require(e, ("show_date", "show_number"), "event")
         ekey = _event_key(e, "event")
@@ -327,6 +359,13 @@ def load_dataset(conn: sqlite3.Connection, data: dict[str, Any]) -> LoadResult:
                     r["source_ref"],
                 )
                 for r in recordings
+            ],
+        )
+        conn.executemany(
+            "INSERT OR IGNORE INTO recording_facts VALUES (?, ?, ?, ?, ?)",
+            [
+                (r["source_id"], r["recording_id"], r["field"], r["value"], r["source_ref"])
+                for r in data.get("recording_facts", [])
             ],
         )
         _load_setlists(conn, checked)
@@ -400,16 +439,21 @@ def _load_setlists(
         conn.executemany(
             "INSERT OR IGNORE INTO performances "
             "(show_date, show_number, source_id, source_ref, content_hash, position,"
-            " set_label, song_raw, song_id, segue) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)",
-            [(*key, c["position"], c["set"], c["song"], int(c["segue"])) for c in songs],
+            " set_label, song_raw, song_id, source_song_ref, segue)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)",
+            [
+                (*key, c["position"], c["set"], c["song"], c["source_song_ref"], int(c["segue"]))
+                for c in songs
+            ],
         )
 
 
 def rebuild_conflicts(conn: sqlite3.Connection) -> None:
-    """Derive conflicts from facts: two distinct values for one event and field."""
+    """Derive conflicts: two distinct values for one event and a single-valued field."""
     conn.execute("DELETE FROM conflicts")
+    marks = ", ".join("?" for _ in SINGLE_VALUED_FIELDS)
     conn.execute(
-        """
+        f"""
         INSERT INTO conflicts
         SELECT DISTINCT a.show_date, a.show_number, a.field,
                a.value, a.source_id, b.value, b.source_id
@@ -420,7 +464,9 @@ def rebuild_conflicts(conn: sqlite3.Connection) -> None:
          AND a.field = b.field
          AND a.value <> b.value
          AND (a.value, a.source_id) < (b.value, b.source_id)
-        """
+        WHERE a.field IN ({marks})
+        """,
+        SINGLE_VALUED_FIELDS,
     )
 
 
