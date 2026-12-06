@@ -36,3 +36,5 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 - CMU's "->" segue markers exist only in its 1990s files. Do not treat CMU as segue-bearing before 1990.
 - archive.org tracklists include non-Grateful Dead sets and tape-flip markers inside titles ("Dru//ms"). The agtilden seed escapes "/" as "\/". The GDeadSetLists set strings use backslash line continuations that split titles mid-word.
 - gdshowsdb shows marked "15 songs" and similar are placeholders for unknown setlists, not songs.
+- Public GitHub repos are readable by `git clone` through the proxy even when the per-repo API is blocked. Full bare clones beat blobless clones when you need `ls-tree -l` on many repos.
+- The Co-Authored-By bot signal includes dependabot; check the author name before calling a repo agent-written.

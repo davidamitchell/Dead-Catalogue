@@ -58,3 +58,9 @@ One-off analysis in `Claude-investigation/`, kept apart from the Phase 1 pipelin
 - Four partly independent lineages: Deadlists (gdshowsdb), CMU (gdScraper), a setlists.net-style user DB (GDeadSetLists), and archive.org tracklists (grateful-dead-db).
 - Three other repos turned out to be copies or derivatives of these and were not counted as lineages: gdql (Relisten), cdhaskett (CMU copy) and the "Deadbase XI" OCR (Deadlists format).
 - Not done: Tier A (official release) sources, tour-level strata, and a pinned hash seed for the Monte Carlo nulls.
+
+## 2026-12-06 Repo discovery and dataset pull (Claude-investigation)
+- Searched GitHub (repo and code search). 418 strict-relevance repos cloned and enriched (commits, authors, agent signals, data files, shared blobs). 135 code-search-only repos kept but not cloned; 704 dropped as noise.
+- 35 repos, 125 files, 205 MB copied into `Claude-investigation/data/` at pinned commits with sha256 manifest (`code/pull_datasets.py`).
+- Index in `reports/REPO_INDEX.md` (`code/build_repo_index.py`), ideas in `reports/IDEAS.md`. Inputs in `discovery/`.
+- Not copied: 15 giant repos and ds17f/dead-metadata. LLM-authorship labels are heuristic.
