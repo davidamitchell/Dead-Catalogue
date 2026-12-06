@@ -124,3 +124,9 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - A sub-agent reviewed the backlog, learnings and schema. Fixed: stack order against dependencies, W-0035 note under the wrong item, W-0036 scoped down to a practical refactor, dependency of W-0021 narrowed to the sources in use, close-out gates named. Added W-0038 and the slice 2b paragraph; archive-only dates noted for W-0028.
 - Built W-0038: `import_all`, `populate` restores `data/` before loading. Live June 1977 run added 4 public shows to the 19 from May; both months are in `data/` and the rerun was identical.
 - Open from the review: song identity is empty (W-0032), setlist completeness and current-version state for the queries (W-0021, W-0022), segue exclusion rule needs one definition (W-0027).
+
+## 2026-12-06 — deadlists second source, per-decade queries, restart idempotency (W-0037)
+
+- Built the deadlists adapter and loaded it live for May 1977 (19 setlists, 5 venue conflicts).
+- Added `src/queries.py` (per-decade most/least played, affinity, anti-affinity) as an end-to-end smoke inside `populate`; correctness is deliberately not evaluated yet.
+- `populate` now proves three things per run: a reload changes nothing, a fresh database rebuilt only from the written files then reloaded gives identical files, and the query results repeat.

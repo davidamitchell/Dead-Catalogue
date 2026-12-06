@@ -10,6 +10,8 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
+- deadlists adapter (`src/sources/deadlists.py`): second setlist source and venue facts (W-0037).
+- `src/queries.py`: per-decade most and least played songs, affinity and anti-affinity (smoke, W-0027); `populate` writes `queries.json` and also proves a restart from the written files.
 - `data/`: committed CSV and JSON of the loaded catalogue (May 1977 first). `src/export.py` `import_all` restores these files into an empty database, and `scripts/populate.py` restores them before loading a new month (W-0038, ADR-0011).
 - `config/acts.yaml` with PyYAML (ADR-0014); `build_month` and a month input on the `populate` workflow.
 

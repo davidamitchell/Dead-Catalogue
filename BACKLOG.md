@@ -956,7 +956,7 @@ Added at the user's request. Pick it up at a natural seam: after slice 3 (a seco
 
 ## W-0037
 
-status: needing_refinement
+status: done
 created: 2026-12-06
 updated: 2026-12-06
 
@@ -994,4 +994,8 @@ ADR-0011 makes the committed files the stored state. `scripts/populate.py` curre
 - W-0031's untested late-found second show case gets a test here or a follow-up item is added.
 
 - Done 2026-12-06. `import_all` in `src/export.py`; `scripts/populate.py` restores `data/` first. Tests in `tests/test_data_files.py` and `tests/test_pipeline.py`: export, import, export is byte-identical; the committed `data/` round trips unchanged; reloading a dataset on restored files changes nothing. Live run 47596067388 (June 1977) restored 1854 rows, added 4 public shows (the other June rows are Private and skipped), 23 events in all, and the rerun was identical. The venue comparison (W-0007) and the late-found second show test remain open.
+
+- Done 2026-12-06. `src/sources/deadlists.py` (year list, setlist parse, venue and location facts), wired into `build_month`. A date attaches only when it has one event and one deadlists show; otherwise it is skipped with a reason. A page whose song count differs from its stated total is not loaded. Live run 47598340386: 19 May shows each got a deadlists setlist (42 setlist versions with June), 5 venue conflicts recorded, none skipped. Precedence between the two setlists is still W-0021; queries use a fixed source order until then.
+
+- 2026-12-06 smoke slice: `src/queries.py` (`per_decade`: most and least played, affinity as pair lift, anti-affinity as lowest lift, segue pairs left out, one setlist per event) runs inside `populate` and writes `queries.json`. Songs are normalised names until W-0032; source order is fixed until W-0021. The numbers have not been judged, only that the pipeline runs end to end and repeats. W-0027 stays open for the real definitions, thresholds and checks.
 

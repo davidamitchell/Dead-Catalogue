@@ -111,3 +111,9 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - ISO 25010 wording is now confirmed by the user's request (A4 in `PROGRESS.md`); W-0030 still verifies the characteristic names.
 - A review by a second agent again found ordering contradictions in the backlog stack (a slice listed before its own dependency). Check item dependencies against the stack order after every rewrite.
 - The committed folder is `data/`, not `exports/`: the user's naming. Code still uses "export" for the action.
+
+## 2026-12-06: the restart pass found a real bug
+
+- Rebuilding the database from exported files failed on deadlists rows because an empty `source_song_ref` is exported as an empty cell, and import turned it into NULL. Export cannot tell empty text from NULL, so import now keeps empty text in NOT NULL columns. The offline tests passed without a deadlists-shaped row; only the live restart pass showed it. Keep running restart-from-files in every live run.
+- deadlists marks a segue with a trailing `>` in the song cell, and its set names are words (One, Two); they are mapped to `Set 1`, `Set 2` to match jerrybase.
+- deadlists has no show number, so it attaches only to dates with exactly one event.
