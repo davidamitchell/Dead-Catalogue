@@ -83,6 +83,8 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Slice 3: a second setlist source and precedence** (W-0037, with W-0021). deadlists joins jerrybase. W-0021 depends only on the sources in use, not on W-0008 and W-0009. New difficulty: competing setlist versions, per-field precedence in YAML config, setlist conflicts, completeness and current-version state (needed by W-0027).
 
+**Loaded so far:** all of 1977 (60 events, run 47600744567), one run, within the timeout. Next widening is by year, after W-0033.
+
 **Slice 4: song identity and the first real queries** (W-0032, W-0027). Aliases resolved (performances now have blank `song_id`), most and least played, affinity and anti-affinity per decade on loaded data.
 
 **Slice 5: change over time** (W-0022, W-0023, W-0033, W-0024). Gap-fill and change handling on a second run with altered input (including a late-found second show attaching recordings), run log, resumable batches, then the weekly schedule and the `data/weekly` PR (ADR-0011). Idempotency applies to the catalogue tables; the run log is kept apart from that comparison.

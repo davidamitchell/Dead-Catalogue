@@ -130,3 +130,10 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Built the deadlists adapter and loaded it live for May 1977 (19 setlists, 5 venue conflicts).
 - Added `src/queries.py` (per-decade most/least played, affinity, anti-affinity) as an end-to-end smoke inside `populate`; correctness is deliberately not evaluated yet.
 - `populate` now proves three things per run: a reload changes nothing, a fresh database rebuilt only from the written files then reloaded gives identical files, and the query results repeat.
+
+## 2026-12-06 — widened to all of 1977
+
+- `populate` now takes a year and several months (or `all`), shares one fetcher, and writes the data after each month.
+- Live run 47600744567 for 1977, all months: 60 events, 830 recordings, 120 setlist versions, 2478 performances, 37 conflicts (33 venue, 4 location), 0 unattached. Rerun, restart-from-files and query results identical. Committed `data/`.
+- Skipped by jerrybase category: Private and Canceled dates. Months 7 and 8 have no shows.
+- The run finished well inside the timeout, so a full year is practical at this request volume; a multi-year load is not yet measured (W-0028, W-0033).

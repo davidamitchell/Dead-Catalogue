@@ -124,3 +124,9 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - A hand-computed expected value in a test was wrong twice (lift, and a fixture reusing an event key). A wrong oracle is caught only by being red first; derive it on paper from the fixture before running.
 - Review findings logged as work, not fixed now: current-version state for a source that republishes a setlist (W-0022; queries pick the highest content hash meanwhile), a plug-in list of enrichment sources and a persistence seam (W-0036), and `_merge` being quadratic (W-0026).
 - Skipped records from a source must be stored (`unattached`), not only printed, or the gap is invisible in the data.
+
+## 2026-12-06 — a full year loads in one run
+
+- All of 1977 (60 events, about 830 recordings) loaded in a single workflow run, well under the 330-minute limit. The per-month export means a timeout would still keep finished months. A decade is roughly ten times that, so W-0033 (resumable batches) matters before 1965-1995.
+- Venue spelling is the dominant conflict (33 of 37), as expected; normalising or ranking venue names (W-0007, W-0021) will cut that noise.
+- Private and Canceled jerrybase dates are skipped on purpose; they are listed in the run log, not stored.

@@ -1,6 +1,38 @@
 show_date,show_number,field,value_a,source_a,value_b,source_b
+1977-02-27,1,location,"Goleta, CA",jerrybase,"Santa Barbara, CA",deadlists
+1977-02-27,1,venue,Robertson Gym - University Of California,deadlists,"Robertson Gym, UC Santa Barbara",jerrybase
+1977-03-18,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-03-19,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-03-20,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-04-22,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
 1977-05-05,1,venue,New Haven Coliseum,deadlists,New Haven Coliseum Veterans Memorial Coliseum,jerrybase
 1977-05-08,1,venue,Barton Hall - Cornell University,deadlists,"Barton Hall, Cornell University",jerrybase
 1977-05-09,1,venue,Buffalo Memorial Auditorium,jerrybase,War Memorial,deadlists
 1977-05-17,1,venue,Coliseum - University of Alabama,deadlists,"University of Alabama, Memorial Coliseum",jerrybase
 1977-05-21,1,venue,Lakeland Civic Center,deadlists,Lakeland Civic Center Arena,jerrybase
+1977-06-04,1,venue,Great Western Forum,jerrybase,The Forum,deadlists
+1977-06-07,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-06-08,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-06-09,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-09-28,1,venue,Paramount Northwest Theatre,jerrybase,Paramount Theatre,deadlists
+1977-09-29,1,venue,Paramount Northwest Theatre,jerrybase,Paramount Theatre,deadlists
+1977-10-06,1,venue,Activity Center - Arizona State University,deadlists,"Activity Center, Arizona State University",jerrybase
+1977-10-07,1,venue,University Arena (aka The Pit') - University Of New Mexico,deadlists,"University Arena, University of New Mexico",jerrybase
+1977-10-09,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,jerrybase
+1977-10-11,1,venue,Lloyd Noble Center - University of Oklahoma,deadlists,"Lloyd Noble Center, University of Oklahoma",jerrybase
+1977-10-14,1,venue,Hofheinz Pavilion,jerrybase,Hofheinz Pavilion - University of Houston,deadlists
+1977-10-15,1,venue,Moody Coliseum - Southern Methodist University,deadlists,"Moody Coliseum, Southern Methodist University (SMU)",jerrybase
+1977-10-16,1,venue,Assembly Center - Louisiana State University,deadlists,"Assembly Center, Louisiana State University",jerrybase
+1977-10-28,1,location,"Kansas City, KS",jerrybase,"Kansas City, MO",deadlists
+1977-10-28,1,venue,Soldier's And Sailors Memorial Hall,deadlists,Soldiers & Sailors Memorial Hall,jerrybase
+1977-10-29,4,location,"DeKalb, IL",deadlists,"Dekalb, IL",jerrybase
+1977-10-29,4,venue,Evans Field House - Northern Illinois University,deadlists,"Evans Field House, Northern Illinois University",jerrybase
+1977-10-30,4,venue,Assembly Hall - Indiana University,deadlists,"Assembly Hall, Indiana University",jerrybase
+1977-11-02,4,location,Toronto,jerrybase,"Toronto, ON, Canada",deadlists
+1977-11-02,4,venue,Field House - Seneca College,deadlists,"Field House, Seneca College",jerrybase
+1977-11-04,5,venue,Cotterell Gym - Colgate University,deadlists,"Cotterell Gym, Colgate University",jerrybase
+1977-11-05,1,venue,Community War Memorial Auditorium,deadlists,Rochester Community War Memorial,jerrybase
+1977-12-27,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-12-29,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-12-30,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-12-31,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
