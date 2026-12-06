@@ -28,3 +28,11 @@ A living document of patterns, root causes, and discoveries a future agent shoul
 - Deriving conflicts from the facts table after each load is simpler and order-independent compared with writing them during load.
 - A `workflow_dispatch` workflow cannot be run until its file is on the default branch, so manual-run gates can only close after merge.
 - The cloud environment used for this work has no outbound network, so source spikes that need live requests cannot run there.
+
+## 2026-12-06 — GitHub data source audit
+
+- Most public Dead datasets descend from a few roots (deadlists.com, jerrybase, setlist.fm, CMU archive, GratefulStats). Agreement between copies is not independent evidence.
+- A consensus spine (shows present in at least 4 of 9 datasets) is a usable proxy for truth; 1975 correctly shows only 4 shows.
+- Several repos document columns that are empty (maximinus BPM, gdql rating). Check non-null rates before trusting a schema.
+- `matthewepler/deadlists` carries personal e-mail addresses; never ingest the caretaker field.
+- `gh search` hits rate limits quickly; space queries out.

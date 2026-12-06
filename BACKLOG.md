@@ -329,3 +329,23 @@ Stage 4 of the build order. Depends on W-0011. Not yet broken down.
 Gate: a full May 1977 run through GitHub Actions with run log and exports, repeatable.
 
 ### Notes
+
+---
+
+## W-0014
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+`github-datasources/` holds an audit of public GitHub repos with Grateful Dead and related-band setlist data: a CSV index, a readable index with completeness and authorship findings, and an analysis-ideas document.
+
+### Context
+
+Requested outside the build order. Documentation only; nothing is ingested. Discovery was rate-limited, so the index is broad, not exhaustive.
+
+### Notes
+
+Follow-up candidates, not scheduled: fork the repos listed in REPO_INDEX §7, and check W-0007 source choices against the lineage map.

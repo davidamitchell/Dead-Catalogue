@@ -49,3 +49,7 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - Local checks pass: `make check`, `make test`, `make typecheck`, `make demo`.
 - Not done: the `stage0` workflow has not been run on GitHub. A `workflow_dispatch` workflow can only be started once the file is on `main`, so W-0002 stays `active` until PR #4 merges and the run passes.
 - W-0004 (archive_org spike) not started. This environment has no network access, so the live API cannot be reached here.
+
+## 2026-12-06 — W-0014 GitHub data sources audit
+
+Added `github-datasources/` (`README.md`, `repos.csv`, `REPO_INDEX.md`, `ANALYSIS_IDEAS.md`). It indexes 47 repos across all of GitHub: data location, format, sources, dimensions, gaps, commit count, first and last commit, and an LLM-authorship assessment. Completeness is measured against a consensus spine of 2,120 shows. No code or data pipeline changed.
