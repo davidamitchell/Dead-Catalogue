@@ -40,3 +40,4 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 - `PyYAML` and `types-PyYAML` dependencies (unused).
 - All MCP configuration: `.mcp.json`, `.github/mcp.json`, `.env.example`, the `mcp-server-*` dev dependencies, and the devcontainer Node feature (ADR-0007). This supersedes the earlier removal of only the GitHub entry.
 - `devcontainer` workflow added: builds the devcontainer and runs the checks in it.
+- `src/sources/archive_org.py`: loads archive.org recordings and their metadata as facts.

@@ -98,3 +98,7 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 ## 2026-12-06: W-0003 done
 
 - Added `.github/workflows/devcontainer.yml`. Manual runs of it and `sync-skills` both passed. PR-triggered runs from the bot need approval, so dispatch with `gh workflow run <file> --ref <branch>`.
+
+## 2026-12-06: W-0005 done
+
+- Added `src/sources/archive_org.py` and tests on the 23 saved 1977-05-08 recordings: one event, 23 recordings, facts with source references, identical rows and exports on a second load. 56 tests pass.

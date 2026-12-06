@@ -85,3 +85,7 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - **Song names differ across sources** on the same show (Minglewood, Lazy Lightning/Lightnin', Dancin'/Dancing, Brown Eyed/Brown-Eyed). Exact-match identity would split songs; that is W-0032.
 - None of the sources sent `Retry-After` or `RateLimit` headers. jerrybase sends `Cache-Control: max-age=0, must-revalidate` and no validators; archive.org robots.txt has an ETag. Conditional requests help only where validators exist.
 - PR-triggered workflow runs from the agent's pushes showed `action_required` this session (approval needed); `gh workflow run <file> --ref <branch>` ran them without approval.
+
+## 2026-12-06: archive.org adapter
+
+- archive.org gives a date but no show number, so the adapter takes `show_number` from the caller; two-show dates need W-0031 first. Venue is spelled several ways across recordings, so venue stays a per-source fact and never part of the key.

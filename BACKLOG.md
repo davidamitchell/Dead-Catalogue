@@ -73,26 +73,25 @@
 Order follows the build order. Each stage has a gate, and the order may change as we learn. Only the next two stages are broken down. Revise this file after each item closes.
 
 **Now** (hardening and decisions before more sources)
-1. W-0002 to W-0004, W-0006, W-0010, W-0014 to W-0019, W-0025 (all done): foundation, archive_org spike, fetch client, challenge detection, instructions aligned with the skills, fetch client at the etiquette checklist, storage ADR-0011, `docs/quality.md`
+1. W-0002 to W-0006, W-0010, W-0014 to W-0019, W-0025 (all done): foundation, archive_org spike, fetch client, challenge detection, instructions aligned with the skills, fetch client at the etiquette checklist, storage ADR-0011, `docs/quality.md`
 
 **Next** (build order stages 1 and 2)
-2. W-0005: Stage 1, archive_org for 1977-05-08
-3. W-0020: Schema v2 (setlist performances, act, run table, unattached records)
-4. W-0031: Show matching (records to events, two-show dates, unattached records)
-5. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
+2. W-0020: Schema v2 (setlist performances, act, run table, unattached records)
+3. W-0031: Show matching (records to events, two-show dates, unattached records)
+4. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
 
 **Later, not yet broken down** (revise when the items above close)
-6. W-0008, W-0009: Spikes for etree and jerrygarcia
-7. W-0032: Song identity (aliases, normalisation, unresolved list)
-8. W-0021: Source precedence per field
-9. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
-10. W-0022, W-0023, W-0033: Incremental load (gaps and changes), run logging, resumable batches
-11. W-0013: Stage 4, May 1977 through GitHub Actions
-12. W-0027, W-0026: Verification queries on fixtures, then performance tests and tuning
-13. W-0024: Weekly schedule
-14. W-0028: Full historical load, then W-0027 gate 2 (queries on the loaded database)
-15. W-0029: Dead & Company extension plan
-16. W-0030: Phase 1 completion review against the eleven conditions
+5. W-0008, W-0009: Spikes for etree and jerrygarcia
+6. W-0032: Song identity (aliases, normalisation, unresolved list)
+7. W-0021: Source precedence per field
+8. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
+9. W-0022, W-0023, W-0033: Incremental load (gaps and changes), run logging, resumable batches
+10. W-0013: Stage 4, May 1977 through GitHub Actions
+11. W-0027, W-0026: Verification queries on fixtures, then performance tests and tuning
+12. W-0024: Weekly schedule
+13. W-0028: Full historical load, then W-0027 gate 2 (queries on the loaded database)
+14. W-0029: Dead & Company extension plan
+15. W-0030: Phase 1 completion review against the eleven conditions
 
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
@@ -190,7 +189,7 @@ Hypothesis: archive_org has a public JSON API with recordings and tracklists. Th
 
 ## W-0005
 
-status: ready
+status: done
 created: 2026-12-05
 updated: 2026-12-05
 
@@ -205,6 +204,8 @@ Stage 1 of the build order. Depends on W-0002 and W-0004, both done.
 Gate: all circulating recordings attach to one event, and the tests pass offline.
 
 ### Notes
+
+- Done 2026-12-06. `src/sources/archive_org.py` (search, metadata parse, collect) and `tests/test_archive_org.py`. "Circulating" = every item the GratefulDead search returns for the date (all 23 are in `etree`; 15 also `stream_only`, kept as a fact). Each metadata value (venue, location, source, lineage, taper, transferer) is a fact with its metadata URL, so the three venue spellings are all kept. `show_number` is a caller argument because archive.org has none; two-show dates must wait for W-0031. A code-review sub-agent found no issues.
 
 Unblocked, and W-0014 (fetch client) is done: fetch through `src/fetch.py`. Fixtures: 23 recordings in `tests/fixtures/archive_org/`. Venue is spelled three ways across them, so the event key must stay venue-free (ADR-0004). Decide what "circulating" means: all 23 sit in the `etree` collection; 15 are also `stream_only`.
 
