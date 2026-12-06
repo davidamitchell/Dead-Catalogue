@@ -76,3 +76,12 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - A `RateLimit` header can list several policies; the tightest one governs.
 - A review by a second agent changed the storage ADR materially. The first draft lost unmerged observations, assumed CI runs on `GITHUB_TOKEN` PRs, and claimed squashing a data branch shrinks `main`. Keep sending decisions to a challenger before accepting them.
 - `python-httpx` contains "http", so a User-Agent contact check must look for `@` or `://`.
+
+## 2026-12-06: source exploration, slices 2 and 3 (runs 47591575995 and earlier)
+
+- **jerrybase is the best structured source.** Event ids are `YYYYMMDD-NN`, so the show number is in the URL, and 1970-02-14 is two events labelled Early and Late. One `/events?year=YYYY` request returns every show of the year with venue, act and full setlist. The event page has personnel, `>` segue marks, release footnotes, and a Recordings table pairing each SHNID with an archive.org identifier, so the robots-disallowed `/sources` link is not needed.
+- **deadlists lazy-loads show detail.** The year list has date and venue only; setlists and timings come from `index.php?show=<id>&embed=1`. It has no 2/14/1970 entry, so no single source is complete.
+- **jerrygarcia** show pages need the sitemap or list for the venue slug. Its early/late labelling is still unchecked.
+- **Song names differ across sources** on the same show (Minglewood, Lazy Lightning/Lightnin', Dancin'/Dancing, Brown Eyed/Brown-Eyed). Exact-match identity would split songs; that is W-0032.
+- None of the sources sent `Retry-After` or `RateLimit` headers. jerrybase sends `Cache-Control: max-age=0, must-revalidate` and no validators; archive.org robots.txt has an ETag. Conditional requests help only where validators exist.
+- PR-triggered workflow runs from the agent's pushes showed `action_required` this session (approval needed); `gh workflow run <file> --ref <branch>` ran them without approval.

@@ -73,29 +73,27 @@
 Order follows the build order. Each stage has a gate, and the order may change as we learn. Only the next two stages are broken down. Revise this file after each item closes.
 
 **Now** (hardening and decisions before more sources)
-1. W-0002, W-0004, W-0014, W-0016, W-0017, W-0018, W-0019, W-0025 (all done): foundation, archive_org spike, fetch client, challenge detection, instructions aligned with the skills, fetch client at the etiquette checklist, storage ADR-0011, `docs/quality.md`
-2. W-0015 (active): Explore the sources, slice 2 (show pages)
-3. W-0003: Verify the unverified scaffolding (`sync-skills`, devcontainer)
+1. W-0002, W-0004, W-0014, W-0016, W-0015, W-0017, W-0018, W-0019, W-0025, W-0006, W-0010 (all done): foundation, archive_org spike, fetch client, challenge detection, instructions aligned with the skills, fetch client at the etiquette checklist, storage ADR-0011, `docs/quality.md`
+2. W-0003: Verify the unverified scaffolding (`sync-skills`, devcontainer)
 
 **Next** (build order stages 1 and 2)
-8. W-0005: Stage 1, archive_org for 1977-05-08
-9. W-0006: Spike jerrybase
-10. W-0020: Schema v2 (setlist performances, act, run table, unattached records)
-11. W-0031: Show matching (records to events, two-show dates, unattached records)
-12. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
+3. W-0005: Stage 1, archive_org for 1977-05-08
+4. W-0020: Schema v2 (setlist performances, act, run table, unattached records)
+5. W-0031: Show matching (records to events, two-show dates, unattached records)
+6. W-0007: Stage 2, jerrybase for 1977-05-08 and 1970-02-14, plus the conflicts table
 
 **Later, not yet broken down** (revise when the items above close)
-13. W-0008, W-0009, W-0010: Spikes for etree, jerrygarcia, deadlists
-14. W-0032: Song identity (aliases, normalisation, unresolved list)
-15. W-0021: Source precedence per field
-16. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
-17. W-0022, W-0023, W-0033: Incremental load (gaps and changes), run logging, resumable batches
-18. W-0013: Stage 4, May 1977 through GitHub Actions
-19. W-0027, W-0026: Verification queries on fixtures, then performance tests and tuning
-20. W-0024: Weekly schedule
-21. W-0028: Full historical load, then W-0027 gate 2 (queries on the loaded database)
-22. W-0029: Dead & Company extension plan
-23. W-0030: Phase 1 completion review against the eleven conditions
+7. W-0008, W-0009, W-0010: Spikes for etree, jerrygarcia, deadlists
+8. W-0032: Song identity (aliases, normalisation, unresolved list)
+9. W-0021: Source precedence per field
+10. W-0011: Stage 3, etree, jerrygarcia, deadlists, one at a time
+11. W-0022, W-0023, W-0033: Incremental load (gaps and changes), run logging, resumable batches
+12. W-0013: Stage 4, May 1977 through GitHub Actions
+13. W-0027, W-0026: Verification queries on fixtures, then performance tests and tuning
+14. W-0024: Weekly schedule
+15. W-0028: Full historical load, then W-0027 gate 2 (queries on the loaded database)
+16. W-0029: Dead & Company extension plan
+17. W-0030: Phase 1 completion review against the eleven conditions
 
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
@@ -213,9 +211,9 @@ Unblocked, and W-0014 (fetch client) is done: fetch through `src/fetch.py`. Fixt
 
 ## W-0006
 
-status: needing_refinement
+status: done
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 
 ### Outcome
 
@@ -228,6 +226,8 @@ Hypothesis: server-rendered HTML with setlists, personnel, and SHNID to Archive.
 Exploration (W-0015, slice 1): the home page is server-rendered and links `/events?year=1977` and `/acts/grateful-dead`. robots.txt disallows `/*sources*`, `/*images*` and `/event_sources`, so the SHNID to Archive.org pairs may sit on a disallowed path. The spike must check each path against robots.txt before fetching, and say so if the pairs are out of reach.
 
 ### Notes
+
+- Done. Findings in `docs/sources.md` and `learnings.md` (2026-12-06). The event id `YYYYMMDD-NN` gives date plus show number directly, 1970-02-14 is two events labelled Early and Late, and the SHNID pairs are in the event page's Recordings table (the disallowed `/sources` link is not needed). Fixtures: `tests/fixtures/jerrybase/`. Hypothesis confirmed.
 
 Refine to `ready` once W-0005 is underway.
 
@@ -277,9 +277,9 @@ Exploration (W-0015, slice 1) corrected part of this: `db.etree.org` redirects t
 
 ## W-0009
 
-status: needing_refinement
+status: ready
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 
 ### Outcome
 
@@ -291,13 +291,15 @@ Hypothesis: server-rendered show lists with early and late show labels.
 
 ### Notes
 
+- Partly answered: show pages are at `/show/<date>-<venue-slug>/`, enumerated by `/show-sitemap*.xml`, with set lists and segues; robots.txt allows everything. Still to check: how early and late shows are labelled (fetch the 1970-02-14 page) and whether every Grateful Dead show is present. Fixture for 1977-05-08: `tests/fixtures/jerrygarcia/`.
+
 ---
 
 ## W-0010
 
-status: needing_refinement
+status: done
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 
 ### Outcome
 
@@ -310,6 +312,8 @@ Hypothesis: the pages load client-side, so scraping the HTML returns nothing use
 Exploration (W-0015, slice 1) suggests otherwise: the home page is server-rendered with links like `browse.php?year=1975` and `browse.php?date=`. The spike should check whether a date page holds the setlist in the HTML before looking for a hidden endpoint.
 
 ### Notes
+
+- Done. The hypothesis was half right: the year list is server-rendered but each show's detail loads from `index.php?show=<id>&embed=1`, which holds timed songs and set structure. deadlists has no 2/14/1970 entry, so it is not complete. Fixture: `tests/fixtures/deadlists/`. robots.txt has no Disallow lines.
 
 ---
 
@@ -399,9 +403,9 @@ Gate: `tests/test_fetch.py` passes with the network disabled.
 
 ## W-0015
 
-status: active
+status: done
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 
 ### Outcome
 
@@ -414,6 +418,9 @@ archive_org and etree describe recordings: one show has many, and the metadata i
 Gate: `docs/sources.md` covers all five free sources with evidence (saved headers and sample pages in the run artifact), and each spike item names the fields it will take from its source.
 
 ### Notes
+
+- Slice 2 done (run 47591575995, 2026-12-06): show pages fetched for 1977-05-08 on all three show sources, 1970-02-14 on jerrybase, a year list for each, and an archive.org search for 1970-02-14. `docs/sources.md` covers every free source; fixtures are in `tests/fixtures/<source>/`.
+- Fields to take, by source (the gate asks each spike to name them): jerrybase for event identity (date plus show number), setlists, segues, personnel, early/late labels, SHNID to archive.org pairs; deadlists for song timings and recording notes; jerrygarcia for set lists and release facts (lowest priority until W-0009 checks it); archive_org for recording identifiers, taper, lineage and file lists; etree is blocked (W-0008). Precedence is decided in W-0021.
 
 - Slice 1 done (run 47579681319): all five sources returned 200 for robots.txt and the home page. No rate-limit headers anywhere. Findings are in `docs/sources.md`. etree returned a Turnstile challenge page.
 - Slice 2 next: follow the links found to a show page for 1977-05-08 and 1970-02-14 on jerrybase, jerrygarcia and deadlists, and one archive_org search response, keeping headers.

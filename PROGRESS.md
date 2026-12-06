@@ -89,3 +89,8 @@ Built the foundation on dummy data only. Sources, events, facts, recordings, and
 - W-0019: ADR-0011 (committed exports are the state; database rebuilt each run; one `data/weekly` PR; change-only history). It amends ADR-0002. A rubber-duck sub-agent found publication races, an unmerged-PR data loss, a history contradiction, a CI-approval gap and a growth claim that did not hold; the ADR was rewritten.
 - W-0025: `docs/quality.md`. Characteristic names are from memory (no network) and are to be checked in W-0030.
 - Next: W-0015 slice 2 and W-0003, then Stage 1.
+
+## 2026-12-06: source exploration finished (W-0015, W-0006, W-0010)
+
+- Ran `explore-sources` twice with show-list and show-page seeds. Saved trimmed fixtures in `tests/fixtures/jerrybase/`, `jerrygarcia/` and `deadlists/`. `docs/sources.md` now has per-source strengths, access rules, song-name variants and show numbering.
+- W-0015, W-0006 and W-0010 done; W-0009 is ready (1970-02-14 labelling on jerrygarcia still to check). Priority stack renumbered.
