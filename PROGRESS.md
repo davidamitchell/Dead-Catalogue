@@ -220,3 +220,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-07 — ADR-0017 accepted
 
 - Owner accepted ADR-0017 and the lookup table in `data/`. Id format set to a random UUID by the agent as a default. W-0043 is ready; first slice is migrating stored events to ids.
+
+## 2026-12-07 — W-0021 first slice: precedence in YAML
+
+- Added `config/precedence.yaml`, `src/precedence.py` (resolved view: value and source, or unresolved) and ADR-0020. Tests cover missing rule, tie, self-disagreement, changed rule without reload, and facts and conflicts unchanged.
+- `src/queries.py` no longer names sources; it reads the `setlist` rule.

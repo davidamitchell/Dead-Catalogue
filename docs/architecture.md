@@ -66,7 +66,7 @@ Runs on normalised records from all connectors, never on raw source data.
 
 - Load is an upsert keyed by the event id and the fact's source. A stored value is never overwritten ([ADR-0005](../docs-adr/0005-never-overwrite-conflicts-table.md), [ADR-0009](../docs-adr/0009-append-only-facts-derived-conflicts.md)).
 - Conflicts are derived from the facts on every load, with both values and both sources kept.
-- Which source wins for a field is a precedence table in configuration, applied when building the resolved view; losing values stay stored.
+- Which source wins for a field is a precedence table in `config/precedence.yaml` (ADR-0020), applied when building the resolved view; losing values stay stored.
 - Re-running with the same inputs gives the same rows and the same exports.
 
 ## Export
@@ -89,5 +89,5 @@ Not built:
 
 - The `local` reader (ADR-0016).
 - Event-id resolution (ADR-0017). The loader still keys events by date and show number as the connector supplies it.
-- Source names left in core code outside the run path: the source preference list in `src/queries.py` and a source name in `src/songs.py`. Both belong in configuration.
+- A source name left in core code outside the run path, in `src/songs.py`. It belongs in configuration.
 - Act mapping per source. `config/acts.yaml` still carries one source's selection fields inside each act; moving them into that connector's options is open work.

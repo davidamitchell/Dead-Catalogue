@@ -3,7 +3,7 @@
 This is the end-to-end smoke of the stop conditions, not a verdict on the numbers.
 Until song identity exists (W-0032) a song is its normalised name, so spelling
 variants split a song (a resolved song is keyed `#<id>`). One setlist per event is used: the first source in
-`preference` that has one (real precedence is W-0021).
+`preference` that has one (the `setlist` rule in config/precedence.yaml, ADR-0020).
 """
 
 from __future__ import annotations
@@ -14,7 +14,8 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from typing import Any
 
-DEFAULT_PREFERENCE = ("jerrybase", "deadlists")
+from src.precedence import load_precedence
+
 NON_WORD = re.compile(r"[^a-z0-9]+")
 
 
@@ -59,7 +60,7 @@ def _shows_by_decade(
 
 def per_decade(
     conn: sqlite3.Connection,
-    preference: tuple[str, ...] = DEFAULT_PREFERENCE,
+    preference: tuple[str, ...] | None = None,
     top: int = 5,
     min_support: int = 2,
 ) -> dict[str, Any]:
@@ -69,6 +70,8 @@ def per_decade(
     the songs were independent. Pairs that segue into each other anywhere in the decade
     are left out, since one leads into the other. Both songs need `min_support` shows.
     """
+    if preference is None:
+        preference = tuple(load_precedence().fields.get("setlist", []))
     shows, linked = _shows_by_decade(conn, preference)
     result: dict[str, Any] = {}
     for decade in sorted(shows):

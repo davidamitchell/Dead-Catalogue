@@ -211,3 +211,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 
 - ADR-0018 and the architecture page described a connector boundary while `pipeline.py` imported three sources by name and `matching.py` imported one source's type. Check the imports before writing that a boundary exists; `tests/test_connector_port.py` now does.
 - The old unattached reason counted events loaded in that run, so it changed when stored pages were skipped. It now counts shows known on the date, which does not depend on the run.
+
+## 2026-12-07 — precedence is a view, not a write
+
+- Resolving on demand from stored facts means a rule change needs no reload and cannot lose a losing value. A tie or missing rule is reported, never picked.

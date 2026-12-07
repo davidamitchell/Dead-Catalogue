@@ -1,0 +1,15 @@
+# Which source's value is shown for an event field when sources disagree.
+# Most trusted first. A source not listed ranks below the listed ones; a field with
+# no entry is unresolved when sources disagree. Stored values and conflicts are never changed.
+#
+# Evidence: the conflicts table holds venue and location disagreements between
+# jerrybase and deadlists. They are differences of spelling and detail, so the
+# choice below is the project default (jerrybase is the primary show source)
+# and can be changed here without reloading.
+fields:
+  venue: [jerrybase, deadlists]
+  location: [jerrybase, deadlists]
+  city: [jerrybase, deadlists]
+  show_label: [jerrybase]
+  # Which source's setlist the per-decade queries read; one version per event.
+  setlist: [jerrybase, deadlists]

@@ -23,3 +23,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0017](0017-universal-event-id-and-lookup-table.md) | One universal event id, with a lookup table from each source's own reference | Accepted |
 | [0018](0018-connector-per-source-common-stage.md) | Connector per source, then a common stage and upsert load | Accepted |
 | [0019](0019-connector-port-and-registry.md) | Connector port owned by the core, with a configured registry | Accepted |
+| [0020](0020-precedence-in-yaml-resolved-view.md) | Precedence as YAML configuration and a resolved view | Accepted |

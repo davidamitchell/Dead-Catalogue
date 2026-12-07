@@ -590,6 +590,7 @@ Depends on W-0007 (real conflicts) and the spikes W-0008 to W-0010. Config forma
 - Recording-level fields (lineage, taper) resolve per recording, not per event.
 - Test with the 1977-05-08 venue disagreement, where archive_org alone has three spellings.
 
+- First slice done 2026-12-07 (ADR-0020): single-valued event fields resolved from `config/precedence.yaml`; `src/queries.py` reads the setlist order from it. Open: recording-level fields, whole-setlist resolution, current-version handling.
 - Refined 2026-12-07 (sub-agent review): Smallest slice: one field with evidence from jerrybase and deadlists facts. Tests: missing rule, tie, changed config, losing facts kept. Follow-ups, not in this slice: recording-level fields, whole-setlist resolution, current-version handling (needs W-0022). No longer waits on W-0007, W-0008 or W-0009. Replaces the fixed preference list in `src/queries.py`.
 
 ---
