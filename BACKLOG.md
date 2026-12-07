@@ -243,11 +243,11 @@ Refine to `ready` once W-0005 is underway.
 
 status: needing_refinement
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-07
 
 ### Outcome
 
-jerrybase data for 1977-05-08 and 1970-02-14 is loaded. Where jerrybase and archive_org disagree, both values and both sources appear in the conflicts table and neither is overwritten. 1970-02-14 produces two separate events, early and late.
+A fixture-backed comparison lists recording-level venue claims beside the attached event's venue claims, each with its source, and flags disagreements without overwriting either.
 
 ### Context
 
@@ -258,6 +258,8 @@ Gate: differences land in the conflicts table with nothing overwritten, and 1970
 ### Notes
 
 - The event key is date plus show number, never the venue (ADR-0004).
+
+- Refined 2026-12-07 (sub-agent review): The loading part is covered by W-0034. Recording venues are recording facts, not event facts, so they are not promoted to event conflicts. Owner decision: keep this comparison in phase 1, or archive.
 
 ---
 
@@ -567,13 +569,13 @@ Depends on W-0006 (jerrybase setlist structure) and W-0015 slice 2 (real setlist
 
 ## W-0021
 
-status: needing_refinement
+status: ready
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 
 ### Outcome
 
-A precedence table says, for each data item and each source, how much that source is trusted, for example venue from jerrybase over archive_org, recording lineage from archive_org over everyone, setlists from jerrybase over deadlists. A resolved view applies it and exposes one value per event and field with the winning source named. The losing values and the conflict rows stay in the database. Precedence changes take effect without reloading sources.
+A configured precedence rule resolves an event field to a value and its source, or reports it unresolved. Changing the rule changes the resolved result without reloading facts, and stored values and conflicts are unchanged.
 
 ### Context
 
@@ -587,6 +589,8 @@ Depends on W-0007 (real conflicts) and the spikes W-0008 to W-0010. Config forma
 - Default for a field with no rule: unresolved, not first source wins. A field seen from only one source needs no conflict to justify a rule; the evidence rule is "cite a witnessed conflict, or the spike's finding about what the source is good at".
 - Recording-level fields (lineage, taper) resolve per recording, not per event.
 - Test with the 1977-05-08 venue disagreement, where archive_org alone has three spellings.
+
+- Refined 2026-12-07 (sub-agent review): Smallest slice: one field with evidence from jerrybase and deadlists facts. Tests: missing rule, tie, changed config, losing facts kept. Follow-ups, not in this slice: recording-level fields, whole-setlist resolution, current-version handling (needs W-0022). No longer waits on W-0007, W-0008 or W-0009. Replaces the fixed preference list in `src/queries.py`.
 
 ---
 
@@ -933,11 +937,11 @@ Follows W-0034. Uses `/events?year=1977` to list shows (one request) and the eve
 
 status: needing_refinement
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 
 ### Outcome
 
-The architecture follows SOLID and clean-code practice, so a new source or a different persistence layer can be added without changing the core logic, and each pipeline step can be tested alone.
+The act selection fields that belong to one source are configured under that source's connector options, not in the shared act configuration, and the exports are unchanged.
 
 ### Context
 
@@ -958,6 +962,7 @@ Added at the user's request. Pick it up at a natural break: after slice 3 (a sec
 - Do not refactor ahead of need; a practical result beats a perfect one. Do it as a thin slice with the golden-export comparison as the safety net.
 - Related: W-0021 (precedence config), W-0029 (Dead & Company: new acts and sources by config only), W-0030 (ISO 25010 maintainability and portability).
 
+- Refined 2026-12-07 (sub-agent review): The configured-source part is done by W-0046 (ADR-0019). Left: act mapping per source, and the source names in `src/queries.py` and `src/songs.py` (with W-0021). A persistence abstraction stays out unless the owner states a need.
 
 ---
 - From the slice 3 code review: `build_month` calls deadlists directly and a new source needs an edit there; make enrichment sources a list with a common call and a failure that is recorded, not fatal. Persistence: `populate.py` and `queries.py` use `sqlite3.Connection` directly. Deadlists now records its skips in `unattached` and a failed page no longer aborts the month.
@@ -1054,17 +1059,19 @@ Depends on W-0033 for batches (the ledger and the batch checkpoint can be one re
 
 status: needing_refinement
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 
 ### Outcome
 
-The local third-party datasets in `Claude-investigation/data/` seed the database, and each of those sources can later be read from its origin by changing `config/sources.yaml` only. A seed run and a regular run use the same pipeline and the existing conflict process (ADR-0016).
+A selected source's local dataset is staged as delivered and loaded through the configured connector pipeline, and a repeat seed gives the same stored rows and exports.
 
 ### Context
 
 `data/` holds 35 pinned copies; `Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos. Spike W-0042 compared two datasets with our loaded data. The owner corrected the method (2026-12-06): compare source data with source data, not with the canonical data, and cover every candidate dataset, not two. Each source is first read into its own staged tables exactly as delivered; conforming to the canonical store comes after, through the universal event id (W-0043). A date a source adds is included if it is a concert and its setlist does not repeat another date's. A repeated setlist is flagged: gdshowsdb has none across 2,006 dates, deadlyarchive has one pair (1981-02-17 and 1981-03-04). Two deadlyarchive 1977 dates are Terrapin Station studio outtakes at Sound City, not concerts. Plan: a local reader and a remote reader per source returning the same normalised dataset; config picks one. Steps: config schema, one source end to end (local reader, test on a fixture, seed run, idempotency check), then the remote reader, then the next source. (Added on main as W-0014; renumbered because that ID was already used.)
 
 ### Notes
+
+- Refined 2026-12-07 (sub-agent review): Split: the local reader is W-0047 (ready). Loading into the shared store depends on W-0043 (identity) and W-0021. Switching to the origin is a configuration change only after both readers exist. Owner questions: which sources are retained, and whether each dataset's licence allows its use (see `Claude-investigation/data/README.md`).
 
 ---
 
@@ -1114,11 +1121,11 @@ Done. W-0040, W-0021 and W-0028 can now be refined from the findings.
 
 status: needing_refinement
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 
 ### Outcome
 
-Every real-world concert has one universal event id that does not depend on any source. Each source's own identifier (jerrybase `19770508-01`, gdshowsdb `1977/05/08`, a deadlyarchive date) maps to it in a crosswalk table that records the source, the source's id and the rule used to match. A source id that cannot be matched with evidence stays unmatched and is never forced.
+Stored events have persistent source-independent ids, and each source's reference is linked through a crosswalk that records the evidence. An ambiguous reference stays unmatched. A repeat load keeps ids and exports.
 
 ### Context
 
@@ -1127,6 +1134,8 @@ Today our show number is copied from the jerrybase link suffix. In the jerrybase
 ### Notes
 
 Needs discovery across all candidate datasets before design. Duplicate guard: the same ordered setlist on two dates is flagged.
+
+- Refined 2026-12-07 (sub-agent review): Blocked on the owner accepting or revising ADR-0017, including the id format and where the crosswalk is stored. First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
 
 ---
 
@@ -1187,4 +1196,24 @@ The pipeline imported each source by name, so the architecture in ADR-0018 was d
 
 ### Notes
 
-Open: the `local` reader (W-0040, ADR-0016); act-mapping fields for one source still sit in `config/acts.yaml`. A live populate run on the branch is needed to confirm `data/` is unchanged apart from unattached reason text.
+Open: the `local` reader (W-0047, ADR-0016); act-mapping fields for one source still sit in `config/acts.yaml`. Live run 47763667968 (1977, all months, over committed data): `data/` byte-identical, rerun and restart checks OK.
+
+---
+
+## W-0047
+
+status: ready
+created: 2026-12-07
+updated: 2026-12-07
+
+### Outcome
+
+A source's connector can be configured with `reader: local`: it reads a saved file from a configured path and returns the same normalised batch shape as the remote reader, keeping the source reference. Offline tests on a fixture show it, and a `remote` entry still works unchanged.
+
+### Context
+
+ADR-0016 and ADR-0019. The registry accepts `reader: local` but every factory rejects it. Split out of W-0040 by the sub-agent review. It does not claim a safe load into the shared store; that waits for W-0043 and W-0021.
+
+### Notes
+
+Pick one source with a pinned dataset to prove it; the choice is an implementation decision.

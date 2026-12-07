@@ -207,3 +207,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Designed (ADR-0019), documented, then built: `src/connector.py` (port), `src/registry.py`, `config/sources.yaml`, a connector class and `create` factory in each of jerrybase, deadlists and archive_org. `src/pipeline.py`, `src/matching.py`, `src/recheck.py` and `scripts/populate.py` no longer name a source.
 - `tests/test_connector_port.py` covers ordering, a fake connector, config validation, the matching rules on `ShowRef`, and an import check on core modules. Older pipeline tests were moved onto the connectors with the same assertions.
 - Corrected `docs/architecture.md` (it claimed a boundary the code lacked) and made ADR-0017 source-neutral.
+
+## 2026-12-07 — live run after the connector port; backlog refined
+
+- Live populate run 47763667968 on the branch (1977, all months): `data/` byte-identical to the committed files, rerun and restart checks OK, no unattached rows. Confirms W-0046 changed no stored output.
+- Refined W-0021 (now ready, first slice is one field), W-0036, W-0040, W-0043 and W-0007 after a sub-agent review; added W-0047 (local reader, ready). Owner questions left: accept or revise ADR-0017 (id format, crosswalk storage), which sources are retained and their licences, and whether the W-0007 comparison stays in phase 1.
