@@ -1,38 +1,1122 @@
 show_date,show_number,field,value_a,source_a,value_b,source_b
+1966-01-07,1,venue,Matrix,gdshowsdb,The Matrix,deadlyarchive
+1966-01-13,1,venue,Matrix,gdshowsdb,The Matrix,deadlyarchive
+1966-01-28,1,venue,Matrix,gdshowsdb,The Matrix,deadlyarchive
+1966-02-06,1,location,"Los Angeles, CA",deadlyarchive,"North Hills, CA",gdshowsdb
+1966-02-06,1,venue,Northridge Unitarian Church,deadlyarchive,Valley Unitarian Universalist Church,gdshowsdb
+1966-05-07,1,venue,"Harmon Gym, U. of California",deadlyarchive,"Harmon Gym, UC Berkeley",gdshowsdb
+1966-07-29,1,location,Vancouver,gdshowsdb,"Vancouver, BC",deadlyarchive
+1966-07-30,1,location,Vancouver,gdshowsdb,"Vancouver, BC",deadlyarchive
+1966-07-31,1,location,Vancouver,gdshowsdb,"Vancouver, BC",deadlyarchive
+1966-08-05,1,location,Vancouver,gdshowsdb,"Vancouver, BC",deadlyarchive
+1966-10-23,1,venue,"Gymnasium, Las Lomas High School",gdshowsdb,Las Lomas High School,deadlyarchive
+1966-11-29,1,venue,Matrix,gdshowsdb,The Matrix,deadlyarchive
+1966-12-01,1,venue,Matrix,gdshowsdb,The Matrix,deadlyarchive
+1966-12-28,1,venue,Governor's Hall,deadlyarchive,"Governor's Hall, State Fairgrounds",gdshowsdb
+1967-03-18,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1967-05-18,1,venue,Awalt High School,deadlyarchive,"Awalt Pavilion, Chester F. Awalt High School",gdshowsdb
+1967-05-29,1,location,"Napa, CA",gdshowsdb,"Vallejo, CA",deadlyarchive
+1967-05-29,1,venue,"Chardonnay Hall, Napa County Fairgrounds",gdshowsdb,Napa County Fairgrounds,deadlyarchive
+1967-06-06,1,venue,Cafe au Go-Go,deadlyarchive,Caf� au Go-Go,gdshowsdb
+1967-06-07,1,venue,Cafe au Go-Go,deadlyarchive,Caf� au Go-Go,gdshowsdb
+1967-06-28,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1967-07-31,1,location,Toronto,gdshowsdb,"Toronto, ON",deadlyarchive
+1967-07-31,1,venue,O'Keefe Center,deadlyarchive,O'Keefe Centre,gdshowsdb
+1967-08-04,1,location,Toronto,gdshowsdb,"Toronto, ON",deadlyarchive
+1967-08-04,1,venue,O'Keefe Center,deadlyarchive,O'Keefe Centre,gdshowsdb
+1967-08-19,1,location,"Lake Tahoe, CA",deadlyarchive,"South Lake Tahoe, CA",gdshowsdb
+1967-08-19,1,venue,American Legion Hall Post 795,gdshowsdb,"American Legion Hall, South Shore",deadlyarchive
+1967-08-28,1,venue,"Lindley Meadow, Golden Gate Park",gdshowsdb,"Lindley Meadows, Golden Gate Pk.",deadlyarchive
+1967-10-01,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1967-10-22,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1967-10-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1967-11-10,1,venue,Shrine Exhibition Hall,gdshowsdb,Shrine Exposition Hall,deadlyarchive
+1968-01-20,1,venue,Eureka Municipal Auditorium,gdshowsdb,The Eureka Municipal Auditorium,deadlyarchive
+1968-01-30,1,venue,"EMU Ballroom, University of Oregon",gdshowsdb,Erb Memorial Union Ballroom,deadlyarchive
+1968-02-03,1,venue,Crystal Ballroom,gdshowsdb,The Crystal Ballroom,deadlyarchive
+1968-02-22,1,venue,King's Beach Bowl,deadlyarchive,Kings Beach Bowl,gdshowsdb
+1968-02-23,1,venue,King's Beach Bowl,deadlyarchive,Kings Beach Bowl,gdshowsdb
+1968-02-24,1,venue,King's Beach Bowl,deadlyarchive,Kings Beach Bowl,gdshowsdb
+1968-04-03,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1968-04-21,1,location,"Miami, FL",deadlyarchive,"Sunny Isles Beach, FL",gdshowsdb
+1968-04-21,1,venue,Thee Image,gdshowsdb,"Thee Image, Miami Beach",deadlyarchive
+1968-05-03,1,venue,"Ferris Booth Hall terrace, Columbia University",gdshowsdb,"Low Library Plaza, Columbia U.",deadlyarchive
+1968-05-04,1,venue,"Gym, S.U.N.Y.",deadlyarchive,"Pritchard Gym, S.U.N.Y.",gdshowsdb
+1968-05-17,1,venue,Shrine Auditorium,deadlyarchive,Shrine Exhibition Hall,gdshowsdb
+1968-08-23,1,venue,Shrine Exhibition Hall,gdshowsdb,Shrine Exposition Hall,deadlyarchive
+1968-08-24,1,venue,Shrine Exhibition Hall,gdshowsdb,Shrine Exposition Hall,deadlyarchive
+1968-09-22,1,location,"Del Mar, CA",gdshowsdb,"San Diego, CA",deadlyarchive
+1968-10-20,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1968-11-01,1,venue,"Armory Building, Silver Dollar Fairgrounds",deadlyarchive,Silver Dollar Fairgrounds,gdshowsdb
+1968-11-15,1,venue,"Gill Coliseum, Oregon State University",gdshowsdb,OSU Coliseum,deadlyarchive
+1968-11-22,1,venue,Columbus Veterans Hall,deadlyarchive,Veterans Memorial Auditorium,gdshowsdb
+1968-11-27,1,venue,Kinetic Playground,gdshowsdb,The Kinetic Playground,deadlyarchive
+1968-11-28,1,venue,Kinetic Playground,gdshowsdb,The Kinetic Playground,deadlyarchive
+1968-12-07,1,venue,Bellarmine College,deadlyarchive,"Knight's Hall, Bellarmine College",gdshowsdb
+1968-12-28,1,venue,Catacombs,gdshowsdb,Unknown Location,deadlyarchive
+1968-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1969-01-17,1,location,"Goleta, CA",gdshowsdb,"Santa Barbara, CA",deadlyarchive
+1969-01-17,1,venue,"Robertson Gym, U.C.S.B.",deadlyarchive,"Robertson Gym, UC Santa Barbara",gdshowsdb
+1969-01-18,1,location,"Los Angeles, CA",gdshowsdb,"West Hollywood, CA",deadlyarchive
+1969-02-05,1,venue,Soldiers & Sailors Memorial Auditorium,deadlyarchive,Soldiers & Sailors Memorial Hall,gdshowsdb
+1969-04-11,1,venue,"University Auditorium, U. of Az.",deadlyarchive,"University Auditorium, University of Arizona",gdshowsdb
+1969-04-13,1,venue,"Ballroom, U. of Co.",deadlyarchive,"Ballroom, University of Colorado",gdshowsdb
+1969-04-17,1,venue,"Quadrangle, Washington University",gdshowsdb,Washington University,deadlyarchive
+1969-04-18,1,venue,"Memorial Union Ballroom, Purdue U.",deadlyarchive,"Memorial Union Ballroom, Purdue University",gdshowsdb
+1969-04-20,1,venue,"Atwood Hall, Clark University",gdshowsdb,Clark University,deadlyarchive
+1969-04-25,1,venue,Electric Theater,deadlyarchive,Kinetic Playground,gdshowsdb
+1969-04-26,1,venue,Electric Theater,deadlyarchive,Kinetic Playground,gdshowsdb
+1969-05-02,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1969-05-09,1,venue,"Hall Of Flowers, County Fairgrounds",deadlyarchive,"Hall Of Flowers, San Mateo County Fairgrounds",gdshowsdb
+1969-05-11,1,venue,"Aztec Bowl, San Diego State U.",deadlyarchive,"Aztec Bowl, San Diego State University",gdshowsdb
+1969-05-23,1,location,"Hollywood, FL",deadlyarchive,"West Hollywood, FL",gdshowsdb
+1969-05-24,1,location,"Hollywood, FL",deadlyarchive,"West Hollywood, FL",gdshowsdb
+1969-05-28,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1969-05-29,1,location,"Goleta, CA",gdshowsdb,"Santa Barbara, CA",deadlyarchive
+1969-05-29,1,venue,"Robertson Gym, U.C.S.B.",deadlyarchive,"Robertson Gym, UC Santa Barbara",gdshowsdb
+1969-05-30,1,location,"Gresham, OR",gdshowsdb,"Portland, OR",deadlyarchive
+1969-05-31,1,venue,"MacArthur Court, University of Oregon",gdshowsdb,"McArthur Court, University of Oregon",deadlyarchive
+1969-06-13,1,venue,Fresno Convention Center,deadlyarchive,Selland Arena,gdshowsdb
+1969-06-14,1,venue,Monterey Peninsula College,gdshowsdb,Monterey Performing Arts Center,deadlyarchive
+1969-06-27,1,venue,Veterans Auditorium,deadlyarchive,Veterans Memorial Auditorium,gdshowsdb
+1969-06-28,1,venue,Veterans Auditorium,deadlyarchive,Veterans Memorial Auditorium,gdshowsdb
+1969-07-03,1,location,"Colorado Springs, CO",deadlyarchive,"Franktown, CO",gdshowsdb
+1969-07-03,1,venue,Reed Hollow Ranch,gdshowsdb,Reed's Ranch,deadlyarchive
+1969-07-04,1,venue,Electric Theater,deadlyarchive,Kinetic Playground,gdshowsdb
+1969-07-05,1,venue,Electric Theater,deadlyarchive,Kinetic Playground,gdshowsdb
+1969-07-11,1,location,"New York, NY",gdshowsdb,"Queens, NY",deadlyarchive
+1969-07-12,1,location,"New York, NY",gdshowsdb,"Queens, NY",deadlyarchive
+1969-08-02,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-08-03,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-08-21,1,venue,Aqua Theater,deadlyarchive,Green Lake Aqua Theatre,gdshowsdb
+1969-08-29,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-08-30,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-09-01,1,location,"Baton Rouge, LA",gdshowsdb,"Prairieville, LA",deadlyarchive
+1969-09-06,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-09-07,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-10-24,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1969-10-25,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1969-10-26,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1969-10-31,1,venue,"Loma Prieta Room, Student Union, San Jose State University",gdshowsdb,San Jose State University,deadlyarchive
+1969-11-01,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-11-02,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-12-10,1,venue,Thelma,gdshowsdb,Thelma Theater,deadlyarchive
+1969-12-11,1,venue,Thelma,gdshowsdb,Thelma Theater,deadlyarchive
+1969-12-12,1,venue,Thelma,gdshowsdb,Thelma Theater,deadlyarchive
+1969-12-26,1,venue,"McFarlin Auditorium, Southern Methodist Univ.",deadlyarchive,"McFarlin Auditorium, Southern Methodist University (SMU)",gdshowsdb
+1969-12-28,1,location,"Hollywood, FL",deadlyarchive,"Pembroke Pines, FL",gdshowsdb
+1969-12-28,1,venue,International Speedway,deadlyarchive,Miami-Hollywood Speedway Park,gdshowsdb
+1970-01-10,1,venue,Community Concourse Golden Hall,gdshowsdb,Golden Hall,deadlyarchive
+1970-01-16,1,location,"Gresham, OR",gdshowsdb,"Portland, OR",deadlyarchive
+1970-01-16,1,venue,Springer's Inn,gdshowsdb,Springer's Inn Portland,deadlyarchive
+1970-02-02,1,venue,Fox Theatre,gdshowsdb,The Fabulous Fox Theatre,deadlyarchive
+1970-02-04,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1970-02-21,1,venue,Hemisfair Arena,gdshowsdb,San Antonio Civic Center Arena,deadlyarchive
+1970-02-23,1,venue,Austin Municipal Auditorium,gdshowsdb,The Auditorium,deadlyarchive
+1970-02-27,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1970-02-28,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1970-03-01,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1970-03-07,1,venue,Civic Auditorium,deadlyarchive,Santa Monica Civic Auditorium,gdshowsdb
+1970-03-08,1,venue,Phoenix Star Theatre,gdshowsdb,Star Theatre,deadlyarchive
+1970-04-03,1,venue,"Armory Field House, University of Cincinnati",gdshowsdb,"Field House, U. of Cincinnati",deadlyarchive
+1970-04-15,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1970-04-17,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1970-04-18,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1970-04-19,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1970-05-01,1,venue,Alfred College,deadlyarchive,"Orvis Student Activities Center Gymnasium, State University of New York College of Technology at Alfred",gdshowsdb
+1970-05-02,1,venue,Harpur College,deadlyarchive,"West Gym, Harpur College",gdshowsdb
+1970-05-03,1,venue,"Field House, Wesleyan University",deadlyarchive,"Foss Hill, Wesleyan University",gdshowsdb
+1970-05-06,1,venue,"Kresge Plaza, M.I.T.",deadlyarchive,"Kresge Plaza, Massachusetts Institute of Technology",gdshowsdb
+1970-05-07,1,venue,"DuPont Gym, MIT",gdshowsdb,"Dupont Gymnasium, MIT",deadlyarchive
+1970-05-08,1,venue,Farrell Hall,deadlyarchive,"Farrell Hall, SUNY",gdshowsdb
+1970-05-09,1,venue,"Harrington Auditorium, Worcester Polytechnic Institute",gdshowsdb,Worcester Polytechnic Institute,deadlyarchive
+1970-05-10,1,venue,Atlanta Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1970-05-14,1,location,"Kirkwood, MO",deadlyarchive,"St. Louis, MO",gdshowsdb
+1970-05-16,1,venue,"Temple Stadium, Temple University",gdshowsdb,Temple University,deadlyarchive
+1970-05-24,1,location,Leycett,gdshowsdb,"Newcastle, England",deadlyarchive
+1970-05-24,1,venue,Holly Wood (Newcastle-Under-Lyme),gdshowsdb,Newcastle-Under-Lyme,deadlyarchive
+1970-06-12,1,location,"Honolulu, HI",gdshowsdb,"Oahu, HI",deadlyarchive
+1970-06-12,1,venue,Honolulu Civic Auditorium,gdshowsdb,Red Vest,deadlyarchive
+1970-06-13,1,location,"Honolulu, HI",gdshowsdb,"Oahu, HI",deadlyarchive
+1970-06-13,1,venue,Honolulu Civic Auditorium,gdshowsdb,Red Vest,deadlyarchive
+1970-06-21,1,venue,"Pauley Ballroom, U. of California",deadlyarchive,"Pauley Ballroom, UC Berkeley",gdshowsdb
+1970-06-28,1,location,Toronto,gdshowsdb,"Toronto, ON",deadlyarchive
+1970-07-01,1,location,Winnipeg,gdshowsdb,"Winnipeg, MB",deadlyarchive
+1970-07-04,1,location,Calgary,gdshowsdb,"Calgary, AB",deadlyarchive
+1970-07-08,1,venue,Southern Illinois University,deadlyarchive,"Southern Illinois University, Mississippi River Festival",gdshowsdb
+1970-07-14,1,venue,Euphoria,gdshowsdb,Euphoria Ballroom,deadlyarchive
+1970-07-16,1,venue,Euphoria,gdshowsdb,Euphoria Ballroom,deadlyarchive
+1970-07-28,1,venue,Matrix,gdshowsdb,The Matrix,deadlyarchive
+1970-10-04,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1970-10-05,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1970-10-10,1,location,"Flushing, NY",deadlyarchive,"Queens, NY",gdshowsdb
+1970-10-10,1,venue,Colden Auditorium - Queens College,deadlyarchive,"Colden Auditorium, Queens College",gdshowsdb
+1970-10-16,1,venue,Irvine Auditorium,deadlyarchive,"Irvine Auditorium, University of Pennsylvania",gdshowsdb
+1970-10-23,1,venue,"McDonough Arena, Georgetown U.",deadlyarchive,"McDonough Arena, Georgetown University",gdshowsdb
+1970-11-05,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1970-11-06,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1970-11-07,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1970-11-08,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1970-11-20,1,venue,"The Palestra, U. of Rochester",deadlyarchive,"The Palestra, University of Rochester",gdshowsdb
+1970-11-23,1,venue,Anderson Theater,deadlyarchive,Anderson Theatre,gdshowsdb
+1970-12-23,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1970-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1971-01-21,1,venue,"Freeborn Hall, UC Davis",gdshowsdb,"Freeborn Hall, University of California",deadlyarchive
+1971-01-22,1,venue,"Gymnasium, Lane Community College",gdshowsdb,Lane Community College,deadlyarchive
+1971-02-18,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-02-20,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-02-21,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-02-23,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-02-24,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-03-03,1,venue,Carousel Ballroom,gdshowsdb,Fillmore West,deadlyarchive
+1971-03-13,1,location,"East Lansing, MI",gdshowsdb,"Lansing, MI",deadlyarchive
+1971-03-13,1,venue,"Jenison Field House, Mi. State U.",deadlyarchive,"Jenison Field House, Michigan State University",gdshowsdb
+1971-03-20,1,venue,"Fieldhouse, University of Iowa",gdshowsdb,University of Iowa,deadlyarchive
+1971-03-21,1,venue,Expo Milwaukee Convention Center,gdshowsdb,Exposition Center,deadlyarchive
+1971-03-24,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1971-04-10,1,venue,"East Hall, Franklin & Marshall College",deadlyarchive,"Mayser Center, Franklin & Marshall College",gdshowsdb
+1971-04-12,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1971-04-14,1,venue,"Davis Gym, Bucknell University",gdshowsdb,Davis Gymnasium,deadlyarchive
+1971-04-15,1,venue,Allegheny College,deadlyarchive,"David Mead Field House, Allegheny College",gdshowsdb
+1971-04-18,1,venue,"Lusk Field House, S.U.C.N.Y",deadlyarchive,"Lusk Field House, SUNY",gdshowsdb
+1971-04-22,1,venue,Bangor Auditorium,gdshowsdb,Bangor Municipal Auditorium,deadlyarchive
+1971-05-29,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1971-05-30,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1971-06-21,1,location,Herouville,gdshowsdb,"Herouville, France",deadlyarchive
+1971-06-21,1,venue,Chateau D'Herouville,deadlyarchive,Chateau d'Herouville,gdshowsdb
+1971-07-31,1,venue,Yale Bowl,gdshowsdb,"Yale Bowl, Yale University",deadlyarchive
+1971-08-04,1,venue,Terminal Island Correctional Fac.,deadlyarchive,Terminal Island Correctional Facility,gdshowsdb
+1971-08-07,1,venue,Community Concourse Golden Hall,gdshowsdb,Golden Hall Community Concourse,deadlyarchive
+1971-10-19,1,venue,"Northrop Auditorium, U. of Minn.",deadlyarchive,"Northrop Auditorium, University of Minnesota",gdshowsdb
+1971-10-23,1,venue,Eastown Theater,deadlyarchive,Eastown Theatre,gdshowsdb
+1971-10-24,1,venue,Eastown Theater,deadlyarchive,Eastown Theatre,gdshowsdb
+1971-10-26,1,venue,"The Palestra, U. of Rochester",deadlyarchive,"The Palestra, University of Rochester",gdshowsdb
+1971-11-12,1,venue,San Antonio Civic Auditorium,deadlyarchive,San Antonio Municipal Auditorium,gdshowsdb
+1971-11-14,1,venue,"Daniel�Meyer Coliseum, Texas Christian University",gdshowsdb,Texas Christian University,deadlyarchive
+1971-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1972-01-02,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1972-03-05,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1972-03-21,1,venue,Academy Of Music,deadlyarchive,Academy of Music,gdshowsdb
+1972-04-07,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1972-04-07,1,venue,Empire Pool,gdshowsdb,Wembley Empire Pool,deadlyarchive
+1972-04-08,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1972-04-08,1,venue,Empire Pool,gdshowsdb,Wembley Empire Pool,deadlyarchive
+1972-04-11,1,location,Newcastle,gdshowsdb,"Newcastle, England",deadlyarchive
+1972-04-11,1,venue,City Hall,gdshowsdb,Newcastle City Hall,deadlyarchive
+1972-04-14,1,location,Copenhagen,gdshowsdb,"Copenhagen, Denmark",deadlyarchive
+1972-04-14,1,venue,Tivoli Concert Hall,gdshowsdb,Tivoli Theater,deadlyarchive
+1972-04-16,1,location,Aarhus,gdshowsdb,"Aarhus, Denmark",deadlyarchive
+1972-04-16,1,venue,Stakladen Cafeteria (Aarhus University),gdshowsdb,"Stakladen, Aarhus University",deadlyarchive
+1972-04-17,1,location,Copenhagen,gdshowsdb,"Copenhagen, Denmark",deadlyarchive
+1972-04-21,1,location,Bremen,gdshowsdb,"Bremen, Germany",deadlyarchive
+1972-04-24,1,location,Dusseldorf,gdshowsdb,"Düsseldorf, Germany",deadlyarchive
+1972-04-26,1,location,Frankfurt,gdshowsdb,"Frankfurt, Germany",deadlyarchive
+1972-04-26,1,venue,Jahrhundert Halle,deadlyarchive,Jahrhunderthalle,gdshowsdb
+1972-04-29,1,location,Hamburg,gdshowsdb,"Hamburg, Germany",deadlyarchive
+1972-05-03,1,location,Paris,gdshowsdb,"Paris, France",deadlyarchive
+1972-05-03,1,venue,Olympia,gdshowsdb,Olympia Theater,deadlyarchive
+1972-05-04,1,location,Paris,gdshowsdb,"Paris, France",deadlyarchive
+1972-05-04,1,venue,Olympia,gdshowsdb,Olympia Theater,deadlyarchive
+1972-05-07,1,location,Wigan,gdshowsdb,"Wigan, England",deadlyarchive
+1972-05-10,1,location,Amsterdam,gdshowsdb,"Amsterdam, Netherlands",deadlyarchive
+1972-05-11,1,location,Rotterdam,gdshowsdb,"Rotterdam, Netherlands",deadlyarchive
+1972-05-11,1,venue,"Grote Zaal, De Doelen",gdshowsdb,Rotterdam Civic Hall,deadlyarchive
+1972-05-13,1,location,Lille,gdshowsdb,"Lille, France",deadlyarchive
+1972-05-16,1,location,Luxembourg,gdshowsdb,"Luxembourg, Luxembourg",deadlyarchive
+1972-05-16,1,venue,Radio Luxembourg,gdshowsdb,Theatre Hall,deadlyarchive
+1972-05-18,1,location,Munich,gdshowsdb,"München, Germany",deadlyarchive
+1972-05-18,1,venue,Kongressaal Deutsches Museum,deadlyarchive,"Kongresssaal, Deutsches Museum",gdshowsdb
+1972-05-23,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1972-05-23,1,venue,Lyceum,gdshowsdb,Lyceum Ballroom,deadlyarchive
+1972-05-24,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1972-05-24,1,venue,Lyceum,gdshowsdb,Lyceum Ballroom,deadlyarchive
+1972-05-25,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1972-05-25,1,venue,Lyceum,gdshowsdb,Lyceum Ballroom,deadlyarchive
+1972-05-26,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1972-05-26,1,venue,Lyceum,gdshowsdb,Lyceum Ballroom,deadlyarchive
+1972-07-21,1,venue,Paramount Northwest Theater,deadlyarchive,Paramount Northwest Theatre,gdshowsdb
+1972-07-22,1,venue,Paramount Northwest Theater,deadlyarchive,Paramount Northwest Theatre,gdshowsdb
+1972-07-25,1,venue,Paramount Theater,deadlyarchive,Paramount Theatre,gdshowsdb
+1972-07-26,1,venue,Paramount Theater,deadlyarchive,Paramount Theatre,gdshowsdb
+1972-09-03,1,venue,"Folsom Field, U of Colorado",deadlyarchive,"Folsom Field, University of Colorado Boulder",gdshowsdb
+1972-09-21,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1972-09-30,1,venue,American University,deadlyarchive,"Soccer Field, American University",gdshowsdb
+1972-10-02,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1972-10-09,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1972-10-23,1,venue,Milwaukee Performing Arts Center,deadlyarchive,Performing Arts Center,gdshowsdb
+1972-10-24,1,venue,Milwaukee Performing Arts Center,deadlyarchive,Performing Arts Center,gdshowsdb
+1972-10-26,1,venue,Cincinnati Music Hall,deadlyarchive,Music Hall,gdshowsdb
+1972-10-27,1,venue,Veterans Memorial Auditorium,gdshowsdb,Veterans' Memorial Hall,deadlyarchive
+1972-11-12,1,venue,Soldiers & Sailors Memorial Hall,gdshowsdb,Soldiers' and Sailors' Memorial Hall,deadlyarchive
+1972-11-13,1,venue,Soldiers & Sailors Memorial Hall,gdshowsdb,Soldiers and Sailors Memorial Hall,deadlyarchive
+1972-11-26,1,venue,San Antonio Civic Auditorium,deadlyarchive,San Antonio Municipal Auditorium,gdshowsdb
+1972-12-10,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1972-12-11,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1972-12-12,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1972-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1973-02-17,1,venue,St. Paul Auditorium,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
+1973-02-21,1,location,"Champaign, IL",gdshowsdb,"Urbana, IL",deadlyarchive
+1973-02-21,1,venue,"Assembly Hall, UIUC",gdshowsdb,"Assembly Hall, Univ. Of Illinois Urbana-Champaign",deadlyarchive
+1973-02-22,1,location,"Champaign, IL",gdshowsdb,"Urbana, IL",deadlyarchive
+1973-02-22,1,venue,"Assembly Hall, UIUC",gdshowsdb,"Assembly Hall, Univ. Of Illinois Urbana-Champaign",deadlyarchive
+1973-02-24,1,venue,"Field House, University Of Iowa",deadlyarchive,"Fieldhouse, University of Iowa",gdshowsdb
+1973-02-26,1,venue,Pershing Auditorium,gdshowsdb,Pershing Municipal Auditorium,deadlyarchive
+1973-03-24,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1973-03-26,1,venue,Baltimore Civic Center,gdshowsdb,Civic Center,deadlyarchive
+1973-03-28,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1973-05-13,1,venue,Iowa State Fairgrounds,deadlyarchive,State Fairgrounds,gdshowsdb
+1973-05-20,1,location,"Goleta, CA",gdshowsdb,"Santa Barbara, CA",deadlyarchive
+1973-05-20,1,venue,"Campus Stadium, UCSB",deadlyarchive,"Harder Stadium, UC Santa Barbara",gdshowsdb
+1973-06-22,1,location,Vancouver,gdshowsdb,"Vancouver, BC",deadlyarchive
+1973-06-24,1,venue,Memorial Coliseum,deadlyarchive,Portland Memorial Coliseum,gdshowsdb
+1973-09-11,1,venue,College Of William & Mary Hall,deadlyarchive,"William and Mary Hall, College Of William and Mary",gdshowsdb
+1973-09-12,1,venue,College Of William & Mary Hall,deadlyarchive,"William and Mary Hall, College Of William and Mary",gdshowsdb
+1973-09-20,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1973-09-21,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1973-09-24,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1973-09-26,1,venue,Buffalo Memorial Auditorium,gdshowsdb,Community War Memorial Auditorium,deadlyarchive
+1973-10-27,1,venue,Indianapolis State Fair Coliseum,deadlyarchive,State Fair Coliseum,gdshowsdb
+1973-11-01,1,venue,"McGaw Hall, Northwestern University",gdshowsdb,"McGaw Memorial Hall, Northwestern University",deadlyarchive
+1973-11-09,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1973-11-10,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1973-11-11,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1973-11-23,1,venue,County Coliseum,deadlyarchive,El Paso County Coliseum,gdshowsdb
+1973-12-06,1,venue,Cleveland Convention Center,gdshowsdb,Public Hall,deadlyarchive
+1974-02-22,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1974-02-23,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1974-02-24,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1974-05-12,1,venue,"Mackay Stadium, University of Nevada",gdshowsdb,University Of Nevada,deadlyarchive
+1974-05-14,1,venue,"Adams Field House, University Of Montana",deadlyarchive,"Adams Field House, University of Montana",gdshowsdb
+1974-05-17,1,location,Vancouver,gdshowsdb,"Vancouver, BC",deadlyarchive
+1974-05-21,1,venue,"Edmundson Pavilion, University Of Washington",deadlyarchive,"Hec S. Edmundson Pavilion, University of Washington",gdshowsdb
+1974-05-25,1,location,"Goleta, CA",gdshowsdb,"Santa Barbara, CA",deadlyarchive
+1974-05-25,1,venue,"Campus Stadium, UCSB",deadlyarchive,"Harder Stadium, UC Santa Barbara",gdshowsdb
+1974-06-08,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",deadlyarchive
+1974-06-08,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,gdshowsdb
+1974-06-16,1,venue,Des Moines State Fair Grandstand,deadlyarchive,State Fairgrounds,gdshowsdb
+1974-06-30,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1974-07-21,1,location,"Hollywood, CA",gdshowsdb,"Los Angeles, CA",deadlyarchive
+1974-07-25,1,venue,International Amphitheater,deadlyarchive,International Amphitheatre,gdshowsdb
+1974-08-04,1,venue,Civic Convention Hall Auditorium,gdshowsdb,Philadelphia Civic Arena,deadlyarchive
+1974-08-05,1,venue,Civic Convention Hall Auditorium,gdshowsdb,Philadelphia Civic Arena,deadlyarchive
+1974-09-09,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1974-09-10,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1974-09-11,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1974-09-14,1,location,Munich,gdshowsdb,"Munich, Germany",deadlyarchive
+1974-09-18,1,location,Dijon,gdshowsdb,"Dijon, France",deadlyarchive
+1974-09-18,1,venue,Parc Des Expositions,deadlyarchive,Parc des Expositions,gdshowsdb
+1974-09-20,1,location,Paris,gdshowsdb,"Paris, France",deadlyarchive
+1974-09-20,1,venue,Palais Des Sports,deadlyarchive,Palais des Sports,gdshowsdb
+1974-09-21,1,location,Paris,gdshowsdb,"Paris, France",deadlyarchive
+1974-09-21,1,venue,Palais Des Sports,deadlyarchive,Palais des Sports,gdshowsdb
+1974-10-16,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1974-10-17,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1974-10-18,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1974-10-19,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1974-10-20,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1975-06-17,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1975-09-28,1,venue,"Lindley Meadow, Golden Gate Park",gdshowsdb,"Lindley Meadows, Golden Gate Park",deadlyarchive
+1976-06-09,1,venue,Boston Music Hall,deadlyarchive,Music Hall,gdshowsdb
+1976-06-10,1,venue,Boston Music Hall,deadlyarchive,Music Hall,gdshowsdb
+1976-06-11,1,venue,Boston Music Hall,deadlyarchive,Music Hall,gdshowsdb
+1976-06-12,1,venue,Boston Music Hall,deadlyarchive,Music Hall,gdshowsdb
+1976-06-17,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1976-06-18,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1976-06-19,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1976-06-21,1,venue,The Tower Theatre,deadlyarchive,Tower Theater,gdshowsdb
+1976-06-22,1,venue,The Tower Theatre,deadlyarchive,Tower Theater,gdshowsdb
+1976-06-23,1,venue,The Tower Theatre,deadlyarchive,Tower Theater,gdshowsdb
+1976-06-24,1,venue,The Tower Theatre,deadlyarchive,Tower Theater,gdshowsdb
+1976-09-24,1,venue,College Of William & Mary Hall,deadlyarchive,"William and Mary Hall, College Of William and Mary",gdshowsdb
+1976-09-27,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1976-09-28,1,venue,Onondaga County War Memorial,gdshowsdb,Onongada County War Memorial,deadlyarchive
+1976-10-02,1,venue,Riverfront Arena,gdshowsdb,Riverfront Coliseum,deadlyarchive
+1976-10-09,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",deadlyarchive
+1976-10-09,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,gdshowsdb
+1976-10-10,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",deadlyarchive
+1976-10-10,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,gdshowsdb
+1977-02-27,1,location,"Goleta, CA",gdshowsdb,"Santa Barbara, CA",deadlists
+1977-02-27,1,location,"Goleta, CA",gdshowsdb,"Santa Barbara, CA",deadlyarchive
 1977-02-27,1,location,"Goleta, CA",jerrybase,"Santa Barbara, CA",deadlists
+1977-02-27,1,location,"Goleta, CA",jerrybase,"Santa Barbara, CA",deadlyarchive
+1977-02-27,1,venue,Robertson Gym - University Of California,deadlists,"Robertson Gym, U.C.S.B.",deadlyarchive
+1977-02-27,1,venue,Robertson Gym - University Of California,deadlists,"Robertson Gym, UC Santa Barbara",gdshowsdb
 1977-02-27,1,venue,Robertson Gym - University Of California,deadlists,"Robertson Gym, UC Santa Barbara",jerrybase
+1977-02-27,1,venue,"Robertson Gym, U.C.S.B.",deadlyarchive,"Robertson Gym, UC Santa Barbara",gdshowsdb
+1977-02-27,1,venue,"Robertson Gym, U.C.S.B.",deadlyarchive,"Robertson Gym, UC Santa Barbara",jerrybase
+1977-03-18,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-03-18,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-03-18,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-03-18,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1977-03-19,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-03-19,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-03-19,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-03-19,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1977-03-20,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-03-20,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-03-20,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-03-20,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1977-04-22,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
+1977-04-22,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
 1977-04-22,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1977-04-22,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1977-04-23,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,deadlists
+1977-04-23,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1977-04-23,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,jerrybase
+1977-04-25,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,deadlists
+1977-04-25,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1977-04-25,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1977-04-26,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,deadlists
+1977-04-26,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1977-04-26,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1977-04-27,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,deadlists
+1977-04-27,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1977-04-27,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1977-05-05,1,venue,New Haven Coliseum,deadlists,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb
 1977-05-05,1,venue,New Haven Coliseum,deadlists,New Haven Coliseum Veterans Memorial Coliseum,jerrybase
+1977-05-05,1,venue,New Haven Coliseum,deadlists,Veterans Memorial Coliseum,deadlyarchive
+1977-05-05,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans Memorial Coliseum,deadlyarchive
+1977-05-05,1,venue,New Haven Coliseum Veterans Memorial Coliseum,jerrybase,Veterans Memorial Coliseum,deadlyarchive
+1977-05-08,1,venue,Barton Hall - Cornell University,deadlists,"Barton Hall, Cornell University",deadlyarchive
+1977-05-08,1,venue,Barton Hall - Cornell University,deadlists,"Barton Hall, Cornell University",gdshowsdb
 1977-05-08,1,venue,Barton Hall - Cornell University,deadlists,"Barton Hall, Cornell University",jerrybase
+1977-05-09,1,venue,Buffalo Memorial Auditorium,deadlyarchive,War Memorial,deadlists
+1977-05-09,1,venue,Buffalo Memorial Auditorium,gdshowsdb,War Memorial,deadlists
 1977-05-09,1,venue,Buffalo Memorial Auditorium,jerrybase,War Memorial,deadlists
+1977-05-11,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,deadlists
+1977-05-11,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
+1977-05-11,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,jerrybase
+1977-05-15,1,venue,St. Louis Arena,deadlists,The Arena,deadlyarchive
+1977-05-15,1,venue,St. Louis Arena,gdshowsdb,The Arena,deadlyarchive
+1977-05-15,1,venue,St. Louis Arena,jerrybase,The Arena,deadlyarchive
+1977-05-17,1,venue,Coliseum - University of Alabama,deadlists,"Memorial Coliseum, University Of Alabama",deadlyarchive
+1977-05-17,1,venue,Coliseum - University of Alabama,deadlists,"University of Alabama, Memorial Coliseum",gdshowsdb
 1977-05-17,1,venue,Coliseum - University of Alabama,deadlists,"University of Alabama, Memorial Coliseum",jerrybase
+1977-05-17,1,venue,"Memorial Coliseum, University Of Alabama",deadlyarchive,"University of Alabama, Memorial Coliseum",gdshowsdb
+1977-05-17,1,venue,"Memorial Coliseum, University Of Alabama",deadlyarchive,"University of Alabama, Memorial Coliseum",jerrybase
+1977-05-21,1,venue,Lakeland Civic Center,deadlists,Lakeland Civic Center Arena,gdshowsdb
 1977-05-21,1,venue,Lakeland Civic Center,deadlists,Lakeland Civic Center Arena,jerrybase
+1977-05-21,1,venue,Lakeland Civic Center,deadlyarchive,Lakeland Civic Center Arena,gdshowsdb
+1977-05-21,1,venue,Lakeland Civic Center,deadlyarchive,Lakeland Civic Center Arena,jerrybase
+1977-05-22,1,venue,Sportatorium,deadlists,The Sportatorium,deadlyarchive
+1977-05-22,1,venue,Sportatorium,gdshowsdb,The Sportatorium,deadlyarchive
+1977-05-22,1,venue,Sportatorium,jerrybase,The Sportatorium,deadlyarchive
+1977-05-25,1,venue,Mosque,deadlists,The Mosque,deadlyarchive
+1977-05-25,1,venue,Mosque,gdshowsdb,The Mosque,deadlyarchive
+1977-05-25,1,venue,Mosque,jerrybase,The Mosque,deadlyarchive
+1977-06-04,1,venue,Great Western Forum,gdshowsdb,The Forum,deadlists
+1977-06-04,1,venue,Great Western Forum,gdshowsdb,The Forum,deadlyarchive
 1977-06-04,1,venue,Great Western Forum,jerrybase,The Forum,deadlists
+1977-06-04,1,venue,Great Western Forum,jerrybase,The Forum,deadlyarchive
+1977-06-07,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-06-07,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-06-07,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-06-07,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1977-06-08,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-06-08,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-06-08,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-06-08,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1977-06-09,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-06-09,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-06-09,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-06-09,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1977-09-28,1,venue,Paramount Northwest Theatre,gdshowsdb,Paramount Theatre,deadlists
+1977-09-28,1,venue,Paramount Northwest Theatre,gdshowsdb,Paramount Theatre,deadlyarchive
 1977-09-28,1,venue,Paramount Northwest Theatre,jerrybase,Paramount Theatre,deadlists
+1977-09-28,1,venue,Paramount Northwest Theatre,jerrybase,Paramount Theatre,deadlyarchive
+1977-09-29,1,venue,Paramount Northwest Theatre,gdshowsdb,Paramount Theatre,deadlists
+1977-09-29,1,venue,Paramount Northwest Theatre,gdshowsdb,Paramount Theatre,deadlyarchive
 1977-09-29,1,venue,Paramount Northwest Theatre,jerrybase,Paramount Theatre,deadlists
+1977-09-29,1,venue,Paramount Northwest Theatre,jerrybase,Paramount Theatre,deadlyarchive
+1977-10-06,1,venue,Activity Center - Arizona State University,deadlists,"Activity Center, Arizona State University",deadlyarchive
+1977-10-06,1,venue,Activity Center - Arizona State University,deadlists,"Activity Center, Arizona State University",gdshowsdb
 1977-10-06,1,venue,Activity Center - Arizona State University,deadlists,"Activity Center, Arizona State University",jerrybase
+1977-10-07,1,venue,University Arena (aka The Pit') - University Of New Mexico,deadlists,"University Arena, University Of New Mexico",deadlyarchive
+1977-10-07,1,venue,University Arena (aka The Pit') - University Of New Mexico,deadlists,"University Arena, University of New Mexico",gdshowsdb
 1977-10-07,1,venue,University Arena (aka The Pit') - University Of New Mexico,deadlists,"University Arena, University of New Mexico",jerrybase
+1977-10-07,1,venue,"University Arena, University Of New Mexico",deadlyarchive,"University Arena, University of New Mexico",gdshowsdb
+1977-10-07,1,venue,"University Arena, University Of New Mexico",deadlyarchive,"University Arena, University of New Mexico",jerrybase
+1977-10-09,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,deadlyarchive
+1977-10-09,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,gdshowsdb
 1977-10-09,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,jerrybase
+1977-10-11,1,venue,Lloyd Noble Center - University of Oklahoma,deadlists,"Lloyd Noble Center, University Of Oklahoma",deadlyarchive
+1977-10-11,1,venue,Lloyd Noble Center - University of Oklahoma,deadlists,"Lloyd Noble Center, University of Oklahoma",gdshowsdb
 1977-10-11,1,venue,Lloyd Noble Center - University of Oklahoma,deadlists,"Lloyd Noble Center, University of Oklahoma",jerrybase
+1977-10-11,1,venue,"Lloyd Noble Center, University Of Oklahoma",deadlyarchive,"Lloyd Noble Center, University of Oklahoma",gdshowsdb
+1977-10-11,1,venue,"Lloyd Noble Center, University Of Oklahoma",deadlyarchive,"Lloyd Noble Center, University of Oklahoma",jerrybase
+1977-10-14,1,venue,Hofheinz Pavilion,deadlyarchive,Hofheinz Pavilion - University of Houston,deadlists
+1977-10-14,1,venue,Hofheinz Pavilion,gdshowsdb,Hofheinz Pavilion - University of Houston,deadlists
 1977-10-14,1,venue,Hofheinz Pavilion,jerrybase,Hofheinz Pavilion - University of Houston,deadlists
+1977-10-15,1,venue,Moody Coliseum - Southern Methodist University,deadlists,"Moody Coliseum, S.M.U",deadlyarchive
+1977-10-15,1,venue,Moody Coliseum - Southern Methodist University,deadlists,"Moody Coliseum, Southern Methodist University (SMU)",gdshowsdb
 1977-10-15,1,venue,Moody Coliseum - Southern Methodist University,deadlists,"Moody Coliseum, Southern Methodist University (SMU)",jerrybase
+1977-10-15,1,venue,"Moody Coliseum, S.M.U",deadlyarchive,"Moody Coliseum, Southern Methodist University (SMU)",gdshowsdb
+1977-10-15,1,venue,"Moody Coliseum, S.M.U",deadlyarchive,"Moody Coliseum, Southern Methodist University (SMU)",jerrybase
+1977-10-16,1,venue,Assembly Center - Louisiana State University,deadlists,"Assembly Center, Louisiana State University",gdshowsdb
 1977-10-16,1,venue,Assembly Center - Louisiana State University,deadlists,"Assembly Center, Louisiana State University",jerrybase
+1977-10-16,1,venue,Assembly Center - Louisiana State University,deadlists,"Assembly Center, Lousiana State University",deadlyarchive
+1977-10-16,1,venue,"Assembly Center, Louisiana State University",gdshowsdb,"Assembly Center, Lousiana State University",deadlyarchive
+1977-10-16,1,venue,"Assembly Center, Louisiana State University",jerrybase,"Assembly Center, Lousiana State University",deadlyarchive
+1977-10-28,1,location,"Kansas City, KS",deadlyarchive,"Kansas City, MO",deadlists
+1977-10-28,1,location,"Kansas City, KS",gdshowsdb,"Kansas City, MO",deadlists
 1977-10-28,1,location,"Kansas City, KS",jerrybase,"Kansas City, MO",deadlists
+1977-10-28,1,venue,Soldier's And Sailors Memorial Hall,deadlists,Soldiers & Sailors Memorial Hall,deadlyarchive
+1977-10-28,1,venue,Soldier's And Sailors Memorial Hall,deadlists,Soldiers & Sailors Memorial Hall,gdshowsdb
 1977-10-28,1,venue,Soldier's And Sailors Memorial Hall,deadlists,Soldiers & Sailors Memorial Hall,jerrybase
+1977-10-29,4,location,"DeKalb, IL",deadlists,"Dekalb, IL",gdshowsdb
 1977-10-29,4,location,"DeKalb, IL",deadlists,"Dekalb, IL",jerrybase
+1977-10-29,4,location,"DeKalb, IL",deadlyarchive,"Dekalb, IL",gdshowsdb
+1977-10-29,4,location,"DeKalb, IL",deadlyarchive,"Dekalb, IL",jerrybase
+1977-10-29,4,venue,Evans Field House - Northern Illinois University,deadlists,"Evans Field House, Northern Illinois University",deadlyarchive
+1977-10-29,4,venue,Evans Field House - Northern Illinois University,deadlists,"Evans Field House, Northern Illinois University",gdshowsdb
 1977-10-29,4,venue,Evans Field House - Northern Illinois University,deadlists,"Evans Field House, Northern Illinois University",jerrybase
+1977-10-30,4,venue,Assembly Hall,deadlyarchive,Assembly Hall - Indiana University,deadlists
+1977-10-30,4,venue,Assembly Hall,deadlyarchive,"Assembly Hall, Indiana University",gdshowsdb
+1977-10-30,4,venue,Assembly Hall,deadlyarchive,"Assembly Hall, Indiana University",jerrybase
+1977-10-30,4,venue,Assembly Hall - Indiana University,deadlists,"Assembly Hall, Indiana University",gdshowsdb
 1977-10-30,4,venue,Assembly Hall - Indiana University,deadlists,"Assembly Hall, Indiana University",jerrybase
+1977-11-02,4,location,Toronto,gdshowsdb,"Toronto, ON",deadlyarchive
+1977-11-02,4,location,Toronto,gdshowsdb,"Toronto, ON, Canada",deadlists
+1977-11-02,4,location,Toronto,jerrybase,"Toronto, ON",deadlyarchive
 1977-11-02,4,location,Toronto,jerrybase,"Toronto, ON, Canada",deadlists
+1977-11-02,4,location,"Toronto, ON",deadlyarchive,"Toronto, ON, Canada",deadlists
+1977-11-02,4,venue,Field House - Seneca College,deadlists,"Field House, Seneca College",deadlyarchive
+1977-11-02,4,venue,Field House - Seneca College,deadlists,"Field House, Seneca College",gdshowsdb
 1977-11-02,4,venue,Field House - Seneca College,deadlists,"Field House, Seneca College",jerrybase
+1977-11-04,5,venue,Cotterell Gym - Colgate University,deadlists,"Cotterell Gym, Colgate University",deadlyarchive
+1977-11-04,5,venue,Cotterell Gym - Colgate University,deadlists,"Cotterell Gym, Colgate University",gdshowsdb
 1977-11-04,5,venue,Cotterell Gym - Colgate University,deadlists,"Cotterell Gym, Colgate University",jerrybase
+1977-11-05,1,venue,Community War Memorial Auditorium,deadlists,Rochester Community War Memorial,gdshowsdb
 1977-11-05,1,venue,Community War Memorial Auditorium,deadlists,Rochester Community War Memorial,jerrybase
+1977-11-05,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1977-11-05,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,jerrybase
+1977-12-27,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-12-27,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-12-27,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-12-27,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1977-12-29,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-12-29,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-12-29,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-12-29,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1977-12-30,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-12-30,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-12-30,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-12-30,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1977-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1977-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-12-31,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1977-12-31,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1978-01-07,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1978-01-08,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1978-01-13,1,venue,Arlington Theater,deadlyarchive,Arlington Theatre,gdshowsdb
+1978-01-14,1,venue,Bakersfield Civic Auditorium,gdshowsdb,Bakersfield Memorial Auditorium,deadlyarchive
+1978-01-22,1,venue,"MacArthur Court, University of Oregon",gdshowsdb,"McArthur Court, University Of Oregon",deadlyarchive
+1978-01-31,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1978-02-01,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1978-02-05,1,venue,"Uni Dome, University Of Northern Iowa",deadlyarchive,"Uni-Dome, University of Northern Iowa",gdshowsdb
+1978-04-07,1,venue,Sportatorium,gdshowsdb,The Sportatorium,deadlyarchive
+1978-04-10,1,venue,Fox Theater,deadlyarchive,Fox Theatre,gdshowsdb
+1978-04-11,1,venue,Fox Theater,deadlyarchive,Fox Theatre,gdshowsdb
+1978-04-14,1,venue,"Cassell Coliseum, Virginia Polytechnic",deadlyarchive,"Cassell Coliseum, Virginia Tech",gdshowsdb
+1978-04-15,1,venue,William & Mary Hall,deadlyarchive,"William and Mary Hall, College Of William and Mary",gdshowsdb
+1978-04-18,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1978-04-19,1,venue,Veterans Memorial Auditorium,gdshowsdb,Veterans Memorial Hall,deadlyarchive
+1978-04-21,1,venue,"Rupp Arena, University Of Kentucky",deadlyarchive,"Rupp Arena, University of Kentucky",gdshowsdb
+1978-05-06,1,venue,"Patrick Gymnasium, University Of Vermont",deadlyarchive,"Patrick Gymnasium, University of Vermont",gdshowsdb
+1978-05-07,1,venue,"Field House, Rensselaer Polytechnic Institute",deadlyarchive,"RPI Fieldhouse, Rensselaer Polytechnic Institute",gdshowsdb
+1978-05-09,1,venue,Onondaga County War Memorial,gdshowsdb,Onongada County War Memorial,deadlyarchive
+1978-05-10,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans Memorial Coliseum,deadlyarchive
+1978-05-11,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1978-05-13,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1978-05-16,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1978-05-17,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1978-06-04,1,venue,"Campus Stadium, UC Santa Barbara",deadlyarchive,"Harder Stadium, UC Santa Barbara",gdshowsdb
+1978-06-25,1,venue,"Autzen Stadium, University Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1978-07-03,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
+1978-09-14,1,location,Cairo,gdshowsdb,"Cairo, Egypt",deadlyarchive
+1978-09-15,1,location,Cairo,gdshowsdb,"Cairo, Egypt",deadlyarchive
+1978-09-16,1,location,Cairo,gdshowsdb,"Cairo, Egypt",deadlyarchive
+1978-10-17,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1978-10-18,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1978-10-20,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1978-10-21,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1978-10-22,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1978-11-11,1,venue,NBC Studios,gdshowsdb,"Saturday Night Live, NBC Studios",deadlyarchive
+1978-11-16,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1978-11-17,1,venue,"Rambler Room, Loyola College",deadlyarchive,Uptown Theatre,gdshowsdb
+1978-11-18,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1978-11-21,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1978-12-17,1,venue,Fox Theater,deadlyarchive,Fox Theatre,gdshowsdb
+1978-12-19,1,venue,"Memorial Coliseum, Mississippi State Fairgrounds",deadlyarchive,Mississippi Coliseum,gdshowsdb
+1978-12-22,1,venue,Dallas Convention Center Arena,gdshowsdb,Dallas County Convention Center Arena,deadlyarchive
+1978-12-27,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1978-12-28,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1978-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1979-01-05,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1979-01-12,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1979-01-14,1,venue,Utica Memorial Auditorium,gdshowsdb,Utica Memorial Coliseum,deadlyarchive
+1979-01-15,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1979-01-17,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans Memorial Coliseum,deadlyarchive
+1979-02-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1979-05-07,1,venue,"Allan Kirby Field House, Lafayette College",deadlyarchive,"Kirby Fieldhouse, Lafayette College",gdshowsdb
+1979-05-08,1,location,"State College, PA",deadlyarchive,"University Park, PA",gdshowsdb
+1979-05-08,1,venue,"Recreation Hall, Penn State University",deadlyarchive,"Recreation Hall, Pennsylvania State University",gdshowsdb
+1979-05-11,1,location,"Billerica, MA",deadlyarchive,"North Billerica, MA",gdshowsdb
+1979-05-12,1,venue,"Alumni Stadium, University Of Massachusetts",deadlyarchive,"Alumni Stadium, University of Massachusetts",gdshowsdb
+1979-06-30,1,venue,Portland International Raceway,gdshowsdb,Portland International Speedway,deadlyarchive
+1979-07-01,1,venue,Seattle Center Arena,gdshowsdb,Seattle Center Coliseum,deadlyarchive
+1979-08-04,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1979-08-05,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1979-08-12,1,venue,Red Rocks Amphitheatre,gdshowsdb,Red Rocks Ampitheatre,deadlyarchive
+1979-08-31,1,location,"Glen Falls, NY",gdshowsdb,"Glens Falls, NY",deadlyarchive
+1979-10-24,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1979-10-25,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans Memorial Coliseum,deadlyarchive
+1979-11-05,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1979-11-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1979-11-09,1,venue,Buffalo Memorial Auditorium,gdshowsdb,Community War Memorial Auditorium,deadlyarchive
+1979-11-10,1,venue,Crisler Arena,deadlyarchive,"Crisler Arena, University of Michigan",gdshowsdb
+1979-11-23,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1979-11-24,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1979-12-03,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1979-12-05,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1979-12-26,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1979-12-27,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1979-12-28,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1979-12-30,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1979-12-31,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1980-01-13,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1980-03-30,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1980-03-31,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1980-04-01,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1980-04-05,1,venue,NBC Studios,gdshowsdb,"Saturday Night Live, NBC Studios",deadlyarchive
+1980-04-29,1,venue,Fox Theater,deadlyarchive,Fox Theatre,gdshowsdb
+1980-05-06,1,location,"State College, PA",deadlyarchive,"University Park, PA",gdshowsdb
+1980-05-08,1,location,"Glen Falls, NY",gdshowsdb,"Glens Falls, NY",deadlyarchive
+1980-06-05,1,venue,Compton Terrace,gdshowsdb,Compton Terrace Amphitheatre,deadlyarchive
+1980-06-07,1,venue,"Folsom Field, University Of Colorado",deadlyarchive,"Folsom Field, University of Colorado Boulder",gdshowsdb
+1980-06-08,1,venue,"Folsom Field, University Of Colorado",deadlyarchive,"Folsom Field, University of Colorado Boulder",gdshowsdb
+1980-08-16,1,venue,Southern Illinois University,deadlyarchive,"Southern Illinois University, Mississippi River Festival",gdshowsdb
+1980-08-17,1,venue,Kansas City Municipal Auditorium,deadlyarchive,Music Hall (Municipal Auditorium),gdshowsdb
+1980-08-19,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1980-08-20,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1980-08-21,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1980-08-27,1,venue,Pine Knob Music Theater,deadlyarchive,Pine Knob Music Theatre,gdshowsdb
+1980-08-29,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1980-08-30,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1980-09-02,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1980-09-03,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1980-09-06,1,venue,Maine State Fairgrounds,gdshowsdb,State Fairgrounds,deadlyarchive
+1980-09-25,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-09-26,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-09-27,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-09-29,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-09-30,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-02,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-03,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-04,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-06,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-07,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-09,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-10,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-11,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-13,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-10-14,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1980-11-26,1,venue,Sportatorium,gdshowsdb,The Sportatorium,deadlyarchive
+1980-11-28,1,venue,Lakeland Civic Center,deadlyarchive,Lakeland Civic Center Arena,gdshowsdb
+1980-11-29,1,venue,"Alligator Alley Gymnasium, University Of Florida",deadlyarchive,"Florida Gymnasium, University of Florida",gdshowsdb
+1980-11-30,1,venue,Fox Theater,deadlyarchive,Fox Theatre,gdshowsdb
+1980-12-06,1,venue,Mill Valley Recreation Center,deadlyarchive,Recreation Center,gdshowsdb
+1980-12-26,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1980-12-27,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1980-12-28,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1980-12-30,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1980-12-31,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1981-02-26,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1981-02-27,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1981-02-28,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
+1981-03-05,1,venue,Stanley Theater,deadlyarchive,Stanley Theatre,gdshowsdb
+1981-03-06,1,venue,Stanley Theater,deadlyarchive,Stanley Theatre,gdshowsdb
+1981-03-07,1,venue,"Cole Field House, University Of Maryland",deadlyarchive,"Cole Field House, University of Maryland",gdshowsdb
+1981-03-20,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1981-03-21,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1981-03-23,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1981-03-24,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1981-03-28,1,location,Essen,gdshowsdb,"Essen, Germany",deadlyarchive
+1981-05-02,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1981-05-04,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1981-05-05,1,location,"Glen Falls, NY",gdshowsdb,"Glens Falls, NY",deadlyarchive
+1981-05-07,1,venue,NBC Studios,gdshowsdb,"Tommorow With Tom Snyder, NBC Studios",deadlyarchive
+1981-05-11,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans Memorial Coliseum,deadlyarchive
+1981-05-12,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans Memorial Coliseum,deadlyarchive
+1981-07-05,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,gdshowsdb
+1981-07-07,1,venue,Kansas City Municipal Auditorium Arena,deadlyarchive,Music Hall (Municipal Auditorium),gdshowsdb
+1981-07-10,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
+1981-08-14,1,venue,Seattle Center Coliseum,deadlyarchive,Seattle Center Memorial Coliseum,gdshowsdb
+1981-08-16,1,venue,"MacArthur Court, University of Oregon",gdshowsdb,"McArthur Court, University Of Oregon",deadlyarchive
+1981-08-30,1,venue,Compton Terrace,gdshowsdb,Compton Terrace Amphitheatre,deadlyarchive
+1981-09-11,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1981-09-12,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1981-09-13,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1981-09-26,1,venue,Buffalo Memorial Auditorium,gdshowsdb,Community War Memorial Auditorium,deadlyarchive
+1981-09-30,1,location,Edinburgh,gdshowsdb,"Edinburgh, Scotland",deadlyarchive
+1981-10-02,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1981-10-03,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1981-10-04,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1981-10-06,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1981-10-08,1,location,Copenhagen,gdshowsdb,"Copenhagen, Denmark",deadlyarchive
+1981-10-08,1,venue,Forum Theater,deadlyarchive,Forum Theatre,gdshowsdb
+1981-10-10,1,location,Bremen,gdshowsdb,"Bremen, Germany",deadlyarchive
+1981-10-10,1,venue,Stadthalle,deadlyarchive,Stadthalle IV,gdshowsdb
+1981-10-12,1,location,Munich,gdshowsdb,"Munich, Germany",deadlyarchive
+1981-10-12,1,venue,Olympia Halle,deadlyarchive,Olympiahalle,gdshowsdb
+1981-10-13,1,location,"Russelsheim, Germany",deadlyarchive,R�sselsheim,gdshowsdb
+1981-10-13,1,venue,Walter Koebel Halle,deadlyarchive,Walter K�bel Halle,gdshowsdb
+1981-10-15,1,location,Amsterdam,gdshowsdb,"Amsterdam, Netherlands",deadlyarchive
+1981-10-15,1,venue,Club Melk Weg,deadlyarchive,Melk Weg,gdshowsdb
+1981-10-16,1,location,Amsterdam,gdshowsdb,"Amsterdam, Netherlands",deadlyarchive
+1981-10-16,1,venue,Club Melk Weg,deadlyarchive,Melk Weg,gdshowsdb
+1981-10-17,1,location,Paris,gdshowsdb,"Paris, France",deadlyarchive
+1981-10-17,1,venue,Hippodrome de Pantin,gdshowsdb,The Hippodrome,deadlyarchive
+1981-10-19,1,location,Barcelona,gdshowsdb,"Barcelona, Spain",deadlyarchive
+1981-10-19,1,venue,Palau dels Esports de Barcelona,gdshowsdb,Sports Palace,deadlyarchive
+1981-11-29,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1981-12-02,1,venue,"Assembly Hall, UIUC",gdshowsdb,"Assembly Hall, University Of Illinois",deadlyarchive
+1981-12-09,1,venue,"Activity Center, University of Colorado",gdshowsdb,"Events Center, University Of Colorado",deadlyarchive
+1981-12-26,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1981-12-27,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1981-12-28,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1981-12-30,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1981-12-31,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
+1982-02-16,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1982-02-17,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1982-02-19,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1982-02-20,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1982-03-13,1,venue,Centennial Coliseum,gdshowsdb,Reno Centennial Coliseum,deadlyarchive
+1982-04-03,1,venue,Scope,gdshowsdb,The Scope,deadlyarchive
+1982-04-05,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1982-04-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1982-04-08,1,venue,Onondaga County War Memorial,gdshowsdb,Onongada County War Memorial,deadlyarchive
+1982-04-09,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1982-04-11,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1982-04-12,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1982-04-14,1,location,"Glen Falls, NY",gdshowsdb,"Glens Falls, NY",deadlyarchive
+1982-05-21,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1982-05-22,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1982-05-23,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1982-07-25,1,venue,Compton Terrace,gdshowsdb,Compton Terrace Amphitheatre,deadlyarchive
+1982-08-01,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,gdshowsdb
+1982-08-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,gdshowsdb
+1982-08-06,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
+1982-08-10,1,venue,"Fieldhouse, University of Iowa",gdshowsdb,University Of Iowa Fieldhouse,deadlyarchive
+1982-08-28,1,venue,Oregon Country Fair,deadlyarchive,Oregon Country Fairgrounds,gdshowsdb
+1982-08-29,1,venue,Seattle Center Coliseum,deadlyarchive,Seattle Center Memorial Coliseum,gdshowsdb
+1982-09-05,1,venue,Glen Helen Regional Park,gdshowsdb,"US Festival, Glen Helen Regional Park",deadlyarchive
+1982-09-11,1,venue,West Palm Beach Auditorium,gdshowsdb,West Palm Beach Civic Center,deadlyarchive
+1982-09-12,1,venue,Lakeland Civic Center,deadlyarchive,Lakeland Civic Center Arena,gdshowsdb
+1982-09-14,1,venue,"University Hall, University Of Virginia",deadlyarchive,"University Hall, University of Virginia",gdshowsdb
+1982-09-23,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,New Haven Veterans Memorial Coliseum,deadlyarchive
+1982-10-09,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1982-10-10,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1982-10-17,1,venue,Downs of Santa Fe,gdshowsdb,Santa Fe Downs,deadlyarchive
+1982-11-25,1,location,Kingston,gdshowsdb,"Montego Bay, Jamaica",deadlyarchive
+1983-03-25,1,venue,Compton Terrace,gdshowsdb,Compton Terrace Amphitheatre,deadlyarchive
+1983-03-27,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1983-03-29,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1983-03-30,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1983-03-31,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1983-04-10,1,venue,"Coliseum, West Virginia University",gdshowsdb,West Virginia University Coliseum,deadlyarchive
+1983-04-13,1,venue,"Patrick Gymnasium, U of Vermont",deadlyarchive,"Patrick Gymnasium, University of Vermont",gdshowsdb
+1983-04-15,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1983-04-19,1,venue,"Alfond Arena, University Of Maine",deadlyarchive,"Alfond Arena, University of Maine",gdshowsdb
+1983-04-22,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans' Memorial Coliseum,deadlyarchive
+1983-04-23,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans' Memorial Coliseum,deadlyarchive
+1983-04-25,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1983-04-26,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1983-05-13,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1983-05-14,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1983-05-15,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1983-06-25,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
+1983-08-20,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1983-08-21,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1983-08-27,1,venue,Seattle Center Coliseum,deadlyarchive,Seattle Center Memorial Coliseum,gdshowsdb
+1983-08-29,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1983-08-30,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1983-08-31,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1983-09-02,1,venue,Boise State University Pavilion,gdshowsdb,Boise State University Pavillion,deadlyarchive
+1983-09-04,1,venue,Park West Ski Resort,deadlyarchive,ParkWest Ski Resort,gdshowsdb
+1983-09-10,1,venue,Downs of Santa Fe,gdshowsdb,Santa Fe Downs,deadlyarchive
+1983-09-11,1,venue,Downs of Santa Fe,gdshowsdb,Santa Fe Downs,deadlyarchive
+1983-10-20,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1983-10-21,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1983-10-30,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
+1983-10-31,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
+1984-03-28,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
+1984-03-29,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
+1984-03-31,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
+1984-04-01,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
+1984-04-07,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1984-04-16,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1984-04-17,1,location,"Niagara Falls, NY",deadlyarchive,"Niagra Falls, NY",gdshowsdb
+1984-04-17,1,venue,Niagara Falls Convention Center,deadlyarchive,Niagra Falls Convention Center,gdshowsdb
+1984-04-19,1,venue,Civic Convention Hall Auditorium,gdshowsdb,Philadelphia Civic Center,deadlyarchive
+1984-04-20,1,venue,Civic Convention Hall Auditorium,gdshowsdb,Philadelphia Civic Center,deadlyarchive
+1984-04-21,1,venue,Civic Convention Hall Auditorium,gdshowsdb,Philadelphia Civic Center,deadlyarchive
+1984-04-23,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans' Memorial Coliseum,deadlyarchive
+1984-04-24,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans' Memorial Coliseum,deadlyarchive
+1984-04-29,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1984-04-30,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1984-05-06,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1984-05-07,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1984-05-08,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1984-06-09,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1984-06-10,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1984-06-12,1,venue,Red Rocks Amphitheatre,gdshowsdb,Red Rocks Ampitheatre,deadlyarchive
+1984-06-13,1,venue,Red Rocks Amphitheatre,gdshowsdb,Red Rocks Ampitheatre,deadlyarchive
+1984-06-14,1,venue,Red Rocks Amphitheatre,gdshowsdb,Red Rocks Ampitheatre,deadlyarchive
+1984-06-21,1,location,Maple,gdshowsdb,"Maple, ON",deadlyarchive
+1984-06-21,1,venue,Kingswood Music Theater,deadlyarchive,Kingswood Music Theatre,gdshowsdb
+1984-06-30,1,venue,Indianapolis Sports Center,gdshowsdb,Indianapolis Sports and Music Center,deadlyarchive
+1984-07-01,1,venue,Pine Knob Music Theater,deadlyarchive,Pine Knob Music Theatre,gdshowsdb
+1984-07-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,gdshowsdb
+1984-07-13,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1984-07-14,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1984-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1984-10-08,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1984-10-09,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1984-10-20,1,venue,"Carrier Dome, Syracuse U",deadlyarchive,"Carrier Dome, Syracuse University",gdshowsdb
+1985-03-24,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1985-03-25,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
+1985-04-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1985-04-07,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1985-04-08,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1985-04-13,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1985-04-14,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1985-04-27,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1985-04-28,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1985-06-14,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-16,1,venue,"Greek Theater, U. of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-24,1,venue,River Bend Music Center,deadlyarchive,Riverbend Music Center,gdshowsdb
+1985-07-02,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1985-08-24,1,location,"Donner Summit, CA",gdshowsdb,"Donner's Summit, CA",deadlyarchive
+1985-09-02,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,gdshowsdb
+1985-09-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,gdshowsdb
+1985-09-15,1,venue,"Devore Field, Southwestern College",gdshowsdb,"Devore Field, Southwestern U",deadlyarchive
+1985-10-25,1,venue,Sportatorium,gdshowsdb,The Sportatorium,deadlyarchive
+1985-10-26,1,venue,Sun Dome,deadlyarchive,"Sun Dome, University of South Florida",gdshowsdb
+1985-10-28,1,venue,Fox Theater,deadlyarchive,Fox Theatre,gdshowsdb
+1985-10-29,1,venue,Fox Theater,deadlyarchive,Fox Theatre,gdshowsdb
+1985-10-31,1,venue,"Carolina Coliseum Arena, Univ. of S. Carolina",gdshowsdb,"Carolina Coliseum, University Of South Carolina",deadlyarchive
+1985-11-04,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1985-11-05,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1985-11-07,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1985-11-08,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1985-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1985-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1986-03-23,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1986-03-24,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1986-03-25,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1986-04-12,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1986-04-13,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1986-05-10,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1986-05-11,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1986-06-20,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1986-06-21,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1986-06-22,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1986-12-15,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1986-12-16,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1986-12-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1987-03-02,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1987-03-03,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1987-03-29,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1987-03-30,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1987-03-31,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1987-04-02,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1987-04-03,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1987-04-04,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1987-04-09,1,venue,UIC Pavilion,deadlyarchive,"UIC Pavilion, University of Illinois, Chicago",gdshowsdb
+1987-04-10,1,venue,UIC Pavilion,deadlyarchive,"UIC Pavilion, University of Illinois, Chicago",gdshowsdb
+1987-04-11,1,venue,UIC Pavilion,deadlyarchive,"UIC Pavilion, University of Illinois, Chicago",gdshowsdb
+1987-04-17,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1987-04-18,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1987-04-19,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1987-05-02,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1987-05-03,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1987-05-09,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",gdshowsdb
+1987-05-09,1,venue,Laguna Seca Raceway,gdshowsdb,Laguna Seca Recreation Area,deadlyarchive
+1987-05-10,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",gdshowsdb
+1987-05-10,1,venue,Laguna Seca Raceway,gdshowsdb,Laguna Seca Recreation Area,deadlyarchive
+1987-06-19,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1987-06-20,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1987-06-21,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1987-06-30,1,location,Maple,gdshowsdb,"Maple, ON",deadlyarchive
+1987-06-30,1,venue,Kingswood Music Theater,deadlyarchive,Kingswood Music Theatre,gdshowsdb
+1987-07-06,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1987-07-10,1,venue,John F Kennedy Stadium,deadlyarchive,John F. Kennedy Stadium,gdshowsdb
+1987-07-19,1,venue,"Autzen Stadium, University Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1987-07-24,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",deadlyarchive
+1987-07-24,1,venue,Oakland-Alameda County Coliseum Stadium,gdshowsdb,Oakland-Alameda County Stadium,deadlyarchive
+1987-08-18,1,location,"Chandler, AZ",gdshowsdb,"Tempe, AZ",deadlyarchive
+1987-08-20,1,venue,Park West Ski Resort,deadlyarchive,ParkWest Ski Resort,gdshowsdb
+1987-09-22,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1987-09-23,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1987-09-24,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1987-11-06,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1987-11-07,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1987-12-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1987-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1987-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1987-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1988-04-07,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1988-04-08,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1988-04-09,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1988-04-22,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1988-04-23,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1988-04-24,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1988-04-30,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1988-05-01,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1988-06-25,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",gdshowsdb
+1988-06-26,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1988-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-16,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-17,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-29,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",gdshowsdb
+1988-07-29,1,venue,Laguna Seca Raceway,gdshowsdb,Laguna Seca Recreation Area,deadlyarchive
+1988-07-30,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",gdshowsdb
+1988-07-30,1,venue,Laguna Seca Raceway,gdshowsdb,Laguna Seca Recreation Area,deadlyarchive
+1988-07-31,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",gdshowsdb
+1988-07-31,1,venue,Laguna Seca Raceway,gdshowsdb,Laguna Seca Recreation Area,deadlyarchive
+1988-08-28,1,venue,"Autzen Stadium, University Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1988-09-08,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1988-09-09,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1988-09-11,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1988-09-12,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1988-10-16,1,venue,Bayfront Center,deadlyarchive,Bayfront Center Arena,gdshowsdb
+1988-10-18,1,venue,Keifer Lakefront Arena,deadlyarchive,"Kiefer Lakefront Arena, University of New Orleans",gdshowsdb
+1988-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1988-12-29,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1988-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1989-02-05,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1989-02-06,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1989-02-07,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1989-02-10,1,venue,Great Western Forum,gdshowsdb,Great Western LA Forum,deadlyarchive
+1989-02-11,1,venue,Great Western Forum,gdshowsdb,Great Western LA Forum,deadlyarchive
+1989-02-12,1,venue,Great Western Forum,gdshowsdb,Great Western LA Forum,deadlyarchive
+1989-04-02,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1989-04-03,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1989-04-05,1,venue,Crisler Arena,deadlyarchive,"Crisler Arena, University of Michigan",gdshowsdb
+1989-04-06,1,venue,Crisler Arena,deadlyarchive,"Crisler Arena, University of Michigan",gdshowsdb
+1989-04-15,1,venue,Mecca,gdshowsdb,The Mecca,deadlyarchive
+1989-04-16,1,venue,Mecca,gdshowsdb,The Mecca,deadlyarchive
+1989-04-17,1,location,"Bloomington, MN",gdshowsdb,"Minneapolis, MN",deadlyarchive
+1989-04-28,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1989-04-29,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1989-04-30,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1989-05-06,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1989-05-07,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1989-05-27,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",deadlyarchive
+1989-05-27,1,venue,Oakland-Alameda County Coliseum Stadium,gdshowsdb,Oakland-Alameda County Stadium,deadlyarchive
+1989-07-04,1,location,"Buffalo, NY",gdshowsdb,"Orchard Park, NY",deadlyarchive
+1989-08-04,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1989-08-05,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1989-08-06,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1989-08-17,1,venue,The Greek Theatre - University of California,deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1989-08-18,1,venue,The Greek Theatre - University of California,deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1989-08-19,1,venue,The Greek Theatre - University Of California,deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1989-10-18,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1989-10-19,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1989-10-20,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1989-12-06,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1989-12-08,1,venue,Great Western Forum,gdshowsdb,Great Western LA Forum,deadlyarchive
+1989-12-09,1,venue,Great Western Forum,gdshowsdb,Great Western LA Forum,deadlyarchive
+1989-12-10,1,venue,Great Western Forum,gdshowsdb,Great Western LA Forum,deadlyarchive
+1989-12-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1989-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1989-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1989-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1990-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1990-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1990-02-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1990-03-21,1,location,Hamilton,gdshowsdb,"Hamilton, ON",deadlyarchive
+1990-03-22,1,location,Hamilton,gdshowsdb,"Hamilton, ON",deadlyarchive
+1990-03-28,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1990-03-29,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1990-03-30,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1990-05-05,1,venue,Cal State Dominguez Hills,deadlyarchive,California State U. Dominguez Hills,gdshowsdb
+1990-05-06,1,venue,Cal State Dominguez Hills,deadlyarchive,California State U. Dominguez Hills,gdshowsdb
+1990-06-08,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1990-06-09,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1990-06-10,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1990-06-23,1,venue,Autzen Stadium - University of Oregon,deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1990-06-24,1,venue,"Autzen Stadium, U. of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1990-07-04,1,venue,Sandstone Amphitheater,gdshowsdb,Sandstone Ampitheatre,deadlyarchive
+1990-07-10,1,venue,Carter-Finley Stadium,deadlyarchive,"Carter-Finley Stadium, North Carolina State University",gdshowsdb
+1990-07-14,1,venue,Foxboro Stadium,deadlyarchive,Sullivan Stadium,gdshowsdb
+1990-07-16,1,location,"Buffalo, NY",gdshowsdb,"Orchard Park, NY",deadlyarchive
+1990-07-21,1,venue,World Music Theater,deadlyarchive,World Music Theatre,gdshowsdb
+1990-07-22,1,venue,World Music Theater,deadlyarchive,World Music Theatre,gdshowsdb
+1990-07-23,1,venue,World Music Theater,deadlyarchive,World Music Theatre,gdshowsdb
+1990-09-10,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1990-09-11,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1990-09-12,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1990-10-13,1,location,Stockholm,gdshowsdb,"Stockholm, Sweden",deadlyarchive
+1990-10-13,1,venue,Ice Stadium,deadlyarchive,Johanneshov Isstadion,gdshowsdb
+1990-10-17,1,location,Essen,gdshowsdb,"Essen, Germany",deadlyarchive
+1990-10-17,1,venue,GrugaHalle,deadlyarchive,Grugahalle,gdshowsdb
+1990-10-19,1,location,Berlin,gdshowsdb,"Berlin, Germany",deadlyarchive
+1990-10-20,1,location,Berlin,gdshowsdb,"Berlin, Germany",deadlyarchive
+1990-10-22,1,location,Frankfurt,gdshowsdb,"Frankfurt, Germany",deadlyarchive
+1990-10-24,1,location,Hamburg,gdshowsdb,"Hamburg, Germany",deadlyarchive
+1990-10-24,1,venue,Sporthalle,gdshowsdb,Sportsahalle,deadlyarchive
+1990-10-27,1,location,Paris,gdshowsdb,"Paris, France",deadlyarchive
+1990-10-27,1,venue,The Zenith,deadlyarchive,Z�nith Paris,gdshowsdb
+1990-10-28,1,location,Paris,gdshowsdb,"Paris, France",deadlyarchive
+1990-10-28,1,venue,The Zenith,deadlyarchive,Z�nith Paris,gdshowsdb
+1990-10-30,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1990-10-31,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1990-11-01,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1990-12-03,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1990-12-04,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1990-12-09,1,venue,Compton Terrace,deadlyarchive,Compton Terrace Amphitheatre,gdshowsdb
+1990-12-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1990-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1990-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1990-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-02-19,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-02-20,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-02-21,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-03-28,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1991-03-29,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1991-04-28,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1991-05-03,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1991-05-04,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1991-05-05,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1991-06-01,1,venue,Los Angeles Coliseum,deadlyarchive,Los Angeles Memorial Coliseum,gdshowsdb
+1991-06-09,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",gdshowsdb
+1991-06-19,1,venue,Pine Knob Music Theater,deadlyarchive,Pine Knob Music Theatre,gdshowsdb
+1991-06-20,1,venue,Pine Knob Music Theater,deadlyarchive,Pine Knob Music Theatre,gdshowsdb
+1991-06-24,1,venue,Sandstone Amphitheater,gdshowsdb,Sandstone Ampitheatre,deadlyarchive
+1991-06-25,1,venue,Sandstone Amphitheater,gdshowsdb,Sandstone Ampitheatre,deadlyarchive
+1991-08-12,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1991-08-13,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1991-08-14,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1991-10-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-10-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-10-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-10-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-12-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1992-02-22,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1992-02-23,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1992-02-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1992-03-11,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1992-03-12,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1992-03-13,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1992-03-16,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1992-03-17,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1992-03-18,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1992-03-20,1,location,Hamilton,gdshowsdb,"Hamilton, ON",deadlyarchive
+1992-03-21,1,location,Hamilton,gdshowsdb,"Hamilton, ON",deadlyarchive
+1992-05-19,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1992-05-20,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1992-05-21,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1992-05-29,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1992-05-30,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1992-05-31,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V",deadlyarchive
+1992-06-06,1,location,"Buffalo, NY",gdshowsdb,"Orchard Park, NY",deadlyarchive
+1992-06-22,1,venue,Star Lake Amphitheater,gdshowsdb,Star Lake Amphitheatre,deadlyarchive
+1992-06-23,1,venue,Star Lake Amphitheater,gdshowsdb,Star Lake Amphitheatre,deadlyarchive
+1992-07-01,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",gdshowsdb
+1992-12-05,1,location,"Chandler, AZ",gdshowsdb,"Tempe, AZ",deadlyarchive
+1992-12-06,1,location,"Chandler, AZ",gdshowsdb,"Tempe, AZ",deadlyarchive
+1992-12-11,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1992-12-12,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1992-12-13,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1992-12-16,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1992-12-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-01-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-01-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-01-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-02-21,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-02-22,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-02-23,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-03-24,1,venue,"Dean E. Smith Center, Unversity of North Carolina",gdshowsdb,Dean Smith Center,deadlyarchive
+1993-03-25,1,venue,"Dean E. Smith Center, Unversity of North Carolina",gdshowsdb,Dean Smith Center,deadlyarchive
+1993-03-31,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1993-04-01,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1993-04-02,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1993-04-04,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1993-04-05,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1993-05-14,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1993-05-15,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1993-05-16,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1993-05-25,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1993-05-26,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1993-05-27,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1993-06-11,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",gdshowsdb
+1993-06-13,1,location,"Buffalo, NY",gdshowsdb,"Orchard Park, NY",deadlyarchive
+1993-08-22,1,venue,"Autzen Stadium, University Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1993-09-12,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1993-09-13,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1993-09-14,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1993-12-08,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1993-12-09,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1993-12-10,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1993-12-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-12-18,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-12-19,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-02-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-03-04,1,venue,Blockbuster Desert Sky Pavilion,gdshowsdb,Desert Sky Pavilion,deadlyarchive
+1994-03-05,1,venue,Blockbuster Desert Sky Pavilion,gdshowsdb,Desert Sky Pavilion,deadlyarchive
+1994-03-06,1,venue,Blockbuster Desert Sky Pavilion,gdshowsdb,Desert Sky Pavilion,deadlyarchive
+1994-03-23,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-03-24,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-03-25,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-03-27,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-03-28,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-04-04,1,venue,Orlando Arena,gdshowsdb,Sports Arena,deadlyarchive
+1994-06-08,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1994-06-09,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1994-06-10,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1994-06-13,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1994-06-14,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1994-06-17,1,venue,"Autzen Stadium, U. of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1994-06-18,1,venue,"Autzen Stadium, U. Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1994-06-19,1,venue,"Autzen Stadium, U. of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1994-06-24,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1994-06-25,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1994-06-26,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1994-07-13,1,venue,Franklin County Airport,deadlyarchive,Franklin County Field,gdshowsdb
+1994-07-29,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",gdshowsdb
+1994-10-05,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1994-10-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1994-10-07,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1994-12-08,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-12-09,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-12-11,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-12-12,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-12-15,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1994-12-16,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1994-12-18,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1994-12-19,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1995-02-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1995-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1995-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1995-03-17,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1995-03-18,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1995-03-19,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1995-04-01,1,venue,Pyramid Arena,deadlyarchive,The Pyramid,gdshowsdb
+1995-04-02,1,venue,Pyramid Arena,deadlyarchive,The Pyramid,gdshowsdb
+1995-04-04,1,venue,Birmingham Jefferson Convention Complex Coliseum,gdshowsdb,Jefferson Civic Center Coliseum,deadlyarchive
+1995-04-05,1,venue,Birmingham Jefferson Convention Complex Coliseum,gdshowsdb,Jefferson Civic Center Coliseum,deadlyarchive
+1995-05-19,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1995-05-20,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1995-05-21,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1995-05-24,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1995-05-25,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1995-05-26,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1995-06-15,1,venue,Franklin County Airport,deadlyarchive,Franklin County Field,gdshowsdb

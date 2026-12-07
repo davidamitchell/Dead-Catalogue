@@ -2,4 +2,6 @@ source_id,name
 archive_org,Internet Archive
 catalogue,Catalogue matching rules
 deadlists,The Deadlists Project
+deadlyarchive,deadlyarchive-data (pinned local copy)
+gdshowsdb,gdshowsdb (pinned local copy)
 jerrybase,Jerrybase

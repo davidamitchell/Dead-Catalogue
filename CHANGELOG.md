@@ -13,6 +13,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 - The reason stored for an unattached archive.org recording now counts shows known on its date, not events loaded in the run.
 
 ### Added
+- `data/` seeded once from the pinned gdshowsdb and deadlyarchive datasets for 1965 to 1995, so a full load needs far fewer requests. Only dates with one show in gdshowsdb got new events; multi-show dates are left to the live run (W-0040).
 - deadlyarchive connector (`src/sources/deadlyarchive.py`) reading the pinned local CSV dataset (W-0047).
 - gdshowsdb connector (`src/sources/gdshowsdb.py`) reading the pinned local dataset through `reader: local`; one connector per dataset schema (W-0047).
 - Every event has a stored UUID (`events.event_id`) and `data/event_lookup.csv` maps each source reference to it; schema version 3. Existing events were given ids once (W-0043, ADR-0017).

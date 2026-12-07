@@ -238,3 +238,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-07 — deadlyarchive connector
 
 - Added `src/sources/deadlyarchive.py`, fixture, tests, page and config entry. Core unchanged. The real file has comment lines with an empty date column; they are ignored.
+
+## 2026-12-07 — one-off seed from local datasets
+
+- Ran a throwaway script (not committed) that fed the two local connectors, loaded once per year, and exported `data/`. Existing events and ids were kept. Multi-show dates were not seeded; the live run handles them. Tests now take longer because the round-trip test reads the larger `data/`.
