@@ -215,3 +215,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-07 — precedence is a view, not a write
 
 - Resolving on demand from stored facts means a rule change needs no reload and cannot lose a losing value. A tie or missing rule is reported, never picked.
+
+## 2026-12-07 — random ids need the stored data as their source
+
+- A random id is only stable because `data/` is imported before each run; an empty database would mint different ids. Import must precede load, which the populate flow already does.

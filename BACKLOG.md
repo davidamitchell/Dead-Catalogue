@@ -1136,6 +1136,7 @@ Today our show number is copied from the jerrybase link suffix. In the jerrybase
 
 Needs discovery across all candidate datasets before design. Duplicate guard: the same ordered setlist on two dates is flagged.
 
+- First slice done 2026-12-07: every event has a stored UUID (`events.event_id`, kept through export, import and reload); `event_lookup` is committed in `data/` and filled with `own_event` / `date_match` rows, never remapped. Dependent tables are still keyed by date and show number. Open: the shared_reference, single_show_date and multi_show_date rules with evidence, unmatched ambiguous references, repeated-setlist flag.
 - Refined 2026-12-07 (sub-agent review): ADR-0017 accepted 2026-12-07; the lookup table is committed under `data/`; id is a random UUID (agent default, owner can revisit). First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
 
 ---

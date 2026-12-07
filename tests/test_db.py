@@ -231,4 +231,4 @@ def test_v1_database_is_migrated_with_rows_kept(tmp_path):
     assert conn.execute("SELECT show_date, show_number, act_id FROM events").fetchall() == [
         ("1970-02-14", 2, "grateful_dead")
     ]
-    assert conn.execute("PRAGMA user_version").fetchone()[0] == 2
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == 3

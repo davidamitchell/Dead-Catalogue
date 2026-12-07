@@ -225,3 +225,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Added `config/precedence.yaml`, `src/precedence.py` (resolved view: value and source, or unresolved) and ADR-0020. Tests cover missing rule, tie, self-disagreement, changed rule without reload, and facts and conflicts unchanged.
 - `src/queries.py` no longer names sources; it reads the `setlist` rule.
+
+## 2026-12-07 — W-0043 first slice: event UUIDs and lookup table
+
+- `events.event_id` (random UUID, assigned once, kept through export, import and reload); `event_lookup` table filled on load and never remapped; schema v3 migration gives ids to existing events. Committed `data/` regenerated once to carry the ids. Tests in `tests/test_event_ids.py`.

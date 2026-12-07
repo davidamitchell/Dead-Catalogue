@@ -11,7 +11,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from src.db import TABLES, rebuild_conflicts
+from src.db import TABLES, assign_event_ids, rebuild_conflicts, record_lookup
 from src.songs import resolve_songs
 
 
@@ -83,6 +83,9 @@ def import_all(conn: sqlite3.Connection, data_dir: str | Path) -> int:
                 rows,
             )
             total += len(rows)
+    with conn:
+        assign_event_ids(conn)
+        record_lookup(conn)
     rebuild_conflicts(conn)
     resolve_songs(conn)
     return total
