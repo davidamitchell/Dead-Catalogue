@@ -216,3 +216,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-07 — plain naming
 
 - Renamed "crosswalk" to "lookup table" in reference docs, ADR-0017 (file renamed) and the backlog. Earlier dated entries keep the old word.
+
+## 2026-12-07 — ADR-0017 accepted
+
+- Owner accepted ADR-0017 and the lookup table in `data/`. Id format set to a random UUID by the agent as a default. W-0043 is ready; first slice is migrating stored events to ids.

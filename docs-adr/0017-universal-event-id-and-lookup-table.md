@@ -1,6 +1,6 @@
 ---
 title: "ADR-0017: One universal event id, with a lookup table from each source's own reference"
-status: "Proposed"
+status: "Accepted"
 date: "2026-12-06"
 authors: "David Mitchell"
 tags: ["architecture", "decision", "schema"]
@@ -10,7 +10,7 @@ superseded_by: ""
 
 ## Status
 
-Proposed. If accepted it replaces the show-number rule in ADR-0004 (the rule that venue is never part of the key stays).
+Accepted 2026-12-07 by the project owner. It replaces the show-number rule in ADR-0004 (the rule that venue is never part of the key stays).
 
 ## Context
 
@@ -58,7 +58,7 @@ The architecture ([`docs/architecture.md`](../docs/architecture.md)) keeps every
 
 ## Implementation Notes
 
-- **IMP-001**: Open for the owner: whether the id is a random UUID or a stable hash, and whether the lookup table is committed under `data/`.
+- **IMP-001**: The lookup table is committed under `data/`, as the other state is (ADR-0011). The id is a random UUID, minted once and then stored; a hash would tie identity to whatever it was computed from. The UUID choice was made by the agent as the default, not stated by the owner; revisit before the migration if wanted.
 - **IMP-002**: Source-against-source evidence comes from `python -m scripts.compare_sources`; findings are in `learnings.md`.
 
 ## References

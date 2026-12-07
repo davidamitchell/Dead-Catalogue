@@ -1119,7 +1119,7 @@ Done. W-0040, W-0021 and W-0028 can now be refined from the findings.
 
 ## W-0043
 
-status: needing_refinement
+status: ready
 created: 2026-12-06
 updated: 2026-12-07
 
@@ -1135,7 +1135,7 @@ Today our show number is copied from the jerrybase link suffix. In the jerrybase
 
 Needs discovery across all candidate datasets before design. Duplicate guard: the same ordered setlist on two dates is flagged.
 
-- Refined 2026-12-07 (sub-agent review): Blocked on the owner accepting or revising ADR-0017, including the id format and where the lookup table is stored. First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
+- Refined 2026-12-07 (sub-agent review): ADR-0017 accepted 2026-12-07; the lookup table is committed under `data/`; id is a random UUID (agent default, owner can revisit). First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
 
 ---
 
