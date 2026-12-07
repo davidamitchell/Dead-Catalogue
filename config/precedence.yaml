@@ -12,4 +12,4 @@ fields:
   city: [jerrybase, deadlists]
   show_label: [jerrybase]
   # Which source's setlist the per-decade queries read; one version per event.
-  setlist: [jerrybase, deadlists]
+  setlist: [jerrybase, deadlists, gdshowsdb, deadlyarchive]

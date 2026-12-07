@@ -232,3 +232,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 
 - `load_dataset` rebuilds conflicts and song resolution each call, so looping it per month made the seed take far too long. Merge a year's batches and load once.
 - A seeded single-show date takes show number 1; if jerrybase numbers it differently the live run will add a second event for it. Check for this after the first live run.
+
+## 2026-12-07 — published totals differ by what they count
+
+- Three web totals for 'how many shows' disagree because they count different things. DeadBase X is the reference used; check any new figure's definition before comparing.

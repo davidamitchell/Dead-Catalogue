@@ -242,3 +242,9 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-07 — one-off seed from local datasets
 
 - Ran a throwaway script (not committed) that fed the two local connectors, loaded once per year, and exported `data/`. Existing events and ids were kept. Multi-show dates were not seeded; the live run handles them. Tests now take longer because the round-trip test reads the larger `data/`.
+
+## 2026-12-07 — coverage against a published total
+
+- Reference: DeadBase X (set lists chapter) states 2,318 concerts and 37,118 listed songs for 1965 to 1995. It is a published book, not a database; the song figure counts every set list entry, so it is comparable, not exact. Other web figures differ because they count different things (setlisting.com 1,744 concerts; gratefulstats.com 2,302 shows) and were not used.
+- Result on `data/` (one setlist per event, order from `config/precedence.yaml`): 2,238 events (96.5% of the published shows), 2,029 events with a setlist, 209 without, 39,271 entries (105.8% of the published entries).
+- Reading: about 80 shows are missing, most likely the multi-show dates the seed left for the live run; the entry count runs above the book's, so entry definitions differ and this is a sanity bound, not a match.

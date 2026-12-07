@@ -1,0 +1,10 @@
+# Published totals the catalogue is checked against (never used to fill data).
+# DeadBase counts every set list entry, so the song total is comparable, not exact.
+shows:
+  value: 2318
+  source: "DeadBase X, Set Lists chapter: 2,318 concerts, 1965 through 1995"
+  url: "http://www.dharmarose.com/info/dbx.html"
+songs:
+  value: 37118
+  source: "DeadBase X, Set Lists chapter: 37,118 songs listed across those concerts"
+  url: "http://www.dharmarose.com/info/dbx.html"
