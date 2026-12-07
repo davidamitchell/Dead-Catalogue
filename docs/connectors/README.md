@@ -25,9 +25,10 @@ Each connector page covers: what the source describes, how to look it up, identi
 | jerrybase | Shows | [jerrybase.md](jerrybase.md) |
 | deadlists | Shows | [deadlists.md](deadlists.md) |
 | gdshowsdb | Shows (local dataset) | [gdshowsdb.md](gdshowsdb.md) |
+| deadlyarchive | Shows (local dataset) | [deadlyarchive.md](deadlyarchive.md) |
 | jerrygarcia | Shows | [jerrygarcia.md](jerrygarcia.md) |
 | etree | Recordings | [etree.md](etree.md) |
 
-Only archive_org, jerrybase, deadlists and gdshowsdb are built as connectors; the others are documented from investigation.
+Only archive_org, jerrybase, deadlists, gdshowsdb and deadlyarchive are built as connectors; the others are documented from investigation.
 
 Local dataset connectors (ADR-0016) get a page each when they are built. Each dataset has its own schema, so each gets its own connector.

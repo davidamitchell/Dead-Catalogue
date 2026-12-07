@@ -234,3 +234,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Added `src/sources/gdshowsdb.py`, its fixture and tests, its connector page and a `config/sources.yaml` entry. The core is unchanged. It follows shows found by earlier connectors and skips, with a reason, any date it cannot match one to one.
 - Dataset keyed by its own per-date order, so multi-show dates are skipped, not guessed (numbering is the connector's concern).
+
+## 2026-12-07 — deadlyarchive connector
+
+- Added `src/sources/deadlyarchive.py`, fixture, tests, page and config entry. Core unchanged. The real file has comment lines with an empty date column; they are ignored.

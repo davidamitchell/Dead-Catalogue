@@ -15,3 +15,8 @@ sources:
     reader: local
     options:
       path: Claude-investigation/data/jefmsmit__gdshowsdb/data/gdshowsdb
+  - id: deadlyarchive
+    factory: "src.sources.deadlyarchive:create"
+    reader: local
+    options:
+      path: Claude-investigation/data/ednunezg__deadlyarchive-data
