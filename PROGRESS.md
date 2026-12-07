@@ -212,3 +212,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Live populate run 47763667968 on the branch (1977, all months): `data/` byte-identical to the committed files, rerun and restart checks OK, no unattached rows. Confirms W-0046 changed no stored output.
 - Refined W-0021 (now ready, first slice is one field), W-0036, W-0040, W-0043 and W-0007 after a sub-agent review; added W-0047 (local reader, ready). Owner questions left: accept or revise ADR-0017 (id format, crosswalk storage), which sources are retained and their licences, and whether the W-0007 comparison stays in phase 1.
+
+## 2026-12-07 — plain naming
+
+- Renamed "crosswalk" to "id map" in reference docs, ADR-0017 (file renamed) and the backlog. Earlier dated entries keep the old word.

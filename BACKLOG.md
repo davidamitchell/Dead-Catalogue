@@ -1125,7 +1125,7 @@ updated: 2026-12-07
 
 ### Outcome
 
-Stored events have persistent source-independent ids, and each source's reference is linked through a crosswalk that records the evidence. An ambiguous reference stays unmatched. A repeat load keeps ids and exports.
+Stored events have persistent source-independent ids, and each source's reference is linked through an id map that records the evidence. An ambiguous reference stays unmatched. A repeat load keeps ids and exports.
 
 ### Context
 
@@ -1135,7 +1135,7 @@ Today our show number is copied from the jerrybase link suffix. In the jerrybase
 
 Needs discovery across all candidate datasets before design. Duplicate guard: the same ordered setlist on two dates is flagged.
 
-- Refined 2026-12-07 (sub-agent review): Blocked on the owner accepting or revising ADR-0017, including the id format and where the crosswalk is stored. First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
+- Refined 2026-12-07 (sub-agent review): Blocked on the owner accepting or revising ADR-0017, including the id format and where the id map is stored. First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "ADR-0017: One universal event id, with a crosswalk from each source's own reference"
+title: "ADR-0017: One universal event id, with an id map from each source's own reference"
 status: "Proposed"
 date: "2026-12-06"
 authors: "David Mitchell"
@@ -22,7 +22,7 @@ The architecture ([`docs/architecture.md`](../docs/architecture.md)) keeps every
 
 1. An event has one universal id, minted by us, carrying no meaning and no dependence on any source. Once minted it is kept and never reused or changed.
 2. A connector reports, for each record, its own opaque reference, the date, and its own claim about which show of the day it is (a label or ordinal the connector interprets itself). The connector does all source-specific interpretation.
-3. The common stage stores a crosswalk: `source`, `source_reference`, `event_id`, `match_rule`, `evidence`. A reference with no evidence for a match stays unmatched with the reason; it is never forced.
+3. The common stage stores an id map: `source`, `source_reference`, `event_id`, `match_rule`, `evidence`. A reference with no evidence for a match stays unmatched with the reason; it is never forced.
 4. The deduplicate step matches records from different connectors using only normalised fields, in this order, each recorded as `match_rule`:
    - `shared_reference`: a connector declares that its reference is another source's reference.
    - `single_show_date`: each side reports one show on the date.
@@ -35,7 +35,7 @@ The architecture ([`docs/architecture.md`](../docs/architecture.md)) keeps every
 ### Positive
 
 - **POS-001**: A source can be added or switched (ADR-0016) without touching identity or the common stage.
-- **POS-002**: A wrong source reference costs one crosswalk row, not a wrong event.
+- **POS-002**: A wrong source reference costs one id map row, not a wrong event.
 - **POS-003**: Matching rules are explicit and testable on fixtures.
 
 ### Negative
@@ -58,7 +58,7 @@ The architecture ([`docs/architecture.md`](../docs/architecture.md)) keeps every
 
 ## Implementation Notes
 
-- **IMP-001**: Open for the owner: whether the id is a random UUID or a stable hash, and whether the crosswalk is committed under `data/`.
+- **IMP-001**: Open for the owner: whether the id is a random UUID or a stable hash, and whether the id map is committed under `data/`.
 - **IMP-002**: Source-against-source evidence comes from `python -m scripts.compare_sources`; findings are in `learnings.md`.
 
 ## References

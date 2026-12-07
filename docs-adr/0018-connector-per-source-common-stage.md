@@ -44,4 +44,4 @@ Sources differ in naming, numbering, identifiers and quirks. If those difference
 
 ## References
 
-- **REF-001**: [`docs/architecture.md`](../docs/architecture.md), [ADR-0016](0016-local-seed-then-source-by-configuration.md), [ADR-0017](0017-universal-event-id-and-crosswalk.md).
+- **REF-001**: [`docs/architecture.md`](../docs/architecture.md), [ADR-0016](0016-local-seed-then-source-by-configuration.md), [ADR-0017](0017-universal-event-id-and-id-map.md).
