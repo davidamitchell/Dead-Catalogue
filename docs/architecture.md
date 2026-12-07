@@ -59,8 +59,8 @@ The shape is enforced by the loader. A connector that cannot fill a field leaves
 Runs on normalised records from all connectors, never on raw source data.
 
 1. **Check.** Validate the shape and required fields; fail the run on a malformed dataset.
-2. **Deduplicate.** Decide which records describe the same real-world event, using the rules in [ADR-0017](../docs-adr/0017-universal-event-id-and-id-map.md). The same string or number in two sources is not evidence of the same event.
-3. **Stage.** Hold the resolved records, with the id map from each source's reference to the event id, ready to load.
+2. **Deduplicate.** Decide which records describe the same real-world event, using the rules in [ADR-0017](../docs-adr/0017-universal-event-id-and-lookup-table.md). The same string or number in two sources is not evidence of the same event.
+3. **Stage.** Hold the resolved records, with the lookup table from each source's reference to the event id, ready to load.
 
 ## Load and store
 

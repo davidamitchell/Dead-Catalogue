@@ -215,4 +215,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 ## 2026-12-07 — plain naming
 
-- Renamed "crosswalk" to "id map" in reference docs, ADR-0017 (file renamed) and the backlog. Earlier dated entries keep the old word.
+- Renamed "crosswalk" to "lookup table" in reference docs, ADR-0017 (file renamed) and the backlog. Earlier dated entries keep the old word.
