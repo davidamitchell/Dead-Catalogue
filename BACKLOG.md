@@ -1219,3 +1219,5 @@ ADR-0016 and ADR-0019. The registry accepts `reader: local` but every factory re
 ### Notes
 
 Pick one source with a pinned dataset to prove it; the choice is an implementation decision.
+
+- First slice done 2026-12-07: gdshowsdb connector with `reader: local` and a `path` option, offline fixture tests, registered in `config/sources.yaml` with no core change. Open: a path to read the web sources from saved files, and further dataset connectors (one per schema).

@@ -87,7 +87,7 @@ Built: the connector port, the registry and `config/sources.yaml`, connectors fo
 
 Not built:
 
-- The `local` reader (ADR-0016).
+- Switching a source between `local` and `remote` by configuration (ADR-0016). A dataset connector reads from a configured path and has no remote counterpart; the web connectors have no local one.
 - Event-id resolution beyond the first step (ADR-0017). Events carry a stored UUID and the lookup table records each reference, but the match rules with evidence are not built, and dependent tables are still keyed by date and show number.
 - A source name left in core code outside the run path, in `src/songs.py`. It belongs in configuration.
 - Act mapping per source. `config/acts.yaml` still carries one source's selection fields inside each act; moving them into that connector's options is open work.

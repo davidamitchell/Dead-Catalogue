@@ -219,3 +219,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-07 — random ids need the stored data as their source
 
 - A random id is only stable because `data/` is imported before each run; an empty database would mint different ids. Import must precede load, which the populate flow already does.
+
+## 2026-12-07 — one connector per dataset schema
+
+- Datasets of the same repository family still differ in schema, so each is its own connector. A local connector takes a `path` option and has no remote counterpart; the core only loops over connectors.

@@ -10,3 +10,8 @@ sources:
     factory: "src.sources.archive_org:create"
     options:
       year_index: true
+  - id: gdshowsdb
+    factory: "src.sources.gdshowsdb:create"
+    reader: local
+    options:
+      path: Claude-investigation/data/jefmsmit__gdshowsdb/data/gdshowsdb

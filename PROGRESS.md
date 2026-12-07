@@ -229,3 +229,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-07 — W-0043 first slice: event UUIDs and lookup table
 
 - `events.event_id` (random UUID, assigned once, kept through export, import and reload); `event_lookup` table filled on load and never remapped; schema v3 migration gives ids to existing events. Committed `data/` regenerated once to carry the ids. Tests in `tests/test_event_ids.py`.
+
+## 2026-12-07 — W-0047 first slice: local reader and gdshowsdb connector
+
+- Added `src/sources/gdshowsdb.py`, its fixture and tests, its connector page and a `config/sources.yaml` entry. The core is unchanged. It follows shows found by earlier connectors and skips, with a reason, any date it cannot match one to one.
+- Dataset keyed by its own per-date order, so multi-show dates are skipped, not guessed (numbering is the connector's concern).
