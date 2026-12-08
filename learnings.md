@@ -236,3 +236,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-07 — published totals differ by what they count
 
 - Three web totals for 'how many shows' disagree because they count different things. DeadBase X is the reference used; check any new figure's definition before comparing.
+
+## 2026-12-08 — the show gap is the multi-show dates
+
+- The seed only created dates with one show, so the shortfall against published totals is the multi-show dates. Check this first before suspecting a source is incomplete.

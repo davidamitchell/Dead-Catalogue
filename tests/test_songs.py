@@ -108,7 +108,7 @@ def test_a_curated_alias_resolves_a_spelling_that_normalisation_cannot():
 
 def _config_dir(tmp_path, songs_yaml):
     (tmp_path / "acts.yaml").write_text(
-        "acts:\n  - {act_id: gd, name: GD, jerrybase: {band: GD, act_type: GD}}\n"
+        "acts:\n  - {act_id: gd, name: GD, sources: {jerrybase: {band: GD, act_type: GD}}}\n"
     )
     (tmp_path / "songs.yaml").write_text(songs_yaml)
     return tmp_path / "acts.yaml"

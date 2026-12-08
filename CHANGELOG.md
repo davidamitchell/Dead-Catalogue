@@ -12,6 +12,9 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ### Changed
 - The reason stored for an unattached archive.org recording now counts shows known on its date, not events loaded in the run.
 
+### Changed
+- Act selection options moved from the shared act fields to `sources:` in `config/acts.yaml`, read only by their own connector (W-0036 first slice). Exports unchanged.
+
 ### Added
 - Coverage check (`src/coverage.py`, `scripts/coverage.py`) comparing the catalogue with published totals recorded with their source in `config/coverage_reference.yaml`; the setlist order now includes the two dataset sources (W-0027).
 - `data/` seeded once from the pinned gdshowsdb and deadlyarchive datasets for 1965 to 1995, so a full load needs far fewer requests. Only dates with one show in gdshowsdb got new events; multi-show dates are left to the live run (W-0040).

@@ -66,8 +66,8 @@ def test_a_band_is_added_by_config_alone(tmp_path):
     path = tmp_path / "acts.yaml"
     path.write_text(
         "acts:\n"
-        "  - {act_id: gd, name: Grateful Dead, jerrybase: {band: Grateful Dead, act_type: GD}}\n"
-        "  - {act_id: nrps, name: NRPS, jerrybase: {band: New Riders of the Purple Sage, act_type: Side-Project}}\n"
+        "  - {act_id: gd, name: Grateful Dead, sources: {jerrybase: {band: Grateful Dead, act_type: GD}}}\n"
+        "  - {act_id: nrps, name: NRPS, sources: {jerrybase: {band: New Riders of the Purple Sage, act_type: Side-Project}}}\n"
     )
     html = _year(
         _row(
@@ -88,7 +88,7 @@ def test_a_band_is_added_by_config_alone(tmp_path):
         "acts: []",
         "nothing: 1",
         "acts: [{act_id: a}]",
-        "recheck_weeks: 0\nacts: [{act_id: a, name: A, jerrybase: {band: A, act_type: A}}]",
+        "recheck_weeks: 0\nacts: [{act_id: a, name: A, sources: {jerrybase: {band: A, act_type: A}}}]",
     ],
 )
 def test_bad_config_is_rejected(tmp_path, text):

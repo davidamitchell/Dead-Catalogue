@@ -248,3 +248,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Reference: DeadBase X (set lists chapter) states 2,318 concerts and 37,118 listed songs for 1965 to 1995. It is a published book, not a database; the song figure counts every set list entry, so it is comparable, not exact. Other web figures differ because they count different things (setlisting.com 1,744 concerts; gratefulstats.com 2,302 shows) and were not used.
 - Result on `data/` (one setlist per event, order from `config/precedence.yaml`): 2,238 events (96.5% of the published shows), 2,029 events with a setlist, 209 without, 39,271 entries (105.8% of the published entries).
 - Reading: about 80 shows are missing, most likely the multi-show dates the seed left for the live run; the entry count runs above the book's, so entry definitions differ and this is a sanity bound, not a match.
+
+## 2026-12-08 — missing shows explained; act options per source
+
+- Compared the catalogue's dates with gdshowsdb's: every date it lacks is a multi-show date (the seed only created single-show dates), and the missing shows are exactly those. Closing them needs the live jerrybase run or the `multi_show_date` match rule; seeding them from gdshowsdb's own numbering was not done because it could create duplicates when jerrybase numbers them differently.
+- W-0036 first slice: `Act` no longer has jerrybase fields; each connector reads its own entry under `sources:` in `config/acts.yaml`. Still open: the jerrybase song id scheme in `src/songs.py`.

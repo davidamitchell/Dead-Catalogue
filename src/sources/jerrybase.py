@@ -90,7 +90,11 @@ def select_events(
 
     Skipped rows are returned with the reason, never dropped silently.
     """
-    by_band = {(a.jerrybase_band, a.jerrybase_act_type): a.act_id for a in config.acts}
+    by_band = {
+        (a.sources["jerrybase"]["band"], a.sources["jerrybase"]["act_type"]): a.act_id
+        for a in config.acts
+        if "jerrybase" in a.sources
+    }
     chosen: list[tuple[str, str]] = []
     skipped: list[tuple[str, str]] = []
     for row in rows:
