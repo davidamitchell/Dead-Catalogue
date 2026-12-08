@@ -24,3 +24,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0018](0018-connector-per-source-common-stage.md) | Connector per source, then a common stage and upsert load | Accepted |
 | [0019](0019-connector-port-and-registry.md) | Connector port owned by the core, with a configured registry | Accepted |
 | [0020](0020-precedence-in-yaml-resolved-view.md) | Precedence as YAML configuration and a resolved view | Accepted |
+| [0021](0021-run-log-standard-logging-json-lines.md) | Run log with standard logging, JSON lines, and a run summary kept out of the data | Proposed |

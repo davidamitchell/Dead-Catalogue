@@ -240,3 +240,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-08 — the show gap is the multi-show dates
 
 - The seed only created dates with one show, so the shortfall against published totals is the multi-show dates. Check this first before suspecting a source is incomplete.
+
+## 2026-12-08 — a run record in `data/` breaks re-run identity
+
+- A timestamped run row in the committed exports changes them on every run, which contradicts same-rows-same-exports. Keep run summaries in the artifact. The research agent could not open docs.python.org or OWASP directly; those citations rest on search snippets, and the run-summary practice has no authoritative source.

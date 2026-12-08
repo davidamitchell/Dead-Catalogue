@@ -624,24 +624,35 @@ Depends on W-0019, W-0020, W-0018.
 
 ## W-0023
 
-status: needing_refinement
+status: ready
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-08
 
 ### Outcome
 
-Every run writes a structured log (one JSON line per event) and a run summary row: start, end, source, requests made, cache hits, throttling events with wait and signal, challenge and robots refusals, rows added, conflicts found, and exit status. Logs are uploaded as workflow artifacts and the retention period is stated. Secrets never appear in them.
+Every populate run writes a JSON-lines log with one object per event and a `summary.json`. Both are uploaded as a workflow artifact with a stated 90-day retention. Neither is committed and the exports are identical on re-run. The log answers: what was fetched, what was served from cache, what was throttled (status, wait, and the header or rule that set it), what was refused (robots, challenge), and what changed. The summary holds the run id, start and end, status, counts by event name, rows added, conflicts found, and source. No credential or URL token appears in either.
 
 ### Context
 
-Condition 7. `remote-client-etiquette` asks that every throttling event be logged so limits are observable. The fetch client logs through `logging` today with no format or storage.
+Condition 7. `remote-client-etiquette` asks that every throttling event be logged. The convention was researched, not assumed; see ADR-0021 (Proposed): standard library `logging`, JSON lines, handlers configured only in script entry points, counts derived from events, and no log or run row in `data/`.
 
-Depends on W-0020 (run table) and W-0018.
+Depends on W-0020 (done) and W-0018. Feeds W-0024 (the weekly workflow uploads the artifact).
+
+### Acceptance
+
+- ADR-0021 is accepted by the owner first.
+- `src/runlog.py` configures logging once per script; no module outside `scripts/` adds a handler.
+- The fetch client emits named events (`request`, `cache_hit`, `throttle`, `robots_refused`, `challenge`) with fields; a test drives each through the fetcher with an injected transport and clock.
+- A test builds a run from a fixture and asserts the summary counts equal the event counts.
+- A test logs a URL with credentials and a query token and asserts neither appears.
+- Re-running `populate` on the same input leaves `data/` byte-identical.
+- The workflow uploads `build/` with `retention-days: 90` and `if: always()`.
+- A failed run writes a summary with a non-zero status.
 
 ### Notes
 
-- Decide whether logs are also kept in the repo or only as artifacts; artifacts expire. Tie to W-0019.
-- Test that a run's log can answer: what was fetched, what was refused, what changed.
+- Open for the owner: the empty `runs` table (keep, drop, or later use for a committed per-run record that excludes timestamps).
+- Research gaps are listed in ADR-0021; the run-summary convention has no authoritative source.
 
 ---
 

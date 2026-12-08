@@ -253,3 +253,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Compared the catalogue's dates with gdshowsdb's: every date it lacks is a multi-show date (the seed only created single-show dates), and the missing shows are exactly those. Closing them needs the live jerrybase run or the `multi_show_date` match rule; seeding them from gdshowsdb's own numbering was not done because it could create duplicates when jerrybase numbers them differently.
 - W-0036 first slice: `Act` no longer has jerrybase fields; each connector reads its own entry under `sources:` in `config/acts.yaml`. Still open: the jerrybase song id scheme in `src/songs.py`.
+
+## 2026-12-08 — W-0023 refined; ADR-0021 proposed
+
+- Researched logging conventions with a research sub-agent instead of choosing from habit. Result: standard library `logging`, handlers only at entry points, JSON lines to stdout and an artifact, no committed logs.
+- ADR-0021 (Proposed) records the choices and rejected alternatives. W-0023 is now `ready` with testable acceptance, pending the owner accepting the ADR.
