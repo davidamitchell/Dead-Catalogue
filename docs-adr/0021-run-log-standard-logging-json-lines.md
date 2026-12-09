@@ -1,6 +1,6 @@
 ---
 title: "ADR-0021: Run log with standard logging and JSON lines; the run ledger of ADR-0011 stays"
-status: "Proposed"
+status: "Accepted"
 date: "2026-12-08"
 authors: "David Mitchell"
 tags: ["architecture", "decision", "logging"]
@@ -10,7 +10,7 @@ superseded_by: ""
 
 ## Status
 
-Proposed, simplified at the owner's direction on 2026-12-09 (\"doesn't need overkill\") after a sub-agent review. The owner asked for the convention to be found, not assumed; the evidence is below and the choices follow it. Accept or change before W-0023 is built.
+Accepted 2026-12-09 by the project owner ("Yes and build"). Earlier: proposed, simplified at the owner's direction on 2026-12-09 (\"doesn't need overkill\") after a sub-agent review. The owner asked for the convention to be found, not assumed; the evidence is below and the choices follow it. Accept or change before W-0023 is built.
 
 ## Context
 

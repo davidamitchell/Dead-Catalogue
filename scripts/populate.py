@@ -13,10 +13,11 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import os
 import sqlite3
 import sys
 from collections import Counter
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -30,8 +31,11 @@ from src.pipeline import build_month
 from src.queries import per_decade
 from src.recheck import stored_state
 from src.registry import load_sources, make_connectors
+from src.runlog import configure, event
 
 COMMITTED = Path("data")
+OUT = Path("build/populate")
+log = logging.getLogger("populate")
 UA = "Dead-Catalogue/0.1 (+https://github.com/davidamitchell/Dead-Catalogue)"
 
 
@@ -48,9 +52,10 @@ def main(argv: list[str]) -> int:
     argv = argv if len(argv) > 1 else [str(year), "5"]
     rest = [m for m in argv[1:] if m]
     months = list(range(1, 13)) if rest == ["all"] else [int(m) for m in rest]
-    logging.basicConfig(level=logging.INFO, format="%(message)s")
-    out = Path("build/populate")
+    out = OUT
     out.mkdir(parents=True, exist_ok=True)
+    started = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    run_id = os.environ.get("RUN_ID") or f"populate-{year}-{'-'.join(map(str, months))}"
     db = out / "catalogue.db"
     db.unlink(missing_ok=True)
     (out / "restart.db").unlink(missing_ok=True)
@@ -58,7 +63,7 @@ def main(argv: list[str]) -> int:
     datasets: list[dict[str, Any]] = []
     try:
         if COMMITTED.exists():
-            print(f"restored {import_all(conn, COMMITTED)} rows from {COMMITTED}/")
+            event(log, "restored", rows=import_all(conn, COMMITTED), source=str(COMMITTED))
         requests: Counter[str] = Counter()
 
         def count(response: httpx.Response) -> None:
@@ -83,10 +88,26 @@ def main(argv: list[str]) -> int:
                 result = load_dataset(conn, data)
                 # written after every month so a timeout keeps the months already done
                 export_all(conn, out / "data")
-                print(f"{year}-{month:02d}: skipped {skipped}")
-                print(f"{year}-{month:02d}: {result}")
-            print(f"requests-signals: {dict(fetcher.signals)}")
-            print(f"requests made: {dict(requests)}")
+                event(log, "month", year=year, month=month, skipped=skipped, loaded=str(result))
+            event(
+                log,
+                "signals",
+                signals={h: sorted(v) for h, v in fetcher.signals.items()},
+                requests=dict(requests),
+            )
+        ledger = {
+            "runs": [
+                {
+                    "run_id": run_id,
+                    "started_at": started,
+                    "finished_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "status": "ok",
+                    "note": f"{year} months {' '.join(map(str, months))}",
+                }
+            ]
+        }
+        datasets.append(ledger)
+        load_dataset(conn, ledger)
         one = _digest(export_all(conn, out / "data"))
         _load_all(conn, datasets)
         two = _digest(export_all(conn, out / "data_rerun"))
@@ -103,16 +124,31 @@ def main(argv: list[str]) -> int:
             stats_again = per_decade(fresh)
         finally:
             fresh.close()
-        print(f"unattached: {conn.execute('SELECT * FROM unattached').fetchall()}")
-        print(f"counts: {counts(conn)}")
+        event(log, "unattached", rows=conn.execute("SELECT * FROM unattached").fetchall())
+        event(log, "counts", counts=str(counts(conn)))
     finally:
         conn.close()
     if one != two or one != three or stats != stats_again:
-        print("FAIL: a rerun or a restart changed files or query results", file=sys.stderr)
+        event(
+            log,
+            "failed",
+            level=logging.ERROR,
+            reason="a rerun or a restart changed files or query results",
+        )
         return 1
-    print("OK: rerun, restart-from-files and query results are identical")
+    event(log, "ok", result="rerun, restart-from-files and query results are identical")
     return 0
 
 
+def run(argv: list[str]) -> int:
+    configure(OUT / "run.jsonl")
+    try:
+        return main(argv)
+    except Exception as exc:
+        # the last line of the log says why the run stopped
+        event(log, "failed", level=logging.ERROR, reason=f"{type(exc).__name__}: {exc}")
+        return 1
+
+
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(run(sys.argv[1:]))

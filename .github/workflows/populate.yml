@@ -40,4 +40,8 @@ jobs:
         if: always()
         with:
           name: populate
-          path: build/populate
+          # the run log and outputs; the fetch cache holds raw pages and is left out
+          path: |
+            build/populate
+            !build/populate/_cache
+          retention-days: 90

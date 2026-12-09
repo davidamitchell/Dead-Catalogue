@@ -73,7 +73,7 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045, W-0046.
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0023, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045, W-0046.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
@@ -624,9 +624,9 @@ Depends on W-0019, W-0020, W-0018.
 
 ## W-0023
 
-status: ready
+status: done
 created: 2026-12-06
-updated: 2026-12-08
+updated: 2026-12-09
 
 ### Outcome
 
@@ -650,8 +650,8 @@ Depends on W-0020 (done) and W-0018. Feeds W-0024 (the weekly workflow uploads t
 
 ### Notes
 
+- Done 2026-12-09 (ADR-0021 accepted). `src/runlog.py` (JSON-lines formatter, URL redaction, `configure`, `event`); the fetch client logs `request`, `cache_hit`, `throttle`, `robots_refused` and `challenge`; `scripts/populate.py` logs through events, writes one `runs` row per run (id from `RUN_ID` or the year and months) and ends a failed run with a `failed` line and exit 1. The workflow uploads the outputs without the fetch cache, 90 days. Tests: `tests/test_runlog.py`. First real run still to come, so the `runs` ledger in `data/` fills then.
 - Kept deliberately small at the owner's direction. No summary file or counting handler; add one only if reading logs proves slow. The richer ledger question is W-0022's.
-- Research gaps are listed in ADR-0021; the run-summary convention has no authoritative source.
 
 ---
 

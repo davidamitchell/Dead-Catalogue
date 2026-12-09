@@ -248,3 +248,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-09 — check earlier ADRs before writing a new one
 
 - ADR-0011 had already decided the run ledger; the first draft of ADR-0021 ignored it. Search `docs-adr/` for the table or concept before proposing. Populate reads `data/` and writes exports under `build/populate`, so an idempotency check must compare the build output.
+
+## 2026-12-09 — configure logging before anything can fail
+
+- `run()` configures the log before parsing arguments, so even a bad argument ends with a `failed` line. The fetcher's host key is the origin (`https://host`), not the bare host. httpx logs each request at INFO, so `configure` raises it to WARNING to avoid duplicate lines.

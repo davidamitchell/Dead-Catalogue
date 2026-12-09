@@ -16,6 +16,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 - Act selection options moved from the shared act fields to `sources:` in `config/acts.yaml`, read only by their own connector (W-0036 first slice). Exports unchanged.
 
 ### Added
+- Run log (W-0023, ADR-0021): `populate` writes one JSON line per event to stdout and `build/populate/run.jsonl`, the fetch client names its requests, cache hits, throttles, robots refusals and challenges, URL credentials and query values are redacted, and each run adds a row to the `runs` ledger. The workflow uploads the outputs without the fetch cache.
 - Coverage check (`src/coverage.py`, `scripts/coverage.py`) comparing the catalogue with published totals recorded with their source in `config/coverage_reference.yaml`; the setlist order now includes the two dataset sources (W-0027).
 - `data/` seeded once from the pinned gdshowsdb and deadlyarchive datasets for 1965 to 1995, so a full load needs far fewer requests. Only dates with one show in gdshowsdb got new events; multi-show dates are left to the live run (W-0040).
 - deadlyarchive connector (`src/sources/deadlyarchive.py`) reading the pinned local CSV dataset (W-0047).

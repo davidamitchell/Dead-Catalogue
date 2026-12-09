@@ -266,3 +266,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-09 — ADR-0021 simplified
 
 - The owner said the logs only need to be readable. Dropped the summary file, counting handler and extra throttle fields. Kept standard logging, JSON lines to stdout and an artifact, secret redaction, and the ADR-0011 ledger row. W-0023 acceptance cut to match.
+
+## 2026-12-09 — W-0023 built
+
+- ADR-0021 accepted. Added `src/runlog.py`, named fetch events, a rewritten `scripts/populate.py` log, the `runs` ledger row, and the artifact change (no cache, 90 days). Eight new tests; the full suite, ruff and mypy pass.
+- Not yet exercised against live sites. The first live run will show the real log.

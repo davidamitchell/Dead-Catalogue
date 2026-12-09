@@ -24,6 +24,8 @@ from urllib.robotparser import RobotFileParser
 
 import httpx
 
+from src.runlog import event
+
 log = logging.getLogger(__name__)
 
 DEFAULT_INTERVAL = 1.5
@@ -268,8 +270,10 @@ class Fetcher:
             self._wall() < entry[0]["expires_at"]
             or self._wall() - entry[0].get("fetched_at", float("-inf")) < self.reuse_for
         ):
+            event(log, "cache_hit", url=url)
             return entry[1]
         if check_robots and not self.allowed(url):
+            event(log, "robots_refused", url=url)
             raise RobotsDisallowedError(url)
         validators: dict[str, str] = {}
         if entry:
@@ -334,10 +338,12 @@ class Fetcher:
                     )
                 url = urljoin(url, location)
                 if check_robots and not self.allowed(url):
+                    event(log, "robots_refused", url=url)
                     raise RobotsDisallowedError(url)
                 continue
             if response.status_code == 304 or 200 <= response.status_code < 300:
                 if response.status_code != 304 and is_challenge(response):
+                    event(log, "challenge", level=logging.WARNING, url=url)
                     raise ChallengeError(f"{url} returned a verification challenge, not content")
                 return Page(
                     url,
@@ -364,11 +370,13 @@ class Fetcher:
                 response = self.client.get(url, headers=validators, follow_redirects=False)
             except httpx.TransportError as exc:
                 last = f"{type(exc).__name__}: {exc}"
+                event(log, "request", host=host, url=url, status=None, error=type(exc).__name__)
                 self._failed(host)
                 if attempt == self.max_retries:
                     break
-                self._hold(host, backoff(attempt, self._rng()), "transport error", start)
+                self._hold(host, backoff(attempt, self._rng()), "transport error", start, None)
                 continue
+            event(log, "request", host=host, url=url, status=response.status_code)
             self._after_response(host, response)
             if response.status_code not in RETRY_STATUSES:
                 self._failures[host] = 0
@@ -385,8 +393,9 @@ class Fetcher:
             self._hold(
                 host,
                 wait,
-                f"{response.status_code} " + ("server asked" if asked is not None else "backoff"),
+                "server asked" if asked is not None else "backoff",
                 start,
+                response.status_code,
             )
         raise FetchError(f"{url} gave up after {self.max_retries + 1} attempts, last {last}")
 
@@ -439,7 +448,7 @@ class Fetcher:
             gap = max(gap, extra)
         self._set_next(host, gap)
 
-    def _hold(self, host: str, seconds: float, why: str, start: float) -> None:
+    def _hold(self, host: str, seconds: float, why: str, start: float, status: int | None) -> None:
         if seconds > self.max_wait:
             raise FetchError(
                 f"{host} asked for {seconds:.0f}s ({why}), above the {self.max_wait:.0f}s limit"
@@ -449,7 +458,7 @@ class Fetcher:
         self._retries += 1
         if self._retries > RETRY_BURST + RETRY_RATIO * self._requests:
             raise FetchError("retry budget exhausted: too many retries for the requests made")
-        log.info("waiting %.1fs for %s: %s", seconds, host, why)
+        event(log, "throttle", host=host, wait=round(seconds, 1), why=why, status=status)
         self._set_next(host, max(seconds, self.interval, self._delay.get(host, 0.0)))
 
     def _set_next(self, host: str, gap: float) -> None:
