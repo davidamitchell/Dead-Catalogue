@@ -258,3 +258,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Researched logging conventions with a research sub-agent instead of choosing from habit. Result: standard library `logging`, handlers only at entry points, JSON lines to stdout and an artifact, no committed logs.
 - ADR-0021 (Proposed) records the choices and rejected alternatives. W-0023 is now `ready` with testable acceptance, pending the owner accepting the ADR.
+
+## 2026-12-09 — ADR-0021 reviewed and amended
+
+- A rubber-duck sub-agent reviewed ADR-0021 and W-0023. It found the draft contradicted ADR-0011/0012 (a committed run ledger), would have removed counters that enforce the retry budget, covered too few secret paths, uploaded the fetch cache with the logs, and left the idempotency test aimed at the wrong directory. The ADR and acceptance list were amended; the ADR stays Proposed.

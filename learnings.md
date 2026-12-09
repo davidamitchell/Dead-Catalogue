@@ -244,3 +244,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-08 — a run record in `data/` breaks re-run identity
 
 - A timestamped run row in the committed exports changes them on every run, which contradicts same-rows-same-exports. Keep run summaries in the artifact. The research agent could not open docs.python.org or OWASP directly; those citations rest on search snippets, and the run-summary practice has no authoritative source.
+
+## 2026-12-09 — check earlier ADRs before writing a new one
+
+- ADR-0011 had already decided the run ledger; the first draft of ADR-0021 ignored it. Search `docs-adr/` for the table or concept before proposing. Populate reads `data/` and writes exports under `build/populate`, so an idempotency check must compare the build output.
