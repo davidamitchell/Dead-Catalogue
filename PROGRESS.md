@@ -262,3 +262,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-09 — ADR-0021 reviewed and amended
 
 - A rubber-duck sub-agent reviewed ADR-0021 and W-0023. It found the draft contradicted ADR-0011/0012 (a committed run ledger), would have removed counters that enforce the retry budget, covered too few secret paths, uploaded the fetch cache with the logs, and left the idempotency test aimed at the wrong directory. The ADR and acceptance list were amended; the ADR stays Proposed.
+
+## 2026-12-09 — ADR-0021 simplified
+
+- The owner said the logs only need to be readable. Dropped the summary file, counting handler and extra throttle fields. Kept standard logging, JSON lines to stdout and an artifact, secret redaction, and the ADR-0011 ledger row. W-0023 acceptance cut to match.

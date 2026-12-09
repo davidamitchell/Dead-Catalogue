@@ -630,7 +630,7 @@ updated: 2026-12-08
 
 ### Outcome
 
-Every populate run writes a JSON-lines log with one object per event and a `summary.json`. Both are uploaded as a workflow artifact with a stated 90-day retention. Neither is committed and the exports are identical on re-run. The log answers: what was fetched, what was served from cache, what was throttled (status, wait, and the header or rule that set it), what was refused (robots, challenge), and what changed. The summary holds the run id, start and end, status, counts by event name, rows added, conflicts found, and source. No credential or URL token appears in either.
+A run's log is readable: one JSON line per event on stdout, also saved as `run.jsonl` and uploaded as a workflow artifact (90 days). From it a person can see what was fetched, served from cache, throttled (with the wait and what set it), refused (robots, challenge), and why a run failed. No credential or URL token appears. Exports are unchanged by logging.
 
 ### Context
 
@@ -641,18 +641,16 @@ Depends on W-0020 (done) and W-0018. Feeds W-0024 (the weekly workflow uploads t
 ### Acceptance
 
 - ADR-0021 is accepted by the owner first.
-- `src/runlog.py` configures logging once per script; no module outside `scripts/` adds a handler. Stdout is JSON lines and a test parses every line.
-- The fetch client emits named events (`request`, `cache_hit`, `throttle`, `robots_refused`, `challenge`) with fields. A throttle carries scheduled and slept wait, nullable status and signal; each path is tested with an injected transport and clock: `Retry-After`, rate-limit headers, post-success pacing, robots delay, host floor, and a wait refused for exceeding the cap.
-- The retry budget behaves identically with logging disabled.
-- The populate script writes one ledger row to the existing `runs` table (caller-supplied run id, injected clock) and `summary.json` with counts, rows added per table (before and after the load), conflicts, and one entry per source.
-- Secrets: tests drive a malformed `Retry-After`, a failed request with a credentialed URL and an exception message, and assert no credential or token appears in the log or summary.
-- Setup failure and a failed re-run check each still write a summary with a non-zero status.
-- Re-running populate on the same input with the same run id gives byte-identical exports under `build/populate`, and the catalogue tables are unchanged.
-- The workflow uploads the log and summary paths only (not the cache) with `retention-days: 90` and `if: always()`.
+- Handlers are configured only in script entry points; every stdout line of `populate` is JSON.
+- The fetch client logs named events for request, cache hit, throttle (wait and what set it), robots refusal and challenge; tested offline with an injected transport and clock.
+- One test sends a credentialed URL through a failing request and asserts it is absent from the log.
+- A failed run exits non-zero with the reason on its last line; one `runs` row is written per run (ADR-0011).
+- Re-running on the same input and run id gives identical exports under `build/populate`.
+- The workflow uploads the log (not the cache) with `retention-days: 90` and `if: always()`.
 
 ### Notes
 
-- ADR-0021 was reviewed by a sub-agent on 2026-12-08; it found the first draft contradicted ADR-0011's run ledger, which is now kept. Whether the ledger row should carry more than id, times, status and a note is left to W-0022.
+- Kept deliberately small at the owner's direction. No summary file or counting handler; add one only if reading logs proves slow. The richer ledger question is W-0022's.
 - Research gaps are listed in ADR-0021; the run-summary convention has no authoritative source.
 
 ---
