@@ -28,7 +28,7 @@
 3. The load is tested for idempotency: a second run changes no rows and no exports.
 4. Conflicts are handled by precedence rules per source and per data item, because sources are better at different things. Losing values stay recorded.
 5. Later runs fill gaps and pick up changes.
-6. The job runs on a weekly schedule.
+6. The job runs on demand and opens a pull request with the new data (ADR-0022; the owner dropped the weekly schedule).
 7. Logs are kept for every run.
 8. The work is compliant with ISO/IEC 25010 (assumption A4), with evidence per characteristic.
 9. The database is tested for function and performance, and tuned where the tests show a need.
@@ -40,7 +40,7 @@
 - **A2 Queries.** The queries in condition 10 verify the store works for analysis. They are saved and tested, but the results are not a product, and phase 2 analysis stays out of this backlog.
 - **A3 Affinity.** Two songs are affine in a decade when they appear in the same show more often than chance (lift above 1) across enough shows. Pairs that are linked by a segue in the setlist are left out, because one song leading into the other explains the pairing. Anti-affinity is lift below 1 with the same minimum support. The support threshold is set in W-0027 from the data. Confirmed by the user 2026-12-06.
 - **A4 ISO/IEC 25010.** The product quality model (2023 edition, nine characteristics). Compliance means a written requirement and evidence per characteristic, not an external certification (confirmed by the user 2026-12-06). The standard is paywalled, so characteristic names come from public summaries and should be checked.
-- **A5 Schedule.** Weekly means a GitHub Actions cron trigger.
+- **A5 Schedule.** On demand only: a manually dispatched GitHub Actions workflow, no cron (ADR-0022).
 - **A6 Config format.** Precedence is configuration, not code. Decided 2026-12-06: YAML (the user's choice, matching the instructions). W-0021 re-adds PyYAML and records an ADR. Bands, sources and precedence are all data: adding a band (for example Dead & Company) means editing config, never code.
 - **A7 Storage between runs.** Decided in ADR-0011: the committed exports are the stored state and the database is rebuilt from them each run.
 - **A8 Fewer sources.** etree may be dropped (Turnstile). Everything must work with the sources that survive.
@@ -73,7 +73,7 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0023, W-0033, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045, W-0046.
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0021, W-0023, W-0027, W-0033, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045, W-0046.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
@@ -569,7 +569,7 @@ Depends on W-0006 (jerrybase setlist structure) and W-0015 slice 2 (real setlist
 
 ## W-0021
 
-status: ready
+status: done
 created: 2026-12-06
 updated: 2026-12-07
 
@@ -721,6 +721,8 @@ Depends on W-0020 and W-0027 (the queries are what gets timed).
 
 ### Notes
 
+- 2026-12-10: a full-scale timing test exists in `tests/test_queries.py`; `EXPLAIN QUERY PLAN` review and thresholds in `docs/quality.md` are still to do.
+
 - Define the pass thresholds first (for example, each verification query under a stated time on the CI runner) and record them in `docs/quality.md`.
 - Keep the benchmark offline and deterministic: seeded synthetic data.
 
@@ -729,9 +731,9 @@ Depends on W-0020 and W-0027 (the queries are what gets timed).
 
 ## W-0027
 
-status: needing_refinement
+status: done
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 
 ### Outcome
 
@@ -747,7 +749,7 @@ Definitions to write down before building:
 - **Support** is defined separately for songs (shows in the decade containing the song) and for pairs. Never-co-occurring pairs are kept for anti-affinity; the song-level support threshold, not a pair threshold, filters noise.
 - **Eligible shows** are those with a complete setlist from the winning source; shows with partial setlists are excluded from denominators.
 - **Repeated songs** in one show count once.
-- **Segue exclusion** is pair-level. A pair is excluded when the songs are segue-linked in at least a set share of their co-occurrences (the share is chosen from the data and recorded). This reads "ignoring those that always go together because one leads into the other" as a property of the pair, not of single shows. Confirm with the user before building.
+- **Segue exclusion** is pair-level. A pair is excluded when the songs are segue-linked in at least a set share of their co-occurrences (built as `segue_share`, default 0.5, a stated assumption the owner can change). This reads "ignoring those that always go together because one leads into the other" as a property of the pair, not of single shows. Confirm with the user before building.
 
 Depends on W-0020; real results need W-0028.
 
@@ -755,6 +757,7 @@ Depends on W-0020; real results need W-0028.
 
 - Affinity is lift (observed co-occurrence over expected from each song's rate). The segue exclusion is pair-level as defined above.
 - Anti-affinity needs enough shows per decade to mean anything; 1965 has very few. Report decades with too few shows as "insufficient data".
+- Done 2026-12-10. Built in `src/queries.py` (`per_decade`: `min_support`, `min_shows` with `insufficient_data`, `segue_share` default 0.5, an assumption stated for the owner to change). Tests use a hand-built dataset plus a full-scale timing test. Gate 2: run on the committed data, sub-second, output reviewed; follow-ups in W-0051.
 
 ---
 
@@ -1255,3 +1258,57 @@ Split out of the archived W-0022 (ADR-0022). Setlist versions are kept by conten
 ### Notes
 
 - Decide the rule first (for example, the version from the latest load wins), then record it in an ADR.
+
+---
+
+## W-0049
+
+status: ready
+created: 2026-12-10
+updated: 2026-12-10
+
+### Outcome
+
+A test fails if any code outside `src/fetch.py` sends HTTP (any `httpx` call or client use, including `src/sources/` and `scripts/` other than the single place that builds the fetcher's client), and the explore scripts use the fetcher.
+
+### Context
+
+Found by the W-0030 review: the guard in `tests/test_fetch.py` checks only `httpx.get(` in `scripts/*.py` and `src/*.py`.
+
+### Notes
+
+---
+
+## W-0050
+
+status: ready
+created: 2026-12-10
+updated: 2026-12-10
+
+### Outcome
+
+Every `INSERT OR IGNORE` in `src/db.py` and `src/songs.py` is either on a key that includes the value, or has a test showing that a changed non-key column is recorded as a conflict and not silently dropped.
+
+### Context
+
+W-0030 review: `db.py` event_lookup, acts, songs, setlist versions and performances rows keep the first row on a key clash.
+
+### Notes
+
+---
+
+## W-0051
+
+status: needing_refinement
+created: 2026-12-10
+updated: 2026-12-10
+
+### Outcome
+
+Queries show songs by name, not by the `#jb-<n>` key, and lift rankings are not dominated by pairs seen in two shows.
+
+### Context
+
+Seen on the saved per-decade output from the committed data (W-0027 gate 2): top songs print as ids, and the highest lift pairs are rare songs that co-occur twice. Needs a decision on the minimum support for affinity.
+
+### Notes

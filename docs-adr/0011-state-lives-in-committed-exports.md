@@ -10,6 +10,9 @@ superseded_by: ""
 
 ## Status
 
+Items 3, 5 and 6 were amended by [ADR-0022](0022-on-demand-runs-and-git-as-history.md) (on-demand runs, no change history) and item 7 by [ADR-0023](0023-resumable-batches.md).
+
+
 Accepted. Resolves assumption A7 and backlog item W-0019.
 
 ## Context

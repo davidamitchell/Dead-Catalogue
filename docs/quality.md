@@ -18,7 +18,7 @@ Status values: `evidenced` (a test or report exists), `planned` (an item will pr
 | Interaction capability | A new contributor can run the pipeline from the README, and the CLI reports errors with the cause | README walkthrough tried from a clean devcontainer; CLI error tests | W-0003, W-0023 | planned |
 | Reliability: faultlessness | Re-running a job on the same inputs gives byte-identical rows and exports | Idempotency tests, including the export round trip (ADR-0011) | W-0002 (done), W-0022 | evidenced for stage 0; planned for the real pipeline |
 | Reliability: fault tolerance and recoverability | A failed or cancelled run leaves stored state intact, and an interrupted load can continue | Failure-injection tests; batch checkpoint tests | W-0024, W-0033 | planned |
-| Reliability: availability of data | A missed weekly run is visible | Run ledger and a missing-run alert | W-0023, W-0024 | planned |
+| Reliability: availability of data | A failed or cancelled run is visible and resumable | Run log, run ledger and resumable batches (ADR-0023) | W-0023, W-0024 | planned |
 | Security: confidentiality | Secrets come only from environment secrets; no credential appears in logs, fixtures or exports | Secret scan in CI; log inspection test | W-0023 | planned |
 | Security: integrity and resistance | Workflows have least-privilege tokens and never push to `main`; dependencies are minimal and pinned | Workflow review; lock file; dependency audit | W-0003 | planned |
 | Maintainability: modularity, analysability, modifiability | One module per concern, one fetch path, decisions in ADRs, lint and type checks pass | `make check`, `make typecheck`, `tests/test_fetch.py::test_only_the_fetcher_uses_httpx_get` | all | evidenced |

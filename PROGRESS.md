@@ -276,3 +276,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - ADR-0022 (on demand, git is the history) and ADR-0023 (resumable batches). Added `src/batches.py`, atomic exports, SIGTERM handling, `resume_run` input and a concurrency group. Six new tests; suite, ruff and mypy pass.
 - W-0036 reduced to moving the jerrybase song-id scheme and source names out of core code; W-0048 added for the current-setlist-version rule.
+
+## 2026-12-10 — W-0027 built; phase-1 review (W-0030) run
+
+- Per-decade queries gained an insufficient-data rule and a pair-level segue share. The phase-1 review found: full load (W-0028), W-0026 tuning, W-0029 and the second-run test still open. New items W-0049 (HTTP guard), W-0050 (`INSERT OR IGNORE` audit), W-0051 (song names, rare-pair lift). Weekly wording reconciled with ADR-0022.
