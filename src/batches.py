@@ -14,6 +14,7 @@ import logging
 import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from src.db import load_dataset
@@ -79,3 +80,12 @@ def _marker(run_id: str, key: str) -> dict[str, str]:
         "status": MARKER,
         "note": key,
     }
+
+
+def resolve_run_id(out_dir: Path, wanted: str, resuming: bool) -> str:
+    """The run id to use. A resume keeps the id the first run recorded, so chained resumes still match."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    file = out_dir / "run_id.txt"
+    run_id = file.read_text(encoding="utf-8").strip() if resuming and file.exists() else wanted
+    file.write_text(run_id + "\n", encoding="utf-8")
+    return run_id

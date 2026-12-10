@@ -25,7 +25,7 @@ from typing import Any
 import httpx
 
 from src import config
-from src.batches import MARKER, run_batches
+from src.batches import MARKER, resolve_run_id, run_batches
 from src.db import LoadResult, connect, counts, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
@@ -57,7 +57,8 @@ def main(argv: list[str]) -> int:
     out = OUT
     out.mkdir(parents=True, exist_ok=True)
     started = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-    run_id = os.environ.get("RUN_ID") or f"populate-{year}-{'-'.join(map(str, months))}"
+    wanted = os.environ.get("RUN_ID") or f"populate-{year}-{'-'.join(map(str, months))}"
+    run_id = resolve_run_id(out, wanted, bool(os.environ.get("RESUME")))
     db = out / "catalogue.db"
     db.unlink(missing_ok=True)
     (out / "restart.db").unlink(missing_ok=True)

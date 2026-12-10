@@ -136,3 +136,12 @@ def connect_from(data_dir: Path):
     conn = connect(":memory:")
     import_all(conn, data_dir)
     return conn
+
+
+def test_a_resume_keeps_the_first_runs_id_so_chained_resumes_still_match(tmp_path: Path):
+    from src.batches import resolve_run_id
+
+    assert resolve_run_id(tmp_path, "populate-1", resuming=False) == "populate-1"
+    assert resolve_run_id(tmp_path, "populate-1", resuming=True) == "populate-1"
+    assert resolve_run_id(tmp_path, "populate-2", resuming=True) == "populate-1"
+    assert resolve_run_id(tmp_path, "populate-3", resuming=False) == "populate-3"

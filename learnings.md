@@ -256,3 +256,5 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-10 — resume needs the earlier output, not just markers
 
 - A runner's database does not outlive the job, so a resume must restore the earlier run's exported files (the artifact). Markers are keyed by run id and removed on success, otherwise they would sit in committed data and a later run could skip work. Directories cannot be swapped atomically over a non-empty one (POSIX), so only single files are replaced atomically.
+
+- Review found chained resumes lost markers (the id came from the immediate predecessor). The first run id is now stored in `run_id.txt` in the output and reused on resume.
