@@ -14,6 +14,7 @@ import hashlib
 import json
 import logging
 import os
+import signal
 import sqlite3
 import sys
 from collections import Counter
@@ -24,6 +25,7 @@ from typing import Any
 import httpx
 
 from src import config
+from src.batches import MARKER, run_batches
 from src.db import LoadResult, connect, counts, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
@@ -62,8 +64,10 @@ def main(argv: list[str]) -> int:
     conn = connect(db)
     datasets: list[dict[str, Any]] = []
     try:
-        if COMMITTED.exists():
-            event(log, "restored", rows=import_all(conn, COMMITTED), source=str(COMMITTED))
+        # resuming starts from the files an earlier run of the same id left behind
+        source = out / "data" if os.environ.get("RESUME") and (out / "data").exists() else COMMITTED
+        if source.exists():
+            event(log, "restored", rows=import_all(conn, source), source=str(source))
         requests: Counter[str] = Counter()
 
         def count(response: httpx.Response) -> None:
@@ -75,7 +79,9 @@ def main(argv: list[str]) -> int:
             fetcher = Fetcher(client, out / "_cache", reuse_for=3600.0)
             connectors = make_connectors(load_sources())
             weeks = config.load().recheck_weeks
-            for month in months:
+
+            def build(key: str) -> dict[str, Any]:
+                month = int(key[5:])
                 data, skipped = build_month(
                     fetcher,
                     config.load(),
@@ -85,16 +91,32 @@ def main(argv: list[str]) -> int:
                     stored_state(conn, date.today(), weeks),
                 )
                 datasets.append(data)
-                result = load_dataset(conn, data)
-                # written after every month so a timeout keeps the months already done
-                export_all(conn, out / "data")
-                event(log, "month", year=year, month=month, skipped=skipped, loaded=str(result))
+                event(log, "month", year=year, month=month, skipped=skipped)
+                return data
+
+            # written after every batch so a timeout keeps the batches already done
+            report = run_batches(
+                conn,
+                run_id,
+                [f"{year}-{m:02d}" for m in months],
+                build,
+                after_load=lambda key: export_all(conn, out / "data"),
+            )
             event(
                 log,
                 "signals",
                 signals={h: sorted(v) for h, v in fetcher.signals.items()},
                 requests=dict(requests),
             )
+        if report.failed:
+            export_all(conn, out / "data")
+            event(
+                log, "failed", level=logging.ERROR, reason="batches failed", batches=report.failed
+            )
+            return 1
+        # markers only serve a resume; a finished run no longer needs them
+        with conn:
+            conn.execute("DELETE FROM runs WHERE status = ?", (MARKER,))
         ledger = {
             "runs": [
                 {
@@ -140,10 +162,19 @@ def main(argv: list[str]) -> int:
     return 0
 
 
+def _stop(signum: int, _frame: object) -> None:
+    raise KeyboardInterrupt(f"signal {signum}")
+
+
 def run(argv: list[str]) -> int:
     configure(OUT / "run.jsonl")
+    # a cancelled job gets SIGTERM; raising lets the open batch roll back and the log finish
+    signal.signal(signal.SIGTERM, _stop)
     try:
         return main(argv)
+    except KeyboardInterrupt as exc:
+        event(log, "interrupted", level=logging.ERROR, reason=str(exc) or "interrupt")
+        return 130
     except Exception as exc:
         # the last line of the log says why the run stopped
         event(log, "failed", level=logging.ERROR, reason=f"{type(exc).__name__}: {exc}")

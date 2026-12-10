@@ -1,0 +1,81 @@
+"""Resumable batches (W-0033, ADR-0023).
+
+A batch is built, then loaded together with a completion marker in one
+transaction, so a batch is either fully in the database with its marker or not
+there at all. A batch that raises is recorded and the run goes on; an interrupt
+(Ctrl-C, SIGTERM turned into an exit) stops the run and keeps finished batches.
+Markers belong to a run id: re-running with the same id skips finished batches
+and retries the rest; a new id checks everything again.
+"""
+
+from __future__ import annotations
+
+import logging
+import sqlite3
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Any
+
+from src.db import load_dataset
+from src.runlog import event
+
+log = logging.getLogger("batches")
+MARKER = "batch"
+
+
+@dataclass
+class BatchReport:
+    loaded: list[str] = field(default_factory=list)
+    skipped: list[str] = field(default_factory=list)
+    failed: dict[str, str] = field(default_factory=dict)
+
+
+def completed(conn: sqlite3.Connection, run_id: str) -> set[str]:
+    """Batch keys this run id has already finished."""
+    return {
+        row[0]
+        for row in conn.execute(
+            "SELECT note FROM runs WHERE run_id = ? AND status = ?", (run_id, MARKER)
+        )
+    }
+
+
+def run_batches(
+    conn: sqlite3.Connection,
+    run_id: str,
+    keys: list[str],
+    build: Callable[[str], dict[str, Any]],
+    after_load: Callable[[str], None] | None = None,
+) -> BatchReport:
+    report = BatchReport()
+    done = completed(conn, run_id)
+    for key in keys:
+        if key in done:
+            report.skipped.append(key)
+            event(log, "batch_skipped", batch=key)
+            continue
+        try:
+            data = build(key)
+            # the marker rides in the batch's own transaction
+            data = {**data, "runs": [*data.get("runs", []), _marker(run_id, key)]}
+            load_dataset(conn, data)
+            if after_load:
+                after_load(key)
+        except Exception as exc:
+            reason = f"{type(exc).__name__}: {exc}"
+            report.failed[key] = reason
+            event(log, "batch_failed", level=logging.ERROR, batch=key, reason=reason)
+            continue
+        report.loaded.append(key)
+        event(log, "batch_done", batch=key)
+    return report
+
+
+def _marker(run_id: str, key: str) -> dict[str, str]:
+    return {
+        "run_id": run_id,
+        "started_at": key,
+        "finished_at": key,
+        "status": MARKER,
+        "note": key,
+    }

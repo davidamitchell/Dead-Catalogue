@@ -252,3 +252,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-09 — configure logging before anything can fail
 
 - `run()` configures the log before parsing arguments, so even a bad argument ends with a `failed` line. The fetcher's host key is the origin (`https://host`), not the bare host. httpx logs each request at INFO, so `configure` raises it to WARNING to avoid duplicate lines.
+
+## 2026-12-10 — resume needs the earlier output, not just markers
+
+- A runner's database does not outlive the job, so a resume must restore the earlier run's exported files (the artifact). Markers are keyed by run id and removed on success, otherwise they would sit in committed data and a later run could skip work. Directories cannot be swapped atomically over a non-empty one (POSIX), so only single files are replaced atomically.

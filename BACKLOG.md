@@ -73,7 +73,7 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0023, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045, W-0046.
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0023, W-0033, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045, W-0046.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
@@ -89,7 +89,7 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Slice 4: song identity and the first real queries** (W-0032 done, W-0027). Aliases resolved, most and least played, affinity and anti-affinity per decade on loaded data.
 
-**Slice 5: change over time** (W-0039 first, then W-0022, W-0023, W-0033, W-0024). Gap-fill and change handling on a second run with altered input (including a late-found second show attaching recordings), run log, resumable batches, then the weekly schedule and the `data/weekly` PR (ADR-0011). Idempotency applies to the catalogue tables; the run log is kept apart from that comparison.
+**Slice 5: change over time** (W-0039 first, then W-0022, W-0023, W-0033, W-0024). Gap-fill and change handling on a second run with altered input (including a late-found second show attaching recordings), run log, resumable batches, then the on-demand run that opens a PR (ADR-0022). Idempotency applies to the catalogue tables; the run log is kept apart from that comparison.
 
 **Slice 6: scale** (W-0008 and W-0009 spikes, W-0011 for etree and jerrygarcia, W-0013 the 1977 loaded across all sources, W-0028 the full historical load, W-0026 performance tests and tuning).
 
@@ -597,9 +597,9 @@ Depends on W-0007 (real conflicts) and the spikes W-0008 to W-0010. Config forma
 
 ## W-0022
 
-status: needing_refinement
+status: archived
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 
 ### Outcome
 
@@ -612,6 +612,9 @@ Satisfies completion condition 5. ADR-0009 already adds a fact when a source cha
 Depends on W-0019, W-0020, W-0018.
 
 ### Notes
+
+- Archived 2026-12-10 (ADR-0022): the owner does not want change history in the data because git holds it. Not built. The correct-setlist-version question that was recorded near here is now W-0048.
+- Old notes, kept for the record:
 
 - Tests: unchanged rerun, field added upstream, field changed upstream, field removed upstream, value that goes A to B and back to A, page temporarily down, and a partial page (must not look like removal).
 - A failed or partial fetch is not a removal. Withdrawal is recorded only after a complete, successful snapshot of that source's page no longer holds the fact. Define "complete snapshot" per source in the ADR.
@@ -657,23 +660,23 @@ Depends on W-0020 (done) and W-0018. Feeds W-0024 (the weekly workflow uploads t
 
 ## W-0024
 
-status: needing_refinement
+status: ready
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 
 ### Outcome
 
-A workflow runs the load once a week on a cron trigger, can also be started by hand, stores its result where W-0019 decided, uploads logs, and opens a PR rather than pushing to `main`. A failed run leaves the stored database unchanged and reports why.
+A workflow is started by hand with a year and months (no schedule), runs the load, uploads the log, and opens or updates a PR with the new `data/` rather than pushing to `main`. A failed or cancelled run leaves `data/` and the PR branch unchanged and reports why. Two runs never overlap.
 
 ### Context
 
-Condition 6, assumption A5. Cron schedules in GitHub Actions run only from the default branch and may be delayed or disabled after 60 days of repository inactivity; the plan must say how that is noticed. Per the instructions, logic goes in `scripts/` with tests, not inline in the workflow.
+Condition 6, assumption A5. On demand only (ADR-0022), so there is no cron to go quiet. Per the instructions, logic goes in `scripts/` with tests, not inline in the workflow.
 
-Depends on W-0013 (a working end-to-end run), W-0022, W-0023.
+Depends on W-0013 (a working end-to-end run), W-0023 and W-0033. W-0022 was archived.
 
 ### Notes
 
-- Verify by a manual run first, then watch one scheduled run.
+- Verify by a manual run on the branch.
 - Concurrency group so two runs never overlap.
 
 ---
@@ -876,9 +879,9 @@ Depends on W-0006 and W-0015 slice 2 for real name variants, and on W-0020 for t
 
 ## W-0033
 
-status: needing_refinement
+status: done
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 
 ### Outcome
 
@@ -946,9 +949,9 @@ Follows W-0034. Uses `/events?year=1977` to list shows (one request) and the eve
 
 ## W-0036
 
-status: needing_refinement
+status: ready
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-10
 
 ### Outcome
 
@@ -974,6 +977,7 @@ Added at the user's request. Pick it up at a natural break: after slice 3 (a sec
 - Related: W-0021 (precedence config), W-0029 (Dead & Company: new acts and sources by config only), W-0030 (ISO 25010 maintainability and portability).
 
 - Refined 2026-12-07 (sub-agent review): The configured-source part is done by W-0046 (ADR-0019). Left: act mapping per source, and the source names in `src/queries.py` and `src/songs.py` (with W-0021). A persistence abstraction stays out unless the owner states a need.
+- 2026-12-10: the owner did not follow the open question. It was whether to hide SQLite behind an interface so another database could be swapped in. Decision: no, nothing needs it. The persistence acceptance bullet is dropped. What remains is moving the jerrybase `jb-<n>` song id scheme out of `src/songs.py` and source names out of `src/queries.py`.
 
 ---
 - From the slice 3 code review: `build_month` calls deadlists directly and a new source needs an edit there; make enrichment sources a list with a common call and a failure that is recorded, not fatal. Persistence: `populate.py` and `queries.py` use `sqlite3.Connection` directly. Deadlists now records its skips in `unattached` and a failed page no longer aborts the month.
@@ -1231,3 +1235,23 @@ ADR-0016 and ADR-0019. The registry accepts `reader: local` but every factory re
 Pick one source with a pinned dataset to prove it; the choice is an implementation decision.
 
 - First slice done 2026-12-07: gdshowsdb connector with `reader: local` and a `path` option, offline fixture tests, registered in `config/sources.yaml` with no core change. Seed run 2026-12-07 with a throwaway script (deleted): events created only for dates with one gdshowsdb show, existing events and ids kept. Coverage check built (`src/coverage.py`, reference in `config/coverage_reference.yaml`); results in PROGRESS 2026-12-07. Second connector: deadlyarchive (two CSV files). Open: a path to read the web sources from saved files, and further dataset connectors (one per schema).
+
+---
+
+## W-0048
+
+status: needing_refinement
+created: 2026-12-10
+updated: 2026-12-10
+
+### Outcome
+
+When a source republishes a corrected setlist, the catalogue states which version is current by an explicit rule, and a test covers two versions from one source.
+
+### Context
+
+Split out of the archived W-0022 (ADR-0022). Setlist versions are kept by content hash and `src/queries.py` picks the highest hash, which is arbitrary. With no change history in the data, the rule must come from the load order or a stored marker, not from time stamps in rows.
+
+### Notes
+
+- Decide the rule first (for example, the version from the latest load wins), then record it in an ADR.

@@ -9,6 +9,9 @@ on:
       months:
         description: "Space-separated month numbers, or all"
         default: "5"
+      resume_run:
+        description: "Id of an earlier run to continue (its finished batches are skipped)"
+        default: ""
   pull_request:
     paths:
       - scripts/populate.py
@@ -22,6 +25,12 @@ on:
 
 permissions:
   contents: read
+  actions: read
+
+# runs queue rather than cancel one another, so a half-done run is never killed by a new one
+concurrency:
+  group: populate
+  cancel-in-progress: false
 
 jobs:
   populate:
@@ -33,9 +42,16 @@ jobs:
         with:
           python-version-file: .python-version
       - run: pip install .
+      - name: Fetch the earlier run's output
+        if: inputs.resume_run != ''
+        run: gh run download "${{ inputs.resume_run }}" --name populate --dir build/populate
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: python scripts/populate.py ${{ inputs.year }} ${{ inputs.months }}
         env:
           PYTHONPATH: .
+          RUN_ID: populate-${{ inputs.resume_run || github.run_id }}
+          RESUME: ${{ inputs.resume_run }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

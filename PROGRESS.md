@@ -271,3 +271,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - ADR-0021 accepted. Added `src/runlog.py`, named fetch events, a rewritten `scripts/populate.py` log, the `runs` ledger row, and the artifact change (no cache, 90 days). Eight new tests; the full suite, ruff and mypy pass.
 - Not yet exercised against live sites. The first live run will show the real log.
+
+## 2026-12-10 — W-0033 built; W-0022 archived; runs on demand
+
+- ADR-0022 (on demand, git is the history) and ADR-0023 (resumable batches). Added `src/batches.py`, atomic exports, SIGTERM handling, `resume_run` input and a concurrency group. Six new tests; suite, ruff and mypy pass.
+- W-0036 reduced to moving the jerrybase song-id scheme and source names out of core code; W-0048 added for the current-setlist-version rule.

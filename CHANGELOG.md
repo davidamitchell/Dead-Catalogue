@@ -9,7 +9,12 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+### Added
+- Resumable batches: each month loads with a completion marker in one transaction; failed months are retried on a re-dispatch with `resume_run`; SIGTERM stops cleanly (ADR-0023).
+- Runs are on demand only; change history is dropped in favour of git (ADR-0022).
+
 ### Changed
+- Exports are written atomically (temp file, then replace).
 - The reason stored for an unattached archive.org recording now counts shows known on its date, not events loaded in the run.
 
 ### Changed

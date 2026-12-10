@@ -1,0 +1,41 @@
+---
+title: "ADR-0023: Resumable batches"
+status: "Accepted"
+date: "2026-12-10"
+authors: "David Mitchell"
+tags: ["architecture", "decision"]
+supersedes: ""
+superseded_by: ""
+---
+
+## Status
+
+Accepted 2026-12-10. The owner said resumability "must be robust" (W-0033). Amends ADR-0011 item 7, which made checkpointed batches conditional.
+
+## Context
+
+A live run can fail on one fetch, be cancelled, hit the job time limit or lose its runner. The stored state is the committed exports (ADR-0011), and a runner's database does not outlive the job. Research found the conventional pattern: one transaction per batch, a completion marker committed in that same transaction, and files published by writing a temp file beside the target and replacing it (`os.replace`). GitHub sends SIGINT, then SIGTERM about 10 seconds later, then kills the process tree, so the job must be safe to stop anywhere.
+
+## Decision
+
+1. **A batch is one month of one run.** It is built, then loaded together with a marker row (`runs`, status `batch`, note `YYYY-MM`, keyed by run id) in one transaction (`src/batches.py`). A batch is fully loaded with its marker or not at all.
+2. **A batch that raises is recorded and the run goes on.** The run exits non-zero. A fetch failure is never treated as removed data and never marks a batch complete.
+3. **Resume is by run id.** Re-dispatching with `resume_run` downloads that run's output, restores from it, and skips batches already marked. A new run id checks everything again, so ordinary runs are never silently skipped.
+4. **Markers are removed when the run succeeds.** They exist only for resume, so committed data does not carry them.
+5. **Exports are written atomically.** Each file is written to a temp file, flushed, fsynced and replaced, so a kill leaves each file whole (old or new).
+6. **SIGTERM is turned into an interrupt.** The open batch rolls back, finished batches stay, the log records `interrupted`.
+7. **The workflow uses a concurrency group with `cancel-in-progress: false`.** Runs queue; a half-done run is never killed by a new dispatch.
+
+## Consequences
+
+- **Positive**: any stop leaves a consistent state; resume costs only the unfinished batches.
+- **Negative**: resume depends on the earlier run's artifact (90 days). Directory-level atomic swap is not done; the committed `data/` is only changed by a PR from a successful run (W-0024).
+
+## Alternatives Considered
+
+- Always re-run with the fetch cache: needs the cache to persist; rejected (ADR-0011 item 7).
+- Markers kept in committed data: noise, and a same-named later run would skip work.
+
+## References
+
+- ADR-0011, ADR-0021, ADR-0022; sqlite.org atomic commit; GitHub workflow-cancellation docs.

@@ -25,3 +25,5 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0019](0019-connector-port-and-registry.md) | Connector port owned by the core, with a configured registry | Accepted |
 | [0020](0020-precedence-in-yaml-resolved-view.md) | Precedence as YAML configuration and a resolved view | Accepted |
 | [0021](0021-run-log-standard-logging-json-lines.md) | Run log with standard logging and JSON lines; the ledger of ADR-0011 stays | Accepted |
+| [0022](0022-on-demand-runs-and-git-as-history.md) | On-demand runs, and git is the history | Accepted |
+| [0023](0023-resumable-batches.md) | Resumable batches | Accepted |

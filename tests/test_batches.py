@@ -1,0 +1,138 @@
+"""Resumable batches: each batch loads with its completion marker or not at all."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from src.batches import completed, run_batches
+from src.db import connect
+from src.export import export_all
+
+
+def _data(day: str) -> dict[str, Any]:
+    return {
+        "sources": [{"source_id": "s", "name": "S"}],
+        "facts": [
+            {
+                "show_date": day,
+                "show_number": 1,
+                "field": "venue",
+                "value": "V",
+                "source_id": "s",
+                "source_ref": "r",
+            }
+        ],
+    }
+
+
+def _events(conn) -> list[str]:
+    return [r[0] for r in conn.execute("SELECT show_date FROM events ORDER BY 1")]
+
+
+def test_a_failed_batch_leaves_no_rows_or_marker_and_the_others_still_load():
+    conn = connect(":memory:")
+
+    def build(key: str) -> dict[str, Any]:
+        if key == "1967-02":
+            raise ConnectionError("boom")
+        return _data(f"{key}-01")
+
+    report = run_batches(conn, "r1", ["1967-01", "1967-02", "1967-03"], build)
+    assert report.failed == {"1967-02": "ConnectionError: boom"}
+    assert _events(conn) == ["1967-01-01", "1967-03-01"]
+    assert completed(conn, "r1") == {"1967-01", "1967-03"}
+
+
+def test_a_batch_that_breaks_while_loading_rolls_back_whole():
+    conn = connect(":memory:")
+    bad = _data("1967-01-01")
+    bad["facts"].append({"show_date": "1967-01-02"})  # invalid: loads nothing
+    report = run_batches(conn, "r1", ["1967-01"], lambda key: bad)
+    assert list(report.failed) == ["1967-01"]
+    assert _events(conn) == []
+    assert completed(conn, "r1") == set()
+
+
+def test_a_rerun_with_the_same_run_id_skips_completed_batches_and_retries_failed_ones():
+    conn = connect(":memory:")
+    calls: list[str] = []
+    fail = {"1967-02"}
+
+    def build(key: str) -> dict[str, Any]:
+        calls.append(key)
+        if key in fail:
+            raise TimeoutError("slow")
+        return _data(f"{key}-01")
+
+    run_batches(conn, "r1", ["1967-01", "1967-02"], build)
+    fail.clear()
+    calls.clear()
+    report = run_batches(conn, "r1", ["1967-01", "1967-02"], build)
+    assert calls == ["1967-02"]
+    assert report.skipped == ["1967-01"]
+    assert report.failed == {}
+    assert completed(conn, "r1") == {"1967-01", "1967-02"}
+
+
+def test_a_new_run_id_does_not_skip_earlier_runs_batches():
+    conn = connect(":memory:")
+    run_batches(conn, "r1", ["1967-01"], lambda key: _data(f"{key}-01"))
+    calls: list[str] = []
+    run_batches(conn, "r2", ["1967-01"], lambda key: calls.append(key) or _data(f"{key}-01"))
+    assert calls == ["1967-01"]
+
+
+def test_an_interrupt_stops_the_run_and_keeps_finished_batches():
+    conn = connect(":memory:")
+
+    def build(key: str) -> dict[str, Any]:
+        if key == "1967-02":
+            raise KeyboardInterrupt
+        return _data(f"{key}-01")
+
+    with pytest.raises(KeyboardInterrupt):
+        run_batches(conn, "r1", ["1967-01", "1967-02", "1967-03"], build)
+    assert completed(conn, "r1") == {"1967-01"}
+    assert _events(conn) == ["1967-01-01"]
+
+
+def test_a_killed_export_leaves_each_file_whole_and_no_temp_files(tmp_path: Path, monkeypatch):
+    conn = connect(":memory:")
+    run_batches(conn, "r1", ["1967-01"], lambda key: _data(f"{key}-01"))
+    old = tmp_path / "old"
+    export_all(conn, old)
+    run_batches(conn, "r1", ["1967-02"], lambda key: _data(f"{key}-01"))
+    new = tmp_path / "new"
+    export_all(conn, new)
+    live = tmp_path / "live"
+    export_all(connect_from(old), live)
+    real = os.replace
+    seen = 0
+
+    def dying(src, dst):
+        nonlocal seen
+        seen += 1
+        if seen == 3:
+            raise OSError("killed")
+        real(src, dst)
+
+    monkeypatch.setattr(os, "replace", dying)
+    with pytest.raises(OSError):
+        export_all(conn, live)
+    monkeypatch.undo()
+    names = sorted(p.name for p in live.iterdir())
+    assert names == sorted(p.name for p in new.iterdir())
+    for name in names:
+        assert (live / name).read_bytes() in ((old / name).read_bytes(), (new / name).read_bytes())
+
+
+def connect_from(data_dir: Path):
+    from src.export import import_all
+
+    conn = connect(":memory:")
+    import_all(conn, data_dir)
+    return conn
