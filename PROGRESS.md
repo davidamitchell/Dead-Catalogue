@@ -296,3 +296,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Updated the skills submodule to the latest.
 - Added `site/index.html` (placeholder) and a `pages` workflow (ADR-0024). Enabling Pages through the API was refused (403), so the owner must set Source to GitHub Actions in settings.
 - New backlog items W-0053 to W-0056: live site, first chart, exploration list, Last.fm assessment.
+
+## 2026-12-11 — Pages from a branch
+
+- Owner pointed out Pages can deploy from any branch. Moved the page to `docs/index.html` with `.nojekyll`, removed the `pages` workflow, and amended ADR-0024 and W-0053. The earlier `site/` copy was never committed (`/site` is gitignored).

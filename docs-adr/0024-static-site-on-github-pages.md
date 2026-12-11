@@ -18,13 +18,12 @@ Phase 1 stores data and has no interface. The owner wants to explore the data wi
 
 ## Decision
 
-1. The site is static files in `site/`, with no build step to begin with.
-2. A `pages` workflow publishes `site/` with the official Pages actions. It runs on demand, and on a push to `main` that changes `site/`.
-3. Pages is set to deploy from GitHub Actions. The owner switches that on once in the repository settings; the token a workflow holds cannot.
-4. The site reads published data files and holds no copy of the data.
+1. The site is static files in `docs/` (`docs/index.html`), with no build step to begin with. `docs/.nojekyll` stops Pages from running Jekyll over the reference documents that live beside it.
+2. Pages is set to deploy from a branch and the `/docs` folder. The owner chooses the branch, so it can be a work branch or `main`; a push to that branch is the deployment, and no workflow is needed. The owner sets this once in the repository settings; the token a workflow holds cannot.
+3. The site reads published data files and holds no copy of the data.
 
 ## Consequences
 
-- Nothing to host or pay for; every change to the site is a commit.
-- Deployments run from `main` only (the `github-pages` environment default), so the page appears after the first merge.
+- Nothing to host or pay for, and no deploy workflow to maintain; every change to the site is a commit.
+- Pages serves only `/` or `/docs`, so the site shares `docs/` with the reference documents, which are served as plain files.
 - Large data files will need a smaller extract for the browser. That is a later item.

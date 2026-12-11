@@ -275,4 +275,4 @@ The agent environment injects git signing through `GIT_CONFIG_COUNT` variables; 
 
 ## 2026-12-11 — Pages needs a manual switch
 
-The workflow token cannot create a Pages site (`POST /pages` returns 403). The owner sets Settings, Pages, Source to GitHub Actions once. Deploys from a branch other than `main` are refused by the default `github-pages` environment rule.
+The workflow token cannot create a Pages site (`POST /pages` returns 403). The owner sets Settings, Pages, Source once. Branch deploy works from any branch but serves only `/` or `/docs`, so the page lives in `docs/` with a `.nojekyll`; an Actions deploy would be refused from non-`main` branches by the default environment rule.

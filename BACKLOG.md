@@ -1345,11 +1345,11 @@ updated: 2026-12-11
 
 ### Outcome
 
-The static site in `site/` is live on GitHub Pages at the repository's Pages address, and a change to `site/` on `main` redeploys it with no manual step.
+The static site in `docs/` is live on GitHub Pages at the repository's Pages address, and a push to the chosen branch redeploys it with no manual step.
 
 ### Context
 
-The owner wants a user interface published to GitHub Pages, starting with the simplest page (ADR-0024). The `pages` workflow and a placeholder page exist. The owner must set Settings, Pages, Source to GitHub Actions once (the workflow token cannot). Deploys run from `main`, so the page appears after PR #8 merges.
+The owner wants a user interface published to GitHub Pages, starting with the simplest page (ADR-0024). A placeholder page is in `docs/index.html`. The owner sets Settings, Pages, Source to Deploy from a branch, the chosen branch, folder `/docs`, once (the workflow token cannot). Any branch works, so it does not wait for the merge.
 
 ### Notes
 
