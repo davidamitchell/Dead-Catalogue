@@ -108,3 +108,19 @@ def test_one_year_search_pages_through_every_item_and_groups_them_by_date(tmp_pa
         "1977-05-08": ["gd1", "gd4"],
         "1977-05-09": ["gd0", "gd2", "gd3", "gd5"],
     }
+
+
+def test_an_item_with_empty_metadata_is_unattached_not_a_failure(tmp_path: Path) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        return httpx.Response(200, content=b"{}")
+
+    client = httpx.Client(
+        transport=httpx.MockTransport(handler),
+        headers={"user-agent": "dead-catalogue-test (+https://example.test/contact)"},
+    )
+    fetcher = Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
+    data = collect(fetcher, "1974-05-01", lambda _i: [1], identifiers=["gone-item"])
+    assert data["recordings"] == []
+    assert [u["reason"] for u in data["unattached"]] == ["item metadata is empty"]

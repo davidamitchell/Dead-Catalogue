@@ -158,7 +158,19 @@ def collect(
                 }
             )
             continue
-        part = parse_metadata(fetcher.get(ref).text, show_date, numbers)
+        body = fetcher.get(ref).text
+        if not json.loads(body).get("metadata"):
+            # a removed or restricted item answers with an empty document
+            data["unattached"].append(
+                {
+                    "source_id": SOURCE_ID,
+                    "source_ref": ref,
+                    "show_date": show_date,
+                    "reason": "item metadata is empty",
+                }
+            )
+            continue
+        part = parse_metadata(body, show_date, numbers)
         data["recording_facts"].extend(part["recording_facts"])
         data["recordings"].extend(part["recordings"])
     return data

@@ -262,3 +262,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-10 — run the queries on real data early
 
 - On the committed data the decade query ran well inside a second, but showed songs by id and ranked rare pairs highest by lift. Fixtures alone would not have shown either.
+
+## 2026-12-11 — full run hit the job limit; one empty archive.org item
+
+- The 1965-1995 run finished about half its months in 330 minutes, then was cancelled; batch markers let a re-dispatch with `resume_run` continue. Month 1974-05 failed because archive.org answers a removed item with an empty document; such items now go to `unattached`.
