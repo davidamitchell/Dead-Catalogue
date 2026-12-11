@@ -73,3 +73,9 @@ def test_a_leg_that_changes_nothing_makes_no_commit(repo, tmp_path):
 def test_missing_exports_publish_nothing(repo, tmp_path):
     work, remote = repo
     assert publish.publish(work, tmp_path / "nope", "data/populate", "x") is False
+
+
+def test_refuses_to_publish_to_the_branch_it_runs_from(repo, tmp_path):
+    work, _ = repo
+    with pytest.raises(ValueError):
+        publish.publish(work, _exports(tmp_path / "o", "a\n"), "work", "x")

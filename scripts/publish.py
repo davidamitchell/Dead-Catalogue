@@ -22,6 +22,8 @@ def publish(repo: Path, src: Path, branch: str, message: str) -> bool:
     """Returns True when a commit was pushed."""
     if branch in ("main", "master"):
         raise ValueError("never publish to the main branch")
+    if _git(repo, "branch", "--show-current").stdout.strip() == branch:
+        raise ValueError("never publish to the branch the run started from")
     if not src.is_dir() or not any(src.iterdir()):
         return False
     fetched = _git(repo, "fetch", "origin", branch, check=False).returncode == 0
