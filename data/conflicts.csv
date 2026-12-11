@@ -2709,10 +2709,25 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1982-04-14,1,location,"Glen Falls, NY",gdshowsdb,"Glens Falls, NY",deadlyarchive
 1982-04-14,1,location,"Glen Falls, NY",jerrybase,"Glens Falls, NY",deadlists
 1982-04-14,1,location,"Glen Falls, NY",jerrybase,"Glens Falls, NY",deadlyarchive
+1982-05-21,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, University Of California",deadlyarchive
+1982-05-21,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1982-05-21,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1982-05-21,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1982-05-21,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1982-05-22,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, University Of California",deadlyarchive
+1982-05-22,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1982-05-22,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1982-05-22,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1982-05-22,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1982-05-23,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, University Of California",deadlyarchive
+1982-05-23,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1982-05-23,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1982-05-23,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1982-05-23,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1982-07-25,1,venue,Compton Terrace,gdshowsdb,Compton Terrace Amphitheatre,deadlists
 1982-07-25,1,venue,Compton Terrace,gdshowsdb,Compton Terrace Amphitheatre,deadlyarchive
+1982-07-25,1,venue,Compton Terrace,jerrybase,Compton Terrace Amphitheatre,deadlists
+1982-07-25,1,venue,Compton Terrace,jerrybase,Compton Terrace Amphitheatre,deadlyarchive
 1982-08-01,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,gdshowsdb
 1982-08-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,gdshowsdb
 1982-08-06,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb

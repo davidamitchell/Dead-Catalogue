@@ -87651,6 +87651,25 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-04-19,1,jerrybase,https://jerrybase.com/events/19820419-01,71ace5684ddf295e,20,Set 2,Around And Around,jb-1100,/songs/1100,1
 1982-04-19,1,jerrybase,https://jerrybase.com/events/19820419-01,71ace5684ddf295e,21,Set 2,Good Lovin',jb-834,/songs/834,0
 1982-04-19,1,jerrybase,https://jerrybase.com/events/19820419-01,71ace5684ddf295e,22,Encore,Brokedown Palace,jb-1095,/songs/1095,0
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,1,Set 1,Bertha,jb-230,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,2,Set 1,Greatest Story Ever Told,jb-1107,,0
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,3,Set 1,Friend Of The Devil,jb-159,,0
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,4,Set 1,Me And My Uncle,jb-91,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,5,Set 1,Big River,jb-43,,0
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,6,Set 1,Bird Song,jb-231,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,7,Set 1,C C Rider,jb-203,,0
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,8,Set 1,Althea,jb-1183,,0
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,9,Set 1,Looks Like Rain,jb-1128,,0
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,10,Set 1,Might As Well,jb-1163,,0
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,11,Set 2,Playing In The Band,jb-1110,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,12,Set 2,Uncle John's Band,jb-161,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,13,Set 2,Drums,jb-26,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,14,Set 2,Space,jb-389,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,15,Set 2,The Wheel,jb-1167,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,16,Set 2,Playing In The Band,jb-1110,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,17,Set 2,Black Peter,jb-160,,1
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,18,Set 2,Sugar Magnolia,jb-1089,,0
+1982-05-21,1,deadlists,https://www.deadlists.com/index.php?show=1498&embed=1,fe22eec0b97bdc64,19,Encore,Don't Ease Me In,jb-152,,0
 1982-05-21,1,deadlyarchive,setlists.csv 1982-05-21,e737e644d24ca4e5,1,Set 1,Bertha >,jb-230,,0
 1982-05-21,1,deadlyarchive,setlists.csv 1982-05-21,e737e644d24ca4e5,2,Set 1,Greatest Story Ever Told,jb-1107,,0
 1982-05-21,1,deadlyarchive,setlists.csv 1982-05-21,e737e644d24ca4e5,3,Set 1,Friend Of The Devil,jb-159,,0
@@ -87690,6 +87709,49 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-05-21,1,gdshowsdb,2aa67378-0fc9-4ae9-9d08-fee3fc4684a0,5fd779b7d5938390,18,Set 2,Black Peter,jb-160,,1
 1982-05-21,1,gdshowsdb,2aa67378-0fc9-4ae9-9d08-fee3fc4684a0,5fd779b7d5938390,19,Set 2,Sugar Magnolia,jb-1089,,0
 1982-05-21,1,gdshowsdb,2aa67378-0fc9-4ae9-9d08-fee3fc4684a0,5fd779b7d5938390,20,Set 3,Don't Ease Me In,jb-152,,0
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,1,Set 1,Bertha,jb-230,/songs/230,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,2,Set 1,Greatest Story Ever Told,jb-1107,/songs/1107,0
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,3,Set 1,Friend Of The Devil,jb-159,/songs/159,0
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,4,Set 1,Me And My Uncle,jb-91,/songs/91,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,5,Set 1,Big River,jb-43,/songs/43,0
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,6,Set 1,Bird Song,jb-231,/songs/231,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,7,Set 1,C.C. Rider,jb-203,/songs/203,0
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,8,Set 1,Althea,jb-1183,/songs/1183,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,9,Set 1,Looks Like Rain,jb-1128,/songs/1128,0
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,10,Set 1,Might As Well,jb-1163,/songs/1163,0
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,11,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,12,Set 2,Uncle John's Band,jb-161,/songs/161,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,13,Set 2,Jam,jb-7,/songs/7,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,14,Set 2,Drums,jb-26,/songs/26,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,15,Set 2,Space,jb-389,/songs/389,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,16,Set 2,The Wheel,jb-1167,/songs/1167,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,17,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,18,Set 2,Black Peter,jb-160,/songs/160,1
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,19,Set 2,Sugar Magnolia,jb-1089,/songs/1089,0
+1982-05-21,1,jerrybase,https://jerrybase.com/events/19820521-01,2570b219381d314b,20,Encore,Don't Ease Me In,jb-152,/songs/152,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,1,Set 1,Jack Straw,jb-1119,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,2,Set 1,Sugaree,jb-268,,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,3,Set 1,Cassidy,jb-786,,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,4,Set 1,Tennessee Jed,jb-1118,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,5,Set 1,New Minglewood Blues,jb-1012,,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,6,Set 1,Cumberland Blues,jb-156,,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,7,Set 1,Lazy Lightnin',jb-1164,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,8,Set 1,Supplication,jb-1165,,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,9,Set 1,Deal,jb-269,,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,10,Set 2,China Cat Sunflower,jb-1053,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,11,Set 2,I Know You Rider,jb-162,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,12,Set 2,Man Smart (Woman Smarter),jb-1198,,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,13,Set 2,Never Trust A Woman,,,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,14,Set 2,Lost Sailor,jb-1184,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,15,Set 2,Saint Of Circumstance,jb-1186,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,16,Set 2,He's Gone,jb-1135,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,17,Set 2,Drums,jb-26,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,18,Set 2,Space,jb-389,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,19,Set 2,Not Fade Away,jb-483,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,20,Set 2,Wharf Rat,jb-1108,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,21,Set 2,Around And Around,jb-1100,,1
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,22,Set 2,Good Lovin',jb-834,,0
+1982-05-22,1,deadlists,https://www.deadlists.com/index.php?show=1499&embed=1,350d72c3611a9151,23,Encore,U.S. Blues,jb-1151,,0
 1982-05-22,1,deadlyarchive,setlists.csv 1982-05-22,802b58663d71b848,1,Set 1,Jack Straw >,jb-1119,,0
 1982-05-22,1,deadlyarchive,setlists.csv 1982-05-22,802b58663d71b848,2,Set 1,Sugaree,jb-268,,0
 1982-05-22,1,deadlyarchive,setlists.csv 1982-05-22,802b58663d71b848,3,Set 1,Cassidy,jb-786,,0
@@ -87736,6 +87798,53 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-05-22,1,gdshowsdb,be6748a0-1ba5-4a36-9721-b1b13f270946,a9a37fdc9c7ec153,21,Set 2,Around And Around,jb-1100,,1
 1982-05-22,1,gdshowsdb,be6748a0-1ba5-4a36-9721-b1b13f270946,a9a37fdc9c7ec153,22,Set 2,Good Lovin',jb-834,,0
 1982-05-22,1,gdshowsdb,be6748a0-1ba5-4a36-9721-b1b13f270946,a9a37fdc9c7ec153,23,Set 3,U.S. Blues,jb-1151,,0
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,1,Set 1,Jack Straw,jb-1119,/songs/1119,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,2,Set 1,Sugaree,jb-268,/songs/268,0
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,3,Set 1,Cassidy,jb-786,/songs/786,0
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,4,Set 1,Tennessee Jed,jb-1118,/songs/1118,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,5,Set 1,Minglewood Blues,jb-1012,/songs/1012,0
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,6,Set 1,Cumberland Blues,jb-156,/songs/156,0
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,7,Set 1,Lazy Lightning,jb-1164,/songs/1164,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,8,Set 1,Supplication,jb-1165,/songs/1165,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,9,Set 1,Deal,jb-269,/songs/269,0
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,10,Set 2,China Cat Sunflower,jb-1053,/songs/1053,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,11,Set 2,I Know You Rider,jb-162,/songs/162,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,12,Set 2,Man Smart (Woman Smarter),jb-1198,/songs/1198,0
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,13,Set 2,Good Time Blues,jb-1199,/songs/1199,0
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,14,Set 2,Lost Sailor,jb-1184,/songs/1184,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,15,Set 2,Saint Of Circumstance,jb-1186,/songs/1186,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,16,Set 2,He's Gone,jb-1135,/songs/1135,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,17,Set 2,Drums,jb-26,/songs/26,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,18,Set 2,Space,jb-389,/songs/389,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,19,Set 2,Not Fade Away,jb-483,/songs/483,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,20,Set 2,Wharf Rat,jb-1108,/songs/1108,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,21,Set 2,Around And Around,jb-1100,/songs/1100,1
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,22,Set 2,Good Lovin',jb-834,/songs/834,0
+1982-05-22,1,jerrybase,https://jerrybase.com/events/19820522-01,5146d7245661492d,23,Encore,U.S. Blues,jb-1151,/songs/1151,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,1,Set 1,Shakedown Street,jb-1181,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,2,Set 1,The Promised Land,jb-707,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,3,Set 1,They Love Each Other,jb-653,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,4,Set 1,Mama Tried,jb-89,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,5,Set 1,Mexicali Blues,jb-798,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,6,Set 1,Loser,jb-241,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,7,Set 1,Little Red Rooster,jb-1193,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,8,Set 1,Ramble On Rose,jb-1122,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,9,Set 1,Let It Grow,jb-1147,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,10,Set 2,Scarlet Begonias,jb-667,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,11,Set 2,Fire On The Mountain,jb-608,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,12,Set 2,Samson And Delilah,jb-1166,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,13,Set 2,Ship Of Fools,jb-1153,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,14,Set 2,Estimated Prophet,jb-1170,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,15,Set 2,Eyes Of The World,jb-1143,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,16,Set 2,Jam,jb-7,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,17,Set 2,Drums,jb-26,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,18,Set 2,Space,jb-389,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,19,Set 2,The Other One,jb-1049,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,20,Set 2,Stella Blue,jb-1136,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,21,Set 2,I Need A Miracle,jb-1178,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,22,Set 2,Casey Jones,jb-1073,,0
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,23,Encore,(I Can't Get No) Satisfaction,,,1
+1982-05-23,1,deadlists,https://www.deadlists.com/index.php?show=1500&embed=1,c1b768902f425100,24,Encore,Brokedown Palace,jb-1095,,0
 1982-05-23,1,deadlyarchive,setlists.csv 1982-05-23,814f291ec0e99935,1,Set 1,Shakedown Street >,jb-1181,,0
 1982-05-23,1,deadlyarchive,setlists.csv 1982-05-23,814f291ec0e99935,2,Set 1,Promised Land,jb-707,,0
 1982-05-23,1,deadlyarchive,setlists.csv 1982-05-23,814f291ec0e99935,3,Set 1,They Love Each Other,jb-653,,0
@@ -87783,6 +87892,44 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-05-23,1,gdshowsdb,9e89e2c8-3919-4721-9a84-6ba1a9e55294,40a1116d1bef8a17,22,Set 2,Casey Jones,jb-1073,,0
 1982-05-23,1,gdshowsdb,9e89e2c8-3919-4721-9a84-6ba1a9e55294,40a1116d1bef8a17,23,Set 3,Satisfaction,jb-1197,,0
 1982-05-23,1,gdshowsdb,9e89e2c8-3919-4721-9a84-6ba1a9e55294,40a1116d1bef8a17,24,Set 3,Brokedown Palace,jb-1095,,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,1,Set 1,Shakedown Street,jb-1181,/songs/1181,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,2,Set 1,Promised Land,jb-707,/songs/707,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,3,Set 1,They Love Each Other,jb-653,/songs/653,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,4,Set 1,Mama Tried,jb-89,/songs/89,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,5,Set 1,Mexicali Blues,jb-798,/songs/798,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,6,Set 1,Loser,jb-241,/songs/241,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,7,Set 1,Little Red Rooster,jb-1193,/songs/1193,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,8,Set 1,Ramble On Rose,jb-1122,/songs/1122,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,9,Set 1,Let It Grow,jb-1147,/songs/1147,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,10,Set 2,Scarlet Begonias,jb-667,/songs/667,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,11,Set 2,Fire On The Mountain,jb-608,/songs/608,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,12,Set 2,Samson And Delilah,jb-1166,/songs/1166,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,13,Set 2,Ship Of Fools,jb-1153,/songs/1153,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,14,Set 2,Estimated Prophet,jb-1170,/songs/1170,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,15,Set 2,Eyes Of The World,jb-1143,/songs/1143,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,16,Set 2,Jam,jb-7,/songs/7,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,17,Set 2,Drums,jb-26,/songs/26,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,18,Set 2,Space,jb-389,/songs/389,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,19,Set 2,The Other One,jb-1049,/songs/1049,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,20,Set 2,Stella Blue,jb-1136,/songs/1136,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,21,Set 2,I Need A Miracle,jb-1178,/songs/1178,1
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,22,Set 2,Casey Jones,jb-1073,/songs/1073,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,23,Encore,Satisfaction,jb-1197,/songs/1197,0
+1982-05-23,1,jerrybase,https://jerrybase.com/events/19820523-01,dc27661296a120e8,24,Encore,Brokedown Palace,jb-1095,/songs/1095,0
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,1,Set 1,Alabama Getaway,jb-1187,,1
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,2,Set 1,Greatest Story Ever Told,jb-1107,,0
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,3,Set 1,Althea,jb-1183,,0
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,4,Set 1,Little Red Rooster,jb-1193,,0
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,5,Set 1,Tennessee Jed,jb-1118,,1
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,6,Set 1,Truckin',jb-1094,,1
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,7,Set 1,Drums,jb-26,,1
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,8,Set 1,Space,jb-389,,1
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,9,Set 1,Goin' Down The Road Feeling Bad,jb-187,,1
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,10,Set 1,Not Fade Away,jb-483,,0
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,11,Set 2,Walkin' Blues,jb-961,,0
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,12,Set 2,I Got A Mind To Give Up Livin',,,0
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,13,Set 2,Turn On Your Lovelight,jb-855,,1
+1982-05-28,1,deadlists,https://www.deadlists.com/index.php?show=1501&embed=1,196fe82055d46783,14,Set 2,Johnny B. Goode,jb-133,,0
 1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,1,Set 1,Alabama Getaway,jb-1187,,0
 1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,2,Set 1,Greatest Story Ever Told,jb-1107,,0
 1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,3,Set 1,Althea,jb-1183,,0
@@ -87794,7 +87941,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,9,Set 1,Goin' Down The Road Feelin' Bad,jb-187,,0
 1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,10,Set 1,Not Fade Away,jb-483,,0
 1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,11,Set 2,Walkin' Blues,jb-961,,0
-1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,12,Set 2,A Mind To Give Up Livin',,,0
+1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,12,Set 2,A Mind To Give Up Livin',jb-1213,,0
 1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,13,Set 2,Turn On Your Love Light,,,0
 1982-05-28,1,deadlyarchive,setlists.csv 1982-05-28,87872d460de1edef,14,Set 2,Johnny B. Goode,jb-133,,0
 1982-05-28,1,gdshowsdb,f76e7d40-abbd-4d9f-b749-8076e2e53687,f32b1b6671525845,1,Set 1,Alabama Getaway,jb-1187,,0
@@ -87808,9 +87955,44 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-05-28,1,gdshowsdb,f76e7d40-abbd-4d9f-b749-8076e2e53687,f32b1b6671525845,9,Set 1,Goin' Down The Road Feelin' Bad,jb-187,,1
 1982-05-28,1,gdshowsdb,f76e7d40-abbd-4d9f-b749-8076e2e53687,f32b1b6671525845,10,Set 1,Not Fade Away,jb-483,,0
 1982-05-28,1,gdshowsdb,f76e7d40-abbd-4d9f-b749-8076e2e53687,f32b1b6671525845,11,Set 2,Walkin' Blues,jb-961,,0
-1982-05-28,1,gdshowsdb,f76e7d40-abbd-4d9f-b749-8076e2e53687,f32b1b6671525845,12,Set 2,A Mind To Give Up Livin',,,0
+1982-05-28,1,gdshowsdb,f76e7d40-abbd-4d9f-b749-8076e2e53687,f32b1b6671525845,12,Set 2,A Mind To Give Up Livin',jb-1213,,0
 1982-05-28,1,gdshowsdb,f76e7d40-abbd-4d9f-b749-8076e2e53687,f32b1b6671525845,13,Set 2,Turn On Your Lovelight,jb-855,,1
 1982-05-28,1,gdshowsdb,f76e7d40-abbd-4d9f-b749-8076e2e53687,f32b1b6671525845,14,Set 2,Johnny B. Goode,jb-133,,0
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,1,Set 1,Alabama Getaway,jb-1187,/songs/1187,0
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,2,Set 1,Greatest Story Ever Told,jb-1107,/songs/1107,0
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,3,Set 1,Althea,jb-1183,/songs/1183,0
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,4,Set 1,Little Red Rooster,jb-1193,/songs/1193,0
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,5,Set 1,Tennessee Jed,jb-1118,/songs/1118,0
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,6,Set 1,Truckin',jb-1094,/songs/1094,1
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,7,Set 1,Drums,jb-26,/songs/26,1
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,8,Set 1,Space,jb-389,/songs/389,1
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,9,Set 1,Goin' Down The Road Feelin' Bad,jb-187,/songs/187,1
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,10,Set 1,Not Fade Away,jb-483,/songs/483,0
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,11,Set 2,Walkin' Blues,jb-961,/songs/961,0
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,12,Set 2,A Mind To Give Up Livin',jb-1213,/songs/1213,0
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,13,Set 2,Turn On Your Lovelight,jb-855,/songs/855,1
+1982-05-28,1,jerrybase,https://jerrybase.com/events/19820528-01,f0a0b9b7e77446ef,14,Set 2,Johnny B. Goode,jb-133,/songs/133,0
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,1,Set 1,Bertha,jb-230,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,2,Set 1,Greatest Story Ever Told,jb-1107,,0
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,3,Set 1,They Love Each Other,jb-653,,0
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,4,Set 1,Me And My Uncle,jb-91,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,5,Set 1,Big River,jb-43,,0
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,6,Set 1,Althea,jb-1183,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,7,Set 1,Little Red Rooster,jb-1193,,0
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,8,Set 1,Tennessee Jed,jb-1118,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,9,Set 1,Truckin',jb-1094,,0
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,10,Set 2,Playing In The Band,jb-1110,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,11,Set 2,China Cat Sunflower,jb-1053,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,12,Set 2,I Know You Rider,jb-162,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,13,Set 2,Estimated Prophet,jb-1170,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,14,Set 2,Jam,jb-7,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,15,Set 2,Drums,jb-26,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,16,Set 2,Space,jb-389,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,17,Set 2,The Wheel,jb-1167,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,18,Set 2,Playing In The Band,jb-1110,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,19,Set 2,Around And Around,jb-1100,,1
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,20,Set 2,One More Saturday Night,jb-1121,,0
+1982-07-17,1,deadlists,https://www.deadlists.com/index.php?show=1502&embed=1,c8213030f4292d61,21,Encore,"It's All Over Now, Baby Blue",jb-982,,0
 1982-07-17,1,deadlyarchive,setlists.csv 1982-07-17,2ed5d297f4adbb38,1,Set 1,Bertha >,jb-230,,0
 1982-07-17,1,deadlyarchive,setlists.csv 1982-07-17,2ed5d297f4adbb38,2,Set 1,Greatest Story Ever Told,jb-1107,,0
 1982-07-17,1,deadlyarchive,setlists.csv 1982-07-17,2ed5d297f4adbb38,3,Set 1,They Love Each Other,jb-653,,0
@@ -87852,6 +88034,49 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-07-17,1,gdshowsdb,dddfab97-bd67-46f6-a4bc-02863f574f66,9fed0d2118141920,19,Set 2,Around And Around,jb-1100,,1
 1982-07-17,1,gdshowsdb,dddfab97-bd67-46f6-a4bc-02863f574f66,9fed0d2118141920,20,Set 2,One More Saturday Night,jb-1121,,0
 1982-07-17,1,gdshowsdb,dddfab97-bd67-46f6-a4bc-02863f574f66,9fed0d2118141920,21,Set 3,It's All Over Now Baby Blue,jb-982,,0
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,1,Set 1,Bertha,jb-230,/songs/230,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,2,Set 1,Greatest Story Ever Told,jb-1107,/songs/1107,0
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,3,Set 1,They Love Each Other,jb-653,/songs/653,0
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,4,Set 1,Me And My Uncle,jb-91,/songs/91,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,5,Set 1,Big River,jb-43,/songs/43,0
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,6,Set 1,Althea,jb-1183,/songs/1183,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,7,Set 1,Little Red Rooster,jb-1193,/songs/1193,0
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,8,Set 1,Tennessee Jed,jb-1118,/songs/1118,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,9,Set 1,Truckin',jb-1094,/songs/1094,0
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,10,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,11,Set 2,China Cat Sunflower,jb-1053,/songs/1053,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,12,Set 2,I Know You Rider,jb-162,/songs/162,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,13,Set 2,Estimated Prophet,jb-1170,/songs/1170,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,14,Set 2,Jam,jb-7,/songs/7,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,15,Set 2,Drums,jb-26,/songs/26,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,16,Set 2,Space,jb-389,/songs/389,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,17,Set 2,The Wheel,jb-1167,/songs/1167,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,18,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,19,Set 2,Around And Around,jb-1100,/songs/1100,1
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,20,Set 2,One More Saturday Night,jb-1121,/songs/1121,0
+1982-07-17,1,jerrybase,https://jerrybase.com/events/19820717-01,7dfbde5deb1327ed,21,Encore,It's All Over Now Baby Blue,jb-982,/songs/982,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,1,Set 1,New Minglewood Blues,jb-1012,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,2,Set 1,Friend Of The Devil,jb-159,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,3,Set 1,Mama Tried,jb-89,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,4,Set 1,Mexicali Blues,jb-798,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,5,Set 1,Loser,jb-241,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,6,Set 1,Cassidy,jb-786,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,7,Set 1,Ramble On Rose,jb-1122,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,8,Set 1,Looks Like Rain,jb-1128,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,9,Set 1,Deal,jb-269,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,10,Set 2,Samson And Delilah,jb-1166,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,11,Set 2,Franklin's Tower,jb-1161,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,12,Set 2,Man Smart (Woman Smarter),jb-1198,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,13,Set 2,Ship Of Fools,jb-1153,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,14,Set 2,Crazy Fingers,jb-1158,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,15,Set 2,Drums,jb-26,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,16,Set 2,Space,jb-389,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,17,Set 2,Not Fade Away,jb-483,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,18,Set 2,The Other One,jb-1049,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,19,Set 2,Wharf Rat,jb-1108,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,20,Set 2,Sugar Magnolia,jb-1089,,0
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,21,Encore,(I Can't Get No) Satisfaction,,,1
+1982-07-18,1,deadlists,https://www.deadlists.com/index.php?show=1503&embed=1,7386e0f221b3e4ba,22,Encore,Brokedown Palace,jb-1095,,0
 1982-07-18,1,deadlyarchive,setlists.csv 1982-07-18,f7684da7781262c6,1,Set 1,New Minglewood Blues,jb-1012,,0
 1982-07-18,1,deadlyarchive,setlists.csv 1982-07-18,f7684da7781262c6,2,Set 1,Friend Of The Devil,jb-159,,0
 1982-07-18,1,deadlyarchive,setlists.csv 1982-07-18,f7684da7781262c6,3,Set 1,Mama Tried >,jb-89,,0
@@ -87895,6 +88120,49 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-07-18,1,gdshowsdb,76d517f8-58f5-408f-b4c3-62ce576ac1b1,0b885c4d89beefb1,20,Set 2,Sugar Magnolia,jb-1089,,0
 1982-07-18,1,gdshowsdb,76d517f8-58f5-408f-b4c3-62ce576ac1b1,0b885c4d89beefb1,21,Set 3,Satisfaction,jb-1197,,1
 1982-07-18,1,gdshowsdb,76d517f8-58f5-408f-b4c3-62ce576ac1b1,0b885c4d89beefb1,22,Set 3,Brokedown Palace,jb-1095,,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,1,Set 1,Minglewood Blues,jb-1012,/songs/1012,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,2,Set 1,Friend Of The Devil,jb-159,/songs/159,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,3,Set 1,Mama Tried,jb-89,/songs/89,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,4,Set 1,Mexicali Blues,jb-798,/songs/798,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,5,Set 1,Loser,jb-241,/songs/241,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,6,Set 1,Cassidy,jb-786,/songs/786,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,7,Set 1,Ramble On Rose,jb-1122,/songs/1122,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,8,Set 1,Looks Like Rain,jb-1128,/songs/1128,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,9,Set 1,Deal,jb-269,/songs/269,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,10,Set 2,Samson And Delilah,jb-1166,/songs/1166,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,11,Set 2,Franklin's Tower,jb-1161,/songs/1161,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,12,Set 2,Man Smart (Woman Smarter),jb-1198,/songs/1198,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,13,Set 2,Ship Of Fools,jb-1153,/songs/1153,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,14,Set 2,Crazy Fingers,jb-1158,/songs/1158,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,15,Set 2,Drums,jb-26,/songs/26,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,16,Set 2,Space,jb-389,/songs/389,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,17,Set 2,Not Fade Away,jb-483,/songs/483,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,18,Set 2,The Other One,jb-1049,/songs/1049,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,19,Set 2,Wharf Rat,jb-1108,/songs/1108,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,20,Set 2,Sugar Magnolia,jb-1089,/songs/1089,0
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,21,Encore,Satisfaction,jb-1197,/songs/1197,1
+1982-07-18,1,jerrybase,https://jerrybase.com/events/19820718-01,373837d3ef1fc06b,22,Encore,Brokedown Palace,jb-1095,/songs/1095,0
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,1,Set 1,Mississippi Half-Step Uptown Toodeloo,jb-1137,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,2,Set 1,Franklin's Tower,jb-1161,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,3,Set 1,C C Rider,jb-203,,0
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,4,Set 1,Bird Song,jb-231,,0
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,5,Set 1,El Paso,jb-213,,0
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,6,Set 1,Candyman,jb-155,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,7,Set 1,Lost Sailor,jb-1184,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,8,Set 1,Saint Of Circumstance,jb-1186,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,9,Set 1,Deal,jb-269,,0
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,10,Set 2,Scarlet Begonias,jb-667,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,11,Set 2,Fire On The Mountain,jb-608,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,12,Set 2,Samson And Delilah,jb-1166,,0
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,13,Set 2,Crazy Fingers,jb-1158,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,14,Set 2,Estimated Prophet,jb-1170,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,15,Set 2,Jam,jb-7,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,16,Set 2,Drums,jb-26,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,17,Set 2,Space,jb-389,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,18,Set 2,Not Fade Away,jb-483,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,19,Set 2,Black Peter,jb-160,,1
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,20,Set 2,Good Lovin',jb-834,,0
+1982-07-25,1,deadlists,https://www.deadlists.com/index.php?show=1504&embed=1,b5c3e3151579107b,21,Encore,Don't Ease Me In,jb-152,,0
 1982-07-25,1,deadlyarchive,setlists.csv 1982-07-25,527f0bcbe55d62d7,1,Set 1,Mississippi Half Step Uptown Toodleloo >,,,0
 1982-07-25,1,deadlyarchive,setlists.csv 1982-07-25,527f0bcbe55d62d7,2,Set 1,Franklin's Tower >,jb-1161,,0
 1982-07-25,1,deadlyarchive,setlists.csv 1982-07-25,527f0bcbe55d62d7,3,Set 1,C.C. Rider,jb-203,,0
@@ -87936,6 +88204,47 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-07-25,1,gdshowsdb,997494ba-f191-4ec0-8e43-3d0b11ce0f3a,51b78e72294d5161,19,Set 2,Black Peter,jb-160,,1
 1982-07-25,1,gdshowsdb,997494ba-f191-4ec0-8e43-3d0b11ce0f3a,51b78e72294d5161,20,Set 2,Good Lovin',jb-834,,0
 1982-07-25,1,gdshowsdb,997494ba-f191-4ec0-8e43-3d0b11ce0f3a,51b78e72294d5161,21,Set 3,Don't Ease Me In,jb-152,,0
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,1,Set 1,Mississippi Half Step,jb-1137,/songs/1137,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,2,Set 1,Franklin's Tower,jb-1161,/songs/1161,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,3,Set 1,C.C. Rider,jb-203,/songs/203,0
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,4,Set 1,Bird Song,jb-231,/songs/231,0
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,5,Set 1,El Paso,jb-213,/songs/213,0
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,6,Set 1,Candyman,jb-155,/songs/155,0
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,7,Set 1,Lost Sailor,jb-1184,/songs/1184,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,8,Set 1,Saint Of Circumstance,jb-1186,/songs/1186,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,9,Set 1,Deal,jb-269,/songs/269,0
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,10,Set 2,Scarlet Begonias,jb-667,/songs/667,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,11,Set 2,Fire On The Mountain,jb-608,/songs/608,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,12,Set 2,Samson And Delilah,jb-1166,/songs/1166,0
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,13,Set 2,Crazy Fingers,jb-1158,/songs/1158,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,14,Set 2,Estimated Prophet,jb-1170,/songs/1170,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,15,Set 2,Jam,jb-7,/songs/7,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,16,Set 2,Drums,jb-26,/songs/26,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,17,Set 2,Space,jb-389,/songs/389,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,18,Set 2,Not Fade Away,jb-483,/songs/483,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,19,Set 2,Black Peter,jb-160,/songs/160,1
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,20,Set 2,Good Lovin',jb-834,/songs/834,0
+1982-07-25,1,jerrybase,https://jerrybase.com/events/19820725-01,aab0e8e7784a7cb0,21,Encore,Don't Ease Me In,jb-152,/songs/152,0
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,1,Set 1,Jack Straw,jb-1119,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,2,Set 1,Sugaree,jb-268,,0
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,3,Set 1,On The Road Again,jb-785,,0
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,4,Set 1,It Must Have Been The Roses,jb-1152,,0
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,5,Set 1,Me And My Uncle,jb-91,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,6,Set 1,Big River,jb-43,,0
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,7,Set 1,Peggy-O,jb-759,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,8,Set 1,Little Red Rooster,jb-1193,,0
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,9,Set 1,China Cat Sunflower,jb-1053,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,10,Set 1,I Know You Rider,jb-162,,0
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,11,Set 2,Playing In The Band,jb-1110,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,12,Set 2,Terrapin Station,jb-1169,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,13,Set 2,Playing In The Band Jam,,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,14,Set 2,Drums,jb-26,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,15,Set 2,Space,jb-389,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,16,Set 2,The Wheel,jb-1167,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,17,Set 2,The Other One,jb-1049,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,18,Set 2,Stella Blue,jb-1136,,1
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,19,Set 2,Playing In The Band,jb-1110,,0
+1982-07-27,1,deadlists,https://www.deadlists.com/index.php?show=1505&embed=1,daf68aeb0523c428,20,Encore,U.S. Blues,jb-1151,,0
 1982-07-27,1,deadlyarchive,setlists.csv 1982-07-27,b8cf822026484f4e,1,Set 1,Jack Straw >,jb-1119,,0
 1982-07-27,1,deadlyarchive,setlists.csv 1982-07-27,b8cf822026484f4e,2,Set 1,Sugaree,jb-268,,0
 1982-07-27,1,deadlyarchive,setlists.csv 1982-07-27,b8cf822026484f4e,3,Set 1,On The Road Again,jb-785,,0
@@ -87975,6 +88284,47 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-07-27,1,gdshowsdb,cf3377fc-9ac6-4379-a59e-dd1dcf24ba20,cef977ed78667217,18,Set 2,Stella Blue,jb-1136,,1
 1982-07-27,1,gdshowsdb,cf3377fc-9ac6-4379-a59e-dd1dcf24ba20,cef977ed78667217,19,Set 2,Playing In The Band,jb-1110,,0
 1982-07-27,1,gdshowsdb,cf3377fc-9ac6-4379-a59e-dd1dcf24ba20,cef977ed78667217,20,Set 3,U.S. Blues,jb-1151,,0
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,1,Set 1,Jack Straw,jb-1119,/songs/1119,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,2,Set 1,Sugaree,jb-268,/songs/268,0
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,3,Set 1,On The Road Again,jb-785,/songs/785,0
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,4,Set 1,It Must Have Been The Roses,jb-1152,/songs/1152,0
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,5,Set 1,Me And My Uncle,jb-91,/songs/91,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,6,Set 1,Big River,jb-43,/songs/43,0
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,7,Set 1,Peggy-O,jb-759,/songs/759,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,8,Set 1,Little Red Rooster,jb-1193,/songs/1193,0
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,9,Set 1,China Cat Sunflower,jb-1053,/songs/1053,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,10,Set 1,I Know You Rider,jb-162,/songs/162,0
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,11,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,12,Set 2,Terrapin Station,jb-1169,/songs/1169,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,13,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,14,Set 2,Drums,jb-26,/songs/26,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,15,Set 2,Space,jb-389,/songs/389,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,16,Set 2,The Wheel,jb-1167,/songs/1167,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,17,Set 2,The Other One,jb-1049,/songs/1049,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,18,Set 2,Stella Blue,jb-1136,/songs/1136,1
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,19,Set 2,Playing In The Band,jb-1110,/songs/1110,0
+1982-07-27,1,jerrybase,https://jerrybase.com/events/19820727-01,694e39ad3ec1bcdc,20,Encore,U.S. Blues,jb-1151,/songs/1151,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,1,Set 1,Shakedown Street,jb-1181,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,2,Set 1,Beat It On Down The Line,jb-992,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,3,Set 1,Greatest Story Ever Told,jb-1107,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,4,Set 1,They Love Each Other,jb-653,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,5,Set 1,Mama Tried,jb-89,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,6,Set 1,Mexicali Blues,jb-798,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,7,Set 1,Big Railroad Blues,jb-136,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,8,Set 1,Lazy Lightnin',jb-1164,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,9,Set 1,Supplication,jb-1165,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,10,Set 1,Deal,jb-269,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,11,Set 2,Man Smart (Woman Smarter),jb-1198,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,12,Set 2,Althea,jb-1183,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,13,Set 2,Let It Grow,jb-1147,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,14,Set 2,He's Gone,jb-1135,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,15,Set 2,Truckin',jb-1094,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,16,Set 2,Drums,jb-26,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,17,Set 2,Space,jb-389,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,18,Set 2,Not Fade Away,jb-483,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,19,Set 2,Black Peter,jb-160,,1
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,20,Set 2,Sugar Magnolia,jb-1089,,0
+1982-07-28,1,deadlists,https://www.deadlists.com/index.php?show=1506&embed=1,b0b8deec7ad41d28,21,Encore,"It's All Over Now, Baby Blue",jb-982,,0
 1982-07-28,1,deadlyarchive,setlists.csv 1982-07-28,f9fd851b163f888d,1,Set 1,Shakedown Street,jb-1181,,0
 1982-07-28,1,deadlyarchive,setlists.csv 1982-07-28,f9fd851b163f888d,2,Set 1,Beat It On Down The Line >,jb-992,,0
 1982-07-28,1,deadlyarchive,setlists.csv 1982-07-28,f9fd851b163f888d,3,Set 1,Greatest Story Ever Told,jb-1107,,0
@@ -88020,6 +88370,50 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-07-28,1,gdshowsdb,42177601-6c5a-447c-af53-a4aed224ab55,24b0b49b3c9f936b,21,Set 2,Black Peter,jb-160,,1
 1982-07-28,1,gdshowsdb,42177601-6c5a-447c-af53-a4aed224ab55,24b0b49b3c9f936b,22,Set 2,Sugar Magnolia,jb-1089,,0
 1982-07-28,1,gdshowsdb,42177601-6c5a-447c-af53-a4aed224ab55,24b0b49b3c9f936b,23,Set 3,It's All Over Now Baby Blue,jb-982,,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,1,Set 1,Shakedown Street,jb-1181,/songs/1181,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,2,Set 1,Beat It On Down The Line,jb-992,/songs/992,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,3,Set 1,Greatest Story Ever Told,jb-1107,/songs/1107,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,4,Set 1,They Love Each Other,jb-653,/songs/653,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,5,Set 1,Mama Tried,jb-89,/songs/89,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,6,Set 1,Mexicali Blues,jb-798,/songs/798,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,7,Set 1,Big Railroad Blues,jb-136,/songs/136,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,8,Set 1,Lazy Lightning,jb-1164,/songs/1164,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,9,Set 1,Supplication,jb-1165,/songs/1165,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,10,Set 1,Deal,jb-269,/songs/269,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,11,Set 2,Man Smart (Woman Smarter),jb-1198,/songs/1198,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,12,Set 2,Althea,jb-1183,/songs/1183,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,13,Set 2,Let It Grow,jb-1147,/songs/1147,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,14,Set 2,He's Gone,jb-1135,/songs/1135,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,15,Set 2,Truckin',jb-1094,/songs/1094,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,16,Set 2,Jam,jb-7,/songs/7,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,17,Set 2,Drums,jb-26,/songs/26,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,18,Set 2,Space,jb-389,/songs/389,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,19,Set 2,Spanish Jam,jb-1055,/songs/1055,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,20,Set 2,Not Fade Away,jb-483,/songs/483,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,21,Set 2,Black Peter,jb-160,/songs/160,1
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,22,Set 2,Sugar Magnolia,jb-1089,/songs/1089,0
+1982-07-28,1,jerrybase,https://jerrybase.com/events/19820728-01,d7a51c8750a41720,23,Encore,It's All Over Now Baby Blue,jb-982,/songs/982,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,1,Set 1,New Minglewood Blues,jb-1012,,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,2,Set 1,Friend Of The Devil,jb-159,,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,3,Set 1,Cassidy,jb-786,,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,4,Set 1,Loser,jb-241,,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,5,Set 1,Feel Like A Stranger,jb-1192,,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,6,Set 1,Tennessee Jed,jb-1118,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,7,Set 1,Looks Like Rain,jb-1128,,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,8,Set 1,Might As Well,jb-1163,,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,9,Set 2,Cold Rain And Snow,jb-1006,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,10,Set 2,Samson And Delilah,jb-1166,,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,11,Set 2,Crazy Fingers,jb-1158,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,12,Set 2,I Need A Miracle,jb-1178,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,13,Set 2,Jam,jb-7,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,14,Set 2,Drums,jb-26,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,15,Set 2,Space,jb-389,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,16,Set 2,The Other One,jb-1049,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,17,Set 2,Goin' Down The Road Feeling Bad,jb-187,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,18,Set 2,Wharf Rat,jb-1108,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,19,Set 2,Around And Around,jb-1100,,1
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,20,Set 2,Good Lovin',jb-834,,0
+1982-07-29,1,deadlists,https://www.deadlists.com/index.php?show=1507&embed=1,ccfbc2af43ff0445,21,Encore,Brokedown Palace,jb-1095,,0
 1982-07-29,1,deadlyarchive,setlists.csv 1982-07-29,b8231e37808fd809,1,Set 1,New Minglewood Blues,jb-1012,,0
 1982-07-29,1,deadlyarchive,setlists.csv 1982-07-29,b8231e37808fd809,2,Set 1,Friend Of The Devil,jb-159,,0
 1982-07-29,1,deadlyarchive,setlists.csv 1982-07-29,b8231e37808fd809,3,Set 1,Cassidy,jb-786,,0
@@ -88061,6 +88455,50 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-07-29,1,gdshowsdb,1110c008-3c79-470a-abda-f779c781b64d,4ffc0677457bbe0d,19,Set 2,Around And Around,jb-1100,,1
 1982-07-29,1,gdshowsdb,1110c008-3c79-470a-abda-f779c781b64d,4ffc0677457bbe0d,20,Set 2,Good Lovin',jb-834,,0
 1982-07-29,1,gdshowsdb,1110c008-3c79-470a-abda-f779c781b64d,4ffc0677457bbe0d,21,Set 3,Brokedown Palace,jb-1095,,0
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,1,Set 1,Minglewood Blues,jb-1012,/songs/1012,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,2,Set 1,Friend Of The Devil,jb-159,/songs/159,0
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,3,Set 1,Cassidy,jb-786,/songs/786,0
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,4,Set 1,Loser,jb-241,/songs/241,0
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,5,Set 1,Feel Like A Stranger,jb-1192,/songs/1192,0
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,6,Set 1,Tennessee Jed,jb-1118,/songs/1118,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,7,Set 1,Looks Like Rain,jb-1128,/songs/1128,0
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,8,Set 1,Might As Well,jb-1163,/songs/1163,0
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,9,Set 2,Cold Rain And Snow,jb-1006,/songs/1006,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,10,Set 2,Samson And Delilah,jb-1166,/songs/1166,0
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,11,Set 2,Crazy Fingers,jb-1158,/songs/1158,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,12,Set 2,I Need A Miracle,jb-1178,/songs/1178,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,13,Set 2,Jam,jb-7,/songs/7,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,14,Set 2,Drums,jb-26,/songs/26,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,15,Set 2,Space,jb-389,/songs/389,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,16,Set 2,The Other One,jb-1049,/songs/1049,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,17,Set 2,Goin' Down The Road Feelin' Bad,jb-187,/songs/187,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,18,Set 2,Wharf Rat,jb-1108,/songs/1108,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,19,Set 2,Around And Around,jb-1100,/songs/1100,1
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,20,Set 2,Good Lovin',jb-834,/songs/834,0
+1982-07-29,1,jerrybase,https://jerrybase.com/events/19820729-01,af900fe81e3a0a2f,21,Encore,Brokedown Palace,jb-1095,/songs/1095,0
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,1,Set 1,Alabama Getaway,jb-1187,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,2,Set 1,The Promised Land,jb-707,,0
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,3,Set 1,Candyman,jb-155,,0
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,4,Set 1,El Paso,jb-213,,0
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,5,Set 1,Bird Song,jb-231,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,6,Set 1,Little Red Rooster,jb-1193,,0
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,7,Set 1,Ramble On Rose,jb-1122,,0
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,8,Set 1,It's All Over Now,jb-1076,,0
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,9,Set 1,Brown-Eyed Women,jb-1117,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,10,Set 1,The Music Never Stopped,jb-599,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,11,Set 1,Deal,jb-269,,0
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,12,Set 2,Scarlet Begonias,jb-667,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,13,Set 2,Fire On The Mountain,jb-608,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,14,Set 2,Estimated Prophet,jb-1170,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,15,Set 2,Eyes Of The World,jb-1143,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,16,Set 2,Jam,jb-7,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,17,Set 2,Drums,jb-26,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,18,Set 2,Space,jb-389,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,19,Set 2,Uncle John's Band,jb-161,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,20,Set 2,Truckin',jb-1094,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,21,Set 2,Morning Dew,jb-1045,,1
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,22,Set 2,One More Saturday Night,jb-1121,,0
+1982-07-31,1,deadlists,https://www.deadlists.com/index.php?show=1508&embed=1,1e6011d20071b2dc,23,Encore,Don't Ease Me In,jb-152,,0
 1982-07-31,1,deadlyarchive,setlists.csv 1982-07-31,d0d30fcd264d6c84,1,Set 1,Alabama Getaway >,jb-1187,,0
 1982-07-31,1,deadlyarchive,setlists.csv 1982-07-31,d0d30fcd264d6c84,2,Set 1,Promised Land,jb-707,,0
 1982-07-31,1,deadlyarchive,setlists.csv 1982-07-31,d0d30fcd264d6c84,3,Set 1,Candyman,jb-155,,0
@@ -88106,6 +88544,29 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1982-07-31,1,gdshowsdb,355e032c-1096-4ad7-aafc-990e4e583966,f3a95baaf2cc2e24,21,Set 2,Morning Dew,jb-1045,,1
 1982-07-31,1,gdshowsdb,355e032c-1096-4ad7-aafc-990e4e583966,f3a95baaf2cc2e24,22,Set 2,One More Saturday Night,jb-1121,,0
 1982-07-31,1,gdshowsdb,355e032c-1096-4ad7-aafc-990e4e583966,f3a95baaf2cc2e24,23,Set 3,Don't Ease Me In,jb-152,,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,1,Set 1,Alabama Getaway,jb-1187,/songs/1187,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,2,Set 1,Promised Land,jb-707,/songs/707,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,3,Set 1,Candyman,jb-155,/songs/155,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,4,Set 1,El Paso,jb-213,/songs/213,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,5,Set 1,Bird Song,jb-231,/songs/231,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,6,Set 1,Little Red Rooster,jb-1193,/songs/1193,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,7,Set 1,Ramble On Rose,jb-1122,/songs/1122,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,8,Set 1,It's All Over Now,jb-1076,/songs/1076,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,9,Set 1,Brown Eyed Women,jb-1117,/songs/1117,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,10,Set 1,The Music Never Stopped,jb-599,/songs/599,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,11,Set 1,Deal,jb-269,/songs/269,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,12,Set 2,Scarlet Begonias,jb-667,/songs/667,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,13,Set 2,Fire On The Mountain,jb-608,/songs/608,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,14,Set 2,Estimated Prophet,jb-1170,/songs/1170,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,15,Set 2,Eyes Of The World,jb-1143,/songs/1143,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,16,Set 2,Jam,jb-7,/songs/7,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,17,Set 2,Drums,jb-26,/songs/26,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,18,Set 2,Space,jb-389,/songs/389,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,19,Set 2,Uncle John's Band,jb-161,/songs/161,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,20,Set 2,Truckin',jb-1094,/songs/1094,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,21,Set 2,Morning Dew,jb-1045,/songs/1045,1
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,22,Set 2,One More Saturday Night,jb-1121,/songs/1121,0
+1982-07-31,1,jerrybase,https://jerrybase.com/events/19820731-01,ee588d2c0ae3c0fb,23,Encore,Don't Ease Me In,jb-152,/songs/152,0
 1982-08-01,1,deadlyarchive,setlists.csv 1982-08-01,bb17a209660eec45,1,Set 1,Jack Straw,jb-1119,,0
 1982-08-01,1,deadlyarchive,setlists.csv 1982-08-01,bb17a209660eec45,2,Set 1,They Love Each Other,jb-653,,0
 1982-08-01,1,deadlyarchive,setlists.csv 1982-08-01,bb17a209660eec45,3,Set 1,C.C. Rider,jb-203,,0
