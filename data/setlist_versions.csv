@@ -5251,24 +5251,46 @@ show_date,show_number,source_id,source_ref,content_hash
 1985-04-28,1,jerrybase,https://jerrybase.com/events/19850428-01,a7e07d6a568bde1a
 1985-06-14,1,deadlyarchive,setlists.csv 1985-06-14,afe26f8291c2ae14
 1985-06-14,1,gdshowsdb,fc0149d0-2fd9-4bee-b5e3-3fa95eb7a731,e0ab8ded6f974328
+1985-06-14,2,deadlists,https://www.deadlists.com/index.php?show=1685&embed=1,7a344ae90d46a838
+1985-06-14,2,deadlyarchive,setlists.csv 1985-06-14,afe26f8291c2ae14
+1985-06-14,2,gdshowsdb,fc0149d0-2fd9-4bee-b5e3-3fa95eb7a731,e0ab8ded6f974328
+1985-06-14,2,jerrybase,https://jerrybase.com/events/19850614-02,266a0351518fd102
+1985-06-15,1,deadlists,https://www.deadlists.com/index.php?show=1686&embed=1,cc7dc7185ec6b002
 1985-06-15,1,deadlyarchive,setlists.csv 1985-06-15,fed2e969d8e2ada6
 1985-06-15,1,gdshowsdb,9a633a6e-311b-473e-ace0-8a59f1b8c6d2,a19d2d266b87e17b
+1985-06-15,1,jerrybase,https://jerrybase.com/events/19850615-01,c1fd9f8291bf12d8
+1985-06-16,1,deadlists,https://www.deadlists.com/index.php?show=1687&embed=1,93a9f3fbbeeee56f
 1985-06-16,1,deadlyarchive,setlists.csv 1985-06-16,a8a41ea5488bb8d8
 1985-06-16,1,gdshowsdb,68a83f36-d546-4fdd-91a7-83a4d8acec1e,921716fb9d2ee1d2
+1985-06-16,1,jerrybase,https://jerrybase.com/events/19850616-01,57435321372bc5be
+1985-06-21,1,deadlists,https://www.deadlists.com/index.php?show=1688&embed=1,f0ac7220a5478113
 1985-06-21,1,deadlyarchive,setlists.csv 1985-06-21,94a4ef5616d87403
 1985-06-21,1,gdshowsdb,1071d372-5fa4-4eb2-baff-e5efbceb2f57,4e5fd3226e59e0cc
+1985-06-21,1,jerrybase,https://jerrybase.com/events/19850621-01,a33ec0c1b3d55d9c
+1985-06-22,1,deadlists,https://www.deadlists.com/index.php?show=1689&embed=1,4debe53c6c5266da
 1985-06-22,1,deadlyarchive,setlists.csv 1985-06-22,6c082ace618f25d9
 1985-06-22,1,gdshowsdb,4823819e-beca-40b3-ba1a-c3b56017d682,36d1727d82909edb
+1985-06-22,1,jerrybase,https://jerrybase.com/events/19850622-01,261ed850846329d2
+1985-06-24,1,deadlists,https://www.deadlists.com/index.php?show=1690&embed=1,50ad0e5357708247
 1985-06-24,1,deadlyarchive,setlists.csv 1985-06-24,42af0abaa8b60f14
 1985-06-24,1,gdshowsdb,ee1e2875-997f-4256-8722-76d55840bb74,6e0273662ca0d282
+1985-06-24,1,jerrybase,https://jerrybase.com/events/19850624-01,8c2b3c6a621857f5
+1985-06-25,1,deadlists,https://www.deadlists.com/index.php?show=1691&embed=1,57b06deade20666f
 1985-06-25,1,deadlyarchive,setlists.csv 1985-06-25,4aa60bd798c8fab4
 1985-06-25,1,gdshowsdb,0a4a2ca8-d5dc-4b1e-9ca9-2392e206db5e,0aa29ab53f739b0f
+1985-06-25,1,jerrybase,https://jerrybase.com/events/19850625-01,e915e67d1df7af89
+1985-06-27,1,deadlists,https://www.deadlists.com/index.php?show=1692&embed=1,004a314b5cbdabf3
 1985-06-27,1,deadlyarchive,setlists.csv 1985-06-27,245fbeec6f8893c0
 1985-06-27,1,gdshowsdb,f5120c1c-76a7-4eb1-8e66-faeead17ab0d,7cbbaa9b6a3a666a
+1985-06-27,1,jerrybase,https://jerrybase.com/events/19850627-01,feebb8ec12902381
+1985-06-28,1,deadlists,https://www.deadlists.com/index.php?show=1693&embed=1,2649d69570811b6b
 1985-06-28,1,deadlyarchive,setlists.csv 1985-06-28,a97d1f3d443010bf
 1985-06-28,1,gdshowsdb,bb269e15-e095-4915-956d-5db94e9ec7d5,61dedefd198c0a52
+1985-06-28,1,jerrybase,https://jerrybase.com/events/19850628-01,014fca4b86205bf6
+1985-06-30,1,deadlists,https://www.deadlists.com/index.php?show=1694&embed=1,12b488809020995f
 1985-06-30,1,deadlyarchive,setlists.csv 1985-06-30,983efb44ba070d62
 1985-06-30,1,gdshowsdb,6497c1e6-74eb-4f8c-9985-ee7336879929,7a9a668ac0348147
+1985-06-30,1,jerrybase,https://jerrybase.com/events/19850630-01,91327d24ccf11285
 1985-07-01,1,deadlyarchive,setlists.csv 1985-07-01,a5d23e193e8ff707
 1985-07-01,1,gdshowsdb,d2f00a0b-cb7c-42d1-9081-9777e945abb0,d4aabee02a4d18c1
 1985-07-02,1,deadlyarchive,setlists.csv 1985-07-02,7b42ad2123b83286

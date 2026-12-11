@@ -3165,9 +3165,25 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1985-04-28,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
 1985-04-28,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
 1985-06-14,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-14,2,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1985-06-14,2,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-14,2,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1985-06-14,2,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-14,2,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1985-06-15,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1985-06-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1985-06-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1985-06-16,1,venue,"Greek Theater, U. of California",deadlyarchive,Greek Theatre - University of California,deadlists
 1985-06-16,1,venue,"Greek Theater, U. of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-16,1,venue,"Greek Theater, U. of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1985-06-16,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-16,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1985-06-24,1,venue,River Bend Music Center,deadlists,Riverbend Music Center,gdshowsdb
+1985-06-24,1,venue,River Bend Music Center,deadlists,Riverbend Music Center,jerrybase
 1985-06-24,1,venue,River Bend Music Center,deadlyarchive,Riverbend Music Center,gdshowsdb
+1985-06-24,1,venue,River Bend Music Center,deadlyarchive,Riverbend Music Center,jerrybase
 1985-07-02,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
 1985-08-24,1,location,"Donner Summit, CA",gdshowsdb,"Donner's Summit, CA",deadlyarchive
 1985-09-02,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,gdshowsdb
