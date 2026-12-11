@@ -4,6 +4,12 @@ name: lastfm-spike
 # headers and JSON shape only; no listening data is stored.
 on:
   workflow_dispatch:
+  # a workflow that is not on the default branch cannot be dispatched, so a push starts it
+  push:
+    branches: [slice/change-over-time]
+    paths:
+      - scripts/explore_lastfm.py
+      - .github/workflows/lastfm-spike.yml
 
 permissions:
   contents: read
