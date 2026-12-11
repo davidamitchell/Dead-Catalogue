@@ -30443,46 +30443,326 @@ show_date,show_number,field,value,source_id,source_ref
 1984-06-30,1,venue,Indianapolis Sports Center,gdshowsdb,012f7a84-1bb2-4070-b99e-01e24c2a90fa
 1984-06-30,1,venue,Indianapolis Sports Center,jerrybase,https://jerrybase.com/events/19840630-01
 1984-06-30,1,venue,Indianapolis Sports and Music Center,deadlyarchive,shows.csv 1984-06-30
+1984-07-01,1,location,"Clarkston, MI",deadlists,https://www.deadlists.com/index.php?show=1630&embed=1
 1984-07-01,1,location,"Clarkston, MI",deadlyarchive,shows.csv 1984-07-01
 1984-07-01,1,location,"Clarkston, MI",gdshowsdb,50069478-d323-4ed5-bc12-98b0ad31a617
+1984-07-01,1,location,"Clarkston, MI",jerrybase,https://jerrybase.com/events/19840701-01
+1984-07-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840701-01
+1984-07-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840701-01
+1984-07-01,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840701-01
+1984-07-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840701-01
+1984-07-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840701-01
+1984-07-01,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840701-01
+1984-07-01,1,recording_attachment,gd1984-07-01.109950.beyer-senn-daweez.D5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-01.109950.beyer-senn-daweez.D5scott.flac16
+1984-07-01,1,recording_attachment,gd1984-07-01.137029.sbd.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-01.137029.sbd.miller.flac1648
+1984-07-01,1,recording_attachment,gd1984-07-01.140005.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-01.140005.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496
+1984-07-01,1,recording_attachment,gd1984-07-01.141151.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-01.141151.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644
+1984-07-01,1,recording_attachment,gd1984-07-01.150291.beyerm88.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-01.150291.beyerm88.holbrook.flac1644
+1984-07-01,1,recording_attachment,gd1984-07-01.150292.beyerm88.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-01.150292.beyerm88.holbrook.flac2448
+1984-07-01,1,recording_attachment,gd1984-07-01.aud.Holtz-Taggert.Naks.115107.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-01.aud.Holtz-Taggert.Naks.115107.flac16
+1984-07-01,1,recording_attachment,gd1984-07-01.nak100.reutelhuber.25810.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-01.nak100.reutelhuber.25810.sbefail.shnf
+1984-07-01,1,recording_attachment,gd1984-07-01.nak300-set2.wise.andrewf.76620.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-01.nak300-set2.wise.andrewf.76620.sbeok.flac16
+1984-07-01,1,recording_attachment,gd84-07-01.aud.willy.14683.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-01.aud.willy.14683.sbeok.shnf
 1984-07-01,1,venue,Pine Knob Music Theater,deadlyarchive,shows.csv 1984-07-01
+1984-07-01,1,venue,Pine Knob Music Theatre,deadlists,https://www.deadlists.com/index.php?show=1630&embed=1
 1984-07-01,1,venue,Pine Knob Music Theatre,gdshowsdb,50069478-d323-4ed5-bc12-98b0ad31a617
+1984-07-01,1,venue,Pine Knob Music Theatre,jerrybase,https://jerrybase.com/events/19840701-01
+1984-07-03,1,location,"Kansas City, MO",deadlists,https://www.deadlists.com/index.php?show=1631&embed=1
 1984-07-03,1,location,"Kansas City, MO",deadlyarchive,shows.csv 1984-07-03
 1984-07-03,1,location,"Kansas City, MO",gdshowsdb,fde7a554-ccb6-422b-ae30-07410d48bf2e
+1984-07-03,1,location,"Kansas City, MO",jerrybase,https://jerrybase.com/events/19840703-01
+1984-07-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840703-01
+1984-07-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840703-01
+1984-07-03,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840703-01
+1984-07-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840703-01
+1984-07-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840703-01
+1984-07-03,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840703-01
+1984-07-03,1,recording_attachment,gd1984-07-03.123823.nak300.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.123823.nak300.flac16
+1984-07-03,1,recording_attachment,gd1984-07-03.139105.pcm.sbd.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.139105.pcm.sbd.miller.flac1644
+1984-07-03,1,recording_attachment,gd1984-07-03.140013.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.140013.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496
+1984-07-03,1,recording_attachment,gd1984-07-03.140693.set2.sbd.pcm.miller.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.140693.set2.sbd.pcm.miller.flac2496
+1984-07-03,1,recording_attachment,gd1984-07-03.141152.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.141152.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644
+1984-07-03,1,recording_attachment,gd1984-07-03.150307.beyerm88.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.150307.beyerm88.holbrook.flac1644
+1984-07-03,1,recording_attachment,gd1984-07-03.150308.beyerm88.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.150308.beyerm88.holbrook.flac2448
+1984-07-03,1,recording_attachment,gd1984-07-03.163308.nak304.thomas.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.163308.nak304.thomas.miller.clugston.flac1648
+1984-07-03,1,recording_attachment,gd1984-07-03.163309.nak304.thomas.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.163309.nak304.thomas.miller.clugston.flac2496
+1984-07-03,1,recording_attachment,gd1984-07-03.FOB.Senn421.Darby.118236.Flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.FOB.Senn421.Darby.118236.Flac2448
+1984-07-03,1,recording_attachment,gd1984-07-03.FOB.Senn421.Darby.118238.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.FOB.Senn421.Darby.118238.Flac1644
+1984-07-03,1,recording_attachment,gd1984-07-03.aud.Holtz-Taggart.Naks.115108.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.aud.Holtz-Taggart.Naks.115108.flac16
+1984-07-03,1,recording_attachment,gd1984-07-03.nak100.reutelhuber.25811.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.nak100.reutelhuber.25811.sbeok.shnf
+1984-07-03,1,recording_attachment,gd1984-07-03.nak300.carpenter.andrewf.31634.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.nak300.carpenter.andrewf.31634.sbeok.flac16
+1984-07-03,1,recording_attachment,gd1984-07-03.nak301.suraci.dalessandro.77440.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-03.nak301.suraci.dalessandro.77440.sbeok.flac16
+1984-07-03,1,recording_attachment,gd84-07-03.aud.willy.14909.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-03.aud.willy.14909.sbeok.shnf
 1984-07-03,1,venue,Starlight Theater,deadlyarchive,shows.csv 1984-07-03
+1984-07-03,1,venue,Starlight Theatre,deadlists,https://www.deadlists.com/index.php?show=1631&embed=1
 1984-07-03,1,venue,Starlight Theatre,gdshowsdb,fde7a554-ccb6-422b-ae30-07410d48bf2e
+1984-07-03,1,venue,Starlight Theatre,jerrybase,https://jerrybase.com/events/19840703-01
+1984-07-04,1,location,"Cedar Rapids, IA",deadlists,https://www.deadlists.com/index.php?show=1632&embed=1
 1984-07-04,1,location,"Cedar Rapids, IA",deadlyarchive,shows.csv 1984-07-04
 1984-07-04,1,location,"Cedar Rapids, IA",gdshowsdb,c0c5b07a-956b-41ee-98cd-43d5069470b0
+1984-07-04,1,location,"Cedar Rapids, IA",jerrybase,https://jerrybase.com/events/19840704-01
+1984-07-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840704-01
+1984-07-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840704-01
+1984-07-04,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840704-01
+1984-07-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840704-01
+1984-07-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840704-01
+1984-07-04,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840704-01
+1984-07-04,1,recording_attachment,gd1984-07-04.109942.beyer-senn-daweez.D5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.109942.beyer-senn-daweez.D5scott.flac16
+1984-07-04,1,recording_attachment,gd1984-07-04.140014.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.140014.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496
+1984-07-04,1,recording_attachment,gd1984-07-04.141153.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.141153.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644
+1984-07-04,1,recording_attachment,gd1984-07-04.150314.beyerm88.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.150314.beyerm88.holbrook.flac1644
+1984-07-04,1,recording_attachment,gd1984-07-04.150315.beyerm88.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.150315.beyerm88.holbrook.flac2448
+1984-07-04,1,recording_attachment,gd1984-07-04.158014.mtx.tobin.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.158014.mtx.tobin.flac16
+1984-07-04,1,recording_attachment,gd1984-07-04.158015.dts.tobin.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.158015.dts.tobin.flac16
+1984-07-04,1,recording_attachment,gd1984-07-04.158020.5-1.tobin.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.158020.5-1.tobin.flac1648
+1984-07-04,1,recording_attachment,gd1984-07-04.163413.nak304.thomas.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.163413.nak304.thomas.miller.clugston.flac1648
+1984-07-04,1,recording_attachment,gd1984-07-04.163414.nak304.thomas.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.163414.nak304.thomas.miller.clugston.flac2496
+1984-07-04,1,recording_attachment,gd1984-07-04.176545.AKG.460B.rb.flac24912: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.176545.AKG.460B.rb.flac24912
+1984-07-04,1,recording_attachment,gd1984-07-04.nak304.suraci.dalessandro.78958.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.nak304.suraci.dalessandro.78958.sbeok.flac16
+1984-07-04,1,recording_attachment,gd1984-07-04.sbd.miller.93858.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.sbd.miller.93858.sbeok.flac16
+1984-07-04,1,recording_attachment,gd1984-07-04.sbd.miller.bertha.27862.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.sbd.miller.bertha.27862.sbeok.shnf
+1984-07-04,1,recording_attachment,gd1984-07-04.senn421.carpenter.andrewf.87341.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-04.senn421.carpenter.andrewf.87341.sbeok.flac16
+1984-07-04,1,recording_attachment,gd84-07-04.sbd.miller.27761.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-04.sbd.miller.27761.sbeok.shnf
+1984-07-04,1,recording_attachment,gd84-07-04.senn421.braverman.14194.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-04.senn421.braverman.14194.sbeok.shnf
+1984-07-04,1,venue,Five Seasons Center,deadlists,https://www.deadlists.com/index.php?show=1632&embed=1
 1984-07-04,1,venue,Five Seasons Center,deadlyarchive,shows.csv 1984-07-04
 1984-07-04,1,venue,Five Seasons Center,gdshowsdb,c0c5b07a-956b-41ee-98cd-43d5069470b0
+1984-07-04,1,venue,Five Seasons Center,jerrybase,https://jerrybase.com/events/19840704-01
+1984-07-06,1,location,"East Troy, WI",deadlists,https://www.deadlists.com/index.php?show=1633&embed=1
 1984-07-06,1,location,"East Troy, WI",deadlyarchive,shows.csv 1984-07-06
 1984-07-06,1,location,"East Troy, WI",gdshowsdb,eae37ed8-bde9-4b1e-aacc-13e042b05b42
+1984-07-06,1,location,"East Troy, WI",jerrybase,https://jerrybase.com/events/19840706-01
+1984-07-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840706-01
+1984-07-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840706-01
+1984-07-06,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840706-01
+1984-07-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840706-01
+1984-07-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840706-01
+1984-07-06,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840706-01
+1984-07-06,1,recording_attachment,gd1984-07-06.109746.beyer-senn-daweez.D5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.109746.beyer-senn-daweez.D5scott.flac16
+1984-07-06,1,recording_attachment,gd1984-07-06.139531.sbd.pcm.miller-eaton.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.139531.sbd.pcm.miller-eaton.flac1644
+1984-07-06,1,recording_attachment,gd1984-07-06.140032.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.140032.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496
+1984-07-06,1,recording_attachment,gd1984-07-06.141154.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.141154.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644
+1984-07-06,1,recording_attachment,gd1984-07-06.142540.Lawn.Nak.Reutelhuber.PhillyCrew.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.142540.Lawn.Nak.Reutelhuber.PhillyCrew.Noel.t-flac1644
+1984-07-06,1,recording_attachment,gd1984-07-06.150326.beyerm88.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.150326.beyerm88.holbrook.flac1644
+1984-07-06,1,recording_attachment,gd1984-07-06.150327.beyerm88.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.150327.beyerm88.holbrook.flac2448
+1984-07-06,1,recording_attachment,gd1984-07-06.150328.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.150328.beyerm201.holbrook.flac1644
+1984-07-06,1,recording_attachment,gd1984-07-06.150329.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.150329.beyerm201.holbrook.flac2448
+1984-07-06,1,recording_attachment,gd1984-07-06.163415.nak304.thomas.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.163415.nak304.thomas.miller.clugston.flac1648
+1984-07-06,1,recording_attachment,gd1984-07-06.163416.nak304.thomas.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.163416.nak304.thomas.miller.clugston.flac2496
+1984-07-06,1,recording_attachment,gd1984-07-06.165101.nak100.Reutelhuber.photoleon.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.165101.nak100.Reutelhuber.photoleon.flac2448
+1984-07-06,1,recording_attachment,gd1984-07-06.176473.AKG-460B.PCM-F1.RB.flac24192: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.176473.AKG-460B.PCM-F1.RB.flac24192
+1984-07-06,1,recording_attachment,gd1984-07-06.Tascam120.Darby.121095.Flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.Tascam120.Darby.121095.Flac2448
+1984-07-06,1,recording_attachment,gd1984-07-06.Tascam120.Darby.121096.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.Tascam120.Darby.121096.Flac1644
+1984-07-06,1,recording_attachment,gd1984-07-06.nak300.carpenter.andrewf.86943.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-06.nak300.carpenter.andrewf.86943.sbeok.flac16
+1984-07-06,1,recording_attachment,gd84-07-06.senn441.dodd.13898.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-06.senn441.dodd.13898.sbeok.shnf
+1984-07-06,1,venue,Alpine Valley Music Theatre,deadlists,https://www.deadlists.com/index.php?show=1633&embed=1
 1984-07-06,1,venue,Alpine Valley Music Theatre,deadlyarchive,shows.csv 1984-07-06
 1984-07-06,1,venue,Alpine Valley Music Theatre,gdshowsdb,eae37ed8-bde9-4b1e-aacc-13e042b05b42
+1984-07-06,1,venue,Alpine Valley Music Theatre,jerrybase,https://jerrybase.com/events/19840706-01
+1984-07-07,1,location,"East Troy, WI",deadlists,https://www.deadlists.com/index.php?show=1634&embed=1
 1984-07-07,1,location,"East Troy, WI",deadlyarchive,shows.csv 1984-07-07
 1984-07-07,1,location,"East Troy, WI",gdshowsdb,8da1ccbc-d0cf-4e56-9e78-cee755374443
+1984-07-07,1,location,"East Troy, WI",jerrybase,https://jerrybase.com/events/19840707-01
+1984-07-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840707-01
+1984-07-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840707-01
+1984-07-07,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840707-01
+1984-07-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840707-01
+1984-07-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840707-01
+1984-07-07,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840707-01
+1984-07-07,1,recording_attachment,gd1984-07-07.109750.beyer-senn-daweez.D5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.109750.beyer-senn-daweez.D5scott.flac16
+1984-07-07,1,recording_attachment,gd1984-07-07.140033.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.140033.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac2496
+1984-07-07,1,recording_attachment,gd1984-07-07.141155.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.141155.FOB.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644
+1984-07-07,1,recording_attachment,gd1984-07-07.142541.Lawn.Nak.Reutelhuber.PhillyCrew.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.142541.Lawn.Nak.Reutelhuber.PhillyCrew.Noel.t-flac1644
+1984-07-07,1,recording_attachment,gd1984-07-07.150335.Beyerm88.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.150335.Beyerm88.holbrook.flac1644
+1984-07-07,1,recording_attachment,gd1984-07-07.150336.Beyerm88.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.150336.Beyerm88.holbrook.flac2448
+1984-07-07,1,recording_attachment,gd1984-07-07.150338.Beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.150338.Beyerm201.holbrook.flac1644
+1984-07-07,1,recording_attachment,gd1984-07-07.150339.Beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.150339.Beyerm201.holbrook.flac2448
+1984-07-07,1,recording_attachment,gd1984-07-07.163425.nak304.thomas.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.163425.nak304.thomas.miller.clugston.flac1648
+1984-07-07,1,recording_attachment,gd1984-07-07.163426.nak304.thomas.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.163426.nak304.thomas.miller.clugston.flac2496
+1984-07-07,1,recording_attachment,gd1984-07-07.165104.nak100.Reutelhuber.photoleon.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.165104.nak100.Reutelhuber.photoleon.flac2448
+1984-07-07,1,recording_attachment,gd1984-07-07.176544.AKG.460B.rb.flac24912: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.176544.AKG.460B.rb.flac24912
+1984-07-07,1,recording_attachment,gd1984-07-07.Tascam120.Darby.121123.Flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.Tascam120.Darby.121123.Flac2448
+1984-07-07,1,recording_attachment,gd1984-07-07.Tascam120.Darby.121124.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.Tascam120.Darby.121124.Flac1644
+1984-07-07,1,recording_attachment,gd1984-07-07.nak300-set2.carpenter.andrewf.91489.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.nak300-set2.carpenter.andrewf.91489.sbeok.flac16
+1984-07-07,1,recording_attachment,gd1984-07-07.sbd.miller.94379.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-07.sbd.miller.94379.sbeok.flac16
+1984-07-07,1,recording_attachment,gd84-07-07.set2-sbd.18752.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-07.set2-sbd.18752.sbeok.shnf
+1984-07-07,1,recording_attachment,gd84-07-07.ziemba.connor.4861.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-07.ziemba.connor.4861.sbeok.shnf
+1984-07-07,1,venue,Alpine Valley Music Theatre,deadlists,https://www.deadlists.com/index.php?show=1634&embed=1
 1984-07-07,1,venue,Alpine Valley Music Theatre,deadlyarchive,shows.csv 1984-07-07
 1984-07-07,1,venue,Alpine Valley Music Theatre,gdshowsdb,8da1ccbc-d0cf-4e56-9e78-cee755374443
+1984-07-07,1,venue,Alpine Valley Music Theatre,jerrybase,https://jerrybase.com/events/19840707-01
+1984-07-13,1,location,"Berkeley, CA",deadlists,https://www.deadlists.com/index.php?show=1635&embed=1
 1984-07-13,1,location,"Berkeley, CA",deadlyarchive,shows.csv 1984-07-13
 1984-07-13,1,location,"Berkeley, CA",gdshowsdb,19a8ce10-0d49-4f64-a2c6-77fb45222c3c
+1984-07-13,1,location,"Berkeley, CA",jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-13,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-13,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-13,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-13,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-13,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-13,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-13,1,recording_attachment,gd1984-07-13.136425.sbd.GEMS.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.136425.sbd.GEMS.flac16
+1984-07-13,1,recording_attachment,gd1984-07-13.139747.sbd.pcm.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.139747.sbd.pcm.miller.flac1644
+1984-07-13,1,recording_attachment,gd1984-07-13.140048.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.140048.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac24
+1984-07-13,1,recording_attachment,gd1984-07-13.141156.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.141156.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644
+1984-07-13,1,recording_attachment,gd1984-07-13.143392.FOB.ECM-150.Keeler.Miller.Noel.t-flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.143392.FOB.ECM-150.Keeler.Miller.Noel.t-flac2496
+1984-07-13,1,recording_attachment,gd1984-07-13.145333.fob.sony.ecm150.keeler.miller.noel.t-flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.145333.fob.sony.ecm150.keeler.miller.noel.t-flac16
+1984-07-13,1,recording_attachment,gd1984-07-13.150404.sbd.anon.gems.2444: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.150404.sbd.anon.gems.2444
+1984-07-13,1,recording_attachment,gd1984-07-13.151689.sbd.anon.gems.bandrofcheck.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.151689.sbd.anon.gems.bandrofcheck.flac16
+1984-07-13,1,recording_attachment,gd1984-07-13.152162.sbd.miller.scotton.walker.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.152162.sbd.miller.scotton.walker.flac2496
+1984-07-13,1,recording_attachment,gd1984-07-13.152324.sbd.cm.miller.t.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.152324.sbd.cm.miller.t.flac16
+1984-07-13,1,recording_attachment,gd1984-07-13.154195.nak700.severson.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.154195.nak700.severson.miller.clugston.flac1648
+1984-07-13,1,recording_attachment,gd1984-07-13.154196.nak700.severson.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.154196.nak700.severson.miller.clugston.flac2496
+1984-07-13,1,recording_attachment,gd1984-07-13.163361.nak700.wagner.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.163361.nak700.wagner.miller.clugston.flac1648
+1984-07-13,1,recording_attachment,gd1984-07-13.163362.nak700.wagner.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.163362.nak700.wagner.miller.clugston.flac2496
+1984-07-13,1,recording_attachment,gd1984-07-13.165038.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.165038.senn421.vita.miller.clugston.flac1648
+1984-07-13,1,recording_attachment,gd1984-07-13.165039.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.165039.senn421.vita.miller.clugston.flac2496
+1984-07-13,1,recording_attachment,gd1984-07-13.178740.senn421.wiseman.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.178740.senn421.wiseman.miller.clugston.flac1648
+1984-07-13,1,recording_attachment,gd1984-07-13.178741.senn421.wiseman.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.178741.senn421.wiseman.miller.clugston.flac2496
+1984-07-13,1,recording_attachment,gd1984-07-13.beyerm160.quirk.perez.31989.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.beyerm160.quirk.perez.31989.sbeok.flac16
+1984-07-13,1,recording_attachment,gd1984-07-13.mtx.seamons.105570.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.mtx.seamons.105570.flac16
+1984-07-13,1,recording_attachment,gd1984-07-13.sbd.ferguson.joshd.fix-353.90464.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.sbd.ferguson.joshd.fix-353.90464.flac16
+1984-07-13,1,recording_attachment,gd1984-07-13.sbd.walker-scotton.miller.96153.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-13.sbd.walker-scotton.miller.96153.sbeok.flac16
+1984-07-13,1,recording_attachment,gd84-07-13.sbd.ferguson.353.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-13.sbd.ferguson.353.sbeok.shnf
+1984-07-13,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-13,1,tag,official-release,jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-13,1,venue,Greek Theatre - University of California,deadlists,https://www.deadlists.com/index.php?show=1635&embed=1
 1984-07-13,1,venue,"Greek Theatre, U. Of California",deadlyarchive,shows.csv 1984-07-13
 1984-07-13,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb,19a8ce10-0d49-4f64-a2c6-77fb45222c3c
+1984-07-13,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase,https://jerrybase.com/events/19840713-01
+1984-07-14,1,location,"Berkeley, CA",deadlists,https://www.deadlists.com/index.php?show=1636&embed=1
 1984-07-14,1,location,"Berkeley, CA",deadlyarchive,shows.csv 1984-07-14
 1984-07-14,1,location,"Berkeley, CA",gdshowsdb,5c6e616d-1899-4b26-8796-e760efbe30a6
+1984-07-14,1,location,"Berkeley, CA",jerrybase,https://jerrybase.com/events/19840714-01
+1984-07-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840714-01
+1984-07-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840714-01
+1984-07-14,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840714-01
+1984-07-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840714-01
+1984-07-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840714-01
+1984-07-14,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840714-01
+1984-07-14,1,recording_attachment,gd1984-07-14.136427.sbd.GEMS.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.136427.sbd.GEMS.flac16
+1984-07-14,1,recording_attachment,gd1984-07-14.140049.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.140049.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac24
+1984-07-14,1,recording_attachment,gd1984-07-14.141157.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.141157.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644
+1984-07-14,1,recording_attachment,gd1984-07-14.150405.sbd.anon.gems.2444: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.150405.sbd.anon.gems.2444
+1984-07-14,1,recording_attachment,gd1984-07-14.151690.sbd.anon.gems.bandrofcheck.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.151690.sbd.anon.gems.bandrofcheck.flac16
+1984-07-14,1,recording_attachment,gd1984-07-14.152164.sbd.miller.scotton.walker.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.152164.sbd.miller.scotton.walker.flac2496
+1984-07-14,1,recording_attachment,gd1984-07-14.152255.sbd.cm.miller.t.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.152255.sbd.cm.miller.t.flac16
+1984-07-14,1,recording_attachment,gd1984-07-14.154224.nak700.severson.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.154224.nak700.severson.miller.clugston.flac1648
+1984-07-14,1,recording_attachment,gd1984-07-14.154225.nak700.severson.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.154225.nak700.severson.miller.clugston.flac2496
+1984-07-14,1,recording_attachment,gd1984-07-14.157189.mtx.seamons.ht142.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.157189.mtx.seamons.ht142.flac16
+1984-07-14,1,recording_attachment,gd1984-07-14.163363.nak700.wagner.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.163363.nak700.wagner.miller.clugston.flac1648
+1984-07-14,1,recording_attachment,gd1984-07-14.163364.nak700.wagner.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.163364.nak700.wagner.miller.clugston.flac2496
+1984-07-14,1,recording_attachment,gd1984-07-14.165127.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.165127.senn421.vita.miller.clugston.flac1648
+1984-07-14,1,recording_attachment,gd1984-07-14.165128.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.165128.senn421.vita.miller.clugston.flac2496
+1984-07-14,1,recording_attachment,gd1984-07-14.beyer160.quirk.perez.32093.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.beyer160.quirk.perez.32093.sbeok.flac16
+1984-07-14,1,recording_attachment,gd1984-07-14.sbd.walker-scotton.miller.77326.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.sbd.walker-scotton.miller.77326.sbeok.flac16
+1984-07-14,1,recording_attachment,gd1984-07-14.sbd.walker-scotton.miller.96120.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-14.sbd.walker-scotton.miller.96120.sbeok.flac16
+1984-07-14,1,recording_attachment,gd84-07-14.sbd.feguson.354.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-14.sbd.feguson.354.sbeok.shnf
+1984-07-14,1,recording_attachment,gd84-07-14.sbd.miller.25316.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-14.sbd.miller.25316.sbeok.shnf
+1984-07-14,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19840714-01
+1984-07-14,1,venue,Greek Theatre - University of California,deadlists,https://www.deadlists.com/index.php?show=1636&embed=1
 1984-07-14,1,venue,"Greek Theatre, U. Of California",deadlyarchive,shows.csv 1984-07-14
 1984-07-14,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb,5c6e616d-1899-4b26-8796-e760efbe30a6
+1984-07-14,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase,https://jerrybase.com/events/19840714-01
+1984-07-15,1,location,"Berkeley, CA",deadlists,https://www.deadlists.com/index.php?show=1637&embed=1
 1984-07-15,1,location,"Berkeley, CA",deadlyarchive,shows.csv 1984-07-15
 1984-07-15,1,location,"Berkeley, CA",gdshowsdb,3f210a0f-8496-4b34-b01a-4af470dfd5a7
+1984-07-15,1,location,"Berkeley, CA",jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-15,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-15,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-15,1,recording_attachment,gd1984-07-15.136514.sbd.GEMS.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.136514.sbd.GEMS.flac16
+1984-07-15,1,recording_attachment,gd1984-07-15.140050.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.140050.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac24
+1984-07-15,1,recording_attachment,gd1984-07-15.141158.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.141158.FOB.s2.Schoeps.Oade.Bryant.Miller.Noel.t-flac1644
+1984-07-15,1,recording_attachment,gd1984-07-15.150406.sbd.anon.gems.2444: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.150406.sbd.anon.gems.2444
+1984-07-15,1,recording_attachment,gd1984-07-15.151691.sbd.anon.gems.bandrofcheck.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.151691.sbd.anon.gems.bandrofcheck.flac16
+1984-07-15,1,recording_attachment,gd1984-07-15.152163.sbd.miller.scotton.walker.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.152163.sbd.miller.scotton.walker.flac2496
+1984-07-15,1,recording_attachment,gd1984-07-15.152256.sbd.cm.miller.t.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.152256.sbd.cm.miller.t.flac16
+1984-07-15,1,recording_attachment,gd1984-07-15.154262.nak700.severson.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.154262.nak700.severson.miller.clugston.flac1648
+1984-07-15,1,recording_attachment,gd1984-07-15.154263.nak700.severson.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.154263.nak700.severson.miller.clugston.flac2496
+1984-07-15,1,recording_attachment,gd1984-07-15.163365.nak700.wagner.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.163365.nak700.wagner.miller.clugston.flac1648
+1984-07-15,1,recording_attachment,gd1984-07-15.163366.nak700.wagner.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.163366.nak700.wagner.miller.clugston.flac2496
+1984-07-15,1,recording_attachment,gd1984-07-15.165129.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.165129.senn421.vita.miller.clugston.flac1648
+1984-07-15,1,recording_attachment,gd1984-07-15.165130.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.165130.senn421.vita.miller.clugston.flac2496
+1984-07-15,1,recording_attachment,gd1984-07-15.178742.senn421.wiseman.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.178742.senn421.wiseman.miller.clugston.flac1648
+1984-07-15,1,recording_attachment,gd1984-07-15.178743.senn421.wiseman.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.178743.senn421.wiseman.miller.clugston.flac2496
+1984-07-15,1,recording_attachment,gd1984-07-15.beyerm160.quirk.perez.32295.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.beyerm160.quirk.perez.32295.sbeok.flac16
+1984-07-15,1,recording_attachment,gd1984-07-15.mtx.seamons.125681.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.mtx.seamons.125681.flac16
+1984-07-15,1,recording_attachment,gd1984-07-15.sbd.walker-scotton.miller.96152.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-15.sbd.walker-scotton.miller.96152.sbeok.flac16
+1984-07-15,1,recording_attachment,gd84-07-15.pcm-sbd.miller.30641.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-15.pcm-sbd.miller.30641.sbeok.flacf
+1984-07-15,1,recording_attachment,gd84-07-15.sbd.ferguson.355.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-15.sbd.ferguson.355.sbeok.shnf
+1984-07-15,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-15,1,tag,official-release,jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-15,1,venue,Greek Theatre - University of California,deadlists,https://www.deadlists.com/index.php?show=1637&embed=1
 1984-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,shows.csv 1984-07-15
 1984-07-15,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb,3f210a0f-8496-4b34-b01a-4af470dfd5a7
+1984-07-15,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase,https://jerrybase.com/events/19840715-01
+1984-07-21,1,location,"Ventura, CA",deadlists,https://www.deadlists.com/index.php?show=1638&embed=1
 1984-07-21,1,location,"Ventura, CA",deadlyarchive,shows.csv 1984-07-21
 1984-07-21,1,location,"Ventura, CA",gdshowsdb,cd062a7d-2339-4d74-8de9-8139935350d9
+1984-07-21,1,location,"Ventura, CA",jerrybase,https://jerrybase.com/events/19840721-01
+1984-07-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840721-01
+1984-07-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840721-01
+1984-07-21,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840721-01
+1984-07-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840721-01
+1984-07-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840721-01
+1984-07-21,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840721-01
+1984-07-21,1,recording_attachment,gd1984-07-21.112806.beyer-senn.daweez.d5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.112806.beyer-senn.daweez.d5scott.flac16
+1984-07-21,1,recording_attachment,gd1984-07-21.136717.sbd.GEMS.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.136717.sbd.GEMS.flac16
+1984-07-21,1,recording_attachment,gd1984-07-21.139444.fob.schoeps.mk41.oade.bryant.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.139444.fob.schoeps.mk41.oade.bryant.miller.clugston.flac1644
+1984-07-21,1,recording_attachment,gd1984-07-21.139445.fob.schoeps.mk41.oade.bryant.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.139445.fob.schoeps.mk41.oade.bryant.miller.clugston.flac2496
+1984-07-21,1,recording_attachment,gd1984-07-21.150379.beyerm88.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.150379.beyerm88.holbrook.flac1644
+1984-07-21,1,recording_attachment,gd1984-07-21.150380.beyerm88.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.150380.beyerm88.holbrook.flac2448
+1984-07-21,1,recording_attachment,gd1984-07-21.152178.sbd.walkler.scotton.miller.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.152178.sbd.walkler.scotton.miller.flac2496
+1984-07-21,1,recording_attachment,gd1984-07-21.152322.sbd.cm.miller.t.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.152322.sbd.cm.miller.t.flac16
+1984-07-21,1,recording_attachment,gd1984-07-21.153529.mtx.seamons.ht135.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.153529.mtx.seamons.ht135.flac1644
+1984-07-21,1,recording_attachment,gd1984-07-21.166980.senn441.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.166980.senn441.vita.miller.clugston.flac1648
+1984-07-21,1,recording_attachment,gd1984-07-21.166981.senn441.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.166981.senn441.vita.miller.clugston.flac2496
+1984-07-21,1,recording_attachment,gd1984-07-21.178896.senn815.wiseman.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.178896.senn815.wiseman.miller.clugston.flac1648
+1984-07-21,1,recording_attachment,gd1984-07-21.178897.senn815.wiseman.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.178897.senn815.wiseman.miller.clugston.flac2496
+1984-07-21,1,recording_attachment,gd1984-07-21.sbd.lai.1616.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.sbd.lai.1616.sbefail.shnf
+1984-07-21,1,recording_attachment,gd1984-07-21.sbd.walker-scotton.miller.77327.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.sbd.walker-scotton.miller.77327.sbeok.flac16
+1984-07-21,1,recording_attachment,gd1984-07-21.sbd.walker-scotton.miller.96394.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.sbd.walker-scotton.miller.96394.sbeok.flac16
+1984-07-21,1,recording_attachment,gd1984-07-21.sbd.walker-scotton.miller.96410.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.sbd.walker-scotton.miller.96410.flac24
+1984-07-21,1,recording_attachment,gd1984-07-21.sonyecm.unknown.gale.88940.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-21.sonyecm.unknown.gale.88940.sbeok.flac16
+1984-07-21,1,recording_attachment,gd84-07-21.sbd.cole.14329.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-21.sbd.cole.14329.sbeok.shnf
+1984-07-21,1,venue,Ventura County Fairgrounds,deadlists,https://www.deadlists.com/index.php?show=1638&embed=1
 1984-07-21,1,venue,Ventura County Fairgrounds,deadlyarchive,shows.csv 1984-07-21
 1984-07-21,1,venue,Ventura County Fairgrounds,gdshowsdb,cd062a7d-2339-4d74-8de9-8139935350d9
+1984-07-21,1,venue,Ventura County Fairgrounds,jerrybase,https://jerrybase.com/events/19840721-01
+1984-07-22,1,location,"Ventura, CA",deadlists,https://www.deadlists.com/index.php?show=1639&embed=1
 1984-07-22,1,location,"Ventura, CA",deadlyarchive,shows.csv 1984-07-22
 1984-07-22,1,location,"Ventura, CA",gdshowsdb,a196f6a1-8f23-4b45-92c2-b9fac6faeb04
+1984-07-22,1,location,"Ventura, CA",jerrybase,https://jerrybase.com/events/19840722-01
+1984-07-22,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19840722-01
+1984-07-22,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19840722-01
+1984-07-22,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19840722-01
+1984-07-22,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19840722-01
+1984-07-22,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19840722-01
+1984-07-22,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19840722-01
+1984-07-22,1,recording_attachment,gd1984-07-22.108370.DaWeez.D5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.108370.DaWeez.D5scott.flac16
+1984-07-22,1,recording_attachment,gd1984-07-22.150381.beyerm88.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.150381.beyerm88.holbrook.flac1644
+1984-07-22,1,recording_attachment,gd1984-07-22.150382.beyerm88.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.150382.beyerm88.holbrook.flac2448
+1984-07-22,1,recording_attachment,gd1984-07-22.150532.mtx.seamons.ht122.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.150532.mtx.seamons.ht122.flac16
+1984-07-22,1,recording_attachment,gd1984-07-22.152001.sbd.pcm.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.152001.sbd.pcm.miller.flac1644
+1984-07-22,1,recording_attachment,gd1984-07-22.152201.sbd.walker.scotton.miller.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.152201.sbd.walker.scotton.miller.flac2496
+1984-07-22,1,recording_attachment,gd1984-07-22.152323.sbd.cm.miller.t.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.152323.sbd.cm.miller.t.flac16
+1984-07-22,1,recording_attachment,gd1984-07-22.166982.senn441.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.166982.senn441.vita.miller.clugston.flac1648
+1984-07-22,1,recording_attachment,gd1984-07-22.166983.senn441.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.166983.senn441.vita.miller.clugston.flac2496
+1984-07-22,1,recording_attachment,gd1984-07-22.178898.senn815.wiseman.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.178898.senn815.wiseman.miller.clugston.flac1648
+1984-07-22,1,recording_attachment,gd1984-07-22.178899.senn815.wiseman.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.178899.senn815.wiseman.miller.clugston.flac2496
+1984-07-22,1,recording_attachment,gd1984-07-22.fob.nak300.holtz-bolton.102101.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.fob.nak300.holtz-bolton.102101.flac16
+1984-07-22,1,recording_attachment,gd1984-07-22.sonyecm.unknown.gale.87037.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1984-07-22.sonyecm.unknown.gale.87037.sbeok.flac16
+1984-07-22,1,recording_attachment,gd84-07-22.pcm-sbd.miller.30650.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-22.pcm-sbd.miller.30650.sbeok.flacf
+1984-07-22,1,recording_attachment,gd84-07-22.sbd.bode.5959.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-22.sbd.bode.5959.sbeok.shnf
+1984-07-22,1,recording_attachment,gd84-07-22.sbd.cole.5896.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd84-07-22.sbd.cole.5896.sbeok.shnf
+1984-07-22,1,venue,Ventura County Fairgrounds,deadlists,https://www.deadlists.com/index.php?show=1639&embed=1
 1984-07-22,1,venue,Ventura County Fairgrounds,deadlyarchive,shows.csv 1984-07-22
 1984-07-22,1,venue,Ventura County Fairgrounds,gdshowsdb,a196f6a1-8f23-4b45-92c2-b9fac6faeb04
+1984-07-22,1,venue,Ventura County Fairgrounds,jerrybase,https://jerrybase.com/events/19840722-01
 1984-10-05,1,location,"Charlotte, NC",deadlyarchive,shows.csv 1984-10-05
 1984-10-05,1,location,"Charlotte, NC",gdshowsdb,a05af9e3-7982-4aad-8e71-449c89660f2b
 1984-10-05,1,venue,Charlotte Coliseum,deadlyarchive,shows.csv 1984-10-05

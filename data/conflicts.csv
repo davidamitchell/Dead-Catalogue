@@ -3051,11 +3051,27 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1984-06-30,1,venue,Indianapolis Sports & Music Center,deadlists,Indianapolis Sports and Music Center,deadlyarchive
 1984-06-30,1,venue,Indianapolis Sports Center,gdshowsdb,Indianapolis Sports and Music Center,deadlyarchive
 1984-06-30,1,venue,Indianapolis Sports Center,jerrybase,Indianapolis Sports and Music Center,deadlyarchive
+1984-07-01,1,venue,Pine Knob Music Theater,deadlyarchive,Pine Knob Music Theatre,deadlists
 1984-07-01,1,venue,Pine Knob Music Theater,deadlyarchive,Pine Knob Music Theatre,gdshowsdb
+1984-07-01,1,venue,Pine Knob Music Theater,deadlyarchive,Pine Knob Music Theatre,jerrybase
+1984-07-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,deadlists
 1984-07-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,gdshowsdb
+1984-07-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,jerrybase
+1984-07-13,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1984-07-13,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1984-07-13,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1984-07-13,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1984-07-13,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1984-07-14,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1984-07-14,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1984-07-14,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1984-07-14,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1984-07-14,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1984-07-15,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1984-07-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1984-07-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1984-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1984-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1984-10-08,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
 1984-10-09,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
 1984-10-20,1,venue,"Carrier Dome, Syracuse U",deadlyarchive,"Carrier Dome, Syracuse University",gdshowsdb
