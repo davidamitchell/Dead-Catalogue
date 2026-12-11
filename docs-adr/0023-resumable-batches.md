@@ -46,4 +46,4 @@ The first full run was cancelled at the job's `timeout-minutes` (330, set by thi
 
 Follow-up the same day: the owner wanted feedback within minutes, so the budget is the `budget_minutes` input (default 10) and `timeout-minutes` is 60. A leg ends at most one batch after the budget.
 
-Each leg also commits its exports to the `data/populate` branch (`scripts/publish.py`; never `main`), so finished months are in git, not only in an artifact. Merging that branch's `data/` into the pull request is a deliberate step by a person.
+Each leg also commits its exports straight onto the branch the run started from (`scripts/publish.py`), so finished months are in git, not only in an artifact. A data refresh needs no pull request and no separate branch; run from `main` and the data lands on `main`. This is the owner's decision and replaces the "workflows open PRs" rule for data refreshes only. If the branch moved during a leg, the commit is rebased onto it before the push.

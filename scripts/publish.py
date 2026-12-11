@@ -1,9 +1,10 @@
-"""Commit a run leg's exports to a data branch and push it. Never touches main.
+"""Commit a run leg's exports onto the branch the run started from, and push.
 
-Usage: publish.py SRC_DIR BRANCH MESSAGE
+Usage: publish.py SRC_DIR MESSAGE
 
-Each leg builds on the branch's last commit, so the branch holds one commit per
-leg that changed anything, and a stopped run loses at most the leg in progress.
+A data refresh needs no pull request: the commit goes on the branch that was
+checked out (main, a work branch, whatever the run was started from). If the
+branch moved while the leg ran, the commit is rebased onto it before pushing.
 """
 
 from __future__ import annotations
@@ -18,16 +19,13 @@ def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProc
     return subprocess.run(["git", *args], cwd=repo, check=check, capture_output=True, text=True)
 
 
-def publish(repo: Path, src: Path, branch: str, message: str) -> bool:
+def publish(repo: Path, src: Path, message: str) -> bool:
     """Returns True when a commit was pushed."""
-    if branch in ("main", "master"):
-        raise ValueError("never publish to the main branch")
-    if _git(repo, "branch", "--show-current").stdout.strip() == branch:
-        raise ValueError("never publish to the branch the run started from")
+    branch = _git(repo, "branch", "--show-current").stdout.strip()
+    if not branch:
+        raise ValueError("no branch is checked out")
     if not src.is_dir() or not any(src.iterdir()):
         return False
-    fetched = _git(repo, "fetch", "origin", branch, check=False).returncode == 0
-    _git(repo, "checkout", "-B", branch, "FETCH_HEAD" if fetched else "HEAD")
     data = repo / "data"
     data.mkdir(exist_ok=True)
     for path in src.iterdir():
@@ -37,10 +35,12 @@ def publish(repo: Path, src: Path, branch: str, message: str) -> bool:
     if _git(repo, "diff", "--cached", "--quiet", check=False).returncode == 0:
         return False
     _git(repo, "commit", "-m", message)
+    if _git(repo, "fetch", "origin", branch, check=False).returncode == 0:
+        _git(repo, "rebase", "FETCH_HEAD")
     _git(repo, "push", "origin", branch)
     return True
 
 
 if __name__ == "__main__":
-    pushed = publish(Path.cwd(), Path(sys.argv[1]), sys.argv[2], sys.argv[3])
+    pushed = publish(Path.cwd(), Path(sys.argv[1]), sys.argv[2])
     print("published" if pushed else "nothing to publish")

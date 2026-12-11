@@ -128,7 +128,7 @@ Python 3.12+ (see `.python-version`, `pyproject.toml`, ADR-0001). Configuration 
 
 ## GitHub Actions Conventions
 
-Never inline multi-line scripts in a workflow `run:` block beyond a short command; put logic in `scripts/` with tests in `tests/`. Workflows never push to `main`; they open PRs.
+Never inline multi-line scripts in a workflow `run:` block beyond a short command; put logic in `scripts/` with tests in `tests/`. Workflows do not open PRs for data refreshes: the populate run commits `data/` onto the branch it was started from (ADR-0023). Any other workflow change still goes through a PR.
 
 ---
 

@@ -286,3 +286,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Full run now chains 10-minute legs (`budget_minutes`), each continuing the last automatically.
 - Added a `progress` log event per batch; archive_org items with empty metadata go to `unattached`.
 - Each leg commits its exports to the `data/populate` branch via `scripts/publish.py` (never `main`), so finished months are in git, not only in an artifact. Tests use a temp repo and a bare remote.
+
+## 2026-12-11 — Publish onto the run's own branch
+
+- Changed the per-leg publish: no `data/populate` branch and no PR. The leg commits `data/` onto the branch the run started from, rebasing if it moved. Owner decision; ADR-0023 and the workflow rule in copilot-instructions updated.

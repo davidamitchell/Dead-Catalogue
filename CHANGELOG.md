@@ -10,7 +10,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
-- Each run leg commits its exports to the `data/populate` branch.
+- Each run leg commits its exports onto the branch the run started from.
 - Runs stop at a time budget and continue in a new run automatically (ADR-0023 amendment).
 - Per-decade queries: decades with too few shows report `insufficient_data`; a pair is left out only when it segues in at least `segue_share` of its shared shows.
 - Resumable batches: each month loads with a completion marker in one transaction; failed months are retried on a re-dispatch with `resume_run`; SIGTERM stops cleanly (ADR-0023).

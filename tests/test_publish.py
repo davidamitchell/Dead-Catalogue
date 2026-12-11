@@ -1,4 +1,4 @@
-"""Publishing a leg's exports to a data branch (never main)."""
+"""Publishing a leg's exports onto the branch the run started from."""
 
 from __future__ import annotations
 
@@ -21,21 +21,30 @@ def git(cwd: Path, *args: str) -> str:
     ).stdout.strip()
 
 
+def _clone(tmp_path: Path, remote: Path, name: str) -> Path:
+    work = tmp_path / name
+    git(tmp_path, "clone", "-q", str(remote), str(work))
+    git(work, "config", "user.email", "t@example.test")
+    git(work, "config", "user.name", "t")
+    return work
+
+
 @pytest.fixture
 def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path]:
     # ignore any signing or hook settings injected through the environment
     monkeypatch.setenv("GIT_CONFIG_COUNT", "0")
     remote = tmp_path / "remote.git"
-    work = tmp_path / "work"
     git(tmp_path, "init", "--bare", "-b", "main", str(remote))
-    git(tmp_path, "init", "-b", "work", str(work))
-    git(work, "config", "user.email", "t@example.test")
-    git(work, "config", "user.name", "t")
-    (work / "README").write_text("x\n")
-    git(work, "add", ".")
-    git(work, "commit", "-m", "code")
-    git(work, "remote", "add", "origin", str(remote))
-    return work, remote
+    seed = tmp_path / "seed"
+    git(tmp_path, "init", "-b", "main", str(seed))
+    git(seed, "config", "user.email", "t@example.test")
+    git(seed, "config", "user.name", "t")
+    (seed / "README").write_text("x\n")
+    git(seed, "add", ".")
+    git(seed, "commit", "-m", "code")
+    git(seed, "remote", "add", "origin", str(remote))
+    git(seed, "push", "-q", "origin", "main")
+    return _clone(tmp_path, remote, "work"), remote
 
 
 def _exports(path: Path, text: str) -> Path:
@@ -44,39 +53,40 @@ def _exports(path: Path, text: str) -> Path:
     return path
 
 
-def test_a_leg_is_committed_and_pushed_to_the_data_branch_not_main(repo, tmp_path):
+def test_a_leg_is_committed_and_pushed_to_the_branch_it_ran_from(repo, tmp_path):
     work, remote = repo
-    src = _exports(tmp_path / "out", "a\n")
-    assert publish.publish(work, src, "data/populate", "leg 1") is True
-    assert git(remote, "show", "data/populate:data/events.csv") == "a"
-    assert "main" not in git(remote, "branch", "--list")
+    git(work, "checkout", "-q", "-b", "feature")
+    assert publish.publish(work, _exports(tmp_path / "o", "a\n"), "leg 1") is True
+    assert git(remote, "show", "feature:data/events.csv") == "a"
+    assert "data" not in git(remote, "show", "main:README")
 
 
-def test_the_next_leg_builds_on_the_branch_and_keeps_history(repo, tmp_path):
+def test_running_from_main_publishes_to_main(repo, tmp_path):
     work, remote = repo
-    publish.publish(work, _exports(tmp_path / "o1", "a\n"), "data/populate", "leg 1")
-    git(work, "checkout", "work")  # a new job starts from the code branch again
-    publish.publish(work, _exports(tmp_path / "o2", "a\nb\n"), "data/populate", "leg 2")
-    assert git(remote, "show", "data/populate:data/events.csv") == "a\nb"
-    assert git(remote, "rev-list", "--count", "data/populate").isdigit()
-    assert int(git(remote, "rev-list", "--count", "data/populate")) == 3  # code + two legs
+    publish.publish(work, _exports(tmp_path / "o", "a\n"), "leg 1")
+    assert git(remote, "show", "main:data/events.csv") == "a"
 
 
 def test_a_leg_that_changes_nothing_makes_no_commit(repo, tmp_path):
     work, remote = repo
     src = _exports(tmp_path / "o", "a\n")
-    publish.publish(work, src, "data/populate", "leg 1")
-    git(work, "checkout", "work")
-    assert publish.publish(work, src, "data/populate", "leg 2") is False
-    assert int(git(remote, "rev-list", "--count", "data/populate")) == 2
+    publish.publish(work, src, "leg 1")
+    assert publish.publish(work, src, "leg 2") is False
+    assert int(git(remote, "rev-list", "--count", "main")) == 2
+
+
+def test_a_branch_that_moved_during_the_leg_is_rebased_onto(repo, tmp_path):
+    work, remote = repo
+    other = _clone(tmp_path, remote, "other")
+    (other / "NOTES").write_text("n\n")
+    git(other, "add", ".")
+    git(other, "commit", "-m", "more code")
+    git(other, "push", "-q", "origin", "main")
+    assert publish.publish(work, _exports(tmp_path / "o", "a\n"), "leg 1") is True
+    assert git(remote, "show", "main:NOTES") == "n"
+    assert git(remote, "show", "main:data/events.csv") == "a"
 
 
 def test_missing_exports_publish_nothing(repo, tmp_path):
-    work, remote = repo
-    assert publish.publish(work, tmp_path / "nope", "data/populate", "x") is False
-
-
-def test_refuses_to_publish_to_the_branch_it_runs_from(repo, tmp_path):
     work, _ = repo
-    with pytest.raises(ValueError):
-        publish.publish(work, _exports(tmp_path / "o", "a\n"), "work", "x")
+    assert publish.publish(work, tmp_path / "nope", "x") is False
