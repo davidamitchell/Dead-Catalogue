@@ -187,4 +187,3 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 - The site mixes bands. The band is the `a[href*="/band/"]` link in the details block, never in the URL. 1977: 121 pages, 60 Grateful Dead (none labelled), 61 Jerry Garcia Band. The 60 match the committed `data/events.csv` dates one for one. Other years are unchecked.
 - The sitemap (`sitemap_index.xml` then `show-sitemap{,2,3,4}.xml`) lists 3,958 show pages, so a full-history coverage check costs about 100 minutes at the 1.5 second floor.
 - robots.txt has two `User-agent: *` groups: a WordPress admin block and an empty Yoast `Disallow:`. Show pages are allowed under both.
-- A second agent's review caught the slug-pattern error above from the same saved pages. A pattern seen on one date is a hypothesis; check it against every multi-page date already fetched before writing it down.
