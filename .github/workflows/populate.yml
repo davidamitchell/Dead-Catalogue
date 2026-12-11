@@ -59,7 +59,7 @@ jobs:
           # short legs give frequent feedback; a leg ends at most one batch after this
           BUDGET_MINUTES: ${{ inputs.budget_minutes || '10' }}
       - name: Commit this leg's exports to this branch
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

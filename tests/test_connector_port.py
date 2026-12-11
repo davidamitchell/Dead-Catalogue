@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import sys
 import textwrap
 from pathlib import Path
 
@@ -116,6 +117,7 @@ def _sources_file(tmp_path: Path, body: str) -> Path:
 
 
 def _plugin(tmp_path: Path, monkeypatch, body: str) -> None:
+    sys.modules.pop("plug", None)
     (tmp_path / "plug.py").write_text(textwrap.dedent(body))
     monkeypatch.syspath_prepend(str(tmp_path))
 
@@ -222,3 +224,85 @@ def test_a_label_word_in_the_identifier_picks_one_of_two_shows():
 def test_an_unclear_recording_is_undecided():
     shows = _shows(("1970-02-14", 1, "Early", []), ("1970-02-14", 2, "Late", []))
     assert build_assigner(shows, "1970-02-14")("gd70.sbd").show_numbers == []
+
+
+FLAKY = """
+    from src.connector import Batch
+    from src.fetch import FetchError
+
+    class C:
+        kind = "shows"
+        def __init__(self, source_id):
+            self.source_id = source_id
+        def new_dates(self, period, ctx):
+            return set()
+        def read(self, period, ctx):
+            raise FetchError("blocked", 403)
+
+    def create(source_id, reader, options):
+        return C(source_id)
+"""
+
+PERIOD = Period(1985, 7)
+
+
+def _read(connector):
+    return connector.read(PERIOD, ReadContext(None, None, Stored()))
+
+
+def test_a_disabled_source_is_not_built(tmp_path, monkeypatch):
+    _plugin(tmp_path, monkeypatch, FLAKY)
+    path = _sources_file(
+        tmp_path,
+        """
+        sources:
+          - {id: a, factory: "plug:create", enabled: false}
+          - {id: b, factory: "plug:create"}
+        """,
+    )
+    assert [c.source_id for c in make_connectors(load_sources(path))] == ["b"]
+
+
+def test_a_source_set_to_skip_reports_the_failure_and_the_month_goes_on(tmp_path, monkeypatch):
+    _plugin(tmp_path, monkeypatch, FLAKY)
+    path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create', on_error: skip}]")
+    [made] = make_connectors(load_sources(path))
+    batch = _read(made)
+    assert batch.data == {}
+    assert batch.skipped == [("1985-07", "a: skipped after blocked")]
+
+
+def test_a_source_set_to_fail_still_raises(tmp_path, monkeypatch):
+    from src.fetch import FetchError
+
+    _plugin(tmp_path, monkeypatch, FLAKY)
+    path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create'}]")
+    [made] = make_connectors(load_sources(path))
+    with pytest.raises(FetchError):
+        _read(made)
+
+
+def test_months_outside_a_sources_years_are_not_requested(tmp_path, monkeypatch):
+    _plugin(tmp_path, monkeypatch, FLAKY)
+    path = _sources_file(
+        tmp_path, "sources: [{id: a, factory: 'plug:create', years: [1965, 1984]}]"
+    )
+    [made] = make_connectors(load_sources(path))
+    batch = _read(made)  # 1985 is past the range, so the raising connector is never called
+    assert batch.data == {}
+    assert made.new_dates(PERIOD, ReadContext(None, None, Stored())) == set()
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        "enabled: maybe",
+        "on_error: ignore",
+        "years: [1990, 1980]",
+        "years: 1977",
+        "recheck_weeks: 0",
+    ],
+)
+def test_bad_per_source_settings_are_rejected(tmp_path, extra):
+    with pytest.raises(cfg.ConfigError):
+        load_sources(_sources_file(tmp_path, f"sources: [{{id: a, factory: 'p:c', {extra}}}]"))

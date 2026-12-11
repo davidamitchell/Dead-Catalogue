@@ -1,9 +1,17 @@
 # Which connectors run, and in what order. A connector is built by its factory
 # ("module:function"). Shows connectors run first, in this order, then recordings.
 # `reader` chooses where a connector reads from (remote now; local is for ADR-0016).
+# Optional per source:
+#   enabled: false        leave the source out of every run (default true)
+#   years: [1965, 1995]   only ask the source about months in this range
+#   on_error: skip        a failed request skips the source for that month instead of
+#                         failing the month (default fail); the month's skip list says why
+#   recheck_weeks: 8      how often pages already held are fetched again (default: acts.yaml)
 sources:
   - id: jerrybase
     factory: "src.sources.jerrybase:create"
+    # jerrybase answered 403 to every request in one run; carry on with the other sources
+    on_error: skip
   - id: deadlists
     factory: "src.sources.deadlists:create"
   - id: archive_org

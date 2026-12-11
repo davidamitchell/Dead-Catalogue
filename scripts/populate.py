@@ -85,7 +85,9 @@ def main(argv: list[str]) -> int:
             headers={"user-agent": UA}, timeout=30, event_hooks={"response": [count]}
         ) as client:
             fetcher = Fetcher(client, out / "_cache", reuse_for=3600.0)
-            connectors = make_connectors(load_sources())
+            specs = load_sources()
+            connectors = make_connectors(specs)
+            weeks_by_source = {x.id: x.recheck_weeks for x in specs if x.recheck_weeks}
             weeks = config.load().recheck_weeks
 
             def build(key: str) -> dict[str, Any]:
@@ -96,7 +98,7 @@ def main(argv: list[str]) -> int:
                     connectors,
                     year,
                     month,
-                    stored_state(conn, date.today(), weeks),
+                    stored_state(conn, date.today(), weeks, weeks_by_source),
                 )
                 datasets.append(data)
                 event(log, "month", year=year, month=month, skipped=skipped)

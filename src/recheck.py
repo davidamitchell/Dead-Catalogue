@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import sqlite3
+from collections.abc import Mapping
 from datetime import date
 
 from src.connector import Stored
@@ -20,13 +21,22 @@ def due(key: str, today: date, weeks: int) -> bool:
     return (offset + (today.toordinal() - 1) // 7) % weeks == 0
 
 
-def stored_state(conn: sqlite3.Connection, today: date, weeks: int) -> Stored:
-    """Stored pages not due for a recheck, and stored recordings, each keyed by source."""
+def stored_state(
+    conn: sqlite3.Connection,
+    today: date,
+    weeks: int,
+    per_source: Mapping[str, int] | None = None,
+) -> Stored:
+    """Stored pages not due for a recheck, and stored recordings, each keyed by source.
+
+    `per_source` overrides `weeks` for the sources it names."""
     pages: dict[str, set[tuple[str, int]]] = {}
     for day, number, source in conn.execute(
         "SELECT DISTINCT show_date, show_number, source_id FROM setlist_versions"
     ):
-        if not due(f"{day.replace('-', '')}-{number:02d}", today, weeks):
+        if not due(
+            f"{day.replace('-', '')}-{number:02d}", today, (per_source or {}).get(source, weeks)
+        ):
             pages.setdefault(source, set()).add((day, number))
     recordings: dict[str, set[str]] = {}
     for source, recording in conn.execute("SELECT source_id, recording_id FROM recordings"):
