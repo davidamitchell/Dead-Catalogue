@@ -145,3 +145,30 @@ def test_a_resume_keeps_the_first_runs_id_so_chained_resumes_still_match(tmp_pat
     assert resolve_run_id(tmp_path, "populate-1", resuming=True) == "populate-1"
     assert resolve_run_id(tmp_path, "populate-2", resuming=True) == "populate-1"
     assert resolve_run_id(tmp_path, "populate-3", resuming=False) == "populate-3"
+
+
+def test_a_run_past_its_deadline_starts_no_new_batch_and_says_it_stopped():
+    conn = connect(":memory:")
+    now = [0.0]
+
+    def build(key: str) -> dict[str, Any]:
+        now[0] += 10  # each batch takes ten seconds
+        return _data(f"{key}-01")
+
+    report = run_batches(
+        conn,
+        "r1",
+        ["1967-01", "1967-02", "1967-03"],
+        build,
+        deadline=15,
+        clock=lambda: now[0],
+    )
+    assert report.loaded == ["1967-01", "1967-02"]
+    assert report.stopped is True
+    assert completed(conn, "r1") == {"1967-01", "1967-02"}
+
+
+def test_a_run_that_finishes_before_its_deadline_is_not_stopped():
+    conn = connect(":memory:")
+    report = run_batches(conn, "r1", ["1967-01"], lambda k: _data(f"{k}-01"), deadline=1e9)
+    assert report.stopped is False

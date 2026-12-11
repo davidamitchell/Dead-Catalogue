@@ -26,7 +26,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write
 
 # runs queue rather than cancel one another, so a half-done run is never killed by a new one
 concurrency:
@@ -53,6 +53,8 @@ jobs:
           PYTHONPATH: .
           RUN_ID: populate-${{ inputs.resume_run || github.run_id }}
           RESUME: ${{ inputs.resume_run }}
+          # stop starting batches well before timeout-minutes so the run ends cleanly
+          BUDGET_MINUTES: "290"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,3 +64,8 @@ jobs:
             build/populate
             !build/populate/_cache
           retention-days: 90
+      - name: Continue in a new run when time ran out
+        if: hashFiles('build/populate/continue') != ''
+        run: gh workflow run populate.yml --ref "${{ github.ref_name }}" -f year="${{ inputs.year }}" -f months="${{ inputs.months }}" -f resume_run="${{ github.run_id }}"
+        env:
+          GH_TOKEN: ${{ github.token }}

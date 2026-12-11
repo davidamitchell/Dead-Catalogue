@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import sqlite3
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -29,6 +30,7 @@ class BatchReport:
     loaded: list[str] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
     failed: dict[str, str] = field(default_factory=dict)
+    stopped: bool = False  # the deadline passed with batches still to do
 
 
 def completed(conn: sqlite3.Connection, run_id: str) -> set[str]:
@@ -47,6 +49,8 @@ def run_batches(
     keys: list[str],
     build: Callable[[str], dict[str, Any]],
     after_load: Callable[[str], None] | None = None,
+    deadline: float | None = None,
+    clock: Callable[[], float] = time.monotonic,
 ) -> BatchReport:
     report = BatchReport()
     done = completed(conn, run_id)
@@ -55,6 +59,10 @@ def run_batches(
             report.skipped.append(key)
             event(log, "batch_skipped", batch=key)
             continue
+        if deadline is not None and clock() >= deadline:
+            report.stopped = True
+            event(log, "deadline", batch=key)
+            break
         try:
             data = build(key)
             # the marker rides in the batch's own transaction

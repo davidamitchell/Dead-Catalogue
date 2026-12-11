@@ -39,3 +39,7 @@ A live run can fail on one fetch, be cancelled, hit the job time limit or lose i
 ## References
 
 - ADR-0011, ADR-0021, ADR-0022; sqlite.org atomic commit; GitHub workflow-cancellation docs.
+
+## Amendment 2026-12-11: time budget and automatic continuation
+
+The first full run was cancelled at the job's `timeout-minutes` (330, set by this project under GitHub's 360-minute hosted limit). The limit is known, so the run now stops itself: `BUDGET_MINUTES` (290) is a deadline checked before each batch; at the deadline no new batch starts, the run writes `build/populate/continue` and exits 0, and a final workflow step starts the next leg with `resume_run` set to this run. A failed batch stops the chain (exit 1), so a persistent failure does not loop. The first run's id is kept across legs (`run_id.txt`).

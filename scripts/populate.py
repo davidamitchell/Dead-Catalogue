@@ -17,6 +17,7 @@ import os
 import signal
 import sqlite3
 import sys
+import time
 from collections import Counter
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -38,6 +39,7 @@ from src.runlog import configure, event
 COMMITTED = Path("data")
 OUT = Path("build/populate")
 log = logging.getLogger("populate")
+CONTINUE = "continue"
 UA = "Dead-Catalogue/0.1 (+https://github.com/davidamitchell/Dead-Catalogue)"
 
 
@@ -64,6 +66,7 @@ def main(argv: list[str]) -> int:
     )
     run_id = resolve_run_id(out, wanted, bool(os.environ.get("RESUME")))
     db = out / "catalogue.db"
+    (out / CONTINUE).unlink(missing_ok=True)
     db.unlink(missing_ok=True)
     (out / "restart.db").unlink(missing_ok=True)
     conn = connect(db)
@@ -106,6 +109,7 @@ def main(argv: list[str]) -> int:
                 [f"{y}-{m:02d}" for y in years for m in months],
                 build,
                 after_load=lambda key: export_all(conn, out / "data"),
+                deadline=time.monotonic() + float(os.environ.get("BUDGET_MINUTES", "1e9")) * 60,
             )
             event(
                 log,
@@ -119,6 +123,11 @@ def main(argv: list[str]) -> int:
                 log, "failed", level=logging.ERROR, reason="batches failed", batches=report.failed
             )
             return 1
+        if report.stopped:
+            # out of time, not failed: the workflow sees this file and starts the next leg
+            (out / CONTINUE).write_text("more batches remain\n", encoding="utf-8")
+            event(log, "continue", reason="time budget used", done=len(report.loaded))
+            return 0
         # markers only serve a resume; a finished run no longer needs them
         with conn:
             conn.execute("DELETE FROM runs WHERE status = ?", (MARKER,))
