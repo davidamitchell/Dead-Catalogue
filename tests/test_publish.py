@@ -66,6 +66,7 @@ def test_a_leg_that_changes_nothing_makes_no_commit(repo, tmp_path):
     work, remote = repo
     src = _exports(tmp_path / "o", "a\n")
     publish.publish(work, src, "data/populate", "leg 1")
+    git(work, "checkout", "work")
     assert publish.publish(work, src, "data/populate", "leg 2") is False
     assert int(git(remote, "rev-list", "--count", "data/populate")) == 2
 
