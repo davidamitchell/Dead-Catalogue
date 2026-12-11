@@ -3278,19 +3278,89 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1986-04-22,1,venue,Berkeley Community Theater,deadlyarchive,Berkeley Community Theatre,deadlists
 1986-04-22,1,venue,Berkeley Community Theater,gdshowsdb,Berkeley Community Theatre,deadlists
 1986-04-22,1,venue,Berkeley Community Theater,jerrybase,Berkeley Community Theatre,deadlists
+1986-05-10,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1986-05-10,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1986-05-10,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1986-05-10,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1986-05-10,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1986-05-11,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1986-05-11,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1986-05-11,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1986-05-11,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1986-05-11,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1986-06-20,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, University Of California",deadlyarchive
+1986-06-20,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1986-06-20,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1986-06-20,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1986-06-20,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1986-06-21,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, University Of California",deadlyarchive
+1986-06-21,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1986-06-21,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1986-06-21,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1986-06-21,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1986-06-22,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, University Of California",deadlyarchive
+1986-06-22,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1986-06-22,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1986-06-22,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1986-06-22,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1986-06-30,1,venue,River Bend Music Center,deadlists,Riverbend Music Center,deadlyarchive
+1986-06-30,1,venue,River Bend Music Center,deadlists,Riverbend Music Center,gdshowsdb
+1986-06-30,1,venue,River Bend Music Center,deadlists,Riverbend Music Center,jerrybase
+1986-07-02,1,venue,Rubber Bowl - University of Akron,deadlists,"Rubber Bowl, University of Akron",deadlyarchive
+1986-07-02,1,venue,Rubber Bowl - University of Akron,deadlists,"Rubber Bowl, University of Akron",gdshowsdb
+1986-07-02,1,venue,Rubber Bowl - University of Akron,deadlists,"Rubber Bowl, University of Akron",jerrybase
+1986-07-04,1,location,"Buffalo, NY",deadlyarchive,"Orchard Park, NY",deadlists
+1986-07-04,1,location,"Buffalo, NY",gdshowsdb,"Orchard Park, NY",deadlists
+1986-07-04,1,location,"Buffalo, NY",jerrybase,"Orchard Park, NY",deadlists
+1986-07-06,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1986-07-06,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1986-07-06,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
+1986-07-07,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1986-07-07,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1986-07-07,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
 1986-12-15,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1986-12-15,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1986-12-15,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1986-12-15,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1986-12-15,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
 1986-12-16,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1986-12-16,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1986-12-16,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1986-12-16,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1986-12-16,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
 1986-12-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1986-12-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1986-12-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1986-12-17,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1986-12-17,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
+1987-01-28,1,venue,San Francisco Civic Auditorium,deadlyarchive,San Francisco Civic Center,deadlists
+1987-01-28,1,venue,San Francisco Civic Auditorium,gdshowsdb,San Francisco Civic Center,deadlists
+1987-01-28,1,venue,San Francisco Civic Auditorium,jerrybase,San Francisco Civic Center,deadlists
+1987-01-29,1,venue,San Francisco Civic Auditorium,deadlyarchive,San Francisco Civic Center,deadlists
+1987-01-29,1,venue,San Francisco Civic Auditorium,gdshowsdb,San Francisco Civic Center,deadlists
+1987-01-29,1,venue,San Francisco Civic Auditorium,jerrybase,San Francisco Civic Center,deadlists
+1987-01-30,1,venue,San Francisco Civic Auditorium,deadlyarchive,San Francisco Civic Center,deadlists
+1987-01-30,1,venue,San Francisco Civic Auditorium,gdshowsdb,San Francisco Civic Center,deadlists
+1987-01-30,1,venue,San Francisco Civic Auditorium,jerrybase,San Francisco Civic Center,deadlists
 1987-03-02,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1987-03-02,2,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,deadlists
+1987-03-02,2,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1987-03-02,2,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,jerrybase
+1987-03-03,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,deadlists
 1987-03-03,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1987-03-03,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,jerrybase
+1987-03-29,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1987-03-29,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1987-03-29,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1987-03-29,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1987-03-30,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1987-03-30,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1987-03-30,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1987-03-30,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1987-03-31,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1987-03-31,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1987-03-31,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1987-03-31,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
 1987-04-02,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
 1987-04-03,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
 1987-04-04,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
