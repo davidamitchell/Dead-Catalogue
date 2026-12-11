@@ -2854,10 +2854,24 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1983-04-26,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
 1983-04-26,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
 1983-04-26,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1983-05-13,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, University Of California",deadlyarchive
+1983-05-13,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1983-05-13,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1983-05-13,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1983-05-13,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1983-05-14,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, University Of California",deadlyarchive
+1983-05-14,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1983-05-14,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1983-05-14,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1983-05-14,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1983-05-15,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, University Of California",deadlyarchive
+1983-05-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1983-05-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1983-05-15,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1983-05-15,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1983-06-25,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,deadlists
 1983-06-25,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
+1983-06-25,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,jerrybase
 1983-08-20,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
 1983-08-21,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
 1983-08-27,1,venue,Seattle Center Coliseum,deadlyarchive,Seattle Center Memorial Coliseum,gdshowsdb
