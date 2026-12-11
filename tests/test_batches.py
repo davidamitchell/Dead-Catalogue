@@ -172,3 +172,14 @@ def test_a_run_that_finishes_before_its_deadline_is_not_stopped():
     conn = connect(":memory:")
     report = run_batches(conn, "r1", ["1967-01"], lambda k: _data(f"{k}-01"), deadline=1e9)
     assert report.stopped is False
+
+
+def test_each_batch_logs_progress_with_its_place_in_the_run(caplog):
+    import logging
+
+    conn = connect(":memory:")
+    with caplog.at_level(logging.INFO, logger="batches"):
+        run_batches(conn, "r1", ["1967-01", "1967-02"], lambda k: _data(f"{k}-01"))
+    lines = [r.event_fields for r in caplog.records if r.getMessage() == "progress"]
+    assert [(f["done"], f["of"]) for f in lines] == [(1, 2), (2, 2)]
+    assert lines[1]["batch"] == "1967-02"

@@ -77,6 +77,9 @@ def run_batches(
             continue
         report.loaded.append(key)
         event(log, "batch_done", batch=key)
+        event(
+            log, "progress", batch=key, done=len(report.loaded) + len(report.skipped), of=len(keys)
+        )
     return report
 
 
