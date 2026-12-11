@@ -280,3 +280,7 @@ The workflow token cannot create a Pages site (`POST /pages` returns 403). The o
 ## 2026-12-11 — Keys in URLs
 
 Last.fm accepts the API key only as a query parameter, and the fetcher logged and cached full URLs; httpx also logs them at INFO. `redact_url` in `src/fetch.py` now masks credential parameters in events, errors and cache metadata, and the httpx logger is set to WARNING. Any connector that puts a secret in a URL relies on this; add the parameter name to `SECRET_PARAMS` if it differs. The cache hash is of the real URL, which is not reversible.
+
+## 2026-12-12 — Last.fm responses carry no rate-limit headers
+
+The five spike calls returned no rate-limit or `Retry-After` headers, and the artist-tracks method gave a JSON error body with HTTP 200. Check the body for an `error` key as well as the status code when adding a Last.fm client.

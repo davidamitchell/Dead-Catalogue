@@ -9,6 +9,8 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- Documentation brought up to date: README (how to run a populate, where data lands, the site), architecture (runs and publishing), quality plan, sources (Last.fm candidate), ADR-0022 status note, and the repository instructions.
+
 ### Added
 - The fetcher keeps credentials in URL query parameters (`api_key`, `token` and similar) out of logs, errors and the cache, and silences httpx's own URL logging.
 - A one-off Last.fm probe workflow (`lastfm-spike`) for the owner's listening (W-0056).

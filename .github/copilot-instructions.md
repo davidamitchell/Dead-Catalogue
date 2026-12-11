@@ -117,7 +117,7 @@ Before marking any backlog item `done`:
 - `src/`: package code, one module per concern. Source modules (one per data source) come later.
 - `scripts/`: small helpers run by workflows and spikes. Logic with branches belongs in `src/` with tests.
 - `tests/`: pytest. Saved responses live in `tests/fixtures/<source>/`, trimmed to what tests use.
-- `docs/`: reference that is not a decision (`docs/sources.md`). Decisions go in `docs-adr/`.
+- `docs/`: reference that is not a decision (`docs/sources.md`). Decisions go in `docs-adr/`. `docs/index.html` is the GitHub Pages site (ADR-0024); Pages serves this folder from a branch.
 - Root holds only the mandated files (`BACKLOG.md`, `PROGRESS.md`, `learnings.md`, `CHANGELOG.md`, `README.md`, agent files) and tool config.
 - `data/`: committed CSV and JSON, the stored state between runs (ADR-0011). Written only by the pipeline.
 - `build/` is generated output and is gitignored. `data/` is committed.
@@ -134,6 +134,6 @@ Never inline multi-line scripts in a workflow `run:` block beyond a short comman
 
 ## Git Workflow
 
-Never commit or push directly to `main`. Use a feature branch and open a pull request.
+The agent never commits or pushes directly to `main`. Use a feature branch and open a pull request.
 
 Keep one open PR at a time. Continue on its branch and update its description. Do not open a second PR unless the first is merged or the user asks for one.

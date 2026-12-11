@@ -10,4 +10,6 @@ A brief summary of each source. Details are in [`connectors/`](connectors/README
 | jerrygarcia | Shows | Setlists, lineup, venue (not built) | Not yet known | [jerrygarcia](connectors/jerrygarcia.md) |
 | deadlists | Shows | Timed songs, set structure, recording notes | Not yet known | [deadlists](connectors/deadlists.md) |
 
+Last.fm is a candidate for the owner's own listening history, not a source of show facts. It is not built; see W-0056.
+
 Shows define events. Recordings attach to events and do not define them. A challenge page (Turnstile or similar) is a stop, not something to get around.

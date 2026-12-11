@@ -28,7 +28,7 @@
 3. The load is tested for idempotency: a second run changes no rows and no exports.
 4. Conflicts are handled by precedence rules per source and per data item, because sources are better at different things. Losing values stay recorded.
 5. Later runs fill gaps and pick up changes.
-6. The job runs on demand and opens a pull request with the new data (ADR-0022; the owner dropped the weekly schedule).
+6. The job runs on demand and commits the new data onto the branch it was started from (ADR-0022, ADR-0023; the owner dropped the weekly schedule).
 7. Logs are kept for every run.
 8. The work is compliant with ISO/IEC 25010 (assumption A4), with evidence per characteristic.
 9. The database is tested for function and performance, and tuned where the tests show a need.
@@ -1433,3 +1433,4 @@ Discovery 2026-12-11 (web search of the API Terms of Service; the build environm
 - Correction (owner, 2026-12-11): the wanted data is the owner's own listening history (their scrobbles), not global Last.fm data. The per-second rate is not needed up front: the client obeys the server's signals (status codes, `Retry-After`, rate-limit headers) per `remote-client-etiquette` and ADR-0010. The owner will check the API access. It would also be normalised, and only a small extract goes to the web page.
 - Open: the full terms text, whether the cap counts only stored data, and which fields exist (artist and track listener and play counts, top tags, similar artists are the expected ones). A spike needs an API key from the owner as an environment secret.
 - Fit: Last.fm names are typed by users and are not Grateful Dead show data, so it would be lower trust and would need its own precedence and matching rules (W-0043), not a show-level connector.
+- Spike result 2026-12-11 (run of `lastfm-spike`, success): the repository secrets work. Recent tracks, top artists, artist info and track info all returned HTTP 200 with JSON. Recent tracks and top artists are paged (`page`, `perPage`, `total`, `totalPages` under `@attr`); recent tracks carry track, artist, album, date and mbid. The artist-tracks method returned a JSON error body for the Grateful Dead query, so it is not usable as called. No rate-limit or `Retry-After` headers were seen on any response, so pacing relies on the 1.5 second host floor (ADR-0010) and on reacting to status codes. Next: decide the licence question, then design a normalised store for the owner's scrobbles.

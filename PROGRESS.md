@@ -313,3 +313,10 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Owner added `LASTFM_API_KEY` and `LASTFM_USER` as repository secrets (not verified: the workflow token cannot list secrets).
 - Fetcher now redacts credential query parameters (tests first). Added `scripts/explore_lastfm.py` and the `lastfm-spike` workflow, which record status, headers and JSON shape only.
+
+## 2026-12-12 — Documentation update, Last.fm spike read
+
+- README rewritten for the current state: populate inputs, chained runs, `data/` committed, the site, checks.
+- `docs/architecture.md` gained a Runs section; `docs/quality.md` rows for reliability, secrets and integrity updated; `docs/sources.md` notes Last.fm as an unbuilt candidate.
+- Guiding Policy condition 6, ADR-0022 (superseded item 4) and the repository instructions now say data refreshes are committed onto the run's own branch.
+- The Last.fm spike succeeded; findings recorded in W-0056.

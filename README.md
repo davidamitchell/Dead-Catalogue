@@ -11,9 +11,11 @@ Collects historical Grateful Dead live performance data from several public sour
 - Requests are cached, throttled (1.5 seconds by default), and respect robots.txt. Pacing follows the `remote-client-etiquette` skill and [ADR-0010](docs-adr/0010-obey-server-signals-then-back-off.md). Tests run offline on saved fixtures.
 - Secrets come from environment secrets only.
 
-## How to run
+## Where the data is
 
-No collection code exists yet. The foundation (SQLite schema, loader, CSV and JSON export) runs on dummy data only; real sources come next (see the backlog).
+`data/` holds the catalogue as CSV files and `catalogue.json`. These files are the stored state between runs (ADR-0011): the pipeline restores the database from them, loads new facts, and writes them back. Only the pipeline writes them. Git history is the record of change (ADR-0022).
+
+## How to run
 
 Clone with the skills submodule, then use the Makefile (Python 3.12):
 
@@ -21,18 +23,41 @@ Clone with the skills submodule, then use the Makefile (Python 3.12):
 git clone --recurse-submodules https://github.com/davidamitchell/Dead-Catalogue.git
 make dev-install
 make check   # ruff lint and format check
-make test    # pytest
+make test    # pytest, offline, on saved fixtures
 make demo    # load dummy data twice, confirm identical rows and exports, write build/
 ```
 
-Load and export by hand:
+The devcontainer sets up the same environment.
+
+### Collecting data
+
+Collection runs in GitHub Actions, started by hand from the **populate** workflow (there is no schedule). It fetches live sources through the polite client in `src/fetch.py`, so run it there rather than locally.
+
+| Input | Meaning |
+|---|---|
+| `year` | One year, or a range such as `1965-1995` |
+| `months` | Space-separated month numbers, or `all` |
+| `budget_minutes` | How long a run works before it stops and continues in a new run |
+| `resume_run` | The id of an earlier run to continue; set automatically by a run that continues itself |
+
+A run loads one month at a time and records each finished month, so a stopped or failed run resumes where it left off. When the time budget passes, the run starts the next one itself. After each run the data files are committed onto the branch the run was started from, with no pull request ([ADR-0023](docs-adr/0023-resumable-batches.md)). If a month fails, the chain stops and the log says why; start a new run with the `resume_run` of the last one.
+
+Each run writes a JSON-lines log (ADR-0021) and uploads it with the data as an artifact. To read a finished run's log without the request noise:
 
 ```bash
-python -m src.main load tests/fixtures/dummy.json --db data/catalogue.db
-python -m src.main export --db data/catalogue.db --out data/export
+gh run view <id> --log | grep -v '"event": "\(request\|cache_hit\|throttle\)"'
 ```
 
-The devcontainer sets up the same environment.
+### Checks you can run on the committed data
+
+```bash
+PYTHONPATH=. python scripts/coverage.py   # coverage against published totals, as JSON
+python -m src.main check tests/fixtures/dummy.json --out build   # idempotency on dummy data
+```
+
+## Site
+
+A small static page in [`docs/index.html`](docs/index.html) is published with GitHub Pages from a branch and the `/docs` folder ([ADR-0024](docs-adr/0024-static-site-on-github-pages.md)). Charts and other views come later.
 
 ## Architecture
 
@@ -40,7 +65,7 @@ Each source has a connector that fetches, checks, cleans and transforms its data
 
 ## Layout
 
-`src/` code, `scripts/` helpers, `tests/` with `tests/fixtures/<source>/`, `docs/` architecture, sources and per-connector pages, `docs-adr/` decisions. `build/` and `data/` are generated and ignored.
+`src/` code, `scripts/` helpers run by workflows, `tests/` with `tests/fixtures/<source>/`, `config/` YAML for sources, acts, precedence and songs, `docs/` architecture, sources, per-connector pages and the site page, `docs-adr/` decisions. `data/` is committed. `build/` is generated and ignored.
 
 ## Plan
 

@@ -21,7 +21,7 @@ ADR-0011 planned a weekly scheduled run and a change history inside the data: wh
 1. **Runs happen on demand only.** The workflow is started by hand (`workflow_dispatch`) with its inputs. There is no cron trigger and no weekly cadence. ADR-0011's weekly wording is replaced by this.
 2. **Git is the history of the data.** The tables keep no first-seen or withdrawn records. A source that changes a value still adds a new fact beside the old one (ADR-0009), and a source that stops returning a fact leaves its stored facts in place; the diff between two commits of `data/` is the record of change.
 3. **The run ledger stays.** One `runs` row per run (ADR-0021) ties a commit to the run that made it. It is not a history of facts.
-4. **Publication is unchanged in principle.** A run that passes its checks opens or updates a pull request from a fixed branch and never pushes to `main`. The branch is named for the run purpose, not for a week.
+4. **Publication is unchanged in principle.** (Superseded by ADR-0023: a run now commits `data/` onto the branch it was started from, with no pull request.) A run that passes its checks opens or updates a pull request from a fixed branch and never pushes to `main`. The branch is named for the run purpose, not for a week.
 
 ## Consequences
 

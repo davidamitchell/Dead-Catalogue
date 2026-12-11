@@ -81,6 +81,10 @@ CSV and JSON files in `data/` are the stored state between runs ([ADR-0011](../d
 
 `src/pipeline.py`, `src/matching.py` and the store are not edited. `tests/test_connector_port.py` runs a fake connector through the pipeline to show this, and fails if a core module imports `src.sources`.
 
+## Runs
+
+A run is started by hand and loads one month at a time (ADR-0022, ADR-0023). Each finished month is recorded, so a stopped run resumes from the last one. When the run's time budget passes it starts the next run itself, which carries on from the previous run's artifact. After each run `scripts/publish.py` commits the exported `data/` files onto the branch the run was started from. Every run writes a JSON-lines log (ADR-0021). Run inputs are in the README.
+
 ## Status
 
 Built: the connector port, the registry and `config/sources.yaml`, connectors for the three sources in use, loader checks, conflict derivation and exports.
