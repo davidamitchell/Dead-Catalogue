@@ -34103,290 +34103,1033 @@ show_date,show_number,field,value,source_id,source_ref
 1987-03-31,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19870331-01
 1987-03-31,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=1781&embed=1
 1987-03-31,1,venue,The Spectrum,deadlyarchive,shows.csv 1987-03-31
+1987-04-02,1,location,"Worcester, MA",deadlists,https://www.deadlists.com/index.php?show=1782&embed=1
 1987-04-02,1,location,"Worcester, MA",deadlyarchive,shows.csv 1987-04-02
 1987-04-02,1,location,"Worcester, MA",gdshowsdb,27be4c54-a3bd-4370-bc46-86aaa17288d5
+1987-04-02,1,location,"Worcester, MA",jerrybase,https://jerrybase.com/events/19870402-01
+1987-04-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870402-01
+1987-04-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870402-01
+1987-04-02,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870402-01
+1987-04-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870402-01
+1987-04-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870402-01
+1987-04-02,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870402-01
 1987-04-02,1,venue,Centrum,gdshowsdb,27be4c54-a3bd-4370-bc46-86aaa17288d5
+1987-04-02,1,venue,Centrum,jerrybase,https://jerrybase.com/events/19870402-01
+1987-04-02,1,venue,The Centrum,deadlists,https://www.deadlists.com/index.php?show=1782&embed=1
 1987-04-02,1,venue,The Centrum,deadlyarchive,shows.csv 1987-04-02
+1987-04-03,1,location,"Worcester, MA",deadlists,https://www.deadlists.com/index.php?show=1783&embed=1
 1987-04-03,1,location,"Worcester, MA",deadlyarchive,shows.csv 1987-04-03
 1987-04-03,1,location,"Worcester, MA",gdshowsdb,decc1065-7745-4597-99e5-217dc6e5d7b1
+1987-04-03,1,location,"Worcester, MA",jerrybase,https://jerrybase.com/events/19870403-01
+1987-04-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870403-01
+1987-04-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870403-01
+1987-04-03,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870403-01
+1987-04-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870403-01
+1987-04-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870403-01
+1987-04-03,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870403-01
 1987-04-03,1,venue,Centrum,gdshowsdb,decc1065-7745-4597-99e5-217dc6e5d7b1
+1987-04-03,1,venue,Centrum,jerrybase,https://jerrybase.com/events/19870403-01
+1987-04-03,1,venue,The Centrum,deadlists,https://www.deadlists.com/index.php?show=1783&embed=1
 1987-04-03,1,venue,The Centrum,deadlyarchive,shows.csv 1987-04-03
+1987-04-04,1,location,"Worcester, MA",deadlists,https://www.deadlists.com/index.php?show=1784&embed=1
 1987-04-04,1,location,"Worcester, MA",deadlyarchive,shows.csv 1987-04-04
 1987-04-04,1,location,"Worcester, MA",gdshowsdb,b43ae69e-3f76-47d3-ad9a-5b18981eecf4
+1987-04-04,1,location,"Worcester, MA",jerrybase,https://jerrybase.com/events/19870404-01
+1987-04-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870404-01
+1987-04-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870404-01
+1987-04-04,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870404-01
+1987-04-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870404-01
+1987-04-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870404-01
+1987-04-04,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870404-01
 1987-04-04,1,venue,Centrum,gdshowsdb,b43ae69e-3f76-47d3-ad9a-5b18981eecf4
+1987-04-04,1,venue,Centrum,jerrybase,https://jerrybase.com/events/19870404-01
+1987-04-04,1,venue,The Centrum,deadlists,https://www.deadlists.com/index.php?show=1784&embed=1
 1987-04-04,1,venue,The Centrum,deadlyarchive,shows.csv 1987-04-04
+1987-04-06,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=1785&embed=1
 1987-04-06,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1987-04-06
 1987-04-06,1,location,"East Rutherford, NJ",gdshowsdb,6ccbafaf-bb56-432e-960a-9834e07cc366
+1987-04-06,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19870406-01
+1987-04-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870406-01
+1987-04-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870406-01
+1987-04-06,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870406-01
+1987-04-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870406-01
+1987-04-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870406-01
+1987-04-06,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870406-01
+1987-04-06,1,venue,Brendan Byrne Arena,deadlists,https://www.deadlists.com/index.php?show=1785&embed=1
 1987-04-06,1,venue,Meadowlands Arena,deadlyarchive,shows.csv 1987-04-06
 1987-04-06,1,venue,Meadowlands Arena,gdshowsdb,6ccbafaf-bb56-432e-960a-9834e07cc366
+1987-04-06,1,venue,Meadowlands Arena,jerrybase,https://jerrybase.com/events/19870406-01
+1987-04-07,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=1786&embed=1
 1987-04-07,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1987-04-07
 1987-04-07,1,location,"East Rutherford, NJ",gdshowsdb,4798ee28-e20c-4d4a-869b-9c7d4af95ec8
+1987-04-07,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19870407-01
+1987-04-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870407-01
+1987-04-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870407-01
+1987-04-07,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870407-01
+1987-04-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870407-01
+1987-04-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870407-01
+1987-04-07,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870407-01
+1987-04-07,1,venue,Brendan Byrne Arena,deadlists,https://www.deadlists.com/index.php?show=1786&embed=1
 1987-04-07,1,venue,Meadowlands Arena,deadlyarchive,shows.csv 1987-04-07
 1987-04-07,1,venue,Meadowlands Arena,gdshowsdb,4798ee28-e20c-4d4a-869b-9c7d4af95ec8
+1987-04-07,1,venue,Meadowlands Arena,jerrybase,https://jerrybase.com/events/19870407-01
+1987-04-09,1,location,"Chicago, IL",deadlists,https://www.deadlists.com/index.php?show=1787&embed=1
 1987-04-09,1,location,"Chicago, IL",deadlyarchive,shows.csv 1987-04-09
 1987-04-09,1,location,"Chicago, IL",gdshowsdb,5722f4bb-d0e3-4802-9fd2-27b986e55067
+1987-04-09,1,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19870409-01
+1987-04-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870409-01
+1987-04-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870409-01
+1987-04-09,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870409-01
+1987-04-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870409-01
+1987-04-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870409-01
+1987-04-09,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870409-01
+1987-04-09,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19870409-01
 1987-04-09,1,venue,UIC Pavilion,deadlyarchive,shows.csv 1987-04-09
+1987-04-09,1,venue,UIC Pavilion - University of Illinois,deadlists,https://www.deadlists.com/index.php?show=1787&embed=1
 1987-04-09,1,venue,"UIC Pavilion, University of Illinois, Chicago",gdshowsdb,5722f4bb-d0e3-4802-9fd2-27b986e55067
+1987-04-09,1,venue,"UIC Pavilion, University of Illinois, Chicago",jerrybase,https://jerrybase.com/events/19870409-01
+1987-04-10,1,location,"Chicago, IL",deadlists,https://www.deadlists.com/index.php?show=1788&embed=1
 1987-04-10,1,location,"Chicago, IL",deadlyarchive,shows.csv 1987-04-10
 1987-04-10,1,location,"Chicago, IL",gdshowsdb,4a3a9fba-4743-4829-bebb-8a78421c2ab5
+1987-04-10,1,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19870410-01
+1987-04-10,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870410-01
+1987-04-10,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870410-01
+1987-04-10,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870410-01
+1987-04-10,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870410-01
+1987-04-10,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870410-01
+1987-04-10,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870410-01
+1987-04-10,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19870410-01
 1987-04-10,1,venue,UIC Pavilion,deadlyarchive,shows.csv 1987-04-10
+1987-04-10,1,venue,UIC Pavilion - University of Illinois,deadlists,https://www.deadlists.com/index.php?show=1788&embed=1
 1987-04-10,1,venue,"UIC Pavilion, University of Illinois, Chicago",gdshowsdb,4a3a9fba-4743-4829-bebb-8a78421c2ab5
+1987-04-10,1,venue,"UIC Pavilion, University of Illinois, Chicago",jerrybase,https://jerrybase.com/events/19870410-01
+1987-04-11,1,location,"Chicago, IL",deadlists,https://www.deadlists.com/index.php?show=1789&embed=1
 1987-04-11,1,location,"Chicago, IL",deadlyarchive,shows.csv 1987-04-11
 1987-04-11,1,location,"Chicago, IL",gdshowsdb,a5140aef-501d-4d6c-bf0d-c4c3d85cef8c
+1987-04-11,1,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19870411-01
+1987-04-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870411-01
+1987-04-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870411-01
+1987-04-11,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870411-01
+1987-04-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870411-01
+1987-04-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870411-01
+1987-04-11,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870411-01
+1987-04-11,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19870411-01
+1987-04-11,1,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19870411-01
 1987-04-11,1,venue,UIC Pavilion,deadlyarchive,shows.csv 1987-04-11
+1987-04-11,1,venue,UIC Pavilion - University of Illinois,deadlists,https://www.deadlists.com/index.php?show=1789&embed=1
 1987-04-11,1,venue,"UIC Pavilion, University of Illinois, Chicago",gdshowsdb,a5140aef-501d-4d6c-bf0d-c4c3d85cef8c
+1987-04-11,1,venue,"UIC Pavilion, University of Illinois, Chicago",jerrybase,https://jerrybase.com/events/19870411-01
+1987-04-17,1,location,"Irvine, CA",deadlists,https://www.deadlists.com/index.php?show=1790&embed=1
 1987-04-17,1,location,"Irvine, CA",deadlyarchive,shows.csv 1987-04-17
 1987-04-17,1,location,"Irvine, CA",gdshowsdb,37302c6a-138a-4512-921c-3fb4289426a0
+1987-04-17,1,location,"Irvine, CA",jerrybase,https://jerrybase.com/events/19870417-01
+1987-04-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870417-01
+1987-04-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870417-01
+1987-04-17,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870417-01
+1987-04-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870417-01
+1987-04-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870417-01
+1987-04-17,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870417-01
 1987-04-17,1,venue,Irvine Meadows,deadlyarchive,shows.csv 1987-04-17
+1987-04-17,1,venue,Irvine Meadows Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1790&embed=1
 1987-04-17,1,venue,Irvine Meadows Amphitheatre,gdshowsdb,37302c6a-138a-4512-921c-3fb4289426a0
+1987-04-17,1,venue,Irvine Meadows Amphitheatre,jerrybase,https://jerrybase.com/events/19870417-01
+1987-04-18,1,location,"Irvine, CA",deadlists,https://www.deadlists.com/index.php?show=1791&embed=1
 1987-04-18,1,location,"Irvine, CA",deadlyarchive,shows.csv 1987-04-18
 1987-04-18,1,location,"Irvine, CA",gdshowsdb,c182c8cd-680d-4041-8d10-579fb602525c
+1987-04-18,1,location,"Irvine, CA",jerrybase,https://jerrybase.com/events/19870418-01
+1987-04-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870418-01
+1987-04-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870418-01
+1987-04-18,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870418-01
+1987-04-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870418-01
+1987-04-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870418-01
+1987-04-18,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870418-01
 1987-04-18,1,venue,Irvine Meadows,deadlyarchive,shows.csv 1987-04-18
+1987-04-18,1,venue,Irvine Meadows Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1791&embed=1
 1987-04-18,1,venue,Irvine Meadows Amphitheatre,gdshowsdb,c182c8cd-680d-4041-8d10-579fb602525c
+1987-04-18,1,venue,Irvine Meadows Amphitheatre,jerrybase,https://jerrybase.com/events/19870418-01
+1987-04-19,1,location,"Irvine, CA",deadlists,https://www.deadlists.com/index.php?show=1792&embed=1
 1987-04-19,1,location,"Irvine, CA",deadlyarchive,shows.csv 1987-04-19
 1987-04-19,1,location,"Irvine, CA",gdshowsdb,2e6bb16c-a2ce-4f84-9c08-deb7f3ca2a5c
+1987-04-19,1,location,"Irvine, CA",jerrybase,https://jerrybase.com/events/19870419-01
+1987-04-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870419-01
+1987-04-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870419-01
+1987-04-19,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870419-01
+1987-04-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870419-01
+1987-04-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870419-01
+1987-04-19,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870419-01
 1987-04-19,1,venue,Irvine Meadows,deadlyarchive,shows.csv 1987-04-19
+1987-04-19,1,venue,Irvine Meadows Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1792&embed=1
 1987-04-19,1,venue,Irvine Meadows Amphitheatre,gdshowsdb,2e6bb16c-a2ce-4f84-9c08-deb7f3ca2a5c
+1987-04-19,1,venue,Irvine Meadows Amphitheatre,jerrybase,https://jerrybase.com/events/19870419-01
+1987-05-02,1,location,"Palo Alto, CA",deadlists,https://www.deadlists.com/index.php?show=1794&embed=1
 1987-05-02,1,location,"Palo Alto, CA",deadlyarchive,shows.csv 1987-05-02
 1987-05-02,1,location,"Palo Alto, CA",gdshowsdb,f4779822-8284-481c-9d1e-189986286df5
+1987-05-02,1,location,"Palo Alto, CA",jerrybase,https://jerrybase.com/events/19870502-01
+1987-05-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870502-01
+1987-05-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870502-01
+1987-05-02,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870502-01
+1987-05-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870502-01
+1987-05-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870502-01
+1987-05-02,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870502-01
+1987-05-02,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19870502-01
+1987-05-02,1,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19870502-01
 1987-05-02,1,venue,Frost Amphitheatre,deadlyarchive,shows.csv 1987-05-02
+1987-05-02,1,venue,Frost Amphitheatre - Stanford University,deadlists,https://www.deadlists.com/index.php?show=1794&embed=1
 1987-05-02,1,venue,"Frost Amphitheatre, Stanford University",gdshowsdb,f4779822-8284-481c-9d1e-189986286df5
+1987-05-02,1,venue,"Frost Amphitheatre, Stanford University",jerrybase,https://jerrybase.com/events/19870502-01
+1987-05-03,1,location,"Palo Alto, CA",deadlists,https://www.deadlists.com/index.php?show=1795&embed=1
 1987-05-03,1,location,"Palo Alto, CA",deadlyarchive,shows.csv 1987-05-03
 1987-05-03,1,location,"Palo Alto, CA",gdshowsdb,0a687be7-9ff9-4114-9f29-15cf2fd4c474
+1987-05-03,1,location,"Palo Alto, CA",jerrybase,https://jerrybase.com/events/19870503-01
+1987-05-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870503-01
+1987-05-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870503-01
+1987-05-03,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870503-01
+1987-05-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870503-01
+1987-05-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870503-01
+1987-05-03,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870503-01
+1987-05-03,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19870503-01
+1987-05-03,1,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19870503-01
 1987-05-03,1,venue,Frost Amphitheatre,deadlyarchive,shows.csv 1987-05-03
+1987-05-03,1,venue,Frost Amphitheatre - Stanford University,deadlists,https://www.deadlists.com/index.php?show=1795&embed=1
 1987-05-03,1,venue,"Frost Amphitheatre, Stanford University",gdshowsdb,0a687be7-9ff9-4114-9f29-15cf2fd4c474
+1987-05-03,1,venue,"Frost Amphitheatre, Stanford University",jerrybase,https://jerrybase.com/events/19870503-01
+1987-05-09,1,location,"Monterey, CA",deadlists,https://www.deadlists.com/index.php?show=1796&embed=1
 1987-05-09,1,location,"Monterey, CA",deadlyarchive,shows.csv 1987-05-09
 1987-05-09,1,location,"Salinas, CA",gdshowsdb,06f18c9c-effd-45d8-a9e5-ae07c8f85759
+1987-05-09,1,location,"Salinas, CA",jerrybase,https://jerrybase.com/events/19870509-01
+1987-05-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870509-01
+1987-05-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870509-01
+1987-05-09,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870509-01
+1987-05-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870509-01
+1987-05-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870509-01
+1987-05-09,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870509-01
+1987-05-09,1,venue,Laguna Seca Raceway,deadlists,https://www.deadlists.com/index.php?show=1796&embed=1
 1987-05-09,1,venue,Laguna Seca Raceway,gdshowsdb,06f18c9c-effd-45d8-a9e5-ae07c8f85759
+1987-05-09,1,venue,Laguna Seca Raceway,jerrybase,https://jerrybase.com/events/19870509-01
 1987-05-09,1,venue,Laguna Seca Recreation Area,deadlyarchive,shows.csv 1987-05-09
+1987-05-10,1,location,"Monterey, CA",deadlists,https://www.deadlists.com/index.php?show=1797&embed=1
 1987-05-10,1,location,"Monterey, CA",deadlyarchive,shows.csv 1987-05-10
 1987-05-10,1,location,"Salinas, CA",gdshowsdb,9d1654b7-7166-4e72-a50e-f18cd5c11a31
+1987-05-10,1,location,"Salinas, CA",jerrybase,https://jerrybase.com/events/19870510-01
+1987-05-10,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870510-01
+1987-05-10,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870510-01
+1987-05-10,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870510-01
+1987-05-10,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870510-01
+1987-05-10,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870510-01
+1987-05-10,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870510-01
+1987-05-10,1,venue,Laguna Seca Raceway,deadlists,https://www.deadlists.com/index.php?show=1797&embed=1
 1987-05-10,1,venue,Laguna Seca Raceway,gdshowsdb,9d1654b7-7166-4e72-a50e-f18cd5c11a31
+1987-05-10,1,venue,Laguna Seca Raceway,jerrybase,https://jerrybase.com/events/19870510-01
 1987-05-10,1,venue,Laguna Seca Recreation Area,deadlyarchive,shows.csv 1987-05-10
+1987-06-12,1,location,"Ventura, CA",deadlists,https://www.deadlists.com/index.php?show=1798&embed=1
 1987-06-12,1,location,"Ventura, CA",deadlyarchive,shows.csv 1987-06-12
 1987-06-12,1,location,"Ventura, CA",gdshowsdb,79bcaa75-05df-4740-a19a-6deb1d1b1824
+1987-06-12,1,location,"Ventura, CA",jerrybase,https://jerrybase.com/events/19870612-01
+1987-06-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870612-01
+1987-06-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870612-01
+1987-06-12,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870612-01
+1987-06-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870612-01
+1987-06-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870612-01
+1987-06-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870612-01
+1987-06-12,1,venue,Ventura County Fairgrounds,deadlists,https://www.deadlists.com/index.php?show=1798&embed=1
 1987-06-12,1,venue,Ventura County Fairgrounds,deadlyarchive,shows.csv 1987-06-12
 1987-06-12,1,venue,Ventura County Fairgrounds,gdshowsdb,79bcaa75-05df-4740-a19a-6deb1d1b1824
+1987-06-12,1,venue,Ventura County Fairgrounds,jerrybase,https://jerrybase.com/events/19870612-01
+1987-06-13,1,location,"Ventura, CA",deadlists,https://www.deadlists.com/index.php?show=1799&embed=1
 1987-06-13,1,location,"Ventura, CA",deadlyarchive,shows.csv 1987-06-13
 1987-06-13,1,location,"Ventura, CA",gdshowsdb,c69ec140-bbd8-479a-b3d6-e5f1bb4c67f2
+1987-06-13,1,location,"Ventura, CA",jerrybase,https://jerrybase.com/events/19870613-01
+1987-06-13,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870613-01
+1987-06-13,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870613-01
+1987-06-13,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870613-01
+1987-06-13,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870613-01
+1987-06-13,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870613-01
+1987-06-13,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870613-01
+1987-06-13,1,venue,Ventura County Fairgrounds,deadlists,https://www.deadlists.com/index.php?show=1799&embed=1
 1987-06-13,1,venue,Ventura County Fairgrounds,deadlyarchive,shows.csv 1987-06-13
 1987-06-13,1,venue,Ventura County Fairgrounds,gdshowsdb,c69ec140-bbd8-479a-b3d6-e5f1bb4c67f2
+1987-06-13,1,venue,Ventura County Fairgrounds,jerrybase,https://jerrybase.com/events/19870613-01
+1987-06-14,1,location,"Ventura, CA",deadlists,https://www.deadlists.com/index.php?show=1800&embed=1
 1987-06-14,1,location,"Ventura, CA",deadlyarchive,shows.csv 1987-06-14
 1987-06-14,1,location,"Ventura, CA",gdshowsdb,0ad9e1db-4741-459d-bef3-cf768960fa72
+1987-06-14,1,location,"Ventura, CA",jerrybase,https://jerrybase.com/events/19870614-01
+1987-06-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870614-01
+1987-06-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870614-01
+1987-06-14,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870614-01
+1987-06-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870614-01
+1987-06-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870614-01
+1987-06-14,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870614-01
+1987-06-14,1,venue,Ventura County Fairgrounds,deadlists,https://www.deadlists.com/index.php?show=1800&embed=1
 1987-06-14,1,venue,Ventura County Fairgrounds,deadlyarchive,shows.csv 1987-06-14
 1987-06-14,1,venue,Ventura County Fairgrounds,gdshowsdb,0ad9e1db-4741-459d-bef3-cf768960fa72
+1987-06-14,1,venue,Ventura County Fairgrounds,jerrybase,https://jerrybase.com/events/19870614-01
+1987-06-19,1,location,"Berkeley, CA",deadlists,https://www.deadlists.com/index.php?show=1801&embed=1
 1987-06-19,1,location,"Berkeley, CA",deadlyarchive,shows.csv 1987-06-19
 1987-06-19,1,location,"Berkeley, CA",gdshowsdb,6c6bbdc5-8335-41c6-9f52-88000f53cf55
+1987-06-19,1,location,"Berkeley, CA",jerrybase,https://jerrybase.com/events/19870619-01
+1987-06-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870619-01
+1987-06-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870619-01
+1987-06-19,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870619-01
+1987-06-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870619-01
+1987-06-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870619-01
+1987-06-19,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870619-01
+1987-06-19,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19870619-01
+1987-06-19,1,venue,Greek Theatre - University of California,deadlists,https://www.deadlists.com/index.php?show=1801&embed=1
 1987-06-19,1,venue,"Greek Theatre, University Of California",deadlyarchive,shows.csv 1987-06-19
 1987-06-19,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb,6c6bbdc5-8335-41c6-9f52-88000f53cf55
+1987-06-19,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase,https://jerrybase.com/events/19870619-01
+1987-06-20,1,location,"Berkeley, CA",deadlists,https://www.deadlists.com/index.php?show=1802&embed=1
 1987-06-20,1,location,"Berkeley, CA",deadlyarchive,shows.csv 1987-06-20
 1987-06-20,1,location,"Berkeley, CA",gdshowsdb,543b9f2e-74c2-4db2-b6ba-fa82a9405888
+1987-06-20,1,location,"Berkeley, CA",jerrybase,https://jerrybase.com/events/19870620-01
+1987-06-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870620-01
+1987-06-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870620-01
+1987-06-20,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870620-01
+1987-06-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870620-01
+1987-06-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870620-01
+1987-06-20,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870620-01
+1987-06-20,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19870620-01
+1987-06-20,1,venue,Greek Theatre - University of California,deadlists,https://www.deadlists.com/index.php?show=1802&embed=1
 1987-06-20,1,venue,"Greek Theatre, University Of California",deadlyarchive,shows.csv 1987-06-20
 1987-06-20,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb,543b9f2e-74c2-4db2-b6ba-fa82a9405888
+1987-06-20,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase,https://jerrybase.com/events/19870620-01
+1987-06-21,1,location,"Berkeley, CA",deadlists,https://www.deadlists.com/index.php?show=1803&embed=1
 1987-06-21,1,location,"Berkeley, CA",deadlyarchive,shows.csv 1987-06-21
 1987-06-21,1,location,"Berkeley, CA",gdshowsdb,9b84114a-ab9b-495d-b5ac-03e32c85735c
+1987-06-21,1,location,"Berkeley, CA",jerrybase,https://jerrybase.com/events/19870621-01
+1987-06-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870621-01
+1987-06-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870621-01
+1987-06-21,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870621-01
+1987-06-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870621-01
+1987-06-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870621-01
+1987-06-21,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870621-01
+1987-06-21,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19870621-01
+1987-06-21,1,venue,Greek Theatre - University of California,deadlists,https://www.deadlists.com/index.php?show=1803&embed=1
 1987-06-21,1,venue,"Greek Theatre, University Of California",deadlyarchive,shows.csv 1987-06-21
 1987-06-21,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb,9b84114a-ab9b-495d-b5ac-03e32c85735c
+1987-06-21,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase,https://jerrybase.com/events/19870621-01
+1987-06-26,1,location,"East Troy, WI",deadlists,https://www.deadlists.com/index.php?show=1804&embed=1
 1987-06-26,1,location,"East Troy, WI",deadlyarchive,shows.csv 1987-06-26
 1987-06-26,1,location,"East Troy, WI",gdshowsdb,e4ea9164-1d0a-4a76-acdd-5f334b472d9e
+1987-06-26,1,location,"East Troy, WI",jerrybase,https://jerrybase.com/events/19870626-01
+1987-06-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870626-01
+1987-06-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870626-01
+1987-06-26,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870626-01
+1987-06-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870626-01
+1987-06-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870626-01
+1987-06-26,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870626-01
+1987-06-26,1,venue,Alpine Valley Music Theatre,deadlists,https://www.deadlists.com/index.php?show=1804&embed=1
 1987-06-26,1,venue,Alpine Valley Music Theatre,deadlyarchive,shows.csv 1987-06-26
 1987-06-26,1,venue,Alpine Valley Music Theatre,gdshowsdb,e4ea9164-1d0a-4a76-acdd-5f334b472d9e
+1987-06-26,1,venue,Alpine Valley Music Theatre,jerrybase,https://jerrybase.com/events/19870626-01
+1987-06-27,1,location,"East Troy, WI",deadlists,https://www.deadlists.com/index.php?show=1805&embed=1
 1987-06-27,1,location,"East Troy, WI",deadlyarchive,shows.csv 1987-06-27
 1987-06-27,1,location,"East Troy, WI",gdshowsdb,671f8271-bde4-473c-af59-e9589c2ed66f
+1987-06-27,1,location,"East Troy, WI",jerrybase,https://jerrybase.com/events/19870627-01
+1987-06-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870627-01
+1987-06-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870627-01
+1987-06-27,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870627-01
+1987-06-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870627-01
+1987-06-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870627-01
+1987-06-27,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870627-01
+1987-06-27,1,venue,Alpine Valley Music Theatre,deadlists,https://www.deadlists.com/index.php?show=1805&embed=1
 1987-06-27,1,venue,Alpine Valley Music Theatre,deadlyarchive,shows.csv 1987-06-27
 1987-06-27,1,venue,Alpine Valley Music Theatre,gdshowsdb,671f8271-bde4-473c-af59-e9589c2ed66f
+1987-06-27,1,venue,Alpine Valley Music Theatre,jerrybase,https://jerrybase.com/events/19870627-01
+1987-06-28,1,location,"East Troy, WI",deadlists,https://www.deadlists.com/index.php?show=1806&embed=1
 1987-06-28,1,location,"East Troy, WI",deadlyarchive,shows.csv 1987-06-28
 1987-06-28,1,location,"East Troy, WI",gdshowsdb,39e950be-3467-4a52-bc7e-c6664c04d9fe
+1987-06-28,1,location,"East Troy, WI",jerrybase,https://jerrybase.com/events/19870628-01
+1987-06-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870628-01
+1987-06-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870628-01
+1987-06-28,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870628-01
+1987-06-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870628-01
+1987-06-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870628-01
+1987-06-28,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870628-01
+1987-06-28,1,venue,Alpine Valley Music Theatre,deadlists,https://www.deadlists.com/index.php?show=1806&embed=1
 1987-06-28,1,venue,Alpine Valley Music Theatre,deadlyarchive,shows.csv 1987-06-28
 1987-06-28,1,venue,Alpine Valley Music Theatre,gdshowsdb,39e950be-3467-4a52-bc7e-c6664c04d9fe
+1987-06-28,1,venue,Alpine Valley Music Theatre,jerrybase,https://jerrybase.com/events/19870628-01
 1987-06-30,1,location,Maple,gdshowsdb,9e001d9a-56c3-46ad-b281-f497a41cdd34
+1987-06-30,1,location,Maple,jerrybase,https://jerrybase.com/events/19870630-01
 1987-06-30,1,location,"Maple, ON",deadlyarchive,shows.csv 1987-06-30
+1987-06-30,1,location,"Maple, ON, Canada",deadlists,https://www.deadlists.com/index.php?show=1807&embed=1
+1987-06-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870630-01
+1987-06-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870630-01
+1987-06-30,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870630-01
+1987-06-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870630-01
+1987-06-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870630-01
+1987-06-30,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870630-01
 1987-06-30,1,venue,Kingswood Music Theater,deadlyarchive,shows.csv 1987-06-30
+1987-06-30,1,venue,Kingswood Music Theatre,deadlists,https://www.deadlists.com/index.php?show=1807&embed=1
 1987-06-30,1,venue,Kingswood Music Theatre,gdshowsdb,9e001d9a-56c3-46ad-b281-f497a41cdd34
+1987-06-30,1,venue,Kingswood Music Theatre,jerrybase,https://jerrybase.com/events/19870630-01
+1987-07-02,1,location,"Rochester, NY",deadlists,https://www.deadlists.com/index.php?show=1808&embed=1
 1987-07-02,1,location,"Rochester, NY",deadlyarchive,shows.csv 1987-07-02
 1987-07-02,1,location,"Rochester, NY",gdshowsdb,50e07f0c-2ef8-491e-9269-4fb6af3a5baf
+1987-07-02,1,location,"Rochester, NY",jerrybase,https://jerrybase.com/events/19870702-01
+1987-07-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870702-01
+1987-07-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870702-01
+1987-07-02,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870702-01
+1987-07-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870702-01
+1987-07-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870702-01
+1987-07-02,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870702-01
+1987-07-02,1,venue,Silver Stadium,deadlists,https://www.deadlists.com/index.php?show=1808&embed=1
 1987-07-02,1,venue,Silver Stadium,deadlyarchive,shows.csv 1987-07-02
 1987-07-02,1,venue,Silver Stadium,gdshowsdb,50e07f0c-2ef8-491e-9269-4fb6af3a5baf
+1987-07-02,1,venue,Silver Stadium,jerrybase,https://jerrybase.com/events/19870702-01
+1987-07-04,1,location,"Foxboro, MA",deadlists,https://www.deadlists.com/index.php?show=1809&embed=1
 1987-07-04,1,location,"Foxboro, MA",deadlyarchive,shows.csv 1987-07-04
 1987-07-04,1,location,"Foxboro, MA",gdshowsdb,f647269b-1e3c-4b6a-85fa-df511085ebc9
+1987-07-04,1,location,"Foxboro, MA",jerrybase,https://jerrybase.com/events/19870704-01
+1987-07-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870704-01
+1987-07-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870704-01
+1987-07-04,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870704-01
+1987-07-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870704-01
+1987-07-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870704-01
+1987-07-04,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870704-01
+1987-07-04,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870704-01
+1987-07-04,1,venue,Sullivan Stadium,deadlists,https://www.deadlists.com/index.php?show=1809&embed=1
 1987-07-04,1,venue,Sullivan Stadium,deadlyarchive,shows.csv 1987-07-04
 1987-07-04,1,venue,Sullivan Stadium,gdshowsdb,f647269b-1e3c-4b6a-85fa-df511085ebc9
+1987-07-04,1,venue,Sullivan Stadium,jerrybase,https://jerrybase.com/events/19870704-01
+1987-07-06,1,location,"Pittsburgh, PA",deadlists,https://www.deadlists.com/index.php?show=1810&embed=1
 1987-07-06,1,location,"Pittsburgh, PA",deadlyarchive,shows.csv 1987-07-06
 1987-07-06,1,location,"Pittsburgh, PA",gdshowsdb,1e13a5d1-08a8-4351-a564-ca827df1f3a4
+1987-07-06,1,location,"Pittsburgh, PA",jerrybase,https://jerrybase.com/events/19870706-01
+1987-07-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870706-01
+1987-07-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870706-01
+1987-07-06,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870706-01
+1987-07-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870706-01
+1987-07-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870706-01
+1987-07-06,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870706-01
 1987-07-06,1,venue,Civic Arena,deadlyarchive,shows.csv 1987-07-06
+1987-07-06,1,venue,Pittsburgh Civic Arena,deadlists,https://www.deadlists.com/index.php?show=1810&embed=1
 1987-07-06,1,venue,Pittsburgh Civic Arena,gdshowsdb,1e13a5d1-08a8-4351-a564-ca827df1f3a4
+1987-07-06,1,venue,Pittsburgh Civic Arena,jerrybase,https://jerrybase.com/events/19870706-01
+1987-07-07,1,location,"Roanoke, VA",deadlists,https://www.deadlists.com/index.php?show=1811&embed=1
 1987-07-07,1,location,"Roanoke, VA",deadlyarchive,shows.csv 1987-07-07
 1987-07-07,1,location,"Roanoke, VA",gdshowsdb,afccc648-bf5f-4f02-84e9-23f2f9a5a42a
+1987-07-07,1,location,"Roanoke, VA",jerrybase,https://jerrybase.com/events/19870707-01
+1987-07-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870707-01
+1987-07-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870707-01
+1987-07-07,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870707-01
+1987-07-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870707-01
+1987-07-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870707-01
+1987-07-07,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870707-01
+1987-07-07,1,venue,Roanoke Civic Center,deadlists,https://www.deadlists.com/index.php?show=1811&embed=1
 1987-07-07,1,venue,Roanoke Civic Center,deadlyarchive,shows.csv 1987-07-07
 1987-07-07,1,venue,Roanoke Civic Center,gdshowsdb,afccc648-bf5f-4f02-84e9-23f2f9a5a42a
+1987-07-07,1,venue,Roanoke Civic Center,jerrybase,https://jerrybase.com/events/19870707-01
+1987-07-08,1,location,"Roanoke, VA",deadlists,https://www.deadlists.com/index.php?show=1812&embed=1
 1987-07-08,1,location,"Roanoke, VA",deadlyarchive,shows.csv 1987-07-08
 1987-07-08,1,location,"Roanoke, VA",gdshowsdb,759fc52d-a371-4748-b489-4bf68c3c9c9c
+1987-07-08,1,location,"Roanoke, VA",jerrybase,https://jerrybase.com/events/19870708-01
+1987-07-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870708-01
+1987-07-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870708-01
+1987-07-08,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870708-01
+1987-07-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870708-01
+1987-07-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870708-01
+1987-07-08,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870708-01
+1987-07-08,1,venue,Roanoke Civic Center,deadlists,https://www.deadlists.com/index.php?show=1812&embed=1
 1987-07-08,1,venue,Roanoke Civic Center,deadlyarchive,shows.csv 1987-07-08
 1987-07-08,1,venue,Roanoke Civic Center,gdshowsdb,759fc52d-a371-4748-b489-4bf68c3c9c9c
+1987-07-08,1,venue,Roanoke Civic Center,jerrybase,https://jerrybase.com/events/19870708-01
+1987-07-10,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=1813&embed=1
 1987-07-10,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1987-07-10
 1987-07-10,1,location,"Philadelphia, PA",gdshowsdb,4a5df900-5ee2-48cb-bf62-8c013473997c
+1987-07-10,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19870710-01
+1987-07-10,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870710-01
+1987-07-10,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870710-01
+1987-07-10,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870710-01
+1987-07-10,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870710-01
+1987-07-10,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870710-01
+1987-07-10,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870710-01
+1987-07-10,1,tag,take-a-step-back,jerrybase,https://jerrybase.com/events/19870710-01
+1987-07-10,1,venue,JFK Stadium,deadlists,https://www.deadlists.com/index.php?show=1813&embed=1
 1987-07-10,1,venue,John F Kennedy Stadium,deadlyarchive,shows.csv 1987-07-10
 1987-07-10,1,venue,John F. Kennedy Stadium,gdshowsdb,4a5df900-5ee2-48cb-bf62-8c013473997c
+1987-07-10,1,venue,John F. Kennedy Stadium,jerrybase,https://jerrybase.com/events/19870710-01
+1987-07-12,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=1814&embed=1
 1987-07-12,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1987-07-12
 1987-07-12,1,location,"East Rutherford, NJ",gdshowsdb,5d4c103b-e311-4eaa-9d54-dc5a0b15fad4
+1987-07-12,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-12,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-12,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-12,1,tag,take-a-step-back,jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-12,1,venue,Giants Stadium,deadlists,https://www.deadlists.com/index.php?show=1814&embed=1
 1987-07-12,1,venue,Giants Stadium,deadlyarchive,shows.csv 1987-07-12
 1987-07-12,1,venue,Giants Stadium,gdshowsdb,5d4c103b-e311-4eaa-9d54-dc5a0b15fad4
+1987-07-12,1,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19870712-01
+1987-07-19,1,location,"Eugene, OR",deadlists,https://www.deadlists.com/index.php?show=1815&embed=1
 1987-07-19,1,location,"Eugene, OR",deadlyarchive,shows.csv 1987-07-19
 1987-07-19,1,location,"Eugene, OR",gdshowsdb,26a5d47b-6560-43c8-9ee1-2c4fbb0d48be
+1987-07-19,1,location,"Eugene, OR",jerrybase,https://jerrybase.com/events/19870719-01
+1987-07-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870719-01
+1987-07-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870719-01
+1987-07-19,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870719-01
+1987-07-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870719-01
+1987-07-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870719-01
+1987-07-19,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870719-01
+1987-07-19,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19870719-01
+1987-07-19,1,venue,Autzen Stadium - University of Oregon,deadlists,https://www.deadlists.com/index.php?show=1815&embed=1
 1987-07-19,1,venue,"Autzen Stadium, University Of Oregon",deadlyarchive,shows.csv 1987-07-19
 1987-07-19,1,venue,"Autzen Stadium, University of Oregon",gdshowsdb,26a5d47b-6560-43c8-9ee1-2c4fbb0d48be
+1987-07-19,1,venue,"Autzen Stadium, University of Oregon",jerrybase,https://jerrybase.com/events/19870719-01
 1987-07-24,1,location,"Oakand, CA",gdshowsdb,7fb2d8c4-e456-45f4-af7c-c1a317d6338d
+1987-07-24,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1816&embed=1
 1987-07-24,1,location,"Oakland, CA",deadlyarchive,shows.csv 1987-07-24
+1987-07-24,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19870724-01
+1987-07-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870724-01
+1987-07-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870724-01
+1987-07-24,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870724-01
+1987-07-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870724-01
+1987-07-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870724-01
+1987-07-24,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870724-01
+1987-07-24,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870724-01
+1987-07-24,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=1816&embed=1
 1987-07-24,1,venue,Oakland-Alameda County Coliseum Stadium,gdshowsdb,7fb2d8c4-e456-45f4-af7c-c1a317d6338d
+1987-07-24,1,venue,Oakland-Alameda County Coliseum Stadium,jerrybase,https://jerrybase.com/events/19870724-01
 1987-07-24,1,venue,Oakland-Alameda County Stadium,deadlyarchive,shows.csv 1987-07-24
+1987-07-26,1,location,"Anaheim, CA",deadlists,https://www.deadlists.com/index.php?show=1817&embed=1
 1987-07-26,1,location,"Anaheim, CA",deadlyarchive,shows.csv 1987-07-26
 1987-07-26,1,location,"Anaheim, CA",gdshowsdb,780c3f9a-db82-4f3e-8c91-85312334df6a
+1987-07-26,1,location,"Anaheim, CA",jerrybase,https://jerrybase.com/events/19870726-01
+1987-07-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870726-01
+1987-07-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870726-01
+1987-07-26,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870726-01
+1987-07-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870726-01
+1987-07-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870726-01
+1987-07-26,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870726-01
+1987-07-26,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870726-01
+1987-07-26,1,venue,Anaheim Stadium,deadlists,https://www.deadlists.com/index.php?show=1817&embed=1
 1987-07-26,1,venue,Anaheim Stadium,deadlyarchive,shows.csv 1987-07-26
 1987-07-26,1,venue,Anaheim Stadium,gdshowsdb,780c3f9a-db82-4f3e-8c91-85312334df6a
+1987-07-26,1,venue,Anaheim Stadium,jerrybase,https://jerrybase.com/events/19870726-01
+1987-08-11,1,location,"Morrison, CO",deadlists,https://www.deadlists.com/index.php?show=1818&embed=1
 1987-08-11,1,location,"Morrison, CO",deadlyarchive,shows.csv 1987-08-11
 1987-08-11,1,location,"Morrison, CO",gdshowsdb,f58ad582-dc8e-45d4-b4e3-c6c418f04811
+1987-08-11,1,location,"Morrison, CO",jerrybase,https://jerrybase.com/events/19870811-01
+1987-08-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870811-01
+1987-08-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870811-01
+1987-08-11,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870811-01
+1987-08-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870811-01
+1987-08-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870811-01
+1987-08-11,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870811-01
+1987-08-11,1,venue,Red Rocks Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1818&embed=1
 1987-08-11,1,venue,Red Rocks Amphitheatre,deadlyarchive,shows.csv 1987-08-11
 1987-08-11,1,venue,Red Rocks Amphitheatre,gdshowsdb,f58ad582-dc8e-45d4-b4e3-c6c418f04811
+1987-08-11,1,venue,Red Rocks Amphitheatre,jerrybase,https://jerrybase.com/events/19870811-01
+1987-08-12,1,location,"Morrison, CO",deadlists,https://www.deadlists.com/index.php?show=1819&embed=1
 1987-08-12,1,location,"Morrison, CO",deadlyarchive,shows.csv 1987-08-12
 1987-08-12,1,location,"Morrison, CO",gdshowsdb,ced8a730-4638-44eb-8a37-31477f238075
+1987-08-12,1,location,"Morrison, CO",jerrybase,https://jerrybase.com/events/19870812-01
+1987-08-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870812-01
+1987-08-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870812-01
+1987-08-12,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870812-01
+1987-08-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870812-01
+1987-08-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870812-01
+1987-08-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870812-01
+1987-08-12,1,venue,Red Rocks Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1819&embed=1
 1987-08-12,1,venue,Red Rocks Amphitheatre,deadlyarchive,shows.csv 1987-08-12
 1987-08-12,1,venue,Red Rocks Amphitheatre,gdshowsdb,ced8a730-4638-44eb-8a37-31477f238075
+1987-08-12,1,venue,Red Rocks Amphitheatre,jerrybase,https://jerrybase.com/events/19870812-01
+1987-08-13,1,location,"Morrison, CO",deadlists,https://www.deadlists.com/index.php?show=1820&embed=1
 1987-08-13,1,location,"Morrison, CO",deadlyarchive,shows.csv 1987-08-13
 1987-08-13,1,location,"Morrison, CO",gdshowsdb,8133eab0-f6e3-4fb5-8b15-78ac0351d9b2
+1987-08-13,1,location,"Morrison, CO",jerrybase,https://jerrybase.com/events/19870813-01
+1987-08-13,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870813-01
+1987-08-13,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870813-01
+1987-08-13,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870813-01
+1987-08-13,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870813-01
+1987-08-13,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870813-01
+1987-08-13,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870813-01
+1987-08-13,1,venue,Red Rocks Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1820&embed=1
 1987-08-13,1,venue,Red Rocks Amphitheatre,deadlyarchive,shows.csv 1987-08-13
 1987-08-13,1,venue,Red Rocks Amphitheatre,gdshowsdb,8133eab0-f6e3-4fb5-8b15-78ac0351d9b2
+1987-08-13,1,venue,Red Rocks Amphitheatre,jerrybase,https://jerrybase.com/events/19870813-01
+1987-08-15,1,location,"Telluride, CO",deadlists,https://www.deadlists.com/index.php?show=1821&embed=1
 1987-08-15,1,location,"Telluride, CO",deadlyarchive,shows.csv 1987-08-15
 1987-08-15,1,location,"Telluride, CO",gdshowsdb,307744d3-afae-45bf-b2f1-48a0477d871e
+1987-08-15,1,location,"Telluride, CO",jerrybase,https://jerrybase.com/events/19870815-01
+1987-08-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870815-01
+1987-08-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870815-01
+1987-08-15,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870815-01
+1987-08-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870815-01
+1987-08-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870815-01
+1987-08-15,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870815-01
+1987-08-15,1,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19870815-01
+1987-08-15,1,venue,Town Park,deadlists,https://www.deadlists.com/index.php?show=1821&embed=1
 1987-08-15,1,venue,Town Park,deadlyarchive,shows.csv 1987-08-15
 1987-08-15,1,venue,Town Park,gdshowsdb,307744d3-afae-45bf-b2f1-48a0477d871e
+1987-08-15,1,venue,Town Park,jerrybase,https://jerrybase.com/events/19870815-01
+1987-08-16,1,location,"Telluride, CO",deadlists,https://www.deadlists.com/index.php?show=1822&embed=1
 1987-08-16,1,location,"Telluride, CO",deadlyarchive,shows.csv 1987-08-16
 1987-08-16,1,location,"Telluride, CO",gdshowsdb,a86dbe2e-01da-4597-80a5-37a050afccce
+1987-08-16,1,location,"Telluride, CO",jerrybase,https://jerrybase.com/events/19870816-01
+1987-08-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870816-01
+1987-08-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870816-01
+1987-08-16,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870816-01
+1987-08-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870816-01
+1987-08-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870816-01
+1987-08-16,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870816-01
+1987-08-16,1,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19870816-01
+1987-08-16,1,venue,Town Park,deadlists,https://www.deadlists.com/index.php?show=1822&embed=1
 1987-08-16,1,venue,Town Park,deadlyarchive,shows.csv 1987-08-16
 1987-08-16,1,venue,Town Park,gdshowsdb,a86dbe2e-01da-4597-80a5-37a050afccce
+1987-08-16,1,venue,Town Park,jerrybase,https://jerrybase.com/events/19870816-01
+1987-08-18,1,location,"Chandler, AZ",deadlists,https://www.deadlists.com/index.php?show=1823&embed=1
 1987-08-18,1,location,"Chandler, AZ",gdshowsdb,6f2e906c-c3fd-4c8d-b098-0daf389b378f
+1987-08-18,1,location,"Chandler, AZ",jerrybase,https://jerrybase.com/events/19870818-01
 1987-08-18,1,location,"Tempe, AZ",deadlyarchive,shows.csv 1987-08-18
+1987-08-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870818-01
+1987-08-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870818-01
+1987-08-18,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870818-01
+1987-08-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870818-01
+1987-08-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870818-01
+1987-08-18,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870818-01
+1987-08-18,1,venue,Compton Terrace Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1823&embed=1
 1987-08-18,1,venue,Compton Terrace Amphitheatre,deadlyarchive,shows.csv 1987-08-18
 1987-08-18,1,venue,Compton Terrace Amphitheatre,gdshowsdb,6f2e906c-c3fd-4c8d-b098-0daf389b378f
+1987-08-18,1,venue,Compton Terrace Amphitheatre,jerrybase,https://jerrybase.com/events/19870818-01
+1987-08-20,1,location,"Park City, UT",deadlists,https://www.deadlists.com/index.php?show=1824&embed=1
 1987-08-20,1,location,"Park City, UT",deadlyarchive,shows.csv 1987-08-20
 1987-08-20,1,location,"Park City, UT",gdshowsdb,7d34003d-9ce1-467b-8fa7-5430dfbf47b4
+1987-08-20,1,location,"Park City, UT",jerrybase,https://jerrybase.com/events/19870820-01
+1987-08-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870820-01
+1987-08-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870820-01
+1987-08-20,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870820-01
+1987-08-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870820-01
+1987-08-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870820-01
+1987-08-20,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870820-01
+1987-08-20,1,venue,Park West Ski Area,deadlists,https://www.deadlists.com/index.php?show=1824&embed=1
 1987-08-20,1,venue,Park West Ski Resort,deadlyarchive,shows.csv 1987-08-20
 1987-08-20,1,venue,ParkWest Ski Resort,gdshowsdb,7d34003d-9ce1-467b-8fa7-5430dfbf47b4
+1987-08-20,1,venue,ParkWest Ski Resort,jerrybase,https://jerrybase.com/events/19870820-01
+1987-08-22,1,location,"Angel's Camp, CA",deadlists,https://www.deadlists.com/index.php?show=1825&embed=1
 1987-08-22,1,location,"Angels Camp, CA",deadlyarchive,shows.csv 1987-08-22
 1987-08-22,1,location,"Angels Camp, CA",gdshowsdb,cf5b17c9-e5bf-4857-bbdb-53f29458114b
+1987-08-22,1,location,"Angels Camp, CA",jerrybase,https://jerrybase.com/events/19870822-01
+1987-08-22,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870822-01
+1987-08-22,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870822-01
+1987-08-22,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870822-01
+1987-08-22,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870822-01
+1987-08-22,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870822-01
+1987-08-22,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870822-01
+1987-08-22,1,venue,Calavaras County Fairgrounds,deadlists,https://www.deadlists.com/index.php?show=1825&embed=1
 1987-08-22,1,venue,Calaveras County Fairgrounds,deadlyarchive,shows.csv 1987-08-22
 1987-08-22,1,venue,Calaveras County Fairgrounds,gdshowsdb,cf5b17c9-e5bf-4857-bbdb-53f29458114b
+1987-08-22,1,venue,Calaveras County Fairgrounds,jerrybase,https://jerrybase.com/events/19870822-01
+1987-08-23,1,location,"Angel's Camp, CA",deadlists,https://www.deadlists.com/index.php?show=1826&embed=1
 1987-08-23,1,location,"Angels Camp, CA",deadlyarchive,shows.csv 1987-08-23
 1987-08-23,1,location,"Angels Camp, CA",gdshowsdb,467df55c-dcdd-44be-a9da-34450f696bb5
+1987-08-23,1,location,"Angels Camp, CA",jerrybase,https://jerrybase.com/events/19870823-01
+1987-08-23,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870823-01
+1987-08-23,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870823-01
+1987-08-23,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870823-01
+1987-08-23,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870823-01
+1987-08-23,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870823-01
+1987-08-23,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870823-01
+1987-08-23,1,venue,Calavaras County Fairgrounds,deadlists,https://www.deadlists.com/index.php?show=1826&embed=1
 1987-08-23,1,venue,Calaveras County Fairgrounds,deadlyarchive,shows.csv 1987-08-23
 1987-08-23,1,venue,Calaveras County Fairgrounds,gdshowsdb,467df55c-dcdd-44be-a9da-34450f696bb5
+1987-08-23,1,venue,Calaveras County Fairgrounds,jerrybase,https://jerrybase.com/events/19870823-01
+1987-09-07,1,location,"Providence, RI",deadlists,https://www.deadlists.com/index.php?show=1827&embed=1
 1987-09-07,1,location,"Providence, RI",deadlyarchive,shows.csv 1987-09-07
 1987-09-07,1,location,"Providence, RI",gdshowsdb,784612d3-17a6-48a7-b32e-6f426afbcf48
+1987-09-07,1,location,"Providence, RI",jerrybase,https://jerrybase.com/events/19870907-01
+1987-09-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870907-01
+1987-09-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870907-01
+1987-09-07,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870907-01
+1987-09-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870907-01
+1987-09-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870907-01
+1987-09-07,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870907-01
+1987-09-07,1,venue,Providence Civic Center,deadlists,https://www.deadlists.com/index.php?show=1827&embed=1
 1987-09-07,1,venue,Providence Civic Center,deadlyarchive,shows.csv 1987-09-07
 1987-09-07,1,venue,Providence Civic Center,gdshowsdb,784612d3-17a6-48a7-b32e-6f426afbcf48
+1987-09-07,1,venue,Providence Civic Center,jerrybase,https://jerrybase.com/events/19870907-01
+1987-09-08,1,location,"Providence, RI",deadlists,https://www.deadlists.com/index.php?show=1828&embed=1
 1987-09-08,1,location,"Providence, RI",deadlyarchive,shows.csv 1987-09-08
 1987-09-08,1,location,"Providence, RI",gdshowsdb,9b9178c9-0c77-4aed-b5cc-4d0ad45d0682
+1987-09-08,1,location,"Providence, RI",jerrybase,https://jerrybase.com/events/19870908-01
+1987-09-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870908-01
+1987-09-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870908-01
+1987-09-08,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870908-01
+1987-09-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870908-01
+1987-09-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870908-01
+1987-09-08,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870908-01
+1987-09-08,1,venue,Providence Civic Center,deadlists,https://www.deadlists.com/index.php?show=1828&embed=1
 1987-09-08,1,venue,Providence Civic Center,deadlyarchive,shows.csv 1987-09-08
 1987-09-08,1,venue,Providence Civic Center,gdshowsdb,9b9178c9-0c77-4aed-b5cc-4d0ad45d0682
+1987-09-08,1,venue,Providence Civic Center,jerrybase,https://jerrybase.com/events/19870908-01
+1987-09-09,1,location,"Providence, RI",deadlists,https://www.deadlists.com/index.php?show=1829&embed=1
 1987-09-09,1,location,"Providence, RI",deadlyarchive,shows.csv 1987-09-09
 1987-09-09,1,location,"Providence, RI",gdshowsdb,aa9dc407-9bd5-4bc5-a15c-e0511edebd9b
+1987-09-09,1,location,"Providence, RI",jerrybase,https://jerrybase.com/events/19870909-01
+1987-09-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870909-01
+1987-09-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870909-01
+1987-09-09,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870909-01
+1987-09-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870909-01
+1987-09-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870909-01
+1987-09-09,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870909-01
+1987-09-09,1,venue,Providence Civic Center,deadlists,https://www.deadlists.com/index.php?show=1829&embed=1
 1987-09-09,1,venue,Providence Civic Center,deadlyarchive,shows.csv 1987-09-09
 1987-09-09,1,venue,Providence Civic Center,gdshowsdb,aa9dc407-9bd5-4bc5-a15c-e0511edebd9b
+1987-09-09,1,venue,Providence Civic Center,jerrybase,https://jerrybase.com/events/19870909-01
+1987-09-11,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=1830&embed=1
 1987-09-11,1,location,"Landover, MD",deadlyarchive,shows.csv 1987-09-11
 1987-09-11,1,location,"Landover, MD",gdshowsdb,3ad16630-7dab-44cf-a394-ac2e00748df5
+1987-09-11,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19870911-01
+1987-09-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870911-01
+1987-09-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870911-01
+1987-09-11,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870911-01
+1987-09-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870911-01
+1987-09-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870911-01
+1987-09-11,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870911-01
+1987-09-11,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=1830&embed=1
 1987-09-11,1,venue,Capital Centre,deadlyarchive,shows.csv 1987-09-11
 1987-09-11,1,venue,Capital Centre,gdshowsdb,3ad16630-7dab-44cf-a394-ac2e00748df5
+1987-09-11,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19870911-01
+1987-09-12,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=1831&embed=1
 1987-09-12,1,location,"Landover, MD",deadlyarchive,shows.csv 1987-09-12
 1987-09-12,1,location,"Landover, MD",gdshowsdb,c926bec1-62d5-4042-b08f-febf4f6f958a
+1987-09-12,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19870912-01
+1987-09-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870912-01
+1987-09-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870912-01
+1987-09-12,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870912-01
+1987-09-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870912-01
+1987-09-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870912-01
+1987-09-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870912-01
+1987-09-12,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=1831&embed=1
 1987-09-12,1,venue,Capital Centre,deadlyarchive,shows.csv 1987-09-12
 1987-09-12,1,venue,Capital Centre,gdshowsdb,c926bec1-62d5-4042-b08f-febf4f6f958a
+1987-09-12,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19870912-01
+1987-09-13,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=1832&embed=1
 1987-09-13,1,location,"Landover, MD",deadlyarchive,shows.csv 1987-09-13
 1987-09-13,1,location,"Landover, MD",gdshowsdb,35e99a0c-1a73-4d9b-98c6-82c400947c17
+1987-09-13,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19870913-01
+1987-09-13,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870913-01
+1987-09-13,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870913-01
+1987-09-13,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870913-01
+1987-09-13,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870913-01
+1987-09-13,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870913-01
+1987-09-13,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870913-01
+1987-09-13,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=1832&embed=1
 1987-09-13,1,venue,Capital Centre,deadlyarchive,shows.csv 1987-09-13
 1987-09-13,1,venue,Capital Centre,gdshowsdb,35e99a0c-1a73-4d9b-98c6-82c400947c17
+1987-09-13,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19870913-01
+1987-09-15,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1833&embed=1
 1987-09-15,1,location,"New York, NY",deadlyarchive,shows.csv 1987-09-15
 1987-09-15,1,location,"New York, NY",gdshowsdb,da749646-30d1-40e3-9b0f-68149ad3c2a9
+1987-09-15,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19870915-01
+1987-09-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870915-01
+1987-09-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870915-01
+1987-09-15,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870915-01
+1987-09-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870915-01
+1987-09-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870915-01
+1987-09-15,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870915-01
+1987-09-15,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870915-01
+1987-09-15,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=1833&embed=1
 1987-09-15,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1987-09-15
 1987-09-15,1,venue,Madison Square Garden,gdshowsdb,da749646-30d1-40e3-9b0f-68149ad3c2a9
+1987-09-15,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19870915-01
+1987-09-16,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1834&embed=1
 1987-09-16,1,location,"New York, NY",deadlyarchive,shows.csv 1987-09-16
 1987-09-16,1,location,"New York, NY",gdshowsdb,e4308c38-5218-41e2-ae1a-3efce0e0c115
+1987-09-16,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19870916-01
+1987-09-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870916-01
+1987-09-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870916-01
+1987-09-16,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870916-01
+1987-09-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870916-01
+1987-09-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870916-01
+1987-09-16,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870916-01
+1987-09-16,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870916-01
+1987-09-16,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=1834&embed=1
 1987-09-16,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1987-09-16
 1987-09-16,1,venue,Madison Square Garden,gdshowsdb,e4308c38-5218-41e2-ae1a-3efce0e0c115
+1987-09-16,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19870916-01
+1987-09-18,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1835&embed=1
 1987-09-18,1,location,"New York, NY",deadlyarchive,shows.csv 1987-09-18
 1987-09-18,1,location,"New York, NY",gdshowsdb,34fce718-5ed7-42ed-a7b6-8383136ee6db
+1987-09-18,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19870918-01
+1987-09-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870918-01
+1987-09-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870918-01
+1987-09-18,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870918-01
+1987-09-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870918-01
+1987-09-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870918-01
+1987-09-18,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870918-01
+1987-09-18,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870918-01
+1987-09-18,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=1835&embed=1
 1987-09-18,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1987-09-18
 1987-09-18,1,venue,Madison Square Garden,gdshowsdb,34fce718-5ed7-42ed-a7b6-8383136ee6db
+1987-09-18,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19870918-01
+1987-09-19,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1836&embed=1
 1987-09-19,1,location,"New York, NY",deadlyarchive,shows.csv 1987-09-19
 1987-09-19,1,location,"New York, NY",gdshowsdb,d83a091f-69d0-47c0-a4bf-ba337ccda7be
+1987-09-19,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,tag,benefit,jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,tag,tv-broadcast,jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-19,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=1836&embed=1
 1987-09-19,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1987-09-19
 1987-09-19,1,venue,Madison Square Garden,gdshowsdb,d83a091f-69d0-47c0-a4bf-ba337ccda7be
+1987-09-19,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19870919-01
+1987-09-20,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1837&embed=1
 1987-09-20,1,location,"New York, NY",deadlyarchive,shows.csv 1987-09-20
 1987-09-20,1,location,"New York, NY",gdshowsdb,699c2386-8ca9-4d41-9d29-69f0f297788b
+1987-09-20,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19870920-01
+1987-09-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870920-01
+1987-09-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870920-01
+1987-09-20,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870920-01
+1987-09-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870920-01
+1987-09-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870920-01
+1987-09-20,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870920-01
+1987-09-20,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870920-01
+1987-09-20,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=1837&embed=1
 1987-09-20,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1987-09-20
 1987-09-20,1,venue,Madison Square Garden,gdshowsdb,699c2386-8ca9-4d41-9d29-69f0f297788b
+1987-09-20,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19870920-01
+1987-09-22,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=1838&embed=1
 1987-09-22,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1987-09-22
 1987-09-22,1,location,"Philadelphia, PA",gdshowsdb,df704f19-581d-4b57-b084-f0a2bde0f9b2
+1987-09-22,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19870922-01
+1987-09-22,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870922-01
+1987-09-22,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870922-01
+1987-09-22,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870922-01
+1987-09-22,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870922-01
+1987-09-22,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870922-01
+1987-09-22,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870922-01
+1987-09-22,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870922-01
 1987-09-22,1,venue,Spectrum,gdshowsdb,df704f19-581d-4b57-b084-f0a2bde0f9b2
+1987-09-22,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19870922-01
+1987-09-22,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=1838&embed=1
 1987-09-22,1,venue,The Spectrum,deadlyarchive,shows.csv 1987-09-22
+1987-09-23,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=1839&embed=1
 1987-09-23,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1987-09-23
 1987-09-23,1,location,"Philadelphia, PA",gdshowsdb,d24e93a9-2bb1-450e-92e9-c0621cfcccf1
+1987-09-23,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19870923-01
+1987-09-23,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870923-01
+1987-09-23,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870923-01
+1987-09-23,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870923-01
+1987-09-23,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870923-01
+1987-09-23,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870923-01
+1987-09-23,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870923-01
+1987-09-23,1,tag,official-release,jerrybase,https://jerrybase.com/events/19870923-01
 1987-09-23,1,venue,Spectrum,gdshowsdb,d24e93a9-2bb1-450e-92e9-c0621cfcccf1
+1987-09-23,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19870923-01
+1987-09-23,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=1839&embed=1
 1987-09-23,1,venue,The Spectrum,deadlyarchive,shows.csv 1987-09-23
+1987-09-24,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=1840&embed=1
 1987-09-24,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1987-09-24
 1987-09-24,1,location,"Philadelphia, PA",gdshowsdb,ae5c6471-7a97-40d6-94a5-c80b8395f511
+1987-09-24,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19870924-01
+1987-09-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19870924-01
+1987-09-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19870924-01
+1987-09-24,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19870924-01
+1987-09-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19870924-01
+1987-09-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19870924-01
+1987-09-24,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19870924-01
 1987-09-24,1,venue,Spectrum,gdshowsdb,ae5c6471-7a97-40d6-94a5-c80b8395f511
+1987-09-24,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19870924-01
+1987-09-24,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=1840&embed=1
 1987-09-24,1,venue,The Spectrum,deadlyarchive,shows.csv 1987-09-24
+1987-10-02,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=1841&embed=1
 1987-10-02,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1987-10-02
 1987-10-02,1,location,"Mountain View, CA",gdshowsdb,de1870f0-7a47-4b97-8b78-a86f82af53d6
+1987-10-02,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19871002-01
+1987-10-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871002-01
+1987-10-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871002-01
+1987-10-02,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871002-01
+1987-10-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871002-01
+1987-10-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871002-01
+1987-10-02,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871002-01
+1987-10-02,1,tag,official-release,jerrybase,https://jerrybase.com/events/19871002-01
+1987-10-02,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1841&embed=1
 1987-10-02,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1987-10-02
 1987-10-02,1,venue,Shoreline Amphitheatre,gdshowsdb,de1870f0-7a47-4b97-8b78-a86f82af53d6
+1987-10-02,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19871002-01
+1987-10-03,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=1842&embed=1
 1987-10-03,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1987-10-03
 1987-10-03,1,location,"Mountain View, CA",gdshowsdb,8cddc5a6-e0c7-4707-b3de-ad43d5551df5
+1987-10-03,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19871003-01
+1987-10-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871003-01
+1987-10-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871003-01
+1987-10-03,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871003-01
+1987-10-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871003-01
+1987-10-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871003-01
+1987-10-03,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871003-01
+1987-10-03,1,tag,official-release,jerrybase,https://jerrybase.com/events/19871003-01
+1987-10-03,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1842&embed=1
 1987-10-03,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1987-10-03
 1987-10-03,1,venue,Shoreline Amphitheatre,gdshowsdb,8cddc5a6-e0c7-4707-b3de-ad43d5551df5
+1987-10-03,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19871003-01
+1987-10-04,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=1843&embed=1
 1987-10-04,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1987-10-04
 1987-10-04,1,location,"Mountain View, CA",gdshowsdb,06d0ae5e-803b-4811-938a-dd643a33e7f8
+1987-10-04,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19871004-01
+1987-10-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871004-01
+1987-10-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871004-01
+1987-10-04,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871004-01
+1987-10-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871004-01
+1987-10-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871004-01
+1987-10-04,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871004-01
+1987-10-04,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1843&embed=1
 1987-10-04,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1987-10-04
 1987-10-04,1,venue,Shoreline Amphitheatre,gdshowsdb,06d0ae5e-803b-4811-938a-dd643a33e7f8
+1987-10-04,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19871004-01
+1987-11-06,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1844&embed=1
 1987-11-06,1,location,"Oakland, CA",deadlyarchive,shows.csv 1987-11-06
 1987-11-06,1,location,"Oakland, CA",gdshowsdb,03a144db-a063-4466-9588-38e9b1e6437b
+1987-11-06,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19871106-01
+1987-11-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871106-01
+1987-11-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871106-01
+1987-11-06,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871106-01
+1987-11-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871106-01
+1987-11-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871106-01
+1987-11-06,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871106-01
 1987-11-06,1,venue,Henry J Kaiser Convention Center,deadlyarchive,shows.csv 1987-11-06
+1987-11-06,1,venue,Henry J. Kaiser Convention Center,deadlists,https://www.deadlists.com/index.php?show=1844&embed=1
 1987-11-06,1,venue,Henry J. Kaiser Convention Center,gdshowsdb,03a144db-a063-4466-9588-38e9b1e6437b
+1987-11-06,1,venue,Henry J. Kaiser Convention Center,jerrybase,https://jerrybase.com/events/19871106-01
+1987-11-07,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1845&embed=1
 1987-11-07,1,location,"Oakland, CA",deadlyarchive,shows.csv 1987-11-07
 1987-11-07,1,location,"Oakland, CA",gdshowsdb,e8e2b465-b577-4d9c-b4f4-0711d45dbb0b
+1987-11-07,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19871107-01
+1987-11-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871107-01
+1987-11-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871107-01
+1987-11-07,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871107-01
+1987-11-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871107-01
+1987-11-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871107-01
+1987-11-07,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871107-01
 1987-11-07,1,venue,Henry J Kaiser Convention Center,deadlyarchive,shows.csv 1987-11-07
+1987-11-07,1,venue,Henry J. Kaiser Convention Center,deadlists,https://www.deadlists.com/index.php?show=1845&embed=1
 1987-11-07,1,venue,Henry J. Kaiser Convention Center,gdshowsdb,e8e2b465-b577-4d9c-b4f4-0711d45dbb0b
+1987-11-07,1,venue,Henry J. Kaiser Convention Center,jerrybase,https://jerrybase.com/events/19871107-01
+1987-11-08,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1846&embed=1
 1987-11-08,1,location,"Oakland, CA",deadlyarchive,shows.csv 1987-11-08
 1987-11-08,1,location,"Oakland, CA",gdshowsdb,3de6dec3-9517-4e51-aa82-607f814b7341
+1987-11-08,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19871108-01
+1987-11-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871108-01
+1987-11-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871108-01
+1987-11-08,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871108-01
+1987-11-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871108-01
+1987-11-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871108-01
+1987-11-08,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871108-01
+1987-11-08,1,venue,Henry J. Kaiser Convention Center,deadlists,https://www.deadlists.com/index.php?show=1846&embed=1
 1987-11-08,1,venue,Henry J. Kaiser Convention Center,deadlyarchive,shows.csv 1987-11-08
 1987-11-08,1,venue,Henry J. Kaiser Convention Center,gdshowsdb,3de6dec3-9517-4e51-aa82-607f814b7341
+1987-11-08,1,venue,Henry J. Kaiser Convention Center,jerrybase,https://jerrybase.com/events/19871108-01
+1987-11-13,1,location,"Long Beach, CA",deadlists,https://www.deadlists.com/index.php?show=1847&embed=1
 1987-11-13,1,location,"Long Beach, CA",deadlyarchive,shows.csv 1987-11-13
 1987-11-13,1,location,"Long Beach, CA",gdshowsdb,c34cee29-6245-428e-98a2-cdc47debefb1
+1987-11-13,1,location,"Long Beach, CA",jerrybase,https://jerrybase.com/events/19871113-01
+1987-11-13,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871113-01
+1987-11-13,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871113-01
+1987-11-13,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871113-01
+1987-11-13,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871113-01
+1987-11-13,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871113-01
+1987-11-13,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871113-01
+1987-11-13,1,venue,Long Beach Arena,deadlists,https://www.deadlists.com/index.php?show=1847&embed=1
 1987-11-13,1,venue,Long Beach Arena,deadlyarchive,shows.csv 1987-11-13
 1987-11-13,1,venue,Long Beach Arena,gdshowsdb,c34cee29-6245-428e-98a2-cdc47debefb1
+1987-11-13,1,venue,Long Beach Arena,jerrybase,https://jerrybase.com/events/19871113-01
+1987-11-14,1,location,"Long Beach, CA",deadlists,https://www.deadlists.com/index.php?show=1848&embed=1
 1987-11-14,1,location,"Long Beach, CA",deadlyarchive,shows.csv 1987-11-14
 1987-11-14,1,location,"Long Beach, CA",gdshowsdb,24c0f559-b2b1-4f87-b075-467d631b80c5
+1987-11-14,1,location,"Long Beach, CA",jerrybase,https://jerrybase.com/events/19871114-01
+1987-11-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871114-01
+1987-11-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871114-01
+1987-11-14,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871114-01
+1987-11-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871114-01
+1987-11-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871114-01
+1987-11-14,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871114-01
+1987-11-14,1,venue,Long Beach Arena,deadlists,https://www.deadlists.com/index.php?show=1848&embed=1
 1987-11-14,1,venue,Long Beach Arena,deadlyarchive,shows.csv 1987-11-14
 1987-11-14,1,venue,Long Beach Arena,gdshowsdb,24c0f559-b2b1-4f87-b075-467d631b80c5
+1987-11-14,1,venue,Long Beach Arena,jerrybase,https://jerrybase.com/events/19871114-01
+1987-11-15,1,location,"Long Beach, CA",deadlists,https://www.deadlists.com/index.php?show=1849&embed=1
 1987-11-15,1,location,"Long Beach, CA",deadlyarchive,shows.csv 1987-11-15
 1987-11-15,1,location,"Long Beach, CA",gdshowsdb,d97179a7-2d50-46c6-96d7-e0de670597a7
+1987-11-15,1,location,"Long Beach, CA",jerrybase,https://jerrybase.com/events/19871115-01
+1987-11-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871115-01
+1987-11-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871115-01
+1987-11-15,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871115-01
+1987-11-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871115-01
+1987-11-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871115-01
+1987-11-15,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871115-01
+1987-11-15,1,venue,Long Beach Arena,deadlists,https://www.deadlists.com/index.php?show=1849&embed=1
 1987-11-15,1,venue,Long Beach Arena,deadlyarchive,shows.csv 1987-11-15
 1987-11-15,1,venue,Long Beach Arena,gdshowsdb,d97179a7-2d50-46c6-96d7-e0de670597a7
+1987-11-15,1,venue,Long Beach Arena,jerrybase,https://jerrybase.com/events/19871115-01
+1987-12-27,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1850&embed=1
 1987-12-27,1,location,"Oakland, CA",deadlyarchive,shows.csv 1987-12-27
 1987-12-27,1,location,"Oakland, CA",gdshowsdb,553bf876-48ed-4b68-83a0-75e2dc8e4809
+1987-12-27,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19871227-01
+1987-12-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871227-01
+1987-12-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871227-01
+1987-12-27,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871227-01
+1987-12-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871227-01
+1987-12-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871227-01
+1987-12-27,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871227-01
 1987-12-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1987-12-27
+1987-12-27,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=1850&embed=1
 1987-12-27,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,553bf876-48ed-4b68-83a0-75e2dc8e4809
+1987-12-27,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19871227-01
+1987-12-28,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1851&embed=1
 1987-12-28,1,location,"Oakland, CA",deadlyarchive,shows.csv 1987-12-28
 1987-12-28,1,location,"Oakland, CA",gdshowsdb,ef9d0abd-5fc9-4cb6-b7ff-6fd1569a313e
+1987-12-28,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19871228-01
+1987-12-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871228-01
+1987-12-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871228-01
+1987-12-28,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871228-01
+1987-12-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871228-01
+1987-12-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871228-01
+1987-12-28,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871228-01
 1987-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1987-12-28
+1987-12-28,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=1851&embed=1
 1987-12-28,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,ef9d0abd-5fc9-4cb6-b7ff-6fd1569a313e
+1987-12-28,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19871228-01
+1987-12-30,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1852&embed=1
 1987-12-30,1,location,"Oakland, CA",deadlyarchive,shows.csv 1987-12-30
 1987-12-30,1,location,"Oakland, CA",gdshowsdb,207eff66-798c-43b3-93ff-cd487de2fab9
+1987-12-30,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19871230-01
+1987-12-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871230-01
+1987-12-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871230-01
+1987-12-30,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871230-01
+1987-12-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871230-01
+1987-12-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871230-01
+1987-12-30,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871230-01
 1987-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1987-12-30
+1987-12-30,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=1852&embed=1
 1987-12-30,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,207eff66-798c-43b3-93ff-cd487de2fab9
+1987-12-30,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19871230-01
+1987-12-31,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1853&embed=1
 1987-12-31,1,location,"Oakland, CA",deadlyarchive,shows.csv 1987-12-31
 1987-12-31,1,location,"Oakland, CA",gdshowsdb,40868b61-4816-4e95-af04-89bfd6a83c67
+1987-12-31,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19871231-01
+1987-12-31,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19871231-01
+1987-12-31,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19871231-01
+1987-12-31,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19871231-01
+1987-12-31,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19871231-01
+1987-12-31,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19871231-01
+1987-12-31,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19871231-01
+1987-12-31,1,tag,official-release,jerrybase,https://jerrybase.com/events/19871231-01
+1987-12-31,1,tag,tv-broadcast,jerrybase,https://jerrybase.com/events/19871231-01
 1987-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1987-12-31
+1987-12-31,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=1853&embed=1
 1987-12-31,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,40868b61-4816-4e95-af04-89bfd6a83c67
+1987-12-31,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19871231-01
 1988-02-13,1,location,"Oakland, CA",deadlyarchive,shows.csv 1988-02-13
 1988-02-13,1,location,"Oakland, CA",gdshowsdb,fe8433df-fb2f-45a9-9d49-d2267cd7fbf1
 1988-02-13,1,venue,Henry J. Kaiser Convention Center,deadlyarchive,shows.csv 1988-02-13
