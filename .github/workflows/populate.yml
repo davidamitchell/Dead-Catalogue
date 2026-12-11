@@ -10,6 +10,9 @@ on:
       months:
         description: "Space-separated month numbers, or all"
         default: "5"
+      budget_minutes:
+        description: "Minutes before the run stops starting batches and continues in a new run"
+        default: "10"
       resume_run:
         description: "Id of an earlier run to continue (its finished batches are skipped)"
         default: ""
@@ -36,7 +39,7 @@ concurrency:
 jobs:
   populate:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,8 +56,8 @@ jobs:
           PYTHONPATH: .
           RUN_ID: populate-${{ inputs.resume_run || github.run_id }}
           RESUME: ${{ inputs.resume_run }}
-          # stop starting batches well before timeout-minutes so the run ends cleanly
-          BUDGET_MINUTES: "290"
+          # short legs give frequent feedback; a leg ends at most one batch after this
+          BUDGET_MINUTES: ${{ inputs.budget_minutes || '10' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -66,6 +69,6 @@ jobs:
           retention-days: 90
       - name: Continue in a new run when time ran out
         if: hashFiles('build/populate/continue') != ''
-        run: gh workflow run populate.yml --ref "${{ github.ref_name }}" -f year="${{ inputs.year }}" -f months="${{ inputs.months }}" -f resume_run="${{ github.run_id }}"
+        run: gh workflow run populate.yml --ref "${{ github.ref_name }}" -f year="${{ inputs.year }}" -f months="${{ inputs.months }}" -f budget_minutes="${{ inputs.budget_minutes }}" -f resume_run="${{ github.run_id }}"
         env:
           GH_TOKEN: ${{ github.token }}
