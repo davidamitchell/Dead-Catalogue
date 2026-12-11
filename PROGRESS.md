@@ -304,3 +304,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-11 — Backlog grooming for the site and Last.fm (discovery only)
 
 - Added discovery notes to W-0053 to W-0056. Last.fm terms (from a web search; last.fm itself is not reachable from the build environment): non-commercial only, a 100 MB Reasonable Usage Cap on storage and publication, rate limits at its discretion. Whether it can be committed to this public repository is an owner decision.
+
+## 2026-12-11 — Last.fm correction
+
+- W-0056: the wanted data is the owner's own listening, and rate limits are read from server signals, not looked up as a number.
