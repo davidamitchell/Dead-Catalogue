@@ -184,7 +184,7 @@ def test_a_factory_that_cannot_be_imported_is_a_configuration_error(tmp_path):
 
 def test_the_committed_sources_file_builds_every_connector():
     made = make_connectors(load_sources())
-    assert {c.source_id for c in made} >= {"jerrybase", "archive_org", "deadlists"}
+    assert {c.source_id for c in made} >= {"jerrybase", "deadlists"}
 
 
 def test_core_modules_do_not_import_a_source_module():

@@ -326,3 +326,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - jerrybase returned 403 for every request in a leg, which failed each remaining month and stopped the chain. Added `enabled`, `years`, `on_error` and `recheck_weeks` per source in `config/sources.yaml` (`src/registry.py`, `src/recheck.py`), with tests. jerrybase is set to skip on error.
 - The publish step now runs only for `workflow_dispatch` runs; pull-request test runs have no branch to commit to.
 - Field-by-source choices already live in `config/precedence.yaml` (venue, location, city, show label, setlist); no field has a duration entry yet.
+
+## 2026-12-12 — Recordings out of scope
+
+- `archive_org` disabled in `config/sources.yaml`: the catalogue is of shows. W-0057 holds the discovery items for fewer remote requests. The populate chain was restarted from run 48783021562.

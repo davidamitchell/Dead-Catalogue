@@ -1434,3 +1434,29 @@ Discovery 2026-12-11 (web search of the API Terms of Service; the build environm
 - Open: the full terms text, whether the cap counts only stored data, and which fields exist (artist and track listener and play counts, top tags, similar artists are the expected ones). A spike needs an API key from the owner as an environment secret.
 - Fit: Last.fm names are typed by users and are not Grateful Dead show data, so it would be lower trust and would need its own precedence and matching rules (W-0043), not a show-level connector.
 - Spike result 2026-12-11 (run of `lastfm-spike`, success): the repository secrets work. Recent tracks, top artists, artist info and track info all returned HTTP 200 with JSON. Recent tracks and top artists are paged (`page`, `perPage`, `total`, `totalPages` under `@attr`); recent tracks carry track, artist, album, date and mbid. The artist-tracks method returned a JSON error body for the Grateful Dead query, so it is not usable as called. No rate-limit or `Retry-After` headers were seen on any response, so pacing relies on the 1.5 second host floor (ADR-0010) and on reacting to status codes. Next: decide the licence question, then design a normalised store for the owner's scrobbles.
+
+---
+
+## W-0057
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A populate run makes the fewest remote requests that still give a complete, current show catalogue, and the investigation below says which of the options is worth building.
+
+### Context
+
+The catalogue is of shows: setlists and the facts about each show. Recordings are out of scope (owner, 2026-12-11), so `archive_org` is disabled in `config/sources.yaml`. A 403 from jerrybase failed a whole chain, and each leg started with an empty page cache.
+
+### Notes
+
+Discovery only; each needs investigation before any build:
+
+- Persist the fetch cache between legs (`actions/cache` or the artifact). Check the size and what the sources allow us to keep.
+- Decide per source, not per month, whether remote fetching is needed at all, for example from a local seed that covers a year range. Measure what jerrybase adds over gdshowsdb and deadlyarchive in setlists and show facts.
+- Read each source's year index once per run and compare it with what is held, so event pages are fetched only for new or changed shows.
+- Check whether recording-derived data still matters to any show field. If not, remove the recording connectors and their matching code.
+- Add a duration field to `config/precedence.yaml` if song durations are wanted (deadlists is the known source).
