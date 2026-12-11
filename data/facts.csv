@@ -26602,90 +26602,562 @@ show_date,show_number,field,value,source_id,source_ref
 1982-07-31,1,venue,Manor Downs,deadlyarchive,shows.csv 1982-07-31
 1982-07-31,1,venue,Manor Downs,gdshowsdb,355e032c-1096-4ad7-aafc-990e4e583966
 1982-07-31,1,venue,Manor Downs,jerrybase,https://jerrybase.com/events/19820731-01
+1982-08-01,1,location,"Oklahoma City, OK",deadlists,https://www.deadlists.com/index.php?show=1509&embed=1
 1982-08-01,1,location,"Oklahoma City, OK",deadlyarchive,shows.csv 1982-08-01
 1982-08-01,1,location,"Oklahoma City, OK",gdshowsdb,0230814e-0598-49d6-88ae-1bcd49373c01
+1982-08-01,1,location,"Oklahoma City, OK",jerrybase,https://jerrybase.com/events/19820801-01
+1982-08-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820801-01
+1982-08-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820801-01
+1982-08-01,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820801-01
+1982-08-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820801-01
+1982-08-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820801-01
+1982-08-01,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820801-01
+1982-08-01,1,recording_attachment,gd1982-08-01.124193.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.124193.mtx.dusborne.flac16
+1982-08-01,1,recording_attachment,gd1982-08-01.124646.akg-ce1.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.124646.akg-ce1.flac24
+1982-08-01,1,recording_attachment,gd1982-08-01.124647.akg-ce1.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.124647.akg-ce1.flac16
+1982-08-01,1,recording_attachment,gd1982-08-01.138679.nak300.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.138679.nak300.holbrook.flac1644
+1982-08-01,1,recording_attachment,gd1982-08-01.138680.nak300.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.138680.nak300.holbrook.flac2448
+1982-08-01,1,recording_attachment,gd1982-08-01.141594.sbd.healy.streeter.dalton.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.141594.sbd.healy.streeter.dalton.miller.clugston.flac1644
+1982-08-01,1,recording_attachment,gd1982-08-01.152430.beyer160.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.152430.beyer160.flac1644
+1982-08-01,1,recording_attachment,gd1982-08-01.155757.ohr-sony-ecm23f-tcd5m.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.155757.ohr-sony-ecm23f-tcd5m.flac1644
+1982-08-01,1,recording_attachment,gd1982-08-01.158149.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.158149.senn421.vita.miller.clugston.flac1648
+1982-08-01,1,recording_attachment,gd1982-08-01.158150.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.158150.senn421.vita.miller.clugston.flac2496
+1982-08-01,1,recording_attachment,gd1982-08-01.nak700.seligman.ford.82883.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-01.nak700.seligman.ford.82883.sbeok.flac16
+1982-08-01,1,recording_attachment,gd82-08-01.sbd.willy.10226.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-01.sbd.willy.10226.sbeok.shnf
 1982-08-01,1,venue,Zoo Amphitheater,deadlyarchive,shows.csv 1982-08-01
+1982-08-01,1,venue,Zoo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1509&embed=1
 1982-08-01,1,venue,Zoo Amphitheatre,gdshowsdb,0230814e-0598-49d6-88ae-1bcd49373c01
+1982-08-01,1,venue,Zoo Amphitheatre,jerrybase,https://jerrybase.com/events/19820801-01
+1982-08-03,1,location,"Kansas City, MO",deadlists,https://www.deadlists.com/index.php?show=1510&embed=1
 1982-08-03,1,location,"Kansas City, MO",deadlyarchive,shows.csv 1982-08-03
 1982-08-03,1,location,"Kansas City, MO",gdshowsdb,7f431c57-92f2-43ee-be14-6920398593e1
+1982-08-03,1,location,"Kansas City, MO",jerrybase,https://jerrybase.com/events/19820803-01
+1982-08-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820803-01
+1982-08-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820803-01
+1982-08-03,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820803-01
+1982-08-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820803-01
+1982-08-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820803-01
+1982-08-03,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820803-01
+1982-08-03,1,recording_attachment,gd1982-08-03.121407.set2-akg.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.121407.set2-akg.flac16
+1982-08-03,1,recording_attachment,gd1982-08-03.136587.sen441.schley.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.136587.sen441.schley.flac1644
+1982-08-03,1,recording_attachment,gd1982-08-03.138618.nak300.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.138618.nak300.holbrook.flac1644
+1982-08-03,1,recording_attachment,gd1982-08-03.138619.nak300.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.138619.nak300.holbrook.flac2448
+1982-08-03,1,recording_attachment,gd1982-08-03.140037.beyer-m160.streeter.miller.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.140037.beyer-m160.streeter.miller.sirmick.flac24
+1982-08-03,1,recording_attachment,gd1982-08-03.145217.fob.beyer.m160.streeter.miller.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.145217.fob.beyer.m160.streeter.miller.sirmick.flac1644
+1982-08-03,1,recording_attachment,gd1982-08-03.158506.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.158506.senn421.vita.miller.clugston.flac1648
+1982-08-03,1,recording_attachment,gd1982-08-03.158507.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.158507.senn421.vita.miller.clugston.flac2496
+1982-08-03,1,recording_attachment,gd1982-08-03.167999.senn421.michael.mckenzie.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.167999.senn421.michael.mckenzie.miller.clugston.flac1644
+1982-08-03,1,recording_attachment,gd1982-08-03.176351.aud.bernstein.ackerman.noel.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.176351.aud.bernstein.ackerman.noel.flac2496
+1982-08-03,1,recording_attachment,gd1982-08-03.aud.uherarchives.partial.121973.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.aud.uherarchives.partial.121973.flac24
+1982-08-03,1,recording_attachment,gd1982-08-03.sbd.miller.77196.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.sbd.miller.77196.sbeok.flac16
+1982-08-03,1,recording_attachment,gd1982-08-03.sbd.unknown.tetzeli.fix-19228.33614.reflac.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-03.sbd.unknown.tetzeli.fix-19228.33614.reflac.flac16
+1982-08-03,1,recording_attachment,gd82-08-03.matrix.chappell.30705.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-03.matrix.chappell.30705.sbeok.flacf
+1982-08-03,1,recording_attachment,gd82-08-03.sbd.unk.19228.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-03.sbd.unk.19228.sbeok.shnf
+1982-08-03,1,recording_attachment,gd82-08-03.senn-hogan.fink.5984.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-03.senn-hogan.fink.5984.sbeok.shnf
 1982-08-03,1,venue,Starlight Theater,deadlyarchive,shows.csv 1982-08-03
+1982-08-03,1,venue,Starlight Theatre,deadlists,https://www.deadlists.com/index.php?show=1510&embed=1
 1982-08-03,1,venue,Starlight Theatre,gdshowsdb,7f431c57-92f2-43ee-be14-6920398593e1
+1982-08-03,1,venue,Starlight Theatre,jerrybase,https://jerrybase.com/events/19820803-01
+1982-08-04,1,location,"St. Louis, MO",deadlists,https://www.deadlists.com/index.php?show=1511&embed=1
 1982-08-04,1,location,"St. Louis, MO",deadlyarchive,shows.csv 1982-08-04
 1982-08-04,1,location,"St. Louis, MO",gdshowsdb,841d4c9b-e5b9-4a6c-80ab-7fa07d5073c9
+1982-08-04,1,location,"St. Louis, MO",jerrybase,https://jerrybase.com/events/19820804-01
+1982-08-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820804-01
+1982-08-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820804-01
+1982-08-04,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820804-01
+1982-08-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820804-01
+1982-08-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820804-01
+1982-08-04,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820804-01
+1982-08-04,1,recording_attachment,gd1982-08-04.136573.aud.bernstein.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-04.136573.aud.bernstein.flac1644
+1982-08-04,1,recording_attachment,gd1982-08-04.138620.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-04.138620.beyerm201.holbrook.flac1644
+1982-08-04,1,recording_attachment,gd1982-08-04.138621.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-04.138621.beyerm201.holbrook.flac2448
+1982-08-04,1,recording_attachment,gd1982-08-04.141652.sbd.pcm.streeter.dalton.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-04.141652.sbd.pcm.streeter.dalton.miller.clugston.flac1644
+1982-08-04,1,recording_attachment,gd1982-08-04.153018.beyer.tompkins.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-04.153018.beyer.tompkins.flac2448
+1982-08-04,1,recording_attachment,gd1982-08-04.sbd.morst.93839.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-04.sbd.morst.93839.flac16
+1982-08-04,1,recording_attachment,gd82-08-04.sbd.willy.7388.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-04.sbd.willy.7388.sbeok.shnf
+1982-08-04,1,venue,Kiel Auditorium,deadlists,https://www.deadlists.com/index.php?show=1511&embed=1
 1982-08-04,1,venue,Kiel Auditorium,deadlyarchive,shows.csv 1982-08-04
 1982-08-04,1,venue,Kiel Auditorium,gdshowsdb,841d4c9b-e5b9-4a6c-80ab-7fa07d5073c9
+1982-08-04,1,venue,Kiel Auditorium,jerrybase,https://jerrybase.com/events/19820804-01
+1982-08-06,1,location,"St. Paul, MN",deadlists,https://www.deadlists.com/index.php?show=1512&embed=1
 1982-08-06,1,location,"St. Paul, MN",deadlyarchive,shows.csv 1982-08-06
 1982-08-06,1,location,"St. Paul, MN",gdshowsdb,a2d32802-8432-4779-84d0-d53a325b74b8
+1982-08-06,1,location,"St. Paul, MN",jerrybase,https://jerrybase.com/events/19820806-01
+1982-08-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820806-01
+1982-08-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820806-01
+1982-08-06,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820806-01
+1982-08-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820806-01
+1982-08-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820806-01
+1982-08-06,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820806-01
+1982-08-06,1,recording_attachment,gd1982-08-06.144702.beyer.tompkins.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-06.144702.beyer.tompkins.flac2448
+1982-08-06,1,recording_attachment,gd1982-08-06.176350.aud.bernstein.ackerman.noel.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-06.176350.aud.bernstein.ackerman.noel.flac2496
+1982-08-06,1,recording_attachment,gd1982-08-06.mtx.seamons.101618.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-06.mtx.seamons.101618.sbeok.flac16
+1982-08-06,1,recording_attachment,gd1982-08-06.mtx.seamons.ht58.125889.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-06.mtx.seamons.ht58.125889.flac16
+1982-08-06,1,recording_attachment,gd1982-08-06.sbd.miller.118462.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-06.sbd.miller.118462.flac16
+1982-08-06,1,recording_attachment,gd82-08-06.sbd-patched.hinko.16043.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-06.sbd-patched.hinko.16043.sbeok.shnf
+1982-08-06,1,recording_attachment,gd82-08-06.sbd.fink.15028.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-06.sbd.fink.15028.sbeok.shnf
+1982-08-06,1,recording_attachment,gd82-08-06.sonyecm.norman.7288.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-06.sonyecm.norman.7288.sbeok.shnf
 1982-08-06,1,venue,St. Paul Civic Center,deadlyarchive,shows.csv 1982-08-06
+1982-08-06,1,venue,St. Paul Civic Center Arena,deadlists,https://www.deadlists.com/index.php?show=1512&embed=1
 1982-08-06,1,venue,St. Paul Civic Center Arena,gdshowsdb,a2d32802-8432-4779-84d0-d53a325b74b8
+1982-08-06,1,venue,St. Paul Civic Center Arena,jerrybase,https://jerrybase.com/events/19820806-01
+1982-08-07,1,location,"East Troy, WI",deadlists,https://www.deadlists.com/index.php?show=1513&embed=1
 1982-08-07,1,location,"East Troy, WI",deadlyarchive,shows.csv 1982-08-07
 1982-08-07,1,location,"East Troy, WI",gdshowsdb,776db3c5-8a08-4606-8ea1-1a505086b4f5
+1982-08-07,1,location,"East Troy, WI",jerrybase,https://jerrybase.com/events/19820807-01
+1982-08-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820807-01
+1982-08-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820807-01
+1982-08-07,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820807-01
+1982-08-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820807-01
+1982-08-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820807-01
+1982-08-07,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820807-01
+1982-08-07,1,recording_attachment,gd1982-08-07.137625.sbd.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-07.137625.sbd.miller.flac16
+1982-08-07,1,recording_attachment,gd1982-08-07.138622.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-07.138622.beyerm201.holbrook.flac1644
+1982-08-07,1,recording_attachment,gd1982-08-07.138623.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-07.138623.beyerm201.holbrook.flac2448
+1982-08-07,1,recording_attachment,gd1982-08-07.141795.sbd.pcm.streeter.dalton.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-07.141795.sbd.pcm.streeter.dalton.miller.clugston.flac1644
+1982-08-07,1,recording_attachment,gd1982-08-07.156561.s1.beyer.tompkins.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-07.156561.s1.beyer.tompkins.flac2448
+1982-08-07,1,recording_attachment,gd1982-08-07.165372.mtx.seamons.ht162.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-07.165372.mtx.seamons.ht162.flac16
+1982-08-07,1,recording_attachment,gd1982-08-07.aud.ohr.92183.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-07.aud.ohr.92183.flac16
+1982-08-07,1,recording_attachment,gd1982-08-07.fob.unknown.suraci.83513.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-07.fob.unknown.suraci.83513.sbeok.flac16
+1982-08-07,1,recording_attachment,gd82-08-07.sbd-streeter-wise.unknown.7689.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-07.sbd-streeter-wise.unknown.7689.sbeok.shnf
+1982-08-07,1,recording_attachment,gd82-08-07.sbd.popi.6148.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-07.sbd.popi.6148.sbeok.shnf
+1982-08-07,1,recording_attachment,gd82-08-07.sbd.serafin.7720.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-07.sbd.serafin.7720.sbeok.shnf
+1982-08-07,1,tag,official-release,jerrybase,https://jerrybase.com/events/19820807-01
+1982-08-07,1,venue,Alpine Valley Music Theatre,deadlists,https://www.deadlists.com/index.php?show=1513&embed=1
 1982-08-07,1,venue,Alpine Valley Music Theatre,deadlyarchive,shows.csv 1982-08-07
 1982-08-07,1,venue,Alpine Valley Music Theatre,gdshowsdb,776db3c5-8a08-4606-8ea1-1a505086b4f5
+1982-08-07,1,venue,Alpine Valley Music Theatre,jerrybase,https://jerrybase.com/events/19820807-01
+1982-08-08,1,location,"East Troy, WI",deadlists,https://www.deadlists.com/index.php?show=1514&embed=1
 1982-08-08,1,location,"East Troy, WI",deadlyarchive,shows.csv 1982-08-08
 1982-08-08,1,location,"East Troy, WI",gdshowsdb,fcefedff-1191-4fd1-ad23-02531988432a
+1982-08-08,1,location,"East Troy, WI",jerrybase,https://jerrybase.com/events/19820808-01
+1982-08-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820808-01
+1982-08-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820808-01
+1982-08-08,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820808-01
+1982-08-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820808-01
+1982-08-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820808-01
+1982-08-08,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820808-01
+1982-08-08,1,recording_attachment,gd1982-08-08.138624.nak300.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-08.138624.nak300.holbrook.flac1644
+1982-08-08,1,recording_attachment,gd1982-08-08.138625.nak300.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-08.138625.nak300.holbrook.flac2448
+1982-08-08,1,recording_attachment,gd1982-08-08.140124.beyer-m160.streeter.miller.sirmick.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-08.140124.beyer-m160.streeter.miller.sirmick.flac2496
+1982-08-08,1,recording_attachment,gd1982-08-08.140500.beyer-m160.streeter.miller.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-08.140500.beyer-m160.streeter.miller.sirmick.flac1644
+1982-08-08,1,recording_attachment,gd1982-08-08.141498.sbd.pcm.healy.streeter.lubar.dalton.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-08.141498.sbd.pcm.healy.streeter.lubar.dalton.miller.clugston.flac1644
+1982-08-08,1,recording_attachment,gd1982-08-08.144730.sbd.healy.streeter.smith.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-08.144730.sbd.healy.streeter.smith.miller.clugston.flac1648
+1982-08-08,1,recording_attachment,gd1982-08-08.144731.sbd.healy.streeter.smith.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-08.144731.sbd.healy.streeter.smith.miller.clugston.flac2496
+1982-08-08,1,recording_attachment,gd1982-08-08.167917.senn421.michael.mckenzie.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-08.167917.senn421.michael.mckenzie.miller.clugston.flac1644
+1982-08-08,1,recording_attachment,gd1982-08-08.unk.barrick.333.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-08.unk.barrick.333.sbefail.shnf
+1982-08-08,1,recording_attachment,gd82-08-08.sbd-wise.unknown.7690.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-08.sbd-wise.unknown.7690.sbeok.shnf
+1982-08-08,1,recording_attachment,gd82-08-08.sbd.skankweed.15580.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-08.sbd.skankweed.15580.sbeok.shnf
+1982-08-08,1,venue,Alpine Valley Music Theatre,deadlists,https://www.deadlists.com/index.php?show=1514&embed=1
 1982-08-08,1,venue,Alpine Valley Music Theatre,deadlyarchive,shows.csv 1982-08-08
 1982-08-08,1,venue,Alpine Valley Music Theatre,gdshowsdb,fcefedff-1191-4fd1-ad23-02531988432a
+1982-08-08,1,venue,Alpine Valley Music Theatre,jerrybase,https://jerrybase.com/events/19820808-01
+1982-08-10,1,location,"Iowa City, IA",deadlists,https://www.deadlists.com/index.php?show=1515&embed=1
 1982-08-10,1,location,"Iowa City, IA",deadlyarchive,shows.csv 1982-08-10
 1982-08-10,1,location,"Iowa City, IA",gdshowsdb,952a45be-01ca-45b8-9de7-5da15cf85bb2
+1982-08-10,1,location,"Iowa City, IA",jerrybase,https://jerrybase.com/events/19820810-01
+1982-08-10,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820810-01
+1982-08-10,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820810-01
+1982-08-10,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820810-01
+1982-08-10,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820810-01
+1982-08-10,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820810-01
+1982-08-10,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820810-01
+1982-08-10,1,recording_attachment,gd1982-08-10.137540.akg-ce1.mance.wise.sirmick.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.137540.akg-ce1.mance.wise.sirmick.sbeok.flac16
+1982-08-10,1,recording_attachment,gd1982-08-10.139779.FOB-BeyerM160.streeter.miller.sirmick.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.139779.FOB-BeyerM160.streeter.miller.sirmick.flac2496
+1982-08-10,1,recording_attachment,gd1982-08-10.140988.sbd.streeter.smith.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.140988.sbd.streeter.smith.miller.clugston.flac1644
+1982-08-10,1,recording_attachment,gd1982-08-10.140989.sbd.streeter.smith.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.140989.sbd.streeter.smith.miller.clugston.flac2496
+1982-08-10,1,recording_attachment,gd1982-08-10.145223.fob.beyer.m160.streeter.miller.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.145223.fob.beyer.m160.streeter.miller.sirmick.flac1644
+1982-08-10,1,recording_attachment,gd1982-08-10.152133.mouth.akg-ce1.mac.uherarchive.rogers.wise.flac2444: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.152133.mouth.akg-ce1.mac.uherarchive.rogers.wise.flac2444
+1982-08-10,1,recording_attachment,gd1982-08-10.155680.ohr-sony-ecm23f-tcd5m.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.155680.ohr-sony-ecm23f-tcd5m.flac16
+1982-08-10,1,recording_attachment,gd1982-08-10.akg-ce1.mance.cbass.82875.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.akg-ce1.mance.cbass.82875.sbeok.flac16
+1982-08-10,1,recording_attachment,gd1982-08-10.mtx.seamons.102902.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.mtx.seamons.102902.flac16
+1982-08-10,1,recording_attachment,gd1982-08-10.mtx.seamons.86585.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.mtx.seamons.86585.sbeok.shnf
+1982-08-10,1,recording_attachment,gd1982-08-10.mtx.seamons.fix.92073.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.mtx.seamons.fix.92073.sbeok.flac16
+1982-08-10,1,recording_attachment,gd1982-08-10.sbd.kempa.334.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.sbd.kempa.334.shnf
+1982-08-10,1,recording_attachment,gd1982-08-10.sbd.miller.102577.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-10.sbd.miller.102577.flac16
+1982-08-10,1,recording_attachment,gd82-08-10.sbd.miller.12453.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-10.sbd.miller.12453.sbeok.shnf
+1982-08-10,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19820810-01
 1982-08-10,1,venue,"Fieldhouse, University of Iowa",gdshowsdb,952a45be-01ca-45b8-9de7-5da15cf85bb2
+1982-08-10,1,venue,"Fieldhouse, University of Iowa",jerrybase,https://jerrybase.com/events/19820810-01
+1982-08-10,1,venue,Iowa Fieldhouse - University of Iowa,deadlists,https://www.deadlists.com/index.php?show=1515&embed=1
 1982-08-10,1,venue,University Of Iowa Fieldhouse,deadlyarchive,shows.csv 1982-08-10
+1982-08-28,1,location,"Veneta, OR",deadlists,https://www.deadlists.com/index.php?show=1516&embed=1
 1982-08-28,1,location,"Veneta, OR",deadlyarchive,shows.csv 1982-08-28
 1982-08-28,1,location,"Veneta, OR",gdshowsdb,8992f53c-0a5f-4df9-a942-48ece25118c7
+1982-08-28,1,location,"Veneta, OR",jerrybase,https://jerrybase.com/events/19820828-01
+1982-08-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820828-01
+1982-08-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820828-01
+1982-08-28,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820828-01
+1982-08-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820828-01
+1982-08-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820828-01
+1982-08-28,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820828-01
+1982-08-28,1,recording_attachment,gd1982-08-28.141624.fob.senn.421.dalton.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.141624.fob.senn.421.dalton.miller.clugston.flac1644
+1982-08-28,1,recording_attachment,gd1982-08-28.158651.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.158651.senn421.vita.miller.clugston.flac1648
+1982-08-28,1,recording_attachment,gd1982-08-28.158652.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.158652.senn421.vita.miller.clugston.flac2496
+1982-08-28,1,recording_attachment,gd1982-08-28.167571.shure.sm57.kelley.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.167571.shure.sm57.kelley.miller.clugston.flac1648
+1982-08-28,1,recording_attachment,gd1982-08-28.167572.shure.sm57.kelley.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.167572.shure.sm57.kelley.miller.clugston.flac2496
+1982-08-28,1,recording_attachment,gd1982-08-28.nak700.wagner.miller.112955.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.nak700.wagner.miller.112955.flac16
+1982-08-28,1,recording_attachment,gd1982-08-28.sbd.lai.tetzeli.fix-2333.34933.reflac.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.sbd.lai.tetzeli.fix-2333.34933.reflac.flac16
+1982-08-28,1,recording_attachment,gd1982-08-28.sbd.walker-scotton.miller.106166.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.sbd.walker-scotton.miller.106166.flac16
+1982-08-28,1,recording_attachment,gd1982-08-28.sbd.walker-scotton.miller.106749.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.sbd.walker-scotton.miller.106749.flac16
+1982-08-28,1,recording_attachment,gd1982-08-28.sbd.walker.scotton.miller.112828.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.sbd.walker.scotton.miller.112828.flac16
+1982-08-28,1,recording_attachment,gd1982-08-28.set2.fob.nak300.fleishner.feinberg.79350.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-28.set2.fob.nak300.fleishner.feinberg.79350.sbeok.flac16
+1982-08-28,1,recording_attachment,gd82-08-28.sbd.lai.2333.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-28.sbd.lai.2333.sbefail.shnf
 1982-08-28,1,venue,Oregon Country Fair,deadlyarchive,shows.csv 1982-08-28
+1982-08-28,1,venue,Oregon Country Fairgrounds,deadlists,https://www.deadlists.com/index.php?show=1516&embed=1
 1982-08-28,1,venue,Oregon Country Fairgrounds,gdshowsdb,8992f53c-0a5f-4df9-a942-48ece25118c7
+1982-08-28,1,venue,Oregon Country Fairgrounds,jerrybase,https://jerrybase.com/events/19820828-01
+1982-08-29,1,location,"Seattle, WA",deadlists,https://www.deadlists.com/index.php?show=1517&embed=1
 1982-08-29,1,location,"Seattle, WA",deadlyarchive,shows.csv 1982-08-29
 1982-08-29,1,location,"Seattle, WA",gdshowsdb,bde06624-57bf-4e79-af7f-388a8f4e4858
+1982-08-29,1,location,"Seattle, WA",jerrybase,https://jerrybase.com/events/19820829-01
+1982-08-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820829-01
+1982-08-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820829-01
+1982-08-29,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820829-01
+1982-08-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820829-01
+1982-08-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820829-01
+1982-08-29,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820829-01
+1982-08-29,1,recording_attachment,gd1982-08-29.140735.set1.pset2.sbd.lamarre.berger.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-29.140735.set1.pset2.sbd.lamarre.berger.flac2496
+1982-08-29,1,recording_attachment,gd1982-08-29.140984.sbd.set1.lamarre.berger.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-29.140984.sbd.set1.lamarre.berger.flac1644
+1982-08-29,1,recording_attachment,gd1982-08-29.142688.sbd.healy.streeter.dalton.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-29.142688.sbd.healy.streeter.dalton.miller.clugston.flac1644
+1982-08-29,1,recording_attachment,gd1982-08-29.148747.fob.nak700.severson.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-29.148747.fob.nak700.severson.miller.clugston.flac1648
+1982-08-29,1,recording_attachment,gd1982-08-29.148748.fob.nak700.severson.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-29.148748.fob.nak700.severson.miller.clugston.flac2496
+1982-08-29,1,recording_attachment,gd1982-08-29.156588.mtx.tobin.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-29.156588.mtx.tobin.flac16
+1982-08-29,1,recording_attachment,gd1982-08-29.156589.dts.tobin.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-29.156589.dts.tobin.flac16
+1982-08-29,1,recording_attachment,gd1982-08-29.156590.5-1.tobin.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-08-29.156590.5-1.tobin.flac1648
+1982-08-29,1,recording_attachment,gd82-08-29.fob-nak300.miller.17957.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-08-29.fob-nak300.miller.17957.sbeok.shnf
+1982-08-29,1,venue,Seattle Center Coliseum,deadlists,https://www.deadlists.com/index.php?show=1517&embed=1
 1982-08-29,1,venue,Seattle Center Coliseum,deadlyarchive,shows.csv 1982-08-29
 1982-08-29,1,venue,Seattle Center Memorial Coliseum,gdshowsdb,bde06624-57bf-4e79-af7f-388a8f4e4858
+1982-08-29,1,venue,Seattle Center Memorial Coliseum,jerrybase,https://jerrybase.com/events/19820829-01
+1982-09-05,1,location,"Devore, CA",deadlists,https://www.deadlists.com/index.php?show=1518&embed=1
 1982-09-05,1,location,"Devore, CA",deadlyarchive,shows.csv 1982-09-05
 1982-09-05,1,location,"Devore, CA",gdshowsdb,98808092-ae54-49fd-b4ed-8c69f6882417
+1982-09-05,1,location,"Devore, CA",jerrybase,https://jerrybase.com/events/19820905-01
+1982-09-05,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820905-01
+1982-09-05,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820905-01
+1982-09-05,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820905-01
+1982-09-05,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820905-01
+1982-09-05,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820905-01
+1982-09-05,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820905-01
+1982-09-05,1,recording_attachment,gd1982-09-05.142714.sbd.healy.streeter.dalton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.142714.sbd.healy.streeter.dalton.miller.clugston.flac1648
+1982-09-05,1,recording_attachment,gd1982-09-05.149978.senn421.lukosky.gsarchivist.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.149978.senn421.lukosky.gsarchivist.flac2496
+1982-09-05,1,recording_attachment,gd1982-09-05.158653.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.158653.senn421.vita.miller.clugston.flac1648
+1982-09-05,1,recording_attachment,gd1982-09-05.158654.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.158654.senn421.vita.miller.clugston.flac2496
+1982-09-05,1,recording_attachment,gd1982-09-05.167110.akg.se5.wiseman.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.167110.akg.se5.wiseman.miller.clugston.flac1648
+1982-09-05,1,recording_attachment,gd1982-09-05.167111.akg.se5.wiseman.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.167111.akg.se5.wiseman.miller.clugston.flac2496
+1982-09-05,1,recording_attachment,gd1982-09-05.167589.shure.sm57.kelley.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.167589.shure.sm57.kelley.miller.clugston.flac1648
+1982-09-05,1,recording_attachment,gd1982-09-05.167590.shure.sm57.kelley.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.167590.shure.sm57.kelley.miller.clugston.flac2496
+1982-09-05,1,recording_attachment,gd1982-09-05.171785.nak700.menke.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.171785.nak700.menke.miller.clugston.flac1648
+1982-09-05,1,recording_attachment,gd1982-09-05.fob.sonyecm220t.keshavan.miller.106681.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.fob.sonyecm220t.keshavan.miller.106681.flac16
+1982-09-05,1,recording_attachment,gd1982-09-05.nak300.sirmick.87210.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.nak300.sirmick.87210.sbeok.flac16
+1982-09-05,1,recording_attachment,gd1982-09-05.sbd.miller.113726.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.sbd.miller.113726.flac16
+1982-09-05,1,recording_attachment,gd1982-09-05.sbd.miller.113746.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-05.sbd.miller.113746.flac16
+1982-09-05,1,recording_attachment,gd82-09-05.sbd-patched.warner.5490.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-05.sbd-patched.warner.5490.sbeok.shnf
+1982-09-05,1,venue,Glen Helen Regional Park,deadlists,https://www.deadlists.com/index.php?show=1518&embed=1
 1982-09-05,1,venue,Glen Helen Regional Park,gdshowsdb,98808092-ae54-49fd-b4ed-8c69f6882417
+1982-09-05,1,venue,Glen Helen Regional Park,jerrybase,https://jerrybase.com/events/19820905-01
 1982-09-05,1,venue,"US Festival, Glen Helen Regional Park",deadlyarchive,shows.csv 1982-09-05
+1982-09-09,1,location,"New Orleans, LA",deadlists,https://www.deadlists.com/index.php?show=1519&embed=1
 1982-09-09,1,location,"New Orleans, LA",deadlyarchive,shows.csv 1982-09-09
 1982-09-09,1,location,"New Orleans, LA",gdshowsdb,c7396ba4-e4f5-43c1-910a-dfca14c5361f
+1982-09-09,1,location,"New Orleans, LA",jerrybase,https://jerrybase.com/events/19820909-01
+1982-09-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820909-01
+1982-09-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820909-01
+1982-09-09,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820909-01
+1982-09-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820909-01
+1982-09-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820909-01
+1982-09-09,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820909-01
+1982-09-09,1,recording_attachment,gd1982-09-09.123191.beyerm160.streeter-miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-09.123191.beyerm160.streeter-miller.flac16
+1982-09-09,1,recording_attachment,gd1982-09-09.134287.sbd.deemph.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-09.134287.sbd.deemph.flac16
+1982-09-09,1,recording_attachment,gd1982-09-09.140051.beyer-m160.streeter.miller.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-09.140051.beyer-m160.streeter.miller.sirmick.flac24
+1982-09-09,1,recording_attachment,gd1982-09-09.142762.sbd.healy.streeter.dalton.miller.clugston.fixed.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-09.142762.sbd.healy.streeter.dalton.miller.clugston.fixed.flac1648
+1982-09-09,1,recording_attachment,gd1982-09-09.145246.fob.beyer-m160.streeter.miller.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-09.145246.fob.beyer-m160.streeter.miller.sirmick.flac1644
+1982-09-09,1,recording_attachment,gd1982-09-09.149747.beyer.tompkins.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-09.149747.beyer.tompkins.flac2448
+1982-09-09,1,recording_attachment,gd82-09-09.sbd.willy.11735.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-09.sbd.willy.11735.sbeok.shnf
+1982-09-09,1,tag,official-release,jerrybase,https://jerrybase.com/events/19820909-01
 1982-09-09,1,venue,Saenger Performing Arts Center,deadlyarchive,shows.csv 1982-09-09
 1982-09-09,1,venue,Saenger Performing Arts Center,gdshowsdb,c7396ba4-e4f5-43c1-910a-dfca14c5361f
+1982-09-09,1,venue,Saenger Performing Arts Center,jerrybase,https://jerrybase.com/events/19820909-01
+1982-09-09,1,venue,Saenger Theatre,deadlists,https://www.deadlists.com/index.php?show=1519&embed=1
+1982-09-11,1,location,"West Palm Beach, FL",deadlists,https://www.deadlists.com/index.php?show=1520&embed=1
 1982-09-11,1,location,"West Palm Beach, FL",deadlyarchive,shows.csv 1982-09-11
 1982-09-11,1,location,"West Palm Beach, FL",gdshowsdb,13f55824-c110-46cb-b571-fe263f9cb998
+1982-09-11,1,location,"West Palm Beach, FL",jerrybase,https://jerrybase.com/events/19820911-01
+1982-09-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820911-01
+1982-09-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820911-01
+1982-09-11,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820911-01
+1982-09-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820911-01
+1982-09-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820911-01
+1982-09-11,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820911-01
+1982-09-11,1,recording_attachment,gd1982-09-11.122988.mtx.rdenirojb87.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-11.122988.mtx.rdenirojb87.flac16
+1982-09-11,1,recording_attachment,gd1982-09-11.137379.nak300.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-11.137379.nak300.flac1644
+1982-09-11,1,recording_attachment,gd1982-09-11.146916.mtx.seamons.ht116.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-11.146916.mtx.seamons.ht116.flac16
+1982-09-11,1,recording_attachment,gd1982-09-11.155686.sbd.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-11.155686.sbd.miller.flac1644
+1982-09-11,1,recording_attachment,gd1982-09-11.aud.unknown.85854.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-11.aud.unknown.85854.sbeok.flac16
+1982-09-11,1,recording_attachment,gd1982-09-11.beyerM160.streeter.miller.122154.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-11.beyerM160.streeter.miller.122154.flac24
+1982-09-11,1,recording_attachment,gd1982-09-11.beyerM160.streeter.miller.122155.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-11.beyerM160.streeter.miller.122155.flac16
+1982-09-11,1,recording_attachment,gd82-09-11.sbd.clugston.2192.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-11.sbd.clugston.2192.sbeok.shnf
 1982-09-11,1,venue,West Palm Beach Auditorium,gdshowsdb,13f55824-c110-46cb-b571-fe263f9cb998
+1982-09-11,1,venue,West Palm Beach Auditorium,jerrybase,https://jerrybase.com/events/19820911-01
+1982-09-11,1,venue,West Palm Beach Civic Center,deadlists,https://www.deadlists.com/index.php?show=1520&embed=1
 1982-09-11,1,venue,West Palm Beach Civic Center,deadlyarchive,shows.csv 1982-09-11
+1982-09-12,1,location,"Lakeland, FL",deadlists,https://www.deadlists.com/index.php?show=1521&embed=1
 1982-09-12,1,location,"Lakeland, FL",deadlyarchive,shows.csv 1982-09-12
 1982-09-12,1,location,"Lakeland, FL",gdshowsdb,50f40e85-27ed-4a39-a275-d9081c321351
+1982-09-12,1,location,"Lakeland, FL",jerrybase,https://jerrybase.com/events/19820912-01
+1982-09-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820912-01
+1982-09-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820912-01
+1982-09-12,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820912-01
+1982-09-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820912-01
+1982-09-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820912-01
+1982-09-12,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820912-01
+1982-09-12,1,recording_attachment,gd1982-09-12.122168.senn.streeter.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.122168.senn.streeter.miller.flac16
+1982-09-12,1,recording_attachment,gd1982-09-12.122169.senn.streeter.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.122169.senn.streeter.miller.flac24
+1982-09-12,1,recording_attachment,gd1982-09-12.135161.set2.nak300.schley.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.135161.set2.nak300.schley.flac2448
+1982-09-12,1,recording_attachment,gd1982-09-12.135162.set2.nak300.schley.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.135162.set2.nak300.schley.flac1644
+1982-09-12,1,recording_attachment,gd1982-09-12.144361.sbd.healy.streeter.smith.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.144361.sbd.healy.streeter.smith.miller.clugston.flac1648
+1982-09-12,1,recording_attachment,gd1982-09-12.144362.sbd.healy.streeter.smith.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.144362.sbd.healy.streeter.smith.miller.clugston.flac2496
+1982-09-12,1,recording_attachment,gd1982-09-12.152842.beyer.tompkins.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.152842.beyer.tompkins.flac2448
+1982-09-12,1,recording_attachment,gd1982-09-12.158701.senn.blend.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.158701.senn.blend.vita.miller.clugston.flac1648
+1982-09-12,1,recording_attachment,gd1982-09-12.158702.senn.blend.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.158702.senn.blend.vita.miller.clugston.flac2496
+1982-09-12,1,recording_attachment,gd1982-09-12.sbd.miller.114138.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-12.sbd.miller.114138.flac16
+1982-09-12,1,recording_attachment,gd82-09-12.sbd.ladner.7826.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-12.sbd.ladner.7826.sbeok.shnf
+1982-09-12,1,venue,Lakeland Civic Center,deadlists,https://www.deadlists.com/index.php?show=1521&embed=1
 1982-09-12,1,venue,Lakeland Civic Center,deadlyarchive,shows.csv 1982-09-12
 1982-09-12,1,venue,Lakeland Civic Center Arena,gdshowsdb,50f40e85-27ed-4a39-a275-d9081c321351
+1982-09-12,1,venue,Lakeland Civic Center Arena,jerrybase,https://jerrybase.com/events/19820912-01
+1982-09-14,1,location,"Charlottesville, VA",deadlists,https://www.deadlists.com/index.php?show=1522&embed=1
 1982-09-14,1,location,"Charlottesville, VA",deadlyarchive,shows.csv 1982-09-14
 1982-09-14,1,location,"Charlottesville, VA",gdshowsdb,91fd956e-f46e-4a91-a2e1-98bb2d441457
+1982-09-14,1,location,"Charlottesville, VA",jerrybase,https://jerrybase.com/events/19820914-01
+1982-09-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820914-01
+1982-09-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820914-01
+1982-09-14,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820914-01
+1982-09-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820914-01
+1982-09-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820914-01
+1982-09-14,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820914-01
+1982-09-14,1,recording_attachment,gd1982-09-14.121943.akg414.streeter.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-14.121943.akg414.streeter.miller.flac24
+1982-09-14,1,recording_attachment,gd1982-09-14.121944.akg414.streeter.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-14.121944.akg414.streeter.miller.flac16
+1982-09-14,1,recording_attachment,gd1982-09-14.146663.beyer.tompkins.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-14.146663.beyer.tompkins.flac2448
+1982-09-14,1,recording_attachment,gd1982-09-14.155665.sbd.set1p.set2.patched.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-14.155665.sbd.set1p.set2.patched.miller.flac1644
+1982-09-14,1,recording_attachment,gd82-09-14.beyer-sbd.miller.20906.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-14.beyer-sbd.miller.20906.sbeok.shnf
+1982-09-14,1,recording_attachment,gd82-09-14.sbd.set2.clugston.7547.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-14.sbd.set2.clugston.7547.sbeok.shnf
+1982-09-14,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19820914-01
+1982-09-14,1,venue,University Hall - University of Virginia,deadlists,https://www.deadlists.com/index.php?show=1522&embed=1
 1982-09-14,1,venue,"University Hall, University Of Virginia",deadlyarchive,shows.csv 1982-09-14
 1982-09-14,1,venue,"University Hall, University of Virginia",gdshowsdb,91fd956e-f46e-4a91-a2e1-98bb2d441457
+1982-09-14,1,venue,"University Hall, University of Virginia",jerrybase,https://jerrybase.com/events/19820914-01
+1982-09-15,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=1523&embed=1
 1982-09-15,1,location,"Landover, MD",deadlyarchive,shows.csv 1982-09-15
 1982-09-15,1,location,"Landover, MD",gdshowsdb,54a33d82-4825-4a3a-8c7d-ae012e2588c1
+1982-09-15,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19820915-01
+1982-09-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820915-01
+1982-09-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820915-01
+1982-09-15,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820915-01
+1982-09-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820915-01
+1982-09-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820915-01
+1982-09-15,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820915-01
+1982-09-15,1,recording_attachment,gd1982-09-15.134869.nak300.schley.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-15.134869.nak300.schley.flac2448
+1982-09-15,1,recording_attachment,gd1982-09-15.134870.nak300.schley.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-15.134870.nak300.schley.flac1644
+1982-09-15,1,recording_attachment,gd1982-09-15.152347.beyer.m160.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-15.152347.beyer.m160.eaton.miller.clugston.flac1648
+1982-09-15,1,recording_attachment,gd1982-09-15.152348.beyer.m160.eaton.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-15.152348.beyer.m160.eaton.miller.clugston.flac2496
+1982-09-15,1,recording_attachment,gd1982-09-15.akg414.streeter.miller.118449.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-15.akg414.streeter.miller.118449.flac16
+1982-09-15,1,recording_attachment,gd1982-09-15.akg414.streeter.miller.118451.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-15.akg414.streeter.miller.118451.flac24
+1982-09-15,1,recording_attachment,gd1982-09-15.fob.tigerrose.howard.andrewf.81690.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-15.fob.tigerrose.howard.andrewf.81690.sbeok.flac16
+1982-09-15,1,recording_attachment,gd1982-09-15.sbd-aud.cribbs.8550.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-15.sbd-aud.cribbs.8550.sbefail.shnf
+1982-09-15,1,recording_attachment,gd1982-09-15.sbd.miller.124586.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-15.sbd.miller.124586.flac16
+1982-09-15,1,recording_attachment,gd82-09-15.sbd-patched.clugston.11881.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-15.sbd-patched.clugston.11881.sbeok.shnf
+1982-09-15,1,tag,official-release,jerrybase,https://jerrybase.com/events/19820915-01
+1982-09-15,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=1523&embed=1
 1982-09-15,1,venue,Capital Centre,deadlyarchive,shows.csv 1982-09-15
 1982-09-15,1,venue,Capital Centre,gdshowsdb,54a33d82-4825-4a3a-8c7d-ae012e2588c1
+1982-09-15,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19820915-01
+1982-09-17,1,location,"Portland, ME",deadlists,https://www.deadlists.com/index.php?show=1524&embed=1
 1982-09-17,1,location,"Portland, ME",deadlyarchive,shows.csv 1982-09-17
 1982-09-17,1,location,"Portland, ME",gdshowsdb,650d6004-c98b-4b7a-9993-396102e5f801
+1982-09-17,1,location,"Portland, ME",jerrybase,https://jerrybase.com/events/19820917-01
+1982-09-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820917-01
+1982-09-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820917-01
+1982-09-17,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820917-01
+1982-09-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820917-01
+1982-09-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820917-01
+1982-09-17,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820917-01
+1982-09-17,1,recording_attachment,gd1982-09-17.135445.nak300.schley.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.135445.nak300.schley.flac2448
+1982-09-17,1,recording_attachment,gd1982-09-17.135446.nak300.schley.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.135446.nak300.schley.flac1644
+1982-09-17,1,recording_attachment,gd1982-09-17.139319.JVC-HM200E.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.139319.JVC-HM200E.holbrook.flac1644
+1982-09-17,1,recording_attachment,gd1982-09-17.139320.JVC-HM200E.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.139320.JVC-HM200E.holbrook.flac2448
+1982-09-17,1,recording_attachment,gd1982-09-17.142823.fob.senn421.wise.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.142823.fob.senn421.wise.miller.clugston.flac1648
+1982-09-17,1,recording_attachment,gd1982-09-17.142824.fob.senn421.wise.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.142824.fob.senn421.wise.miller.clugston.flac2496
+1982-09-17,1,recording_attachment,gd1982-09-17.144657.aud.lamarre.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.144657.aud.lamarre.berger.flac16
+1982-09-17,1,recording_attachment,gd1982-09-17.144658.aud.lamarre.berger.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.144658.aud.lamarre.berger.flac24
+1982-09-17,1,recording_attachment,gd1982-09-17.152910.mtx.seamons.ht132.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.152910.mtx.seamons.ht132.flac16
+1982-09-17,1,recording_attachment,gd1982-09-17.167526.sbd.fm.harrison.lemieux.sbeok.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.167526.sbd.fm.harrison.lemieux.sbeok.flac1644
+1982-09-17,1,recording_attachment,gd1982-09-17.167532.set2.sbd.harrison-miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.167532.set2.sbd.harrison-miller.flac1644
+1982-09-17,1,recording_attachment,gd1982-09-17.178651.nak700.rolfe.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.178651.nak700.rolfe.miller.clugston.flac1648
+1982-09-17,1,recording_attachment,gd1982-09-17.178652.nak700.rolfe.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.178652.nak700.rolfe.miller.clugston.flac2496
+1982-09-17,1,recording_attachment,gd1982-09-17.aud.morris.111030.sbeok.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.aud.morris.111030.sbeok.flac24
+1982-09-17,1,recording_attachment,gd1982-09-17.aud.wise.91483.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.aud.wise.91483.sbeok.flac16
+1982-09-17,1,recording_attachment,gd1982-09-17.fob.nak300.morris.99888.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.fob.nak300.morris.99888.flac16
+1982-09-17,1,recording_attachment,gd1982-09-17.mtx.dts.82184.sbefail.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.mtx.dts.82184.sbefail.flac16
+1982-09-17,1,recording_attachment,gd1982-09-17.mtx.haugh.82208.sbefail.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.mtx.haugh.82208.sbefail.flac16
+1982-09-17,1,recording_attachment,gd1982-09-17.nak300.chasingwilma.119075.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.nak300.chasingwilma.119075.flac16
+1982-09-17,1,recording_attachment,gd1982-09-17.nak300.friend.andrewf.99678.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.nak300.friend.andrewf.99678.flac24
+1982-09-17,1,recording_attachment,gd1982-09-17.nak300.friend.andrewf.99679.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.nak300.friend.andrewf.99679.flac16
+1982-09-17,1,recording_attachment,gd1982-09-17.sbd.harrison.80770.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-17.sbd.harrison.80770.sbeok.flac16
+1982-09-17,1,recording_attachment,gd82-09-17.aud.lai.2577.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-17.aud.lai.2577.sbefail.shnf
+1982-09-17,1,recording_attachment,gd82-09-17.cohen.minches.18985.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-17.cohen.minches.18985.sbeok.shnf
+1982-09-17,1,recording_attachment,gd82-09-17.nak300.clugston.335.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-17.nak300.clugston.335.sbeok.shnf
+1982-09-17,1,recording_attachment,gd82-09-17.pset2-sbd.fishman.18105.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-17.pset2-sbd.fishman.18105.sbeok.shnf
+1982-09-17,1,venue,Cumberland County Civic Center,deadlists,https://www.deadlists.com/index.php?show=1524&embed=1
 1982-09-17,1,venue,Cumberland County Civic Center,deadlyarchive,shows.csv 1982-09-17
 1982-09-17,1,venue,Cumberland County Civic Center,gdshowsdb,650d6004-c98b-4b7a-9993-396102e5f801
+1982-09-17,1,venue,Cumberland County Civic Center,jerrybase,https://jerrybase.com/events/19820917-01
+1982-09-18,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=1525&embed=1
 1982-09-18,1,location,"Boston, MA",deadlyarchive,shows.csv 1982-09-18
 1982-09-18,1,location,"Boston, MA",gdshowsdb,5a1d6ffd-075f-4e81-8979-836ae4c80d99
+1982-09-18,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19820918-01
+1982-09-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820918-01
+1982-09-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820918-01
+1982-09-18,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820918-01
+1982-09-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820918-01
+1982-09-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820918-01
+1982-09-18,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820918-01
+1982-09-18,1,recording_attachment,gd1982-09-18.123051.sbd.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.123051.sbd.miller.flac16
+1982-09-18,1,recording_attachment,gd1982-09-18.144662.aud.lamarre.berger.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.144662.aud.lamarre.berger.flac24
+1982-09-18,1,recording_attachment,gd1982-09-18.144663.aud.lamarre.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.144663.aud.lamarre.berger.flac16
+1982-09-18,1,recording_attachment,gd1982-09-18.150624.eBay.miller.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.150624.eBay.miller.flac2496
+1982-09-18,1,recording_attachment,gd1982-09-18.150660.aud.cm.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.150660.aud.cm.miller.flac16
+1982-09-18,1,recording_attachment,gd1982-09-18.150788.mtx.seamons.ht124.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.150788.mtx.seamons.ht124.flac16
+1982-09-18,1,recording_attachment,gd1982-09-18.nak300.friend.andrewf.97590.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.nak300.friend.andrewf.97590.flac16
+1982-09-18,1,recording_attachment,gd1982-09-18.nak300.morris.miller.98059.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.nak300.morris.miller.98059.flac16
+1982-09-18,1,recording_attachment,gd1982-09-18.nak300.morris.miller.98061.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.nak300.morris.miller.98061.flac24
+1982-09-18,1,recording_attachment,gd1982-09-18.sbd.chasingwilma.119221.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.sbd.chasingwilma.119221.flac16
+1982-09-18,1,recording_attachment,gd1982-09-18.sbd.fishman.fix-3153.107429.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.sbd.fishman.fix-3153.107429.flac16
+1982-09-18,1,recording_attachment,gd1982-09-18.sbd.lai.2335.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-18.sbd.lai.2335.shnf
+1982-09-18,1,recording_attachment,gd82-09-18.sbd.weise.3153.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-18.sbd.weise.3153.sbeok.shnf
+1982-09-18,1,tag,birthday-joke,jerrybase,https://jerrybase.com/events/19820918-01
+1982-09-18,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=1525&embed=1
 1982-09-18,1,venue,Boston Garden,deadlyarchive,shows.csv 1982-09-18
 1982-09-18,1,venue,Boston Garden,gdshowsdb,5a1d6ffd-075f-4e81-8979-836ae4c80d99
+1982-09-18,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19820918-01
+1982-09-20,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1526&embed=1
 1982-09-20,1,location,"New York, NY",deadlyarchive,shows.csv 1982-09-20
 1982-09-20,1,location,"New York, NY",gdshowsdb,b29cd8ec-3c80-47f4-be4e-8a103b578596
+1982-09-20,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19820920-01
+1982-09-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820920-01
+1982-09-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820920-01
+1982-09-20,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820920-01
+1982-09-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820920-01
+1982-09-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820920-01
+1982-09-20,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820920-01
+1982-09-20,1,recording_attachment,gd1982-09-20.119120.nak300.chasingwilma.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.119120.nak300.chasingwilma.flac16
+1982-09-20,1,recording_attachment,gd1982-09-20.122088.senn421.streeter.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.122088.senn421.streeter.miller.flac24
+1982-09-20,1,recording_attachment,gd1982-09-20.122089.senn421.streeter.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.122089.senn421.streeter.miller.flac16
+1982-09-20,1,recording_attachment,gd1982-09-20.157809.sbd.1gen.remaster.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.157809.sbd.1gen.remaster.miller.flac1644
+1982-09-20,1,recording_attachment,gd1982-09-20.161628.beyer.m88.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.161628.beyer.m88.vita.miller.clugston.flac1648
+1982-09-20,1,recording_attachment,gd1982-09-20.161629.beyer.m88.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.161629.beyer.m88.vita.miller.clugston.flac2496
+1982-09-20,1,recording_attachment,gd1982-09-20.163447.senn441.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.163447.senn441.eaton.miller.clugston.flac1648
+1982-09-20,1,recording_attachment,gd1982-09-20.163448.senn441.eaton.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.163448.senn441.eaton.miller.clugston.flac2496
+1982-09-20,1,recording_attachment,gd1982-09-20.mtx.seamons.97897.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.mtx.seamons.97897.sbeok.flac16
+1982-09-20,1,recording_attachment,gd1982-09-20.nak300.morrone.118798.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.nak300.morrone.118798.flac2448
+1982-09-20,1,recording_attachment,gd1982-09-20.nak300.morrone.andrewf.118799.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.nak300.morrone.andrewf.118799.flac1644
+1982-09-20,1,recording_attachment,gd1982-09-20.sbd.miller.77482.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.sbd.miller.77482.sbeok.flac16
+1982-09-20,1,recording_attachment,gd1982-09-20.sbd.miller.88857.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-20.sbd.miller.88857.sbeok.flac16
+1982-09-20,1,recording_attachment,gd82-09-20.cohen.minches.19145.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-20.cohen.minches.19145.sbeok.shnf
+1982-09-20,1,recording_attachment,gd82-09-20.senn-wise.sacks.3151.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-20.senn-wise.sacks.3151.sbeok.shnf
+1982-09-20,1,recording_attachment,gd82-09-20.set1-sbd.miller-sturtevant.15806.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-20.set1-sbd.miller-sturtevant.15806.sbeok.shnf
+1982-09-20,1,recording_attachment,gd82-09-20.set2-sbd.miller.18113.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-20.set2-sbd.miller.18113.sbeok.shnf
+1982-09-20,1,tag,official-release,jerrybase,https://jerrybase.com/events/19820920-01
+1982-09-20,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=1526&embed=1
 1982-09-20,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1982-09-20
 1982-09-20,1,venue,Madison Square Garden,gdshowsdb,b29cd8ec-3c80-47f4-be4e-8a103b578596
+1982-09-20,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19820920-01
+1982-09-21,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1527&embed=1
 1982-09-21,1,location,"New York, NY",deadlyarchive,shows.csv 1982-09-21
 1982-09-21,1,location,"New York, NY",gdshowsdb,b23e75b5-a9ab-4ec2-998c-bb92aa688434
+1982-09-21,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19820921-01
+1982-09-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820921-01
+1982-09-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820921-01
+1982-09-21,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820921-01
+1982-09-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820921-01
+1982-09-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820921-01
+1982-09-21,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820921-01
+1982-09-21,1,recording_attachment,gd1982-09-21.119147.nak300.chasingwilma.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.119147.nak300.chasingwilma.flac16
+1982-09-21,1,recording_attachment,gd1982-09-21.142918.sbd.healy.streeter.dalton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.142918.sbd.healy.streeter.dalton.miller.clugston.flac1648
+1982-09-21,1,recording_attachment,gd1982-09-21.149659.beyer.thompson.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.149659.beyer.thompson.flac2448
+1982-09-21,1,recording_attachment,gd1982-09-21.152737.set1.aud.miller.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.152737.set1.aud.miller.flac2496
+1982-09-21,1,recording_attachment,gd1982-09-21.154391.fob.s1.unknown.miller.t.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.154391.fob.s1.unknown.miller.t.flac16
+1982-09-21,1,recording_attachment,gd1982-09-21.161630.beyer.m88.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.161630.beyer.m88.vita.miller.clugston.flac1648
+1982-09-21,1,recording_attachment,gd1982-09-21.161631.beyer.m88.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.161631.beyer.m88.vita.miller.clugston.flac2496
+1982-09-21,1,recording_attachment,gd1982-09-21.163449.senn441.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.163449.senn441.eaton.miller.clugston.flac1648
+1982-09-21,1,recording_attachment,gd1982-09-21.163450.senn441.eaton.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.163450.senn441.eaton.miller.clugston.flac2496
+1982-09-21,1,recording_attachment,gd1982-09-21.168845.nak700.glassberg.menke.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.168845.nak700.glassberg.menke.miller.flac1644
+1982-09-21,1,recording_attachment,gd1982-09-21.mtx.seamons.97705.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.mtx.seamons.97705.sbeok.flac16
+1982-09-21,1,recording_attachment,gd1982-09-21.nak300.dyche.105339.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.nak300.dyche.105339.flac16
+1982-09-21,1,recording_attachment,gd1982-09-21.sbd.miller.109209.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.sbd.miller.109209.flac16
+1982-09-21,1,recording_attachment,gd1982-09-21.sbd.miller.33684.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.sbd.miller.33684.sbeok.flac16
+1982-09-21,1,recording_attachment,gd1982-09-21.sbd.miller.tetzeli.fix-33684.34754.reflac.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.sbd.miller.tetzeli.fix-33684.34754.reflac.flac16
+1982-09-21,1,recording_attachment,gd1982-09-21.sbd.perkins.tetzeli.fix-13306.34723.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-21.sbd.perkins.tetzeli.fix-13306.34723.flac16
+1982-09-21,1,recording_attachment,gd82-09-21.sbd.perkins.13306.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-21.sbd.perkins.13306.sbeok.shnf
+1982-09-21,1,recording_attachment,gd82-09-21.senn421-wise.sacks.3152.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-21.senn421-wise.sacks.3152.sbeok.shnf
+1982-09-21,1,tag,official-release,jerrybase,https://jerrybase.com/events/19820921-01
+1982-09-21,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=1527&embed=1
 1982-09-21,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1982-09-21
 1982-09-21,1,venue,Madison Square Garden,gdshowsdb,b23e75b5-a9ab-4ec2-998c-bb92aa688434
+1982-09-21,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19820921-01
+1982-09-23,1,location,"New Haven, CT",deadlists,https://www.deadlists.com/index.php?show=1528&embed=1
 1982-09-23,1,location,"New Haven, CT",deadlyarchive,shows.csv 1982-09-23
 1982-09-23,1,location,"New Haven, CT",gdshowsdb,7885939f-8d2e-4d87-bd4b-fa15dcc5314e
+1982-09-23,1,location,"New Haven, CT",jerrybase,https://jerrybase.com/events/19820923-01
+1982-09-23,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820923-01
+1982-09-23,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820923-01
+1982-09-23,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820923-01
+1982-09-23,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820923-01
+1982-09-23,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820923-01
+1982-09-23,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820923-01
+1982-09-23,1,recording_attachment,gd1982-09-23.144676.aud.lamarre.berger.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.144676.aud.lamarre.berger.flac24
+1982-09-23,1,recording_attachment,gd1982-09-23.144677.aud.lamarre.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.144677.aud.lamarre.berger.flac16
+1982-09-23,1,recording_attachment,gd1982-09-23.153117.beyer.tompkins.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.153117.beyer.tompkins.flac2448
+1982-09-23,1,recording_attachment,gd1982-09-23.163451.senn441.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.163451.senn441.eaton.miller.clugston.flac1648
+1982-09-23,1,recording_attachment,gd1982-09-23.163452.senn441.eaton.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.163452.senn441.eaton.miller.clugston.flac2496
+1982-09-23,1,recording_attachment,gd1982-09-23.aud.morris.111031.sbeok.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.aud.morris.111031.sbeok.flac24
+1982-09-23,1,recording_attachment,gd1982-09-23.nak300.morrone.117589.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.nak300.morrone.117589.flac2448
+1982-09-23,1,recording_attachment,gd1982-09-23.nak300.morrone.117590.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.nak300.morrone.117590.flac1644
+1982-09-23,1,recording_attachment,gd1982-09-23.sbd.miller.108973.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.sbd.miller.108973.flac16
+1982-09-23,1,recording_attachment,gd1982-09-23.senn421.morris.100254.sbefail.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-23.senn421.morris.100254.sbefail.flac16
+1982-09-23,1,recording_attachment,gd82-09-23.sen421.miller.12520.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-23.sen421.miller.12520.sbeok.shnf
+1982-09-23,1,venue,New Haven Coliseum,deadlists,https://www.deadlists.com/index.php?show=1528&embed=1
 1982-09-23,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,7885939f-8d2e-4d87-bd4b-fa15dcc5314e
+1982-09-23,1,venue,New Haven Coliseum Veterans Memorial Coliseum,jerrybase,https://jerrybase.com/events/19820923-01
 1982-09-23,1,venue,New Haven Veterans Memorial Coliseum,deadlyarchive,shows.csv 1982-09-23
+1982-09-24,1,location,"Syracuse, NY",deadlists,https://www.deadlists.com/index.php?show=1529&embed=1
 1982-09-24,1,location,"Syracuse, NY",deadlyarchive,shows.csv 1982-09-24
 1982-09-24,1,location,"Syracuse, NY",gdshowsdb,7be2d4bb-e070-4f9b-acbd-46076c287ca9
+1982-09-24,1,location,"Syracuse, NY",jerrybase,https://jerrybase.com/events/19820924-01
+1982-09-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19820924-01
+1982-09-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19820924-01
+1982-09-24,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19820924-01
+1982-09-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19820924-01
+1982-09-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19820924-01
+1982-09-24,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19820924-01
+1982-09-24,1,recording_attachment,gd1982-09-24.103388: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.103388
+1982-09-24,1,recording_attachment,gd1982-09-24.134685.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.134685.mtx.dusborne.flac16
+1982-09-24,1,recording_attachment,gd1982-09-24.139439.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.139439.beyerm201.holbrook.flac1644
+1982-09-24,1,recording_attachment,gd1982-09-24.139440.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.139440.beyerm201.holbrook.flac2448
+1982-09-24,1,recording_attachment,gd1982-09-24.140705.nak300.barfield.lane.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.140705.nak300.barfield.lane.flac2496
+1982-09-24,1,recording_attachment,gd1982-09-24.144884.beyer.tompkins.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.144884.beyer.tompkins.flac2448
+1982-09-24,1,recording_attachment,gd1982-09-24.145955.nak300.barfield.lane.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.145955.nak300.barfield.lane.flac16
+1982-09-24,1,recording_attachment,gd1982-09-24.145961.beyer.tompkins.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.145961.beyer.tompkins.flac16
+1982-09-24,1,recording_attachment,gd1982-09-24.161632.beyer.m160.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.161632.beyer.m160.vita.miller.clugston.flac1648
+1982-09-24,1,recording_attachment,gd1982-09-24.161633.beyer.m160.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1982-09-24.161633.beyer.m160.vita.miller.clugston.flac2496
+1982-09-24,1,recording_attachment,gd82-09-24.beyer.vernon.18987.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-24.beyer.vernon.18987.sbeok.shnf
+1982-09-24,1,recording_attachment,gd82-09-24.sbd.lutch-dankseed.4994.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd82-09-24.sbd.lutch-dankseed.4994.sbeok.shnf
+1982-09-24,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19820924-01
+1982-09-24,1,venue,Carrier Dome - Syracuse University,deadlists,https://www.deadlists.com/index.php?show=1529&embed=1
 1982-09-24,1,venue,"Carrier Dome, Syracuse University",deadlyarchive,shows.csv 1982-09-24
 1982-09-24,1,venue,"Carrier Dome, Syracuse University",gdshowsdb,7be2d4bb-e070-4f9b-acbd-46076c287ca9
+1982-09-24,1,venue,"Carrier Dome, Syracuse University",jerrybase,https://jerrybase.com/events/19820924-01
 1982-10-09,1,location,"Palo Alto, CA",deadlyarchive,shows.csv 1982-10-09
 1982-10-09,1,location,"Palo Alto, CA",gdshowsdb,d4da9dd5-7784-4000-9b2a-db38758829f1
 1982-10-09,1,venue,Frost Amphitheatre,deadlyarchive,shows.csv 1982-10-09

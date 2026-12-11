@@ -2728,17 +2728,54 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1982-07-25,1,venue,Compton Terrace,gdshowsdb,Compton Terrace Amphitheatre,deadlyarchive
 1982-07-25,1,venue,Compton Terrace,jerrybase,Compton Terrace Amphitheatre,deadlists
 1982-07-25,1,venue,Compton Terrace,jerrybase,Compton Terrace Amphitheatre,deadlyarchive
+1982-08-01,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,deadlists
 1982-08-01,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,gdshowsdb
+1982-08-01,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,jerrybase
+1982-08-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,deadlists
 1982-08-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,gdshowsdb
+1982-08-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,jerrybase
+1982-08-06,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,deadlists
 1982-08-06,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
+1982-08-06,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,jerrybase
+1982-08-10,1,venue,"Fieldhouse, University of Iowa",gdshowsdb,Iowa Fieldhouse - University of Iowa,deadlists
 1982-08-10,1,venue,"Fieldhouse, University of Iowa",gdshowsdb,University Of Iowa Fieldhouse,deadlyarchive
+1982-08-10,1,venue,"Fieldhouse, University of Iowa",jerrybase,Iowa Fieldhouse - University of Iowa,deadlists
+1982-08-10,1,venue,"Fieldhouse, University of Iowa",jerrybase,University Of Iowa Fieldhouse,deadlyarchive
+1982-08-10,1,venue,Iowa Fieldhouse - University of Iowa,deadlists,University Of Iowa Fieldhouse,deadlyarchive
+1982-08-28,1,venue,Oregon Country Fair,deadlyarchive,Oregon Country Fairgrounds,deadlists
 1982-08-28,1,venue,Oregon Country Fair,deadlyarchive,Oregon Country Fairgrounds,gdshowsdb
+1982-08-28,1,venue,Oregon Country Fair,deadlyarchive,Oregon Country Fairgrounds,jerrybase
+1982-08-29,1,venue,Seattle Center Coliseum,deadlists,Seattle Center Memorial Coliseum,gdshowsdb
+1982-08-29,1,venue,Seattle Center Coliseum,deadlists,Seattle Center Memorial Coliseum,jerrybase
 1982-08-29,1,venue,Seattle Center Coliseum,deadlyarchive,Seattle Center Memorial Coliseum,gdshowsdb
+1982-08-29,1,venue,Seattle Center Coliseum,deadlyarchive,Seattle Center Memorial Coliseum,jerrybase
+1982-09-05,1,venue,Glen Helen Regional Park,deadlists,"US Festival, Glen Helen Regional Park",deadlyarchive
 1982-09-05,1,venue,Glen Helen Regional Park,gdshowsdb,"US Festival, Glen Helen Regional Park",deadlyarchive
+1982-09-05,1,venue,Glen Helen Regional Park,jerrybase,"US Festival, Glen Helen Regional Park",deadlyarchive
+1982-09-09,1,venue,Saenger Performing Arts Center,deadlyarchive,Saenger Theatre,deadlists
+1982-09-09,1,venue,Saenger Performing Arts Center,gdshowsdb,Saenger Theatre,deadlists
+1982-09-09,1,venue,Saenger Performing Arts Center,jerrybase,Saenger Theatre,deadlists
+1982-09-11,1,venue,West Palm Beach Auditorium,gdshowsdb,West Palm Beach Civic Center,deadlists
 1982-09-11,1,venue,West Palm Beach Auditorium,gdshowsdb,West Palm Beach Civic Center,deadlyarchive
+1982-09-11,1,venue,West Palm Beach Auditorium,jerrybase,West Palm Beach Civic Center,deadlists
+1982-09-11,1,venue,West Palm Beach Auditorium,jerrybase,West Palm Beach Civic Center,deadlyarchive
+1982-09-12,1,venue,Lakeland Civic Center,deadlists,Lakeland Civic Center Arena,gdshowsdb
+1982-09-12,1,venue,Lakeland Civic Center,deadlists,Lakeland Civic Center Arena,jerrybase
 1982-09-12,1,venue,Lakeland Civic Center,deadlyarchive,Lakeland Civic Center Arena,gdshowsdb
+1982-09-12,1,venue,Lakeland Civic Center,deadlyarchive,Lakeland Civic Center Arena,jerrybase
+1982-09-14,1,venue,University Hall - University of Virginia,deadlists,"University Hall, University Of Virginia",deadlyarchive
+1982-09-14,1,venue,University Hall - University of Virginia,deadlists,"University Hall, University of Virginia",gdshowsdb
+1982-09-14,1,venue,University Hall - University of Virginia,deadlists,"University Hall, University of Virginia",jerrybase
 1982-09-14,1,venue,"University Hall, University Of Virginia",deadlyarchive,"University Hall, University of Virginia",gdshowsdb
+1982-09-14,1,venue,"University Hall, University Of Virginia",deadlyarchive,"University Hall, University of Virginia",jerrybase
+1982-09-23,1,venue,New Haven Coliseum,deadlists,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb
+1982-09-23,1,venue,New Haven Coliseum,deadlists,New Haven Coliseum Veterans Memorial Coliseum,jerrybase
+1982-09-23,1,venue,New Haven Coliseum,deadlists,New Haven Veterans Memorial Coliseum,deadlyarchive
 1982-09-23,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,New Haven Veterans Memorial Coliseum,deadlyarchive
+1982-09-23,1,venue,New Haven Coliseum Veterans Memorial Coliseum,jerrybase,New Haven Veterans Memorial Coliseum,deadlyarchive
+1982-09-24,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",deadlyarchive
+1982-09-24,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",gdshowsdb
+1982-09-24,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",jerrybase
 1982-10-09,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
 1982-10-10,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
 1982-10-17,1,venue,Downs of Santa Fe,gdshowsdb,Santa Fe Downs,deadlyarchive
