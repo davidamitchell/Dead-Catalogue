@@ -268,3 +268,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 - The 1965-1995 run finished about half its months in 330 minutes, then was cancelled; batch markers let a re-dispatch with `resume_run` continue. Month 1974-05 failed because archive.org answers a removed item with an empty document; such items now go to `unattached`.
 
 - A running job's log cannot be read through `gh run view --log` or the logs API until the job ends; only the web UI streams it. Each batch now logs a `progress` line (`done`, `of`, `batch`); after a leg ends filter with `gh run view <id> --log | grep -v '"event": "\(request\|cache_hit\|throttle\)"'`.
+
+## 2026-12-11 — Git in tests
+
+The agent environment injects git signing through `GIT_CONFIG_COUNT` variables; tests that commit must set `GIT_CONFIG_COUNT=0` or commits fail with "failed to write commit object".

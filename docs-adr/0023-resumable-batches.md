@@ -45,3 +45,5 @@ A live run can fail on one fetch, be cancelled, hit the job time limit or lose i
 The first full run was cancelled at the job's `timeout-minutes` (330, set by this project under GitHub's 360-minute hosted limit). The limit is known, so the run now stops itself: `BUDGET_MINUTES` (290) is a deadline checked before each batch; at the deadline no new batch starts, the run writes `build/populate/continue` and exits 0, and a final workflow step starts the next leg with `resume_run` set to this run. A failed batch stops the chain (exit 1), so a persistent failure does not loop. The first run's id is kept across legs (`run_id.txt`).
 
 Follow-up the same day: the owner wanted feedback within minutes, so the budget is the `budget_minutes` input (default 10) and `timeout-minutes` is 60. A leg ends at most one batch after the budget.
+
+Each leg also commits its exports to the `data/populate` branch (`scripts/publish.py`; never `main`), so finished months are in git, not only in an artifact. Merging that branch's `data/` into the pull request is a deliberate step by a person.

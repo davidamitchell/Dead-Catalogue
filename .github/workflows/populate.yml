@@ -28,7 +28,7 @@ on:
       - .github/workflows/populate.yml
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 # runs queue rather than cancel one another, so a half-done run is never killed by a new one
@@ -58,6 +58,12 @@ jobs:
           RESUME: ${{ inputs.resume_run }}
           # short legs give frequent feedback; a leg ends at most one batch after this
           BUDGET_MINUTES: ${{ inputs.budget_minutes || '10' }}
+      - name: Commit this leg's exports to the data branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/publish.py build/populate/data data/populate "populate leg ${{ github.run_id }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

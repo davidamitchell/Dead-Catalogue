@@ -280,3 +280,9 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-10 — W-0027 built; phase-1 review (W-0030) run
 
 - Per-decade queries gained an insufficient-data rule and a pair-level segue share. The phase-1 review found: full load (W-0028), W-0026 tuning, W-0029 and the second-run test still open. New items W-0049 (HTTP guard), W-0050 (`INSERT OR IGNORE` audit), W-0051 (song names, rare-pair lift). Weekly wording reconciled with ADR-0022.
+
+## 2026-12-11 — Short legs, progress line, per-leg publish
+
+- Full run now chains 10-minute legs (`budget_minutes`), each continuing the last automatically.
+- Added a `progress` log event per batch; archive_org items with empty metadata go to `unattached`.
+- Each leg commits its exports to the `data/populate` branch via `scripts/publish.py` (never `main`), so finished months are in git, not only in an artifact. Tests use a temp repo and a bare remote.
