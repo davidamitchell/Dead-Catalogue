@@ -2811,14 +2811,49 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1983-03-31,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,deadlists
 1983-03-31,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
 1983-03-31,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,jerrybase
+1983-04-10,1,venue,Coliseum - West Virginia University,deadlists,"Coliseum, West Virginia University",gdshowsdb
+1983-04-10,1,venue,Coliseum - West Virginia University,deadlists,"Coliseum, West Virginia University",jerrybase
+1983-04-10,1,venue,Coliseum - West Virginia University,deadlists,West Virginia University Coliseum,deadlyarchive
 1983-04-10,1,venue,"Coliseum, West Virginia University",gdshowsdb,West Virginia University Coliseum,deadlyarchive
+1983-04-10,1,venue,"Coliseum, West Virginia University",jerrybase,West Virginia University Coliseum,deadlyarchive
+1983-04-13,1,venue,Patrick Gymnasium - University of Vermont,deadlists,"Patrick Gymnasium, U of Vermont",deadlyarchive
+1983-04-13,1,venue,Patrick Gymnasium - University of Vermont,deadlists,"Patrick Gymnasium, University of Vermont",gdshowsdb
+1983-04-13,1,venue,Patrick Gymnasium - University of Vermont,deadlists,"Patrick Gymnasium, University of Vermont",jerrybase
 1983-04-13,1,venue,"Patrick Gymnasium, U of Vermont",deadlyarchive,"Patrick Gymnasium, University of Vermont",gdshowsdb
+1983-04-13,1,venue,"Patrick Gymnasium, U of Vermont",deadlyarchive,"Patrick Gymnasium, University of Vermont",jerrybase
+1983-04-15,1,venue,Community War Memorial Auditorium,deadlists,Rochester Community War Memorial,gdshowsdb
+1983-04-15,1,venue,Community War Memorial Auditorium,deadlists,Rochester Community War Memorial,jerrybase
 1983-04-15,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1983-04-15,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,jerrybase
+1983-04-16,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,deadlyarchive
+1983-04-16,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,gdshowsdb
+1983-04-16,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,jerrybase
+1983-04-17,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,deadlyarchive
+1983-04-17,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,gdshowsdb
+1983-04-17,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,jerrybase
+1983-04-19,1,venue,Alfond Arena - University of Maine,deadlists,"Alfond Arena, University Of Maine",deadlyarchive
+1983-04-19,1,venue,Alfond Arena - University of Maine,deadlists,"Alfond Arena, University of Maine",gdshowsdb
+1983-04-19,1,venue,Alfond Arena - University of Maine,deadlists,"Alfond Arena, University of Maine",jerrybase
 1983-04-19,1,venue,"Alfond Arena, University Of Maine",deadlyarchive,"Alfond Arena, University of Maine",gdshowsdb
+1983-04-19,1,venue,"Alfond Arena, University Of Maine",deadlyarchive,"Alfond Arena, University of Maine",jerrybase
+1983-04-22,1,venue,New Haven Coliseum,deadlists,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb
+1983-04-22,1,venue,New Haven Coliseum,deadlists,New Haven Coliseum Veterans Memorial Coliseum,jerrybase
+1983-04-22,1,venue,New Haven Coliseum,deadlists,Veterans' Memorial Coliseum,deadlyarchive
 1983-04-22,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans' Memorial Coliseum,deadlyarchive
+1983-04-22,1,venue,New Haven Coliseum Veterans Memorial Coliseum,jerrybase,Veterans' Memorial Coliseum,deadlyarchive
+1983-04-23,1,venue,New Haven Coliseum,deadlists,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb
+1983-04-23,1,venue,New Haven Coliseum,deadlists,New Haven Coliseum Veterans Memorial Coliseum,jerrybase
+1983-04-23,1,venue,New Haven Coliseum,deadlists,Veterans' Memorial Coliseum,deadlyarchive
 1983-04-23,1,venue,New Haven Coliseum Veterans Memorial Coliseum,gdshowsdb,Veterans' Memorial Coliseum,deadlyarchive
+1983-04-23,1,venue,New Haven Coliseum Veterans Memorial Coliseum,jerrybase,Veterans' Memorial Coliseum,deadlyarchive
+1983-04-25,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1983-04-25,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1983-04-25,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1983-04-25,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1983-04-26,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1983-04-26,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1983-04-26,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1983-04-26,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
 1983-05-13,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
 1983-05-14,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
 1983-05-15,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
