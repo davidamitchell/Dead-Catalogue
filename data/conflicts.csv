@@ -3008,17 +3008,49 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1984-04-30,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,deadlists
 1984-04-30,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
 1984-04-30,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,jerrybase
+1984-05-06,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,Silva Hall - Hult Center for the Performing Arts,deadlists
 1984-05-06,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1984-05-06,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,Silva Hall - Hult Center for the Performing Arts,deadlists
+1984-05-06,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,"Silva Hall, Hult Center",deadlyarchive
+1984-05-06,1,venue,Silva Hall - Hult Center for the Performing Arts,deadlists,"Silva Hall, Hult Center",deadlyarchive
+1984-05-07,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,Silva Hall - Hult Center for the Performing Arts,deadlists
 1984-05-07,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1984-05-07,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,Silva Hall - Hult Center for the Performing Arts,deadlists
+1984-05-07,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,"Silva Hall, Hult Center",deadlyarchive
+1984-05-07,1,venue,Silva Hall - Hult Center for the Performing Arts,deadlists,"Silva Hall, Hult Center",deadlyarchive
+1984-05-08,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,Silva Hall - Hult Center for the Performing Arts,deadlists
 1984-05-08,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1984-05-08,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,Silva Hall - Hult Center for the Performing Arts,deadlists
+1984-05-08,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,"Silva Hall, Hult Center",deadlyarchive
+1984-05-08,1,venue,Silva Hall - Hult Center for the Performing Arts,deadlists,"Silva Hall, Hult Center",deadlyarchive
+1984-06-09,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,deadlists
 1984-06-09,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1984-06-09,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,jerrybase
+1984-06-10,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,deadlists
 1984-06-10,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1984-06-10,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,jerrybase
+1984-06-12,1,venue,Red Rocks Amphitheatre,deadlists,Red Rocks Ampitheatre,deadlyarchive
 1984-06-12,1,venue,Red Rocks Amphitheatre,gdshowsdb,Red Rocks Ampitheatre,deadlyarchive
+1984-06-12,1,venue,Red Rocks Amphitheatre,jerrybase,Red Rocks Ampitheatre,deadlyarchive
+1984-06-13,1,venue,Red Rocks Amphitheatre,deadlists,Red Rocks Ampitheatre,deadlyarchive
 1984-06-13,1,venue,Red Rocks Amphitheatre,gdshowsdb,Red Rocks Ampitheatre,deadlyarchive
+1984-06-13,1,venue,Red Rocks Amphitheatre,jerrybase,Red Rocks Ampitheatre,deadlyarchive
+1984-06-14,1,venue,Red Rocks Amphitheatre,deadlists,Red Rocks Ampitheatre,deadlyarchive
 1984-06-14,1,venue,Red Rocks Amphitheatre,gdshowsdb,Red Rocks Ampitheatre,deadlyarchive
+1984-06-14,1,venue,Red Rocks Amphitheatre,jerrybase,Red Rocks Ampitheatre,deadlyarchive
 1984-06-21,1,location,Maple,gdshowsdb,"Maple, ON",deadlyarchive
+1984-06-21,1,location,Maple,gdshowsdb,"Maple, ON, Canada",deadlists
+1984-06-21,1,location,Maple,jerrybase,"Maple, ON",deadlyarchive
+1984-06-21,1,location,Maple,jerrybase,"Maple, ON, Canada",deadlists
+1984-06-21,1,location,"Maple, ON",deadlyarchive,"Maple, ON, Canada",deadlists
+1984-06-21,1,venue,Kingswood Music Theater,deadlyarchive,Kingswood Music Theatre,deadlists
 1984-06-21,1,venue,Kingswood Music Theater,deadlyarchive,Kingswood Music Theatre,gdshowsdb
+1984-06-21,1,venue,Kingswood Music Theater,deadlyarchive,Kingswood Music Theatre,jerrybase
+1984-06-30,1,venue,Indianapolis Sports & Music Center,deadlists,Indianapolis Sports Center,gdshowsdb
+1984-06-30,1,venue,Indianapolis Sports & Music Center,deadlists,Indianapolis Sports Center,jerrybase
+1984-06-30,1,venue,Indianapolis Sports & Music Center,deadlists,Indianapolis Sports and Music Center,deadlyarchive
 1984-06-30,1,venue,Indianapolis Sports Center,gdshowsdb,Indianapolis Sports and Music Center,deadlyarchive
+1984-06-30,1,venue,Indianapolis Sports Center,jerrybase,Indianapolis Sports and Music Center,deadlyarchive
 1984-07-01,1,venue,Pine Knob Music Theater,deadlyarchive,Pine Knob Music Theatre,gdshowsdb
 1984-07-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,gdshowsdb
 1984-07-13,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
