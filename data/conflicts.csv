@@ -3136,13 +3136,34 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1985-03-25,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,deadlists
 1985-03-25,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
 1985-03-25,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,jerrybase
+1985-04-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1985-04-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1985-04-06,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1985-04-06,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1985-04-07,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1985-04-07,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1985-04-07,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1985-04-07,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1985-04-08,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1985-04-08,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1985-04-08,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1985-04-08,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1985-04-13,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1985-04-13,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1985-04-13,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1985-04-14,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1985-04-14,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1985-04-14,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1985-04-27,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1985-04-27,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1985-04-27,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1985-04-27,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1985-04-27,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1985-04-28,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1985-04-28,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1985-04-28,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1985-04-28,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1985-04-28,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
 1985-06-14,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
 1985-06-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
 1985-06-16,1,venue,"Greek Theater, U. of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
