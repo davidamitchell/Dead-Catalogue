@@ -1,0 +1,30 @@
+name: lastfm-spike
+
+# W-0056: one-off probe of the Last.fm API for the owner's own listening. Records status,
+# headers and JSON shape only; no listening data is stored.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install .
+      - run: python scripts/explore_lastfm.py
+        env:
+          PYTHONPATH: .
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          LASTFM_USER: ${{ secrets.LASTFM_USER }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lastfm-spike
+          path: build/lastfm

@@ -27,6 +27,9 @@ import httpx
 from src.runlog import event
 
 log = logging.getLogger(__name__)
+# httpx logs every full URL at INFO, which would put credentials in the run log; our own
+# `request` events carry a redacted URL instead.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 DEFAULT_INTERVAL = 1.5
 BACKOFF_BASE = 2.0
@@ -46,6 +49,11 @@ LOW_QUOTA_FLOOR = 2
 MAX_REDIRECTS = 5
 WAIT_STATUSES = {429, 503}
 RETRY_STATUSES = {429, 500, 502, 503, 504}
+# Query parameters that carry credentials. Some APIs accept a key only in the URL, so the fetcher
+# keeps it out of logs, errors and the cache.
+SECRET_PARAMS = re.compile(
+    r"(?i)([?&](?:api_?key|api_sig|apikey|key|token|access_token|sk)=)[^&#]*"
+)
 
 
 class FetchError(Exception):
@@ -88,6 +96,10 @@ class Page:
     @property
     def text(self) -> str:
         return self.body.decode("utf-8", errors="replace")
+
+
+def redact_url(url: str) -> str:
+    return SECRET_PARAMS.sub(r"\1REDACTED", url)
 
 
 def parse_retry_after(value: str | None, now: datetime | None = None) -> float | None:
@@ -270,11 +282,11 @@ class Fetcher:
             self._wall() < entry[0]["expires_at"]
             or self._wall() - entry[0].get("fetched_at", float("-inf")) < self.reuse_for
         ):
-            event(log, "cache_hit", url=url)
+            event(log, "cache_hit", url=redact_url(url))
             return entry[1]
         if check_robots and not self.allowed(url):
-            event(log, "robots_refused", url=url)
-            raise RobotsDisallowedError(url)
+            event(log, "robots_refused", url=redact_url(url))
+            raise RobotsDisallowedError(redact_url(url))
         validators: dict[str, str] = {}
         if entry:
             if etag := entry[1].headers.get("etag"):
@@ -284,7 +296,7 @@ class Fetcher:
         page = self._request(url, check_robots, validators)
         if page.status == 304:
             if not entry:
-                raise FetchError(f"{url} answered 304 to an unconditional request", 304)
+                raise FetchError(f"{redact_url(url)} answered 304 to an unconditional request", 304)
             merged = {**entry[1].headers, **page.headers}
             kept = Page(entry[1].url, entry[1].status, merged, entry[1].body, True)
             self._write_cache(url, kept)
@@ -334,17 +346,19 @@ class Fetcher:
                 location = response.headers.get("location")
                 if not location:
                     raise FetchError(
-                        f"redirect without Location: {url} status {response.status_code}"
+                        f"redirect without Location: {redact_url(url)} status {response.status_code}"
                     )
                 url = urljoin(url, location)
                 if check_robots and not self.allowed(url):
-                    event(log, "robots_refused", url=url)
-                    raise RobotsDisallowedError(url)
+                    event(log, "robots_refused", url=redact_url(url))
+                    raise RobotsDisallowedError(redact_url(url))
                 continue
             if response.status_code == 304 or 200 <= response.status_code < 300:
                 if response.status_code != 304 and is_challenge(response):
-                    event(log, "challenge", level=logging.WARNING, url=url)
-                    raise ChallengeError(f"{url} returned a verification challenge, not content")
+                    event(log, "challenge", level=logging.WARNING, url=redact_url(url))
+                    raise ChallengeError(
+                        f"{redact_url(url)} returned a verification challenge, not content"
+                    )
                 return Page(
                     url,
                     response.status_code,
@@ -352,8 +366,10 @@ class Fetcher:
                     response.content,
                     False,
                 )
-            raise FetchError(f"{url} status {response.status_code}", response.status_code)
-        raise FetchError(f"too many redirects: {url}")
+            raise FetchError(
+                f"{redact_url(url)} status {response.status_code}", response.status_code
+            )
+        raise FetchError(f"too many redirects: {redact_url(url)}")
 
     def _send(self, url: str, validators: dict[str, str]) -> httpx.Response:
         host = _origin(url)
@@ -369,14 +385,21 @@ class Fetcher:
             try:
                 response = self.client.get(url, headers=validators, follow_redirects=False)
             except httpx.TransportError as exc:
-                last = f"{type(exc).__name__}: {exc}"
-                event(log, "request", host=host, url=url, status=None, error=type(exc).__name__)
+                last = f"{type(exc).__name__}: {redact_url(str(exc))}"
+                event(
+                    log,
+                    "request",
+                    host=host,
+                    url=redact_url(url),
+                    status=None,
+                    error=type(exc).__name__,
+                )
                 self._failed(host)
                 if attempt == self.max_retries:
                     break
                 self._hold(host, backoff(attempt, self._rng()), "transport error", start, None)
                 continue
-            event(log, "request", host=host, url=url, status=response.status_code)
+            event(log, "request", host=host, url=redact_url(url), status=response.status_code)
             self._after_response(host, response)
             if response.status_code not in RETRY_STATUSES:
                 self._failures[host] = 0
@@ -397,7 +420,9 @@ class Fetcher:
                 start,
                 response.status_code,
             )
-        raise FetchError(f"{url} gave up after {self.max_retries + 1} attempts, last {last}")
+        raise FetchError(
+            f"{redact_url(url)} gave up after {self.max_retries + 1} attempts, last {last}"
+        )
 
     def _asked_wait(self, response: httpx.Response) -> float | None:
         asked = None
@@ -405,7 +430,11 @@ class Fetcher:
         if response.status_code in WAIT_STATUSES and raw is not None:
             asked = parse_retry_after(raw, datetime.fromtimestamp(self._wall(), UTC))
             if asked is None:
-                log.warning("malformed Retry-After %r from %s; backing off", raw, response.url)
+                log.warning(
+                    "malformed Retry-After %r from %s; backing off",
+                    raw,
+                    redact_url(str(response.url)),
+                )
         if asked is None:
             asked = rate_limit_wait(response.headers, self._wall())
         return asked
@@ -487,7 +516,7 @@ class Fetcher:
         base.parent.mkdir(parents=True, exist_ok=True)
         base.with_suffix(".body").write_bytes(page.body)
         meta = {
-            "url": page.url,
+            "url": redact_url(page.url),
             "status": page.status,
             "headers": page.headers,
             "fetched_at": self._wall(),

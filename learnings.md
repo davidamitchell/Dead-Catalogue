@@ -276,3 +276,7 @@ The agent environment injects git signing through `GIT_CONFIG_COUNT` variables; 
 ## 2026-12-11 — Pages needs a manual switch
 
 The workflow token cannot create a Pages site (`POST /pages` returns 403). The owner sets Settings, Pages, Source once. Branch deploy works from any branch but serves only `/` or `/docs`, so the page lives in `docs/` with a `.nojekyll`; an Actions deploy would be refused from non-`main` branches by the default environment rule.
+
+## 2026-12-11 — Keys in URLs
+
+Last.fm accepts the API key only as a query parameter, and the fetcher logged and cached full URLs; httpx also logs them at INFO. `redact_url` in `src/fetch.py` now masks credential parameters in events, errors and cache metadata, and the httpx logger is set to WARNING. Any connector that puts a secret in a URL relies on this; add the parameter name to `SECRET_PARAMS` if it differs. The cache hash is of the real URL, which is not reversible.

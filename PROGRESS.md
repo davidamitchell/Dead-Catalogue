@@ -308,3 +308,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-11 — Last.fm correction
 
 - W-0056: the wanted data is the owner's own listening, and rate limits are read from server signals, not looked up as a number.
+
+## 2026-12-11 — Last.fm spike set up
+
+- Owner added `LASTFM_API_KEY` and `LASTFM_USER` as repository secrets (not verified: the workflow token cannot list secrets).
+- Fetcher now redacts credential query parameters (tests first). Added `scripts/explore_lastfm.py` and the `lastfm-spike` workflow, which record status, headers and JSON shape only.

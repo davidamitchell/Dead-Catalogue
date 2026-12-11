@@ -10,6 +10,8 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 ### Added
+- The fetcher keeps credentials in URL query parameters (`api_key`, `token` and similar) out of logs, errors and the cache, and silences httpx's own URL logging.
+- A one-off Last.fm probe workflow (`lastfm-spike`) for the owner's listening (W-0056).
 - A minimal static site in `docs/index.html`, published by pointing GitHub Pages at a branch and `/docs` (ADR-0024).
 - The skills submodule is updated to the latest.
 - Each run leg commits its exports onto the branch the run started from.

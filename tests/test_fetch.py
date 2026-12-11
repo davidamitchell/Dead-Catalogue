@@ -32,6 +32,7 @@ from src.fetch import (
     parse_retry_after,
     rate_limit_pace,
     rate_limit_wait,
+    redact_url,
 )
 
 ROBOTS_OK = httpx.Response(404)
@@ -557,3 +558,34 @@ def test_without_a_reuse_window_max_age_zero_is_asked_again(tmp_path: Path) -> N
     f.get("https://a.test/p")
     f.get("https://a.test/p")
     assert seen.count("/p") == 2
+
+
+SECRET_URL = "https://api.test/2.0/?method=x&api_key=SECRETKEY&user=me"
+
+
+def test_redact_url_hides_credentials_and_keeps_the_rest() -> None:
+    shown = redact_url(SECRET_URL)
+    assert "SECRETKEY" not in shown
+    assert "method=x" in shown and "user=me" in shown
+    assert redact_url("https://a.test/p?q=1") == "https://a.test/p?q=1"
+
+
+def test_a_credential_in_the_url_reaches_neither_the_log_nor_the_cache(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    f, _, _ = make(tmp_path, lambda r: ROBOTS_OK if r.url.path == "/robots.txt" else ok("x"))
+    with caplog.at_level("INFO"):
+        f.get(SECRET_URL, check_robots=False)
+        f.get(SECRET_URL, check_robots=False)  # a cache hit is logged too
+    on_disk = "".join(
+        p.read_text(errors="ignore") for p in (tmp_path / "cache").rglob("*") if p.is_file()
+    )
+    logged = caplog.text + "".join(str(getattr(r, "event_fields", "")) for r in caplog.records)
+    assert "SECRETKEY" not in on_disk and "SECRETKEY" not in logged
+
+
+def test_a_credential_in_the_url_is_not_in_the_error(tmp_path: Path) -> None:
+    f, _, _ = make(tmp_path, lambda r: httpx.Response(403))
+    with pytest.raises(FetchError) as err:
+        f.get(SECRET_URL, check_robots=False)
+    assert "SECRETKEY" not in str(err.value)
