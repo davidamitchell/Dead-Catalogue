@@ -3184,27 +3184,100 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1985-06-24,1,venue,River Bend Music Center,deadlists,Riverbend Music Center,jerrybase
 1985-06-24,1,venue,River Bend Music Center,deadlyarchive,Riverbend Music Center,gdshowsdb
 1985-06-24,1,venue,River Bend Music Center,deadlyarchive,Riverbend Music Center,jerrybase
+1985-07-02,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,deadlists
 1985-07-02,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1985-07-02,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,jerrybase
+1985-08-24,1,location,"Donner Summit, CA",gdshowsdb,"Donner's Summit, CA",deadlists
 1985-08-24,1,location,"Donner Summit, CA",gdshowsdb,"Donner's Summit, CA",deadlyarchive
+1985-08-24,1,location,"Donner Summit, CA",jerrybase,"Donner's Summit, CA",deadlists
+1985-08-24,1,location,"Donner Summit, CA",jerrybase,"Donner's Summit, CA",deadlyarchive
+1985-09-02,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,deadlists
 1985-09-02,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,gdshowsdb
+1985-09-02,1,venue,Zoo Amphitheater,deadlyarchive,Zoo Amphitheatre,jerrybase
+1985-09-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,deadlists
 1985-09-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,gdshowsdb
+1985-09-03,1,venue,Starlight Theater,deadlyarchive,Starlight Theatre,jerrybase
+1985-09-15,1,venue,Devore Field - Southwestern College,deadlists,"Devore Field, Southwestern College",gdshowsdb
+1985-09-15,1,venue,Devore Field - Southwestern College,deadlists,"Devore Field, Southwestern College",jerrybase
+1985-09-15,1,venue,Devore Field - Southwestern College,deadlists,"Devore Field, Southwestern U",deadlyarchive
 1985-09-15,1,venue,"Devore Field, Southwestern College",gdshowsdb,"Devore Field, Southwestern U",deadlyarchive
+1985-09-15,1,venue,"Devore Field, Southwestern College",jerrybase,"Devore Field, Southwestern U",deadlyarchive
+1985-10-25,1,venue,Sportatorium,deadlists,The Sportatorium,deadlyarchive
 1985-10-25,1,venue,Sportatorium,gdshowsdb,The Sportatorium,deadlyarchive
+1985-10-25,1,venue,Sportatorium,jerrybase,The Sportatorium,deadlyarchive
+1985-10-26,1,venue,Sun Dome,deadlists,"Sun Dome, University of South Florida",gdshowsdb
+1985-10-26,1,venue,Sun Dome,deadlists,"Sun Dome, University of South Florida",jerrybase
 1985-10-26,1,venue,Sun Dome,deadlyarchive,"Sun Dome, University of South Florida",gdshowsdb
+1985-10-26,1,venue,Sun Dome,deadlyarchive,"Sun Dome, University of South Florida",jerrybase
+1985-10-28,1,venue,Fox Theater,deadlyarchive,Fox Theatre,deadlists
 1985-10-28,1,venue,Fox Theater,deadlyarchive,Fox Theatre,gdshowsdb
+1985-10-28,1,venue,Fox Theater,deadlyarchive,Fox Theatre,jerrybase
+1985-10-29,1,venue,Fox Theater,deadlyarchive,Fox Theatre,deadlists
 1985-10-29,1,venue,Fox Theater,deadlyarchive,Fox Theatre,gdshowsdb
+1985-10-29,1,venue,Fox Theater,deadlyarchive,Fox Theatre,jerrybase
+1985-10-31,1,venue,Carolina Coliseum - University of South Carolina,deadlists,"Carolina Coliseum Arena, Univ. of S. Carolina",gdshowsdb
+1985-10-31,1,venue,Carolina Coliseum - University of South Carolina,deadlists,"Carolina Coliseum Arena, Univ. of S. Carolina",jerrybase
+1985-10-31,1,venue,Carolina Coliseum - University of South Carolina,deadlists,"Carolina Coliseum, University Of South Carolina",deadlyarchive
 1985-10-31,1,venue,"Carolina Coliseum Arena, Univ. of S. Carolina",gdshowsdb,"Carolina Coliseum, University Of South Carolina",deadlyarchive
+1985-10-31,1,venue,"Carolina Coliseum Arena, Univ. of S. Carolina",jerrybase,"Carolina Coliseum, University Of South Carolina",deadlyarchive
+1985-11-04,1,venue,Centrum,gdshowsdb,The Centrum,deadlists
 1985-11-04,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1985-11-04,1,venue,Centrum,jerrybase,The Centrum,deadlists
+1985-11-04,1,venue,Centrum,jerrybase,The Centrum,deadlyarchive
+1985-11-05,1,venue,Centrum,gdshowsdb,The Centrum,deadlists
 1985-11-05,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1985-11-05,1,venue,Centrum,jerrybase,The Centrum,deadlists
+1985-11-05,1,venue,Centrum,jerrybase,The Centrum,deadlyarchive
+1985-11-07,1,venue,Community War Memorial Auditorium,deadlists,Rochester Community War Memorial,gdshowsdb
+1985-11-07,1,venue,Community War Memorial Auditorium,deadlists,Rochester Community War Memorial,jerrybase
 1985-11-07,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1985-11-07,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,jerrybase
+1985-11-08,1,venue,Community War Memorial Auditorium,deadlists,Rochester Community War Memorial,gdshowsdb
+1985-11-08,1,venue,Community War Memorial Auditorium,deadlists,Rochester Community War Memorial,jerrybase
 1985-11-08,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
+1985-11-08,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,jerrybase
+1985-11-10,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,deadlyarchive
+1985-11-10,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,gdshowsdb
+1985-11-10,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,jerrybase
+1985-11-11,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,deadlyarchive
+1985-11-11,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,gdshowsdb
+1985-11-11,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,jerrybase
+1985-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1985-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1985-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1985-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1985-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1985-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1986-03-23,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1986-03-23,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1986-03-23,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1986-03-23,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1986-03-24,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1986-03-24,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1986-03-24,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1986-03-24,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1986-03-25,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1986-03-25,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1986-03-25,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1986-03-25,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1986-04-12,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1986-04-12,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1986-04-12,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1986-04-13,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1986-04-13,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1986-04-13,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1986-04-18,1,venue,Berkeley Community Theater,deadlyarchive,Berkeley Community Theatre,deadlists
+1986-04-18,1,venue,Berkeley Community Theater,gdshowsdb,Berkeley Community Theatre,deadlists
+1986-04-18,1,venue,Berkeley Community Theater,jerrybase,Berkeley Community Theatre,deadlists
+1986-04-19,1,venue,Berkeley Community Theater,deadlyarchive,Berkeley Community Theatre,deadlists
+1986-04-19,1,venue,Berkeley Community Theater,gdshowsdb,Berkeley Community Theatre,deadlists
+1986-04-19,1,venue,Berkeley Community Theater,jerrybase,Berkeley Community Theatre,deadlists
+1986-04-21,1,venue,Berkeley Community Theater,deadlyarchive,Berkeley Community Theatre,deadlists
+1986-04-21,1,venue,Berkeley Community Theater,gdshowsdb,Berkeley Community Theatre,deadlists
+1986-04-21,1,venue,Berkeley Community Theater,jerrybase,Berkeley Community Theatre,deadlists
+1986-04-22,1,venue,Berkeley Community Theater,deadlyarchive,Berkeley Community Theatre,deadlists
+1986-04-22,1,venue,Berkeley Community Theater,gdshowsdb,Berkeley Community Theatre,deadlists
+1986-04-22,1,venue,Berkeley Community Theater,jerrybase,Berkeley Community Theatre,deadlists
 1986-05-10,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
 1986-05-11,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
 1986-06-20,1,venue,"Greek Theatre, University Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb

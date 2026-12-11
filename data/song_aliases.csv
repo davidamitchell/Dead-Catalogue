@@ -1,4 +1,8 @@
 alias,source_id,song_id
+(I'm A) Road Runner,deadlists,jb-500
+(I'm A) Road Runner,deadlyarchive,jb-500
+(I'm A) Road Runner,gdshowsdb,jb-500
+(I'm A) Road Runner >,deadlyarchive,jb-500
 A Mind To Give Up Livin',deadlyarchive,jb-1213
 A Mind To Give Up Livin',gdshowsdb,jb-1213
 A Voice From On High,gdshowsdb,jb-236
@@ -10,6 +14,10 @@ Alabama Getaway >,deadlyarchive,jb-1187
 Alice D. Millionaire,deadlists,jb-1037
 Alice D. Millionaire,deadlyarchive,jb-1037
 Alice D. Millionaire,gdshowsdb,jb-1037
+All Along The Watchtower,deadlyarchive,jb-835
+All Along The Watchtower,gdshowsdb,jb-835
+All Along The Watchtower >,deadlyarchive,jb-835
+All Along the Watchtower >,deadlyarchive,jb-835
 All Of My Love,deadlyarchive,jb-988
 All Of My Love,gdshowsdb,jb-988
 Alligator,deadlists,jb-976
@@ -269,6 +277,10 @@ Deep Elem Blues,deadlyarchive,jb-154
 Deep Elem Blues,gdshowsdb,jb-154
 Deep Elem Blues %,deadlists,jb-154
 Deep Elem Blues >,deadlyarchive,jb-154
+Desolation Row,deadlists,jb-1240
+Desolation Row,deadlyarchive,jb-1240
+Desolation Row,gdshowsdb,jb-1240
+Desolation Row >,deadlyarchive,jb-1240
 Dire Wolf,deadlists,jb-93
 Dire Wolf,deadlyarchive,jb-93
 Dire Wolf,gdshowsdb,jb-93
@@ -485,6 +497,7 @@ Hey Jude,deadlists,jb-1066
 Hey Jude,deadlyarchive,jb-1066
 Hey Jude,gdshowsdb,jb-1066
 Hey Jude >,deadlyarchive,jb-1066
+Hey Jude Reprise,gdshowsdb,jb-1238
 Hey Little One,deadlists,jb-1005
 Hey Little One,deadlyarchive,jb-1005
 Hey Little One,gdshowsdb,jb-1005
@@ -515,6 +528,7 @@ I Ain't Superstitious,deadlists,jb-1232
 I Ain't Superstitious,deadlyarchive,jb-1232
 I Ain't Superstitious,gdshowsdb,jb-1232
 I Got My Mojo Workin',gdshowsdb,jb-1172
+I Heard It Through The Grapevine,gdshowsdb,jb-1476
 I Just Want To Make Love To You,deadlists,jb-1041
 I Just Want To Make Love To You,deadlyarchive,jb-1041
 I Just Want To Make Love To You,gdshowsdb,jb-1041
@@ -608,6 +622,9 @@ Just Like Tom Thumb's Blues,deadlists,jb-1236
 Just Like Tom Thumb's Blues,deadlyarchive,jb-1236
 Just Like Tom Thumb's Blues,gdshowsdb,jb-1236
 Just Like Tom Thumb's Blues >,deadlyarchive,jb-1236
+Kansas City,deadlists,jb-837
+Kansas City,deadlyarchive,jb-837
+Kansas City,gdshowsdb,jb-837
 Katie Mae,deadlists,jb-163
 Katie Mae,deadlyarchive,jb-163
 Katie Mae,gdshowsdb,jb-163
@@ -788,6 +805,7 @@ Muddy Water,gdshowsdb,jb-1124
 My Babe,deadlists,jb-9
 My Babe,deadlyarchive,jb-9
 My Babe,gdshowsdb,jb-9
+My Baby Left Me,gdshowsdb,jb-1242
 My Brother Esau,deadlists,jb-1219
 My Brother Esau,deadlyarchive,jb-1219
 My Brother Esau,gdshowsdb,jb-1219
@@ -906,6 +924,7 @@ Promised Land,deadlists,jb-707
 Promised Land,deadlyarchive,jb-707
 Promised Land,gdshowsdb,jb-707
 Promised Land >,deadlyarchive,jb-707
+Quinn The Eskimo,gdshowsdb,jb-126
 Ramble On Rose,deadlists,jb-1122
 Ramble On Rose,deadlyarchive,jb-1122
 Ramble On Rose,gdshowsdb,jb-1122
@@ -916,6 +935,9 @@ Revolution,deadlists,jb-1225
 Revolution,deadlyarchive,jb-1225
 Revolution,gdshowsdb,jb-1225
 Revolution >,deadlyarchive,jb-1225
+Revolutionary Hamstrung Blues,deadlists,jb-1241
+Revolutionary Hamstrung Blues,gdshowsdb,jb-1241
+Revolutionary Hamstrung Blues >,deadlyarchive,jb-1241
 Riot In Cell Block #9,gdshowsdb,jb-873
 Rip It Up,deadlyarchive,jb-1325
 Rip It Up,gdshowsdb,jb-1325
@@ -1248,6 +1270,10 @@ Viola Lee Blues,deadlists,jb-990
 Viola Lee Blues,deadlyarchive,jb-990
 Viola Lee Blues,gdshowsdb,jb-990
 Viola Lee Blues >,deadlyarchive,jb-990
+Visions Of Johanna,deadlists,jb-703
+Visions Of Johanna,deadlyarchive,jb-703
+Visions Of Johanna,gdshowsdb,jb-703
+Visions Of Johanna >,deadlyarchive,jb-703
 Wake Up Little Susie,deadlists,jb-157
 Wake Up Little Susie,deadlyarchive,jb-157
 Wake Up Little Susie,gdshowsdb,jb-157
@@ -1298,6 +1324,8 @@ Why Don't We Do It In The Road,gdshowsdb,jb-1229
 Why Don't We Do It In The Road >,deadlyarchive,jb-1229
 Will The Circle Be Unbroken,gdshowsdb,jb-510
 Will The Circle Be Unbroken?,deadlyarchive,jb-510
+Willie And The Hand Jive,deadlists,jb-279
+Willie And The Hand Jive,gdshowsdb,jb-279
 Workin' Man Blues,deadlists,jb-175
 Workin' Man Blues,gdshowsdb,jb-175
 Workin' Man Blues %,deadlists,jb-175
