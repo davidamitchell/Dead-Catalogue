@@ -1349,7 +1349,7 @@ The static site in `docs/` is live on GitHub Pages at the repository's Pages add
 
 ### Context
 
-The owner wants a user interface published to GitHub Pages, starting with the simplest page (ADR-0024). A placeholder page is in `docs/index.html`. The owner sets Settings, Pages, Source to Deploy from a branch, the chosen branch, folder `/docs`, once (the workflow token cannot). Any branch works, so it does not wait for the merge.
+The owner wants a user interface published to GitHub Pages, starting with the simplest page (ADR-0024). Discovery: Pages from a branch serves only `/` or `/docs`; the page is in `docs/` with `.nojekyll`. Free for a public repository. The site is plain files, so any data it shows must be a file in the repository and small enough to load in a browser (see W-0054). A custom domain is not needed. Open: whether to allow Pages on the slice branch now or wait for the merge. A placeholder page is in `docs/index.html`. The owner sets Settings, Pages, Source to Deploy from a branch, the chosen branch, folder `/docs`, once (the workflow token cannot). Any branch works, so it does not wait for the merge.
 
 ### Notes
 
@@ -1371,6 +1371,8 @@ First step beyond the placeholder. The full exports are large, so the site needs
 
 ### Notes
 
+Discovery: the committed `data/` is tens of megabytes, which is too much for a page to load, so the site needs derived files (for example shows per year, top songs per decade, the per-decade queries already in `src/queries.py`). The existing queries run in under a second on the full data, so an extract step is cheap. Open: where extracts live (a `docs/data/` folder written by the pipeline), how to keep them deterministic (same rule as the exports), and which charting approach (plain SVG, or a small library loaded from a CDN; a library needs an ADR as a new dependency). Doc rule: the docs hold no counts or data values, so the extracts must not be quoted in prose.
+
 ---
 
 ## W-0055
@@ -1389,6 +1391,19 @@ The owner wants to think about visualisations and ways to find patterns once the
 
 ### Notes
 
+Candidate explorations from what the data already holds (to be chosen with the owner; none are built):
+
+- Shows per year and per venue or state (touring over time).
+- Song frequency and first and last play by year; how a song's play rate changes.
+- Songs that run together (segue pairs) and how that changes by decade; the per-decade queries already exist.
+- Setlist length and set structure over time.
+- Debut and retirement of songs; gaps between plays.
+- Recording counts per show (how well each show is covered by tapes).
+- Where sources disagree (the conflicts table): a view of data quality by source.
+- Last.fm popularity against how often the band played a song (needs W-0056).
+
+Known weak spot before charting: songs show as `#jb-<n>` ids and rare pairs dominate lift rankings (W-0051), so naming songs comes first.
+
 ---
 
 ## W-0056
@@ -1401,8 +1416,19 @@ updated: 2026-12-11
 
 Last.fm is assessed as a source: what it offers about the Dead (listening counts, tags, similar artists), its terms of use and rate limits, and whether it fits the connector rules. The result is a decision to build a connector, or a recorded reason not to.
 
+Acceptance: the owner can read one page that says whether Last.fm data may be stored and published in this public repository, with the exact clauses quoted, and what a connector would load.
+
 ### Context
 
 The owner asked whether Last.fm can be integrated. It describes listening, not live shows, so it would add a different kind of fact from the current sources, not another show record. It needs an API key kept as an environment secret.
 
 ### Notes
+
+Discovery 2026-12-11 (web search of the API Terms of Service; the build environment cannot reach last.fm, so the full text and the API pages are not yet read):
+
+- Use is licensed for non-commercial purposes only. If the project's use is in doubt, the terms say to ask Last.fm.
+- The licence is "temporary and restricted to a small portion" of the data, with a Reasonable Usage Cap of 100 MB in total. Use, storage, publication or distribution above the cap is prohibited.
+- Last.fm sets rate limits at its sole discretion and forbids circumventing them. The number is not in the text found.
+- Consequence: this project commits its data to a public repository, which is storage and publication. Last.fm data would have to stay small (well under the cap), or be fetched and shown without being committed, or not be used. That is a licensing call for the owner, not an engineering one.
+- Open: the full terms text, whether the cap counts only stored data, the per-second rate, and which fields exist (artist and track listener and play counts, top tags, similar artists are the expected ones). A spike needs an API key from the owner as an environment secret.
+- Fit: Last.fm names are typed by users and are not Grateful Dead show data, so it would be lower trust and would need its own precedence and matching rules (W-0043), not a show-level connector.
