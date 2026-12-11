@@ -272,3 +272,7 @@ Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and
 ## 2026-12-11 — Git in tests
 
 The agent environment injects git signing through `GIT_CONFIG_COUNT` variables; tests that commit must set `GIT_CONFIG_COUNT=0` or commits fail with "failed to write commit object".
+
+## 2026-12-11 — Pages needs a manual switch
+
+The workflow token cannot create a Pages site (`POST /pages` returns 403). The owner sets Settings, Pages, Source to GitHub Actions once. Deploys from a branch other than `main` are refused by the default `github-pages` environment rule.

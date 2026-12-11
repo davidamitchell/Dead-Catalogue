@@ -290,3 +290,9 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-11 — Publish onto the run's own branch
 
 - Changed the per-leg publish: no `data/populate` branch and no PR. The leg commits `data/` onto the branch the run started from, rebasing if it moved. Owner decision; ADR-0023 and the workflow rule in copilot-instructions updated.
+
+## 2026-12-11 — Skills update and a GitHub Pages site
+
+- Updated the skills submodule to the latest.
+- Added `site/index.html` (placeholder) and a `pages` workflow (ADR-0024). Enabling Pages through the API was refused (403), so the owner must set Source to GitHub Actions in settings.
+- New backlog items W-0053 to W-0056: live site, first chart, exploration list, Last.fm assessment.

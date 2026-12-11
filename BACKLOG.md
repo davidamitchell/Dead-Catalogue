@@ -1334,3 +1334,75 @@ Populate legs now commit `data/` onto the branch the run started from (ADR-0023)
 - Wait for the last leg to succeed, then merge PR #8 and delete `data/populate`; keep the slice branch until then.
 - Check that the committed data matches the last leg's artifact, and that the legs after the rule change committed onto the slice branch.
 - Later runs started from `main` commit straight to `main`, with no PR.
+
+---
+
+## W-0053
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+The static site in `site/` is live on GitHub Pages at the repository's Pages address, and a change to `site/` on `main` redeploys it with no manual step.
+
+### Context
+
+The owner wants a user interface published to GitHub Pages, starting with the simplest page (ADR-0024). The `pages` workflow and a placeholder page exist. The owner must set Settings, Pages, Source to GitHub Actions once (the workflow token cannot). Deploys run from `main`, so the page appears after PR #8 merges.
+
+### Notes
+
+---
+
+## W-0054
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+The site shows at least one chart or table made from the published data, such as shows per year, with the data loaded in the browser from a file small enough to load quickly.
+
+### Context
+
+First step beyond the placeholder. The full exports are large, so the site needs a small extract. The extract is made by the pipeline, not by hand.
+
+### Notes
+
+---
+
+## W-0055
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A short written list of the explorations worth building (graphs, charts, patterns, ways to find insight in the data), each with the question it answers and the data it needs, chosen with the owner.
+
+### Context
+
+The owner wants to think about visualisations and ways to find patterns once the simplest site works. This is the analysis phase that the Guiding Policy keeps out of phase 1; it needs the policy revised when work starts.
+
+### Notes
+
+---
+
+## W-0056
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+Last.fm is assessed as a source: what it offers about the Dead (listening counts, tags, similar artists), its terms of use and rate limits, and whether it fits the connector rules. The result is a decision to build a connector, or a recorded reason not to.
+
+### Context
+
+The owner asked whether Last.fm can be integrated. It describes listening, not live shows, so it would add a different kind of fact from the current sources, not another show record. It needs an API key kept as an environment secret.
+
+### Notes
