@@ -50,14 +50,18 @@ def _load_all(conn: sqlite3.Connection, datasets: list[dict[str, Any]]) -> list[
 
 
 def main(argv: list[str]) -> int:
-    year = int(argv[0]) if argv else 1977
+    first, _, last = (argv[0] if argv else "1977").partition("-")
+    years = list(range(int(first), int(last or first) + 1))
+    year = years[0]
     argv = argv if len(argv) > 1 else [str(year), "5"]
     rest = [m for m in argv[1:] if m]
     months = list(range(1, 13)) if rest == ["all"] else [int(m) for m in rest]
     out = OUT
     out.mkdir(parents=True, exist_ok=True)
     started = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-    wanted = os.environ.get("RUN_ID") or f"populate-{year}-{'-'.join(map(str, months))}"
+    wanted = (
+        os.environ.get("RUN_ID") or f"populate-{years[0]}-{years[-1]}-{'-'.join(map(str, months))}"
+    )
     run_id = resolve_run_id(out, wanted, bool(os.environ.get("RESUME")))
     db = out / "catalogue.db"
     db.unlink(missing_ok=True)
@@ -82,7 +86,7 @@ def main(argv: list[str]) -> int:
             weeks = config.load().recheck_weeks
 
             def build(key: str) -> dict[str, Any]:
-                month = int(key[5:])
+                year, month = int(key[:4]), int(key[5:])
                 data, skipped = build_month(
                     fetcher,
                     config.load(),
@@ -99,7 +103,7 @@ def main(argv: list[str]) -> int:
             report = run_batches(
                 conn,
                 run_id,
-                [f"{year}-{m:02d}" for m in months],
+                [f"{y}-{m:02d}" for y in years for m in months],
                 build,
                 after_load=lambda key: export_all(conn, out / "data"),
             )
@@ -125,7 +129,7 @@ def main(argv: list[str]) -> int:
                     "started_at": started,
                     "finished_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "status": "ok",
-                    "note": f"{year} months {' '.join(map(str, months))}",
+                    "note": f"{years[0]}-{years[-1]} months {' '.join(map(str, months))}",
                 }
             ]
         }

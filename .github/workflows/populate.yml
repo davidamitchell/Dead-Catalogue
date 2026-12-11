@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       year:
+        description: "A year, or a range such as 1965-1995"
         default: "1977"
       months:
         description: "Space-separated month numbers, or all"
