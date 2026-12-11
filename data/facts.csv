@@ -28788,58 +28788,479 @@ show_date,show_number,field,value,source_id,source_ref
 1983-09-24,1,venue,Santa Cruz County Fairgrounds,deadlyarchive,shows.csv 1983-09-24
 1983-09-24,1,venue,Santa Cruz County Fairgrounds,gdshowsdb,c133e596-49e2-4dc8-8715-400893926fc5
 1983-09-24,1,venue,Santa Cruz County Fairgrounds,jerrybase,https://jerrybase.com/events/19830924-01
+1983-10-08,1,location,"Richmond, VA",deadlists,https://www.deadlists.com/index.php?show=1588&embed=1
 1983-10-08,1,location,"Richmond, VA",deadlyarchive,shows.csv 1983-10-08
 1983-10-08,1,location,"Richmond, VA",gdshowsdb,034ea58a-b397-4597-a1c8-cb9eccf6e06f
+1983-10-08,1,location,"Richmond, VA",jerrybase,https://jerrybase.com/events/19831008-01
+1983-10-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831008-01
+1983-10-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831008-01
+1983-10-08,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831008-01
+1983-10-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831008-01
+1983-10-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831008-01
+1983-10-08,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831008-01
+1983-10-08,1,recording_attachment,gd1983-10-08.111147.beyer-senn-daweez.d5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.111147.beyer-senn-daweez.d5scott.flac16
+1983-10-08,1,recording_attachment,gd1983-10-08.119831.aud.chasingwilma.flac24: only event on the date,catalogue,https://archive.org/metadata/gd1983-10-08.119831.aud.chasingwilma.flac24
+1983-10-08,1,recording_attachment,gd1983-10-08.119831.chasingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.119831.chasingwilma.flac24
+1983-10-08,1,recording_attachment,gd1983-10-08.123722.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.123722.flac16
+1983-10-08,1,recording_attachment,gd1983-10-08.135278.Unk-Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.135278.Unk-Hill.Keo.Flac2496
+1983-10-08,1,recording_attachment,gd1983-10-08.135279.Unk-Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.135279.Unk-Hill.Keo.Flac1644
+1983-10-08,1,recording_attachment,gd1983-10-08.137299.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.137299.senn421.miller.flac24
+1983-10-08,1,recording_attachment,gd1983-10-08.137317.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.137317.senn421.miller.flac16
+1983-10-08,1,recording_attachment,gd1983-10-08.143256.senn-mke2002.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.143256.senn-mke2002.holbrook.flac1644
+1983-10-08,1,recording_attachment,gd1983-10-08.143257.mke2002.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.143257.mke2002.holbrook.flac2448
+1983-10-08,1,recording_attachment,gd1983-10-08.143272.beyer.graves.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.143272.beyer.graves.flac1648
+1983-10-08,1,recording_attachment,gd1983-10-08.163814.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.163814.senn421.vita.miller.clugston.flac1648
+1983-10-08,1,recording_attachment,gd1983-10-08.163815.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.163815.senn421.vita.miller.clugston.flac2496
+1983-10-08,1,recording_attachment,gd1983-10-08.aud.unknown.chris-beach-prank.11364.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.aud.unknown.chris-beach-prank.11364.shnf
+1983-10-08,1,recording_attachment,gd1983-10-08.fob.atm11.chasingwilma.101936.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.fob.atm11.chasingwilma.101936.sbeok.flac16
+1983-10-08,1,recording_attachment,gd1983-10-08.fob.nak300.unknown.watson.100036.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.fob.nak300.unknown.watson.100036.flac16
+1983-10-08,1,recording_attachment,gd1983-10-08.senn441.silberman.miller.97883.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.senn441.silberman.miller.97883.sbeok.flac16
+1983-10-08,1,recording_attachment,gd1983-10-08.set-2.fob.senn421.lipton.gmb.89802.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-08.set-2.fob.senn421.lipton.gmb.89802.sbeok.flac16
+1983-10-08,1,recording_attachment,gd83-10-08.fob-aud.willy.11734.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-08.fob-aud.willy.11734.sbeok.shnf
+1983-10-08,1,recording_attachment,gd83-10-08.horvath.ladner.24156.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-08.horvath.ladner.24156.sbeok.shnf
+1983-10-08,1,venue,Richmond Coliseum,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1
 1983-10-08,1,venue,Richmond Coliseum,deadlyarchive,shows.csv 1983-10-08
 1983-10-08,1,venue,Richmond Coliseum,gdshowsdb,034ea58a-b397-4597-a1c8-cb9eccf6e06f
+1983-10-08,1,venue,Richmond Coliseum,jerrybase,https://jerrybase.com/events/19831008-01
+1983-10-09,1,location,"Greensboro, NC",deadlists,https://www.deadlists.com/index.php?show=1589&embed=1
 1983-10-09,1,location,"Greensboro, NC",deadlyarchive,shows.csv 1983-10-09
 1983-10-09,1,location,"Greensboro, NC",gdshowsdb,d94b42e5-0bb6-45fe-81e4-cce6d12fa144
+1983-10-09,1,location,"Greensboro, NC",jerrybase,https://jerrybase.com/events/19831009-01
+1983-10-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831009-01
+1983-10-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831009-01
+1983-10-09,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831009-01
+1983-10-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831009-01
+1983-10-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831009-01
+1983-10-09,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831009-01
+1983-10-09,1,recording_attachment,gd1983-10-09.111240.Sennheiser421daweez.d5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-09.111240.Sennheiser421daweez.d5scott.flac16
+1983-10-09,1,recording_attachment,gd1983-10-09.120042.aud.chasingwilma.flac24: only event on the date,catalogue,https://archive.org/metadata/gd1983-10-09.120042.aud.chasingwilma.flac24
+1983-10-09,1,recording_attachment,gd1983-10-09.120042.chasingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-09.120042.chasingwilma.flac24
+1983-10-09,1,recording_attachment,gd1983-10-09.135283.Unk-Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-09.135283.Unk-Hill.Keo.Flac1644
+1983-10-09,1,recording_attachment,gd1983-10-09.135284.Unk-Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-09.135284.Unk-Hill.Keo.Flac2496
+1983-10-09,1,recording_attachment,gd1983-10-09.137300.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-09.137300.senn421.miller.flac24
+1983-10-09,1,recording_attachment,gd1983-10-09.137321.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-09.137321.senn421.miller.flac16
+1983-10-09,1,recording_attachment,gd1983-10-09.143494.beyerm88-graves.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-09.143494.beyerm88-graves.flac1648
+1983-10-09,1,recording_attachment,gd1983-10-09.fob.atm11.chasingwilma.101937.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-09.fob.atm11.chasingwilma.101937.sbeok.flac16
+1983-10-09,1,recording_attachment,gd1983-10-09.set-2.fob.senn421.lipton.gmb.89786.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-09.set-2.fob.senn421.lipton.gmb.89786.sbeok.flac16
+1983-10-09,1,recording_attachment,gd83-10-09.atm.welch.5077.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-09.atm.welch.5077.sbeok.shnf
+1983-10-09,1,venue,Greensboro Coliseum,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1
 1983-10-09,1,venue,Greensboro Coliseum,deadlyarchive,shows.csv 1983-10-09
 1983-10-09,1,venue,Greensboro Coliseum,gdshowsdb,d94b42e5-0bb6-45fe-81e4-cce6d12fa144
+1983-10-09,1,venue,Greensboro Coliseum,jerrybase,https://jerrybase.com/events/19831009-01
+1983-10-11,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1590&embed=1
 1983-10-11,1,location,"New York, NY",deadlyarchive,shows.csv 1983-10-11
 1983-10-11,1,location,"New York, NY",gdshowsdb,5b2360e4-ce11-46d5-90c1-f4d751d9108f
+1983-10-11,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19831011-01
+1983-10-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831011-01
+1983-10-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831011-01
+1983-10-11,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831011-01
+1983-10-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831011-01
+1983-10-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831011-01
+1983-10-11,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831011-01
+1983-10-11,1,recording_attachment,gd1983-10-11.118673.atm11.chasingwilma.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.118673.atm11.chasingwilma.flac16
+1983-10-11,1,recording_attachment,gd1983-10-11.120001.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.120001.mtx.dusborne.flac16
+1983-10-11,1,recording_attachment,gd1983-10-11.122215.audio-technia.chaisingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.122215.audio-technia.chaisingwilma.flac24
+1983-10-11,1,recording_attachment,gd1983-10-11.135250.mtx.v2.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.135250.mtx.v2.dusborne.flac16
+1983-10-11,1,recording_attachment,gd1983-10-11.135285.Unk-Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.135285.Unk-Hill.Keo.Flac1644
+1983-10-11,1,recording_attachment,gd1983-10-11.135286.Unk-Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.135286.Unk-Hill.Keo.Flac2496
+1983-10-11,1,recording_attachment,gd1983-10-11.137301.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.137301.senn421.miller.flac24
+1983-10-11,1,recording_attachment,gd1983-10-11.137322.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.137322.senn421.miller.flac16
+1983-10-11,1,recording_attachment,gd1983-10-11.143046.beyer.m160.wise.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.143046.beyer.m160.wise.miller.clugston.flac1648
+1983-10-11,1,recording_attachment,gd1983-10-11.143047.beyer.m160.wise.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.143047.beyer.m160.wise.miller.clugston.flac2496
+1983-10-11,1,recording_attachment,gd1983-10-11.143258.senn421-beyer-m201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.143258.senn421-beyer-m201.holbrook.flac1644
+1983-10-11,1,recording_attachment,gd1983-10-11.143259.senn421-beyer-m201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.143259.senn421-beyer-m201.holbrook.flac2448
+1983-10-11,1,recording_attachment,gd1983-10-11.143610.fob.nak700.cohen.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.143610.fob.nak700.cohen.miller.clugston.flac1648
+1983-10-11,1,recording_attachment,gd1983-10-11.143611.fob.nak700.cohen.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.143611.fob.nak700.cohen.miller.clugston.flac2496
+1983-10-11,1,recording_attachment,gd1983-10-11.148171.2nd.set.fob.akg.d330bt.senn421.hecht.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.148171.2nd.set.fob.akg.d330bt.senn421.hecht.miller.clugston.flac1648
+1983-10-11,1,recording_attachment,gd1983-10-11.148172.2nd.set.fob.akg.d330bt.senn421.hecht.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.148172.2nd.set.fob.akg.d330bt.senn421.hecht.miller.clugston.flac2496
+1983-10-11,1,recording_attachment,gd1983-10-11.152504.Beyer-M160-unknown-onemoreshot.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.152504.Beyer-M160-unknown-onemoreshot.shnf
+1983-10-11,1,recording_attachment,gd1983-10-11.163828.beyer.m88.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.163828.beyer.m88.vita.miller.clugston.flac1648
+1983-10-11,1,recording_attachment,gd1983-10-11.163829.beyer.m88.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.163829.beyer.m88.vita.miller.clugston.flac2496
+1983-10-11,1,recording_attachment,gd1983-10-11.167345.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.167345.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648
+1983-10-11,1,recording_attachment,gd1983-10-11.167346.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.167346.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496
+1983-10-11,1,recording_attachment,gd1983-10-11.168941.mtx.seamons.ht170.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.168941.mtx.seamons.ht170.flac16
+1983-10-11,1,recording_attachment,gd1983-10-11.beyerM160.wise.miller.32644.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.beyerM160.wise.miller.32644.sbeok.flac16
+1983-10-11,1,recording_attachment,gd1983-10-11.beyerm201.pinney.russjcan.103298.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.beyerm201.pinney.russjcan.103298.flac16
+1983-10-11,1,recording_attachment,gd1983-10-11.fob.atm11.chasingwilma.101949.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.fob.atm11.chasingwilma.101949.sbeok.flac16
+1983-10-11,1,recording_attachment,gd1983-10-11.fob.atm11.chasingwilma.fix.102106.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.fob.atm11.chasingwilma.fix.102106.sbeok.flac16
+1983-10-11,1,recording_attachment,gd1983-10-11.sbd.harrell.14525.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.sbd.harrell.14525.shnf
+1983-10-11,1,recording_attachment,gd1983-10-11.senn441-u87.eaton.miller.91124.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-11.senn441-u87.eaton.miller.91124.sbeok.flac16
+1983-10-11,1,recording_attachment,gd83-10-11.sbd.bertha-ashley.26459.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-11.sbd.bertha-ashley.26459.sbeok.flacf
+1983-10-11,1,recording_attachment,gd83-10-11.sbd.braverman.7372.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-11.sbd.braverman.7372.sbeok.shnf
+1983-10-11,1,recording_attachment,gd83-10-11.sbd.harrell.7339.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-11.sbd.harrell.7339.sbeok.shnf
+1983-10-11,1,recording_attachment,gd83-10-11.silberman.gustin.344.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-11.silberman.gustin.344.sbeok.shnf
+1983-10-11,1,tag,official-release,jerrybase,https://jerrybase.com/events/19831011-01
+1983-10-11,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1
 1983-10-11,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1983-10-11
 1983-10-11,1,venue,Madison Square Garden,gdshowsdb,5b2360e4-ce11-46d5-90c1-f4d751d9108f
+1983-10-11,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19831011-01
+1983-10-12,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1591&embed=1
 1983-10-12,1,location,"New York, NY",deadlyarchive,shows.csv 1983-10-12
 1983-10-12,1,location,"New York, NY",gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2
+1983-10-12,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19831012-01
+1983-10-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831012-01
+1983-10-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831012-01
+1983-10-12,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831012-01
+1983-10-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831012-01
+1983-10-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831012-01
+1983-10-12,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831012-01
+1983-10-12,1,recording_attachment,gd1983-10-12.117774.Sennheiser421.daweez.d5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.117774.Sennheiser421.daweez.d5scott.flac16
+1983-10-12,1,recording_attachment,gd1983-10-12.122216.senn.chaisingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.122216.senn.chaisingwilma.flac24
+1983-10-12,1,recording_attachment,gd1983-10-12.135251.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.135251.mtx.dusborne.flac16
+1983-10-12,1,recording_attachment,gd1983-10-12.135289.Unk-Nak100-Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.135289.Unk-Nak100-Hill.Keo.Flac2496
+1983-10-12,1,recording_attachment,gd1983-10-12.135290.Unk-Nak100-Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.135290.Unk-Nak100-Hill.Keo.Flac1644
+1983-10-12,1,recording_attachment,gd1983-10-12.137302.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.137302.senn421.miller.flac24
+1983-10-12,1,recording_attachment,gd1983-10-12.137323.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.137323.senn421.miller.flac16
+1983-10-12,1,recording_attachment,gd1983-10-12.140818.s1s2p.akg24.miller.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.140818.s1s2p.akg24.miller.flac2496
+1983-10-12,1,recording_attachment,gd1983-10-12.141012.set1.2p.akg.cm.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.141012.set1.2p.akg.cm.miller.flac1644
+1983-10-12,1,recording_attachment,gd1983-10-12.143608.fob.nak700.cohen.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.143608.fob.nak700.cohen.miller.clugston.flac1648
+1983-10-12,1,recording_attachment,gd1983-10-12.143609.fob.nak700.cohen.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.143609.fob.nak700.cohen.miller.clugston.flac2496
+1983-10-12,1,recording_attachment,gd1983-10-12.163835.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.163835.senn421.vita.miller.clugston.flac1648
+1983-10-12,1,recording_attachment,gd1983-10-12.163836.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.163836.senn421.vita.miller.clugston.flac2496
+1983-10-12,1,recording_attachment,gd1983-10-12.167752.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.167752.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648
+1983-10-12,1,recording_attachment,gd1983-10-12.167753.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.167753.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496
+1983-10-12,1,recording_attachment,gd1983-10-12.168943.mtx.seamons.ht171.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.168943.mtx.seamons.ht171.flac16
+1983-10-12,1,recording_attachment,gd1983-10-12.beyerm160.rumrunners.99070.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.beyerm160.rumrunners.99070.shnf
+1983-10-12,1,recording_attachment,gd1983-10-12.mtx.groves.92461.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.mtx.groves.92461.sbeok.flac16
+1983-10-12,1,recording_attachment,gd1983-10-12.neumannU87-senn421.lance.30827.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.neumannU87-senn421.lance.30827.flac16
+1983-10-12,1,recording_attachment,gd1983-10-12.senn421.grabski.33340.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.senn421.grabski.33340.flac16
+1983-10-12,1,recording_attachment,gd1983-10-12.senn441-u87.eaton.miller.91125.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.senn441-u87.eaton.miller.91125.sbeok.flac16
+1983-10-12,1,recording_attachment,gd1983-10-12.senn441.chasingwilma.101954.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-12.senn441.chasingwilma.101954.sbeok.flac16
+1983-10-12,1,recording_attachment,gd83-10-12.aud.gustin.345.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-12.aud.gustin.345.sbeok.shnf
+1983-10-12,1,recording_attachment,gd83-10-12.sbd.harrell.8112.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-12.sbd.harrell.8112.sbeok.shnf
+1983-10-12,1,tag,official-release,jerrybase,https://jerrybase.com/events/19831012-01
+1983-10-12,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1
 1983-10-12,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1983-10-12
 1983-10-12,1,venue,Madison Square Garden,gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2
+1983-10-12,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19831012-01
+1983-10-14,1,location,"Hartford, CT",deadlists,https://www.deadlists.com/index.php?show=1592&embed=1
 1983-10-14,1,location,"Hartford, CT",deadlyarchive,shows.csv 1983-10-14
 1983-10-14,1,location,"Hartford, CT",gdshowsdb,38203daf-5a70-464e-afad-1864237e230d
+1983-10-14,1,location,"Hartford, CT",jerrybase,https://jerrybase.com/events/19831014-01
+1983-10-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831014-01
+1983-10-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831014-01
+1983-10-14,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831014-01
+1983-10-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831014-01
+1983-10-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831014-01
+1983-10-14,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831014-01
+1983-10-14,1,recording_attachment,gd1983-10-14.122237.audio-technia.chaisingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.122237.audio-technia.chaisingwilma.flac24
+1983-10-14,1,recording_attachment,gd1983-10-14.135319.Unk-Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.135319.Unk-Hill.Keo.Flac2496
+1983-10-14,1,recording_attachment,gd1983-10-14.135320.Unk-Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.135320.Unk-Hill.Keo.Flac1644
+1983-10-14,1,recording_attachment,gd1983-10-14.137303.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.137303.senn421.miller.flac24
+1983-10-14,1,recording_attachment,gd1983-10-14.137326.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.137326.senn421.miller.flac16
+1983-10-14,1,recording_attachment,gd1983-10-14.143260.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.143260.beyerm201.holbrook.flac1644
+1983-10-14,1,recording_attachment,gd1983-10-14.143261.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.143261.beyerm201.holbrook.flac2448
+1983-10-14,1,recording_attachment,gd1983-10-14.150969.sbd.eaton-latvala.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.150969.sbd.eaton-latvala.miller.flac1644
+1983-10-14,1,recording_attachment,gd1983-10-14.151153.senn-neumann.eaton.miller.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.151153.senn-neumann.eaton.miller.flac2496
+1983-10-14,1,recording_attachment,gd1983-10-14.151597.senn.neumann.blend.cm.eaton.miller.t.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.151597.senn.neumann.blend.cm.eaton.miller.t.flac16
+1983-10-14,1,recording_attachment,gd1983-10-14.153345.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.153345.mtx.dusborne.flac16
+1983-10-14,1,recording_attachment,gd1983-10-14.155720.mtx.seamons.ht139.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.155720.mtx.seamons.ht139.flac16
+1983-10-14,1,recording_attachment,gd1983-10-14.155763.beyerm160-ficca.miller.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.155763.beyerm160-ficca.miller.flac2496
+1983-10-14,1,recording_attachment,gd1983-10-14.156564.fob.beyer.m160.cm.ficca.miller.t.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.156564.fob.beyer.m160.cm.ficca.miller.t.flac1644
+1983-10-14,1,recording_attachment,gd1983-10-14.163912.nak304.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.163912.nak304.vita.miller.clugston.flac1648
+1983-10-14,1,recording_attachment,gd1983-10-14.163913.nak304.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.163913.nak304.vita.miller.clugston.flac2496
+1983-10-14,1,recording_attachment,gd1983-10-14.165105.mtx.photolean.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.165105.mtx.photolean.flac1644
+1983-10-14,1,recording_attachment,gd1983-10-14.167367.senn441.lamarre.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.167367.senn441.lamarre.miller.clugston.flac1648
+1983-10-14,1,recording_attachment,gd1983-10-14.167368.senn441.lamarre.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.167368.senn441.lamarre.miller.clugston.flac2496
+1983-10-14,1,recording_attachment,gd1983-10-14.aud.morris.111055.sbeok.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.aud.morris.111055.sbeok.flac24
+1983-10-14,1,recording_attachment,gd1983-10-14.fob.atm11.chasingwilma.101999.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.fob.atm11.chasingwilma.101999.flac16
+1983-10-14,1,recording_attachment,gd1983-10-14.nak300.barfield-lane.103234.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.nak300.barfield-lane.103234.flac24
+1983-10-14,1,recording_attachment,gd1983-10-14.nak300.friend-morrone.124718.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.nak300.friend-morrone.124718.flac1644
+1983-10-14,1,recording_attachment,gd1983-10-14.nak300.morris.102056.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.nak300.morris.102056.sbeok.flac16
+1983-10-14,1,recording_attachment,gd1983-10-14.nak700.mow.32360.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.nak700.mow.32360.sbeok.flac16
+1983-10-14,1,recording_attachment,gd1983-10-14.senn421.wise.miller.103233.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-14.senn421.wise.miller.103233.flac16
+1983-10-14,1,recording_attachment,gd83-10-14.beyer-ficca-brennan.ficca.20023.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-14.beyer-ficca-brennan.ficca.20023.sbeok.shnf
+1983-10-14,1,recording_attachment,gd83-10-14.horvath-atm.dodd.16907.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-14.horvath-atm.dodd.16907.sbeok.shnf
+1983-10-14,1,tag,official-release,jerrybase,https://jerrybase.com/events/19831014-01
+1983-10-14,1,venue,Hartford Civic Center,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1
 1983-10-14,1,venue,Hartford Civic Center,deadlyarchive,shows.csv 1983-10-14
 1983-10-14,1,venue,Hartford Civic Center,gdshowsdb,38203daf-5a70-464e-afad-1864237e230d
+1983-10-14,1,venue,Hartford Civic Center,jerrybase,https://jerrybase.com/events/19831014-01
+1983-10-15,1,location,"Hartford, CT",deadlists,https://www.deadlists.com/index.php?show=1593&embed=1
 1983-10-15,1,location,"Hartford, CT",deadlyarchive,shows.csv 1983-10-15
 1983-10-15,1,location,"Hartford, CT",gdshowsdb,0dc0e6da-2aab-4599-8965-024ad3f4e8af
+1983-10-15,1,location,"Hartford, CT",jerrybase,https://jerrybase.com/events/19831015-01
+1983-10-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831015-01
+1983-10-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831015-01
+1983-10-15,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831015-01
+1983-10-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831015-01
+1983-10-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831015-01
+1983-10-15,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831015-01
+1983-10-15,1,recording_attachment,gd1983-10-15.110904.Sennheiser421-daweez.D5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.110904.Sennheiser421-daweez.D5scott.flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.122371.chasingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.122371.chasingwilma.flac24
+1983-10-15,1,recording_attachment,gd1983-10-15.135291.Nak100-Unk-Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.135291.Nak100-Unk-Hill.Keo.Flac2496
+1983-10-15,1,recording_attachment,gd1983-10-15.135292.Nak100-Unk-Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.135292.Nak100-Unk-Hill.Keo.Flac1644
+1983-10-15,1,recording_attachment,gd1983-10-15.135914.nak300.schley.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.135914.nak300.schley.flac1644
+1983-10-15,1,recording_attachment,gd1983-10-15.137304.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.137304.senn421.miller.flac24
+1983-10-15,1,recording_attachment,gd1983-10-15.137327.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.137327.senn421.miller.flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.138812.set2.FOB.Beyer.billydee.Sellers.Noel.t-flac24.fix: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.138812.set2.FOB.Beyer.billydee.Sellers.Noel.t-flac24.fix
+1983-10-15,1,recording_attachment,gd1983-10-15.138858.FOB.Senn441.Silberman.Gastwirt.Miller.Noel.t-flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.138858.FOB.Senn441.Silberman.Gastwirt.Miller.Noel.t-flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.143262.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.143262.beyerm201.holbrook.flac1644
+1983-10-15,1,recording_attachment,gd1983-10-15.143263.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.143263.beyerm201.holbrook.flac2448
+1983-10-15,1,recording_attachment,gd1983-10-15.143302.mke2002.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.143302.mke2002.holbrook.flac1644
+1983-10-15,1,recording_attachment,gd1983-10-15.143303.mke2002.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.143303.mke2002.holbrook.flac2448
+1983-10-15,1,recording_attachment,gd1983-10-15.143606.fob.nak700.cohen.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.143606.fob.nak700.cohen.miller.clugston.flac2496
+1983-10-15,1,recording_attachment,gd1983-10-15.143607.fob.nak700.cohen.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.143607.fob.nak700.cohen.miller.clugston.flac1648
+1983-10-15,1,recording_attachment,gd1983-10-15.145259.s2.fob.beyer180.billydee.sellers.noel.t-flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.145259.s2.fob.beyer180.billydee.sellers.noel.t-flac1644
+1983-10-15,1,recording_attachment,gd1983-10-15.157659.aud.carpenter.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.157659.aud.carpenter.flac2448
+1983-10-15,1,recording_attachment,gd1983-10-15.164038.senn441.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.164038.senn441.vita.miller.clugston.flac1648
+1983-10-15,1,recording_attachment,gd1983-10-15.164039.senn441.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.164039.senn441.vita.miller.clugston.flac2496
+1983-10-15,1,recording_attachment,gd1983-10-15.164830.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.164830.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648
+1983-10-15,1,recording_attachment,gd1983-10-15.164831.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.164831.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496
+1983-10-15,1,recording_attachment,gd1983-10-15.165106.mtx.photolean.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.165106.mtx.photolean.flac1644
+1983-10-15,1,recording_attachment,gd1983-10-15.167591.shure.sm57.kelley.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.167591.shure.sm57.kelley.miller.clugston.flac1648
+1983-10-15,1,recording_attachment,gd1983-10-15.167592.shure.sm57.kelley.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.167592.shure.sm57.kelley.miller.clugston.flac2496
+1983-10-15,1,recording_attachment,gd1983-10-15.168625.sbd.remastered.flegel.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.168625.sbd.remastered.flegel.flac1644
+1983-10-15,1,recording_attachment,gd1983-10-15.aud.morris.111056.sbeok.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.aud.morris.111056.sbeok.flac24
+1983-10-15,1,recording_attachment,gd1983-10-15.beyerm160.dyche.103306.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.beyerm160.dyche.103306.flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.fob-senn441-silberman.andyg.346.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.fob-senn441-silberman.andyg.346.shnf
+1983-10-15,1,recording_attachment,gd1983-10-15.fob.atm11.chasingwilma.102000.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.fob.atm11.chasingwilma.102000.flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.fob.nak700.mow.32293.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.fob.nak700.mow.32293.sbeok.flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.fob.senn421.coyotte.muletaper.88018.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.fob.senn421.coyotte.muletaper.88018.sbeok.flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.fob.senn441.silberman.miller.93751.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.fob.senn441.silberman.miller.93751.sbeok.flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.mtx.seamons.99326.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.mtx.seamons.99326.sbeok.flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.nak300.friend-morrone.124552.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.nak300.friend-morrone.124552.flac1644
+1983-10-15,1,recording_attachment,gd1983-10-15.nak300.morris.102058.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.nak300.morris.102058.sbeok.flac16
+1983-10-15,1,recording_attachment,gd1983-10-15.sbd.unknown.12617.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-15.sbd.unknown.12617.shnf
+1983-10-15,1,recording_attachment,gd83-10-15.beyer-ficca-brennan.ficca.20024.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-15.beyer-ficca-brennan.ficca.20024.sbeok.shnf
+1983-10-15,1,recording_attachment,gd83-10-15.sbd.harrell.7313.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-15.sbd.harrell.7313.sbeok.shnf
+1983-10-15,1,venue,Hartford Civic Center,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1
 1983-10-15,1,venue,Hartford Civic Center,deadlyarchive,shows.csv 1983-10-15
 1983-10-15,1,venue,Hartford Civic Center,gdshowsdb,0dc0e6da-2aab-4599-8965-024ad3f4e8af
+1983-10-15,1,venue,Hartford Civic Center,jerrybase,https://jerrybase.com/events/19831015-01
+1983-10-17,1,location,"Lake Placid, NY",deadlists,https://www.deadlists.com/index.php?show=1594&embed=1
 1983-10-17,1,location,"Lake Placid, NY",deadlyarchive,shows.csv 1983-10-17
 1983-10-17,1,location,"Lake Placid, NY",gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7
+1983-10-17,1,location,"Lake Placid, NY",jerrybase,https://jerrybase.com/events/19831017-01
+1983-10-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831017-01
+1983-10-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831017-01
+1983-10-17,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831017-01
+1983-10-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831017-01
+1983-10-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831017-01
+1983-10-17,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831017-01
+1983-10-17,1,recording_attachment,gd1983-10-17.111611.Sennheiser.daweez.d5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.111611.Sennheiser.daweez.d5scott.flac16
+1983-10-17,1,recording_attachment,gd1983-10-17.122384.chaisingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.122384.chaisingwilma.flac24
+1983-10-17,1,recording_attachment,gd1983-10-17.135187.Unk-Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.135187.Unk-Hill.Keo.Flac1644
+1983-10-17,1,recording_attachment,gd1983-10-17.135188.Unk-Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.135188.Unk-Hill.Keo.Flac2496
+1983-10-17,1,recording_attachment,gd1983-10-17.137305.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.137305.senn421.miller.flac24
+1983-10-17,1,recording_attachment,gd1983-10-17.137328.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.137328.senn421.miller.flac16
+1983-10-17,1,recording_attachment,gd1983-10-17.143304.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.143304.beyerm201.holbrook.flac1644
+1983-10-17,1,recording_attachment,gd1983-10-17.143305.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.143305.beyerm201.holbrook.flac2448
+1983-10-17,1,recording_attachment,gd1983-10-17.143306.mke2002.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.143306.mke2002.holbrook.flac1644
+1983-10-17,1,recording_attachment,gd1983-10-17.143307.mke2002.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.143307.mke2002.holbrook.flac2448
+1983-10-17,1,recording_attachment,gd1983-10-17.148173.fob.akg.d330bt.senn421.hecht.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.148173.fob.akg.d330bt.senn421.hecht.miller.clugston.flac1648
+1983-10-17,1,recording_attachment,gd1983-10-17.148174.fob.akg.d330bt.senn421.hecht.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.148174.fob.akg.d330bt.senn421.hecht.miller.clugston.flac2496
+1983-10-17,1,recording_attachment,gd1983-10-17.164608.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.164608.senn421.vita.miller.clugston.flac1648
+1983-10-17,1,recording_attachment,gd1983-10-17.164609.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.164609.senn421.vita.miller.clugston.flac2496
+1983-10-17,1,recording_attachment,gd1983-10-17.166001.AudioTechnica.caffrey.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.166001.AudioTechnica.caffrey.flac1644
+1983-10-17,1,recording_attachment,gd1983-10-17.175475.Beyer.M-400.mattes.Renninger.Carbonetta.noel.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.175475.Beyer.M-400.mattes.Renninger.Carbonetta.noel.flac2496
+1983-10-17,1,recording_attachment,gd1983-10-17.fob.beyer.dyche.105301.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.fob.beyer.dyche.105301.flac16
+1983-10-17,1,recording_attachment,gd1983-10-17.fob.senn421.chasingwilma.102070.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.fob.senn421.chasingwilma.102070.flac16
+1983-10-17,1,recording_attachment,gd1983-10-17.mtx.seamons.91192.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.mtx.seamons.91192.sbeok.shnf
+1983-10-17,1,recording_attachment,gd1983-10-17.mtx.seamons.fix-91192.91239.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.mtx.seamons.fix-91192.91239.sbeok.shnf
+1983-10-17,1,recording_attachment,gd1983-10-17.mtx.seamons.fix2.92424.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.mtx.seamons.fix2.92424.sbeok.flac16
+1983-10-17,1,recording_attachment,gd1983-10-17.senn441-u87.eaton.miller.91126.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.senn441-u87.eaton.miller.91126.sbeok.flac16
+1983-10-17,1,recording_attachment,gd1983-10-17.senn441.jackson.gmb.88957.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-17.senn441.jackson.gmb.88957.sbeok.flac16
+1983-10-17,1,recording_attachment,gd83-10-17.sbd.miller.27585.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-17.sbd.miller.27585.sbeok.flacf
+1983-10-17,1,recording_attachment,gd83-10-17.sennheiser.skank-levy.347.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-17.sennheiser.skank-levy.347.sbeok.shnf
+1983-10-17,1,recording_attachment,gd83-10-17.set1-sbd.skankweed.26460.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-17.set1-sbd.skankweed.26460.sbeok.shnf
+1983-10-17,1,venue,Olympic Arena,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1
 1983-10-17,1,venue,Olympic Center,deadlyarchive,shows.csv 1983-10-17
 1983-10-17,1,venue,Olympic Center,gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7
+1983-10-17,1,venue,Olympic Center,jerrybase,https://jerrybase.com/events/19831017-01
+1983-10-18,1,location,"Portland, ME",deadlists,https://www.deadlists.com/index.php?show=1595&embed=1
 1983-10-18,1,location,"Portland, ME",deadlyarchive,shows.csv 1983-10-18
 1983-10-18,1,location,"Portland, ME",gdshowsdb,db44e119-6eca-46ca-a3f4-1db51e8b506e
+1983-10-18,1,location,"Portland, ME",jerrybase,https://jerrybase.com/events/19831018-01
+1983-10-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831018-01
+1983-10-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831018-01
+1983-10-18,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831018-01
+1983-10-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831018-01
+1983-10-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831018-01
+1983-10-18,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831018-01
+1983-10-18,1,recording_attachment,gd1983-10-18.112006.Sennheiser.daweez.d5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.112006.Sennheiser.daweez.d5scott.flac16
+1983-10-18,1,recording_attachment,gd1983-10-18.120128.nak700.dyche.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.120128.nak700.dyche.flac16
+1983-10-18,1,recording_attachment,gd1983-10-18.122385.chaisingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.122385.chaisingwilma.flac24
+1983-10-18,1,recording_attachment,gd1983-10-18.135185.Unk-Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.135185.Unk-Hill.Keo.Flac1644
+1983-10-18,1,recording_attachment,gd1983-10-18.135186.Unk-Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.135186.Unk-Hill.Keo.Flac2496
+1983-10-18,1,recording_attachment,gd1983-10-18.137306.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.137306.senn421.miller.flac24
+1983-10-18,1,recording_attachment,gd1983-10-18.137330.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.137330.senn421.miller.flac16
+1983-10-18,1,recording_attachment,gd1983-10-18.140356.sbd.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.140356.sbd.eaton.miller.clugston.flac1648
+1983-10-18,1,recording_attachment,gd1983-10-18.143308.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.143308.beyerm201.holbrook.flac1644
+1983-10-18,1,recording_attachment,gd1983-10-18.143309.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.143309.beyerm201.holbrook.flac2448
+1983-10-18,1,recording_attachment,gd1983-10-18.144721.aud.lamarre.berger.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.144721.aud.lamarre.berger.flac24
+1983-10-18,1,recording_attachment,gd1983-10-18.144722.aud.lamarre.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.144722.aud.lamarre.berger.flac16
+1983-10-18,1,recording_attachment,gd1983-10-18.155810.mtx.tobin.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.155810.mtx.tobin.flac16
+1983-10-18,1,recording_attachment,gd1983-10-18.155811.dts.tobin.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.155811.dts.tobin.flac16
+1983-10-18,1,recording_attachment,gd1983-10-18.155812.5-1.tobin.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.155812.5-1.tobin.flac1648
+1983-10-18,1,recording_attachment,gd1983-10-18.164040.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.164040.senn421.vita.miller.clugston.flac1648
+1983-10-18,1,recording_attachment,gd1983-10-18.164041.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.164041.senn421.vita.miller.clugston.flac2496
+1983-10-18,1,recording_attachment,gd1983-10-18.166002.AudioTechnica.caffrey.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.166002.AudioTechnica.caffrey.flac1644
+1983-10-18,1,recording_attachment,gd1983-10-18.aud.carpenter.andrewf.87180.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.aud.carpenter.andrewf.87180.flac16
+1983-10-18,1,recording_attachment,gd1983-10-18.aud.morris.111057.sbeok.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.aud.morris.111057.sbeok.flac24
+1983-10-18,1,recording_attachment,gd1983-10-18.fob.chasingwilma.102071.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.fob.chasingwilma.102071.flac16
+1983-10-18,1,recording_attachment,gd1983-10-18.fob.nak300.morris.102059.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.fob.nak300.morris.102059.sbeok.flac16
+1983-10-18,1,recording_attachment,gd1983-10-18.senn441-u87.eaton.miller.91344.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-18.senn441-u87.eaton.miller.91344.sbeok.flac16
+1983-10-18,1,recording_attachment,gd83-10-18.aud.dodd.12484.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-18.aud.dodd.12484.sbeok.shnf
+1983-10-18,1,venue,Cumberland County Civic Center,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1
 1983-10-18,1,venue,Cumberland County Civic Center,deadlyarchive,shows.csv 1983-10-18
 1983-10-18,1,venue,Cumberland County Civic Center,gdshowsdb,db44e119-6eca-46ca-a3f4-1db51e8b506e
+1983-10-18,1,venue,Cumberland County Civic Center,jerrybase,https://jerrybase.com/events/19831018-01
+1983-10-20,1,location,"Worcester, MA",deadlists,https://www.deadlists.com/index.php?show=1596&embed=1
 1983-10-20,1,location,"Worcester, MA",deadlyarchive,shows.csv 1983-10-20
 1983-10-20,1,location,"Worcester, MA",gdshowsdb,e164dcce-c6cf-41bc-8883-d6c0a7e364e9
+1983-10-20,1,location,"Worcester, MA",jerrybase,https://jerrybase.com/events/19831020-01
+1983-10-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831020-01
+1983-10-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831020-01
+1983-10-20,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831020-01
+1983-10-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831020-01
+1983-10-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831020-01
+1983-10-20,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831020-01
+1983-10-20,1,recording_attachment,gd1983-10-20.111381.Sennheiser421.daweez.d5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.111381.Sennheiser421.daweez.d5scott.flac16
+1983-10-20,1,recording_attachment,gd1983-10-20.122445.chasingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.122445.chasingwilma.flac24
+1983-10-20,1,recording_attachment,gd1983-10-20.135088.Nak100CP4.Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.135088.Nak100CP4.Hill.Keo.Flac1644
+1983-10-20,1,recording_attachment,gd1983-10-20.135089.Nak100CP4.Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.135089.Nak100CP4.Hill.Keo.Flac2496
+1983-10-20,1,recording_attachment,gd1983-10-20.137307.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.137307.senn421.miller.flac24
+1983-10-20,1,recording_attachment,gd1983-10-20.137331.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.137331.senn421.miller.flac16
+1983-10-20,1,recording_attachment,gd1983-10-20.139323.FOB.Senn441.Silberman.Miller.Noel.t-flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.139323.FOB.Senn441.Silberman.Miller.Noel.t-flac16
+1983-10-20,1,recording_attachment,gd1983-10-20.143325.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.143325.beyerm201.holbrook.flac1644
+1983-10-20,1,recording_attachment,gd1983-10-20.143326.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.143326.beyerm201.holbrook.flac2448
+1983-10-20,1,recording_attachment,gd1983-10-20.144723.aud.lamarre.berger.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.144723.aud.lamarre.berger.flac24
+1983-10-20,1,recording_attachment,gd1983-10-20.144724.aud.lamarre.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.144724.aud.lamarre.berger.flac16
+1983-10-20,1,recording_attachment,gd1983-10-20.156192.senn441.silberman.gastwirt.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.156192.senn441.silberman.gastwirt.miller.flac16
+1983-10-20,1,recording_attachment,gd1983-10-20.164899.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.164899.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648
+1983-10-20,1,recording_attachment,gd1983-10-20.164900.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.164900.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496
+1983-10-20,1,recording_attachment,gd1983-10-20.aud.morris.111058.sbeok.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.aud.morris.111058.sbeok.flac24
+1983-10-20,1,recording_attachment,gd1983-10-20.fob.atm11.chasingwilma.102125.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.fob.atm11.chasingwilma.102125.flac16
+1983-10-20,1,recording_attachment,gd1983-10-20.nak300.morris.102060.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-20.nak300.morris.102060.sbeok.flac16
+1983-10-20,1,recording_attachment,gd83-10-20.akg-mow.ford.28406.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-20.akg-mow.ford.28406.sbeok.flac16
+1983-10-20,1,recording_attachment,gd83-10-20.ficca-brennan.markezin.19515.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-20.ficca-brennan.markezin.19515.sbeok.shnf
+1983-10-20,1,recording_attachment,gd83-10-20.nak701s.unknown.9960.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-20.nak701s.unknown.9960.sbeok.shnf
+1983-10-20,1,recording_attachment,gd83-10-20.senn-silberman.skankweed.13164.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-20.senn-silberman.skankweed.13164.sbeok.shnf
 1983-10-20,1,venue,Centrum,gdshowsdb,e164dcce-c6cf-41bc-8883-d6c0a7e364e9
+1983-10-20,1,venue,Centrum,jerrybase,https://jerrybase.com/events/19831020-01
+1983-10-20,1,venue,The Centrum,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1
 1983-10-20,1,venue,The Centrum,deadlyarchive,shows.csv 1983-10-20
+1983-10-21,1,location,"Worcester, MA",deadlists,https://www.deadlists.com/index.php?show=1597&embed=1
 1983-10-21,1,location,"Worcester, MA",deadlyarchive,shows.csv 1983-10-21
 1983-10-21,1,location,"Worcester, MA",gdshowsdb,fa43424b-3e1e-4acf-acb0-f695c05dc8a7
+1983-10-21,1,location,"Worcester, MA",jerrybase,https://jerrybase.com/events/19831021-01
+1983-10-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831021-01
+1983-10-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831021-01
+1983-10-21,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831021-01
+1983-10-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831021-01
+1983-10-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831021-01
+1983-10-21,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831021-01
+1983-10-21,1,recording_attachment,gd1983-10-21.111388.Sennheiser421.daweez.d5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.111388.Sennheiser421.daweez.d5scott.flac16
+1983-10-21,1,recording_attachment,gd1983-10-21.122446.chasingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.122446.chasingwilma.flac24
+1983-10-21,1,recording_attachment,gd1983-10-21.135082.Nak100CP4.Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.135082.Nak100CP4.Hill.Keo.Flac1644
+1983-10-21,1,recording_attachment,gd1983-10-21.135083.Nak100CP4.Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.135083.Nak100CP4.Hill.Keo.Flac2496
+1983-10-21,1,recording_attachment,gd1983-10-21.137308.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.137308.senn421.miller.flac24
+1983-10-21,1,recording_attachment,gd1983-10-21.137332.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.137332.senn421.miller.flac16
+1983-10-21,1,recording_attachment,gd1983-10-21.139515.FOB.Senn.Silberman.Gastwirt.Miller.Noel.t-flac.16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.139515.FOB.Senn.Silberman.Gastwirt.Miller.Noel.t-flac.16
+1983-10-21,1,recording_attachment,gd1983-10-21.143327.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.143327.beyerm201.holbrook.flac1644
+1983-10-21,1,recording_attachment,gd1983-10-21.143328.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.143328.beyerm201.holbrook.flac2448
+1983-10-21,1,recording_attachment,gd1983-10-21.144732.aud.lamarre.berger.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.144732.aud.lamarre.berger.flac24
+1983-10-21,1,recording_attachment,gd1983-10-21.144733.aud.lamarre.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.144733.aud.lamarre.berger.flac16
+1983-10-21,1,recording_attachment,gd1983-10-21.156193.senn441.silberman.gastwirt.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.156193.senn441.silberman.gastwirt.miller.flac16
+1983-10-21,1,recording_attachment,gd1983-10-21.164901.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.164901.senn441.neumann.u87.blend.eaton.miller.clugston.flac1648
+1983-10-21,1,recording_attachment,gd1983-10-21.164902.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.164902.senn441.neumann.u87.blend.eaton.miller.clugston.flac2496
+1983-10-21,1,recording_attachment,gd1983-10-21.aud.morris.111059.sbeok.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.aud.morris.111059.sbeok.flac24
+1983-10-21,1,recording_attachment,gd1983-10-21.aud.silberman.348.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.aud.silberman.348.shnf
+1983-10-21,1,recording_attachment,gd1983-10-21.beyer-nak.friend.111507.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.beyer-nak.friend.111507.flac2448
+1983-10-21,1,recording_attachment,gd1983-10-21.fob.atm11.chasingwilma.102126.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.fob.atm11.chasingwilma.102126.flac16
+1983-10-21,1,recording_attachment,gd1983-10-21.mtx.seamons.105419.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.mtx.seamons.105419.flac16
+1983-10-21,1,recording_attachment,gd1983-10-21.nak300.morris.102063.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.nak300.morris.102063.sbeok.flac16
+1983-10-21,1,recording_attachment,gd1983-10-21.set2.akg.mow.ford.28888.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-21.set2.akg.mow.ford.28888.flac16
+1983-10-21,1,recording_attachment,gd83-10-21.ficca-brennan.markezin.19516.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-21.ficca-brennan.markezin.19516.sbeok.shnf
+1983-10-21,1,recording_attachment,gd83-10-21.sbd.bertha-ashley.24998.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-21.sbd.bertha-ashley.24998.sbeok.shnf
+1983-10-21,1,recording_attachment,gd83-10-21.sbd.bertha-ashley.9979.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-21.sbd.bertha-ashley.9979.sbeok.shnf
+1983-10-21,1,recording_attachment,gd83-10-21.sbd.clugston.5557.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-21.sbd.clugston.5557.sbeok.shnf
+1983-10-21,1,recording_attachment,gd83-10-21.sbd.harrell.8113.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-21.sbd.harrell.8113.sbeok.shnf
+1983-10-21,1,tag,official-release,jerrybase,https://jerrybase.com/events/19831021-01
 1983-10-21,1,venue,Centrum,gdshowsdb,fa43424b-3e1e-4acf-acb0-f695c05dc8a7
+1983-10-21,1,venue,Centrum,jerrybase,https://jerrybase.com/events/19831021-01
+1983-10-21,1,venue,The Centrum,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1
 1983-10-21,1,venue,The Centrum,deadlyarchive,shows.csv 1983-10-21
+1983-10-22,1,location,"Syracuse, NY",deadlists,https://www.deadlists.com/index.php?show=1598&embed=1
 1983-10-22,1,location,"Syracuse, NY",deadlyarchive,shows.csv 1983-10-22
 1983-10-22,1,location,"Syracuse, NY",gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea
+1983-10-22,1,location,"Syracuse, NY",jerrybase,https://jerrybase.com/events/19831022-01
+1983-10-22,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831022-01
+1983-10-22,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831022-01
+1983-10-22,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831022-01
+1983-10-22,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831022-01
+1983-10-22,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831022-01
+1983-10-22,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831022-01
+1983-10-22,1,recording_attachment,gd1983-10-22.111406.Sennheiser421.daweez.d5scott.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.111406.Sennheiser421.daweez.d5scott.flac16
+1983-10-22,1,recording_attachment,gd1983-10-22.122495.chasingwilma.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.122495.chasingwilma.flac24
+1983-10-22,1,recording_attachment,gd1983-10-22.135075.Nak300CP4.Hill.Keo.Flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.135075.Nak300CP4.Hill.Keo.Flac1644
+1983-10-22,1,recording_attachment,gd1983-10-22.135076.Nak300CP4.Hill.Keo.Flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.135076.Nak300CP4.Hill.Keo.Flac2496
+1983-10-22,1,recording_attachment,gd1983-10-22.135184.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.135184.mtx.dusborne.flac16
+1983-10-22,1,recording_attachment,gd1983-10-22.137309.senn421.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.137309.senn421.miller.flac24
+1983-10-22,1,recording_attachment,gd1983-10-22.137333.senn421.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.137333.senn421.miller.flac16
+1983-10-22,1,recording_attachment,gd1983-10-22.143147.FOB-Senn421.Noel.Ackerman.t-flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.143147.FOB-Senn421.Noel.Ackerman.t-flac2496
+1983-10-22,1,recording_attachment,gd1983-10-22.143329.beyerm201.holbrook.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.143329.beyerm201.holbrook.flac1644
+1983-10-22,1,recording_attachment,gd1983-10-22.143330.beyerm201.holbrook.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.143330.beyerm201.holbrook.flac2448
+1983-10-22,1,recording_attachment,gd1983-10-22.144763.aud.lamarre.berger.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.144763.aud.lamarre.berger.flac24
+1983-10-22,1,recording_attachment,gd1983-10-22.144764.aud.lamarre.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.144764.aud.lamarre.berger.flac16
+1983-10-22,1,recording_attachment,gd1983-10-22.148199.fob.akg.d330bt.senn421.hecht.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.148199.fob.akg.d330bt.senn421.hecht.miller.clugston.flac1648
+1983-10-22,1,recording_attachment,gd1983-10-22.148200.fob.akg.d330bt.senn421.hecht.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.148200.fob.akg.d330bt.senn421.hecht.miller.clugston.flac2496
+1983-10-22,1,recording_attachment,gd1983-10-22.148290.sbd.clugston.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.148290.sbd.clugston.flac16
+1983-10-22,1,recording_attachment,gd1983-10-22.164042.senn421.vita.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.164042.senn421.vita.miller.clugston.flac1648
+1983-10-22,1,recording_attachment,gd1983-10-22.164043.senn421.vita.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.164043.senn421.vita.miller.clugston.flac2496
+1983-10-22,1,recording_attachment,gd1983-10-22.177167.set2.nak.300.Strizak.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.177167.set2.nak.300.Strizak.flac1648
+1983-10-22,1,recording_attachment,gd1983-10-22.fob.senn421.coyotte.muletaper.88725.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-22.fob.senn421.coyotte.muletaper.88725.sbeok.flac16
+1983-10-22,1,recording_attachment,gd83-10-22.sbd.drgseeds.17274.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-22.sbd.drgseeds.17274.sbeok.shnf
+1983-10-22,1,recording_attachment,gd83-10-22.sennheiser.dodd.10547.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-22.sennheiser.dodd.10547.sbeok.shnf
+1983-10-22,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19831022-01
+1983-10-22,1,venue,Carrier Dome - Syracuse University,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1
 1983-10-22,1,venue,"Carrier Dome, Syracuse University",deadlyarchive,shows.csv 1983-10-22
 1983-10-22,1,venue,"Carrier Dome, Syracuse University",gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea
+1983-10-22,1,venue,"Carrier Dome, Syracuse University",jerrybase,https://jerrybase.com/events/19831022-01
+1983-10-30,1,location,"San Rafael, CA",deadlists,https://www.deadlists.com/index.php?show=1599&embed=1
 1983-10-30,1,location,"San Rafael, CA",deadlyarchive,shows.csv 1983-10-30
 1983-10-30,1,location,"San Rafael, CA",gdshowsdb,da1cb637-a308-4da2-b580-06a5f8731e47
+1983-10-30,1,location,"San Rafael, CA",jerrybase,https://jerrybase.com/events/19831030-01
+1983-10-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831030-01
+1983-10-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831030-01
+1983-10-30,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831030-01
+1983-10-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831030-01
+1983-10-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831030-01
+1983-10-30,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831030-01
+1983-10-30,1,recording_attachment,gd1983-10-30.142967.sbd.miller.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-30.142967.sbd.miller.flac2496
+1983-10-30,1,recording_attachment,gd1983-10-30.143503.sbd.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-30.143503.sbd.miller.flac1644
+1983-10-30,1,recording_attachment,gd1983-10-30.169890.akg.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-30.169890.akg.miller.clugston.flac1644
+1983-10-30,1,recording_attachment,gd1983-10-30.176650.akg.se5.wiseman.miller.clugston.flac.1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-30.176650.akg.se5.wiseman.miller.clugston.flac.1648
+1983-10-30,1,recording_attachment,gd1983-10-30.176651.akg.se5.wiseman.miller.clugston.flac.2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-30.176651.akg.se5.wiseman.miller.clugston.flac.2496
+1983-10-30,1,recording_attachment,gd1983-10-30.fob.realistic.andrewf.92382.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-30.fob.realistic.andrewf.92382.shnf
+1983-10-30,1,recording_attachment,gd83-10-30.sbd.miller.22800.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-30.sbd.miller.22800.sbeok.shnf
 1983-10-30,1,venue,Marin County Veterans Auditorium,deadlyarchive,shows.csv 1983-10-30
+1983-10-30,1,venue,Marin Veterans Memorial Auditorium,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1
 1983-10-30,1,venue,Marin Veterans Memorial Auditorium,gdshowsdb,da1cb637-a308-4da2-b580-06a5f8731e47
+1983-10-30,1,venue,Marin Veterans Memorial Auditorium,jerrybase,https://jerrybase.com/events/19831030-01
+1983-10-31,1,location,"San Rafael, CA",deadlists,https://www.deadlists.com/index.php?show=1600&embed=1
 1983-10-31,1,location,"San Rafael, CA",deadlyarchive,shows.csv 1983-10-31
 1983-10-31,1,location,"San Rafael, CA",gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18
+1983-10-31,1,location,"San Rafael, CA",jerrybase,https://jerrybase.com/events/19831031-01
+1983-10-31,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19831031-01
+1983-10-31,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19831031-01
+1983-10-31,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19831031-01
+1983-10-31,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19831031-01
+1983-10-31,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19831031-01
+1983-10-31,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19831031-01
+1983-10-31,1,recording_attachment,gd1983-10-31.138759.nak700.gastwirt.miller.sirmick.sbeok.revised.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-31.138759.nak700.gastwirt.miller.sirmick.sbeok.revised.flac16
+1983-10-31,1,recording_attachment,gd1983-10-31.151222.sbd.mc.gems.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-31.151222.sbd.mc.gems.flac16
+1983-10-31,1,recording_attachment,gd1983-10-31.176652.akg.se5.wiseman.miller.clugston.flac.1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-31.176652.akg.se5.wiseman.miller.clugston.flac.1648
+1983-10-31,1,recording_attachment,gd1983-10-31.176653.akg.se5.wiseman.miller.clugston.flac.2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-31.176653.akg.se5.wiseman.miller.clugston.flac.2496
+1983-10-31,1,recording_attachment,gd1983-10-31.sbd.clugston.3811.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-31.sbd.clugston.3811.shnf
+1983-10-31,1,recording_attachment,gd1983-10-31.sbd.tetzeli.34934.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1983-10-31.sbd.tetzeli.34934.sbeok.shnf
+1983-10-31,1,recording_attachment,gd83-10-31.horvath-nak.ladner.19894.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-31.horvath-nak.ladner.19894.sbeok.shnf
+1983-10-31,1,recording_attachment,gd83-10-31.sbd.gardner.3827.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd83-10-31.sbd.gardner.3827.sbeok.shnf
 1983-10-31,1,venue,Marin County Veterans Auditorium,deadlyarchive,shows.csv 1983-10-31
+1983-10-31,1,venue,Marin Veterans Memorial Auditorium,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1
 1983-10-31,1,venue,Marin Veterans Memorial Auditorium,gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18
+1983-10-31,1,venue,Marin Veterans Memorial Auditorium,jerrybase,https://jerrybase.com/events/19831031-01
 1983-12-27,1,location,"San Francisco, CA",deadlyarchive,shows.csv 1983-12-27
 1983-12-27,1,location,"San Francisco, CA",gdshowsdb,650747be-8403-4178-9a2f-9179b97ee948
 1983-12-27,1,venue,San Francisco Civic Auditorium,deadlyarchive,shows.csv 1983-12-27

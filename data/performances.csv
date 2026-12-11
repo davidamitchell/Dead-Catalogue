@@ -95231,6 +95231,25 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-09-24,1,jerrybase,https://jerrybase.com/events/19830924-01,dc8fac11975657c6,21,Set 2,Not Fade Away,jb-483,/songs/483,1
 1983-09-24,1,jerrybase,https://jerrybase.com/events/19830924-01,dc8fac11975657c6,22,Set 2,Brokedown Palace,jb-1095,/songs/1095,0
 1983-09-24,1,jerrybase,https://jerrybase.com/events/19830924-01,dc8fac11975657c6,23,Encore,One More Saturday Night,jb-1121,/songs/1121,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,1,Set 1,Feel Like A Stranger,jb-1192,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,2,Set 1,Friend Of The Devil,jb-159,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,3,Set 1,New Minglewood Blues,jb-1012,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,4,Set 1,Brown-Eyed Women,jb-1117,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,5,Set 1,Cassidy,jb-786,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,6,Set 1,West L.A. Fadeaway,jb-1216,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,7,Set 1,Hell In A Bucket,jb-1224,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,8,Set 1,Deal,jb-269,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,9,Set 2,Keep Your Day Job,,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,10,Set 2,Playing In The Band,jb-1110,,1
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,11,Set 2,Crazy Fingers,jb-1158,,1
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,12,Set 2,Drums,jb-26,,1
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,13,Set 2,Space,jb-389,,1
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,14,Set 2,Truckin',jb-1094,,1
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,15,Set 2,Spoonful,jb-1201,,1
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,16,Set 2,Wharf Rat,jb-1108,,1
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,17,Set 2,Sugar Magnolia Jam,,,1
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,18,Set 2,Good Lovin',jb-834,,0
+1983-10-08,1,deadlists,https://www.deadlists.com/index.php?show=1588&embed=1,6e37b3f9bdebc147,19,Encore,U.S. Blues,jb-1151,,0
 1983-10-08,1,deadlyarchive,setlists.csv 1983-10-08,3515ffa6f0e06ebb,1,Set 1,Feel Like A Stranger,jb-1192,,0
 1983-10-08,1,deadlyarchive,setlists.csv 1983-10-08,3515ffa6f0e06ebb,2,Set 1,Friend Of The Devil,jb-159,,0
 1983-10-08,1,deadlyarchive,setlists.csv 1983-10-08,3515ffa6f0e06ebb,3,Set 1,New Minglewood Blues,jb-1012,,0
@@ -95267,6 +95286,41 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-08,1,gdshowsdb,034ea58a-b397-4597-a1c8-cb9eccf6e06f,9220514ec2e0d38a,16,Set 2,Wharf Rat,jb-1108,,1
 1983-10-08,1,gdshowsdb,034ea58a-b397-4597-a1c8-cb9eccf6e06f,9220514ec2e0d38a,17,Set 2,Good Lovin',jb-834,,0
 1983-10-08,1,gdshowsdb,034ea58a-b397-4597-a1c8-cb9eccf6e06f,9220514ec2e0d38a,18,Set 3,U.S. Blues,jb-1151,,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,1,Set 1,Feel Like A Stranger,jb-1192,/songs/1192,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,2,Set 1,Friend Of The Devil,jb-159,/songs/159,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,3,Set 1,Minglewood Blues,jb-1012,/songs/1012,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,4,Set 1,Brown Eyed Women,jb-1117,/songs/1117,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,5,Set 1,Cassidy,jb-786,/songs/786,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,6,Set 1,West L.A. Fadeaway,jb-1216,/songs/1216,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,7,Set 1,Hell In A Bucket,jb-1224,/songs/1224,1
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,8,Set 1,Deal,jb-269,/songs/269,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,9,Set 2,Day Job,jb-1215,/songs/1215,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,10,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,11,Set 2,Crazy Fingers,jb-1158,/songs/1158,1
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,12,Set 2,Drums,jb-26,/songs/26,1
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,13,Set 2,Space,jb-389,/songs/389,1
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,14,Set 2,Truckin',jb-1094,/songs/1094,1
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,15,Set 2,Spoonful,jb-1201,/songs/1201,1
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,16,Set 2,Wharf Rat,jb-1108,/songs/1108,1
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,17,Set 2,Good Lovin',jb-834,/songs/834,0
+1983-10-08,1,jerrybase,https://jerrybase.com/events/19831008-01,a809e16e5442c0ea,18,Encore,U.S. Blues,jb-1151,/songs/1151,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,1,Set 1,Shakedown Street,jb-1181,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,2,Set 1,Samson And Delilah,jb-1166,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,3,Set 1,Peggy-O,jb-759,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,4,Set 1,Little Red Rooster,jb-1193,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,5,Set 1,Candyman,jb-155,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,6,Set 1,My Brother Esau,jb-1219,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,7,Set 1,Big Railroad Blues,jb-136,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,8,Set 1,Let It Grow,jb-1147,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,9,Set 2,Touch Of Grey,jb-1217,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,10,Set 2,Estimated Prophet,jb-1170,,1
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,11,Set 2,Eyes Of The World,jb-1143,,1
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,12,Set 2,Man Smart (Woman Smarter),jb-1198,,1
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,13,Set 2,Drums,jb-26,,1
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,14,Set 2,Space,jb-389,,1
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,15,Set 2,Not Fade Away,jb-483,,1
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,16,Set 2,Sugar Magnolia,jb-1089,,0
+1983-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1589&embed=1,72f3100630b693b5,17,Encore,"It's All Over Now, Baby Blue",jb-982,,0
 1983-10-09,1,deadlyarchive,setlists.csv 1983-10-09,2b65d95c44b3061c,1,Set 1,Shakedown Street,jb-1181,,0
 1983-10-09,1,deadlyarchive,setlists.csv 1983-10-09,2b65d95c44b3061c,2,Set 1,Samson & Delilah,,,0
 1983-10-09,1,deadlyarchive,setlists.csv 1983-10-09,2b65d95c44b3061c,3,Set 1,Peggy-O,jb-759,,0
@@ -95302,6 +95356,44 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-09,1,gdshowsdb,d94b42e5-0bb6-45fe-81e4-cce6d12fa144,996ad75a30d32d9a,16,Set 3,Not Fade Away,jb-483,,1
 1983-10-09,1,gdshowsdb,d94b42e5-0bb6-45fe-81e4-cce6d12fa144,996ad75a30d32d9a,17,Set 3,Sugar Magnolia,jb-1089,,0
 1983-10-09,1,gdshowsdb,d94b42e5-0bb6-45fe-81e4-cce6d12fa144,996ad75a30d32d9a,18,Set 4,It's All Over Now Baby Blue,jb-982,,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,1,Soundcheck,Saint Stephen,jb-28,/songs/28,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,2,Set 1,Shakedown Street,jb-1181,/songs/1181,1
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,3,Set 1,Samson And Delilah,jb-1166,/songs/1166,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,4,Set 1,Peggy-O,jb-759,/songs/759,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,5,Set 1,Little Red Rooster,jb-1193,/songs/1193,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,6,Set 1,Candyman,jb-155,/songs/155,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,7,Set 1,My Brother Esau,jb-1219,/songs/1219,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,8,Set 1,Big Railroad Blues,jb-136,/songs/136,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,9,Set 1,Let It Grow,jb-1147,/songs/1147,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,10,Set 2,Touch Of Grey,jb-1217,/songs/1217,1
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,11,Set 2,Estimated Prophet,jb-1170,/songs/1170,1
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,12,Set 2,Eyes Of The World,jb-1143,/songs/1143,1
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,13,Set 2,Man Smart (Woman Smarter),jb-1198,/songs/1198,1
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,14,Set 2,Drums,jb-26,/songs/26,1
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,15,Set 2,Space,jb-389,/songs/389,1
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,16,Set 2,Not Fade Away,jb-483,/songs/483,1
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,17,Set 2,Sugar Magnolia,jb-1089,/songs/1089,0
+1983-10-09,1,jerrybase,https://jerrybase.com/events/19831009-01,3fffb81cb557af6a,18,Encore,It's All Over Now Baby Blue,jb-982,/songs/982,0
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,1,Set 1,Wang Dang Doodle,jb-867,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,2,Set 1,Jack Straw,jb-1119,,0
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,3,Set 1,Loser,jb-241,,0
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,4,Set 1,Me And My Uncle,jb-91,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,5,Set 1,Mexicali Blues,jb-798,,0
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,6,Set 1,Bird Song,jb-231,,0
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,7,Set 1,Hell In A Bucket,jb-1224,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,8,Set 1,Keep Your Day Job,,,0
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,9,Set 2,China Cat Sunflower,jb-1053,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,10,Set 2,I Know You Rider,jb-162,,0
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,11,Set 2,I Need A Miracle,jb-1178,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,12,Set 2,Bertha,jb-230,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,13,Set 2,Space,jb-389,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,14,Set 2,China Doll,jb-795,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,15,Set 2,Drums,jb-26,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,16,Set 2,Space,jb-389,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,17,Set 2,Saint Stephen,jb-28,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,18,Set 2,Throwing Stones,jb-809,,1
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,19,Set 2,Touch Of Grey,jb-1217,,0
+1983-10-11,1,deadlists,https://www.deadlists.com/index.php?show=1590&embed=1,78af8505c0be9230,20,Encore,Johnny B. Goode,jb-133,,0
 1983-10-11,1,deadlyarchive,setlists.csv 1983-10-11,a4f283733f32ff9f,1,Set 1,Wang Dang Doodle >,jb-867,,0
 1983-10-11,1,deadlyarchive,setlists.csv 1983-10-11,a4f283733f32ff9f,2,Set 1,Jack Straw,jb-1119,,0
 1983-10-11,1,deadlyarchive,setlists.csv 1983-10-11,a4f283733f32ff9f,3,Set 1,Loser,jb-241,,0
@@ -95341,6 +95433,46 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-11,1,gdshowsdb,5b2360e4-ce11-46d5-90c1-f4d751d9108f,70d285db2d3bbfff,18,Set 2,Throwing Stones,jb-809,,1
 1983-10-11,1,gdshowsdb,5b2360e4-ce11-46d5-90c1-f4d751d9108f,70d285db2d3bbfff,19,Set 2,Touch Of Grey,jb-1217,,0
 1983-10-11,1,gdshowsdb,5b2360e4-ce11-46d5-90c1-f4d751d9108f,70d285db2d3bbfff,20,Set 3,Johnny B. Goode,jb-133,,0
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,1,Set 1,Wang Dang Doodle,jb-867,/songs/867,0
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,2,Set 1,Jack Straw,jb-1119,/songs/1119,0
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,3,Set 1,Loser,jb-241,/songs/241,0
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,4,Set 1,Me And My Uncle,jb-91,/songs/91,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,5,Set 1,Mexicali Blues,jb-798,/songs/798,0
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,6,Set 1,Bird Song,jb-231,/songs/231,0
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,7,Set 1,Hell In A Bucket,jb-1224,/songs/1224,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,8,Set 1,Day Job,jb-1215,/songs/1215,0
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,9,Set 2,China Cat Sunflower,jb-1053,/songs/1053,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,10,Set 2,I Know You Rider,jb-162,/songs/162,0
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,11,Set 2,I Need A Miracle,jb-1178,/songs/1178,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,12,Set 2,Bertha,jb-230,/songs/230,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,13,Set 2,Jam,jb-7,/songs/7,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,14,Set 2,China Doll,jb-795,/songs/795,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,15,Set 2,Drums,jb-26,/songs/26,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,16,Set 2,Space,jb-389,/songs/389,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,17,Set 2,Saint Stephen,jb-28,/songs/28,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,18,Set 2,Throwing Stones,jb-809,/songs/809,1
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,19,Set 2,Touch Of Grey,jb-1217,/songs/1217,0
+1983-10-11,1,jerrybase,https://jerrybase.com/events/19831011-01,625f7bfaa54580c8,20,Encore,Johnny B. Goode,jb-133,/songs/133,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,1,Set 1,Cold Rain And Snow,jb-1006,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,2,Set 1,New Minglewood Blues,jb-1012,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,3,Set 1,Ramble On Rose,jb-1122,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,4,Set 1,My Brother Esau,jb-1219,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,5,Set 1,It Must Have Been The Roses,jb-1152,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,6,Set 1,Cassidy,jb-786,,1
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,7,Set 1,Cumberland Blues,jb-156,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,8,Set 1,Looks Like Rain,jb-1128,,1
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,9,Set 1,Might As Well,jb-1163,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,10,Set 2,Help On The Way,jb-1159,,1
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,11,Set 2,Slipknot!,jb-1160,,1
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,12,Set 2,Franklin's Tower,jb-1161,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,13,Set 2,Man Smart (Woman Smarter),jb-1198,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,14,Set 2,He's Gone,jb-1135,,1
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,15,Set 2,Drums,jb-26,,1
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,16,Set 2,Space,jb-389,,1
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,17,Set 2,Truckin',jb-1094,,1
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,18,Set 2,Black Peter,jb-160,,1
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,19,Set 2,Not Fade Away,jb-483,,0
+1983-10-12,1,deadlists,https://www.deadlists.com/index.php?show=1591&embed=1,b13cd42a14183ab9,20,Encore,Revolution,jb-1225,,0
 1983-10-12,1,deadlyarchive,setlists.csv 1983-10-12,e9904ffc38c03ea0,1,Set 1,Cold Rain & Snow,,,0
 1983-10-12,1,deadlyarchive,setlists.csv 1983-10-12,e9904ffc38c03ea0,2,Set 1,New Minglewood Blues,jb-1012,,0
 1983-10-12,1,deadlyarchive,setlists.csv 1983-10-12,e9904ffc38c03ea0,3,Set 1,Ramble On Rose,jb-1122,,0
@@ -95360,7 +95492,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-12,1,deadlyarchive,setlists.csv 1983-10-12,e9904ffc38c03ea0,17,Set 2,Truckin' >,jb-1094,,0
 1983-10-12,1,deadlyarchive,setlists.csv 1983-10-12,e9904ffc38c03ea0,18,Set 2,Black Peter >,jb-160,,0
 1983-10-12,1,deadlyarchive,setlists.csv 1983-10-12,e9904ffc38c03ea0,19,Set 2,Not Fade Away,jb-483,,0
-1983-10-12,1,deadlyarchive,setlists.csv 1983-10-12,e9904ffc38c03ea0,20,Set 2,Revolution,,,0
+1983-10-12,1,deadlyarchive,setlists.csv 1983-10-12,e9904ffc38c03ea0,20,Set 2,Revolution,jb-1225,,0
 1983-10-12,1,gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2,301783d70f2243cb,1,Set 1,Cold Rain And Snow,jb-1006,,0
 1983-10-12,1,gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2,301783d70f2243cb,2,Set 1,Minglewood Blues,jb-1012,,0
 1983-10-12,1,gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2,301783d70f2243cb,3,Set 1,Ramble On Rose,jb-1122,,0
@@ -95380,7 +95512,47 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-12,1,gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2,301783d70f2243cb,17,Set 2,Truckin',jb-1094,,1
 1983-10-12,1,gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2,301783d70f2243cb,18,Set 2,Black Peter,jb-160,,1
 1983-10-12,1,gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2,301783d70f2243cb,19,Set 2,Not Fade Away,jb-483,,0
-1983-10-12,1,gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2,301783d70f2243cb,20,Set 3,Revolution,,,0
+1983-10-12,1,gdshowsdb,38a06579-59d1-468d-9099-cbd7969aa0f2,301783d70f2243cb,20,Set 3,Revolution,jb-1225,,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,1,Set 1,Cold Rain And Snow,jb-1006,/songs/1006,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,2,Set 1,Minglewood Blues,jb-1012,/songs/1012,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,3,Set 1,Ramble On Rose,jb-1122,/songs/1122,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,4,Set 1,My Brother Esau,jb-1219,/songs/1219,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,5,Set 1,It Must Have Been The Roses,jb-1152,/songs/1152,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,6,Set 1,Cassidy,jb-786,/songs/786,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,7,Set 1,Cumberland Blues,jb-156,/songs/156,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,8,Set 1,Looks Like Rain,jb-1128,/songs/1128,1
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,9,Set 1,Might As Well,jb-1163,/songs/1163,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,10,Set 2,Help On The Way,jb-1159,/songs/1159,1
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,11,Set 2,Slipknot!,jb-1160,/songs/1160,1
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,12,Set 2,Franklin's Tower,jb-1161,/songs/1161,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,13,Set 2,Man Smart (Woman Smarter),jb-1198,/songs/1198,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,14,Set 2,He's Gone,jb-1135,/songs/1135,1
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,15,Set 2,Drums,jb-26,/songs/26,1
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,16,Set 2,Space,jb-389,/songs/389,1
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,17,Set 2,Truckin',jb-1094,/songs/1094,1
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,18,Set 2,Black Peter,jb-160,/songs/160,1
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,19,Set 2,Not Fade Away,jb-483,/songs/483,0
+1983-10-12,1,jerrybase,https://jerrybase.com/events/19831012-01,c2d1039459763314,20,Encore,Revolution,jb-1225,/songs/1225,0
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,1,Set 1,Alabama Getaway,jb-1187,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,2,Set 1,Greatest Story Ever Told,jb-1107,,0
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,3,Set 1,They Love Each Other,jb-653,,0
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,4,Set 1,Mama Tried,jb-89,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,5,Set 1,Big River,jb-43,,0
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,6,Set 1,Althea,jb-1183,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,7,Set 1,C C Rider,jb-203,,0
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,8,Set 1,Tennessee Jed,jb-1118,,0
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,9,Set 1,Hell In A Bucket,jb-1224,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,10,Set 1,Keep Your Day Job,,,0
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,11,Set 2,Scarlet Begonias,jb-667,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,12,Set 2,Fire On The Mountain,jb-608,,0
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,13,Set 2,Estimated Prophet,jb-1170,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,14,Set 2,Eyes Of The World,jb-1143,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,15,Set 2,Drums,jb-26,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,16,Set 2,Space,jb-389,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,17,Set 2,The Other One,jb-1049,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,18,Set 2,Stella Blue,jb-1136,,1
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,19,Set 2,Sugar Magnolia,jb-1089,,0
+1983-10-14,1,deadlists,https://www.deadlists.com/index.php?show=1592&embed=1,68ba012db215162d,20,Encore,U.S. Blues,jb-1151,,0
 1983-10-14,1,deadlyarchive,setlists.csv 1983-10-14,f95d73dd2e57ce2a,1,Set 1,Alabama Getaway >,jb-1187,,0
 1983-10-14,1,deadlyarchive,setlists.csv 1983-10-14,f95d73dd2e57ce2a,2,Set 1,Greatest Story Ever Told,jb-1107,,0
 1983-10-14,1,deadlyarchive,setlists.csv 1983-10-14,f95d73dd2e57ce2a,3,Set 1,They Love Each Other,jb-653,,0
@@ -95423,6 +95595,45 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-14,1,gdshowsdb,38203daf-5a70-464e-afad-1864237e230d,e0b1ba529fa2f139,19,Set 2,Stella Blue,jb-1136,,1
 1983-10-14,1,gdshowsdb,38203daf-5a70-464e-afad-1864237e230d,e0b1ba529fa2f139,20,Set 2,Sugar Magnolia,jb-1089,,0
 1983-10-14,1,gdshowsdb,38203daf-5a70-464e-afad-1864237e230d,e0b1ba529fa2f139,21,Set 3,U.S. Blues,jb-1151,,0
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,1,Set 1,Alabama Getaway,jb-1187,/songs/1187,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,2,Set 1,Greatest Story Ever Told,jb-1107,/songs/1107,0
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,3,Set 1,They Love Each Other,jb-653,/songs/653,0
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,4,Set 1,Mama Tried,jb-89,/songs/89,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,5,Set 1,Big River,jb-43,/songs/43,0
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,6,Set 1,Althea,jb-1183,/songs/1183,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,7,Set 1,C.C. Rider,jb-203,/songs/203,0
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,8,Set 1,Tennessee Jed,jb-1118,/songs/1118,0
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,9,Set 1,Hell In A Bucket,jb-1224,/songs/1224,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,10,Set 1,Day Job,jb-1215,/songs/1215,0
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,11,Set 2,Scarlet Begonias,jb-667,/songs/667,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,12,Set 2,Fire On The Mountain,jb-608,/songs/608,0
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,13,Set 2,Estimated Prophet,jb-1170,/songs/1170,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,14,Set 2,Eyes Of The World,jb-1143,/songs/1143,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,15,Set 2,Drums,jb-26,/songs/26,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,16,Set 2,Space,jb-389,/songs/389,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,17,Set 2,Spanish Jam,jb-1055,/songs/1055,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,18,Set 2,The Other One,jb-1049,/songs/1049,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,19,Set 2,Stella Blue,jb-1136,/songs/1136,1
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,20,Set 2,Sugar Magnolia,jb-1089,/songs/1089,0
+1983-10-14,1,jerrybase,https://jerrybase.com/events/19831014-01,2e2f8283dfafa4ac,21,Encore,U.S. Blues,jb-1151,/songs/1151,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,1,Set 1,Feel Like A Stranger,jb-1192,,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,2,Set 1,Dire Wolf,jb-93,,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,3,Set 1,New Minglewood Blues,jb-1012,,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,4,Set 1,Brown-Eyed Women,jb-1117,,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,5,Set 1,Wang Dang Doodle,jb-867,,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,6,Set 1,Big Railroad Blues,jb-136,,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,7,Set 1,Let It Grow,jb-1147,,1
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,8,Set 1,Keep Your Day Job,,,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,9,Set 2,China Cat Sunflower,jb-1053,,1
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,10,Set 2,I Know You Rider,jb-162,,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,11,Set 2,Playing In The Band,jb-1110,,1
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,12,Set 2,China Doll,jb-795,,1
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,13,Set 2,Drums,jb-26,,1
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,14,Set 2,Space,jb-389,,1
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,15,Set 2,Saint Stephen,jb-28,,1
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,16,Set 2,Throwing Stones,jb-809,,1
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,17,Set 2,One More Saturday Night,jb-1121,,0
+1983-10-15,1,deadlists,https://www.deadlists.com/index.php?show=1593&embed=1,dbc7e84f86866c90,18,Encore,Brokedown Palace,jb-1095,,0
 1983-10-15,1,deadlyarchive,setlists.csv 1983-10-15,3103f605dff61c6a,1,Set 1,Feel Like A Stranger,jb-1192,,0
 1983-10-15,1,deadlyarchive,setlists.csv 1983-10-15,3103f605dff61c6a,2,Set 1,Dire Wolf,jb-93,,0
 1983-10-15,1,deadlyarchive,setlists.csv 1983-10-15,3103f605dff61c6a,3,Set 1,New Minglewood Blues,jb-1012,,0
@@ -95459,6 +95670,43 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-15,1,gdshowsdb,0dc0e6da-2aab-4599-8965-024ad3f4e8af,7b1f83638ac73b12,16,Set 2,Throwing Stones,jb-809,,1
 1983-10-15,1,gdshowsdb,0dc0e6da-2aab-4599-8965-024ad3f4e8af,7b1f83638ac73b12,17,Set 2,One More Saturday Night,jb-1121,,0
 1983-10-15,1,gdshowsdb,0dc0e6da-2aab-4599-8965-024ad3f4e8af,7b1f83638ac73b12,18,Set 3,Brokedown Palace,jb-1095,,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,1,Set 1,Feel Like A Stranger,jb-1192,/songs/1192,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,2,Set 1,Dire Wolf,jb-93,/songs/93,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,3,Set 1,Minglewood Blues,jb-1012,/songs/1012,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,4,Set 1,Brown Eyed Women,jb-1117,/songs/1117,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,5,Set 1,Wang Dang Doodle,jb-867,/songs/867,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,6,Set 1,Big Railroad Blues,jb-136,/songs/136,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,7,Set 1,Let It Grow,jb-1147,/songs/1147,1
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,8,Set 1,Day Job,jb-1215,/songs/1215,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,9,Set 2,China Cat Sunflower,jb-1053,/songs/1053,1
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,10,Set 2,I Know You Rider,jb-162,/songs/162,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,11,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,12,Set 2,China Doll,jb-795,/songs/795,1
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,13,Set 2,Drums,jb-26,/songs/26,1
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,14,Set 2,Space,jb-389,/songs/389,1
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,15,Set 2,Saint Stephen,jb-28,/songs/28,1
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,16,Set 2,Throwing Stones,jb-809,/songs/809,1
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,17,Set 2,One More Saturday Night,jb-1121,/songs/1121,0
+1983-10-15,1,jerrybase,https://jerrybase.com/events/19831015-01,0fc3d5ba16160e42,18,Encore,Brokedown Palace,jb-1095,/songs/1095,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,1,Set 1,Sugaree,jb-268,,1
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,2,Set 1,Little Red Rooster,jb-1193,,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,3,Set 1,Friend Of The Devil,jb-159,,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,4,Set 1,My Brother Esau,jb-1219,,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,5,Set 1,Bird Song,jb-231,,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,6,Set 1,Hell In A Bucket,jb-1224,,1
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,7,Set 1,Deal,jb-269,,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,8,Set 2,Touch Of Grey,jb-1217,,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,9,Set 2,Samson And Delilah,jb-1166,,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,10,Set 2,To Lay Me Down,jb-202,,1
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,11,Set 2,Man Smart (Woman Smarter),jb-1198,,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,12,Set 2,Terrapin Station,jb-1169,,1
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,13,Set 2,Drums,jb-26,,1
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,14,Set 2,Space,jb-389,,1
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,15,Set 2,The Wheel,jb-1167,,1
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,16,Set 2,I Need A Miracle,jb-1178,,1
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,17,Set 2,Goin' Down The Road Feeling Bad,jb-187,,1
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,18,Set 2,Good Lovin',jb-834,,0
+1983-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1594&embed=1,d4727a08e0074f9e,19,Encore,Revolution,jb-1225,,0
 1983-10-17,1,deadlyarchive,setlists.csv 1983-10-17,b79905e4ca1aff02,1,Set 1,Sugaree >,jb-268,,0
 1983-10-17,1,deadlyarchive,setlists.csv 1983-10-17,b79905e4ca1aff02,2,Set 1,Little Red Rooster,jb-1193,,0
 1983-10-17,1,deadlyarchive,setlists.csv 1983-10-17,b79905e4ca1aff02,3,Set 1,Friend Of The Devil,jb-159,,0
@@ -95477,7 +95725,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-17,1,deadlyarchive,setlists.csv 1983-10-17,b79905e4ca1aff02,16,Set 2,I Need A Miracle >,jb-1178,,0
 1983-10-17,1,deadlyarchive,setlists.csv 1983-10-17,b79905e4ca1aff02,17,Set 2,Goin' Down The Road Feeling Bad >,,,0
 1983-10-17,1,deadlyarchive,setlists.csv 1983-10-17,b79905e4ca1aff02,18,Set 2,Good Lovin',jb-834,,0
-1983-10-17,1,deadlyarchive,setlists.csv 1983-10-17,b79905e4ca1aff02,19,Set 2,Revolution,,,0
+1983-10-17,1,deadlyarchive,setlists.csv 1983-10-17,b79905e4ca1aff02,19,Set 2,Revolution,jb-1225,,0
 1983-10-17,1,gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7,f068d63f46109ec5,1,Set 1,Sugaree,jb-268,,1
 1983-10-17,1,gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7,f068d63f46109ec5,2,Set 1,Little Red Rooster,jb-1193,,0
 1983-10-17,1,gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7,f068d63f46109ec5,3,Set 1,Friend Of The Devil,jb-159,,0
@@ -95496,7 +95744,47 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-17,1,gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7,f068d63f46109ec5,16,Set 2,I Need A Miracle,jb-1178,,1
 1983-10-17,1,gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7,f068d63f46109ec5,17,Set 2,Goin' Down The Road Feelin' Bad,jb-187,,1
 1983-10-17,1,gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7,f068d63f46109ec5,18,Set 2,Good Lovin',jb-834,,0
-1983-10-17,1,gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7,f068d63f46109ec5,19,Set 3,Revolution,,,0
+1983-10-17,1,gdshowsdb,00442f30-4eaa-464d-9d54-a1a2ba5800a7,f068d63f46109ec5,19,Set 3,Revolution,jb-1225,,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,1,Set 1,Sugaree,jb-268,/songs/268,1
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,2,Set 1,Little Red Rooster,jb-1193,/songs/1193,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,3,Set 1,Friend Of The Devil,jb-159,/songs/159,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,4,Set 1,My Brother Esau,jb-1219,/songs/1219,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,5,Set 1,Bird Song,jb-231,/songs/231,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,6,Set 1,Hell In A Bucket,jb-1224,/songs/1224,1
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,7,Set 1,Deal,jb-269,/songs/269,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,8,Set 2,Touch Of Grey,jb-1217,/songs/1217,1
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,9,Set 2,Samson And Delilah,jb-1166,/songs/1166,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,10,Set 2,To Lay Me Down,jb-202,/songs/202,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,11,Set 2,Man Smart (Woman Smarter),jb-1198,/songs/1198,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,12,Set 2,Terrapin Station,jb-1169,/songs/1169,1
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,13,Set 2,Drums,jb-26,/songs/26,1
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,14,Set 2,Space,jb-389,/songs/389,1
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,15,Set 2,The Wheel,jb-1167,/songs/1167,1
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,16,Set 2,I Need A Miracle,jb-1178,/songs/1178,1
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,17,Set 2,Goin' Down The Road Feelin' Bad,jb-187,/songs/187,1
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,18,Set 2,Good Lovin',jb-834,/songs/834,0
+1983-10-17,1,jerrybase,https://jerrybase.com/events/19831017-01,e712c8f3d9af3a8f,19,Encore,Revolution,jb-1225,/songs/1225,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,1,Set 1,Jack Straw,jb-1119,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,2,Set 1,They Love Each Other,jb-653,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,3,Set 1,Me And My Uncle,jb-91,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,4,Set 1,Mexicali Blues,jb-798,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,5,Set 1,Dupree's Diamond Blues,jb-963,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,6,Set 1,C C Rider,jb-203,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,7,Set 1,Althea,jb-1183,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,8,Set 1,Lazy Lightnin',jb-1164,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,9,Set 1,Supplication,jb-1165,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,10,Set 1,Might As Well,jb-1163,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,11,Set 2,China Cat Sunflower,jb-1053,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,12,Set 2,I Know You Rider,jb-162,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,13,Set 2,Estimated Prophet,jb-1170,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,14,Set 2,He's Gone,jb-1135,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,15,Set 2,Drums,jb-26,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,16,Set 2,Space,jb-389,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,17,Set 2,Not Fade Away,jb-483,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,18,Set 2,Black Peter,jb-160,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,19,Set 2,Around And Around,jb-1100,,1
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,20,Set 2,Sugar Magnolia,jb-1089,,0
+1983-10-18,1,deadlists,https://www.deadlists.com/index.php?show=1595&embed=1,020f7fa9dc0e8dfc,21,Encore,U.S. Blues,jb-1151,,0
 1983-10-18,1,deadlyarchive,setlists.csv 1983-10-18,685334335690bd6b,1,Set 1,Jack Straw,jb-1119,,0
 1983-10-18,1,deadlyarchive,setlists.csv 1983-10-18,685334335690bd6b,2,Set 1,They Love Each Other,jb-653,,0
 1983-10-18,1,deadlyarchive,setlists.csv 1983-10-18,685334335690bd6b,3,Set 1,Me & My Uncle >,,,0
@@ -95539,6 +95827,48 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-18,1,gdshowsdb,db44e119-6eca-46ca-a3f4-1db51e8b506e,414e2ad6e762e12c,19,Set 2,Around And Around,jb-1100,,1
 1983-10-18,1,gdshowsdb,db44e119-6eca-46ca-a3f4-1db51e8b506e,414e2ad6e762e12c,20,Set 2,Sugar Magnolia,jb-1089,,0
 1983-10-18,1,gdshowsdb,db44e119-6eca-46ca-a3f4-1db51e8b506e,414e2ad6e762e12c,21,Set 3,U.S. Blues,jb-1151,,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,1,Set 1,Jack Straw,jb-1119,/songs/1119,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,2,Set 1,They Love Each Other,jb-653,/songs/653,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,3,Set 1,Me And My Uncle,jb-91,/songs/91,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,4,Set 1,Mexicali Blues,jb-798,/songs/798,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,5,Set 1,Dupree's Diamond Blues,jb-963,/songs/963,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,6,Set 1,C.C. Rider,jb-203,/songs/203,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,7,Set 1,Althea,jb-1183,/songs/1183,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,8,Set 1,Lazy Lightning,jb-1164,/songs/1164,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,9,Set 1,Supplication,jb-1165,/songs/1165,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,10,Set 1,Might As Well,jb-1163,/songs/1163,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,11,Set 2,China Cat Sunflower,jb-1053,/songs/1053,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,12,Set 2,I Know You Rider,jb-162,/songs/162,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,13,Set 2,Estimated Prophet,jb-1170,/songs/1170,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,14,Set 2,He's Gone,jb-1135,/songs/1135,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,15,Set 2,Drums,jb-26,/songs/26,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,16,Set 2,Space,jb-389,/songs/389,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,17,Set 2,Not Fade Away,jb-483,/songs/483,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,18,Set 2,Black Peter,jb-160,/songs/160,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,19,Set 2,Around And Around,jb-1100,/songs/1100,1
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,20,Set 2,Sugar Magnolia,jb-1089,/songs/1089,0
+1983-10-18,1,jerrybase,https://jerrybase.com/events/19831018-01,ad127a95799ab624,21,Encore,U.S. Blues,jb-1151,/songs/1151,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,1,Set 1,Bertha,jb-230,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,2,Set 1,Greatest Story Ever Told,jb-1107,,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,3,Set 1,West L.A. Fadeaway,jb-1216,,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,4,Set 1,New Minglewood Blues,jb-1012,,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,5,Set 1,Tennessee Jed,jb-1118,,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,6,Set 1,Hell In A Bucket,jb-1224,,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,7,Set 1,Row Jimmy,jb-1140,,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,8,Set 1,Looks Like Rain,jb-1128,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,9,Set 1,Deal,jb-269,,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,10,Set 2,Help On The Way,jb-1159,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,11,Set 2,Slipknot!,jb-1160,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,12,Set 2,Franklin's Tower,jb-1161,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,13,Set 2,Samson And Delilah,jb-1166,,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,14,Set 2,Eyes Of The World,jb-1143,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,15,Set 2,Drums,jb-26,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,16,Set 2,Space,jb-389,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,17,Set 2,The Other One,jb-1049,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,18,Set 2,Stella Blue,jb-1136,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,19,Set 2,Around And Around,jb-1100,,1
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,20,Set 2,Good Lovin',jb-834,,0
+1983-10-20,1,deadlists,https://www.deadlists.com/index.php?show=1596&embed=1,0e7a5d97f3630c77,21,Encore,Keep Your Day Job,,,0
 1983-10-20,1,deadlyarchive,setlists.csv 1983-10-20,48b268692a3ffc14,1,Set 1,Bertha >,jb-230,,0
 1983-10-20,1,deadlyarchive,setlists.csv 1983-10-20,48b268692a3ffc14,2,Set 1,Greatest Story Ever Told,jb-1107,,0
 1983-10-20,1,deadlyarchive,setlists.csv 1983-10-20,48b268692a3ffc14,3,Set 1,West L.A. Fadeaway,jb-1216,,0
@@ -95583,6 +95913,48 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-20,1,gdshowsdb,e164dcce-c6cf-41bc-8883-d6c0a7e364e9,e6043546a224dfcc,20,Set 2,Around And Around,jb-1100,,1
 1983-10-20,1,gdshowsdb,e164dcce-c6cf-41bc-8883-d6c0a7e364e9,e6043546a224dfcc,21,Set 2,Good Lovin',jb-834,,0
 1983-10-20,1,gdshowsdb,e164dcce-c6cf-41bc-8883-d6c0a7e364e9,e6043546a224dfcc,22,Set 3,Day Job,jb-1215,,0
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,1,Set 1,Bertha,jb-230,/songs/230,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,2,Set 1,Greatest Story Ever Told,jb-1107,/songs/1107,0
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,3,Set 1,West L.A. Fadeaway,jb-1216,/songs/1216,0
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,4,Set 1,Minglewood Blues,jb-1012,/songs/1012,0
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,5,Set 1,Tennessee Jed,jb-1118,/songs/1118,0
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,6,Set 1,Hell In A Bucket,jb-1224,/songs/1224,0
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,7,Set 1,Row Jimmy,jb-1140,/songs/1140,0
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,8,Set 1,Looks Like Rain,jb-1128,/songs/1128,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,9,Set 1,Deal,jb-269,/songs/269,0
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,10,Set 2,Help On The Way,jb-1159,/songs/1159,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,11,Set 2,Slipknot!,jb-1160,/songs/1160,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,12,Set 2,Franklin's Tower,jb-1161,/songs/1161,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,13,Set 2,Samson And Delilah,jb-1166,/songs/1166,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,14,Set 2,Eyes Of The World,jb-1143,/songs/1143,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,15,Set 2,Drums,jb-26,/songs/26,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,16,Set 2,Space,jb-389,/songs/389,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,17,Set 2,Spanish Jam,jb-1055,/songs/1055,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,18,Set 2,The Other One,jb-1049,/songs/1049,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,19,Set 2,Stella Blue,jb-1136,/songs/1136,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,20,Set 2,Around And Around,jb-1100,/songs/1100,1
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,21,Set 2,Good Lovin',jb-834,/songs/834,0
+1983-10-20,1,jerrybase,https://jerrybase.com/events/19831020-01,5b20c21b31a7a723,22,Encore,Day Job,jb-1215,/songs/1215,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,1,Set 1,The Music Never Stopped,jb-599,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,2,Set 1,Loser,jb-241,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,3,Set 1,C C Rider,jb-203,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,4,Set 1,Cumberland Blues,jb-156,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,5,Set 1,Cassidy,jb-786,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,6,Set 1,Ramble On Rose,jb-1122,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,7,Set 1,My Brother Esau,jb-1219,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,8,Set 1,Big Railroad Blues,jb-136,,1
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,9,Set 1,The Promised Land,jb-707,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,10,Set 2,Scarlet Begonias,jb-667,,1
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,11,Set 2,Fire On The Mountain,jb-608,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,12,Set 2,Uncle John's Band,jb-161,,1
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,13,Set 2,Playing In The Band,jb-1110,,1
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,14,Set 2,Drums,jb-26,,1
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,15,Set 2,Space,jb-389,,1
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,16,Set 2,Truckin',jb-1094,,1
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,17,Set 2,Wharf Rat,jb-1108,,1
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,18,Set 2,I Need A Miracle,jb-1178,,1
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,19,Set 2,Touch Of Grey,jb-1217,,0
+1983-10-21,1,deadlists,https://www.deadlists.com/index.php?show=1597&embed=1,6d11a922319f079d,20,Encore,Johnny B. Goode,jb-133,,0
 1983-10-21,1,deadlyarchive,setlists.csv 1983-10-21,d52d1979a0190d51,1,Set 1,The Music Never Stopped,jb-599,,0
 1983-10-21,1,deadlyarchive,setlists.csv 1983-10-21,d52d1979a0190d51,2,Set 1,Loser,jb-241,,0
 1983-10-21,1,deadlyarchive,setlists.csv 1983-10-21,d52d1979a0190d51,3,Set 1,C.C. Rider,jb-203,,0
@@ -95623,6 +95995,45 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-21,1,gdshowsdb,fa43424b-3e1e-4acf-acb0-f695c05dc8a7,338cca3d6badc7ac,18,Set 2,I Need A Miracle,jb-1178,,1
 1983-10-21,1,gdshowsdb,fa43424b-3e1e-4acf-acb0-f695c05dc8a7,338cca3d6badc7ac,19,Set 2,Touch Of Grey,jb-1217,,0
 1983-10-21,1,gdshowsdb,fa43424b-3e1e-4acf-acb0-f695c05dc8a7,338cca3d6badc7ac,20,Set 3,Johnny B. Goode,jb-133,,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,1,Set 1,The Music Never Stopped,jb-599,/songs/599,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,2,Set 1,Loser,jb-241,/songs/241,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,3,Set 1,C.C. Rider,jb-203,/songs/203,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,4,Set 1,Cumberland Blues,jb-156,/songs/156,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,5,Set 1,Cassidy,jb-786,/songs/786,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,6,Set 1,Ramble On Rose,jb-1122,/songs/1122,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,7,Set 1,My Brother Esau,jb-1219,/songs/1219,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,8,Set 1,Big Railroad Blues,jb-136,/songs/136,1
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,9,Set 1,Promised Land,jb-707,/songs/707,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,10,Set 2,Scarlet Begonias,jb-667,/songs/667,1
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,11,Set 2,Fire On The Mountain,jb-608,/songs/608,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,12,Set 2,Uncle John's Band,jb-161,/songs/161,1
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,13,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,14,Set 2,Drums,jb-26,/songs/26,1
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,15,Set 2,Space,jb-389,/songs/389,1
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,16,Set 2,Truckin',jb-1094,/songs/1094,1
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,17,Set 2,Wharf Rat,jb-1108,/songs/1108,1
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,18,Set 2,I Need A Miracle,jb-1178,/songs/1178,1
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,19,Set 2,Touch Of Grey,jb-1217,/songs/1217,0
+1983-10-21,1,jerrybase,https://jerrybase.com/events/19831021-01,4d1a28325fb7c08e,20,Encore,Johnny B. Goode,jb-133,/songs/133,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,1,Set 1,Shakedown Street,jb-1181,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,2,Set 1,Wang Dang Doodle,jb-867,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,3,Set 1,Candyman,jb-155,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,4,Set 1,New Minglewood Blues,jb-1012,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,5,Set 1,Bird Song,jb-231,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,6,Set 1,Hell In A Bucket,jb-1224,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,7,Set 1,Keep Your Day Job,,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,8,Set 2,China Cat Sunflower,jb-1053,,1
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,9,Set 2,I Know You Rider,jb-162,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,10,Set 2,Man Smart (Woman Smarter),jb-1198,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,11,Set 2,Terrapin Station,jb-1169,,1
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,12,Set 2,Space,jb-389,,1
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,13,Set 2,Drums,jb-26,,1
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,14,Set 2,Space,jb-389,,1
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,15,Set 2,The Wheel,jb-1167,,1
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,16,Set 2,Throwing Stones,jb-809,,1
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,17,Set 2,Not Fade Away,jb-483,,1
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,18,Set 2,One More Saturday Night,jb-1121,,0
+1983-10-22,1,deadlists,https://www.deadlists.com/index.php?show=1598&embed=1,c9693f164f358888,19,Encore,Revolution,jb-1225,,0
 1983-10-22,1,deadlyarchive,setlists.csv 1983-10-22,72a97fd0ea0c8869,1,Set 1,Shakedown Street,jb-1181,,0
 1983-10-22,1,deadlyarchive,setlists.csv 1983-10-22,72a97fd0ea0c8869,2,Set 1,Wang Dang Doodle,jb-867,,0
 1983-10-22,1,deadlyarchive,setlists.csv 1983-10-22,72a97fd0ea0c8869,3,Set 1,Candyman,jb-155,,0
@@ -95640,7 +96051,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-22,1,deadlyarchive,setlists.csv 1983-10-22,72a97fd0ea0c8869,15,Set 2,Throwing Stones >,jb-809,,0
 1983-10-22,1,deadlyarchive,setlists.csv 1983-10-22,72a97fd0ea0c8869,16,Set 2,Not Fade Away >,jb-483,,0
 1983-10-22,1,deadlyarchive,setlists.csv 1983-10-22,72a97fd0ea0c8869,17,Set 2,One More Saturday Night,jb-1121,,0
-1983-10-22,1,deadlyarchive,setlists.csv 1983-10-22,72a97fd0ea0c8869,18,Set 2,Revolution,,,0
+1983-10-22,1,deadlyarchive,setlists.csv 1983-10-22,72a97fd0ea0c8869,18,Set 2,Revolution,jb-1225,,0
 1983-10-22,1,gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea,a1b9e52c31eeefd1,1,Set 1,Here Comes Sunshine,jb-1142,,0
 1983-10-22,1,gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea,a1b9e52c31eeefd1,2,Set 2,Shakedown Street,jb-1181,,0
 1983-10-22,1,gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea,a1b9e52c31eeefd1,3,Set 2,Wang Dang Doodle,jb-867,,0
@@ -95660,7 +96071,47 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-22,1,gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea,a1b9e52c31eeefd1,17,Set 3,Throwing Stones,jb-809,,1
 1983-10-22,1,gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea,a1b9e52c31eeefd1,18,Set 3,Not Fade Away,jb-483,,1
 1983-10-22,1,gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea,a1b9e52c31eeefd1,19,Set 3,One More Saturday Night,jb-1121,,0
-1983-10-22,1,gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea,a1b9e52c31eeefd1,20,Set 4,Revolution,,,0
+1983-10-22,1,gdshowsdb,0aec276a-1d9a-49d4-85d3-e28bab40b3ea,a1b9e52c31eeefd1,20,Set 4,Revolution,jb-1225,,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,1,Soundcheck,Here Comes Sunshine,jb-1142,/songs/1142,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,2,Set 1,Shakedown Street,jb-1181,/songs/1181,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,3,Set 1,Wang Dang Doodle,jb-867,/songs/867,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,4,Set 1,Candyman,jb-155,/songs/155,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,5,Set 1,Minglewood Blues,jb-1012,/songs/1012,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,6,Set 1,Bird Song,jb-231,/songs/231,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,7,Set 1,Hell In A Bucket,jb-1224,/songs/1224,1
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,8,Set 1,Day Job,jb-1215,/songs/1215,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,9,Set 2,China Cat Sunflower,jb-1053,/songs/1053,1
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,10,Set 2,I Know You Rider,jb-162,/songs/162,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,11,Set 2,Man Smart (Woman Smarter),jb-1198,/songs/1198,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,12,Set 2,Terrapin Station,jb-1169,/songs/1169,1
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,13,Set 2,Jam,jb-7,/songs/7,1
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,14,Set 2,Drums,jb-26,/songs/26,1
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,15,Set 2,Space,jb-389,/songs/389,1
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,16,Set 2,The Wheel,jb-1167,/songs/1167,1
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,17,Set 2,Throwing Stones,jb-809,/songs/809,1
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,18,Set 2,Not Fade Away,jb-483,/songs/483,1
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,19,Set 2,One More Saturday Night,jb-1121,/songs/1121,0
+1983-10-22,1,jerrybase,https://jerrybase.com/events/19831022-01,be43331fd9bb287b,20,Encore,Revolution,jb-1225,/songs/1225,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,1,Set 1,Alabama Getaway,jb-1187,,1
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,2,Set 1,Greatest Story Ever Told,jb-1107,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,3,Set 1,Friend Of The Devil,jb-159,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,4,Set 1,New Minglewood Blues,jb-1012,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,5,Set 1,Tennessee Jed,jb-1118,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,6,Set 1,Cassidy,jb-786,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,7,Set 1,West L.A. Fadeaway,jb-1216,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,8,Set 1,Hell In A Bucket,jb-1224,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,9,Set 1,Might As Well,jb-1163,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,10,Set 2,Bertha,jb-230,,1
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,11,Set 2,Samson And Delilah,jb-1166,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,12,Set 2,Ship Of Fools,jb-1153,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,13,Set 2,Playing In The Band,jb-1110,,1
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,14,Set 2,Drums,jb-26,,1
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,15,Set 2,Space,jb-389,,1
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,16,Set 2,Truckin',jb-1094,,1
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,17,Set 2,Spoonful,jb-1201,,1
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,18,Set 2,Black Peter,jb-160,,1
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,19,Set 2,Sugar Magnolia,jb-1089,,0
+1983-10-30,1,deadlists,https://www.deadlists.com/index.php?show=1599&embed=1,327216989db5c868,20,Encore,Keep Your Day Job,,,0
 1983-10-30,1,deadlyarchive,setlists.csv 1983-10-30,4e89464e4f37bff3,1,Set 1,Alabama Getaway >,jb-1187,,0
 1983-10-30,1,deadlyarchive,setlists.csv 1983-10-30,4e89464e4f37bff3,2,Set 1,Greatest Story Ever Told,jb-1107,,0
 1983-10-30,1,deadlyarchive,setlists.csv 1983-10-30,4e89464e4f37bff3,3,Set 1,Friend Of The Devil,jb-159,,0
@@ -95701,6 +96152,45 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-30,1,gdshowsdb,da1cb637-a308-4da2-b580-06a5f8731e47,f2b05713856d43cf,18,Set 2,Black Peter,jb-160,,1
 1983-10-30,1,gdshowsdb,da1cb637-a308-4da2-b580-06a5f8731e47,f2b05713856d43cf,19,Set 2,Sugar Magnolia,jb-1089,,0
 1983-10-30,1,gdshowsdb,da1cb637-a308-4da2-b580-06a5f8731e47,f2b05713856d43cf,20,Set 3,Day Job,jb-1215,,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,1,Set 1,Alabama Getaway,jb-1187,/songs/1187,1
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,2,Set 1,Greatest Story Ever Told,jb-1107,/songs/1107,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,3,Set 1,Friend Of The Devil,jb-159,/songs/159,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,4,Set 1,Minglewood Blues,jb-1012,/songs/1012,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,5,Set 1,Tennessee Jed,jb-1118,/songs/1118,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,6,Set 1,Cassidy,jb-786,/songs/786,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,7,Set 1,West L.A. Fadeaway,jb-1216,/songs/1216,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,8,Set 1,Hell In A Bucket,jb-1224,/songs/1224,1
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,9,Set 1,Might As Well,jb-1163,/songs/1163,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,10,Set 2,Bertha,jb-230,/songs/230,1
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,11,Set 2,Samson And Delilah,jb-1166,/songs/1166,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,12,Set 2,Ship Of Fools,jb-1153,/songs/1153,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,13,Set 2,Playing In The Band,jb-1110,/songs/1110,1
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,14,Set 2,Drums,jb-26,/songs/26,1
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,15,Set 2,Space,jb-389,/songs/389,1
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,16,Set 2,Truckin',jb-1094,/songs/1094,1
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,17,Set 2,Spoonful,jb-1201,/songs/1201,1
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,18,Set 2,Black Peter,jb-160,/songs/160,1
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,19,Set 2,Sugar Magnolia,jb-1089,/songs/1089,0
+1983-10-30,1,jerrybase,https://jerrybase.com/events/19831030-01,f7af7ea3f975bee2,20,Encore,Day Job,jb-1215,/songs/1215,0
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,1,Set 1,Wang Dang Doodle,jb-867,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,2,Set 1,My Brother Esau,jb-1219,,0
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,3,Set 1,Peggy-O,jb-759,,0
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,4,Set 1,Little Red Rooster,jb-1193,,0
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,5,Set 1,Brown-Eyed Women,jb-1117,,0
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,6,Set 1,Lost Sailor,jb-1184,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,7,Set 1,Saint Of Circumstance,jb-1186,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,8,Set 1,Deal,jb-269,,0
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,9,Set 2,Help On The Way,jb-1159,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,10,Set 2,Slipknot!,jb-1160,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,11,Set 2,Franklin's Tower,jb-1161,,0
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,12,Set 2,Estimated Prophet,jb-1170,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,13,Set 2,Eyes Of The World,jb-1143,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,14,Set 2,Drums,jb-26,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,15,Set 2,Space,jb-389,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,16,Set 2,Saint Stephen,jb-28,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,17,Set 2,Throwing Stones,jb-809,,1
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,18,Set 2,Not Fade Away,jb-483,,0
+1983-10-31,1,deadlists,https://www.deadlists.com/index.php?show=1600&embed=1,8869d82f1b5d884f,19,Encore,Revolution,jb-1225,,0
 1983-10-31,1,deadlyarchive,setlists.csv 1983-10-31,c2874ccba71250d9,1,Set 1,Wang Dang Doodle >,jb-867,,0
 1983-10-31,1,deadlyarchive,setlists.csv 1983-10-31,c2874ccba71250d9,2,Set 1,My Brother Esau,jb-1219,,0
 1983-10-31,1,deadlyarchive,setlists.csv 1983-10-31,c2874ccba71250d9,3,Set 1,Peggy-O,jb-759,,0
@@ -95719,7 +96209,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-31,1,deadlyarchive,setlists.csv 1983-10-31,c2874ccba71250d9,16,Set 2,Saint Stephen >,jb-28,,0
 1983-10-31,1,deadlyarchive,setlists.csv 1983-10-31,c2874ccba71250d9,17,Set 2,Throwing Stones >,jb-809,,0
 1983-10-31,1,deadlyarchive,setlists.csv 1983-10-31,c2874ccba71250d9,18,Set 2,Not Fade Away,jb-483,,0
-1983-10-31,1,deadlyarchive,setlists.csv 1983-10-31,c2874ccba71250d9,19,Set 2,Revolution,,,0
+1983-10-31,1,deadlyarchive,setlists.csv 1983-10-31,c2874ccba71250d9,19,Set 2,Revolution,jb-1225,,0
 1983-10-31,1,gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18,7858b582f4f7a32a,1,Set 1,Wang Dang Doodle,jb-867,,1
 1983-10-31,1,gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18,7858b582f4f7a32a,2,Set 1,My Brother Esau,jb-1219,,0
 1983-10-31,1,gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18,7858b582f4f7a32a,3,Set 1,Peggy-O,jb-759,,0
@@ -95738,7 +96228,26 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1983-10-31,1,gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18,7858b582f4f7a32a,16,Set 2,Saint Stephen,jb-28,,1
 1983-10-31,1,gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18,7858b582f4f7a32a,17,Set 2,Throwing Stones,jb-809,,1
 1983-10-31,1,gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18,7858b582f4f7a32a,18,Set 2,Not Fade Away,jb-483,,0
-1983-10-31,1,gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18,7858b582f4f7a32a,19,Set 3,Revolution,,,0
+1983-10-31,1,gdshowsdb,ac4cea5b-655a-4e6d-8859-9dbd75c84e18,7858b582f4f7a32a,19,Set 3,Revolution,jb-1225,,0
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,1,Set 1,Wang Dang Doodle,jb-867,/songs/867,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,2,Set 1,My Brother Esau,jb-1219,/songs/1219,0
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,3,Set 1,Peggy-O,jb-759,/songs/759,0
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,4,Set 1,Little Red Rooster,jb-1193,/songs/1193,0
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,5,Set 1,Brown Eyed Women,jb-1117,/songs/1117,0
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,6,Set 1,Lost Sailor,jb-1184,/songs/1184,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,7,Set 1,Saint Of Circumstance,jb-1186,/songs/1186,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,8,Set 1,Deal,jb-269,/songs/269,0
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,9,Set 2,Help On The Way,jb-1159,/songs/1159,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,10,Set 2,Slipknot!,jb-1160,/songs/1160,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,11,Set 2,Franklin's Tower,jb-1161,/songs/1161,0
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,12,Set 2,Estimated Prophet,jb-1170,/songs/1170,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,13,Set 2,Eyes Of The World,jb-1143,/songs/1143,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,14,Set 2,Drums,jb-26,/songs/26,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,15,Set 2,Space,jb-389,/songs/389,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,16,Set 2,Saint Stephen,jb-28,/songs/28,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,17,Set 2,Throwing Stones,jb-809,/songs/809,1
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,18,Set 2,Not Fade Away,jb-483,/songs/483,0
+1983-10-31,1,jerrybase,https://jerrybase.com/events/19831031-01,ddc1af086dedec05,19,Encore,Revolution,jb-1225,/songs/1225,0
 1983-12-27,1,deadlyarchive,setlists.csv 1983-12-27,917286f1368c99d9,1,Set 1,Cold Rain & Snow,,,0
 1983-12-27,1,deadlyarchive,setlists.csv 1983-12-27,917286f1368c99d9,2,Set 1,C.C. Rider,jb-203,,0
 1983-12-27,1,deadlyarchive,setlists.csv 1983-12-27,917286f1368c99d9,3,Set 1,They Love Each Other,jb-653,,0
@@ -97787,7 +98296,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1984-10-09,1,deadlyarchive,setlists.csv 1984-10-09,52707fd579240803,19,Set 2,Stella Blue >,jb-1136,,0
 1984-10-09,1,deadlyarchive,setlists.csv 1984-10-09,52707fd579240803,20,Set 2,Around & Around >,,,0
 1984-10-09,1,deadlyarchive,setlists.csv 1984-10-09,52707fd579240803,21,Set 2,Johnny B. Goode,jb-133,,0
-1984-10-09,1,deadlyarchive,setlists.csv 1984-10-09,52707fd579240803,22,Set 2,Revolution,,,0
+1984-10-09,1,deadlyarchive,setlists.csv 1984-10-09,52707fd579240803,22,Set 2,Revolution,jb-1225,,0
 1984-10-09,1,gdshowsdb,114e0564-0bf2-456f-b8f7-ac7dee3c7c7e,0c79ce33613007ab,1,Set 1,Dancin' In The Streets,jb-1013,,0
 1984-10-09,1,gdshowsdb,114e0564-0bf2-456f-b8f7-ac7dee3c7c7e,0c79ce33613007ab,2,Set 1,Friend Of The Devil,jb-159,,0
 1984-10-09,1,gdshowsdb,114e0564-0bf2-456f-b8f7-ac7dee3c7c7e,0c79ce33613007ab,3,Set 1,Me And My Uncle,jb-91,,1
@@ -97809,7 +98318,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1984-10-09,1,gdshowsdb,114e0564-0bf2-456f-b8f7-ac7dee3c7c7e,0c79ce33613007ab,19,Set 2,Stella Blue,jb-1136,,1
 1984-10-09,1,gdshowsdb,114e0564-0bf2-456f-b8f7-ac7dee3c7c7e,0c79ce33613007ab,20,Set 2,Around And Around,jb-1100,,1
 1984-10-09,1,gdshowsdb,114e0564-0bf2-456f-b8f7-ac7dee3c7c7e,0c79ce33613007ab,21,Set 2,Johnny B. Goode,jb-133,,0
-1984-10-09,1,gdshowsdb,114e0564-0bf2-456f-b8f7-ac7dee3c7c7e,0c79ce33613007ab,22,Set 3,Revolution,,,0
+1984-10-09,1,gdshowsdb,114e0564-0bf2-456f-b8f7-ac7dee3c7c7e,0c79ce33613007ab,22,Set 3,Revolution,jb-1225,,0
 1984-10-11,1,deadlyarchive,setlists.csv 1984-10-11,e82e2a06fb97f1e5,1,Set 1,Shakedown Street >,jb-1181,,0
 1984-10-11,1,deadlyarchive,setlists.csv 1984-10-11,e82e2a06fb97f1e5,2,Set 1,Greatest Story Ever Told,jb-1107,,0
 1984-10-11,1,deadlyarchive,setlists.csv 1984-10-11,e82e2a06fb97f1e5,3,Set 1,Peggy-O,jb-759,,0
@@ -98068,7 +98577,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1984-10-20,1,deadlyarchive,setlists.csv 1984-10-20,b10f48c8a56a3f4d,16,Set 2,The Other One >,jb-1049,,0
 1984-10-20,1,deadlyarchive,setlists.csv 1984-10-20,b10f48c8a56a3f4d,17,Set 2,Black Peter >,jb-160,,0
 1984-10-20,1,deadlyarchive,setlists.csv 1984-10-20,b10f48c8a56a3f4d,18,Set 2,Turn On Your Lovelight,jb-855,,0
-1984-10-20,1,deadlyarchive,setlists.csv 1984-10-20,b10f48c8a56a3f4d,19,Set 2,Revolution,,,0
+1984-10-20,1,deadlyarchive,setlists.csv 1984-10-20,b10f48c8a56a3f4d,19,Set 2,Revolution,jb-1225,,0
 1984-10-20,1,gdshowsdb,74c48789-a181-455f-9919-d57b89428bd3,382189fe2d6cf6e9,1,Set 1,Bertha,jb-230,,1
 1984-10-20,1,gdshowsdb,74c48789-a181-455f-9919-d57b89428bd3,382189fe2d6cf6e9,2,Set 1,Greatest Story Ever Told,jb-1107,,0
 1984-10-20,1,gdshowsdb,74c48789-a181-455f-9919-d57b89428bd3,382189fe2d6cf6e9,3,Set 1,West L.A. Fadeaway,jb-1216,,0
@@ -98088,7 +98597,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1984-10-20,1,gdshowsdb,74c48789-a181-455f-9919-d57b89428bd3,382189fe2d6cf6e9,17,Set 2,The Other One,jb-1049,,1
 1984-10-20,1,gdshowsdb,74c48789-a181-455f-9919-d57b89428bd3,382189fe2d6cf6e9,18,Set 2,Black Peter,jb-160,,1
 1984-10-20,1,gdshowsdb,74c48789-a181-455f-9919-d57b89428bd3,382189fe2d6cf6e9,19,Set 2,Turn On Your Lovelight,jb-855,,0
-1984-10-20,1,gdshowsdb,74c48789-a181-455f-9919-d57b89428bd3,382189fe2d6cf6e9,20,Set 3,Revolution,,,0
+1984-10-20,1,gdshowsdb,74c48789-a181-455f-9919-d57b89428bd3,382189fe2d6cf6e9,20,Set 3,Revolution,jb-1225,,0
 1984-10-27,1,deadlyarchive,setlists.csv 1984-10-27,d812a2f4f20e48c0,1,Set 1,Hell In A Bucket >,jb-1224,,0
 1984-10-27,1,deadlyarchive,setlists.csv 1984-10-27,d812a2f4f20e48c0,2,Set 1,Sugaree,jb-268,,0
 1984-10-27,1,deadlyarchive,setlists.csv 1984-10-27,d812a2f4f20e48c0,3,Set 1,It's All Over Now,jb-1076,,0
@@ -99203,7 +99712,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1985-04-08,1,deadlyarchive,setlists.csv 1985-04-08,e1ddcfdadb6da853,9,Set 1,Tons Of Steel >,,,0
 1985-04-08,1,deadlyarchive,setlists.csv 1985-04-08,e1ddcfdadb6da853,10,Set 1,Supplication >,jb-1165,,0
 1985-04-08,1,deadlyarchive,setlists.csv 1985-04-08,e1ddcfdadb6da853,11,Set 1,Might As Well,jb-1163,,0
-1985-04-08,1,deadlyarchive,setlists.csv 1985-04-08,e1ddcfdadb6da853,12,Set 2,Revolution,,,0
+1985-04-08,1,deadlyarchive,setlists.csv 1985-04-08,e1ddcfdadb6da853,12,Set 2,Revolution,jb-1225,,0
 1985-04-08,1,deadlyarchive,setlists.csv 1985-04-08,e1ddcfdadb6da853,13,Set 2,Hell In A Bucket >,jb-1224,,0
 1985-04-08,1,deadlyarchive,setlists.csv 1985-04-08,e1ddcfdadb6da853,14,Set 2,Touch Of Grey,jb-1217,,0
 1985-04-08,1,deadlyarchive,setlists.csv 1985-04-08,e1ddcfdadb6da853,15,Set 2,Estimated Prophet >,jb-1170,,0
@@ -99226,7 +99735,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1985-04-08,1,gdshowsdb,ae00deb4-65e2-4a6e-b089-9b9d971e950d,4a3dd2a9b8907d72,9,Set 1,Tons Of Steel,,,1
 1985-04-08,1,gdshowsdb,ae00deb4-65e2-4a6e-b089-9b9d971e950d,4a3dd2a9b8907d72,10,Set 1,Supplication,jb-1165,,1
 1985-04-08,1,gdshowsdb,ae00deb4-65e2-4a6e-b089-9b9d971e950d,4a3dd2a9b8907d72,11,Set 1,Might As Well,jb-1163,,0
-1985-04-08,1,gdshowsdb,ae00deb4-65e2-4a6e-b089-9b9d971e950d,4a3dd2a9b8907d72,12,Set 2,Revolution,,,0
+1985-04-08,1,gdshowsdb,ae00deb4-65e2-4a6e-b089-9b9d971e950d,4a3dd2a9b8907d72,12,Set 2,Revolution,jb-1225,,0
 1985-04-08,1,gdshowsdb,ae00deb4-65e2-4a6e-b089-9b9d971e950d,4a3dd2a9b8907d72,13,Set 2,Hell In A Bucket,jb-1224,,1
 1985-04-08,1,gdshowsdb,ae00deb4-65e2-4a6e-b089-9b9d971e950d,4a3dd2a9b8907d72,14,Set 2,Touch Of Grey,jb-1217,,0
 1985-04-08,1,gdshowsdb,ae00deb4-65e2-4a6e-b089-9b9d971e950d,4a3dd2a9b8907d72,15,Set 2,Estimated Prophet,jb-1170,,1
@@ -99874,7 +100383,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1985-07-02,1,deadlyarchive,setlists.csv 1985-07-02,7b42ad2123b83286,15,Set 2,Wharf Rat >,jb-1108,,0
 1985-07-02,1,deadlyarchive,setlists.csv 1985-07-02,7b42ad2123b83286,16,Set 2,Throwing Stones >,jb-809,,0
 1985-07-02,1,deadlyarchive,setlists.csv 1985-07-02,7b42ad2123b83286,17,Set 2,Turn On Your Lovelight,jb-855,,0
-1985-07-02,1,deadlyarchive,setlists.csv 1985-07-02,7b42ad2123b83286,18,Set 2,Revolution >,,,0
+1985-07-02,1,deadlyarchive,setlists.csv 1985-07-02,7b42ad2123b83286,18,Set 2,Revolution >,jb-1225,,0
 1985-07-02,1,deadlyarchive,setlists.csv 1985-07-02,7b42ad2123b83286,19,Set 2,Brokedown Palace,jb-1095,,0
 1985-07-02,1,gdshowsdb,89a85686-e323-49c5-acb0-a6d92aaa12bb,06db4e8d825eb321,1,Set 1,Jack Straw,jb-1119,,1
 1985-07-02,1,gdshowsdb,89a85686-e323-49c5-acb0-a6d92aaa12bb,06db4e8d825eb321,2,Set 1,It Must Have Been The Roses,jb-1152,,0
@@ -99893,7 +100402,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1985-07-02,1,gdshowsdb,89a85686-e323-49c5-acb0-a6d92aaa12bb,06db4e8d825eb321,15,Set 2,Wharf Rat,jb-1108,,1
 1985-07-02,1,gdshowsdb,89a85686-e323-49c5-acb0-a6d92aaa12bb,06db4e8d825eb321,16,Set 2,Throwing Stones,jb-809,,1
 1985-07-02,1,gdshowsdb,89a85686-e323-49c5-acb0-a6d92aaa12bb,06db4e8d825eb321,17,Set 2,Turn On Your Lovelight,jb-855,,0
-1985-07-02,1,gdshowsdb,89a85686-e323-49c5-acb0-a6d92aaa12bb,06db4e8d825eb321,18,Set 3,Revolution,,,1
+1985-07-02,1,gdshowsdb,89a85686-e323-49c5-acb0-a6d92aaa12bb,06db4e8d825eb321,18,Set 3,Revolution,jb-1225,,1
 1985-07-02,1,gdshowsdb,89a85686-e323-49c5-acb0-a6d92aaa12bb,06db4e8d825eb321,19,Set 3,Brokedown Palace,jb-1095,,0
 1985-07-13,1,deadlyarchive,setlists.csv 1985-07-13,c6de57e098fea8ce,1,Set 1,One More Saturday Night >,jb-1121,,0
 1985-07-13,1,deadlyarchive,setlists.csv 1985-07-13,c6de57e098fea8ce,2,Set 1,Fire On The Mountain,jb-608,,0
@@ -100849,7 +101358,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1985-11-08,1,deadlyarchive,setlists.csv 1985-11-08,b8325ac3c82bf435,6,Set 1,Baby What You Want Me To Do,jb-134,,0
 1985-11-08,1,deadlyarchive,setlists.csv 1985-11-08,b8325ac3c82bf435,7,Set 1,Jack Straw >,jb-1119,,0
 1985-11-08,1,deadlyarchive,setlists.csv 1985-11-08,b8325ac3c82bf435,8,Set 1,Might As Well,jb-1163,,0
-1985-11-08,1,deadlyarchive,setlists.csv 1985-11-08,b8325ac3c82bf435,9,Set 2,Revolution,,,0
+1985-11-08,1,deadlyarchive,setlists.csv 1985-11-08,b8325ac3c82bf435,9,Set 2,Revolution,jb-1225,,0
 1985-11-08,1,deadlyarchive,setlists.csv 1985-11-08,b8325ac3c82bf435,10,Set 2,Estimated Prophet >,jb-1170,,0
 1985-11-08,1,deadlyarchive,setlists.csv 1985-11-08,b8325ac3c82bf435,11,Set 2,Eyes Of The World >,jb-1143,,0
 1985-11-08,1,deadlyarchive,setlists.csv 1985-11-08,b8325ac3c82bf435,12,Set 2,Drums >,jb-26,,0
@@ -100867,7 +101376,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1985-11-08,1,gdshowsdb,40a1bb5f-a55d-4715-8ba8-f8c000587a26,63e1a630919a7b7f,6,Set 1,Baby What You Want Me To Do?,jb-134,,1
 1985-11-08,1,gdshowsdb,40a1bb5f-a55d-4715-8ba8-f8c000587a26,63e1a630919a7b7f,7,Set 1,Jack Straw,jb-1119,,1
 1985-11-08,1,gdshowsdb,40a1bb5f-a55d-4715-8ba8-f8c000587a26,63e1a630919a7b7f,8,Set 1,Might As Well,jb-1163,,0
-1985-11-08,1,gdshowsdb,40a1bb5f-a55d-4715-8ba8-f8c000587a26,63e1a630919a7b7f,9,Set 2,Revolution,,,0
+1985-11-08,1,gdshowsdb,40a1bb5f-a55d-4715-8ba8-f8c000587a26,63e1a630919a7b7f,9,Set 2,Revolution,jb-1225,,0
 1985-11-08,1,gdshowsdb,40a1bb5f-a55d-4715-8ba8-f8c000587a26,63e1a630919a7b7f,10,Set 2,Estimated Prophet,jb-1170,,1
 1985-11-08,1,gdshowsdb,40a1bb5f-a55d-4715-8ba8-f8c000587a26,63e1a630919a7b7f,11,Set 2,Eyes Of The World,jb-1143,,1
 1985-11-08,1,gdshowsdb,40a1bb5f-a55d-4715-8ba8-f8c000587a26,63e1a630919a7b7f,12,Set 2,Drums,jb-26,,1
@@ -112651,7 +113160,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1990-03-15,1,deadlyarchive,setlists.csv 1990-03-15,343c4eeea167d95b,17,Set 2,Wharf Rat >,jb-1108,,0
 1990-03-15,1,deadlyarchive,setlists.csv 1990-03-15,343c4eeea167d95b,18,Set 2,Throwing Stones >,jb-809,,0
 1990-03-15,1,deadlyarchive,setlists.csv 1990-03-15,343c4eeea167d95b,19,Set 2,Not Fade Away,jb-483,,0
-1990-03-15,1,deadlyarchive,setlists.csv 1990-03-15,343c4eeea167d95b,20,Set 2,Revolution,,,0
+1990-03-15,1,deadlyarchive,setlists.csv 1990-03-15,343c4eeea167d95b,20,Set 2,Revolution,jb-1225,,0
 1990-03-15,1,gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c,b789b401a0c740b7,1,Set 1,Jack Straw,jb-1119,,1
 1990-03-15,1,gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c,b789b401a0c740b7,2,Set 1,Sugaree,jb-268,,0
 1990-03-15,1,gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c,b789b401a0c740b7,3,Set 1,Easy To Love You,jb-1185,,0
@@ -112672,7 +113181,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1990-03-15,1,gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c,b789b401a0c740b7,18,Set 2,Wharf Rat,jb-1108,,1
 1990-03-15,1,gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c,b789b401a0c740b7,19,Set 2,Throwing Stones,jb-809,,1
 1990-03-15,1,gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c,b789b401a0c740b7,20,Set 2,Not Fade Away,jb-483,,0
-1990-03-15,1,gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c,b789b401a0c740b7,21,Set 3,Revolution,,,0
+1990-03-15,1,gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c,b789b401a0c740b7,21,Set 3,Revolution,jb-1225,,0
 1990-03-16,1,deadlyarchive,setlists.csv 1990-03-16,848d005b2b034645,1,Set 1,Let The Good Times Roll,,,0
 1990-03-16,1,deadlyarchive,setlists.csv 1990-03-16,848d005b2b034645,2,Set 1,Touch Of Grey,jb-1217,,0
 1990-03-16,1,deadlyarchive,setlists.csv 1990-03-16,848d005b2b034645,3,Set 1,New Minglewood Blues,jb-1012,,0
@@ -113014,7 +113523,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1990-03-28,1,deadlyarchive,setlists.csv 1990-03-28,0c80e1d7746fd776,16,Set 2,The Other One >,jb-1049,,0
 1990-03-28,1,deadlyarchive,setlists.csv 1990-03-28,0c80e1d7746fd776,17,Set 2,Wharf Rat >,jb-1108,,0
 1990-03-28,1,deadlyarchive,setlists.csv 1990-03-28,0c80e1d7746fd776,18,Set 2,Good Lovin',jb-834,,0
-1990-03-28,1,deadlyarchive,setlists.csv 1990-03-28,0c80e1d7746fd776,19,Set 2,Revolution,,,0
+1990-03-28,1,deadlyarchive,setlists.csv 1990-03-28,0c80e1d7746fd776,19,Set 2,Revolution,jb-1225,,0
 1990-03-28,1,gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534,8e1f7419119882c1,1,Set 1,Cold Rain And Snow,jb-1006,,1
 1990-03-28,1,gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534,8e1f7419119882c1,2,Set 1,Minglewood Blues,jb-1012,,0
 1990-03-28,1,gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534,8e1f7419119882c1,3,Set 1,Easy To Love You,jb-1185,,0
@@ -113033,7 +113542,7 @@ show_date,show_number,source_id,source_ref,content_hash,position,set_label,song_
 1990-03-28,1,gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534,8e1f7419119882c1,16,Set 2,The Other One,jb-1049,,1
 1990-03-28,1,gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534,8e1f7419119882c1,17,Set 2,Wharf Rat,jb-1108,,1
 1990-03-28,1,gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534,8e1f7419119882c1,18,Set 2,Good Lovin',jb-834,,0
-1990-03-28,1,gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534,8e1f7419119882c1,19,Set 3,Revolution,,,0
+1990-03-28,1,gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534,8e1f7419119882c1,19,Set 3,Revolution,jb-1225,,0
 1990-03-29,1,deadlyarchive,setlists.csv 1990-03-29,a92bb93213cc0986,1,Set 1,Jack Straw >,jb-1119,,0
 1990-03-29,1,deadlyarchive,setlists.csv 1990-03-29,a92bb93213cc0986,2,Set 1,Bertha,jb-230,,0
 1990-03-29,1,deadlyarchive,setlists.csv 1990-03-29,a92bb93213cc0986,3,Set 1,We Can Run,,,0

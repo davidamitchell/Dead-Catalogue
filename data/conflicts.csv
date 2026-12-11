@@ -2920,10 +2920,26 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1983-09-11,1,venue,Downs of Santa Fe,deadlists,Santa Fe Downs,deadlyarchive
 1983-09-11,1,venue,Downs of Santa Fe,gdshowsdb,Santa Fe Downs,deadlyarchive
 1983-09-11,1,venue,Downs of Santa Fe,jerrybase,Santa Fe Downs,deadlyarchive
+1983-10-17,1,venue,Olympic Arena,deadlists,Olympic Center,deadlyarchive
+1983-10-17,1,venue,Olympic Arena,deadlists,Olympic Center,gdshowsdb
+1983-10-17,1,venue,Olympic Arena,deadlists,Olympic Center,jerrybase
+1983-10-20,1,venue,Centrum,gdshowsdb,The Centrum,deadlists
 1983-10-20,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1983-10-20,1,venue,Centrum,jerrybase,The Centrum,deadlists
+1983-10-20,1,venue,Centrum,jerrybase,The Centrum,deadlyarchive
+1983-10-21,1,venue,Centrum,gdshowsdb,The Centrum,deadlists
 1983-10-21,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1983-10-21,1,venue,Centrum,jerrybase,The Centrum,deadlists
+1983-10-21,1,venue,Centrum,jerrybase,The Centrum,deadlyarchive
+1983-10-22,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",deadlyarchive
+1983-10-22,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",gdshowsdb
+1983-10-22,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",jerrybase
+1983-10-30,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,deadlists
 1983-10-30,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
+1983-10-30,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,jerrybase
+1983-10-31,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,deadlists
 1983-10-31,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
+1983-10-31,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,jerrybase
 1984-03-28,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
 1984-03-29,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
 1984-03-31,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
