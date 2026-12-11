@@ -2872,16 +2872,54 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1983-06-25,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,deadlists
 1983-06-25,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
 1983-06-25,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,jerrybase
+1983-08-20,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1983-08-20,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1983-08-20,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1983-08-20,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1983-08-20,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1983-08-21,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1983-08-21,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1983-08-21,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1983-08-21,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1983-08-21,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1983-08-26,1,venue,Memorial Coliseum,deadlists,Portland Memorial Coliseum,deadlyarchive
+1983-08-26,1,venue,Memorial Coliseum,deadlists,Portland Memorial Coliseum,gdshowsdb
+1983-08-26,1,venue,Memorial Coliseum,deadlists,Portland Memorial Coliseum,jerrybase
+1983-08-27,1,venue,Seattle Center Coliseum,deadlists,Seattle Center Memorial Coliseum,gdshowsdb
+1983-08-27,1,venue,Seattle Center Coliseum,deadlists,Seattle Center Memorial Coliseum,jerrybase
 1983-08-27,1,venue,Seattle Center Coliseum,deadlyarchive,Seattle Center Memorial Coliseum,gdshowsdb
+1983-08-27,1,venue,Seattle Center Coliseum,deadlyarchive,Seattle Center Memorial Coliseum,jerrybase
+1983-08-29,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,Silva Hall - Hult Center for the Performing Arts,deadlists
 1983-08-29,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1983-08-29,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,Silva Hall - Hult Center for the Performing Arts,deadlists
+1983-08-29,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,"Silva Hall, Hult Center",deadlyarchive
+1983-08-29,1,venue,Silva Hall - Hult Center for the Performing Arts,deadlists,"Silva Hall, Hult Center",deadlyarchive
+1983-08-30,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,Silva Hall - Hult Center for the Performing Arts,deadlists
 1983-08-30,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1983-08-30,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,Silva Hall - Hult Center for the Performing Arts,deadlists
+1983-08-30,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,"Silva Hall, Hult Center",deadlyarchive
+1983-08-30,1,venue,Silva Hall - Hult Center for the Performing Arts,deadlists,"Silva Hall, Hult Center",deadlyarchive
+1983-08-31,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,Silva Hall - Hult Center for the Performing Arts,deadlists
 1983-08-31,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",gdshowsdb,"Silva Hall, Hult Center",deadlyarchive
+1983-08-31,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,Silva Hall - Hult Center for the Performing Arts,deadlists
+1983-08-31,1,venue,"Silva Concert Hall, Hult Center For The Performing Arts",jerrybase,"Silva Hall, Hult Center",deadlyarchive
+1983-08-31,1,venue,Silva Hall - Hult Center for the Performing Arts,deadlists,"Silva Hall, Hult Center",deadlyarchive
+1983-09-02,1,venue,Boise Pavilion - Boise State University,deadlists,Boise State University Pavilion,gdshowsdb
+1983-09-02,1,venue,Boise Pavilion - Boise State University,deadlists,Boise State University Pavilion,jerrybase
+1983-09-02,1,venue,Boise Pavilion - Boise State University,deadlists,Boise State University Pavillion,deadlyarchive
 1983-09-02,1,venue,Boise State University Pavilion,gdshowsdb,Boise State University Pavillion,deadlyarchive
+1983-09-02,1,venue,Boise State University Pavilion,jerrybase,Boise State University Pavillion,deadlyarchive
+1983-09-04,1,venue,Park West Ski Area,deadlists,Park West Ski Resort,deadlyarchive
+1983-09-04,1,venue,Park West Ski Area,deadlists,ParkWest Ski Resort,gdshowsdb
+1983-09-04,1,venue,Park West Ski Area,deadlists,ParkWest Ski Resort,jerrybase
 1983-09-04,1,venue,Park West Ski Resort,deadlyarchive,ParkWest Ski Resort,gdshowsdb
+1983-09-04,1,venue,Park West Ski Resort,deadlyarchive,ParkWest Ski Resort,jerrybase
+1983-09-10,1,venue,Downs of Santa Fe,deadlists,Santa Fe Downs,deadlyarchive
 1983-09-10,1,venue,Downs of Santa Fe,gdshowsdb,Santa Fe Downs,deadlyarchive
+1983-09-10,1,venue,Downs of Santa Fe,jerrybase,Santa Fe Downs,deadlyarchive
+1983-09-11,1,venue,Downs of Santa Fe,deadlists,Santa Fe Downs,deadlyarchive
 1983-09-11,1,venue,Downs of Santa Fe,gdshowsdb,Santa Fe Downs,deadlyarchive
+1983-09-11,1,venue,Downs of Santa Fe,jerrybase,Santa Fe Downs,deadlyarchive
 1983-10-20,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
 1983-10-21,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
 1983-10-30,1,venue,Marin County Veterans Auditorium,deadlyarchive,Marin Veterans Memorial Auditorium,gdshowsdb
