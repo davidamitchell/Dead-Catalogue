@@ -63,7 +63,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python scripts/publish.py build/populate/data "populate leg ${{ github.run_id }}"
+          python scripts/publish.py build/populate/data "populate leg ${{ github.run_id }} [skip ci]"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
