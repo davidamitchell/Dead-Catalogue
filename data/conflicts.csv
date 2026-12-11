@@ -3072,9 +3072,37 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1984-07-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1984-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
 1984-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1984-10-08,1,venue,Centrum,gdshowsdb,The Centrum,deadlists
 1984-10-08,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1984-10-08,1,venue,Centrum,jerrybase,The Centrum,deadlists
+1984-10-08,1,venue,Centrum,jerrybase,The Centrum,deadlyarchive
+1984-10-09,1,venue,Centrum,gdshowsdb,The Centrum,deadlists
 1984-10-09,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1984-10-09,1,venue,Centrum,jerrybase,The Centrum,deadlists
+1984-10-09,1,venue,Centrum,jerrybase,The Centrum,deadlyarchive
+1984-10-17,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,deadlyarchive
+1984-10-17,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,gdshowsdb
+1984-10-17,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,jerrybase
+1984-10-18,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,deadlyarchive
+1984-10-18,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,gdshowsdb
+1984-10-18,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,jerrybase
+1984-10-20,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse U",deadlyarchive
+1984-10-20,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",gdshowsdb
+1984-10-20,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",jerrybase
 1984-10-20,1,venue,"Carrier Dome, Syracuse U",deadlyarchive,"Carrier Dome, Syracuse University",gdshowsdb
+1984-10-20,1,venue,"Carrier Dome, Syracuse U",deadlyarchive,"Carrier Dome, Syracuse University",jerrybase
+1984-10-27,1,venue,Berkeley Community Theater,deadlyarchive,Berkeley Community Theatre,deadlists
+1984-10-27,1,venue,Berkeley Community Theater,gdshowsdb,Berkeley Community Theatre,deadlists
+1984-10-27,1,venue,Berkeley Community Theater,jerrybase,Berkeley Community Theatre,deadlists
+1984-10-28,1,venue,Berkeley Community Theater,deadlyarchive,Berkeley Community Theatre,deadlists
+1984-10-28,1,venue,Berkeley Community Theater,gdshowsdb,Berkeley Community Theatre,deadlists
+1984-10-28,1,venue,Berkeley Community Theater,jerrybase,Berkeley Community Theatre,deadlists
+1984-10-30,1,venue,Berkeley Community Theater,deadlyarchive,Berkeley Community Theatre,deadlists
+1984-10-30,1,venue,Berkeley Community Theater,gdshowsdb,Berkeley Community Theatre,deadlists
+1984-10-30,1,venue,Berkeley Community Theater,jerrybase,Berkeley Community Theatre,deadlists
+1984-10-31,1,venue,Berkeley Community Theater,deadlyarchive,Berkeley Community Theatre,deadlists
+1984-10-31,1,venue,Berkeley Community Theater,gdshowsdb,Berkeley Community Theatre,deadlists
+1984-10-31,1,venue,Berkeley Community Theater,jerrybase,Berkeley Community Theatre,deadlists
 1985-03-24,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
 1985-03-25,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
 1985-04-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
