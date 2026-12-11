@@ -320,3 +320,9 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - `docs/architecture.md` gained a Runs section; `docs/quality.md` rows for reliability, secrets and integrity updated; `docs/sources.md` notes Last.fm as an unbuilt candidate.
 - Guiding Policy condition 6, ADR-0022 (superseded item 4) and the repository instructions now say data refreshes are committed onto the run's own branch.
 - The Last.fm spike succeeded; findings recorded in W-0056.
+
+## 2026-12-12 — Per-source settings
+
+- jerrybase returned 403 for every request in a leg, which failed each remaining month and stopped the chain. Added `enabled`, `years`, `on_error` and `recheck_weeks` per source in `config/sources.yaml` (`src/registry.py`, `src/recheck.py`), with tests. jerrybase is set to skip on error.
+- The publish step now runs only for `workflow_dispatch` runs; pull-request test runs have no branch to commit to.
+- Field-by-source choices already live in `config/precedence.yaml` (venue, location, city, show label, setlist); no field has a duration entry yet.

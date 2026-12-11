@@ -284,3 +284,7 @@ Last.fm accepts the API key only as a query parameter, and the fetcher logged an
 ## 2026-12-12 — Last.fm responses carry no rate-limit headers
 
 The five spike calls returned no rate-limit or `Retry-After` headers, and the artist-tracks method gave a JSON error body with HTTP 200. Check the body for an `error` key as well as the status code when adding a Last.fm client.
+
+## 2026-12-12 — A blocked source must not fail the month
+
+A source answering 403 to everything (even `robots.txt`) failed every remaining month because a connector error failed the batch. A per-source `on_error: skip` turns that into a logged skip. Skipped months have no data from that source until a later run with a new run id fetches the pages that are not held. Pages already held are only rechecked on the rolling schedule, so a longer `recheck_weeks` for a source means fewer remote requests.

@@ -9,6 +9,9 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- `config/sources.yaml` gains per-source settings: `enabled`, `years`, `on_error` (`fail` or `skip`) and `recheck_weeks`. jerrybase is set to `on_error: skip`, so a block on it no longer stops a populate chain.
+- The populate workflow's publish step runs only for a manual (`workflow_dispatch`) run, not for pull-request test runs.
+
 - Documentation brought up to date: README (how to run a populate, where data lands, the site), architecture (runs and publishing), quality plan, sources (Last.fm candidate), ADR-0022 status note, and the repository instructions.
 
 ### Added
