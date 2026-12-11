@@ -178,3 +178,13 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 ## 2026-12-06 — Concurrent backlog IDs
 
 - Parallel branches can assign the same backlog ID to different work. Preserve both items and assign the incoming item the next unused ID when merging.
+
+## 2026-12-11: jerrygarcia spike (W-0009)
+
+- Two shows on one date are two pages. The label is the first line of `p.venue-address` (`Early Show`, `Late Show`). Checked on 1970-02-14 (Grateful Dead) and the nine 1977 pairs (all Jerry Garcia Band); every label was right.
+- The slug is not a reliable label. 1970-02-14 marks the early page `-early-show` and leaves the late page bare; seven of the nine 1977 pairs leave the early page bare and give the late page WordPress's `-2` clash suffix; 1977-11-21 uses two different venue slugs for one venue. Read the page, never infer show order or pairing from the slug.
+- Unverified: whether a date with several unlabelled pages (161 such dates in the sitemap) holds several bands or unlabelled doubles, and what the 1987 Lunt-Fontanne `-3` to `-5` suffixes are. Do not assume an unlabelled page is the only show on its date.
+- The site mixes bands. The band is the `a[href*="/band/"]` link in the details block, never in the URL. 1977: 121 pages, 60 Grateful Dead (none labelled), 61 Jerry Garcia Band. The 60 match the committed `data/events.csv` dates one for one. Other years are unchecked.
+- The sitemap (`sitemap_index.xml` then `show-sitemap{,2,3,4}.xml`) lists 3,958 show pages, so a full-history coverage check costs about 100 minutes at the 1.5 second floor.
+- robots.txt has two `User-agent: *` groups: a WordPress admin block and an empty Yoast `Disallow:`. Show pages are allowed under both.
+- A second agent's review caught the slug-pattern error above from the same saved pages. A pattern seen on one date is a hypothesis; check it against every multi-page date already fetched before writing it down.

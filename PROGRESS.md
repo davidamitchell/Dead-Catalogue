@@ -184,3 +184,7 @@ Widened discovery (topics, name variants, code search; about 450 candidates scre
 ## 2026-12-06 — Merge main into GitHub data sources audit
 
 Preserved both branches' backlog items and journal entries. The audit item was renumbered from W-0014 to W-0041 because main had already assigned W-0014.
+
+## 2026-12-11 — W-0009 jerrygarcia spike done
+
+Fetched the sitemaps, both 1970-02-14 pages and all 121 1977 show pages through `src/fetch.py`. Early and late shows are labelled in the page's venue block; slugs are not a reliable label (a reviewer agent caught a wrong slug rule before commit). 1977 Grateful Dead coverage matches the committed events. Saved fixtures for 1970-02-14 and a trimmed February 1970 sitemap. Updated `docs/sources.md`, `learnings.md`, and W-0011 notes. No code changed.

@@ -281,9 +281,9 @@ Exploration (W-0015, slice 1) corrected part of this: `db.etree.org` redirects t
 
 ## W-0009
 
-status: ready
+status: done
 created: 2026-12-05
-updated: 2026-12-06
+updated: 2026-12-11
 
 ### Outcome
 
@@ -296,6 +296,7 @@ Hypothesis: server-rendered show lists with early and late show labels.
 ### Notes
 
 - Partly answered: show pages are at `/show/<date>-<venue-slug>/`, enumerated by `/show-sitemap*.xml`, with set lists and segues; robots.txt allows everything. Still to check: how early and late shows are labelled (fetch the 1970-02-14 page) and whether every Grateful Dead show is present. Fixture for 1977-05-08: `tests/fixtures/jerrygarcia/`.
+- Done 2026-12-11. Hypothesis confirmed with a correction: early/late labels exist on the page (first line of `p.venue-address`), not reliably in the slug or list (slugs use `-early-show`, bare, `-2`, or different venue names). Checked on 1970-02-14 and nine 1977 Jerry Garcia Band pairs. 1977 Grateful Dead coverage matches all 60 committed events. Full-history coverage and unlabelled multi-page dates not checked (about 4,000 pages). Fixtures: `tests/fixtures/jerrygarcia/show_1970-02-14_early.html`, `show_1970-02-14_late.html`, `show-sitemap_1970-02.xml` (trimmed to February 1970). Write-up in `learnings.md`.
 
 ---
 
@@ -325,7 +326,7 @@ Exploration (W-0015, slice 1) suggests otherwise: the home page is server-render
 
 status: needing_refinement
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 
 ### Outcome
 
@@ -338,6 +339,8 @@ Stage 3 of the build order. Depends on W-0007, W-0008, W-0009, and W-0010. Not y
 Gate per source: saved fixtures and passing tests.
 
 ### Notes
+
+- From W-0009 (2026-12-11): a jerrygarcia loader must fetch every show page of a year to find the Grateful Dead ones (band is not in the URL; about 120 pages for 1977), read `Early Show`/`Late Show` from the page (not the slug) to set show numbers 1 and 2, check unlabelled multi-page dates, and check coverage beyond 1977, which W-0009 did not.
 
 ---
 
