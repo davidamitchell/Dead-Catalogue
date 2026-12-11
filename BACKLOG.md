@@ -1312,3 +1312,25 @@ Queries show songs by name, not by the `#jb-<n>` key, and lift rankings are not 
 Seen on the saved per-decade output from the committed data (W-0027 gate 2): top songs print as ids, and the highest lift pairs are rare songs that co-occur twice. Needs a decision on the minimum support for affinity.
 
 ### Notes
+
+---
+
+## W-0052
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+After the full 1965–1995 populate finishes, the complete data is on `main` through the pull request from `slice/change-over-time`, the leftover `data/populate` branch no longer exists, and `data/runs.csv` holds no batch markers.
+
+### Context
+
+Populate legs now commit `data/` onto the branch the run started from (ADR-0023), so the data accumulates on `slice/change-over-time`. An earlier leg also pushed to a separate `data/populate` branch before that rule changed. The chain dispatches itself against `slice/change-over-time`, so that branch must not be deleted until the last leg succeeds.
+
+### Notes
+
+- Wait for the last leg to succeed, then merge PR #8 and delete `data/populate`; keep the slice branch until then.
+- Check that the committed data matches the last leg's artifact, and that the legs after the rule change committed onto the slice branch.
+- Later runs started from `main` commit straight to `main`, with no PR.
