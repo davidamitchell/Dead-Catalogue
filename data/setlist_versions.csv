@@ -4594,36 +4594,65 @@ show_date,show_number,source_id,source_ref,content_hash
 1982-09-24,1,deadlyarchive,setlists.csv 1982-09-24,4468f2e757acc8bb
 1982-09-24,1,gdshowsdb,7be2d4bb-e070-4f9b-acbd-46076c287ca9,23cf90f9a025fc0f
 1982-09-24,1,jerrybase,https://jerrybase.com/events/19820924-01,70dd0ce6213a5b0d
+1982-10-09,1,deadlists,https://www.deadlists.com/index.php?show=1530&embed=1,44464466d530af4f
 1982-10-09,1,deadlyarchive,setlists.csv 1982-10-09,983361a0ef491f32
 1982-10-09,1,gdshowsdb,d4da9dd5-7784-4000-9b2a-db38758829f1,089e318e51a0833a
+1982-10-09,1,jerrybase,https://jerrybase.com/events/19821009-01,92a3862e9e554d13
+1982-10-10,1,deadlists,https://www.deadlists.com/index.php?show=1531&embed=1,0cb50c78f289fedd
 1982-10-10,1,deadlyarchive,setlists.csv 1982-10-10,355692b45df27df5
 1982-10-10,1,gdshowsdb,92059255-efd7-47b9-ab06-ed7f9886d3ea,5d8c4b1b59d177cb
+1982-10-10,1,jerrybase,https://jerrybase.com/events/19821010-01,e4412127a6b43b53
+1982-10-17,1,deadlists,https://www.deadlists.com/index.php?show=1532&embed=1,4ea199fb1ce3ff0c
 1982-10-17,1,deadlyarchive,setlists.csv 1982-10-17,9bac3cafae622731
 1982-10-17,1,gdshowsdb,e6918cd7-edb8-4de6-a48a-1b47d63aa278,a5b765723187cbac
+1982-10-17,1,jerrybase,https://jerrybase.com/events/19821017-01,fc17c62813f3cf4c
 1982-11-25,1,deadlyarchive,setlists.csv 1982-11-25,8658527a860df6e2
 1982-11-25,1,gdshowsdb,c418c5a3-2062-45b7-8e7d-25d9b92fae76,9f2f3e46a54d2253
+1982-11-25,1,jerrybase,https://jerrybase.com/events/19821125-01,0e459f8d0ebe158f
+1982-12-26,1,deadlists,https://www.deadlists.com/index.php?show=1534&embed=1,86aea02da734051c
 1982-12-26,1,deadlyarchive,setlists.csv 1982-12-26,ca77fa4d7e6bc5ed
 1982-12-26,1,gdshowsdb,04e7cae1-d41c-44be-a76a-3097db021eb5,f526b72f148bfc26
+1982-12-26,1,jerrybase,https://jerrybase.com/events/19821226-01,0d0c646b04061d44
+1982-12-27,1,deadlists,https://www.deadlists.com/index.php?show=1535&embed=1,7345a9cc8718e3a5
 1982-12-27,1,deadlyarchive,setlists.csv 1982-12-27,6f6a2dd15c978088
 1982-12-27,1,gdshowsdb,419f69be-8c38-4323-b7a4-bd003d8bc9da,8ac0ceba9010ca0a
+1982-12-27,1,jerrybase,https://jerrybase.com/events/19821227-01,26a56c9c03cf69bf
+1982-12-28,1,deadlists,https://www.deadlists.com/index.php?show=1536&embed=1,37ed158b903e65d9
 1982-12-28,1,deadlyarchive,setlists.csv 1982-12-28,edb71521f2220dc0
 1982-12-28,1,gdshowsdb,60af4b1e-53da-4878-a219-e4315d09594d,f40cf03a12346f16
+1982-12-28,1,jerrybase,https://jerrybase.com/events/19821228-01,f9ae41b8b965bb58
+1982-12-30,1,deadlists,https://www.deadlists.com/index.php?show=1537&embed=1,b46b8d0d2ad48377
 1982-12-30,1,deadlyarchive,setlists.csv 1982-12-30,1c375c2b04c0f6d4
 1982-12-30,1,gdshowsdb,a46d7321-e2a0-4151-9d85-246c58ee82d5,6df15744861c0764
+1982-12-30,1,jerrybase,https://jerrybase.com/events/19821230-01,d5980e7f13f29fb5
+1982-12-31,1,deadlists,https://www.deadlists.com/index.php?show=1538&embed=1,8f7f87773eb69ca9
 1982-12-31,1,deadlyarchive,setlists.csv 1982-12-31,ecf733425343cff4
 1982-12-31,1,gdshowsdb,820ee5ed-f176-42bb-b7e2-1894e1bbe700,be2e6a4a300e3fa9
+1982-12-31,1,jerrybase,https://jerrybase.com/events/19821231-01,576d57ffb55f9e79
+1983-03-25,1,deadlists,https://www.deadlists.com/index.php?show=1539&embed=1,e320f4e154cf8c9d
 1983-03-25,1,deadlyarchive,setlists.csv 1983-03-25,6de69c27494b3adc
 1983-03-25,1,gdshowsdb,c6d17cc3-a7ef-496c-b1f0-df124f5f768c,c7d70a1eabab65d4
+1983-03-25,1,jerrybase,https://jerrybase.com/events/19830325-01,fd6a591cf28cbf84
+1983-03-26,1,deadlists,https://www.deadlists.com/index.php?show=1540&embed=1,2ccc3a08ec97cfa6
 1983-03-26,1,deadlyarchive,setlists.csv 1983-03-26,5b349e0550521331
 1983-03-26,1,gdshowsdb,a16b96db-6cb4-4573-9f44-c1027687c958,26c7b9399c4ac817
+1983-03-26,1,jerrybase,https://jerrybase.com/events/19830326-01,faf1e522f84517cd
+1983-03-27,1,deadlists,https://www.deadlists.com/index.php?show=1541&embed=1,9d9f149f2c2cf392
 1983-03-27,1,deadlyarchive,setlists.csv 1983-03-27,0cf558c191b770a6
 1983-03-27,1,gdshowsdb,bb655070-68d8-4871-b48e-234ba766b953,5427810e76f488ad
+1983-03-27,1,jerrybase,https://jerrybase.com/events/19830327-01,a078fed2db25a16f
+1983-03-29,1,deadlists,https://www.deadlists.com/index.php?show=1542&embed=1,e369b3221e476f31
 1983-03-29,1,deadlyarchive,setlists.csv 1983-03-29,a70eb5aa501974d5
 1983-03-29,1,gdshowsdb,50798e30-4ee6-4b83-adb6-1f475f89313b,47830aaebf8fac5a
+1983-03-29,1,jerrybase,https://jerrybase.com/events/19830329-01,b56190d7e17b895e
+1983-03-30,1,deadlists,https://www.deadlists.com/index.php?show=1543&embed=1,528821ee1c68722c
 1983-03-30,1,deadlyarchive,setlists.csv 1983-03-30,e2631163c8043f73
 1983-03-30,1,gdshowsdb,a077a58d-f10d-49c8-babc-937dec164ed1,b4db3cbcfe40a517
+1983-03-30,1,jerrybase,https://jerrybase.com/events/19830330-01,fe2f44804cf435be
+1983-03-31,1,deadlists,https://www.deadlists.com/index.php?show=1544&embed=1,90e7f282bed221bd
 1983-03-31,1,deadlyarchive,setlists.csv 1983-03-31,00ea89ecefac7c7b
 1983-03-31,1,gdshowsdb,dcee9a69-02b2-4ff1-bc65-01bc7e624e90,a965326963053090
+1983-03-31,1,jerrybase,https://jerrybase.com/events/19830331-01,a0600e328e80e340
 1983-04-09,1,deadlyarchive,setlists.csv 1983-04-09,71f842a309e89d0c
 1983-04-09,1,gdshowsdb,58c3156b-df33-4b5b-81e4-227e8c37154b,9d601b46c76f1689
 1983-04-10,1,deadlyarchive,setlists.csv 1983-04-10,e1060712b6c171dd

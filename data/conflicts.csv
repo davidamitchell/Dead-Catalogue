@@ -2776,15 +2776,41 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1982-09-24,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",deadlyarchive
 1982-09-24,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",gdshowsdb
 1982-09-24,1,venue,Carrier Dome - Syracuse University,deadlists,"Carrier Dome, Syracuse University",jerrybase
+1982-10-09,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1982-10-09,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1982-10-09,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1982-10-09,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1982-10-09,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1982-10-10,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1982-10-10,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1982-10-10,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1982-10-10,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1982-10-10,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1982-10-17,1,venue,Downs of Santa Fe,deadlists,Santa Fe Downs,deadlyarchive
 1982-10-17,1,venue,Downs of Santa Fe,gdshowsdb,Santa Fe Downs,deadlyarchive
+1982-10-17,1,venue,Downs of Santa Fe,jerrybase,Santa Fe Downs,deadlyarchive
+1982-11-25,1,location,Kingston,gdshowsdb,Montego Bay,jerrybase
 1982-11-25,1,location,Kingston,gdshowsdb,"Montego Bay, Jamaica",deadlyarchive
+1982-11-25,1,location,Montego Bay,jerrybase,"Montego Bay, Jamaica",deadlyarchive
+1983-03-25,1,venue,Compton Terrace,gdshowsdb,Compton Terrace Amphitheatre,deadlists
 1983-03-25,1,venue,Compton Terrace,gdshowsdb,Compton Terrace Amphitheatre,deadlyarchive
+1983-03-25,1,venue,Compton Terrace,jerrybase,Compton Terrace Amphitheatre,deadlists
+1983-03-25,1,venue,Compton Terrace,jerrybase,Compton Terrace Amphitheatre,deadlyarchive
+1983-03-26,1,venue,Aladdin Hotel Theatre,deadlists,Aladdin Theater,deadlyarchive
+1983-03-26,1,venue,Aladdin Hotel Theatre,deadlists,Aladdin Theater,gdshowsdb
+1983-03-26,1,venue,Aladdin Hotel Theatre,deadlists,Aladdin Theater,jerrybase
+1983-03-27,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1983-03-27,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1983-03-27,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1983-03-29,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,deadlists
 1983-03-29,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1983-03-29,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,jerrybase
+1983-03-30,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,deadlists
 1983-03-30,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1983-03-30,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,jerrybase
+1983-03-31,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,deadlists
 1983-03-31,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,gdshowsdb
+1983-03-31,1,venue,Warfield Theater,deadlyarchive,Warfield Theatre,jerrybase
 1983-04-10,1,venue,"Coliseum, West Virginia University",gdshowsdb,West Virginia University Coliseum,deadlyarchive
 1983-04-13,1,venue,"Patrick Gymnasium, U of Vermont",deadlyarchive,"Patrick Gymnasium, University of Vermont",gdshowsdb
 1983-04-15,1,venue,Community War Memorial Auditorium,deadlyarchive,Rochester Community War Memorial,gdshowsdb
