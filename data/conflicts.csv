@@ -3660,32 +3660,123 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1988-09-12,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
 1988-09-12,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
 1988-09-12,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1988-10-15,1,venue,Bayfront Center,deadlists,Bayfront Center Arena,deadlyarchive
+1988-10-15,1,venue,Bayfront Center,deadlists,Bayfront Center Arena,gdshowsdb
+1988-10-15,1,venue,Bayfront Center,deadlists,Bayfront Center Arena,jerrybase
+1988-10-16,1,venue,Bayfront Center,deadlists,Bayfront Center Arena,gdshowsdb
+1988-10-16,1,venue,Bayfront Center,deadlists,Bayfront Center Arena,jerrybase
 1988-10-16,1,venue,Bayfront Center,deadlyarchive,Bayfront Center Arena,gdshowsdb
+1988-10-16,1,venue,Bayfront Center,deadlyarchive,Bayfront Center Arena,jerrybase
 1988-10-18,1,venue,Keifer Lakefront Arena,deadlyarchive,"Kiefer Lakefront Arena, University of New Orleans",gdshowsdb
+1988-10-18,1,venue,Keifer Lakefront Arena,deadlyarchive,"Kiefer Lakefront Arena, University of New Orleans",jerrybase
+1988-10-18,1,venue,Keifer Lakefront Arena,deadlyarchive,"Lakefront Arena, University of New Orleans",deadlists
+1988-10-18,1,venue,"Kiefer Lakefront Arena, University of New Orleans",gdshowsdb,"Lakefront Arena, University of New Orleans",deadlists
+1988-10-18,1,venue,"Kiefer Lakefront Arena, University of New Orleans",jerrybase,"Lakefront Arena, University of New Orleans",deadlists
+1988-10-20,1,venue,Summit Arena,deadlists,The Summit,deadlyarchive
+1988-10-20,1,venue,Summit Arena,deadlists,The Summit,gdshowsdb
+1988-10-20,1,venue,Summit Arena,deadlists,The Summit,jerrybase
+1988-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1988-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1988-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1988-12-29,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1988-12-29,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1988-12-29,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1988-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1988-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1988-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1989-02-05,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,deadlists
 1989-02-05,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1989-02-05,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,jerrybase
+1989-02-06,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,deadlists
 1989-02-06,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1989-02-06,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,jerrybase
+1989-02-07,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,deadlists
 1989-02-07,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1989-02-07,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,jerrybase
+1989-02-10,1,venue,Great Western Forum,deadlists,Great Western LA Forum,deadlyarchive
 1989-02-10,1,venue,Great Western Forum,gdshowsdb,Great Western LA Forum,deadlyarchive
+1989-02-10,1,venue,Great Western Forum,jerrybase,Great Western LA Forum,deadlyarchive
+1989-02-11,1,venue,Great Western Forum,deadlists,Great Western LA Forum,deadlyarchive
 1989-02-11,1,venue,Great Western Forum,gdshowsdb,Great Western LA Forum,deadlyarchive
+1989-02-11,1,venue,Great Western Forum,jerrybase,Great Western LA Forum,deadlyarchive
+1989-02-12,1,venue,Great Western Forum,deadlists,Great Western LA Forum,deadlyarchive
 1989-02-12,1,venue,Great Western Forum,gdshowsdb,Great Western LA Forum,deadlyarchive
+1989-02-12,1,venue,Great Western Forum,jerrybase,Great Western LA Forum,deadlyarchive
+1989-04-02,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,deadlists
 1989-04-02,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1989-04-02,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,jerrybase
+1989-04-03,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,deadlists
 1989-04-03,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1989-04-03,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,jerrybase
+1989-04-05,1,venue,Crisler Arena,deadlyarchive,Crisler Arena - University of Michigan,deadlists
 1989-04-05,1,venue,Crisler Arena,deadlyarchive,"Crisler Arena, University of Michigan",gdshowsdb
+1989-04-05,1,venue,Crisler Arena,deadlyarchive,"Crisler Arena, University of Michigan",jerrybase
+1989-04-05,1,venue,Crisler Arena - University of Michigan,deadlists,"Crisler Arena, University of Michigan",gdshowsdb
+1989-04-05,1,venue,Crisler Arena - University of Michigan,deadlists,"Crisler Arena, University of Michigan",jerrybase
+1989-04-06,1,venue,Crisler Arena,deadlyarchive,Crisler Arena - University of Michigan,deadlists
 1989-04-06,1,venue,Crisler Arena,deadlyarchive,"Crisler Arena, University of Michigan",gdshowsdb
+1989-04-06,1,venue,Crisler Arena,deadlyarchive,"Crisler Arena, University of Michigan",jerrybase
+1989-04-06,1,venue,Crisler Arena - University of Michigan,deadlists,"Crisler Arena, University of Michigan",gdshowsdb
+1989-04-06,1,venue,Crisler Arena - University of Michigan,deadlists,"Crisler Arena, University of Michigan",jerrybase
+1989-04-08,1,venue,Riverfront Arena,deadlyarchive,Riverfront Coliseum,deadlists
+1989-04-08,1,venue,Riverfront Arena,gdshowsdb,Riverfront Coliseum,deadlists
+1989-04-08,1,venue,Riverfront Arena,jerrybase,Riverfront Coliseum,deadlists
+1989-04-11,1,venue,Rosemont Horizon,deadlyarchive,Rosemont Horizon Arena,deadlists
+1989-04-11,1,venue,Rosemont Horizon,gdshowsdb,Rosemont Horizon Arena,deadlists
+1989-04-11,1,venue,Rosemont Horizon,jerrybase,Rosemont Horizon Arena,deadlists
+1989-04-12,1,venue,Rosemont Horizon,deadlyarchive,Rosemont Horizon Arena,deadlists
+1989-04-12,1,venue,Rosemont Horizon,gdshowsdb,Rosemont Horizon Arena,deadlists
+1989-04-12,1,venue,Rosemont Horizon,jerrybase,Rosemont Horizon Arena,deadlists
+1989-04-13,1,venue,Rosemont Horizon,deadlyarchive,Rosemont Horizon Arena,deadlists
+1989-04-13,1,venue,Rosemont Horizon,gdshowsdb,Rosemont Horizon Arena,deadlists
+1989-04-13,1,venue,Rosemont Horizon,jerrybase,Rosemont Horizon Arena,deadlists
+1989-04-15,1,venue,Mecca,deadlists,The Mecca,deadlyarchive
 1989-04-15,1,venue,Mecca,gdshowsdb,The Mecca,deadlyarchive
+1989-04-15,1,venue,Mecca,jerrybase,The Mecca,deadlyarchive
+1989-04-16,1,venue,Mecca,deadlists,The Mecca,deadlyarchive
 1989-04-16,1,venue,Mecca,gdshowsdb,The Mecca,deadlyarchive
+1989-04-16,1,venue,Mecca,jerrybase,The Mecca,deadlyarchive
+1989-04-17,1,location,"Bloomington, MN",deadlists,"Minneapolis, MN",deadlyarchive
 1989-04-17,1,location,"Bloomington, MN",gdshowsdb,"Minneapolis, MN",deadlyarchive
+1989-04-17,1,location,"Bloomington, MN",jerrybase,"Minneapolis, MN",deadlyarchive
+1989-04-28,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1989-04-28,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1989-04-28,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1989-04-29,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1989-04-29,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1989-04-29,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1989-04-30,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1989-04-30,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1989-04-30,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1989-05-06,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1989-05-06,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1989-05-06,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1989-05-06,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1989-05-06,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1989-05-07,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1989-05-07,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1989-05-07,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1989-05-07,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1989-05-07,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1989-05-27,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",deadlists
 1989-05-27,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",deadlyarchive
+1989-05-27,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",jerrybase
+1989-05-27,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,Oakland-Alameda County Stadium,deadlyarchive
 1989-05-27,1,venue,Oakland-Alameda County Coliseum Stadium,gdshowsdb,Oakland-Alameda County Stadium,deadlyarchive
+1989-05-27,1,venue,Oakland-Alameda County Coliseum Stadium,jerrybase,Oakland-Alameda County Stadium,deadlyarchive
+1989-07-04,1,location,"Buffalo, NY",gdshowsdb,"Orchard Park, NY",deadlists
 1989-07-04,1,location,"Buffalo, NY",gdshowsdb,"Orchard Park, NY",deadlyarchive
+1989-07-04,1,location,"Buffalo, NY",jerrybase,"Orchard Park, NY",deadlists
+1989-07-04,1,location,"Buffalo, NY",jerrybase,"Orchard Park, NY",deadlyarchive
+1989-07-07,1,venue,JFK Stadium,deadlists,John F. Kennedy Stadium,deadlyarchive
+1989-07-07,1,venue,JFK Stadium,deadlists,John F. Kennedy Stadium,gdshowsdb
+1989-07-07,1,venue,JFK Stadium,deadlists,John F. Kennedy Stadium,jerrybase
+1989-07-12,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1989-07-12,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1989-07-12,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
+1989-07-13,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1989-07-13,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1989-07-13,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
 1989-08-04,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
 1989-08-05,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
 1989-08-06,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
