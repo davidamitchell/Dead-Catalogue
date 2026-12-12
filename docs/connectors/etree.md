@@ -1,6 +1,6 @@
 # Connector: etree
 
-**Status:** blocked (W-0008). **Describes:** recordings. **Trust:** lower, uploader-typed.
+**Status:** blocked (W-0008), and out of scope (owner, 2026-12-11). **Describes:** recordings. **Trust:** lower, uploader-typed.
 
 ## Access
 

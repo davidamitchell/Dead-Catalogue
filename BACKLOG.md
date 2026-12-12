@@ -1458,7 +1458,7 @@ Discovery only; each needs investigation before any build:
 - Persist the fetch cache between legs (`actions/cache` or the artifact). Check the size and what the sources allow us to keep.
 - Remote fetching exists to fill gaps in and enrich the local seed (owner, 2026-12-12), so it is never skipped wholesale. Reduce requests only where a show's page is already held and current. Measure what each remote source adds over gdshowsdb and deadlyarchive, show by show, to find shows the local data already covers well.
 - Read each source's year index once per run and compare it with what is held, so event pages are fetched only for new or changed shows.
-- Check whether recording-derived data still matters to any show field. If not, remove the recording connectors and their matching code.
+- Recording removal is W-0058.
 - Add a duration field to `config/precedence.yaml` if song durations are wanted (deadlists is the known source).
 
 ---
@@ -1475,12 +1475,19 @@ The stored data holds shows only: no recording tables, a reviewed and normalised
 
 ### Context
 
-The catalogue is of shows, not recordings (owner, 2026-12-11), yet `recordings`, `recording_facts` and `event_lookup` (the recording matcher's output) are still built and stored, and the local deadlyarchive recording data is still loaded. `data/catalogue.json` reached 100.67 MB and GitHub rejected the final leg's push; the JSON duplicated the CSV files and has been dropped. `performances` is the largest table: it keeps one row per song for every source's version of a setlist, so a show seen by four sources is stored four times, with `set_label` repeated on each row. The owner expected one resolved setlist per show, as the precedence design (ADR-0020) describes.
+The catalogue is of shows, not recordings (owner, 2026-12-11). Findings from reading the schema and the data on 2026-12-12; nothing has been changed yet:
+
+- Recordings are still built and stored. They come from two places: the archive_org connector (now disabled, but its earlier rows remain) and the archive links on jerrybase event pages. The tables `recordings`, `recording_facts` and `event_lookup` hold them, the matching rules in `src/matching.py` attach them, and a large share of the `facts` table is the matcher's own `recording_attachment` facts (source `catalogue`). `event_lookup` is mostly recordings; it also holds one row per source page, which can be derived from `facts` and `setlist_versions`.
+- `deadlyarchive` and `gdshowsdb` describe shows, despite the name. They stay.
+- `performances` is the largest table. It holds one row per song for every source's version of a show's setlist, so a show seen by four sources is stored four times, with `set_label` repeated on each row. The design page says "setlists, one version per source", and ADR-0020 resolves the choice only inside queries, so the build never stores one resolved setlist per show. The owner expected one. This is a gap between the design and the build, and the build did not check itself against the design.
+- `facts` is one row per claim per source (event, field, value, source, reference), kept so disagreements are never overwritten (ADR-0009). Its `value` column mixes unrelated fields (venue, location, personnel, tags), and some values carry stray quote marks or are really parts of a place name.
+- 14 CSV files are committed, one per table. The JSON copy was dropped. `data/catalogue.json` had reached 100.67 MB and GitHub rejected the final leg's push.
+- Row counts and sizes belong in the investigation, not in the documentation.
 
 ### Notes
 
 One item, two parts, done together because the schema review depends on what is removed:
 
-1. Remove the recording tables, their connectors' loading and matching code, and their exports. Remove their data from `data/`.
+1. Remove the recording tables (`recordings`, `recording_facts`, `event_lookup`), the recording connectors, the matching rules, the matcher's `recording_attachment` facts, the archive links parsed from jerrybase, and the stored recording data in `data/`.
 2. Review the whole schema against the pipeline design: what each table is for, why raw per-source setlists are stored beside the resolved one, whether the stored state can hold one setlist per show plus a record of disagreement, and whether `facts` and `performances` can be normalised. Write the result as an ADR before changing tables.
 3. Afterwards, if any CSV still approaches the limit, split it by year. Add a size check to the export.

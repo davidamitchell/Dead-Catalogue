@@ -300,3 +300,7 @@ The retry code printed git's stderr for the first time and showed the real cause
 ## 2026-12-12 — Check the schema before describing it
 
 I described a table's size from its row count without reading its columns, and was wrong. Read the schema and a few rows first. A second export format of the same data is a cost with no use unless someone consumes it.
+
+## 2026-12-12 — A design is only a design until the build is checked against it
+
+The design says setlists are one version per source and that precedence resolves them. The build stored every version and resolved only inside queries, and nobody compared the stored tables with the design. After each slice, read the stored tables beside the design page. Do not start fixes the owner has not asked for.

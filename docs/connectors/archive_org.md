@@ -1,6 +1,6 @@
 # Connector: archive_org
 
-**Describes:** recordings. A recording attaches to an event; it does not define one. **Trust:** lower, metadata is typed by uploaders.
+**Status:** out of scope and disabled (owner, 2026-12-11); to be removed by W-0058. **Describes:** recordings. A recording attaches to an event; it does not define one. **Trust:** lower, metadata is typed by uploaders.
 
 ## Connector
 

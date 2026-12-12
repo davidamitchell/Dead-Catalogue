@@ -21,13 +21,13 @@ Each connector page covers: what the source describes, how to look it up, identi
 
 | Source | Describes | Page |
 |---|---|---|
-| archive_org | Recordings | [archive_org.md](archive_org.md) |
+| archive_org | Recordings (out of scope; disabled) | [archive_org.md](archive_org.md) |
 | jerrybase | Shows | [jerrybase.md](jerrybase.md) |
 | deadlists | Shows | [deadlists.md](deadlists.md) |
 | gdshowsdb | Shows (local dataset) | [gdshowsdb.md](gdshowsdb.md) |
 | deadlyarchive | Shows (local dataset) | [deadlyarchive.md](deadlyarchive.md) |
 | jerrygarcia | Shows | [jerrygarcia.md](jerrygarcia.md) |
-| etree | Recordings | [etree.md](etree.md) |
+| etree | Recordings (out of scope) | [etree.md](etree.md) |
 
 Only archive_org, jerrybase, deadlists, gdshowsdb and deadlyarchive are built as connectors; the others are documented from investigation.
 

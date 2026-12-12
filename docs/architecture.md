@@ -33,7 +33,7 @@ Everything particular to a source stays inside its connector: identifier formats
 
 The core owns the connector contract in `src/connector.py`. A connector module implements it; the core never imports a connector. This is dependency inversion: the core defines what it needs (`Connector`, `Period`, `ShowRef`, `Stored`, `ReadContext`, `Batch`) and connectors depend on that, not the other way round.
 
-- **Kinds.** A `shows` connector produces events. A `recordings` connector describes recordings and attaches them to events found by others.
+- **Kinds.** (Recordings are out of scope since 2026-12-11 and W-0058 removes that kind; this describes what is built today.) A `shows` connector produces events. A `recordings` connector describes recordings and attaches them to events found by others.
 - **Run order.** Shows connectors run first in configured order, each seeing the shows of those before it. Recordings connectors then run, seeing every show.
 - **`ShowRef`.** The only description of a show that crosses the boundary: source, date, show number, act name, label, linked recording ids. The matching rules in `src/matching.py` work on it alone.
 - **`Stored`.** What the catalogue already holds, so a connector can skip requests. It is keyed by source id; the core attaches no meaning to the keys.
@@ -49,8 +49,8 @@ A connector returns records of a fixed shape, whatever the source:
 - the source it came from and the source's own reference for the record (opaque to the common stage);
 - the date, and the show number as the connector's own claim (the connector decides how its source numbers several shows on a day);
 - attributes (venue, city, personnel, tags) as facts with their source;
-- setlists, one version per source;
-- recordings, where the source describes recordings.
+- setlists, one version per source (as built, every version is kept in `setlist_versions` and `performances`, and no single resolved setlist per show is stored; W-0058 reviews this against the design);
+- recordings, where the source describes recordings (out of scope; see W-0058).
 
 The shape is enforced by the loader. A connector that cannot fill a field leaves it out; it does not guess.
 

@@ -353,3 +353,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-12 — W-0058 merged into one item
 
 - Owner asked that removing the recording tables and reviewing the schema be one backlog item. W-0058 now covers both, with its outcome rewritten (still `needing_refinement`) and the schema review to end in an ADR before any table changes.
+
+## 2026-12-12 — Documented the findings; no code or design changed
+
+- Owner stopped all fixing and asked for documentation only. Backlog W-0058 now records what was found about recordings, `performances`, `facts`, `event_lookup` and the gap between the design and the build; W-0057 points to it. `docs/sources.md`, the connector index and pages, and `docs/architecture.md` now say recordings are out of scope and that the stored setlists differ from the design. Nothing else changed.
