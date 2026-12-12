@@ -6660,118 +6660,230 @@ show_date,show_number,source_id,source_ref,content_hash
 1990-05-06,1,deadlyarchive,setlists.csv 1990-05-06,0f9ca5f58d5e3929
 1990-05-06,1,gdshowsdb,09db299a-2ce7-41f3-9dfb-4c0ee3cb3913,ceb1310bf687f53e
 1990-05-06,1,jerrybase,https://jerrybase.com/events/19900506-01,9bf56fe612f15c96
+1990-06-08,1,deadlists,https://www.deadlists.com/index.php?show=2011&embed=1,8eb756d682254244
 1990-06-08,1,deadlyarchive,setlists.csv 1990-06-08,8d56d4add426a819
 1990-06-08,1,gdshowsdb,3108625f-3f09-4c3a-9e1a-c9c73940faee,d9bd80644a33c5ca
+1990-06-08,1,jerrybase,https://jerrybase.com/events/19900608-01,5e2e8f02a1b1fb06
+1990-06-09,1,deadlists,https://www.deadlists.com/index.php?show=2012&embed=1,1c17ce7648bf165b
 1990-06-09,1,deadlyarchive,setlists.csv 1990-06-09,7639c38b5c6fd762
 1990-06-09,1,gdshowsdb,3ec789fa-1c2c-4eb5-b831-78b5bdfc61b0,4e5df31229ba3064
+1990-06-09,1,jerrybase,https://jerrybase.com/events/19900609-01,64b178b6d87161f1
+1990-06-10,1,deadlists,https://www.deadlists.com/index.php?show=2013&embed=1,35b863f6310d6185
 1990-06-10,1,deadlyarchive,setlists.csv 1990-06-10,19056bcbe6f5a4f1
 1990-06-10,1,gdshowsdb,af8208c7-9da7-47b1-a40a-ea7c9549c907,3df42e7fad443ec0
+1990-06-10,1,jerrybase,https://jerrybase.com/events/19900610-01,d888aa739349e155
+1990-06-15,1,deadlists,https://www.deadlists.com/index.php?show=2014&embed=1,61fc5eec755d28d9
 1990-06-15,1,deadlyarchive,setlists.csv 1990-06-15,5462954624faf3e5
 1990-06-15,1,gdshowsdb,84cb7926-7e48-4638-b6e9-607a6dc3a636,f8d6ea5e7cc1b234
+1990-06-15,1,jerrybase,https://jerrybase.com/events/19900615-01,81219b6fc109737c
+1990-06-16,1,deadlists,https://www.deadlists.com/index.php?show=2015&embed=1,2863b84a521cdcf3
 1990-06-16,1,deadlyarchive,setlists.csv 1990-06-16,7b6b8fc8308c4dc4
 1990-06-16,1,gdshowsdb,c3fbd451-17bc-4705-87f4-6d7a58ce2c0a,c622d859c2e82071
+1990-06-16,1,jerrybase,https://jerrybase.com/events/19900616-01,8332ff9bb92b82eb
+1990-06-17,1,deadlists,https://www.deadlists.com/index.php?show=2016&embed=1,55119c9ec1412898
 1990-06-17,1,deadlyarchive,setlists.csv 1990-06-17,7d4e71c63d93851d
 1990-06-17,1,gdshowsdb,c538bfa1-30e7-43de-8b55-773e7725184b,e82a7596faeda990
+1990-06-17,1,jerrybase,https://jerrybase.com/events/19900617-01,b28e1e9c6753078d
+1990-06-23,1,deadlists,https://www.deadlists.com/index.php?show=2017&embed=1,db7e7bb42578a83c
 1990-06-23,1,deadlyarchive,setlists.csv 1990-06-23,5938ca9691afa825
 1990-06-23,1,gdshowsdb,e96b88db-01e5-40ae-875e-33626652e2ef,2917fa95a432da7e
+1990-06-23,1,jerrybase,https://jerrybase.com/events/19900623-01,512b72781eea8a27
+1990-06-24,1,deadlists,https://www.deadlists.com/index.php?show=2018&embed=1,9bb52d16d9892403
 1990-06-24,1,deadlyarchive,setlists.csv 1990-06-24,39154bdfb2ea3f75
 1990-06-24,1,gdshowsdb,7bd43310-bc83-4418-8605-508e1f71c7d1,6aff9f4caa79b234
+1990-06-24,1,jerrybase,https://jerrybase.com/events/19900624-01,605b1c8e6c3c033a
+1990-07-04,1,deadlists,https://www.deadlists.com/index.php?show=2019&embed=1,f627685fb2de2ac2
 1990-07-04,1,deadlyarchive,setlists.csv 1990-07-04,1a2f2bae795cfe0e
 1990-07-04,1,gdshowsdb,782dccb0-3c67-4f9f-8cfc-456c717483ea,e56779b0a19c529f
+1990-07-04,1,jerrybase,https://jerrybase.com/events/19900704-01,0c063a5d200a3d6c
+1990-07-06,1,deadlists,https://www.deadlists.com/index.php?show=2020&embed=1,78a647605af3c01b
 1990-07-06,1,deadlyarchive,setlists.csv 1990-07-06,fa181a7ac6f21b97
 1990-07-06,1,gdshowsdb,949f6200-6cf4-4604-ac65-74bb9625d293,71ae7ad4e97e05c8
+1990-07-06,1,jerrybase,https://jerrybase.com/events/19900706-01,f5938d8adfa6608b
+1990-07-08,1,deadlists,https://www.deadlists.com/index.php?show=2021&embed=1,babcb61c2ad9e92d
 1990-07-08,1,deadlyarchive,setlists.csv 1990-07-08,847a512cc0e337a7
 1990-07-08,1,gdshowsdb,9664ef2a-b960-440c-8482-76a15203a433,f8cff47233b14bc7
+1990-07-08,1,jerrybase,https://jerrybase.com/events/19900708-01,494d5c074ba3a369
+1990-07-10,1,deadlists,https://www.deadlists.com/index.php?show=2022&embed=1,41d8f654dc5a21e1
 1990-07-10,1,deadlyarchive,setlists.csv 1990-07-10,b7c6026f4dfa2e27
 1990-07-10,1,gdshowsdb,283e1d24-13fa-4d4e-b881-27bc4210e5dc,855be000ad56d965
+1990-07-10,1,jerrybase,https://jerrybase.com/events/19900710-01,3420070a008acbf2
+1990-07-12,1,deadlists,https://www.deadlists.com/index.php?show=2023&embed=1,ec83423b7cdcd05c
 1990-07-12,1,deadlyarchive,setlists.csv 1990-07-12,f1356c49618875b1
 1990-07-12,1,gdshowsdb,a49fc976-e41f-4e8a-b3b4-0bb02cd87e93,6a31e6e59c20d392
+1990-07-12,1,jerrybase,https://jerrybase.com/events/19900712-01,34074d189962836c
+1990-07-14,1,deadlists,https://www.deadlists.com/index.php?show=2024&embed=1,421be24a447f1c21
 1990-07-14,1,deadlyarchive,setlists.csv 1990-07-14,466dd8248875e085
 1990-07-14,1,gdshowsdb,ab1b158e-fd46-43c2-8f64-43f2de92950e,5d877a18a9d5057d
+1990-07-14,1,jerrybase,https://jerrybase.com/events/19900714-01,f1e1a987bfc164ab
+1990-07-16,1,deadlists,https://www.deadlists.com/index.php?show=2025&embed=1,95cd712ce1551471
 1990-07-16,1,deadlyarchive,setlists.csv 1990-07-16,29c3b8ca77e1ad64
 1990-07-16,1,gdshowsdb,d59ab86c-c094-42f0-958a-62ea433f6fe5,046f50b3c108d4f8
+1990-07-16,1,jerrybase,https://jerrybase.com/events/19900716-01,c9a63e488b37a208
+1990-07-18,1,deadlists,https://www.deadlists.com/index.php?show=2026&embed=1,ed5a254a30dac5a3
 1990-07-18,1,deadlyarchive,setlists.csv 1990-07-18,723acc6c0f24c52f
 1990-07-18,1,gdshowsdb,9e6f63cc-b3b5-4005-8c95-7228409b7a19,4cf99491ffe2243d
+1990-07-18,1,jerrybase,https://jerrybase.com/events/19900718-01,7491692a2892a3da
+1990-07-19,1,deadlists,https://www.deadlists.com/index.php?show=2027&embed=1,11ef7806e852faeb
 1990-07-19,1,deadlyarchive,setlists.csv 1990-07-19,6155d21b30ff9d7a
 1990-07-19,1,gdshowsdb,84003014-b4c0-43f7-8ffe-e57506fc44ed,e4363a0599ba5708
+1990-07-19,1,jerrybase,https://jerrybase.com/events/19900719-01,a73786a693ddee83
+1990-07-21,1,deadlists,https://www.deadlists.com/index.php?show=2028&embed=1,4b7145a0aa3c9a38
 1990-07-21,1,deadlyarchive,setlists.csv 1990-07-21,c068250a25348a43
 1990-07-21,1,gdshowsdb,8596366f-b87d-4c65-9ebb-631d7b5c0afd,53f81878d3dadf3d
+1990-07-21,1,jerrybase,https://jerrybase.com/events/19900721-01,63e5a48017e4e7c2
+1990-07-22,1,deadlists,https://www.deadlists.com/index.php?show=2029&embed=1,cd595673c10e67ca
 1990-07-22,1,deadlyarchive,setlists.csv 1990-07-22,38b06458bf5067bb
 1990-07-22,1,gdshowsdb,4a812768-afec-4968-8d1c-3b511d37e72b,f4f3d09bbda216f6
+1990-07-22,1,jerrybase,https://jerrybase.com/events/19900722-01,070a8e9f64a6ba50
+1990-07-23,1,deadlists,https://www.deadlists.com/index.php?show=2030&embed=1,6aa4fc1646229bd2
 1990-07-23,1,deadlyarchive,setlists.csv 1990-07-23,854a0e46dac48493
 1990-07-23,1,gdshowsdb,40d7aba4-f37a-4ff6-be74-44064e288213,c6071e6fc518e16e
+1990-07-23,1,jerrybase,https://jerrybase.com/events/19900723-01,13a6fbba1fc308eb
+1990-09-07,1,deadlists,https://www.deadlists.com/index.php?show=2031&embed=1,19d48bbddac3d626
 1990-09-07,1,deadlyarchive,setlists.csv 1990-09-07,fb1e2fe1cd8a6759
 1990-09-07,1,gdshowsdb,2fcfa53c-0994-4898-bb15-bf2fda0d431b,d4a688edf416b0ce
+1990-09-07,1,jerrybase,https://jerrybase.com/events/19900907-01,fd950cbfbdd844f7
+1990-09-08,1,deadlists,https://www.deadlists.com/index.php?show=2032&embed=1,e52d02b2f2afbcad
 1990-09-08,1,deadlyarchive,setlists.csv 1990-09-08,63d6eaf7cfddcd4e
 1990-09-08,1,gdshowsdb,095e92d4-f20b-475d-b141-0a8dcd6eb7a1,a5ee904b12615c10
+1990-09-08,1,jerrybase,https://jerrybase.com/events/19900908-01,1d4a6783ed8be1f7
+1990-09-10,1,deadlists,https://www.deadlists.com/index.php?show=2033&embed=1,43fce665515b2c28
 1990-09-10,1,deadlyarchive,setlists.csv 1990-09-10,dd8d71c1fe8171c2
 1990-09-10,1,gdshowsdb,9d9684db-6dc0-4692-adc7-9185778173cf,51d782b4ae572188
+1990-09-10,1,jerrybase,https://jerrybase.com/events/19900910-01,499752e7cce0760f
+1990-09-11,1,deadlists,https://www.deadlists.com/index.php?show=2034&embed=1,3be26f8e147ca6aa
 1990-09-11,1,deadlyarchive,setlists.csv 1990-09-11,589faf7bc7df8bb2
 1990-09-11,1,gdshowsdb,514c8378-0794-41b7-aa7c-7ade8e176699,6d043ca5ed57a526
+1990-09-11,1,jerrybase,https://jerrybase.com/events/19900911-01,470d7d15644e3e2e
+1990-09-12,1,deadlists,https://www.deadlists.com/index.php?show=2035&embed=1,d58f694a9cc87c1b
 1990-09-12,1,deadlyarchive,setlists.csv 1990-09-12,26417c8fad8cdf90
 1990-09-12,1,gdshowsdb,4234ca06-9abd-4043-927a-3bcdcb84580d,df27df927a114fbc
+1990-09-12,1,jerrybase,https://jerrybase.com/events/19900912-01,ad4ce9e7d7a7db63
+1990-09-14,1,deadlists,https://www.deadlists.com/index.php?show=2036&embed=1,0dca9cdc07dc98ad
 1990-09-14,1,deadlyarchive,setlists.csv 1990-09-14,fe32513b8b40bcae
 1990-09-14,1,gdshowsdb,922aa525-d50e-495c-843c-03ae18d56855,c41332c70cbfd6d0
+1990-09-14,1,jerrybase,https://jerrybase.com/events/19900914-01,f0a3debb234634fd
+1990-09-15,1,deadlists,https://www.deadlists.com/index.php?show=2037&embed=1,13c8d84b75daeeef
 1990-09-15,1,deadlyarchive,setlists.csv 1990-09-15,011d1232b2947e82
 1990-09-15,1,gdshowsdb,ca13cd1e-13c1-4a4a-b4a5-de0a287b4fb6,4eabbd9d2bc19fa9
+1990-09-15,1,jerrybase,https://jerrybase.com/events/19900915-01,43bf6745194ef85f
+1990-09-16,1,deadlists,https://www.deadlists.com/index.php?show=2038&embed=1,4983bf0a1f5a9a89
 1990-09-16,1,deadlyarchive,setlists.csv 1990-09-16,4065be6cfdb05dac
 1990-09-16,1,gdshowsdb,d0e7846f-8ca0-4c8e-9f6e-7bc59d69c0d8,64a3b70e3264c5a4
+1990-09-16,1,jerrybase,https://jerrybase.com/events/19900916-01,9520206ee9171952
+1990-09-18,1,deadlists,https://www.deadlists.com/index.php?show=2039&embed=1,d116354c4b64c723
 1990-09-18,1,deadlyarchive,setlists.csv 1990-09-18,61cf7d4d3c8eadfa
 1990-09-18,1,gdshowsdb,bc485fcc-9404-438d-92f8-7a0ee01a8e72,4bf688274a93a6fb
+1990-09-18,1,jerrybase,https://jerrybase.com/events/19900918-01,7e868266ca19e718
+1990-09-19,1,deadlists,https://www.deadlists.com/index.php?show=2040&embed=1,66b3b648645ed969
 1990-09-19,1,deadlyarchive,setlists.csv 1990-09-19,754e2ed7068201f8
 1990-09-19,1,gdshowsdb,2497a7ba-6b91-45d1-82c5-3f11370725ac,2d504a1fbe98d31f
+1990-09-19,1,jerrybase,https://jerrybase.com/events/19900919-01,dd04fd1b5d50bcd5
+1990-09-20,1,deadlists,https://www.deadlists.com/index.php?show=2041&embed=1,e3ce29cc9c166451
 1990-09-20,1,deadlyarchive,setlists.csv 1990-09-20,bbd35b04f368d370
 1990-09-20,1,gdshowsdb,c92be5b4-e972-48a9-a3d3-9a1088825921,b8d86c24138586c0
+1990-09-20,1,jerrybase,https://jerrybase.com/events/19900920-01,1aad3b0e7bd0bc67
+1990-10-13,1,deadlists,https://www.deadlists.com/index.php?show=2042&embed=1,1e3cc7edeb681287
 1990-10-13,1,deadlyarchive,setlists.csv 1990-10-13,cbb0197ae226a159
 1990-10-13,1,gdshowsdb,3f352e38-7ed7-42df-830b-bef56934ca74,eb7a61cb4ed6bcfd
+1990-10-13,1,jerrybase,https://jerrybase.com/events/19901013-01,0176568bced4eb10
+1990-10-17,1,deadlists,https://www.deadlists.com/index.php?show=2043&embed=1,bfc8c95a58a6f9a5
 1990-10-17,1,deadlyarchive,setlists.csv 1990-10-17,89654b90f0451be7
 1990-10-17,1,gdshowsdb,dbd2b48c-2c5e-4a87-9098-a25b1fa82c28,56cf892350ab0893
+1990-10-17,1,jerrybase,https://jerrybase.com/events/19901017-01,fe84b2040890473b
+1990-10-19,1,deadlists,https://www.deadlists.com/index.php?show=2044&embed=1,8c71ee40d59f2364
 1990-10-19,1,deadlyarchive,setlists.csv 1990-10-19,b90f100adf7a773a
 1990-10-19,1,gdshowsdb,44d4cbd9-2aa5-467d-bd6f-eee06dd1af90,bcc854a62973d608
+1990-10-19,1,jerrybase,https://jerrybase.com/events/19901019-01,5654c310dc6500c7
+1990-10-20,1,deadlists,https://www.deadlists.com/index.php?show=2045&embed=1,f1de460d4d2b7af2
 1990-10-20,1,deadlyarchive,setlists.csv 1990-10-20,46c718079c75deea
 1990-10-20,1,gdshowsdb,276438dc-4322-4e20-ade3-fe1a3ef52a37,85eef762f59c1424
+1990-10-20,1,jerrybase,https://jerrybase.com/events/19901020-01,549a4bd467e5ebb5
+1990-10-22,1,deadlists,https://www.deadlists.com/index.php?show=2046&embed=1,4dca99e898ce0625
 1990-10-22,1,deadlyarchive,setlists.csv 1990-10-22,82479ac95a2b710e
 1990-10-22,1,gdshowsdb,a0e7fa75-165c-41d5-b07a-1ae6f8183e4d,0fb0083df28d79c8
+1990-10-22,1,jerrybase,https://jerrybase.com/events/19901022-01,5d8430f1345523c1
+1990-10-24,1,deadlists,https://www.deadlists.com/index.php?show=2047&embed=1,a3dbfc01e7429893
 1990-10-24,1,deadlyarchive,setlists.csv 1990-10-24,1ab838ecf8218fb2
 1990-10-24,1,gdshowsdb,13762888-0e63-45cd-848b-56bc52a4e072,002b6df14aa6a4d2
+1990-10-24,1,jerrybase,https://jerrybase.com/events/19901024-01,89761845bb814b1d
+1990-10-27,1,deadlists,https://www.deadlists.com/index.php?show=2048&embed=1,6767d44d52276753
 1990-10-27,1,deadlyarchive,setlists.csv 1990-10-27,ec9df83812804cff
 1990-10-27,1,gdshowsdb,f5faa650-9c40-45fa-a288-95e073d255b3,f3ba9b86583a75fd
+1990-10-27,1,jerrybase,https://jerrybase.com/events/19901027-01,b2a44c6c032c7d4e
+1990-10-28,1,deadlists,https://www.deadlists.com/index.php?show=2049&embed=1,26c769a6ef5f854f
 1990-10-28,1,deadlyarchive,setlists.csv 1990-10-28,72907c2847b8c0c7
 1990-10-28,1,gdshowsdb,61eb3c6b-c30a-4085-8dc5-11cd677c91af,0cf31f4d9cdaa01a
+1990-10-28,1,jerrybase,https://jerrybase.com/events/19901028-01,6f4d93c6c518031c
+1990-10-30,1,deadlists,https://www.deadlists.com/index.php?show=2050&embed=1,e088a379e23ca25d
 1990-10-30,1,deadlyarchive,setlists.csv 1990-10-30,8b726e5ffae68dc1
 1990-10-30,1,gdshowsdb,cc5ef363-e93f-4871-ba6a-64342d489032,02cb5efcb756be7c
+1990-10-30,1,jerrybase,https://jerrybase.com/events/19901030-01,87bc71f8a9419096
+1990-10-31,1,deadlists,https://www.deadlists.com/index.php?show=2051&embed=1,f4cebde4bc28ca28
 1990-10-31,1,deadlyarchive,setlists.csv 1990-10-31,f8763e9e0a8dbfe5
 1990-10-31,1,gdshowsdb,e5d68f60-8b9e-4fe7-8e9c-fd0134835217,00df0bdd21bfaf6a
+1990-10-31,1,jerrybase,https://jerrybase.com/events/19901031-01,b3bf42737acc6bc2
+1990-11-01,1,deadlists,https://www.deadlists.com/index.php?show=2052&embed=1,974f6a64c2a28d01
 1990-11-01,1,deadlyarchive,setlists.csv 1990-11-01,f4ad493facb953c0
 1990-11-01,1,gdshowsdb,64a13cf3-c06b-4c49-8c5b-d6895a97cb4c,d00a2331b0657369
+1990-11-01,1,jerrybase,https://jerrybase.com/events/19901101-01,a6019fa2f871c98d
+1990-12-03,1,deadlists,https://www.deadlists.com/index.php?show=2053&embed=1,2709bbe0fbba9d12
 1990-12-03,1,deadlyarchive,setlists.csv 1990-12-03,426411d30a989c91
 1990-12-03,1,gdshowsdb,7a5dbe83-8696-4a1c-af29-74daeb6288eb,f3e5ba6be2840e8f
+1990-12-03,1,jerrybase,https://jerrybase.com/events/19901203-01,807c7012d024fb80
+1990-12-04,1,deadlists,https://www.deadlists.com/index.php?show=2054&embed=1,2bd07a335f7df534
 1990-12-04,1,deadlyarchive,setlists.csv 1990-12-04,2c39fef1509b2392
 1990-12-04,1,gdshowsdb,b1cae8e0-1b0d-4f11-bf87-4933b7d92c64,c35c0d96497c677a
+1990-12-04,1,jerrybase,https://jerrybase.com/events/19901204-01,dae4bf3309c45565
+1990-12-08,1,deadlists,https://www.deadlists.com/index.php?show=2055&embed=1,74763fddd67c0b94
 1990-12-08,1,deadlyarchive,setlists.csv 1990-12-08,d513bf63d7893b0b
 1990-12-08,1,gdshowsdb,f3549167-98ad-4f19-b035-f12f3f41777d,9457e00262d654d5
+1990-12-08,1,jerrybase,https://jerrybase.com/events/19901208-01,109b3d9df169fd6a
+1990-12-09,1,deadlists,https://www.deadlists.com/index.php?show=2056&embed=1,4fe926ca4b4f58c2
 1990-12-09,1,deadlyarchive,setlists.csv 1990-12-09,1a7787efdd636d22
 1990-12-09,1,gdshowsdb,920c1f4e-a6d0-470f-b789-a54cb8f090f5,c4a328d4bb024929
+1990-12-09,1,jerrybase,https://jerrybase.com/events/19901209-01,0b6553ca2bff8878
+1990-12-12,1,deadlists,https://www.deadlists.com/index.php?show=2057&embed=1,1f7e4c4421fdbc2f
 1990-12-12,1,deadlyarchive,setlists.csv 1990-12-12,cd8e401072ba566b
 1990-12-12,1,gdshowsdb,cf95b357-bd4c-4f57-8846-821eb7d7dace,93848b6b71cb5cbb
+1990-12-12,1,jerrybase,https://jerrybase.com/events/19901212-01,e07b146f4e8f7adb
+1990-12-13,1,deadlists,https://www.deadlists.com/index.php?show=2058&embed=1,2eefc4d3199a7c66
 1990-12-13,1,deadlyarchive,setlists.csv 1990-12-13,83c4dd126a0f3adf
 1990-12-13,1,gdshowsdb,a4fe3a4a-ef35-46d5-9b45-6821cf1449d5,3f43916c5212b5e7
+1990-12-13,1,jerrybase,https://jerrybase.com/events/19901213-01,a2bd319aa2c4b268
+1990-12-14,1,deadlists,https://www.deadlists.com/index.php?show=2059&embed=1,3153f952089f1750
 1990-12-14,1,deadlyarchive,setlists.csv 1990-12-14,6a5c061de987dcc0
 1990-12-14,1,gdshowsdb,3657d9ad-5270-4161-90c7-4d65c9cb7b66,3acdeac034c9a291
+1990-12-14,1,jerrybase,https://jerrybase.com/events/19901214-01,a3a1fc0f0998ed03
+1990-12-27,1,deadlists,https://www.deadlists.com/index.php?show=2060&embed=1,944981e44c47a2e7
 1990-12-27,1,deadlyarchive,setlists.csv 1990-12-27,7f1a38e6847a43b6
 1990-12-27,1,gdshowsdb,880feae6-dfbc-4f05-8eed-b3f61e2c4153,07f4fad56817e8f3
+1990-12-27,1,jerrybase,https://jerrybase.com/events/19901227-01,9e73a8c4c82e249e
+1990-12-28,1,deadlists,https://www.deadlists.com/index.php?show=2061&embed=1,0bf234109f8a64f4
 1990-12-28,1,deadlyarchive,setlists.csv 1990-12-28,a04b90c51af47b49
 1990-12-28,1,gdshowsdb,a846bef2-419a-45ac-9212-7f9bb5095e7c,81993705912b5672
+1990-12-28,1,jerrybase,https://jerrybase.com/events/19901228-01,286ce4afac48f2e0
+1990-12-30,1,deadlists,https://www.deadlists.com/index.php?show=2062&embed=1,5f5300af09c47cf6
 1990-12-30,1,deadlyarchive,setlists.csv 1990-12-30,bb8bd03421f89180
 1990-12-30,1,gdshowsdb,7f87788f-4dcf-4ae3-a7f4-7bd27bd08071,fde886d6dea90950
+1990-12-30,1,jerrybase,https://jerrybase.com/events/19901230-01,0849f684091c4193
+1990-12-31,1,deadlists,https://www.deadlists.com/index.php?show=2063&embed=1,43882b01e38dc06a
 1990-12-31,1,deadlyarchive,setlists.csv 1990-12-31,9434385da92aecc7
 1990-12-31,1,gdshowsdb,7843578a-f3da-432a-9647-743bc520e779,e1793d159ba76e59
+1990-12-31,1,jerrybase,https://jerrybase.com/events/19901231-01,e1b18731b9bf5ebf
+1991-02-19,1,deadlists,https://www.deadlists.com/index.php?show=2064&embed=1,d1dbf0aa7a364742
 1991-02-19,1,deadlyarchive,setlists.csv 1991-02-19,26ac45ff0fe0fc9e
 1991-02-19,1,gdshowsdb,5b905f4c-c391-4fd9-bca9-19bb0797e730,04b8b7abb03ff609
+1991-02-19,1,jerrybase,https://jerrybase.com/events/19910219-01,80c92a41e36ae014
+1991-02-20,1,deadlists,https://www.deadlists.com/index.php?show=2065&embed=1,ef3ed819c38aada1
 1991-02-20,1,deadlyarchive,setlists.csv 1991-02-20,f861087734b3c0b0
 1991-02-20,1,gdshowsdb,68c3b0ce-f04e-4503-982b-d27e4fc5d4ac,d6ae2d7bc98730cb
+1991-02-20,1,jerrybase,https://jerrybase.com/events/19910220-01,7c9edb23540b6995
+1991-02-21,1,deadlists,https://www.deadlists.com/index.php?show=2066&embed=1,bd46a279cd24caf5
 1991-02-21,1,deadlyarchive,setlists.csv 1991-02-21,91994cc7a60e9d49
 1991-02-21,1,gdshowsdb,25530e59-39e6-4c66-a80e-4dff7f021b88,91ce71d8af573cf2
+1991-02-21,1,jerrybase,https://jerrybase.com/events/19910221-01,b044c2d87f92d275
 1991-03-17,1,deadlyarchive,setlists.csv 1991-03-17,106bdb8acddd9450
 1991-03-17,1,gdshowsdb,813272ff-e793-4370-97c1-becac9698aa5,320ef95a9e8c0202
 1991-03-18,1,deadlyarchive,setlists.csv 1991-03-18,33b75c442369914a
