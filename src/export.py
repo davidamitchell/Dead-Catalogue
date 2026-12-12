@@ -42,7 +42,8 @@ def _atomic(path: Path, newline: str | None = None) -> Iterator[IO[str]]:
 
 
 def export_all(conn: sqlite3.Connection, out_dir: str | Path) -> list[Path]:
-    """Write one CSV per table plus catalogue.json. Returns the files written."""
+    """Write one CSV per table plus catalogue.json, written compact to stay under
+    GitHub's 100 MB file limit. Returns the files written."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
@@ -58,7 +59,9 @@ def export_all(conn: sqlite3.Connection, out_dir: str | Path) -> list[Path]:
         document[table] = [dict(zip(columns, row, strict=True)) for row in rows]
     json_path = out / "catalogue.json"
     with _atomic(json_path) as fh:
-        fh.write(json.dumps(document, sort_keys=True, indent=2, ensure_ascii=False) + "\n")
+        fh.write(
+            json.dumps(document, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
+        )
     written.append(json_path)
     return written
 

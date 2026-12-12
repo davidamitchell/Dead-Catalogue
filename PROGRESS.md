@@ -339,3 +339,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Updated the skills submodule. Read `remote-client-etiquette`, `tdd`, `code-review` and `adr` against my recent work and found four lapses: no test for the push retry, `on_error: skip` kept asking a host that refused, no independent review, and no ADR.
 - A code-review sub-agent found three issues, all fixed with tests first: the fetch client did not open its circuit on 403 or a challenge; a skipped source left no trace in the ledger (now a `partial` row); and publish could leave a half-done rebase on a data conflict (now it resets to the remote branch and copies the leg's files over it). ADR-0025 records the decisions.
+
+## 2026-12-12 — Final leg failed: file size limit and a nameless song
+
+- Read the final leg's log. The push was rejected because `data/catalogue.json` was 100.67 MB, over GitHub's 100 MB file limit. A stale reference was not the cause of this rejection; earlier rejections were never read, so their cause is still unconfirmed. The catalogue file is now written compact (about 79 MB). W-0058 covers the growth.
+- Month 1995-06 failed because a setlist entry had no song name. jerrybase and deadlists now leave such entries out (test first).

@@ -1460,3 +1460,23 @@ Discovery only; each needs investigation before any build:
 - Read each source's year index once per run and compare it with what is held, so event pages are fetched only for new or changed shows.
 - Check whether recording-derived data still matters to any show field. If not, remove the recording connectors and their matching code.
 - Add a duration field to `config/precedence.yaml` if song durations are wanted (deadlists is the known source).
+
+---
+
+## W-0058
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+The stored exports stay below GitHub's 100 MB file limit as the catalogue grows, with a documented plan for when they approach it.
+
+### Context
+
+`data/catalogue.json` reached 100.67 MB pretty-printed and GitHub rejected the push of the final leg. It is now written compact, which leaves limited headroom. Recording tables are the bulk, and recordings are out of scope.
+
+### Notes
+
+Discovery: drop the recording tables from the JSON, gzip it, split it per table, or stop committing it and publish it as a release asset. Add a size check to the export that fails before the push.

@@ -102,6 +102,8 @@ def parse_show(html: str, show_id: str) -> Show:
             if first is None:
                 continue
             name, segue = _song(first.get_text())
+            if not name:
+                continue
             songs.append({"set": label, "position": len(songs) + 1, "song": name, "segue": segue})
     return Show(
         show_id=show_id,

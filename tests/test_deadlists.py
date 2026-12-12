@@ -133,3 +133,23 @@ def test_a_stored_show_page_is_not_requested_again(tmp_path):
     )
     assert len(asked) == 1
     assert skipped == [] and part["setlists"] == [] and part["unattached"] == []
+
+
+def test_a_setlist_entry_with_no_song_name_is_left_out_by_both_parsers():
+    jerry = (
+        '<h2>Setlist</h2><div class="stacked-field"><strong>Two - 1:35:00</strong>'
+        '<span class="text-nowrap"><a href="/s/1">Truckin</a> &gt;</span>'
+        '<span class="text-nowrap"><a href="/s/2"> </a></span>'
+        '<span class="text-nowrap"><a href="/s/3">Stella Blue</a></span></div>'
+    )
+    from bs4 import BeautifulSoup
+
+    parsed = jerrybase._parse_setlist(BeautifulSoup(jerry, "html.parser"))
+    assert [(s["song"], s["position"]) for s in parsed] == [("Truckin", 1), ("Stella Blue", 2)]
+
+    html = SHOW.replace("<tbody>", "<tbody><tr><td> </td></tr>", 1)
+    names = [s["song"] for s in deadlists.parse_show(html, "1114").songs]
+    assert "" not in names
+    assert [s["position"] for s in deadlists.parse_show(html, "1114").songs] == list(
+        range(1, len(names) + 1)
+    )

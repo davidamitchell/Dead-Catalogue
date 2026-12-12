@@ -181,12 +181,15 @@ def _parse_setlist(soup: BeautifulSoup) -> list[dict[str, Any]]:
             link = span.find("a")
             if link is None:
                 continue
+            name = link.get_text(strip=True)
+            if not name:
+                continue
             after = span.get_text(" ", strip=True)
             songs.append(
                 {
                     "set": set_label,
                     "position": len(songs) + 1,
-                    "song": link.get_text(strip=True),
+                    "song": name,
                     "segue": after.rstrip().endswith(">"),
                     "source_song_ref": str(link.get("href", "")),
                 }
