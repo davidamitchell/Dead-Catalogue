@@ -363,3 +363,9 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Checks pass (ruff, format, mypy, 228 tests, the PR's build and deploy). Merge state is blocked only by the required review. The PR description was stale and is rewritten.
 - Corrected a false claim I had written into W-0058 (stray quote marks in `facts`): it came from splitting the CSV on commas. A CSV reader found none.
 - Open and unresolved, logged in W-0052: one row in `runs.csv`, the coverage check's entry and no-setlist figures, and the leftover `data/populate` branch.
+
+## 2026-12-13 — Clean Code and SOLID audit; findings to the backlog
+
+- Owner asked for a code and logic audit against Clean Code and SOLID (Robert C. Martin). Three independent reviewers ran in parallel (design, code, logic), read-only, on main at 8c14680. Tests, lint and the export round trip passed.
+- Findings are backlog items W-0070 to W-0074 and notes on W-0030, W-0043 and W-0058. IDs start at W-0070 because open PR #9 adds W-0059 to W-0069.
+- No code or data changed.

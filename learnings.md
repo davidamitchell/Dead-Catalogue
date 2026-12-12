@@ -304,3 +304,7 @@ I described a table's size from its row count without reading its columns, and w
 ## 2026-12-12 — A design is only a design until the build is checked against it
 
 The design says setlists are one version per source and that precedence resolves them. The build stored every version and resolved only inside queries, and nobody compared the stored tables with the design. After each slice, read the stored tables beside the design page. Do not start fixes the owner has not asked for.
+
+## 2026-12-13 — Data the code cannot rebuild
+
+The seed rows for date-level sources on multi-show dates came from a script that was not committed, and the committed connectors would not produce them. Passing tests and a byte-identical export round trip did not catch it, because both start from the committed data. Check that stored rows can be produced by the code, not only reloaded.

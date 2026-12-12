@@ -95,6 +95,8 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Targeted refactor** (W-0036), after slice 3 and before slice 5. Practical, not a rewrite: only what the second source showed was needed.
 
+**Audit follow-ups** (2026-12-13, Clean Code and SOLID audit): W-0070 (data rebuildable from code) first, because it is wrong data; then W-0071 to W-0074. Findings on `event_lookup` and recording matching are notes on W-0043 and W-0058, since W-0058 may remove those tables.
+
 **Close-out**: W-0029 (Dead & Company plan), W-0030 (completion review against the eleven conditions and the ISO check). W-0030 gates on the items named in the slices above; deferred items (W-0012) are not gates.
 
 **Deferred**
@@ -825,6 +827,7 @@ Depends on everything above.
 
 ### Notes
 
+- 2026-12-13: a code and logic audit (Clean Code and SOLID, three independent reviewers: design, code, logic) was run on main at 8c14680. Its findings are W-0070 to W-0074 and notes on W-0043 and W-0058. It did not check the eleven completion conditions; that is still this item.
 - Check the characteristic names in `docs/quality.md` against a public source; they were written from memory because the standard is paywalled and the build environment had no network.
 - Run it as a checklist against the condition list in the Guiding Policy.
 - Condition 10 is met only by the saved query output from the loaded database (W-0027 gate 2), not by fixture tests.
@@ -1154,6 +1157,7 @@ Today our show number is copied from the jerrybase link suffix. In the jerrybase
 Needs discovery across all candidate datasets before design. Duplicate guard: the same ordered setlist on two dates is flagged.
 
 - First slice done 2026-12-07: every event has a stored UUID (`events.event_id`, kept through export, import and reload); `event_lookup` is committed in `data/` and filled with `own_event` / `date_match` rows, never remapped. Dependent tables are still keyed by date and show number. Open: the shared_reference, single_show_date and multi_show_date rules with evidence, unmatched ambiguous references, repeated-setlist flag.
+- Audit 2026-12-13 (ADR-0017 is accepted but not built; this item builds it). Found in the current lookup: `record_lookup` inserts with `INSERT OR IGNORE` on (source, reference), so a reference that sits on two events keeps one, chosen by sort order, and the other link is dropped silently; `evidence` is empty in every row; `match_rule` is mislabelled because `date_match` sorts before `own_event`, so jerrybase's own event pages are labelled `date_match`. W-0058 proposes removing `event_lookup`; decide which item wins before building either.
 - Refined 2026-12-07 (sub-agent review): ADR-0017 accepted 2026-12-07; the lookup table is committed under `data/`; id is a random UUID (agent default, owner can revisit). First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
 
 ---
@@ -1493,3 +1497,108 @@ One item, two parts, done together because the schema review depends on what is 
 1. Remove the recording tables (`recordings`, `recording_facts`, `event_lookup`), the recording connectors, the matching rules, the matcher's `recording_attachment` facts, the archive links parsed from jerrybase, and the stored recording data in `data/`.
 2. Review the whole schema against the pipeline design: what each table is for, why raw per-source setlists are stored beside the resolved one, whether the stored state can hold one setlist per show plus a record of disagreement, and whether `facts` and `performances` can be normalised. Write the result as an ADR before changing tables.
 3. Afterwards, if any CSV still approaches the limit, split it by year. Add a size check to the export.
+
+- Audit 2026-12-13, for the schema review: conflicts are derived only for the fields in `SINGLE_VALUED_FIELDS` (hard-coded in `src/db.py`). No source supplies `city` and only jerrybase supplies `show_label`, so in practice only venue and location can conflict, and setlist disagreements between sources are never recorded. The "only event on the date" rule in `src/matching.py` depends on which shows were loaded when the recordings ran (order dependence); removing recordings removes it.
+
+---
+
+## W-0070
+
+status: needing_refinement
+created: 2026-12-13
+updated: 2026-12-13
+
+### Outcome
+
+Every row in `data/` can be rebuilt by the committed code from the pinned inputs, and no date-level source record is attached to more than one show. A test rebuilds a multi-show date from fixtures and gets the stored rows.
+
+### Context
+
+Audit 2026-12-13 (logic review). On dates with two or more shows, deadlyarchive and gdshowsdb facts and setlist versions sit on every show of the date, with the same source reference and value (example: 1966-01-08 #1 and #2). The connectors' own code skips multi-show dates because these sources carry no show number, so the current code would not produce these rows. They came from the one-off seed script described in PROGRESS.md, which was not committed. Many conflicts on these dates are likely artefacts of one record forced onto two shows. This breaks the rule that a record is never forced onto an event, and re-running from code would not give the same rows.
+
+### Notes
+
+- Decide per source: remove the forced rows, or keep them unattached with a reason, as the connectors do now.
+- Then re-derive conflicts and check which multi-show conflicts remain.
+- `matching.py` attaching a record to the "only event on the date" has the same exposure when a second show is found later (see the W-0058 note).
+
+---
+
+## W-0071
+
+status: needing_refinement
+created: 2026-12-13
+updated: 2026-12-13
+
+### Outcome
+
+No core module or core configuration names a source or uses a source's identifiers or URL layout. A test fails if one does, as the existing test does for imports of `src.sources`.
+
+### Context
+
+Audit 2026-12-13 (SOLID, dependency inversion). The connector port keeps imports clean, but the core still knows jerrybase: `src/songs.py` hard-codes the `jerrybase` source id, its `/songs/<n>` URL layout and the `jb-<n>` song id scheme; `config/acts.yaml` holds jerrybase's selection fields (ADR-0019 NEG-003 already lists this); `src/explore.py` holds source URLs; the `catalogue` source id is repeated as a literal in `db.py`, `songs.py` and `matching.py`. A change to jerrybase's URLs today forces a core edit.
+
+### Notes
+
+- Direction: the connector emits the canonical song id on each performance, and per-source act selection moves into that source's options in `config/sources.yaml`. Connectors receive only their own options, not the whole `Config`.
+
+---
+
+## W-0072
+
+status: needing_refinement
+created: 2026-12-13
+updated: 2026-12-13
+
+### Outcome
+
+Each core module has one reason to change: the schema and migration, validation of connector output, writing rows, and deriving tables (conflicts, lookup, songs) each live in their own module. Derivation runs through one function used by both load and import. The rule that chooses a show's setlist exists once.
+
+### Context
+
+Audit 2026-12-13 (SOLID, single responsibility). `src/db.py` holds the DDL and migration, validation of the dataset dict, the write rules, the derived tables and the counts, so adding a record type touches all of them in one file; `load_dataset` alone is long and repeats the same validate block per record kind. `export.import_all` repeats the derivation sequence from `load_dataset`, so a new derived table needs two edits that can drift. "Pick the best source's setlist" is implemented twice, differently, in `src/queries.py` and `src/coverage.py`.
+
+### Notes
+
+- Depends on W-0058: the schema review decides which tables survive. Do this after it, on the tables that remain.
+- The dataset passed from connectors to the store is an untyped dict that four modules edit; typed rows at the connector boundary remove most of the validation code.
+
+---
+
+## W-0073
+
+status: needing_refinement
+created: 2026-12-13
+updated: 2026-12-13
+
+### Outcome
+
+A new connector writes only its source-specific code: shared building blocks (skip records, the dataset skeleton, fact rows, local path resolution, merging partial datasets) come from one place in the core, and no connector re-implements core logic.
+
+### Context
+
+Audit 2026-12-13 (Clean Code, duplication). `merge_rows` in `src/sources/archive_org.py` is identical to `_merge` in `src/pipeline.py`, and tests import the private one. The `skip` closure, the dataset skeleton, the venue and location fact loop and the `create()` path resolution are copied across deadlyarchive, gdshowsdb, deadlists and archive_org. The `Connector` protocol covers two roles switched by a `kind` flag, so shows connectors implement a `new_dates` that means nothing to them (interface segregation).
+
+### Notes
+
+- If W-0058 removes recording connectors, the two-role split may go with them; check before splitting the protocol.
+
+---
+
+## W-0074
+
+status: needing_refinement
+created: 2026-12-13
+updated: 2026-12-13
+
+### Outcome
+
+Run orchestration lives in `src/` with tests, and `scripts/populate.py` only parses arguments and wires parts together. A programming error in a batch fails the run with its traceback instead of being recorded as a source failure.
+
+### Context
+
+Audit 2026-12-13 (Clean Code). `scripts/populate.py` `main` is long and holds branching logic: environment handling, restore, the run ledger, a raw `DELETE FROM runs`, idempotence and restart checks, signal handling. The repository rule says logic with branches belongs in `src/` with tests. Its idempotence check duplicates `src/main.py` `check`, including a copied `_digest`. `src/batches.py` catches every `Exception` and logs only the message. `Fetcher.__init__` takes 14 parameters that would read better as one policy object.
+
+### Notes
+
+- Catch the source and dataset errors the batch is meant to survive; let anything else raise.
