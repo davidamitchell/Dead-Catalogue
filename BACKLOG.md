@@ -95,7 +95,7 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Targeted refactor** (W-0036), after slice 3 and before slice 5. Practical, not a rewrite: only what the second source showed was needed.
 
-**Audit follow-ups** (2026-12-13, Clean Code and SOLID audit): W-0070 (data rebuildable from code) first, because it is wrong data; then W-0071 to W-0074. Findings on `event_lookup` and recording matching are notes on W-0043 and W-0058, since W-0058 may remove those tables.
+**Audit follow-ups** (2026-12-13, Clean Code and SOLID audit): W-0070 (data rebuildable from code) first, because it is wrong data; then W-0071 to W-0075. Findings on `event_lookup` and recording matching are notes on W-0043 and W-0058, since W-0058 may remove those tables.
 
 **Close-out**: W-0029 (Dead & Company plan), W-0030 (completion review against the eleven conditions and the ISO check). W-0030 gates on the items named in the slices above; deferred items (W-0012) are not gates.
 
@@ -1518,6 +1518,7 @@ Audit 2026-12-13 (logic review). On dates with two or more shows, deadlyarchive 
 
 ### Notes
 
+- Pipeline-stage review 2026-12-13: remote sources cannot be rebuilt at all today, because raw pages are not kept. The fetch cache is per run and excluded from the run's artifact (`.github/workflows/populate.yml`), so a parser fix means fetching every page again. Keeping raw responses (the extract stage's output) as an input the transform can replay offline is part of this outcome; W-0057 weighs where to keep them.
 - Decide per source: remove the forced rows, or keep them unattached with a reason, as the connectors do now.
 - Then re-derive conflicts and check which multi-show conflicts remain.
 - `matching.py` attaching a record to the "only event on the date" has the same exposure when a second show is found later (see the W-0058 note).
@@ -1602,3 +1603,24 @@ Audit 2026-12-13 (Clean Code). `scripts/populate.py` `main` is long and holds br
 ### Notes
 
 - Catch the source and dataset errors the batch is meant to survive; let anything else raise.
+
+---
+
+## W-0075
+
+status: needing_refinement
+created: 2026-12-13
+updated: 2026-12-13
+
+### Outcome
+
+Each connector runs the check step the architecture describes: a page or file that no longer has the expected structure fails that source's month with a named error, instead of parsing to nothing. A test feeds each parser a changed layout and expects the failure.
+
+### Context
+
+Pipeline-stage review 2026-12-13. `docs/architecture.md` and ADR-0018 name the stages: connector fetch, check, clean, transform; common check, deduplicate, stage; load; export. Fetch, clean and transform are built. The connector check is not: the parsers skip anything they cannot read. If deadlists changed its year page, `parse_year` would return no rows and every date would be recorded as "0 deadlists shows on the date", with the run reporting success. ADR-0003 IMP-002 already requires that a parser that finds no data raises and loads nothing.
+
+### Notes
+
+- A layout failure should go through `on_error` like a fetch failure, so `skip` still lets other sources load.
+- The common stage's deduplicate and stage steps are not built either (identity is equality on date and show number); that is W-0043.

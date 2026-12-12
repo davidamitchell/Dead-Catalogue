@@ -369,3 +369,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Owner asked for a code and logic audit against Clean Code and SOLID (Robert C. Martin). Three independent reviewers ran in parallel (design, code, logic), read-only, on main at 8c14680. Tests, lint and the export round trip passed.
 - Findings are backlog items W-0070 to W-0074 and notes on W-0030, W-0043 and W-0058. IDs start at W-0070 because open PR #9 adds W-0059 to W-0069.
 - No code or data changed.
+- Pipeline-stage review (same day): checked the documented stages against the code. Added W-0075 (connector check step missing; parsers skip unreadable pages) and a note on W-0070 (raw pages are not kept, so remote sources cannot be rebuilt offline).
