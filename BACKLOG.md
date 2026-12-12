@@ -9,7 +9,7 @@
 
 **Diagnostic**: Grateful Dead live performance data is spread across several public sources. They overlap, they disagree on details such as venue and show boundaries, and none of them records where each fact came from. Nobody can analyse the shows reliably until the data sits in one place with its provenance and its disagreements intact.
 
-**Policy**: Phase 1 only stores. Collect historical Grateful Dead live performance data from public sources into SQLite, then export it as CSV and JSON. Analysis is a later phase and is not in this backlog. The completion conditions below say when phase 1 ends.
+**Policy**: Phase 1 only stores. Collect historical Grateful Dead live performance data from public sources into SQLite, then export it as CSV and JSON. Analysis is a later phase; its exploration and visualization items are recorded from W-0059 (owner, 2026-12-12) and do not change the phase 1 completion conditions. The completion conditions below say when phase 1 ends.
 
 **Rules**
 - Extraction uses APIs and deterministic parsers (BeautifulSoup, lxml, regex). No LLM in extraction.
@@ -46,7 +46,7 @@
 - **A8 Fewer sources.** etree may be dropped (Turnstile). Everything must work with the sources that survive.
 
 **Explicit trade-offs, what phase 1 does not do:**
-- No analysis products, scoring, or recommendations. Verification queries only (A2).
+- No analysis products, scoring, or recommendations in phase 1. Verification queries only (A2). Phase 2 items (W-0059 onward) may score and recommend.
 - No LLM calls at any point in collection.
 - No crawling a source by date when it can be looked up by identifier (etree is looked up by SHNID only).
 - No paid sources until the free ones work (grateful_stats is deferred).
@@ -99,6 +99,8 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
+
+**Phase 2: exploration and visualization (recorded 2026-12-12, not started)**. The owner asked for the exploration ideas to be kept as items: W-0059 (data layer and site, after W-0058), then views W-0060 song walker, W-0061 repertoire ecosystem, W-0062 affinity and suites, W-0063 slot fingerprint, W-0064 show map, eras and surprise, W-0065 place and calendar (after W-0068 venue coordinates), W-0066 song length (after W-0069 duration source), W-0067 Last.fm overlay (after W-0056). Shared definitions live in W-0059 and every view uses them. Each view item is decomposed by `backlog-worker` when started; its Outcome lists its parts. They do not change the phase 1 completion conditions.
 
 ---
 
@@ -1493,3 +1495,284 @@ One item, two parts, done together because the schema review depends on what is 
 1. Remove the recording tables (`recordings`, `recording_facts`, `event_lookup`), the recording connectors, the matching rules, the matcher's `recording_attachment` facts, the archive links parsed from jerrybase, and the stored recording data in `data/`.
 2. Review the whole schema against the pipeline design: what each table is for, why raw per-source setlists are stored beside the resolved one, whether the stored state can hold one setlist per show plus a record of disagreement, and whether `facts` and `performances` can be normalised. Write the result as an ADR before changing tables.
 3. Afterwards, if any CSV still approaches the limit, split it by year. Add a size check to the export.
+
+---
+
+## W-0059
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+A tested command (`python -m src.main explore --out build/explore`) builds one JSON file per view from the stored data, and the existing Pages site in `docs/` gains a shell (navigation, window picker, data-notes panel) that loads them. Done when:
+
+1. The command builds additive counts per calendar month (shows, song show counts, song performance counts, pair co-occurrence counts, transition counts), plus per-show records (song set, positions, lineup, surprise inputs) and data notes, as defined below. Every derived statistic (deviation, "common", thresholds, clustering) is computed from the counts summed over the chosen window, in the browser or, for the year and decade presets, at build time.
+2. Two builds on unchanged data produce byte-identical files (tested by hash).
+3. Each aggregate has a test on a small hand-built dataset with known answers (the W-0027 pattern), offline.
+4. No single file exceeds 1 MB gzipped; the build fails above that. If a file would, it is split by decade.
+5. The Pages workflow builds the files at deploy time. Derived files are not committed (the stored exports remain the only stored state, ADR-0011).
+6. A smoke test loads the shell and each file with no console errors.
+
+### Context
+
+Phase 2 base (owner, 2026-12-12). The stored data is too large for a browser, so each view gets its own aggregate. Every view in W-0060 to W-0067 uses the definitions below; a view item changes a definition only by editing this list.
+
+**Shared definitions**
+
+- **Show**: one event (`event_id`, date plus show number, ADR-0004). Two shows on one date are two shows.
+- **Setlist**: the resolved setlist per show from W-0058: one row per performance with position, set label, segue flag and `song_id`, plus the show's winning source and a completeness flag. W-0058 must store these. A show with no setlist counts in the data notes and nowhere else. "Complete" is as defined in W-0027 (complete from the winning source).
+- **Window**: a closed range of whole calendar months. Presets are single years and decades (matching W-0027). A window's counts are the sum of its months' counts.
+- **Song**: a `song_id` from the alias table. Rows with no `song_id` are the category "unmatched". Drums, Space, Jam and Feedback are marked as non-song segments in `config/songs.yaml`; views can hide them and they do not count toward positions.
+- **Set label**: normalised by a YAML map to Set 1, Set 2, Set 3, Encore, Acoustic set, or "unlabelled". Unmapped raw labels are listed in the data notes.
+- **Transition**: song A directly followed by song B within the same set, skipping non-song segments (A > Drums > Space > B is the transition A to B, marked "via segment"). The segue flag is true or false where the winning source records segues, and null where it does not (deadlyarchive records none). Pairs across a set break are not transitions.
+- **Co-occurrence**: two songs in the same show; repeats count once per show (W-0027). Stored as per-song show counts plus pairs seen in at least 3 shows; any other pair of songs is zero.
+- **Performance and appearance**: a song played twice in one show (a sandwich or reprise) is two performances and one appearance. Frequency views state which they count.
+- **Normalised position**: index divided by (n minus 1) within the show and within the set, with non-song segments excluded from n; a one-song set is 0.5.
+- **Common song**: played in at least 5% of a window's shows and in at least 10 of them.
+- **Expected count (null model)**: the count expected if songs were independent given each song's show count in the window (hypergeometric for co-occurrence, product of row and column rates for transitions). **Deviation** = (observed minus expected) divided by the square root of expected. Views colour by deviation and show lift on demand.
+- **Lineup**: the core members of a year = musicians named in the personnel facts (from jerrybase, present for 2,354 shows) of at least half of that year's shows that have personnel facts. A year with no personnel facts has no core set. A lineup change is the first show of a year whose core set differs from the previous year's, refined to the first show where the new member appears. Guests are not core.
+- **Phi**: the correlation of two songs' presence across the window's shows (the Pearson correlation of two 0/1 vectors).
+- **Data notes**, shown on every view for the chosen window: shows in the data, with a setlist, complete; unmatched rows; and "insufficient data" when the window has fewer than the W-0027 minimum shows.
+
+**Determinism**: no LLM, sorted keys, fixed float rounding (4 decimals), fixed random seeds, no timestamps in output.
+
+**Rendering**: SVG up to 1,000 marks, Canvas above. Charts follow the data visualization skill (colour-blind-safe palettes, tap as well as hover).
+
+### Notes
+
+Depends on W-0058 for the resolved setlist (see Owner decisions). The thresholds above (3 shows for stored pairs, 5% and 10 shows for "common", 1 MB) are stated defaults kept in one config file so the owner can change them.
+
+Owner decisions: wait for W-0058 or build now on the ADR-0020 query layer; whole-year windows only (recommended) or day-level ranges.
+
+---
+
+## W-0060
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+A song walker on the site. Done when, for a chosen song and window:
+
+1. It lists the songs that precede and follow it, by transition count and deviation, with segue share. Clicking a neighbour walks on. START and END are pseudo-songs for openers and closers.
+2. It lists common songs that never follow it (zero observed transitions while both are common) whose expected count is at least 3, so a zero means avoidance and not rarity.
+3. Given two songs, it shows the most plausible chain between them, up to 10 transitions long: shortest path with edge weight minus log P(B given A), using only transitions seen at least twice in the window.
+4. For a year, it shows the real show whose setlist is most typical: the highest mean log-probability per transition under that year's first-order model (add-0.5 smoothing), at least 8 songs long.
+5. Tests on a toy corpus confirm neighbours, the never-follows list and the shortest chain.
+
+### Context
+
+Phase 2 (owner, 2026-12-12). The setlists read as a first-order Markov chain over the song vocabulary. Definitions are in W-0059.
+
+Depends on W-0059.
+
+### Notes
+
+Not in scope: a synthetic "most typical" setlist, and the travelling-salesman idea (shortest plausible show through a chosen set of songs). Each can become its own item if wanted.
+
+---
+
+## W-0061
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+The repertoire as an ecosystem on the site. Done when:
+
+1. **Lifelines**: one row per song (searchable, sorted by debut), a tick per performance, debut and last play marked, and bust-outs highlighted. A bust-out is a play after at least 100 shows with a setlist that lack the song; a debut is never a bust-out.
+2. **River**: the 40 most active songs of the full span as bands over time, the rest as "other", with lineup changes (W-0059) marked.
+3. **Footprint** per year: repertoire size, effective number of songs (exp of the Shannon entropy of performance shares), and turnover (1 minus the Jaccard overlap with the previous year's song set).
+4. **Survival**: Kaplan-Meier curves for time from debut to last play, censored at the last show in the data, and the distribution of gaps between plays.
+5. Each measure has a toy-data test.
+
+### Context
+
+Phase 2 (owner, 2026-12-12). Songs read as species, the repertoire as a population. The river's band widths use activity instead of a "played at least N times" threshold: each play adds 1, which decays with one half-life equal to the median gap (in days) between consecutive plays of the same song across the whole span, fixed per build. The footprint's repertoire size is the plain count of distinct songs played that year.
+
+Depends on W-0059.
+
+---
+
+## W-0062
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+Affinity and suites on the site. Done when:
+
+1. For a window, a matrix of the window's 100 songs with most shows (non-song segments excluded) is coloured by co-occurrence deviation (W-0059). Rows are ordered by hierarchical clustering (average linkage on 1 minus the phi correlation, ties broken by `song_id`), so clusters show as blocks. A toggle applies the A3 segue exclusion (`segue_share`, W-0027).
+2. Suites are listed: runs of 3 or more songs adjacent in the same order within a set, in at least 5 shows of the window, with how often each link is a segue.
+3. Returns are listed: songs played twice or more in one show, with the songs between and how often.
+4. Tests on toy data find a planted pair, a planted avoidance and a planted suite.
+
+### Context
+
+Phase 2 (owner, 2026-12-12). W-0027 computes lift per decade as a verification query, and W-0051 fixes its naming and support. This item reuses the W-0027 code and parameters and adds the view, any window, and deviation against the shared null model.
+
+Depends on W-0059; W-0051 first, so song names show.
+
+---
+
+## W-0063
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+A slot fingerprint for any song. Done when:
+
+1. For each year, it shows the share of the song's performances that open the show, open a set, close a set, sit mid-set, or are the encore, plus a 10-bin histogram of normalised position within the show (W-0059). Set slots use labelled sets only; the show opener counts for every show.
+2. Years with fewer than 5 performances are blank, not zero; songs with fewer than 5 performances in total show a notice.
+3. The set-label map and the position function have tests.
+
+### Context
+
+Phase 2 (owner, 2026-12-12). Some songs move between slots over their life. Unlabelled shows count toward the position histogram, not toward the set slots.
+
+Depends on W-0059.
+
+---
+
+## W-0064
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+Shows compared with each other. Done when:
+
+1. **Show map**: every show with a complete setlist placed in 2D by classical multidimensional scaling of Jaccard distance on its song set (deterministic, coordinates rounded), coloured by year.
+2. **Eras**: change points found by PELT with an L2 (mean-shift) cost on monthly song-share vectors from W-0059 (standardised, reduced to the first 10 principal components or all if fewer, penalty d times ln(n) for d components and n months, minimum segment 6 months, months with fewer than 3 shows merged with the next month), drawn on a timeline with the W-0059 lineup changes and the gap in days to the nearest one.
+3. **Surprise**: each show scored as the mean minus log2-probability per song under the song shares of the 12 calendar months before its month (add-0.5 smoothing over the vocabulary). Shows with fewer than 10 shows in that prior window get no score; debuts are flagged.
+4. Tests: a toy corpus with a planted regime change finds the break within 2 months, and a planted odd show scores highest.
+
+### Context
+
+Phase 2 (owner, 2026-12-12). Shows read as documents. Whether the pattern-breaking shows become the new normal a year later is a research question, not a view. It goes to the Research repository if wanted.
+
+Depends on W-0059.
+
+---
+
+## W-0065
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+Place and time on the site. Done when:
+
+1. **Place keyness**: for a city, a US state or a country outside the US, a US Census region, or "outside US" (region map in config), the 20 songs most over- and under-played against all other shows in the same window (signed Dunning log-likelihood G2), for places with at least 5 shows.
+2. **Calendar**: a year by day-of-year grid, one cell per day, showing 0, 1 or 2 shows.
+3. **Runs**: a run is two or more shows on consecutive dates (gap of at most 1 day) at the same canonical venue (W-0068). A two-show run has an opening and a closing night only. Opening, middle and closing nights, and December 31 shows, are compared by G2 against the other run positions.
+4. **Space-time cube**: a rotatable 3D view (three.js, pinned locally, no CDN) with the map as the floor and time rising. A tour is a chain of shows no more than 7 days apart, drawn as a thread. The view redraws only on change.
+5. Each place shows the window caveat: a place's songs are confounded with the years the band played there.
+
+### Context
+
+Phase 2 (owner, 2026-12-12). Depends on W-0059 and W-0068 (coordinates).
+
+---
+
+## W-0066
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+Song length over time on the site: for a song, the median duration per year with the 10th to 90th percentile band, for years with at least 5 timed performances (a performance with a duration from the W-0069 source), with segued performances flagged (their time includes the transition) and performances with an unknown segue flag counted as not segued but marked.
+
+### Context
+
+Phase 2 (owner, 2026-12-12). Blocked on W-0069: the catalogue holds no durations.
+
+Depends on W-0059 and W-0069.
+
+---
+
+## W-0067
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+The owner's Last.fm listening as a layer on the site. Done when:
+
+1. Scrobbles with artist "Grateful Dead" map to songs by normalised title (lowercase, punctuation, brackets and live suffixes removed) through the alias table, and to a show date when the album name contains one (YYYY-MM-DD, YYYY/MM/DD or MM/DD/YY). A date with two shows maps to the date: both shows show as "date heard", styled apart from heard. Unmapped titles are listed.
+2. Views whose marks are songs or shows (W-0060, W-0061, W-0062, W-0064, W-0065) show heard or unheard and play count.
+3. **Coverage**: cumulative distinct songs, shows, years and eras heard, over the owner's listening time.
+4. **Blind spots**: common songs never heard, and years and eras with no show heard.
+5. **Next listen**: the 10 unheard shows with a complete setlist most similar (weighted mean Jaccard, the W-0064 distance) to the owner's most-played dated shows (up to 20; with fewer than 5 the view says so instead), each linked to an archive.org search for its date built in the browser.
+6. Tests use a synthetic scrobble file only.
+
+### Context
+
+Phase 2 (owner, 2026-12-12). W-0056 covers Last.fm access (API key and user as environment secrets, the terms of use). Official live releases (Dick's Picks and the like) count at song level only: no release-to-show lookup in this item.
+
+Depends on W-0056, W-0059 and W-0064 (show map).
+
+### Notes
+
+Owner decision: the owner's listening on a public Pages site. Either the build fetches scrobbles and publishes a small derived extract (public, and subject to the Last.fm terms in W-0056), or the page loads the owner's export in the browser and nothing is published.
+
+---
+
+## W-0068
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+Every venue in the data has a canonical name, city, state or country, latitude and longitude, the precision (venue or city), and the source of the coordinates. At least 95% of shows resolve, and the rest are listed with one reason: no venue string, ambiguous, rejected match, or pending review.
+
+### Context
+
+Needed by W-0065. Venues are free-text facts with variant spellings, and sources disagree (4,017 venue conflicts). The resolved venue comes from precedence (W-0021). A venue alias table maps variants to a canonical venue (name plus city). Coordinates come from a geocoder called through the polite client (ADR-0010) with a cached response. Matches with a score of 0.92 or more are accepted, 0.80 to 0.92 go to a review list, and lower scores are rejected. Only accepted rows are used.
+
+Overlaps W-0007 (venue normalisation) and W-0058 (schema review): an ADR decides whether the venue table is stored state or a phase 2 derived file. Neither that ADR nor this item blocks the phase 1 close-out (W-0030).
+
+### Notes
+
+Owner decisions: which geocoder (OpenStreetMap Nominatim, recommended for free use with caching and attribution, or Wikidata), and who reviews the review list.
+
+---
+
+## W-0069
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+A spike says whether a source gives per-performance song durations for most shows, and with what coverage by year. It ends with a decision: build a connector (a new item, which also adds durations to the W-0059 per-show records), or drop W-0066.
+
+### Context
+
+Needed by W-0066. Recordings are out of scope (owner, 2026-12-11), but they hold the only physical track times. deadlists may carry durations (W-0057 notes a duration field); its detail endpoint is not yet understood (Policy source table).
+
+### Notes
+
+Owner decision: may durations come from recording track listings (one recording per show, soundboard first) as an exception to the recordings scope, or only from a setlist source?
