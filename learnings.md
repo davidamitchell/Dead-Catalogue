@@ -288,3 +288,7 @@ The five spike calls returned no rate-limit or `Retry-After` headers, and the ar
 ## 2026-12-12 — A blocked source must not fail the month
 
 A source answering 403 to everything (even `robots.txt`) failed every remaining month because a connector error failed the batch. A per-source `on_error: skip` turns that into a logged skip. Skipped months have no data from that source until a later run with a new run id fetches the pages that are not held. Pages already held are only rechecked on the rolling schedule, so a longer `recheck_weeks` for a source means fewer remote requests.
+
+## 2026-12-12 — Read the skills before building outbound or unattended code
+
+Three lapses each had a rule in a skill I had not reread: a 403 is a stop (remote-client-etiquette), a retry loop needs a failing test first (tdd), and unattended publish code needs an independent review (code-review). Publishing whole generated files should replace, not rebase: conflicting rebases on exports are likely, and a copy over the current remote branch is idempotent.

@@ -41,6 +41,8 @@ RETRY_BURST = 10
 RETRY_RATIO = 0.1
 CIRCUIT_THRESHOLD = 10
 CIRCUIT_COOLOFF = 300.0
+# statuses that mean the server is refusing us, not that a page is missing
+BLOCK_STATUSES = frozenset({401, 403})
 ROBOTS_TTL = 86400.0
 ROBOTS_FAILED_TTL = 60.0
 DEFAULT_TTL = 86400.0
@@ -356,6 +358,7 @@ class Fetcher:
             if response.status_code == 304 or 200 <= response.status_code < 300:
                 if response.status_code != 304 and is_challenge(response):
                     event(log, "challenge", level=logging.WARNING, url=redact_url(url))
+                    self._block(_origin(url), "verification challenge")
                     raise ChallengeError(
                         f"{redact_url(url)} returned a verification challenge, not content"
                     )
@@ -366,6 +369,8 @@ class Fetcher:
                     response.content,
                     False,
                 )
+            if response.status_code in BLOCK_STATUSES:
+                self._block(_origin(url), f"status {response.status_code}")
             raise FetchError(
                 f"{redact_url(url)} status {response.status_code}", response.status_code
             )
@@ -438,6 +443,12 @@ class Fetcher:
         if asked is None:
             asked = rate_limit_wait(response.headers, self._wall())
         return asked
+
+    def _block(self, host: str, why: str) -> None:
+        """A refusal or challenge is a stop: no more requests to the host until the cool-off."""
+        self._open_until[host] = self._clock() + self.circuit_cooloff
+        self._open_why[host] = f"blocked ({why}), cooling off"
+        log.error("blocked by %s: %s", host, why)
 
     def _failed(self, host: str) -> None:
         self._failures[host] = self._failures.get(host, 0) + 1

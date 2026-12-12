@@ -28,3 +28,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0022](0022-on-demand-runs-and-git-as-history.md) | On-demand runs, and git is the history | Accepted |
 | [0023](0023-resumable-batches.md) | Resumable batches | Accepted |
 | [0024](0024-static-site-on-github-pages.md) | A static site on GitHub Pages | Accepted |
+| [0025](0025-per-source-settings-and-blocks-as-a-stop.md) | Per-source settings, and a refusal is a stop for that host | Accepted |

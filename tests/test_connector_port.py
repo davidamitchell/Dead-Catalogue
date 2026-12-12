@@ -269,7 +269,7 @@ def test_a_source_set_to_skip_reports_the_failure_and_the_month_goes_on(tmp_path
     [made] = make_connectors(load_sources(path))
     batch = _read(made)
     assert batch.data == {}
-    assert batch.skipped == [("1985-07", "a: skipped after blocked")]
+    assert batch.skipped == [("1985-07", "incomplete: a skipped after blocked")]
 
 
 def test_a_source_set_to_fail_still_raises(tmp_path, monkeypatch):

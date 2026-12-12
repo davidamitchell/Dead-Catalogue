@@ -90,3 +90,52 @@ def test_a_branch_that_moved_during_the_leg_is_rebased_onto(repo, tmp_path):
 def test_missing_exports_publish_nothing(repo, tmp_path):
     work, _ = repo
     assert publish.publish(work, tmp_path / "nope", "x") is False
+
+
+def _reject_pushes(remote: Path, times: int) -> None:
+    hook = remote / "hooks" / "pre-receive"
+    counter = remote / "rejected"
+    counter.write_text("0")
+    hook.write_text(
+        f'#!/bin/sh\nn=$(cat "{counter}")\n'
+        f'if [ "$n" -lt {times} ]; then echo $((n+1)) > "{counter}"; echo busy >&2; exit 1; fi\n'
+    )
+    hook.chmod(0o755)
+
+
+def test_a_push_that_fails_once_is_retried(repo, tmp_path, monkeypatch):
+    work, remote = repo
+    monkeypatch.setattr(publish.time, "sleep", lambda s: None)
+    git(work, "checkout", "-q", "-b", "feature")
+    _reject_pushes(remote, 1)
+    assert publish.publish(work, _exports(tmp_path / "o", "a\n"), "leg 1") is True
+    assert git(remote, "show", "feature:data/events.csv") == "a"
+
+
+def test_a_push_that_keeps_failing_raises_after_the_attempt_limit(repo, tmp_path, monkeypatch):
+    work, remote = repo
+    monkeypatch.setattr(publish.time, "sleep", lambda s: None)
+    git(work, "checkout", "-q", "-b", "feature")
+    _reject_pushes(remote, 99)
+    with pytest.raises(RuntimeError, match="after 4 attempts"):
+        publish.publish(work, _exports(tmp_path / "o", "a\n"), "leg 1")
+
+
+def test_a_leg_wins_over_a_conflicting_change_on_the_branch(repo, tmp_path, monkeypatch):
+    work, remote = repo
+    git(work, "checkout", "-q", "-b", "feature")
+    git(work, "push", "-q", "origin", "feature")
+    other = _clone(tmp_path, remote, "other")
+    git(other, "checkout", "-q", "feature")
+    (other / "data").mkdir()
+    (other / "data" / "events.csv").write_text("theirs\n")
+    git(other, "add", ".")
+    git(other, "commit", "-m", "someone else")
+    git(other, "push", "-q", "origin", "feature")
+    assert publish.publish(work, _exports(tmp_path / "o", "mine\n"), "leg 1") is True
+    assert git(remote, "show", "feature:data/events.csv") == "mine"
+    assert git(remote, "log", "--format=%s", "feature").splitlines()[:2] == [
+        "leg 1",
+        "someone else",
+    ]
+    assert git(work, "status", "--porcelain") == ""

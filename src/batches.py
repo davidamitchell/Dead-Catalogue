@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from src.connector import INCOMPLETE
 from src.db import load_dataset
 from src.runlog import event
 
@@ -81,6 +82,23 @@ def run_batches(
             log, "progress", batch=key, done=len(report.loaded) + len(report.skipped), of=len(keys)
         )
     return report
+
+
+def partial_rows(run_id: str, key: str, skipped: list[tuple[str, str]]) -> list[dict[str, str]]:
+    """Ledger rows naming each source that gave nothing for a month, so a later run can refill it.
+
+    Unlike batch markers these stay after the run finishes."""
+    return [
+        {
+            "run_id": run_id,
+            "started_at": key,
+            "finished_at": key,
+            "status": "partial",
+            "note": reason.removeprefix(f"{INCOMPLETE}: "),
+        }
+        for _, reason in skipped
+        if reason.startswith(f"{INCOMPLETE}: ")
+    ]
 
 
 def _marker(run_id: str, key: str) -> dict[str, str]:

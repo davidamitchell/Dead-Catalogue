@@ -183,3 +183,18 @@ def test_each_batch_logs_progress_with_its_place_in_the_run(caplog):
     lines = [r.event_fields for r in caplog.records if r.getMessage() == "progress"]
     assert [(f["done"], f["of"]) for f in lines] == [(1, 2), (2, 2)]
     assert lines[1]["batch"] == "1967-02"
+
+
+def test_a_source_that_gave_nothing_is_named_in_a_partial_row():
+    from src.batches import partial_rows
+
+    skipped = [("x", "date unknown"), ("1985-07", "incomplete: jerrybase skipped after status 403")]
+    assert partial_rows("r1", "1985-07", skipped) == [
+        {
+            "run_id": "r1",
+            "started_at": "1985-07",
+            "finished_at": "1985-07",
+            "status": "partial",
+            "note": "jerrybase skipped after status 403",
+        }
+    ]

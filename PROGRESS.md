@@ -334,3 +334,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-12 — Publish retries; chain continues after a publish failure
 
 - A leg's push was rejected and the failed step skipped the continue step, stopping the chain at 363 of 372 months. `publish.py` now retries the push (fetch, rebase, push) and prints git's error; the continue step runs `always()`. Resumed from run 48913033828, whose artifact still held the leg.
+
+## 2026-12-12 — Skills update and review findings
+
+- Updated the skills submodule. Read `remote-client-etiquette`, `tdd`, `code-review` and `adr` against my recent work and found four lapses: no test for the push retry, `on_error: skip` kept asking a host that refused, no independent review, and no ADR.
+- A code-review sub-agent found three issues, all fixed with tests first: the fetch client did not open its circuit on 403 or a challenge; a skipped source left no trace in the ledger (now a `partial` row); and publish could leave a half-done rebase on a data conflict (now it resets to the remote branch and copies the leg's files over it). ADR-0025 records the decisions.

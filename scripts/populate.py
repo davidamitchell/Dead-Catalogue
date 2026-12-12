@@ -26,7 +26,7 @@ from typing import Any
 import httpx
 
 from src import config
-from src.batches import MARKER, resolve_run_id, run_batches
+from src.batches import MARKER, partial_rows, resolve_run_id, run_batches
 from src.db import LoadResult, connect, counts, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
@@ -100,6 +100,10 @@ def main(argv: list[str]) -> int:
                     month,
                     stored_state(conn, date.today(), weeks, weeks_by_source),
                 )
+                data = {
+                    **data,
+                    "runs": [*data.get("runs", []), *partial_rows(run_id, key, skipped)],
+                }
                 datasets.append(data)
                 event(log, "month", year=year, month=month, skipped=skipped)
                 return data

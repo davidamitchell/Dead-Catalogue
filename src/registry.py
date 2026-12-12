@@ -14,7 +14,7 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
-from src.connector import Batch, Connector, Period, ReadContext
+from src.connector import INCOMPLETE, Batch, Connector, Period, ReadContext
 from src.fetch import FetchError
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "sources.yaml"
@@ -127,7 +127,7 @@ class Guarded:
         except FetchError as exc:
             if self._spec.on_error != "skip":
                 raise
-            reason = f"{self.source_id}: skipped after {exc}"
+            reason = f"{INCOMPLETE}: {self.source_id} skipped after {exc}"
             return Batch(data={}, skipped=[(period.prefix, reason)])
 
 

@@ -23,6 +23,7 @@ import httpx
 import pytest
 
 from src.fetch import (
+    CIRCUIT_COOLOFF,
     ChallengeError,
     Fetcher,
     FetchError,
@@ -268,9 +269,9 @@ def test_challenge_page_is_an_error_and_not_cached(tmp_path: Path) -> None:
     f, _, seen = make(tmp_path, handler)
     with pytest.raises(ChallengeError):
         f.get("https://a.test/p")
-    with pytest.raises(ChallengeError):
-        f.get("https://a.test/p")
-    assert seen.count("/p") == 2
+    with pytest.raises(FetchError, match="blocked"):
+        f.get("https://a.test/q")
+    assert seen.count("/p") == 1 and "/q" not in seen
 
 
 def test_cf_mitigated_header_is_a_challenge(tmp_path: Path) -> None:
@@ -589,3 +590,31 @@ def test_a_credential_in_the_url_is_not_in_the_error(tmp_path: Path) -> None:
     with pytest.raises(FetchError) as err:
         f.get(SECRET_URL, check_robots=False)
     assert "SECRETKEY" not in str(err.value)
+
+
+def test_a_403_stops_requests_to_that_host_until_the_cool_off(tmp_path: Path) -> None:
+    def handler(r: httpx.Request) -> httpx.Response:
+        return ROBOTS_OK if r.url.path == "/robots.txt" else httpx.Response(403)
+
+    f, clock, seen = make(tmp_path, handler)
+    with pytest.raises(FetchError, match="status 403"):
+        f.get("https://a.test/p")
+    with pytest.raises(FetchError, match="blocked"):
+        f.get("https://a.test/q")
+    assert "/q" not in seen
+    clock.sleep(CIRCUIT_COOLOFF + 1)
+    with pytest.raises(FetchError, match="status 403"):
+        f.get("https://a.test/q")
+    assert seen.count("/q") == 1
+
+
+def test_a_403_on_one_host_does_not_stop_another(tmp_path: Path) -> None:
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        return httpx.Response(403 if r.url.host == "a.test" else 200, text="ok")
+
+    f, _, _ = make(tmp_path, handler)
+    with pytest.raises(FetchError):
+        f.get("https://a.test/p")
+    assert f.get("https://b.test/p").text == "ok"

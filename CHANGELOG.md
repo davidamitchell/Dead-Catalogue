@@ -9,6 +9,8 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- A 401, a 403 or a verification challenge now stops requests to that host until the cool-off ends (ADR-0025). A source skipped by `on_error: skip` adds a `partial` row to `runs.csv` naming the source and month.
+- `scripts/publish.py` copies the leg's files over the current remote branch and retries the push, instead of rebasing.
 - `config/sources.yaml` gains per-source settings: `enabled`, `years`, `on_error` (`fail` or `skip`) and `recheck_weeks`. jerrybase is set to `on_error: skip`, so a block on it no longer stops a populate chain.
 - The populate workflow's publish step runs only for a manual (`workflow_dispatch`) run, not for pull-request test runs.
 

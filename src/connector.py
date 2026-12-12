@@ -18,6 +18,9 @@ if TYPE_CHECKING:
 
 Kind = Literal["shows", "recordings"]
 
+# a skip reason starting with this means a source gave nothing for the month
+INCOMPLETE = "incomplete"
+
 
 @dataclass(frozen=True)
 class Period:
