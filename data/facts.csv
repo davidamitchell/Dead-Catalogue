@@ -36921,214 +36921,777 @@ show_date,show_number,field,value,source_id,source_ref
 1989-07-19,1,venue,Alpine Valley Music Theatre,deadlyarchive,shows.csv 1989-07-19
 1989-07-19,1,venue,Alpine Valley Music Theatre,gdshowsdb,b66d99ac-2e94-4c6c-b154-c505501d786f
 1989-07-19,1,venue,Alpine Valley Music Theatre,jerrybase,https://jerrybase.com/events/19890719-01
+1989-08-04,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=1967&embed=1
 1989-08-04,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1989-08-04
 1989-08-04,1,location,"Sacramento, CA",gdshowsdb,bfeca05e-daaa-47c3-8b0f-6050ead9ae5b
+1989-08-04,1,location,"Sacramento, CA",jerrybase,https://jerrybase.com/events/19890804-01
+1989-08-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19890804-01
+1989-08-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19890804-01
+1989-08-04,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19890804-01
+1989-08-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19890804-01
+1989-08-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19890804-01
+1989-08-04,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19890804-01
 1989-08-04,1,venue,Cal Expo,deadlyarchive,shows.csv 1989-08-04
+1989-08-04,1,venue,Cal Expo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1967&embed=1
 1989-08-04,1,venue,Cal Expo Amphitheatre,gdshowsdb,bfeca05e-daaa-47c3-8b0f-6050ead9ae5b
+1989-08-04,1,venue,Cal Expo Amphitheatre,jerrybase,https://jerrybase.com/events/19890804-01
+1989-08-05,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=1968&embed=1
 1989-08-05,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1989-08-05
 1989-08-05,1,location,"Sacramento, CA",gdshowsdb,c339dba7-8cf0-4972-993b-c9f4d4abc6d6
+1989-08-05,1,location,"Sacramento, CA",jerrybase,https://jerrybase.com/events/19890805-01
+1989-08-05,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19890805-01
+1989-08-05,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19890805-01
+1989-08-05,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19890805-01
+1989-08-05,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19890805-01
+1989-08-05,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19890805-01
+1989-08-05,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19890805-01
 1989-08-05,1,venue,Cal Expo,deadlyarchive,shows.csv 1989-08-05
+1989-08-05,1,venue,Cal Expo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1968&embed=1
 1989-08-05,1,venue,Cal Expo Amphitheatre,gdshowsdb,c339dba7-8cf0-4972-993b-c9f4d4abc6d6
+1989-08-05,1,venue,Cal Expo Amphitheatre,jerrybase,https://jerrybase.com/events/19890805-01
+1989-08-06,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=1969&embed=1
 1989-08-06,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1989-08-06
 1989-08-06,1,location,"Sacramento, CA",gdshowsdb,4eac19a3-c1e0-4ea3-a47c-f6a4c16d167a
+1989-08-06,1,location,"Sacramento, CA",jerrybase,https://jerrybase.com/events/19890806-01
+1989-08-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19890806-01
+1989-08-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19890806-01
+1989-08-06,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19890806-01
+1989-08-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19890806-01
+1989-08-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19890806-01
+1989-08-06,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19890806-01
 1989-08-06,1,venue,Cal Expo,deadlyarchive,shows.csv 1989-08-06
+1989-08-06,1,venue,Cal Expo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1969&embed=1
 1989-08-06,1,venue,Cal Expo Amphitheatre,gdshowsdb,4eac19a3-c1e0-4ea3-a47c-f6a4c16d167a
+1989-08-06,1,venue,Cal Expo Amphitheatre,jerrybase,https://jerrybase.com/events/19890806-01
+1989-08-17,1,location,"Berkeley, CA",deadlists,https://www.deadlists.com/index.php?show=1970&embed=1
 1989-08-17,1,location,"Berkeley, CA",deadlyarchive,shows.csv 1989-08-17
 1989-08-17,1,location,"Berkeley, CA",gdshowsdb,dbd17066-d7c2-4628-bfbe-97970a06f3dd
+1989-08-17,1,location,"Berkeley, CA",jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,tag,benefit,jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,tag,total-lunar-eclipse,jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-17,1,venue,Greek Theatre - University of California,deadlists,https://www.deadlists.com/index.php?show=1970&embed=1
 1989-08-17,1,venue,The Greek Theatre - University of California,deadlyarchive,shows.csv 1989-08-17
 1989-08-17,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb,dbd17066-d7c2-4628-bfbe-97970a06f3dd
+1989-08-17,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase,https://jerrybase.com/events/19890817-01
+1989-08-18,1,location,"Berkeley, CA",deadlists,https://www.deadlists.com/index.php?show=1971&embed=1
 1989-08-18,1,location,"Berkeley, CA",deadlyarchive,shows.csv 1989-08-18
 1989-08-18,1,location,"Berkeley, CA",gdshowsdb,bb7899c1-5395-4080-91be-386df6631809
+1989-08-18,1,location,"Berkeley, CA",jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-18,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-18,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-18,1,tag,benefit,jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-18,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-18,1,venue,Greek Theatre - University of California,deadlists,https://www.deadlists.com/index.php?show=1971&embed=1
 1989-08-18,1,venue,The Greek Theatre - University of California,deadlyarchive,shows.csv 1989-08-18
 1989-08-18,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb,bb7899c1-5395-4080-91be-386df6631809
+1989-08-18,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase,https://jerrybase.com/events/19890818-01
+1989-08-19,1,location,"Berkeley, CA",deadlists,https://www.deadlists.com/index.php?show=1972&embed=1
 1989-08-19,1,location,"Berkeley, CA",deadlyarchive,shows.csv 1989-08-19
 1989-08-19,1,location,"Berkeley, CA",gdshowsdb,11eb187b-b6db-437d-a81a-f80293e7be31
+1989-08-19,1,location,"Berkeley, CA",jerrybase,https://jerrybase.com/events/19890819-01
+1989-08-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19890819-01
+1989-08-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19890819-01
+1989-08-19,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19890819-01
+1989-08-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19890819-01
+1989-08-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19890819-01
+1989-08-19,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19890819-01
+1989-08-19,1,tag,benefit,jerrybase,https://jerrybase.com/events/19890819-01
+1989-08-19,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19890819-01
+1989-08-19,1,venue,Greek Theatre - University of California,deadlists,https://www.deadlists.com/index.php?show=1972&embed=1
 1989-08-19,1,venue,The Greek Theatre - University Of California,deadlyarchive,shows.csv 1989-08-19
 1989-08-19,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb,11eb187b-b6db-437d-a81a-f80293e7be31
+1989-08-19,1,venue,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase,https://jerrybase.com/events/19890819-01
+1989-09-29,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=1973&embed=1
 1989-09-29,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1989-09-29
 1989-09-29,1,location,"Mountain View, CA",gdshowsdb,0ea38393-ddcb-4ce3-8a08-715f2196753e
+1989-09-29,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19890929-01
+1989-09-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19890929-01
+1989-09-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19890929-01
+1989-09-29,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19890929-01
+1989-09-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19890929-01
+1989-09-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19890929-01
+1989-09-29,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19890929-01
+1989-09-29,1,tag,official-release,jerrybase,https://jerrybase.com/events/19890929-01
+1989-09-29,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1973&embed=1
 1989-09-29,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1989-09-29
 1989-09-29,1,venue,Shoreline Amphitheatre,gdshowsdb,0ea38393-ddcb-4ce3-8a08-715f2196753e
+1989-09-29,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19890929-01
+1989-09-30,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=1974&embed=1
 1989-09-30,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1989-09-30
 1989-09-30,1,location,"Mountain View, CA",gdshowsdb,170a3108-8fb6-426b-a14a-2f5547b4fcc9
+1989-09-30,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19890930-01
+1989-09-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19890930-01
+1989-09-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19890930-01
+1989-09-30,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19890930-01
+1989-09-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19890930-01
+1989-09-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19890930-01
+1989-09-30,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19890930-01
+1989-09-30,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1974&embed=1
 1989-09-30,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1989-09-30
 1989-09-30,1,venue,Shoreline Amphitheatre,gdshowsdb,170a3108-8fb6-426b-a14a-2f5547b4fcc9
+1989-09-30,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19890930-01
+1989-10-01,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=1975&embed=1
 1989-10-01,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1989-10-01
 1989-10-01,1,location,"Mountain View, CA",gdshowsdb,a582bcc3-ba42-427e-ab8c-34011e392fc0
+1989-10-01,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19891001-01
+1989-10-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891001-01
+1989-10-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891001-01
+1989-10-01,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891001-01
+1989-10-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891001-01
+1989-10-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891001-01
+1989-10-01,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891001-01
+1989-10-01,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=1975&embed=1
 1989-10-01,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1989-10-01
 1989-10-01,1,venue,Shoreline Amphitheatre,gdshowsdb,a582bcc3-ba42-427e-ab8c-34011e392fc0
+1989-10-01,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19891001-01
+1989-10-08,1,location,"Hampton, VA",deadlists,https://www.deadlists.com/index.php?show=1976&embed=1
 1989-10-08,1,location,"Hampton, VA",deadlyarchive,shows.csv 1989-10-08
 1989-10-08,1,location,"Hampton, VA",gdshowsdb,cbd40bf2-ffea-4953-b993-aa6acdf716e8
+1989-10-08,1,location,"Hampton, VA",jerrybase,https://jerrybase.com/events/19891008-01
+1989-10-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891008-01
+1989-10-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891008-01
+1989-10-08,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891008-01
+1989-10-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891008-01
+1989-10-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891008-01
+1989-10-08,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891008-01
+1989-10-08,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891008-01
+1989-10-08,1,venue,Hampton Coliseum,deadlists,https://www.deadlists.com/index.php?show=1976&embed=1
 1989-10-08,1,venue,Hampton Coliseum,deadlyarchive,shows.csv 1989-10-08
 1989-10-08,1,venue,Hampton Coliseum,gdshowsdb,cbd40bf2-ffea-4953-b993-aa6acdf716e8
+1989-10-08,1,venue,Hampton Coliseum,jerrybase,https://jerrybase.com/events/19891008-01
+1989-10-09,1,location,"Hampton, VA",deadlists,https://www.deadlists.com/index.php?show=1977&embed=1
 1989-10-09,1,location,"Hampton, VA",deadlyarchive,shows.csv 1989-10-09
 1989-10-09,1,location,"Hampton, VA",gdshowsdb,982ded53-eab7-4208-9050-dd224358868f
+1989-10-09,1,location,"Hampton, VA",jerrybase,https://jerrybase.com/events/19891009-01
+1989-10-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891009-01
+1989-10-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891009-01
+1989-10-09,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891009-01
+1989-10-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891009-01
+1989-10-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891009-01
+1989-10-09,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891009-01
+1989-10-09,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891009-01
+1989-10-09,1,venue,Hampton Coliseum,deadlists,https://www.deadlists.com/index.php?show=1977&embed=1
 1989-10-09,1,venue,Hampton Coliseum,deadlyarchive,shows.csv 1989-10-09
 1989-10-09,1,venue,Hampton Coliseum,gdshowsdb,982ded53-eab7-4208-9050-dd224358868f
+1989-10-09,1,venue,Hampton Coliseum,jerrybase,https://jerrybase.com/events/19891009-01
+1989-10-11,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=1978&embed=1
 1989-10-11,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1989-10-11
 1989-10-11,1,location,"East Rutherford, NJ",gdshowsdb,acdc9ad9-0221-4b5b-812c-164ec3821c65
+1989-10-11,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19891011-01
+1989-10-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891011-01
+1989-10-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891011-01
+1989-10-11,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891011-01
+1989-10-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891011-01
+1989-10-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891011-01
+1989-10-11,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891011-01
+1989-10-11,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891011-01
+1989-10-11,1,venue,Brendan Byrne Arena,deadlists,https://www.deadlists.com/index.php?show=1978&embed=1
 1989-10-11,1,venue,Meadowlands Arena,deadlyarchive,shows.csv 1989-10-11
 1989-10-11,1,venue,Meadowlands Arena,gdshowsdb,acdc9ad9-0221-4b5b-812c-164ec3821c65
+1989-10-11,1,venue,Meadowlands Arena,jerrybase,https://jerrybase.com/events/19891011-01
+1989-10-12,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=1979&embed=1
 1989-10-12,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1989-10-12
 1989-10-12,1,location,"East Rutherford, NJ",gdshowsdb,2fd2db01-7326-4847-80a1-76b80b76a449
+1989-10-12,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19891012-01
+1989-10-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891012-01
+1989-10-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891012-01
+1989-10-12,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891012-01
+1989-10-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891012-01
+1989-10-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891012-01
+1989-10-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891012-01
+1989-10-12,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891012-01
+1989-10-12,1,venue,Brendan Byrne Arena,deadlists,https://www.deadlists.com/index.php?show=1979&embed=1
 1989-10-12,1,venue,Meadowlands Arena,deadlyarchive,shows.csv 1989-10-12
 1989-10-12,1,venue,Meadowlands Arena,gdshowsdb,2fd2db01-7326-4847-80a1-76b80b76a449
+1989-10-12,1,venue,Meadowlands Arena,jerrybase,https://jerrybase.com/events/19891012-01
+1989-10-14,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=1981&embed=1
 1989-10-14,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1989-10-14
 1989-10-14,1,location,"East Rutherford, NJ",gdshowsdb,a96986f0-075e-4b71-affe-152db9345197
+1989-10-14,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19891014-01
+1989-10-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891014-01
+1989-10-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891014-01
+1989-10-14,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891014-01
+1989-10-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891014-01
+1989-10-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891014-01
+1989-10-14,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891014-01
+1989-10-14,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891014-01
+1989-10-14,1,venue,Brendan Byrne Arena,deadlists,https://www.deadlists.com/index.php?show=1981&embed=1
 1989-10-14,1,venue,Meadowlands Arena,deadlyarchive,shows.csv 1989-10-14
 1989-10-14,1,venue,Meadowlands Arena,gdshowsdb,a96986f0-075e-4b71-affe-152db9345197
+1989-10-14,1,venue,Meadowlands Arena,jerrybase,https://jerrybase.com/events/19891014-01
+1989-10-15,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=1982&embed=1
 1989-10-15,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1989-10-15
 1989-10-15,1,location,"East Rutherford, NJ",gdshowsdb,fd50d713-78cd-430c-b5f2-2ac4ba099029
+1989-10-15,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19891015-01
+1989-10-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891015-01
+1989-10-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891015-01
+1989-10-15,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891015-01
+1989-10-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891015-01
+1989-10-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891015-01
+1989-10-15,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891015-01
+1989-10-15,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891015-01
+1989-10-15,1,venue,Brendan Byrne Arena,deadlists,https://www.deadlists.com/index.php?show=1982&embed=1
 1989-10-15,1,venue,Meadowlands Arena,deadlyarchive,shows.csv 1989-10-15
 1989-10-15,1,venue,Meadowlands Arena,gdshowsdb,fd50d713-78cd-430c-b5f2-2ac4ba099029
+1989-10-15,1,venue,Meadowlands Arena,jerrybase,https://jerrybase.com/events/19891015-01
+1989-10-16,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=1983&embed=1
 1989-10-16,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1989-10-16
 1989-10-16,1,location,"East Rutherford, NJ",gdshowsdb,d8441f5e-483a-4c9c-a32f-bb32db639ffb
+1989-10-16,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19891016-01
+1989-10-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891016-01
+1989-10-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891016-01
+1989-10-16,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891016-01
+1989-10-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891016-01
+1989-10-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891016-01
+1989-10-16,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891016-01
+1989-10-16,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891016-01
+1989-10-16,1,venue,Brendan Byrne Arena,deadlists,https://www.deadlists.com/index.php?show=1983&embed=1
 1989-10-16,1,venue,Meadowlands Arena,deadlyarchive,shows.csv 1989-10-16
 1989-10-16,1,venue,Meadowlands Arena,gdshowsdb,d8441f5e-483a-4c9c-a32f-bb32db639ffb
+1989-10-16,1,venue,Meadowlands Arena,jerrybase,https://jerrybase.com/events/19891016-01
+1989-10-18,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=1984&embed=1
 1989-10-18,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1989-10-18
 1989-10-18,1,location,"Philadelphia, PA",gdshowsdb,a643eab0-4eb1-47b6-af41-42aca073723e
+1989-10-18,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19891018-01
+1989-10-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891018-01
+1989-10-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891018-01
+1989-10-18,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891018-01
+1989-10-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891018-01
+1989-10-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891018-01
+1989-10-18,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891018-01
 1989-10-18,1,venue,Spectrum,gdshowsdb,a643eab0-4eb1-47b6-af41-42aca073723e
+1989-10-18,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19891018-01
+1989-10-18,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=1984&embed=1
 1989-10-18,1,venue,The Spectrum,deadlyarchive,shows.csv 1989-10-18
+1989-10-19,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=1985&embed=1
 1989-10-19,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1989-10-19
 1989-10-19,1,location,"Philadelphia, PA",gdshowsdb,1a980e1e-e099-4104-93c6-fd60b19cb84d
+1989-10-19,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19891019-01
+1989-10-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891019-01
+1989-10-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891019-01
+1989-10-19,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891019-01
+1989-10-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891019-01
+1989-10-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891019-01
+1989-10-19,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891019-01
+1989-10-19,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891019-01
 1989-10-19,1,venue,Spectrum,gdshowsdb,1a980e1e-e099-4104-93c6-fd60b19cb84d
+1989-10-19,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19891019-01
+1989-10-19,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=1985&embed=1
 1989-10-19,1,venue,The Spectrum,deadlyarchive,shows.csv 1989-10-19
+1989-10-20,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=1986&embed=1
 1989-10-20,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1989-10-20
 1989-10-20,1,location,"Philadelphia, PA",gdshowsdb,b6bde3d3-c313-4149-9104-7751f8b66b6c
+1989-10-20,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19891020-01
+1989-10-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891020-01
+1989-10-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891020-01
+1989-10-20,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891020-01
+1989-10-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891020-01
+1989-10-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891020-01
+1989-10-20,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891020-01
+1989-10-20,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891020-01
 1989-10-20,1,venue,Spectrum,gdshowsdb,b6bde3d3-c313-4149-9104-7751f8b66b6c
+1989-10-20,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19891020-01
+1989-10-20,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=1986&embed=1
 1989-10-20,1,venue,The Spectrum,deadlyarchive,shows.csv 1989-10-20
+1989-10-22,1,location,"Charlotte, NC",deadlists,https://www.deadlists.com/index.php?show=1987&embed=1
 1989-10-22,1,location,"Charlotte, NC",deadlyarchive,shows.csv 1989-10-22
 1989-10-22,1,location,"Charlotte, NC",gdshowsdb,10e826df-924f-420b-abac-94925e6480b8
+1989-10-22,1,location,"Charlotte, NC",jerrybase,https://jerrybase.com/events/19891022-01
+1989-10-22,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891022-01
+1989-10-22,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891022-01
+1989-10-22,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891022-01
+1989-10-22,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891022-01
+1989-10-22,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891022-01
+1989-10-22,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891022-01
+1989-10-22,1,venue,Charlotte Coliseum,deadlists,https://www.deadlists.com/index.php?show=1987&embed=1
 1989-10-22,1,venue,Charlotte Coliseum,deadlyarchive,shows.csv 1989-10-22
 1989-10-22,1,venue,Charlotte Coliseum,gdshowsdb,10e826df-924f-420b-abac-94925e6480b8
+1989-10-22,1,venue,Charlotte Coliseum,jerrybase,https://jerrybase.com/events/19891022-01
+1989-10-23,1,location,"Charlotte, NC",deadlists,https://www.deadlists.com/index.php?show=1988&embed=1
 1989-10-23,1,location,"Charlotte, NC",deadlyarchive,shows.csv 1989-10-23
 1989-10-23,1,location,"Charlotte, NC",gdshowsdb,698d914c-9aa0-486d-a492-9ec740a7c063
+1989-10-23,1,location,"Charlotte, NC",jerrybase,https://jerrybase.com/events/19891023-01
+1989-10-23,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891023-01
+1989-10-23,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891023-01
+1989-10-23,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891023-01
+1989-10-23,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891023-01
+1989-10-23,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891023-01
+1989-10-23,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891023-01
+1989-10-23,1,venue,Charlotte Coliseum,deadlists,https://www.deadlists.com/index.php?show=1988&embed=1
 1989-10-23,1,venue,Charlotte Coliseum,deadlyarchive,shows.csv 1989-10-23
 1989-10-23,1,venue,Charlotte Coliseum,gdshowsdb,698d914c-9aa0-486d-a492-9ec740a7c063
+1989-10-23,1,venue,Charlotte Coliseum,jerrybase,https://jerrybase.com/events/19891023-01
+1989-10-25,1,location,"Miami, FL",deadlists,https://www.deadlists.com/index.php?show=1989&embed=1
 1989-10-25,1,location,"Miami, FL",deadlyarchive,shows.csv 1989-10-25
 1989-10-25,1,location,"Miami, FL",gdshowsdb,b9a6115c-c0e0-480a-b4fd-a1e8223e0da3
+1989-10-25,1,location,"Miami, FL",jerrybase,https://jerrybase.com/events/19891025-01
+1989-10-25,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891025-01
+1989-10-25,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891025-01
+1989-10-25,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891025-01
+1989-10-25,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891025-01
+1989-10-25,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891025-01
+1989-10-25,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891025-01
+1989-10-25,1,venue,Miami Arena,deadlists,https://www.deadlists.com/index.php?show=1989&embed=1
 1989-10-25,1,venue,Miami Arena,deadlyarchive,shows.csv 1989-10-25
 1989-10-25,1,venue,Miami Arena,gdshowsdb,b9a6115c-c0e0-480a-b4fd-a1e8223e0da3
+1989-10-25,1,venue,Miami Arena,jerrybase,https://jerrybase.com/events/19891025-01
+1989-10-26,1,location,"Miami, FL",deadlists,https://www.deadlists.com/index.php?show=1990&embed=1
 1989-10-26,1,location,"Miami, FL",deadlyarchive,shows.csv 1989-10-26
 1989-10-26,1,location,"Miami, FL",gdshowsdb,6c3e024e-5028-44de-b158-eb158e81ee36
+1989-10-26,1,location,"Miami, FL",jerrybase,https://jerrybase.com/events/19891026-01
+1989-10-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891026-01
+1989-10-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891026-01
+1989-10-26,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891026-01
+1989-10-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891026-01
+1989-10-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891026-01
+1989-10-26,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891026-01
+1989-10-26,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891026-01
+1989-10-26,1,venue,Miami Arena,deadlists,https://www.deadlists.com/index.php?show=1990&embed=1
 1989-10-26,1,venue,Miami Arena,deadlyarchive,shows.csv 1989-10-26
 1989-10-26,1,venue,Miami Arena,gdshowsdb,6c3e024e-5028-44de-b158-eb158e81ee36
+1989-10-26,1,venue,Miami Arena,jerrybase,https://jerrybase.com/events/19891026-01
+1989-12-06,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1991&embed=1
 1989-12-06,1,location,"Oakland, CA",deadlyarchive,shows.csv 1989-12-06
 1989-12-06,1,location,"Oakland, CA",gdshowsdb,8370200f-ccac-49b3-a546-5e6dc855e0f0
+1989-12-06,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19891206-01
+1989-12-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891206-01
+1989-12-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891206-01
+1989-12-06,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891206-01
+1989-12-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891206-01
+1989-12-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891206-01
+1989-12-06,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891206-01
+1989-12-06,1,tag,benefit,jerrybase,https://jerrybase.com/events/19891206-01
 1989-12-06,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1989-12-06
+1989-12-06,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=1991&embed=1
 1989-12-06,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,8370200f-ccac-49b3-a546-5e6dc855e0f0
+1989-12-06,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19891206-01
+1989-12-08,1,location,"Inglewood, CA",deadlists,https://www.deadlists.com/index.php?show=149&embed=1
 1989-12-08,1,location,"Inglewood, CA",deadlyarchive,shows.csv 1989-12-08
 1989-12-08,1,location,"Inglewood, CA",gdshowsdb,d143b103-d27d-4459-a89b-44cdf64d3f28
+1989-12-08,1,location,"Inglewood, CA",jerrybase,https://jerrybase.com/events/19891208-01
+1989-12-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891208-01
+1989-12-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891208-01
+1989-12-08,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891208-01
+1989-12-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891208-01
+1989-12-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891208-01
+1989-12-08,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891208-01
+1989-12-08,1,venue,Great Western Forum,deadlists,https://www.deadlists.com/index.php?show=149&embed=1
 1989-12-08,1,venue,Great Western Forum,gdshowsdb,d143b103-d27d-4459-a89b-44cdf64d3f28
+1989-12-08,1,venue,Great Western Forum,jerrybase,https://jerrybase.com/events/19891208-01
 1989-12-08,1,venue,Great Western LA Forum,deadlyarchive,shows.csv 1989-12-08
+1989-12-09,1,location,"Inglewood, CA",deadlists,https://www.deadlists.com/index.php?show=150&embed=1
 1989-12-09,1,location,"Inglewood, CA",deadlyarchive,shows.csv 1989-12-09
 1989-12-09,1,location,"Inglewood, CA",gdshowsdb,af10439b-8b51-46e2-b8aa-c10bc11020e8
+1989-12-09,1,location,"Inglewood, CA",jerrybase,https://jerrybase.com/events/19891209-01
+1989-12-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891209-01
+1989-12-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891209-01
+1989-12-09,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891209-01
+1989-12-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891209-01
+1989-12-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891209-01
+1989-12-09,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891209-01
+1989-12-09,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891209-01
+1989-12-09,1,venue,Great Western Forum,deadlists,https://www.deadlists.com/index.php?show=150&embed=1
 1989-12-09,1,venue,Great Western Forum,gdshowsdb,af10439b-8b51-46e2-b8aa-c10bc11020e8
+1989-12-09,1,venue,Great Western Forum,jerrybase,https://jerrybase.com/events/19891209-01
 1989-12-09,1,venue,Great Western LA Forum,deadlyarchive,shows.csv 1989-12-09
+1989-12-10,1,location,"Inglewood, CA",deadlists,https://www.deadlists.com/index.php?show=151&embed=1
 1989-12-10,1,location,"Inglewood, CA",deadlyarchive,shows.csv 1989-12-10
 1989-12-10,1,location,"Inglewood, CA",gdshowsdb,9cfcb1a5-f52e-4bd8-861e-04b3641eab78
+1989-12-10,1,location,"Inglewood, CA",jerrybase,https://jerrybase.com/events/19891210-01
+1989-12-10,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891210-01
+1989-12-10,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891210-01
+1989-12-10,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891210-01
+1989-12-10,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891210-01
+1989-12-10,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891210-01
+1989-12-10,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891210-01
+1989-12-10,1,venue,Great Western Forum,deadlists,https://www.deadlists.com/index.php?show=151&embed=1
 1989-12-10,1,venue,Great Western Forum,gdshowsdb,9cfcb1a5-f52e-4bd8-861e-04b3641eab78
+1989-12-10,1,venue,Great Western Forum,jerrybase,https://jerrybase.com/events/19891210-01
 1989-12-10,1,venue,Great Western LA Forum,deadlyarchive,shows.csv 1989-12-10
+1989-12-27,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=152&embed=1
 1989-12-27,1,location,"Oakland, CA",deadlyarchive,shows.csv 1989-12-27
 1989-12-27,1,location,"Oakland, CA",gdshowsdb,fe658d88-eba1-485f-88dc-64d471c66bc8
+1989-12-27,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19891227-01
+1989-12-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891227-01
+1989-12-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891227-01
+1989-12-27,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891227-01
+1989-12-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891227-01
+1989-12-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891227-01
+1989-12-27,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891227-01
+1989-12-27,1,tag,official-release,jerrybase,https://jerrybase.com/events/19891227-01
 1989-12-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1989-12-27
+1989-12-27,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=152&embed=1
 1989-12-27,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,fe658d88-eba1-485f-88dc-64d471c66bc8
+1989-12-27,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19891227-01
+1989-12-28,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=153&embed=1
 1989-12-28,1,location,"Oakland, CA",deadlyarchive,shows.csv 1989-12-28
 1989-12-28,1,location,"Oakland, CA",gdshowsdb,fadb0916-d0b9-4d24-ac85-807896e3cab5
+1989-12-28,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19891228-01
+1989-12-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891228-01
+1989-12-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891228-01
+1989-12-28,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891228-01
+1989-12-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891228-01
+1989-12-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891228-01
+1989-12-28,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891228-01
 1989-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1989-12-28
+1989-12-28,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=153&embed=1
 1989-12-28,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,fadb0916-d0b9-4d24-ac85-807896e3cab5
+1989-12-28,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19891228-01
+1989-12-30,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=154&embed=1
 1989-12-30,1,location,"Oakland, CA",deadlyarchive,shows.csv 1989-12-30
 1989-12-30,1,location,"Oakland, CA",gdshowsdb,69a5ea36-cf04-4c24-b114-4e2b7a99da36
+1989-12-30,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19891230-01
+1989-12-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891230-01
+1989-12-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891230-01
+1989-12-30,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891230-01
+1989-12-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891230-01
+1989-12-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891230-01
+1989-12-30,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891230-01
 1989-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1989-12-30
+1989-12-30,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=154&embed=1
 1989-12-30,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,69a5ea36-cf04-4c24-b114-4e2b7a99da36
+1989-12-30,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19891230-01
+1989-12-31,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=155&embed=1
 1989-12-31,1,location,"Oakland, CA",deadlyarchive,shows.csv 1989-12-31
 1989-12-31,1,location,"Oakland, CA",gdshowsdb,473a95bc-c417-4a8b-bbf8-41203a381b5e
+1989-12-31,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19891231-01
+1989-12-31,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19891231-01
+1989-12-31,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19891231-01
+1989-12-31,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19891231-01
+1989-12-31,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19891231-01
+1989-12-31,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19891231-01
+1989-12-31,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19891231-01
 1989-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1989-12-31
+1989-12-31,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=155&embed=1
 1989-12-31,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,473a95bc-c417-4a8b-bbf8-41203a381b5e
+1989-12-31,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19891231-01
+1990-02-25,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=156&embed=1
 1990-02-25,1,location,"Oakland, CA",deadlyarchive,shows.csv 1990-02-25
 1990-02-25,1,location,"Oakland, CA",gdshowsdb,8279c4a6-f4aa-49dc-b6d0-6fbd7d907232
+1990-02-25,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19900225-01
+1990-02-25,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900225-01
+1990-02-25,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900225-01
+1990-02-25,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900225-01
+1990-02-25,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900225-01
+1990-02-25,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900225-01
+1990-02-25,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900225-01
 1990-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1990-02-25
+1990-02-25,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=156&embed=1
 1990-02-25,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,8279c4a6-f4aa-49dc-b6d0-6fbd7d907232
+1990-02-25,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19900225-01
+1990-02-26,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=157&embed=1
 1990-02-26,1,location,"Oakland, CA",deadlyarchive,shows.csv 1990-02-26
 1990-02-26,1,location,"Oakland, CA",gdshowsdb,95c58115-c935-45cc-bfbd-eeb56f229c52
+1990-02-26,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19900226-01
+1990-02-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900226-01
+1990-02-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900226-01
+1990-02-26,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900226-01
+1990-02-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900226-01
+1990-02-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900226-01
+1990-02-26,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900226-01
 1990-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1990-02-26
+1990-02-26,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=157&embed=1
 1990-02-26,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,95c58115-c935-45cc-bfbd-eeb56f229c52
+1990-02-26,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19900226-01
+1990-02-27,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=1992&embed=1
 1990-02-27,1,location,"Oakland, CA",deadlyarchive,shows.csv 1990-02-27
 1990-02-27,1,location,"Oakland, CA",gdshowsdb,589dd22a-b142-4ed5-b847-5155113c56a2
+1990-02-27,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19900227-01
+1990-02-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900227-01
+1990-02-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900227-01
+1990-02-27,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900227-01
+1990-02-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900227-01
+1990-02-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900227-01
+1990-02-27,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900227-01
+1990-02-27,1,tag,mardi-gras,jerrybase,https://jerrybase.com/events/19900227-01
 1990-02-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1990-02-27
+1990-02-27,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=1992&embed=1
 1990-02-27,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,589dd22a-b142-4ed5-b847-5155113c56a2
+1990-02-27,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19900227-01
+1990-03-14,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=1993&embed=1
 1990-03-14,1,location,"Landover, MD",deadlyarchive,shows.csv 1990-03-14
 1990-03-14,1,location,"Landover, MD",gdshowsdb,b057f076-0a6e-4639-a608-a6c4a3ca4c47
+1990-03-14,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19900314-01
+1990-03-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900314-01
+1990-03-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900314-01
+1990-03-14,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900314-01
+1990-03-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900314-01
+1990-03-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900314-01
+1990-03-14,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900314-01
+1990-03-14,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900314-01
+1990-03-14,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=1993&embed=1
 1990-03-14,1,venue,Capital Centre,deadlyarchive,shows.csv 1990-03-14
 1990-03-14,1,venue,Capital Centre,gdshowsdb,b057f076-0a6e-4639-a608-a6c4a3ca4c47
+1990-03-14,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19900314-01
+1990-03-15,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=1994&embed=1
 1990-03-15,1,location,"Landover, MD",deadlyarchive,shows.csv 1990-03-15
 1990-03-15,1,location,"Landover, MD",gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c
+1990-03-15,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19900315-01
+1990-03-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900315-01
+1990-03-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900315-01
+1990-03-15,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900315-01
+1990-03-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900315-01
+1990-03-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900315-01
+1990-03-15,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900315-01
+1990-03-15,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900315-01
+1990-03-15,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=1994&embed=1
 1990-03-15,1,venue,Capital Centre,deadlyarchive,shows.csv 1990-03-15
 1990-03-15,1,venue,Capital Centre,gdshowsdb,b91d0a86-f1ee-472b-a400-522765c3ff9c
+1990-03-15,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19900315-01
+1990-03-16,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=1995&embed=1
 1990-03-16,1,location,"Landover, MD",deadlyarchive,shows.csv 1990-03-16
 1990-03-16,1,location,"Landover, MD",gdshowsdb,dbb109b4-1fd3-4ddc-b22c-c09e60541cc6
+1990-03-16,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19900316-01
+1990-03-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900316-01
+1990-03-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900316-01
+1990-03-16,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900316-01
+1990-03-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900316-01
+1990-03-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900316-01
+1990-03-16,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900316-01
+1990-03-16,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900316-01
+1990-03-16,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=1995&embed=1
 1990-03-16,1,venue,Capital Centre,deadlyarchive,shows.csv 1990-03-16
 1990-03-16,1,venue,Capital Centre,gdshowsdb,dbb109b4-1fd3-4ddc-b22c-c09e60541cc6
+1990-03-16,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19900316-01
+1990-03-18,1,location,"Hartford, CT",deadlists,https://www.deadlists.com/index.php?show=1996&embed=1
 1990-03-18,1,location,"Hartford, CT",deadlyarchive,shows.csv 1990-03-18
 1990-03-18,1,location,"Hartford, CT",gdshowsdb,4cef9427-22e9-44b6-ae3d-858c5da303f1
+1990-03-18,1,location,"Hartford, CT",jerrybase,https://jerrybase.com/events/19900318-01
+1990-03-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900318-01
+1990-03-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900318-01
+1990-03-18,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900318-01
+1990-03-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900318-01
+1990-03-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900318-01
+1990-03-18,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900318-01
+1990-03-18,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900318-01
+1990-03-18,1,venue,Civic Center,deadlists,https://www.deadlists.com/index.php?show=1996&embed=1
 1990-03-18,1,venue,Hartford Civic Center,deadlyarchive,shows.csv 1990-03-18
 1990-03-18,1,venue,Hartford Civic Center,gdshowsdb,4cef9427-22e9-44b6-ae3d-858c5da303f1
+1990-03-18,1,venue,Hartford Civic Center,jerrybase,https://jerrybase.com/events/19900318-01
+1990-03-19,1,location,"Hartford, CT",deadlists,https://www.deadlists.com/index.php?show=1997&embed=1
 1990-03-19,1,location,"Hartford, CT",deadlyarchive,shows.csv 1990-03-19
 1990-03-19,1,location,"Hartford, CT",gdshowsdb,543b4dd6-eb8a-4f13-89eb-661dd16aefe7
+1990-03-19,1,location,"Hartford, CT",jerrybase,https://jerrybase.com/events/19900319-01
+1990-03-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900319-01
+1990-03-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900319-01
+1990-03-19,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900319-01
+1990-03-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900319-01
+1990-03-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900319-01
+1990-03-19,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900319-01
+1990-03-19,1,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19900319-01
+1990-03-19,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900319-01
+1990-03-19,1,venue,Civic Center,deadlists,https://www.deadlists.com/index.php?show=1997&embed=1
 1990-03-19,1,venue,Hartford Civic Center,deadlyarchive,shows.csv 1990-03-19
 1990-03-19,1,venue,Hartford Civic Center,gdshowsdb,543b4dd6-eb8a-4f13-89eb-661dd16aefe7
+1990-03-19,1,venue,Hartford Civic Center,jerrybase,https://jerrybase.com/events/19900319-01
 1990-03-21,1,location,Hamilton,gdshowsdb,fc45e478-6368-4a5d-9ac6-098951dc8214
+1990-03-21,1,location,Hamilton,jerrybase,https://jerrybase.com/events/19900321-01
 1990-03-21,1,location,"Hamilton, ON",deadlyarchive,shows.csv 1990-03-21
+1990-03-21,1,location,"Hamilton, Ontario, Canada",deadlists,https://www.deadlists.com/index.php?show=1998&embed=1
+1990-03-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900321-01
+1990-03-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900321-01
+1990-03-21,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900321-01
+1990-03-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900321-01
+1990-03-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900321-01
+1990-03-21,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900321-01
+1990-03-21,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900321-01
+1990-03-21,1,venue,Copps Coliseum,deadlists,https://www.deadlists.com/index.php?show=1998&embed=1
 1990-03-21,1,venue,Copps Coliseum,deadlyarchive,shows.csv 1990-03-21
 1990-03-21,1,venue,Copps Coliseum,gdshowsdb,fc45e478-6368-4a5d-9ac6-098951dc8214
+1990-03-21,1,venue,Copps Coliseum,jerrybase,https://jerrybase.com/events/19900321-01
 1990-03-22,1,location,Hamilton,gdshowsdb,df9f042d-ee2f-471c-91ee-7fcf44f94dcf
+1990-03-22,1,location,Hamilton,jerrybase,https://jerrybase.com/events/19900322-01
 1990-03-22,1,location,"Hamilton, ON",deadlyarchive,shows.csv 1990-03-22
+1990-03-22,1,location,"Hamilton, Ontario, Canada",deadlists,https://www.deadlists.com/index.php?show=1999&embed=1
+1990-03-22,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900322-01
+1990-03-22,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900322-01
+1990-03-22,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900322-01
+1990-03-22,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900322-01
+1990-03-22,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900322-01
+1990-03-22,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900322-01
+1990-03-22,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900322-01
+1990-03-22,1,venue,Copps Coliseum,deadlists,https://www.deadlists.com/index.php?show=1999&embed=1
 1990-03-22,1,venue,Copps Coliseum,deadlyarchive,shows.csv 1990-03-22
 1990-03-22,1,venue,Copps Coliseum,gdshowsdb,df9f042d-ee2f-471c-91ee-7fcf44f94dcf
+1990-03-22,1,venue,Copps Coliseum,jerrybase,https://jerrybase.com/events/19900322-01
+1990-03-24,1,location,"Albany, NY",deadlists,https://www.deadlists.com/index.php?show=2000&embed=1
 1990-03-24,1,location,"Albany, NY",deadlyarchive,shows.csv 1990-03-24
 1990-03-24,1,location,"Albany, NY",gdshowsdb,2b68a1a8-9029-43ff-bf80-2ec923a3c012
+1990-03-24,1,location,"Albany, NY",jerrybase,https://jerrybase.com/events/19900324-01
+1990-03-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900324-01
+1990-03-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900324-01
+1990-03-24,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900324-01
+1990-03-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900324-01
+1990-03-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900324-01
+1990-03-24,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900324-01
+1990-03-24,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900324-01
+1990-03-24,1,venue,Knickerbocker Arena,deadlists,https://www.deadlists.com/index.php?show=2000&embed=1
 1990-03-24,1,venue,Knickerbocker Arena,deadlyarchive,shows.csv 1990-03-24
 1990-03-24,1,venue,Knickerbocker Arena,gdshowsdb,2b68a1a8-9029-43ff-bf80-2ec923a3c012
+1990-03-24,1,venue,Knickerbocker Arena,jerrybase,https://jerrybase.com/events/19900324-01
+1990-03-25,1,location,"Albany, NY",deadlists,https://www.deadlists.com/index.php?show=2001&embed=1
 1990-03-25,1,location,"Albany, NY",deadlyarchive,shows.csv 1990-03-25
 1990-03-25,1,location,"Albany, NY",gdshowsdb,1baf6249-9575-4a7f-878d-e774e509f15e
+1990-03-25,1,location,"Albany, NY",jerrybase,https://jerrybase.com/events/19900325-01
+1990-03-25,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900325-01
+1990-03-25,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900325-01
+1990-03-25,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900325-01
+1990-03-25,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900325-01
+1990-03-25,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900325-01
+1990-03-25,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900325-01
+1990-03-25,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900325-01
+1990-03-25,1,venue,Knickerbocker Arena,deadlists,https://www.deadlists.com/index.php?show=2001&embed=1
 1990-03-25,1,venue,Knickerbocker Arena,deadlyarchive,shows.csv 1990-03-25
 1990-03-25,1,venue,Knickerbocker Arena,gdshowsdb,1baf6249-9575-4a7f-878d-e774e509f15e
+1990-03-25,1,venue,Knickerbocker Arena,jerrybase,https://jerrybase.com/events/19900325-01
+1990-03-26,1,location,"Albany, NY",deadlists,https://www.deadlists.com/index.php?show=2002&embed=1
 1990-03-26,1,location,"Albany, NY",deadlyarchive,shows.csv 1990-03-26
 1990-03-26,1,location,"Albany, NY",gdshowsdb,8774f952-4ef0-4c53-885b-bf4668469db1
+1990-03-26,1,location,"Albany, NY",jerrybase,https://jerrybase.com/events/19900326-01
+1990-03-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900326-01
+1990-03-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900326-01
+1990-03-26,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900326-01
+1990-03-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900326-01
+1990-03-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900326-01
+1990-03-26,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900326-01
+1990-03-26,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900326-01
+1990-03-26,1,venue,Knickerbocker Arena,deadlists,https://www.deadlists.com/index.php?show=2002&embed=1
 1990-03-26,1,venue,Knickerbocker Arena,deadlyarchive,shows.csv 1990-03-26
 1990-03-26,1,venue,Knickerbocker Arena,gdshowsdb,8774f952-4ef0-4c53-885b-bf4668469db1
+1990-03-26,1,venue,Knickerbocker Arena,jerrybase,https://jerrybase.com/events/19900326-01
+1990-03-28,1,location,"Uniondale, NY",deadlists,https://www.deadlists.com/index.php?show=2003&embed=1
 1990-03-28,1,location,"Uniondale, NY",deadlyarchive,shows.csv 1990-03-28
 1990-03-28,1,location,"Uniondale, NY",gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534
+1990-03-28,1,location,"Uniondale, NY",jerrybase,https://jerrybase.com/events/19900328-01
+1990-03-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900328-01
+1990-03-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900328-01
+1990-03-28,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900328-01
+1990-03-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900328-01
+1990-03-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900328-01
+1990-03-28,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900328-01
+1990-03-28,1,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19900328-01
+1990-03-28,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900328-01
 1990-03-28,1,venue,Nassau Coliseum,deadlyarchive,shows.csv 1990-03-28
+1990-03-28,1,venue,Nassau Veterans Memorial Coliseum,deadlists,https://www.deadlists.com/index.php?show=2003&embed=1
 1990-03-28,1,venue,Nassau Veterans Memorial Coliseum,gdshowsdb,fa4c1839-cfeb-4532-a4fa-3285dcb8f534
+1990-03-28,1,venue,Nassau Veterans Memorial Coliseum,jerrybase,https://jerrybase.com/events/19900328-01
+1990-03-29,1,location,"Uniondale, NY",deadlists,https://www.deadlists.com/index.php?show=2004&embed=1
 1990-03-29,1,location,"Uniondale, NY",deadlyarchive,shows.csv 1990-03-29
 1990-03-29,1,location,"Uniondale, NY",gdshowsdb,68586ed9-1f86-4c47-84d8-2767a558a389
+1990-03-29,1,location,"Uniondale, NY",jerrybase,https://jerrybase.com/events/19900329-01
+1990-03-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900329-01
+1990-03-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900329-01
+1990-03-29,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900329-01
+1990-03-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900329-01
+1990-03-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900329-01
+1990-03-29,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900329-01
+1990-03-29,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900329-01
 1990-03-29,1,venue,Nassau Coliseum,deadlyarchive,shows.csv 1990-03-29
+1990-03-29,1,venue,Nassau Veterans Memorial Coliseum,deadlists,https://www.deadlists.com/index.php?show=2004&embed=1
 1990-03-29,1,venue,Nassau Veterans Memorial Coliseum,gdshowsdb,68586ed9-1f86-4c47-84d8-2767a558a389
+1990-03-29,1,venue,Nassau Veterans Memorial Coliseum,jerrybase,https://jerrybase.com/events/19900329-01
+1990-03-30,1,location,"Uniondale, NY",deadlists,https://www.deadlists.com/index.php?show=2005&embed=1
 1990-03-30,1,location,"Uniondale, NY",deadlyarchive,shows.csv 1990-03-30
 1990-03-30,1,location,"Uniondale, NY",gdshowsdb,3c2dd6da-2c3f-4f38-b905-d11cd9a7bcd9
+1990-03-30,1,location,"Uniondale, NY",jerrybase,https://jerrybase.com/events/19900330-01
+1990-03-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900330-01
+1990-03-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900330-01
+1990-03-30,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900330-01
+1990-03-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900330-01
+1990-03-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900330-01
+1990-03-30,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900330-01
+1990-03-30,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900330-01
 1990-03-30,1,venue,Nassau Coliseum,deadlyarchive,shows.csv 1990-03-30
+1990-03-30,1,venue,Nassau Veterans Memorial Coliseum,deadlists,https://www.deadlists.com/index.php?show=2005&embed=1
 1990-03-30,1,venue,Nassau Veterans Memorial Coliseum,gdshowsdb,3c2dd6da-2c3f-4f38-b905-d11cd9a7bcd9
+1990-03-30,1,venue,Nassau Veterans Memorial Coliseum,jerrybase,https://jerrybase.com/events/19900330-01
+1990-04-01,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2006&embed=1
 1990-04-01,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1990-04-01
 1990-04-01,1,location,"Atlanta, GA",gdshowsdb,ced88f4b-ef93-43b2-a5e7-14c5254cee6e
+1990-04-01,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19900401-01
+1990-04-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900401-01
+1990-04-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900401-01
+1990-04-01,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900401-01
+1990-04-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900401-01
+1990-04-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900401-01
+1990-04-01,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900401-01
+1990-04-01,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900401-01
+1990-04-01,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2006&embed=1
 1990-04-01,1,venue,The Omni,deadlyarchive,shows.csv 1990-04-01
 1990-04-01,1,venue,The Omni,gdshowsdb,ced88f4b-ef93-43b2-a5e7-14c5254cee6e
+1990-04-01,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19900401-01
+1990-04-02,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2007&embed=1
 1990-04-02,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1990-04-02
 1990-04-02,1,location,"Atlanta, GA",gdshowsdb,8bd54b2a-4044-46c6-894e-366709eff907
+1990-04-02,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19900402-01
+1990-04-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900402-01
+1990-04-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900402-01
+1990-04-02,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900402-01
+1990-04-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900402-01
+1990-04-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900402-01
+1990-04-02,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900402-01
+1990-04-02,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900402-01
+1990-04-02,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2007&embed=1
 1990-04-02,1,venue,The Omni,deadlyarchive,shows.csv 1990-04-02
 1990-04-02,1,venue,The Omni,gdshowsdb,8bd54b2a-4044-46c6-894e-366709eff907
+1990-04-02,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19900402-01
+1990-04-03,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2008&embed=1
 1990-04-03,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1990-04-03
 1990-04-03,1,location,"Atlanta, GA",gdshowsdb,054c8434-6d61-496d-a3da-864d19eaba64
+1990-04-03,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19900403-01
+1990-04-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900403-01
+1990-04-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900403-01
+1990-04-03,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900403-01
+1990-04-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900403-01
+1990-04-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900403-01
+1990-04-03,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900403-01
+1990-04-03,1,tag,official-release,jerrybase,https://jerrybase.com/events/19900403-01
+1990-04-03,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2008&embed=1
 1990-04-03,1,venue,The Omni,deadlyarchive,shows.csv 1990-04-03
 1990-04-03,1,venue,The Omni,gdshowsdb,054c8434-6d61-496d-a3da-864d19eaba64
+1990-04-03,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19900403-01
+1990-05-05,1,location,"Carson, CA",deadlists,https://www.deadlists.com/index.php?show=2009&embed=1
 1990-05-05,1,location,"Carson, CA",deadlyarchive,shows.csv 1990-05-05
 1990-05-05,1,location,"Carson, CA",gdshowsdb,65dd87ee-f037-4879-8574-7091e4303ed6
+1990-05-05,1,location,"Carson, CA",jerrybase,https://jerrybase.com/events/19900505-01
+1990-05-05,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900505-01
+1990-05-05,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900505-01
+1990-05-05,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900505-01
+1990-05-05,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900505-01
+1990-05-05,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900505-01
+1990-05-05,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900505-01
+1990-05-05,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19900505-01
+1990-05-05,1,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19900505-01
 1990-05-05,1,venue,Cal State Dominguez Hills,deadlyarchive,shows.csv 1990-05-05
 1990-05-05,1,venue,California State U. Dominguez Hills,gdshowsdb,65dd87ee-f037-4879-8574-7091e4303ed6
+1990-05-05,1,venue,California State U. Dominguez Hills,jerrybase,https://jerrybase.com/events/19900505-01
+1990-05-05,1,venue,California State University Dominguez Hills,deadlists,https://www.deadlists.com/index.php?show=2009&embed=1
+1990-05-06,1,location,"Carson, CA",deadlists,https://www.deadlists.com/index.php?show=2010&embed=1
 1990-05-06,1,location,"Carson, CA",deadlyarchive,shows.csv 1990-05-06
 1990-05-06,1,location,"Carson, CA",gdshowsdb,09db299a-2ce7-41f3-9dfb-4c0ee3cb3913
+1990-05-06,1,location,"Carson, CA",jerrybase,https://jerrybase.com/events/19900506-01
+1990-05-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19900506-01
+1990-05-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19900506-01
+1990-05-06,1,personnel,"Brent Mydland - keyboards, vocals",jerrybase,https://jerrybase.com/events/19900506-01
+1990-05-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19900506-01
+1990-05-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19900506-01
+1990-05-06,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19900506-01
+1990-05-06,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19900506-01
 1990-05-06,1,venue,Cal State Dominguez Hills,deadlyarchive,shows.csv 1990-05-06
 1990-05-06,1,venue,California State U. Dominguez Hills,gdshowsdb,09db299a-2ce7-41f3-9dfb-4c0ee3cb3913
+1990-05-06,1,venue,California State U. Dominguez Hills,jerrybase,https://jerrybase.com/events/19900506-01
+1990-05-06,1,venue,California State University Dominguez Hills,deadlists,https://www.deadlists.com/index.php?show=2010&embed=1
 1990-06-08,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1990-06-08
 1990-06-08,1,location,"Sacramento, CA",gdshowsdb,3108625f-3f09-4c3a-9e1a-c9c73940faee
 1990-06-08,1,venue,Cal Expo,deadlyarchive,shows.csv 1990-06-08

@@ -70,6 +70,7 @@ Believe It Or Not,deadlists,jb-1276
 Believe It Or Not,deadlyarchive,jb-1276
 Believe It Or Not,gdshowsdb,jb-1276
 Believe It Or Not >,deadlyarchive,jb-1276
+Believe It Or Not ~,deadlists,jb-1276
 Bertha,deadlists,jb-230
 Bertha,deadlyarchive,jb-230
 Bertha,gdshowsdb,jb-230
@@ -100,6 +101,7 @@ Big River >,deadlyarchive,jb-43
 Bird Song,deadlists,jb-231
 Bird Song,deadlyarchive,jb-231
 Bird Song,gdshowsdb,jb-231
+Bird Song %,deadlists,jb-231
 Bird Song >,deadlyarchive,jb-231
 Black Muddy River,deadlists,jb-1245
 Black Muddy River,deadlyarchive,jb-1245
@@ -125,6 +127,7 @@ Blow Away,deadlists,jb-1274
 Blow Away,deadlyarchive,jb-1274
 Blow Away,gdshowsdb,jb-1274
 Blow Away >,deadlyarchive,jb-1274
+Blow Away ~,deadlists,jb-1274
 Blue Suede Shoes,deadlyarchive,jb-1326
 Blue Suede Shoes,gdshowsdb,jb-1326
 Blues For Allah,deadlists,jb-1157
@@ -157,6 +160,7 @@ Brokedown Palace,deadlyarchive,jb-1095
 Brokedown Palace,gdshowsdb,jb-1095
 Brokedown Palace %,deadlists,jb-1095
 Brokedown Palace >,deadlyarchive,jb-1095
+Brokedown Palace ~,deadlists,jb-1095
 "Brokedown Palace,",deadlyarchive,jb-1095
 Brown Eyed Women,deadlists,jb-1117
 Brown Eyed Women,deadlyarchive,jb-1117
@@ -173,6 +177,8 @@ C C Rider,deadlists,jb-203
 C.C. Rider,deadlyarchive,jb-203
 C.C. Rider,gdshowsdb,jb-203
 C.C. Rider >,deadlyarchive,jb-203
+California Earthquake,deadlyarchive,jb-1286
+California Earthquake,gdshowsdb,jb-1286
 Can't Come Down,deadlyarchive,jb-969
 Can't Come Down,gdshowsdb,jb-969
 Candyman,deadlists,jb-155
@@ -295,6 +301,7 @@ Deal >,deadlyarchive,jb-269
 Dear Mr. Fantasy,deadlists,jb-958
 Dear Mr. Fantasy,deadlyarchive,jb-958
 Dear Mr. Fantasy,gdshowsdb,jb-958
+Dear Mr. Fantasy %,deadlists,jb-958
 Dear Mr. Fantasy >,deadlyarchive,jb-958
 Death Don't Have No Mercy,deadlists,jb-15
 Death Don't Have No Mercy,deadlyarchive,jb-15
@@ -361,6 +368,7 @@ Early Morning Rain,gdshowsdb,jb-973
 Easy To Love You,deadlists,jb-1185
 Easy To Love You,deadlyarchive,jb-1185
 Easy To Love You,gdshowsdb,jb-1185
+Easy To Love You %,deadlists,jb-1185
 Easy To Love You >,deadlyarchive,jb-1185
 Easy Wind,deadlists,jb-1075
 Easy Wind,deadlyarchive,jb-1075
@@ -385,6 +393,7 @@ Every Time You Go Away,gdshowsdb,jb-1280
 Eyes Of The World,deadlists,jb-1143
 Eyes Of The World,deadlyarchive,jb-1143
 Eyes Of The World,gdshowsdb,jb-1143
+Eyes Of The World %,deadlists,jb-1143
 Eyes Of The World >,deadlyarchive,jb-1143
 Eyes of the World >,deadlyarchive,jb-1143
 Far From Me,deadlists,jb-1191
@@ -401,6 +410,7 @@ Feedback.,deadlyarchive,jb-1047
 Feel Like A Stranger,deadlists,jb-1192
 Feel Like A Stranger,deadlyarchive,jb-1192
 Feel Like A Stranger,gdshowsdb,jb-1192
+Feel Like A Stranger %,deadlists,jb-1192
 Feel Like A Stranger >,deadlyarchive,jb-1192
 Feel Like A Stranger ~,deadlists,jb-1192
 Feel Like a Stranger >,deadlyarchive,jb-1192
@@ -626,6 +636,10 @@ I'll Go Crazy,gdshowsdb,jb-979
 I'm A King Bee,deadlists,jb-984
 I'm A King Bee,deadlyarchive,jb-984
 I'm A King Bee,gdshowsdb,jb-984
+I'm A Man,deadlists,jb-335
+I'm A Man,deadlyarchive,jb-335
+I'm A Man,gdshowsdb,jb-335
+I'm A Man >,deadlyarchive,jb-335
 I'm a King Bee,deadlyarchive,jb-984
 I've Been All Around This World,deadlists,jb-144
 I've Been All Around This World,deadlyarchive,jb-144
@@ -675,6 +689,7 @@ Jack-A- Roe,deadlyarchive,jb-744
 Jack-A-Roe,deadlists,jb-744
 Jack-A-Roe,deadlyarchive,jb-744
 Jack-A-Roe,gdshowsdb,jb-744
+Jack-A-Roe %,deadlists,jb-744
 Jack-A-Roe >,deadlyarchive,jb-744
 Jam,deadlists,jb-7
 Jam,deadlyarchive,jb-7
@@ -692,10 +707,12 @@ Johnny B. Goode >,deadlyarchive,jb-133
 Just A Little Light,deadlists,jb-1284
 Just A Little Light,deadlyarchive,jb-1284
 Just A Little Light,gdshowsdb,jb-1284
+Just A Little Light %,deadlists,jb-1284
 Just A Little Light >,deadlyarchive,jb-1284
 Just Like Tom Thumb's Blues,deadlists,jb-1236
 Just Like Tom Thumb's Blues,deadlyarchive,jb-1236
 Just Like Tom Thumb's Blues,gdshowsdb,jb-1236
+Just Like Tom Thumb's Blues %,deadlists,jb-1236
 Just Like Tom Thumb's Blues >,deadlyarchive,jb-1236
 Kansas City,deadlists,jb-837
 Kansas City,deadlyarchive,jb-837
@@ -1023,6 +1040,7 @@ Promised Land >,deadlyarchive,jb-707
 Queen Jane Approximately,deadlists,jb-1253
 Queen Jane Approximately,deadlyarchive,jb-1253
 Queen Jane Approximately,gdshowsdb,jb-1253
+Queen Jane Approximately %,deadlists,jb-1253
 Queen Jane Approximately >,deadlyarchive,jb-1253
 Quinn The Eskimo,gdshowsdb,jb-126
 Ramble On Rose,deadlists,jb-1122
@@ -1084,6 +1102,7 @@ Samson And Delilah,deadlyarchive,jb-1166
 Samson And Delilah,gdshowsdb,jb-1166
 Samson And Delilah %,deadlists,jb-1166
 Samson And Delilah >,deadlyarchive,jb-1166
+Samson And Delilah ~,deadlists,jb-1166
 Samson and Delilah,deadlyarchive,jb-1166
 Samson and Delilah >,deadlyarchive,jb-1166
 Satisfaction,deadlists,jb-1197
@@ -1167,6 +1186,7 @@ So What?,gdshowsdb,jb-737
 Space,deadlists,jb-389
 Space,deadlyarchive,jb-389
 Space,gdshowsdb,jb-389
+Space %,deadlists,jb-389
 Space >,deadlyarchive,jb-389
 Spanish Jam,deadlists,jb-1055
 Spanish Jam,deadlyarchive,jb-1055
@@ -1211,6 +1231,7 @@ Stronger Than Dirt,gdshowsdb,jb-600
 Stuck Inside Of Mobile With The Memphis Blues Again,deadlists,jb-1252
 Stuck Inside Of Mobile With The Memphis Blues Again,deadlyarchive,jb-1252
 Stuck Inside Of Mobile With The Memphis Blues Again,gdshowsdb,jb-1252
+Stuck Inside Of Mobile With The Memphis Blues Again %,deadlists,jb-1252
 Stuck Inside Of Mobile With The Memphis Blues Again >,deadlyarchive,jb-1252
 "Stuck Inside Of Mobile, With The Memphis Blues Again",deadlyarchive,jb-1252
 Stuck Inside of Mobile with the Memphis Blues Again,deadlyarchive,jb-1252
@@ -1260,6 +1281,7 @@ Tennessee Jed >,deadlyarchive,jb-1118
 Terrapin Station,deadlists,jb-1169
 Terrapin Station,deadlyarchive,jb-1169
 Terrapin Station,gdshowsdb,jb-1169
+Terrapin Station %,deadlists,jb-1169
 Terrapin Station >,deadlyarchive,jb-1169
 That's Alright Mama,deadlyarchive,jb-302
 That's Alright Mama,gdshowsdb,jb-302
@@ -1271,6 +1293,11 @@ The Eleven >,deadlyarchive,jb-1054
 The Frozen Logger,deadlists,jb-1088
 The Frozen Logger,deadlyarchive,jb-1088
 The Greatest Story Ever Told,deadlyarchive,jb-1107
+The Last Time,deadlists,jb-1287
+The Last Time,deadlyarchive,jb-1287
+The Last Time,gdshowsdb,jb-1287
+The Last Time %,deadlists,jb-1287
+The Last Time >,deadlyarchive,jb-1287
 The Main Ten,deadlists,jb-1067
 The Main Ten,deadlyarchive,jb-1067
 The Main Ten,gdshowsdb,jb-1067
@@ -1282,6 +1309,7 @@ The Music Never Stopped,deadlyarchive,jb-599
 The Music Never Stopped,gdshowsdb,jb-599
 The Music Never Stopped %,deadlists,jb-599
 The Music Never Stopped >,deadlyarchive,jb-599
+The Music Never Stopped ~,deadlists,jb-599
 The Only Time Is Now,deadlyarchive,jb-971
 The Only Time Is Now,gdshowsdb,jb-971
 The Other One,deadlists,jb-1049
@@ -1306,6 +1334,9 @@ The Same Thing,deadlyarchive,jb-1038
 The Same Thing,gdshowsdb,jb-1038
 The Same Thing >,deadlyarchive,jb-1038
 The Star-Spangled Banner,deadlists,jb-947
+The Weight,deadlists,jb-73
+The Weight,deadlyarchive,jb-73
+The Weight,gdshowsdb,jb-73
 The Wheel,deadlists,jb-1167
 The Wheel,deadlyarchive,jb-1167
 The Wheel,gdshowsdb,jb-1167
@@ -1347,6 +1378,7 @@ Tons Of Steel >,deadlyarchive,jb-1234
 Touch Of Grey,deadlists,jb-1217
 Touch Of Grey,deadlyarchive,jb-1217
 Touch Of Grey,gdshowsdb,jb-1217
+Touch Of Grey %,deadlists,jb-1217
 Touch Of Grey >,deadlyarchive,jb-1217
 Touch Of Grey ~,deadlists,jb-1217
 Touch of Grey,deadlyarchive,jb-1217
@@ -1418,6 +1450,7 @@ Walking The Dog >,deadlyarchive,jb-836
 Wang Dang Doodle,deadlists,jb-867
 Wang Dang Doodle,deadlyarchive,jb-867
 Wang Dang Doodle,gdshowsdb,jb-867
+Wang Dang Doodle %,deadlists,jb-867
 Wang Dang Doodle >,deadlyarchive,jb-867
 Wave That Flag,deadlists,jb-1144
 Wave That Flag,gdshowsdb,jb-1144
@@ -1438,6 +1471,7 @@ Werewolves Of London >,deadlyarchive,jb-806
 West L.A. Fadeaway,deadlists,jb-1216
 West L.A. Fadeaway,deadlyarchive,jb-1216
 West L.A. Fadeaway,gdshowsdb,jb-1216
+West L.A. Fadeaway %,deadlists,jb-1216
 West L.A. Fadeaway >,deadlyarchive,jb-1216
 Wharf Rat,deadlists,jb-1108
 Wharf Rat,deadlyarchive,jb-1108
