@@ -1456,7 +1456,7 @@ The catalogue is of shows: setlists and the facts about each show. Recordings ar
 Discovery only; each needs investigation before any build:
 
 - Persist the fetch cache between legs (`actions/cache` or the artifact). Check the size and what the sources allow us to keep.
-- Decide per source, not per month, whether remote fetching is needed at all, for example from a local seed that covers a year range. Measure what jerrybase adds over gdshowsdb and deadlyarchive in setlists and show facts.
+- Remote fetching exists to fill gaps in and enrich the local seed (owner, 2026-12-12), so it is never skipped wholesale. Reduce requests only where a show's page is already held and current. Measure what each remote source adds over gdshowsdb and deadlyarchive, show by show, to find shows the local data already covers well.
 - Read each source's year index once per run and compare it with what is held, so event pages are fetched only for new or changed shows.
 - Check whether recording-derived data still matters to any show field. If not, remove the recording connectors and their matching code.
 - Add a duration field to `config/precedence.yaml` if song durations are wanted (deadlists is the known source).
