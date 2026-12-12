@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository collects historical Grateful Dead live performance data from several public sources, keeps it in SQLite, and exports it as CSV and JSON. Phase 1 is storage only. Analysis is a later phase and is not yet in the backlog. The Guiding Policy in `BACKLOG.md` is the authority on scope.
+This repository collects historical Grateful Dead live performance data from several public sources, keeps it in SQLite, and exports it as CSV and JSON. Phase 1 is storage only. Analysis is a later phase; its exploration and visualization items are recorded in the backlog from W-0059 but not started. The Guiding Policy in `BACKLOG.md` is the authority on scope.
 
 ---
 
@@ -48,6 +48,7 @@ Load the relevant skill at the start of any task that matches its description â€
 | `swe` | Implementing features and making design decisions. |
 | `tdd` | Writing tests before or alongside implementation. |
 | `code-review` | Reviewing completed code. Apply at the end of every `backlog-worker` cycle. |
+| `data-visualization` | Designing, building, testing or critiquing any chart or exploration view (phase 2, W-0059 onward). Produce its design record before code. |
 | `remote-client-etiquette` | Any code or review touching outbound HTTP: headers, retries, rate limits, robots.txt, caching. |
 | `adversarial-review` | Reviewing plans and phase-end results for hidden risks. |
 | `peer-reviewer` / `research-reviewer` | Auditing a finished research item or spike write-up before marking it done. |

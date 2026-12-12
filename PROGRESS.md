@@ -363,3 +363,14 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Checks pass (ruff, format, mypy, 228 tests, the PR's build and deploy). Merge state is blocked only by the required review. The PR description was stale and is rewritten.
 - Corrected a false claim I had written into W-0058 (stray quote marks in `facts`): it came from splitting the CSV on commas. A CSV reader found none.
 - Open and unresolved, logged in W-0052: one row in `runs.csv`, the coverage check's entry and no-setlist figures, and the leftover `data/populate` branch.
+
+## 2026-12-12 — Phase 2 exploration items recorded
+
+- Owner asked for the visualization ideas from a design session to become backlog items. Added W-0059 to W-0069, all `needing_refinement`: a shared data layer and site shell with written definitions (W-0059), eight exploration views, and two data prerequisites (venue coordinates W-0068, a duration source spike W-0069).
+- Owner asked that ambiguity be removed before any work. Two independent cold reads found the gaps; each is now resolved by a stated default in the item, or named under "Owner decision". The Guiding Policy and the instructions now say phase 2 items are recorded but not started, and the phase 1 trade-off on scoring and recommendations is limited to phase 1.
+- No code or data changed.
+
+## 2026-12-13 — Phase 2 items use the data-visualization skill
+
+- Bumped the `.github/skills` submodule to Skills main (ff6eb0a), which adds the `data-visualization` skill, and added it to the skill table in the instructions.
+- W-0059 now sets a way of working for every view: the skill's design record before code, at least two variants per view behind a toggle with a reader check to choose between them, patterns labelled and tested before they are called findings, and the skill's checks as acceptance. Rendering and the null model now defer to the skill. Each view item names its variants; the data items W-0068 and W-0069 have none.
