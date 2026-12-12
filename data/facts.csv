@@ -38524,302 +38524,1133 @@ show_date,show_number,field,value,source_id,source_ref
 1991-02-21,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,25530e59-39e6-4c66-a80e-4dff7f021b88
 1991-02-21,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19910221-01
 1991-02-21,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2066&embed=1
+1991-03-17,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=2067&embed=1
 1991-03-17,1,location,"Landover, MD",deadlyarchive,shows.csv 1991-03-17
 1991-03-17,1,location,"Landover, MD",gdshowsdb,813272ff-e793-4370-97c1-becac9698aa5
+1991-03-17,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19910317-01
+1991-03-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910317-01
+1991-03-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910317-01
+1991-03-17,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910317-01
+1991-03-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910317-01
+1991-03-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910317-01
+1991-03-17,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910317-01
+1991-03-17,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910317-01
+1991-03-17,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=2067&embed=1
 1991-03-17,1,venue,Capital Centre,deadlyarchive,shows.csv 1991-03-17
 1991-03-17,1,venue,Capital Centre,gdshowsdb,813272ff-e793-4370-97c1-becac9698aa5
+1991-03-17,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19910317-01
+1991-03-18,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=2068&embed=1
 1991-03-18,1,location,"Landover, MD",deadlyarchive,shows.csv 1991-03-18
 1991-03-18,1,location,"Landover, MD",gdshowsdb,f3a58cf7-c749-4c05-9bd3-75bccf52d1d0
+1991-03-18,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19910318-01
+1991-03-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910318-01
+1991-03-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910318-01
+1991-03-18,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910318-01
+1991-03-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910318-01
+1991-03-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910318-01
+1991-03-18,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910318-01
+1991-03-18,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910318-01
+1991-03-18,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=2068&embed=1
 1991-03-18,1,venue,Capital Centre,deadlyarchive,shows.csv 1991-03-18
 1991-03-18,1,venue,Capital Centre,gdshowsdb,f3a58cf7-c749-4c05-9bd3-75bccf52d1d0
+1991-03-18,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19910318-01
+1991-03-20,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=2069&embed=1
 1991-03-20,1,location,"Landover, MD",deadlyarchive,shows.csv 1991-03-20
 1991-03-20,1,location,"Landover, MD",gdshowsdb,54242dd9-e402-4c23-b451-34ada4d59e38
+1991-03-20,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19910320-01
+1991-03-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910320-01
+1991-03-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910320-01
+1991-03-20,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910320-01
+1991-03-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910320-01
+1991-03-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910320-01
+1991-03-20,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910320-01
+1991-03-20,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910320-01
+1991-03-20,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=2069&embed=1
 1991-03-20,1,venue,Capital Centre,deadlyarchive,shows.csv 1991-03-20
 1991-03-20,1,venue,Capital Centre,gdshowsdb,54242dd9-e402-4c23-b451-34ada4d59e38
+1991-03-20,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19910320-01
+1991-03-21,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=2070&embed=1
 1991-03-21,1,location,"Landover, MD",deadlyarchive,shows.csv 1991-03-21
 1991-03-21,1,location,"Landover, MD",gdshowsdb,270e46b6-d5dd-42c4-b3b2-73d315d0f293
+1991-03-21,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19910321-01
+1991-03-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910321-01
+1991-03-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910321-01
+1991-03-21,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910321-01
+1991-03-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910321-01
+1991-03-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910321-01
+1991-03-21,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910321-01
+1991-03-21,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910321-01
+1991-03-21,1,venue,Capital Centre,deadlists,https://www.deadlists.com/index.php?show=2070&embed=1
 1991-03-21,1,venue,Capital Centre,deadlyarchive,shows.csv 1991-03-21
 1991-03-21,1,venue,Capital Centre,gdshowsdb,270e46b6-d5dd-42c4-b3b2-73d315d0f293
+1991-03-21,1,venue,Capital Centre,jerrybase,https://jerrybase.com/events/19910321-01
+1991-03-23,1,location,"Albany, NY",deadlists,https://www.deadlists.com/index.php?show=2071&embed=1
 1991-03-23,1,location,"Albany, NY",deadlyarchive,shows.csv 1991-03-23
 1991-03-23,1,location,"Albany, NY",gdshowsdb,e4dad459-5a39-4781-b300-52b696869953
+1991-03-23,1,location,"Albany, NY",jerrybase,https://jerrybase.com/events/19910323-01
+1991-03-23,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910323-01
+1991-03-23,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910323-01
+1991-03-23,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910323-01
+1991-03-23,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910323-01
+1991-03-23,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910323-01
+1991-03-23,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910323-01
+1991-03-23,1,venue,Knickerbocker Arena,deadlists,https://www.deadlists.com/index.php?show=2071&embed=1
 1991-03-23,1,venue,Knickerbocker Arena,deadlyarchive,shows.csv 1991-03-23
 1991-03-23,1,venue,Knickerbocker Arena,gdshowsdb,e4dad459-5a39-4781-b300-52b696869953
+1991-03-23,1,venue,Knickerbocker Arena,jerrybase,https://jerrybase.com/events/19910323-01
+1991-03-24,1,location,"Albany, NY",deadlists,https://www.deadlists.com/index.php?show=2072&embed=1
 1991-03-24,1,location,"Albany, NY",deadlyarchive,shows.csv 1991-03-24
 1991-03-24,1,location,"Albany, NY",gdshowsdb,748ec85f-ba54-4bb0-87ce-2d0ca6f88511
+1991-03-24,1,location,"Albany, NY",jerrybase,https://jerrybase.com/events/19910324-01
+1991-03-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910324-01
+1991-03-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910324-01
+1991-03-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910324-01
+1991-03-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910324-01
+1991-03-24,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910324-01
+1991-03-24,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910324-01
+1991-03-24,1,venue,Knickerbocker Arena,deadlists,https://www.deadlists.com/index.php?show=2072&embed=1
 1991-03-24,1,venue,Knickerbocker Arena,deadlyarchive,shows.csv 1991-03-24
 1991-03-24,1,venue,Knickerbocker Arena,gdshowsdb,748ec85f-ba54-4bb0-87ce-2d0ca6f88511
+1991-03-24,1,venue,Knickerbocker Arena,jerrybase,https://jerrybase.com/events/19910324-01
+1991-03-25,1,location,"Albany, NY",deadlists,https://www.deadlists.com/index.php?show=2073&embed=1
 1991-03-25,1,location,"Albany, NY",deadlyarchive,shows.csv 1991-03-25
 1991-03-25,1,location,"Albany, NY",gdshowsdb,53784920-671a-4e26-99c0-f3024a4c18e9
+1991-03-25,1,location,"Albany, NY",jerrybase,https://jerrybase.com/events/19910325-01
+1991-03-25,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910325-01
+1991-03-25,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910325-01
+1991-03-25,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910325-01
+1991-03-25,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910325-01
+1991-03-25,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910325-01
+1991-03-25,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910325-01
+1991-03-25,1,venue,Knickerbocker Arena,deadlists,https://www.deadlists.com/index.php?show=2073&embed=1
 1991-03-25,1,venue,Knickerbocker Arena,deadlyarchive,shows.csv 1991-03-25
 1991-03-25,1,venue,Knickerbocker Arena,gdshowsdb,53784920-671a-4e26-99c0-f3024a4c18e9
+1991-03-25,1,venue,Knickerbocker Arena,jerrybase,https://jerrybase.com/events/19910325-01
+1991-03-27,1,location,"Uniondale, NY",deadlists,https://www.deadlists.com/index.php?show=2074&embed=1
 1991-03-27,1,location,"Uniondale, NY",deadlyarchive,shows.csv 1991-03-27
 1991-03-27,1,location,"Uniondale, NY",gdshowsdb,cf7c5a95-81eb-4a66-a2a8-5ef129be005a
+1991-03-27,1,location,"Uniondale, NY",jerrybase,https://jerrybase.com/events/19910327-01
+1991-03-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910327-01
+1991-03-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910327-01
+1991-03-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910327-01
+1991-03-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910327-01
+1991-03-27,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910327-01
+1991-03-27,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910327-01
+1991-03-27,1,venue,Nassau Veterans Memorial Coliseum,deadlists,https://www.deadlists.com/index.php?show=2074&embed=1
 1991-03-27,1,venue,Nassau Veterans Memorial Coliseum,deadlyarchive,shows.csv 1991-03-27
 1991-03-27,1,venue,Nassau Veterans Memorial Coliseum,gdshowsdb,cf7c5a95-81eb-4a66-a2a8-5ef129be005a
+1991-03-27,1,venue,Nassau Veterans Memorial Coliseum,jerrybase,https://jerrybase.com/events/19910327-01
+1991-03-28,1,location,"Uniondale, NY",deadlists,https://www.deadlists.com/index.php?show=2075&embed=1
 1991-03-28,1,location,"Uniondale, NY",deadlyarchive,shows.csv 1991-03-28
 1991-03-28,1,location,"Uniondale, NY",gdshowsdb,0dfc7ae9-1873-4e57-8bee-e388508e816d
+1991-03-28,1,location,"Uniondale, NY",jerrybase,https://jerrybase.com/events/19910328-01
+1991-03-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910328-01
+1991-03-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910328-01
+1991-03-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910328-01
+1991-03-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910328-01
+1991-03-28,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910328-01
+1991-03-28,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910328-01
 1991-03-28,1,venue,Nassau Coliseum,deadlyarchive,shows.csv 1991-03-28
+1991-03-28,1,venue,Nassau Veterans Memorial Coliseum,deadlists,https://www.deadlists.com/index.php?show=2075&embed=1
 1991-03-28,1,venue,Nassau Veterans Memorial Coliseum,gdshowsdb,0dfc7ae9-1873-4e57-8bee-e388508e816d
+1991-03-28,1,venue,Nassau Veterans Memorial Coliseum,jerrybase,https://jerrybase.com/events/19910328-01
+1991-03-29,1,location,"Uniondale, NY",deadlists,https://www.deadlists.com/index.php?show=2076&embed=1
 1991-03-29,1,location,"Uniondale, NY",deadlyarchive,shows.csv 1991-03-29
 1991-03-29,1,location,"Uniondale, NY",gdshowsdb,fad82b36-b087-4a28-bf68-2ac4cb500f51
+1991-03-29,1,location,"Uniondale, NY",jerrybase,https://jerrybase.com/events/19910329-01
+1991-03-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910329-01
+1991-03-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910329-01
+1991-03-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910329-01
+1991-03-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910329-01
+1991-03-29,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910329-01
+1991-03-29,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910329-01
 1991-03-29,1,venue,Nassau Coliseum,deadlyarchive,shows.csv 1991-03-29
+1991-03-29,1,venue,Nassau Veterans Memorial Coliseum,deadlists,https://www.deadlists.com/index.php?show=2076&embed=1
 1991-03-29,1,venue,Nassau Veterans Memorial Coliseum,gdshowsdb,fad82b36-b087-4a28-bf68-2ac4cb500f51
+1991-03-29,1,venue,Nassau Veterans Memorial Coliseum,jerrybase,https://jerrybase.com/events/19910329-01
+1991-03-31,1,location,"Greensboro, NC",deadlists,https://www.deadlists.com/index.php?show=2077&embed=1
 1991-03-31,1,location,"Greensboro, NC",deadlyarchive,shows.csv 1991-03-31
 1991-03-31,1,location,"Greensboro, NC",gdshowsdb,440c74f4-f072-424f-952e-9742c20507e6
+1991-03-31,1,location,"Greensboro, NC",jerrybase,https://jerrybase.com/events/19910331-01
+1991-03-31,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910331-01
+1991-03-31,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910331-01
+1991-03-31,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910331-01
+1991-03-31,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910331-01
+1991-03-31,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910331-01
+1991-03-31,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910331-01
+1991-03-31,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910331-01
+1991-03-31,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910331-01
+1991-03-31,1,venue,Greensboro Coliseum,deadlists,https://www.deadlists.com/index.php?show=2077&embed=1
 1991-03-31,1,venue,Greensboro Coliseum,deadlyarchive,shows.csv 1991-03-31
 1991-03-31,1,venue,Greensboro Coliseum,gdshowsdb,440c74f4-f072-424f-952e-9742c20507e6
+1991-03-31,1,venue,Greensboro Coliseum,jerrybase,https://jerrybase.com/events/19910331-01
+1991-04-01,1,location,"Greensboro, NC",deadlists,https://www.deadlists.com/index.php?show=2078&embed=1
 1991-04-01,1,location,"Greensboro, NC",deadlyarchive,shows.csv 1991-04-01
 1991-04-01,1,location,"Greensboro, NC",gdshowsdb,94d2ddf5-c136-491d-92cf-ac6ac563440c
+1991-04-01,1,location,"Greensboro, NC",jerrybase,https://jerrybase.com/events/19910401-01
+1991-04-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910401-01
+1991-04-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910401-01
+1991-04-01,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910401-01
+1991-04-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910401-01
+1991-04-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910401-01
+1991-04-01,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910401-01
+1991-04-01,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910401-01
+1991-04-01,1,venue,Greensboro Coliseum,deadlists,https://www.deadlists.com/index.php?show=2078&embed=1
 1991-04-01,1,venue,Greensboro Coliseum,deadlyarchive,shows.csv 1991-04-01
 1991-04-01,1,venue,Greensboro Coliseum,gdshowsdb,94d2ddf5-c136-491d-92cf-ac6ac563440c
+1991-04-01,1,venue,Greensboro Coliseum,jerrybase,https://jerrybase.com/events/19910401-01
+1991-04-03,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2079&embed=1
 1991-04-03,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1991-04-03
 1991-04-03,1,location,"Atlanta, GA",gdshowsdb,143fb7cc-e5ea-4131-9f52-5274c37c6784
+1991-04-03,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19910403-01
+1991-04-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910403-01
+1991-04-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910403-01
+1991-04-03,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910403-01
+1991-04-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910403-01
+1991-04-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910403-01
+1991-04-03,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910403-01
+1991-04-03,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910403-01
+1991-04-03,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2079&embed=1
 1991-04-03,1,venue,The Omni,deadlyarchive,shows.csv 1991-04-03
 1991-04-03,1,venue,The Omni,gdshowsdb,143fb7cc-e5ea-4131-9f52-5274c37c6784
+1991-04-03,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19910403-01
+1991-04-04,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2080&embed=1
 1991-04-04,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1991-04-04
 1991-04-04,1,location,"Atlanta, GA",gdshowsdb,ac0110fc-0b43-47fa-80eb-a000390627b1
+1991-04-04,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19910404-01
+1991-04-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910404-01
+1991-04-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910404-01
+1991-04-04,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910404-01
+1991-04-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910404-01
+1991-04-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910404-01
+1991-04-04,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910404-01
+1991-04-04,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910404-01
+1991-04-04,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2080&embed=1
 1991-04-04,1,venue,The Omni,deadlyarchive,shows.csv 1991-04-04
 1991-04-04,1,venue,The Omni,gdshowsdb,ac0110fc-0b43-47fa-80eb-a000390627b1
+1991-04-04,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19910404-01
+1991-04-05,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2081&embed=1
 1991-04-05,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1991-04-05
 1991-04-05,1,location,"Atlanta, GA",gdshowsdb,ddbe28db-8f40-4e5c-aa5a-13fa7e53c62f
+1991-04-05,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19910405-01
+1991-04-05,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910405-01
+1991-04-05,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910405-01
+1991-04-05,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910405-01
+1991-04-05,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910405-01
+1991-04-05,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910405-01
+1991-04-05,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910405-01
+1991-04-05,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910405-01
+1991-04-05,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2081&embed=1
 1991-04-05,1,venue,The Omni,deadlyarchive,shows.csv 1991-04-05
 1991-04-05,1,venue,The Omni,gdshowsdb,ddbe28db-8f40-4e5c-aa5a-13fa7e53c62f
+1991-04-05,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19910405-01
+1991-04-07,1,location,"Orlando, FL",deadlists,https://www.deadlists.com/index.php?show=2091&embed=1
 1991-04-07,1,location,"Orlando, FL",deadlyarchive,shows.csv 1991-04-07
 1991-04-07,1,location,"Orlando, FL",gdshowsdb,7d83c178-ee30-46c2-8200-903d8f9b767e
+1991-04-07,1,location,"Orlando, FL",jerrybase,https://jerrybase.com/events/19910407-01
+1991-04-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910407-01
+1991-04-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910407-01
+1991-04-07,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910407-01
+1991-04-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910407-01
+1991-04-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910407-01
+1991-04-07,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910407-01
+1991-04-07,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910407-01
+1991-04-07,1,venue,Orlando Arena,deadlists,https://www.deadlists.com/index.php?show=2091&embed=1
 1991-04-07,1,venue,Orlando Arena,deadlyarchive,shows.csv 1991-04-07
 1991-04-07,1,venue,Orlando Arena,gdshowsdb,7d83c178-ee30-46c2-8200-903d8f9b767e
+1991-04-07,1,venue,Orlando Arena,jerrybase,https://jerrybase.com/events/19910407-01
+1991-04-08,1,location,"Orlando, FL",deadlists,https://www.deadlists.com/index.php?show=2092&embed=1
 1991-04-08,1,location,"Orlando, FL",deadlyarchive,shows.csv 1991-04-08
 1991-04-08,1,location,"Orlando, FL",gdshowsdb,ae8b9040-9d44-4f3d-8dc3-a0269c015cf9
+1991-04-08,1,location,"Orlando, FL",jerrybase,https://jerrybase.com/events/19910408-01
+1991-04-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910408-01
+1991-04-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910408-01
+1991-04-08,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910408-01
+1991-04-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910408-01
+1991-04-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910408-01
+1991-04-08,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910408-01
+1991-04-08,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910408-01
+1991-04-08,1,venue,Orlando Arena,deadlists,https://www.deadlists.com/index.php?show=2092&embed=1
 1991-04-08,1,venue,Orlando Arena,deadlyarchive,shows.csv 1991-04-08
 1991-04-08,1,venue,Orlando Arena,gdshowsdb,ae8b9040-9d44-4f3d-8dc3-a0269c015cf9
+1991-04-08,1,venue,Orlando Arena,jerrybase,https://jerrybase.com/events/19910408-01
+1991-04-09,1,location,"Orlando, FL",deadlists,https://www.deadlists.com/index.php?show=2093&embed=1
 1991-04-09,1,location,"Orlando, FL",deadlyarchive,shows.csv 1991-04-09
 1991-04-09,1,location,"Orlando, FL",gdshowsdb,ae5cc04f-e96d-49f2-9fd2-d8eb277c21e0
+1991-04-09,1,location,"Orlando, FL",jerrybase,https://jerrybase.com/events/19910409-01
+1991-04-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910409-01
+1991-04-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910409-01
+1991-04-09,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910409-01
+1991-04-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910409-01
+1991-04-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910409-01
+1991-04-09,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910409-01
+1991-04-09,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910409-01
+1991-04-09,1,venue,Orlando Arena,deadlists,https://www.deadlists.com/index.php?show=2093&embed=1
 1991-04-09,1,venue,Orlando Arena,deadlyarchive,shows.csv 1991-04-09
 1991-04-09,1,venue,Orlando Arena,gdshowsdb,ae5cc04f-e96d-49f2-9fd2-d8eb277c21e0
+1991-04-09,1,venue,Orlando Arena,jerrybase,https://jerrybase.com/events/19910409-01
+1991-04-27,1,location,"Las Vegas, NV",deadlists,https://www.deadlists.com/index.php?show=2094&embed=1
 1991-04-27,1,location,"Las Vegas, NV",deadlyarchive,shows.csv 1991-04-27
 1991-04-27,1,location,"Las Vegas, NV",gdshowsdb,0461599b-cf51-4feb-a6f6-f6f28511acc6
+1991-04-27,1,location,"Las Vegas, NV",jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-27,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-27,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-27,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-27,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-27,1,venue,Sam Boyd Silver Bowl,deadlists,https://www.deadlists.com/index.php?show=2094&embed=1
 1991-04-27,1,venue,Sam Boyd Silver Bowl,deadlyarchive,shows.csv 1991-04-27
 1991-04-27,1,venue,Sam Boyd Silver Bowl,gdshowsdb,0461599b-cf51-4feb-a6f6-f6f28511acc6
+1991-04-27,1,venue,Sam Boyd Silver Bowl,jerrybase,https://jerrybase.com/events/19910427-01
+1991-04-28,1,location,"Las Vegas, NV",deadlists,https://www.deadlists.com/index.php?show=2095&embed=1
 1991-04-28,1,location,"Las Vegas, NV",deadlyarchive,shows.csv 1991-04-28
 1991-04-28,1,location,"Las Vegas, NV",gdshowsdb,242b3f17-b910-4be8-bc48-5ac38713b72a
+1991-04-28,1,location,"Las Vegas, NV",jerrybase,https://jerrybase.com/events/19910428-01
+1991-04-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910428-01
+1991-04-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910428-01
+1991-04-28,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910428-01
+1991-04-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910428-01
+1991-04-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910428-01
+1991-04-28,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910428-01
+1991-04-28,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910428-01
+1991-04-28,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19910428-01
+1991-04-28,1,venue,Sam Boyd Silver Bowl,deadlists,https://www.deadlists.com/index.php?show=2095&embed=1
 1991-04-28,1,venue,Sam Boyd Silver Bowl,gdshowsdb,242b3f17-b910-4be8-bc48-5ac38713b72a
+1991-04-28,1,venue,Sam Boyd Silver Bowl,jerrybase,https://jerrybase.com/events/19910428-01
 1991-04-28,1,venue,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive,shows.csv 1991-04-28
+1991-05-03,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=2096&embed=1
 1991-05-03,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1991-05-03
 1991-05-03,1,location,"Sacramento, CA",gdshowsdb,583937ba-1431-4b4c-a163-b3ee7f5cfe2b
+1991-05-03,1,location,"Sacramento, CA",jerrybase,https://jerrybase.com/events/19910503-01
+1991-05-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910503-01
+1991-05-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910503-01
+1991-05-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910503-01
+1991-05-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910503-01
+1991-05-03,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910503-01
+1991-05-03,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910503-01
+1991-05-03,1,tag,benefit,jerrybase,https://jerrybase.com/events/19910503-01
 1991-05-03,1,venue,Cal Expo,deadlyarchive,shows.csv 1991-05-03
+1991-05-03,1,venue,Cal Expo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2096&embed=1
 1991-05-03,1,venue,Cal Expo Amphitheatre,gdshowsdb,583937ba-1431-4b4c-a163-b3ee7f5cfe2b
+1991-05-03,1,venue,Cal Expo Amphitheatre,jerrybase,https://jerrybase.com/events/19910503-01
+1991-05-04,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=2097&embed=1
 1991-05-04,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1991-05-04
 1991-05-04,1,location,"Sacramento, CA",gdshowsdb,d128640d-ce76-431c-b586-f4886f7ba1c1
+1991-05-04,1,location,"Sacramento, CA",jerrybase,https://jerrybase.com/events/19910504-01
+1991-05-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910504-01
+1991-05-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910504-01
+1991-05-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910504-01
+1991-05-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910504-01
+1991-05-04,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910504-01
+1991-05-04,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910504-01
 1991-05-04,1,venue,Cal Expo,deadlyarchive,shows.csv 1991-05-04
+1991-05-04,1,venue,Cal Expo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2097&embed=1
 1991-05-04,1,venue,Cal Expo Amphitheatre,gdshowsdb,d128640d-ce76-431c-b586-f4886f7ba1c1
+1991-05-04,1,venue,Cal Expo Amphitheatre,jerrybase,https://jerrybase.com/events/19910504-01
+1991-05-05,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=2098&embed=1
 1991-05-05,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1991-05-05
 1991-05-05,1,location,"Sacramento, CA",gdshowsdb,9f271c6d-3e66-44bd-8d0b-0eb39c2248b2
+1991-05-05,1,location,"Sacramento, CA",jerrybase,https://jerrybase.com/events/19910505-01
+1991-05-05,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910505-01
+1991-05-05,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910505-01
+1991-05-05,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910505-01
+1991-05-05,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910505-01
+1991-05-05,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910505-01
+1991-05-05,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910505-01
 1991-05-05,1,venue,Cal Expo,deadlyarchive,shows.csv 1991-05-05
+1991-05-05,1,venue,Cal Expo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2098&embed=1
 1991-05-05,1,venue,Cal Expo Amphitheatre,gdshowsdb,9f271c6d-3e66-44bd-8d0b-0eb39c2248b2
+1991-05-05,1,venue,Cal Expo Amphitheatre,jerrybase,https://jerrybase.com/events/19910505-01
+1991-05-10,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2099&embed=1
 1991-05-10,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1991-05-10
 1991-05-10,1,location,"Mountain View, CA",gdshowsdb,69b980aa-c0bd-4df7-adf1-e2d35eb01fe6
+1991-05-10,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19910510-01
+1991-05-10,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910510-01
+1991-05-10,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910510-01
+1991-05-10,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910510-01
+1991-05-10,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910510-01
+1991-05-10,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910510-01
+1991-05-10,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910510-01
+1991-05-10,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910510-01
+1991-05-10,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2099&embed=1
 1991-05-10,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1991-05-10
 1991-05-10,1,venue,Shoreline Amphitheatre,gdshowsdb,69b980aa-c0bd-4df7-adf1-e2d35eb01fe6
+1991-05-10,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19910510-01
+1991-05-11,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2100&embed=1
 1991-05-11,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1991-05-11
 1991-05-11,1,location,"Mountain View, CA",gdshowsdb,2cb34847-89db-4970-ae41-42cb19fdad42
+1991-05-11,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19910511-01
+1991-05-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910511-01
+1991-05-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910511-01
+1991-05-11,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910511-01
+1991-05-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910511-01
+1991-05-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910511-01
+1991-05-11,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910511-01
+1991-05-11,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910511-01
+1991-05-11,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2100&embed=1
 1991-05-11,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1991-05-11
 1991-05-11,1,venue,Shoreline Amphitheatre,gdshowsdb,2cb34847-89db-4970-ae41-42cb19fdad42
+1991-05-11,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19910511-01
+1991-05-12,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2101&embed=1
 1991-05-12,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1991-05-12
 1991-05-12,1,location,"Mountain View, CA",gdshowsdb,50eb0087-791b-42f4-aaa6-d0a2085b41c3
+1991-05-12,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19910512-01
+1991-05-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910512-01
+1991-05-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910512-01
+1991-05-12,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910512-01
+1991-05-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910512-01
+1991-05-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910512-01
+1991-05-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910512-01
+1991-05-12,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910512-01
+1991-05-12,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910512-01
+1991-05-12,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2101&embed=1
 1991-05-12,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1991-05-12
 1991-05-12,1,venue,Shoreline Amphitheatre,gdshowsdb,50eb0087-791b-42f4-aaa6-d0a2085b41c3
+1991-05-12,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19910512-01
+1991-06-01,1,location,"Los Angeles, CA",deadlists,https://www.deadlists.com/index.php?show=2102&embed=1
 1991-06-01,1,location,"Los Angeles, CA",deadlyarchive,shows.csv 1991-06-01
 1991-06-01,1,location,"Los Angeles, CA",gdshowsdb,71651260-0faa-4bed-8182-ed6c029e5ea1
+1991-06-01,1,location,"Los Angeles, CA",jerrybase,https://jerrybase.com/events/19910601-01
+1991-06-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910601-01
+1991-06-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910601-01
+1991-06-01,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910601-01
+1991-06-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910601-01
+1991-06-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910601-01
+1991-06-01,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910601-01
+1991-06-01,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910601-01
+1991-06-01,1,venue,L.A. Memorial Coliseum,deadlists,https://www.deadlists.com/index.php?show=2102&embed=1
 1991-06-01,1,venue,Los Angeles Coliseum,deadlyarchive,shows.csv 1991-06-01
 1991-06-01,1,venue,Los Angeles Memorial Coliseum,gdshowsdb,71651260-0faa-4bed-8182-ed6c029e5ea1
+1991-06-01,1,venue,Los Angeles Memorial Coliseum,jerrybase,https://jerrybase.com/events/19910601-01
+1991-06-06,1,location,"Noblesville, IN",deadlists,https://www.deadlists.com/index.php?show=2103&embed=1
 1991-06-06,1,location,"Noblesville, IN",deadlyarchive,shows.csv 1991-06-06
 1991-06-06,1,location,"Noblesville, IN",gdshowsdb,3f7c0a18-ee44-4bed-a65b-72dda9f172f0
+1991-06-06,1,location,"Noblesville, IN",jerrybase,https://jerrybase.com/events/19910606-01
+1991-06-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910606-01
+1991-06-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910606-01
+1991-06-06,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910606-01
+1991-06-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910606-01
+1991-06-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910606-01
+1991-06-06,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910606-01
+1991-06-06,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910606-01
+1991-06-06,1,venue,Deer Creek Music Center,deadlists,https://www.deadlists.com/index.php?show=2103&embed=1
 1991-06-06,1,venue,Deer Creek Music Center,deadlyarchive,shows.csv 1991-06-06
 1991-06-06,1,venue,Deer Creek Music Center,gdshowsdb,3f7c0a18-ee44-4bed-a65b-72dda9f172f0
+1991-06-06,1,venue,Deer Creek Music Center,jerrybase,https://jerrybase.com/events/19910606-01
+1991-06-07,1,location,"Noblesville, IN",deadlists,https://www.deadlists.com/index.php?show=2104&embed=1
 1991-06-07,1,location,"Noblesville, IN",deadlyarchive,shows.csv 1991-06-07
 1991-06-07,1,location,"Noblesville, IN",gdshowsdb,02791d53-051e-435f-a5d8-0be3f4b2ec41
+1991-06-07,1,location,"Noblesville, IN",jerrybase,https://jerrybase.com/events/19910607-01
+1991-06-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910607-01
+1991-06-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910607-01
+1991-06-07,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910607-01
+1991-06-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910607-01
+1991-06-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910607-01
+1991-06-07,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910607-01
+1991-06-07,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910607-01
+1991-06-07,1,venue,Deer Creek Music Center,deadlists,https://www.deadlists.com/index.php?show=2104&embed=1
 1991-06-07,1,venue,Deer Creek Music Center,deadlyarchive,shows.csv 1991-06-07
 1991-06-07,1,venue,Deer Creek Music Center,gdshowsdb,02791d53-051e-435f-a5d8-0be3f4b2ec41
+1991-06-07,1,venue,Deer Creek Music Center,jerrybase,https://jerrybase.com/events/19910607-01
+1991-06-09,1,location,"Hebron, OH",deadlists,https://www.deadlists.com/index.php?show=2105&embed=1
 1991-06-09,1,location,"Hebron, OH",deadlyarchive,shows.csv 1991-06-09
 1991-06-09,1,location,"Thornville, OH",gdshowsdb,b76b149c-b899-420f-9739-9e7783213592
+1991-06-09,1,location,"Thornville, OH",jerrybase,https://jerrybase.com/events/19910609-01
+1991-06-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910609-01
+1991-06-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910609-01
+1991-06-09,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910609-01
+1991-06-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910609-01
+1991-06-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910609-01
+1991-06-09,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910609-01
+1991-06-09,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910609-01
+1991-06-09,1,venue,Buckeye Lake Music Center,deadlists,https://www.deadlists.com/index.php?show=2105&embed=1
 1991-06-09,1,venue,Buckeye Lake Music Center,deadlyarchive,shows.csv 1991-06-09
 1991-06-09,1,venue,Buckeye Lake Music Center,gdshowsdb,b76b149c-b899-420f-9739-9e7783213592
+1991-06-09,1,venue,Buckeye Lake Music Center,jerrybase,https://jerrybase.com/events/19910609-01
+1991-06-11,1,location,"Charlotte, NC",deadlists,https://www.deadlists.com/index.php?show=2106&embed=1
 1991-06-11,1,location,"Charlotte, NC",deadlyarchive,shows.csv 1991-06-11
 1991-06-11,1,location,"Charlotte, NC",gdshowsdb,51b2bd1b-1d23-4707-89d6-40c874efb07b
+1991-06-11,1,location,"Charlotte, NC",jerrybase,https://jerrybase.com/events/19910611-01
+1991-06-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910611-01
+1991-06-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910611-01
+1991-06-11,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910611-01
+1991-06-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910611-01
+1991-06-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910611-01
+1991-06-11,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910611-01
+1991-06-11,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910611-01
+1991-06-11,1,venue,Charlotte Coliseum,deadlists,https://www.deadlists.com/index.php?show=2106&embed=1
 1991-06-11,1,venue,Charlotte Coliseum,deadlyarchive,shows.csv 1991-06-11
 1991-06-11,1,venue,Charlotte Coliseum,gdshowsdb,51b2bd1b-1d23-4707-89d6-40c874efb07b
+1991-06-11,1,venue,Charlotte Coliseum,jerrybase,https://jerrybase.com/events/19910611-01
+1991-06-12,1,location,"Charlotte, NC",deadlists,https://www.deadlists.com/index.php?show=2107&embed=1
 1991-06-12,1,location,"Charlotte, NC",deadlyarchive,shows.csv 1991-06-12
 1991-06-12,1,location,"Charlotte, NC",gdshowsdb,f6fec9d5-8b27-4234-b16f-b1643453aa1c
+1991-06-12,1,location,"Charlotte, NC",jerrybase,https://jerrybase.com/events/19910612-01
+1991-06-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910612-01
+1991-06-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910612-01
+1991-06-12,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910612-01
+1991-06-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910612-01
+1991-06-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910612-01
+1991-06-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910612-01
+1991-06-12,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910612-01
+1991-06-12,1,venue,Charlotte Coliseum,deadlists,https://www.deadlists.com/index.php?show=2107&embed=1
 1991-06-12,1,venue,Charlotte Coliseum,deadlyarchive,shows.csv 1991-06-12
 1991-06-12,1,venue,Charlotte Coliseum,gdshowsdb,f6fec9d5-8b27-4234-b16f-b1643453aa1c
+1991-06-12,1,venue,Charlotte Coliseum,jerrybase,https://jerrybase.com/events/19910612-01
+1991-06-14,1,location,"Washington, DC",deadlists,https://www.deadlists.com/index.php?show=2108&embed=1
 1991-06-14,1,location,"Washington, DC",deadlyarchive,shows.csv 1991-06-14
 1991-06-14,1,location,"Washington, DC",gdshowsdb,5ce05f70-a848-4623-9096-39c9b318719c
+1991-06-14,1,location,"Washington, DC",jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-14,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-14,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-14,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-14,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-14,1,venue,RFK Stadium,deadlists,https://www.deadlists.com/index.php?show=2108&embed=1
 1991-06-14,1,venue,Robert F. Kennedy Stadium,deadlyarchive,shows.csv 1991-06-14
 1991-06-14,1,venue,Robert F. Kennedy Stadium,gdshowsdb,5ce05f70-a848-4623-9096-39c9b318719c
+1991-06-14,1,venue,Robert F. Kennedy Stadium,jerrybase,https://jerrybase.com/events/19910614-01
+1991-06-16,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=2109&embed=1
 1991-06-16,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1991-06-16
 1991-06-16,1,location,"East Rutherford, NJ",gdshowsdb,2a2e371e-5352-45a5-bcd9-9fd3e21159ac
+1991-06-16,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,tag,tv-broadcast,jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-16,1,venue,Giants Stadium,deadlists,https://www.deadlists.com/index.php?show=2109&embed=1
 1991-06-16,1,venue,Giants Stadium,deadlyarchive,shows.csv 1991-06-16
 1991-06-16,1,venue,Giants Stadium,gdshowsdb,2a2e371e-5352-45a5-bcd9-9fd3e21159ac
+1991-06-16,1,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19910616-01
+1991-06-17,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=2110&embed=1
 1991-06-17,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1991-06-17
 1991-06-17,1,location,"East Rutherford, NJ",gdshowsdb,f2421acb-25f4-4e42-9919-274b56300a67
+1991-06-17,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,tag,tv-broadcast,jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-17,1,venue,Giants Stadium,deadlists,https://www.deadlists.com/index.php?show=2110&embed=1
 1991-06-17,1,venue,Giants Stadium,deadlyarchive,shows.csv 1991-06-17
 1991-06-17,1,venue,Giants Stadium,gdshowsdb,f2421acb-25f4-4e42-9919-274b56300a67
+1991-06-17,1,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19910617-01
+1991-06-19,1,location,"Clarkston, MI",deadlists,https://www.deadlists.com/index.php?show=2111&embed=1
 1991-06-19,1,location,"Clarkston, MI",deadlyarchive,shows.csv 1991-06-19
 1991-06-19,1,location,"Clarkston, MI",gdshowsdb,4721faa5-ca59-439c-b273-ec655b1b082e
+1991-06-19,1,location,"Clarkston, MI",jerrybase,https://jerrybase.com/events/19910619-01
+1991-06-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910619-01
+1991-06-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910619-01
+1991-06-19,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910619-01
+1991-06-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910619-01
+1991-06-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910619-01
+1991-06-19,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910619-01
+1991-06-19,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910619-01
+1991-06-19,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910619-01
 1991-06-19,1,venue,Pine Knob Music Theater,deadlyarchive,shows.csv 1991-06-19
+1991-06-19,1,venue,Pine Knob Music Theatre,deadlists,https://www.deadlists.com/index.php?show=2111&embed=1
 1991-06-19,1,venue,Pine Knob Music Theatre,gdshowsdb,4721faa5-ca59-439c-b273-ec655b1b082e
+1991-06-19,1,venue,Pine Knob Music Theatre,jerrybase,https://jerrybase.com/events/19910619-01
+1991-06-20,1,location,"Clarkston, MI",deadlists,https://www.deadlists.com/index.php?show=2112&embed=1
 1991-06-20,1,location,"Clarkston, MI",deadlyarchive,shows.csv 1991-06-20
 1991-06-20,1,location,"Clarkston, MI",gdshowsdb,130bb7d9-6087-418c-a215-786afe252abf
+1991-06-20,1,location,"Clarkston, MI",jerrybase,https://jerrybase.com/events/19910620-01
+1991-06-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910620-01
+1991-06-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910620-01
+1991-06-20,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910620-01
+1991-06-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910620-01
+1991-06-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910620-01
+1991-06-20,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910620-01
+1991-06-20,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910620-01
+1991-06-20,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910620-01
 1991-06-20,1,venue,Pine Knob Music Theater,deadlyarchive,shows.csv 1991-06-20
+1991-06-20,1,venue,Pine Knob Music Theatre,deadlists,https://www.deadlists.com/index.php?show=2112&embed=1
 1991-06-20,1,venue,Pine Knob Music Theatre,gdshowsdb,130bb7d9-6087-418c-a215-786afe252abf
+1991-06-20,1,venue,Pine Knob Music Theatre,jerrybase,https://jerrybase.com/events/19910620-01
+1991-06-22,1,location,"Chicago, IL",deadlists,https://www.deadlists.com/index.php?show=2113&embed=1
 1991-06-22,1,location,"Chicago, IL",deadlyarchive,shows.csv 1991-06-22
 1991-06-22,1,location,"Chicago, IL",gdshowsdb,7600437a-002d-4dc5-93eb-4ae79924d89f
+1991-06-22,1,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-22,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-22,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-22,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-22,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-22,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-22,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-22,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-22,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-22,1,venue,Soldier Field,deadlists,https://www.deadlists.com/index.php?show=2113&embed=1
 1991-06-22,1,venue,Soldier Field,deadlyarchive,shows.csv 1991-06-22
 1991-06-22,1,venue,Soldier Field,gdshowsdb,7600437a-002d-4dc5-93eb-4ae79924d89f
+1991-06-22,1,venue,Soldier Field,jerrybase,https://jerrybase.com/events/19910622-01
+1991-06-24,1,location,"Bonner Springs, KS",deadlists,https://www.deadlists.com/index.php?show=2114&embed=1
 1991-06-24,1,location,"Bonner Springs, KS",deadlyarchive,shows.csv 1991-06-24
 1991-06-24,1,location,"Bonner Springs, KS",gdshowsdb,3e80f614-c98a-457f-83fe-1c162d89e8e5
+1991-06-24,1,location,"Bonner Springs, KS",jerrybase,https://jerrybase.com/events/19910624-01
+1991-06-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910624-01
+1991-06-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910624-01
+1991-06-24,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910624-01
+1991-06-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910624-01
+1991-06-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910624-01
+1991-06-24,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910624-01
+1991-06-24,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910624-01
 1991-06-24,1,venue,Sandstone Amphitheater,gdshowsdb,3e80f614-c98a-457f-83fe-1c162d89e8e5
+1991-06-24,1,venue,Sandstone Amphitheater,jerrybase,https://jerrybase.com/events/19910624-01
+1991-06-24,1,venue,Sandstone Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2114&embed=1
 1991-06-24,1,venue,Sandstone Ampitheatre,deadlyarchive,shows.csv 1991-06-24
+1991-06-25,1,location,"Bonner Springs, KS",deadlists,https://www.deadlists.com/index.php?show=2115&embed=1
 1991-06-25,1,location,"Bonner Springs, KS",deadlyarchive,shows.csv 1991-06-25
 1991-06-25,1,location,"Bonner Springs, KS",gdshowsdb,edaf1bc9-57ec-464f-b482-dfb2308d8e21
+1991-06-25,1,location,"Bonner Springs, KS",jerrybase,https://jerrybase.com/events/19910625-01
+1991-06-25,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910625-01
+1991-06-25,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910625-01
+1991-06-25,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910625-01
+1991-06-25,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910625-01
+1991-06-25,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910625-01
+1991-06-25,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910625-01
+1991-06-25,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910625-01
 1991-06-25,1,venue,Sandstone Amphitheater,gdshowsdb,edaf1bc9-57ec-464f-b482-dfb2308d8e21
+1991-06-25,1,venue,Sandstone Amphitheater,jerrybase,https://jerrybase.com/events/19910625-01
+1991-06-25,1,venue,Sandstone Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2115&embed=1
 1991-06-25,1,venue,Sandstone Ampitheatre,deadlyarchive,shows.csv 1991-06-25
+1991-06-28,1,location,"Denver, CO",deadlists,https://www.deadlists.com/index.php?show=2116&embed=1
 1991-06-28,1,location,"Denver, CO",deadlyarchive,shows.csv 1991-06-28
 1991-06-28,1,location,"Denver, CO",gdshowsdb,eddae89d-1223-410f-9e05-6f4f1491ebe9
+1991-06-28,1,location,"Denver, CO",jerrybase,https://jerrybase.com/events/19910628-01
+1991-06-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910628-01
+1991-06-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910628-01
+1991-06-28,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910628-01
+1991-06-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910628-01
+1991-06-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910628-01
+1991-06-28,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910628-01
+1991-06-28,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910628-01
+1991-06-28,1,venue,Mile High Stadium,deadlists,https://www.deadlists.com/index.php?show=2116&embed=1
 1991-06-28,1,venue,Mile High Stadium,deadlyarchive,shows.csv 1991-06-28
 1991-06-28,1,venue,Mile High Stadium,gdshowsdb,eddae89d-1223-410f-9e05-6f4f1491ebe9
+1991-06-28,1,venue,Mile High Stadium,jerrybase,https://jerrybase.com/events/19910628-01
+1991-08-12,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=2117&embed=1
 1991-08-12,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1991-08-12
 1991-08-12,1,location,"Sacramento, CA",gdshowsdb,182eca81-da20-4b89-9ba0-78fa19187d03
+1991-08-12,1,location,"Sacramento, CA",jerrybase,https://jerrybase.com/events/19910812-01
+1991-08-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910812-01
+1991-08-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910812-01
+1991-08-12,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910812-01
+1991-08-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910812-01
+1991-08-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910812-01
+1991-08-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910812-01
+1991-08-12,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910812-01
+1991-08-12,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910812-01
 1991-08-12,1,venue,Cal Expo,deadlyarchive,shows.csv 1991-08-12
+1991-08-12,1,venue,Cal Expo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2117&embed=1
 1991-08-12,1,venue,Cal Expo Amphitheatre,gdshowsdb,182eca81-da20-4b89-9ba0-78fa19187d03
+1991-08-12,1,venue,Cal Expo Amphitheatre,jerrybase,https://jerrybase.com/events/19910812-01
+1991-08-13,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=2118&embed=1
 1991-08-13,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1991-08-13
 1991-08-13,1,location,"Sacramento, CA",gdshowsdb,35392528-0dce-4146-8e34-9b8faee9f5a1
+1991-08-13,1,location,"Sacramento, CA",jerrybase,https://jerrybase.com/events/19910813-01
+1991-08-13,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910813-01
+1991-08-13,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910813-01
+1991-08-13,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910813-01
+1991-08-13,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910813-01
+1991-08-13,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910813-01
+1991-08-13,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910813-01
+1991-08-13,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910813-01
+1991-08-13,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910813-01
 1991-08-13,1,venue,Cal Expo,deadlyarchive,shows.csv 1991-08-13
+1991-08-13,1,venue,Cal Expo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2118&embed=1
 1991-08-13,1,venue,Cal Expo Amphitheatre,gdshowsdb,35392528-0dce-4146-8e34-9b8faee9f5a1
+1991-08-13,1,venue,Cal Expo Amphitheatre,jerrybase,https://jerrybase.com/events/19910813-01
+1991-08-14,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=2119&embed=1
 1991-08-14,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1991-08-14
 1991-08-14,1,location,"Sacramento, CA",gdshowsdb,9bacd30a-492f-4b3f-808a-405646aa4dc2
+1991-08-14,1,location,"Sacramento, CA",jerrybase,https://jerrybase.com/events/19910814-01
+1991-08-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910814-01
+1991-08-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910814-01
+1991-08-14,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910814-01
+1991-08-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910814-01
+1991-08-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910814-01
+1991-08-14,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910814-01
+1991-08-14,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910814-01
 1991-08-14,1,venue,Cal Expo,deadlyarchive,shows.csv 1991-08-14
+1991-08-14,1,venue,Cal Expo Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2119&embed=1
 1991-08-14,1,venue,Cal Expo Amphitheatre,gdshowsdb,9bacd30a-492f-4b3f-808a-405646aa4dc2
+1991-08-14,1,venue,Cal Expo Amphitheatre,jerrybase,https://jerrybase.com/events/19910814-01
+1991-08-16,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2120&embed=1
 1991-08-16,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1991-08-16
 1991-08-16,1,location,"Mountain View, CA",gdshowsdb,a3269d75-aa77-4c31-b0ce-080175822315
+1991-08-16,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-16,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-16,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-16,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-16,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-16,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2120&embed=1
 1991-08-16,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1991-08-16
 1991-08-16,1,venue,Shoreline Amphitheatre,gdshowsdb,a3269d75-aa77-4c31-b0ce-080175822315
+1991-08-16,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19910816-01
+1991-08-17,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2121&embed=1
 1991-08-17,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1991-08-17
 1991-08-17,1,location,"Mountain View, CA",gdshowsdb,22fbdb1e-d212-4a5e-bb7f-57b013433025
+1991-08-17,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-17,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-17,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-17,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-17,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-17,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2121&embed=1
 1991-08-17,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1991-08-17
 1991-08-17,1,venue,Shoreline Amphitheatre,gdshowsdb,22fbdb1e-d212-4a5e-bb7f-57b013433025
+1991-08-17,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19910817-01
+1991-08-18,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2122&embed=1
 1991-08-18,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1991-08-18
 1991-08-18,1,location,"Mountain View, CA",gdshowsdb,e12ab1ef-360f-46a4-b992-7c21444e2b79
+1991-08-18,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19910818-01
+1991-08-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910818-01
+1991-08-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910818-01
+1991-08-18,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910818-01
+1991-08-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910818-01
+1991-08-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910818-01
+1991-08-18,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910818-01
+1991-08-18,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910818-01
+1991-08-18,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910818-01
+1991-08-18,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2122&embed=1
 1991-08-18,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1991-08-18
 1991-08-18,1,venue,Shoreline Amphitheatre,gdshowsdb,e12ab1ef-360f-46a4-b992-7c21444e2b79
+1991-08-18,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19910818-01
+1991-09-04,1,location,"Richfield, OH",deadlists,https://www.deadlists.com/index.php?show=2123&embed=1
 1991-09-04,1,location,"Richfield, OH",deadlyarchive,shows.csv 1991-09-04
 1991-09-04,1,location,"Richfield, OH",gdshowsdb,bbff6d31-74c2-4cf4-ac4a-55751f9b80c1
+1991-09-04,1,location,"Richfield, OH",jerrybase,https://jerrybase.com/events/19910904-01
+1991-09-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910904-01
+1991-09-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910904-01
+1991-09-04,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910904-01
+1991-09-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910904-01
+1991-09-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910904-01
+1991-09-04,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910904-01
+1991-09-04,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910904-01
+1991-09-04,1,venue,Richfield Coliseum,deadlists,https://www.deadlists.com/index.php?show=2123&embed=1
 1991-09-04,1,venue,Richfield Coliseum,deadlyarchive,shows.csv 1991-09-04
 1991-09-04,1,venue,Richfield Coliseum,gdshowsdb,bbff6d31-74c2-4cf4-ac4a-55751f9b80c1
+1991-09-04,1,venue,Richfield Coliseum,jerrybase,https://jerrybase.com/events/19910904-01
+1991-09-05,1,location,"Richfield, OH",deadlists,https://www.deadlists.com/index.php?show=2124&embed=1
 1991-09-05,1,location,"Richfield, OH",deadlyarchive,shows.csv 1991-09-05
 1991-09-05,1,location,"Richfield, OH",gdshowsdb,1f75c6bc-be30-43c6-b12e-177e2f73274d
+1991-09-05,1,location,"Richfield, OH",jerrybase,https://jerrybase.com/events/19910905-01
+1991-09-05,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910905-01
+1991-09-05,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910905-01
+1991-09-05,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910905-01
+1991-09-05,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910905-01
+1991-09-05,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910905-01
+1991-09-05,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910905-01
+1991-09-05,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910905-01
+1991-09-05,1,venue,Richfield Coliseum,deadlists,https://www.deadlists.com/index.php?show=2124&embed=1
 1991-09-05,1,venue,Richfield Coliseum,deadlyarchive,shows.csv 1991-09-05
 1991-09-05,1,venue,Richfield Coliseum,gdshowsdb,1f75c6bc-be30-43c6-b12e-177e2f73274d
+1991-09-05,1,venue,Richfield Coliseum,jerrybase,https://jerrybase.com/events/19910905-01
+1991-09-06,1,location,"Richfield, OH",deadlists,https://www.deadlists.com/index.php?show=2125&embed=1
 1991-09-06,1,location,"Richfield, OH",deadlyarchive,shows.csv 1991-09-06
 1991-09-06,1,location,"Richfield, OH",gdshowsdb,e83acec1-eadf-48e1-9c1d-b8e0743f5268
+1991-09-06,1,location,"Richfield, OH",jerrybase,https://jerrybase.com/events/19910906-01
+1991-09-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910906-01
+1991-09-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910906-01
+1991-09-06,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910906-01
+1991-09-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910906-01
+1991-09-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910906-01
+1991-09-06,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910906-01
+1991-09-06,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910906-01
+1991-09-06,1,venue,Richfield Coliseum,deadlists,https://www.deadlists.com/index.php?show=2125&embed=1
 1991-09-06,1,venue,Richfield Coliseum,deadlyarchive,shows.csv 1991-09-06
 1991-09-06,1,venue,Richfield Coliseum,gdshowsdb,e83acec1-eadf-48e1-9c1d-b8e0743f5268
+1991-09-06,1,venue,Richfield Coliseum,jerrybase,https://jerrybase.com/events/19910906-01
+1991-09-08,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2126&embed=1
 1991-09-08,1,location,"New York, NY",deadlyarchive,shows.csv 1991-09-08
 1991-09-08,1,location,"New York, NY",gdshowsdb,0fec92e5-eaa3-42b0-a656-575255488e7a
+1991-09-08,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19910908-01
+1991-09-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910908-01
+1991-09-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910908-01
+1991-09-08,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910908-01
+1991-09-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910908-01
+1991-09-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910908-01
+1991-09-08,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910908-01
+1991-09-08,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910908-01
+1991-09-08,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2126&embed=1
 1991-09-08,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1991-09-08
 1991-09-08,1,venue,Madison Square Garden,gdshowsdb,0fec92e5-eaa3-42b0-a656-575255488e7a
+1991-09-08,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19910908-01
+1991-09-09,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2127&embed=1
 1991-09-09,1,location,"New York, NY",deadlyarchive,shows.csv 1991-09-09
 1991-09-09,1,location,"New York, NY",gdshowsdb,769362d3-6f9f-4bcf-80f5-e4d57d64b485
+1991-09-09,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19910909-01
+1991-09-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910909-01
+1991-09-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910909-01
+1991-09-09,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910909-01
+1991-09-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910909-01
+1991-09-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910909-01
+1991-09-09,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910909-01
+1991-09-09,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910909-01
+1991-09-09,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2127&embed=1
 1991-09-09,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1991-09-09
 1991-09-09,1,venue,Madison Square Garden,gdshowsdb,769362d3-6f9f-4bcf-80f5-e4d57d64b485
+1991-09-09,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19910909-01
+1991-09-10,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2128&embed=1
 1991-09-10,1,location,"New York, NY",deadlyarchive,shows.csv 1991-09-10
 1991-09-10,1,location,"New York, NY",gdshowsdb,5b00d461-26ab-4e83-84bf-32e22bbdf961
+1991-09-10,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-10,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-10,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-10,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-10,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-10,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-10,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-10,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-10,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-10,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2128&embed=1
 1991-09-10,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1991-09-10
 1991-09-10,1,venue,Madison Square Garden,gdshowsdb,5b00d461-26ab-4e83-84bf-32e22bbdf961
+1991-09-10,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19910910-01
+1991-09-12,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2129&embed=1
 1991-09-12,1,location,"New York, NY",deadlyarchive,shows.csv 1991-09-12
 1991-09-12,1,location,"New York, NY",gdshowsdb,db9b13b1-ea1d-4344-b62a-13da15f102ff
+1991-09-12,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-12,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-12,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-12,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-12,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2129&embed=1
 1991-09-12,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1991-09-12
 1991-09-12,1,venue,Madison Square Garden,gdshowsdb,db9b13b1-ea1d-4344-b62a-13da15f102ff
+1991-09-12,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19910912-01
+1991-09-13,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2130&embed=1
 1991-09-13,1,location,"New York, NY",deadlyarchive,shows.csv 1991-09-13
 1991-09-13,1,location,"New York, NY",gdshowsdb,ef23b2c7-f437-4b29-83bb-fbe23133d682
+1991-09-13,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19910913-01
+1991-09-13,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910913-01
+1991-09-13,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910913-01
+1991-09-13,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910913-01
+1991-09-13,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910913-01
+1991-09-13,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910913-01
+1991-09-13,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910913-01
+1991-09-13,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910913-01
+1991-09-13,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2130&embed=1
 1991-09-13,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1991-09-13
 1991-09-13,1,venue,Madison Square Garden,gdshowsdb,ef23b2c7-f437-4b29-83bb-fbe23133d682
+1991-09-13,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19910913-01
+1991-09-14,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2131&embed=1
 1991-09-14,1,location,"New York, NY",deadlyarchive,shows.csv 1991-09-14
 1991-09-14,1,location,"New York, NY",gdshowsdb,be55e060-84a1-483e-a066-dd32b7fc05fc
+1991-09-14,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19910914-01
+1991-09-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910914-01
+1991-09-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910914-01
+1991-09-14,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910914-01
+1991-09-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910914-01
+1991-09-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910914-01
+1991-09-14,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910914-01
+1991-09-14,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910914-01
+1991-09-14,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2131&embed=1
 1991-09-14,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1991-09-14
 1991-09-14,1,venue,Madison Square Garden,gdshowsdb,be55e060-84a1-483e-a066-dd32b7fc05fc
+1991-09-14,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19910914-01
+1991-09-16,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2132&embed=1
 1991-09-16,1,location,"New York, NY",deadlyarchive,shows.csv 1991-09-16
 1991-09-16,1,location,"New York, NY",gdshowsdb,c8384fa8-4fcd-41dc-8403-934c60dcffb5
+1991-09-16,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19910916-01
+1991-09-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910916-01
+1991-09-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910916-01
+1991-09-16,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910916-01
+1991-09-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910916-01
+1991-09-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910916-01
+1991-09-16,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910916-01
+1991-09-16,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910916-01
+1991-09-16,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2132&embed=1
 1991-09-16,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1991-09-16
 1991-09-16,1,venue,Madison Square Garden,gdshowsdb,c8384fa8-4fcd-41dc-8403-934c60dcffb5
+1991-09-16,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19910916-01
+1991-09-17,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2133&embed=1
 1991-09-17,1,location,"New York, NY",deadlyarchive,shows.csv 1991-09-17
 1991-09-17,1,location,"New York, NY",gdshowsdb,e1ef0291-22a6-4855-a155-4a74ebcc5fab
+1991-09-17,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19910917-01
+1991-09-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910917-01
+1991-09-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910917-01
+1991-09-17,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910917-01
+1991-09-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910917-01
+1991-09-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910917-01
+1991-09-17,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910917-01
+1991-09-17,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910917-01
+1991-09-17,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2133&embed=1
 1991-09-17,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1991-09-17
 1991-09-17,1,venue,Madison Square Garden,gdshowsdb,e1ef0291-22a6-4855-a155-4a74ebcc5fab
+1991-09-17,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19910917-01
+1991-09-18,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2134&embed=1
 1991-09-18,1,location,"New York, NY",deadlyarchive,shows.csv 1991-09-18
 1991-09-18,1,location,"New York, NY",gdshowsdb,946a5e0a-7097-4cd1-b15d-eeb06d2c7929
+1991-09-18,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19910918-01
+1991-09-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910918-01
+1991-09-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910918-01
+1991-09-18,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910918-01
+1991-09-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910918-01
+1991-09-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910918-01
+1991-09-18,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910918-01
+1991-09-18,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910918-01
+1991-09-18,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2134&embed=1
 1991-09-18,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1991-09-18
 1991-09-18,1,venue,Madison Square Garden,gdshowsdb,946a5e0a-7097-4cd1-b15d-eeb06d2c7929
+1991-09-18,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19910918-01
+1991-09-20,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2135&embed=1
 1991-09-20,1,location,"Boston, MA",deadlyarchive,shows.csv 1991-09-20
 1991-09-20,1,location,"Boston, MA",gdshowsdb,c0653f56-e55a-408c-99df-a232bd91a6e7
+1991-09-20,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19910920-01
+1991-09-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910920-01
+1991-09-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910920-01
+1991-09-20,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910920-01
+1991-09-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910920-01
+1991-09-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910920-01
+1991-09-20,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910920-01
+1991-09-20,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910920-01
+1991-09-20,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2135&embed=1
 1991-09-20,1,venue,Boston Garden,deadlyarchive,shows.csv 1991-09-20
 1991-09-20,1,venue,Boston Garden,gdshowsdb,c0653f56-e55a-408c-99df-a232bd91a6e7
+1991-09-20,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19910920-01
+1991-09-21,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2136&embed=1
 1991-09-21,1,location,"Boston, MA",deadlyarchive,shows.csv 1991-09-21
 1991-09-21,1,location,"Boston, MA",gdshowsdb,3d6ec9d7-e1f8-4b33-8c34-301ac45a668c
+1991-09-21,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19910921-01
+1991-09-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910921-01
+1991-09-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910921-01
+1991-09-21,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910921-01
+1991-09-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910921-01
+1991-09-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910921-01
+1991-09-21,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910921-01
+1991-09-21,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910921-01
+1991-09-21,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2136&embed=1
 1991-09-21,1,venue,Boston Garden,deadlyarchive,shows.csv 1991-09-21
 1991-09-21,1,venue,Boston Garden,gdshowsdb,3d6ec9d7-e1f8-4b33-8c34-301ac45a668c
+1991-09-21,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19910921-01
 1991-09-22,1,location,"Boston, MA",deadlyarchive,shows.csv 1991-09-22
 1991-09-22,1,location,"Boston, MA",gdshowsdb,3f8ae7b3-68e7-4eb4-85f5-bc23f34788a6
 1991-09-22,1,venue,Boston Garden,deadlyarchive,shows.csv 1991-09-22
 1991-09-22,1,venue,Boston Garden,gdshowsdb,3f8ae7b3-68e7-4eb4-85f5-bc23f34788a6
+1991-09-22,2,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2137&embed=1
+1991-09-22,2,location,"Boston, MA",deadlyarchive,shows.csv 1991-09-22
+1991-09-22,2,location,"Boston, MA",gdshowsdb,3f8ae7b3-68e7-4eb4-85f5-bc23f34788a6
+1991-09-22,2,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19910922-02
+1991-09-22,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910922-02
+1991-09-22,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910922-02
+1991-09-22,2,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910922-02
+1991-09-22,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910922-02
+1991-09-22,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910922-02
+1991-09-22,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910922-02
+1991-09-22,2,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910922-02
+1991-09-22,2,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2137&embed=1
+1991-09-22,2,venue,Boston Garden,deadlyarchive,shows.csv 1991-09-22
+1991-09-22,2,venue,Boston Garden,gdshowsdb,3f8ae7b3-68e7-4eb4-85f5-bc23f34788a6
+1991-09-22,2,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19910922-02
+1991-09-24,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2138&embed=1
 1991-09-24,1,location,"Boston, MA",deadlyarchive,shows.csv 1991-09-24
 1991-09-24,1,location,"Boston, MA",gdshowsdb,22141c89-21da-4f78-aba0-52cc1fc3a026
+1991-09-24,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19910924-01
+1991-09-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910924-01
+1991-09-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910924-01
+1991-09-24,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910924-01
+1991-09-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910924-01
+1991-09-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910924-01
+1991-09-24,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910924-01
+1991-09-24,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910924-01
+1991-09-24,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2138&embed=1
 1991-09-24,1,venue,Boston Garden,deadlyarchive,shows.csv 1991-09-24
 1991-09-24,1,venue,Boston Garden,gdshowsdb,22141c89-21da-4f78-aba0-52cc1fc3a026
+1991-09-24,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19910924-01
+1991-09-25,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2139&embed=1
 1991-09-25,1,location,"Boston, MA",deadlyarchive,shows.csv 1991-09-25
 1991-09-25,1,location,"Boston, MA",gdshowsdb,4981dd7c-4305-4998-9eb7-272c9f6c367c
+1991-09-25,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-25,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-25,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-25,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-25,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-25,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-25,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-25,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-25,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-25,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2139&embed=1
 1991-09-25,1,venue,Boston Garden,deadlyarchive,shows.csv 1991-09-25
 1991-09-25,1,venue,Boston Garden,gdshowsdb,4981dd7c-4305-4998-9eb7-272c9f6c367c
+1991-09-25,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19910925-01
+1991-09-26,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2140&embed=1
 1991-09-26,1,location,"Boston, MA",deadlyarchive,shows.csv 1991-09-26
 1991-09-26,1,location,"Boston, MA",gdshowsdb,6f50a525-5ed6-44c6-9ee8-216fbfb969bd
+1991-09-26,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19910926-01
+1991-09-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19910926-01
+1991-09-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19910926-01
+1991-09-26,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19910926-01
+1991-09-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19910926-01
+1991-09-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19910926-01
+1991-09-26,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19910926-01
+1991-09-26,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19910926-01
+1991-09-26,1,tag,official-release,jerrybase,https://jerrybase.com/events/19910926-01
+1991-09-26,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2140&embed=1
 1991-09-26,1,venue,Boston Garden,deadlyarchive,shows.csv 1991-09-26
 1991-09-26,1,venue,Boston Garden,gdshowsdb,6f50a525-5ed6-44c6-9ee8-216fbfb969bd
+1991-09-26,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19910926-01
 1991-10-27,1,location,"Oakland, CA",deadlyarchive,shows.csv 1991-10-27
 1991-10-27,1,location,"Oakland, CA",gdshowsdb,0a17af30-0f0d-49f4-b0f4-925e7e6ab932
 1991-10-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1991-10-27
 1991-10-27,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,0a17af30-0f0d-49f4-b0f4-925e7e6ab932
+1991-10-27,2,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2141&embed=1
+1991-10-27,2,location,"Oakland, CA",deadlyarchive,shows.csv 1991-10-27
+1991-10-27,2,location,"Oakland, CA",gdshowsdb,0a17af30-0f0d-49f4-b0f4-925e7e6ab932
+1991-10-27,2,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19911027-02
+1991-10-27,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19911027-02
+1991-10-27,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19911027-02
+1991-10-27,2,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19911027-02
+1991-10-27,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19911027-02
+1991-10-27,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19911027-02
+1991-10-27,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19911027-02
+1991-10-27,2,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19911027-02
+1991-10-27,2,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1991-10-27
+1991-10-27,2,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,0a17af30-0f0d-49f4-b0f4-925e7e6ab932
+1991-10-27,2,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19911027-02
+1991-10-27,2,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2141&embed=1
+1991-10-28,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2142&embed=1
 1991-10-28,1,location,"Oakland, CA",deadlyarchive,shows.csv 1991-10-28
 1991-10-28,1,location,"Oakland, CA",gdshowsdb,b021918a-ade7-4991-a135-c2140838b462
+1991-10-28,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19911028-01
+1991-10-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19911028-01
+1991-10-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19911028-01
+1991-10-28,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19911028-01
+1991-10-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19911028-01
+1991-10-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19911028-01
+1991-10-28,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19911028-01
+1991-10-28,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19911028-01
 1991-10-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1991-10-28
 1991-10-28,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,b021918a-ade7-4991-a135-c2140838b462
+1991-10-28,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19911028-01
+1991-10-28,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2142&embed=1
+1991-10-30,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2143&embed=1
 1991-10-30,1,location,"Oakland, CA",deadlyarchive,shows.csv 1991-10-30
 1991-10-30,1,location,"Oakland, CA",gdshowsdb,1f45a470-dac1-4264-9660-2581cc543f18
+1991-10-30,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19911030-01
+1991-10-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19911030-01
+1991-10-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19911030-01
+1991-10-30,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19911030-01
+1991-10-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19911030-01
+1991-10-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19911030-01
+1991-10-30,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19911030-01
+1991-10-30,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19911030-01
 1991-10-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1991-10-30
 1991-10-30,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,1f45a470-dac1-4264-9660-2581cc543f18
+1991-10-30,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19911030-01
+1991-10-30,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2143&embed=1
+1991-10-31,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2144&embed=1
 1991-10-31,1,location,"Oakland, CA",deadlyarchive,shows.csv 1991-10-31
 1991-10-31,1,location,"Oakland, CA",gdshowsdb,2699f1f3-367b-4c44-bffd-07b40d7977da
+1991-10-31,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19911031-01
+1991-10-31,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19911031-01
+1991-10-31,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19911031-01
+1991-10-31,1,personnel,"Bruce Hornsby - piano, vocals",jerrybase,https://jerrybase.com/events/19911031-01
+1991-10-31,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19911031-01
+1991-10-31,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19911031-01
+1991-10-31,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19911031-01
+1991-10-31,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19911031-01
 1991-10-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1991-10-31
 1991-10-31,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,2699f1f3-367b-4c44-bffd-07b40d7977da
+1991-10-31,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19911031-01
+1991-10-31,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2144&embed=1
+1991-11-03,1,location,"San Francisco, CA",deadlists,https://www.deadlists.com/index.php?show=2145&embed=1
 1991-11-03,1,location,"San Francisco, CA",deadlyarchive,shows.csv 1991-11-03
 1991-11-03,1,location,"San Francisco, CA",gdshowsdb,c6bd2626-9d3c-444d-b6cf-fb1492ccc594
+1991-11-03,1,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19911103-01
+1991-11-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19911103-01
+1991-11-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19911103-01
+1991-11-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19911103-01
+1991-11-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19911103-01
+1991-11-03,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19911103-01
+1991-11-03,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19911103-01
+1991-11-03,1,tag,benefit,jerrybase,https://jerrybase.com/events/19911103-01
+1991-11-03,1,venue,Polo Field - Golden Gate Park,deadlists,https://www.deadlists.com/index.php?show=2145&embed=1
 1991-11-03,1,venue,"Polo Field, Golden Gate Park",deadlyarchive,shows.csv 1991-11-03
 1991-11-03,1,venue,"Polo Field, Golden Gate Park",gdshowsdb,c6bd2626-9d3c-444d-b6cf-fb1492ccc594
+1991-11-03,1,venue,"Polo Field, Golden Gate Park",jerrybase,https://jerrybase.com/events/19911103-01
+1991-12-27,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2146&embed=1
 1991-12-27,1,location,"Oakland, CA",deadlyarchive,shows.csv 1991-12-27
 1991-12-27,1,location,"Oakland, CA",gdshowsdb,81000e90-c46a-4168-9fe8-aaced1722174
+1991-12-27,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19911227-01
+1991-12-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19911227-01
+1991-12-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19911227-01
+1991-12-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19911227-01
+1991-12-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19911227-01
+1991-12-27,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19911227-01
+1991-12-27,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19911227-01
 1991-12-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1991-12-27
 1991-12-27,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,81000e90-c46a-4168-9fe8-aaced1722174
+1991-12-27,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19911227-01
+1991-12-27,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2146&embed=1
+1991-12-28,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2147&embed=1
 1991-12-28,1,location,"Oakland, CA",deadlyarchive,shows.csv 1991-12-28
 1991-12-28,1,location,"Oakland, CA",gdshowsdb,2232991d-78f4-4bc9-aa3b-85b8864956ab
+1991-12-28,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19911228-01
+1991-12-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19911228-01
+1991-12-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19911228-01
+1991-12-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19911228-01
+1991-12-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19911228-01
+1991-12-28,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19911228-01
+1991-12-28,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19911228-01
 1991-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1991-12-28
 1991-12-28,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,2232991d-78f4-4bc9-aa3b-85b8864956ab
+1991-12-28,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19911228-01
+1991-12-28,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2147&embed=1
+1991-12-30,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2148&embed=1
 1991-12-30,1,location,"Oakland, CA",deadlyarchive,shows.csv 1991-12-30
 1991-12-30,1,location,"Oakland, CA",gdshowsdb,e9c56ef7-dffb-4600-961e-21b8281d84e9
+1991-12-30,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19911230-01
+1991-12-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19911230-01
+1991-12-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19911230-01
+1991-12-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19911230-01
+1991-12-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19911230-01
+1991-12-30,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19911230-01
+1991-12-30,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19911230-01
 1991-12-30,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1991-12-30
 1991-12-30,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,e9c56ef7-dffb-4600-961e-21b8281d84e9
+1991-12-30,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19911230-01
+1991-12-30,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2148&embed=1
+1991-12-31,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2149&embed=1
 1991-12-31,1,location,"Oakland, CA",deadlyarchive,shows.csv 1991-12-31
 1991-12-31,1,location,"Oakland, CA",gdshowsdb,1fc92fcf-7cfb-40c4-8fd6-a3d3257789e1
+1991-12-31,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19911231-01
+1991-12-31,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19911231-01
+1991-12-31,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19911231-01
+1991-12-31,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19911231-01
+1991-12-31,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19911231-01
+1991-12-31,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19911231-01
+1991-12-31,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19911231-01
 1991-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1991-12-31
 1991-12-31,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,1fc92fcf-7cfb-40c4-8fd6-a3d3257789e1
+1991-12-31,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19911231-01
+1991-12-31,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2149&embed=1
 1992-02-22,1,location,"Oakland, CA",deadlyarchive,shows.csv 1992-02-22
 1992-02-22,1,location,"Oakland, CA",gdshowsdb,a49026af-d4ce-44e6-b365-3b96f8385def
 1992-02-22,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1992-02-22
