@@ -1335,6 +1335,8 @@ Populate legs now commit `data/` onto the branch the run started from (ADR-0023)
 - Check that the committed data matches the last leg's artifact, and that the legs after the rule change committed onto the slice branch.
 - Later runs started from `main` commit straight to `main`, with no PR.
 
+Update 2026-12-12: the last leg of the 1965–1995 chain succeeded (run 48924458412) and `data/runs.csv` holds no batch markers or `partial` rows. PR #8 is open, its checks pass, and merging waits on the required review. `data/populate` still exists. Open questions found in review, not resolved: `data/runs.csv` holds a single run row rather than one per leg, and its run id is not the id of the last leg; the coverage check reports more setlist entries than the published total and a number of events with no setlist, which has not been investigated.
+
 ---
 
 ## W-0053
@@ -1480,7 +1482,7 @@ The catalogue is of shows, not recordings (owner, 2026-12-11). Findings from rea
 - Recordings are still built and stored. They come from two places: the archive_org connector (now disabled, but its earlier rows remain) and the archive links on jerrybase event pages. The tables `recordings`, `recording_facts` and `event_lookup` hold them, the matching rules in `src/matching.py` attach them, and a large share of the `facts` table is the matcher's own `recording_attachment` facts (source `catalogue`). `event_lookup` is mostly recordings; it also holds one row per source page, which can be derived from `facts` and `setlist_versions`.
 - `deadlyarchive` and `gdshowsdb` describe shows, despite the name. They stay.
 - `performances` is the largest table. It holds one row per song for every source's version of a show's setlist, so a show seen by four sources is stored four times, with `set_label` repeated on each row. The design page says "setlists, one version per source", and ADR-0020 resolves the choice only inside queries, so the build never stores one resolved setlist per show. The owner expected one. This is a gap between the design and the build, and the build did not check itself against the design.
-- `facts` is one row per claim per source (event, field, value, source, reference), kept so disagreements are never overwritten (ADR-0009). Its `value` column mixes unrelated fields (venue, location, personnel, tags), and some values carry stray quote marks or are really parts of a place name.
+- `facts` is one row per claim per source (event, field, value, source, reference), kept so disagreements are never overwritten (ADR-0009). Its `value` column mixes unrelated fields (venue, location, personnel, tags, show label, and the matcher's recording attachments). An earlier version of this note said some values carry stray quote marks; that was wrong, an artefact of splitting the CSV on commas, and a check with a CSV reader found none.
 - 14 CSV files are committed, one per table. The JSON copy was dropped. `data/catalogue.json` had reached 100.67 MB and GitHub rejected the final leg's push.
 - Row counts and sizes belong in the investigation, not in the documentation.
 

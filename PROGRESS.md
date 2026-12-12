@@ -357,3 +357,9 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-12 — Documented the findings; no code or design changed
 
 - Owner stopped all fixing and asked for documentation only. Backlog W-0058 now records what was found about recordings, `performances`, `facts`, `event_lookup` and the gap between the design and the build; W-0057 points to it. `docs/sources.md`, the connector index and pages, and `docs/architecture.md` now say recordings are out of scope and that the stored setlists differ from the design. Nothing else changed.
+
+## 2026-12-12 — Merge-readiness review of PR #8
+
+- Checks pass (ruff, format, mypy, 228 tests, the PR's build and deploy). Merge state is blocked only by the required review. The PR description was stale and is rewritten.
+- Corrected a false claim I had written into W-0058 (stray quote marks in `facts`): it came from splitting the CSV on commas. A CSV reader found none.
+- Open and unresolved, logged in W-0052: one row in `runs.csv`, the coverage check's entry and no-setlist figures, and the leftover `data/populate` branch.
