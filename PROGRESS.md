@@ -184,3 +184,182 @@ Widened discovery (topics, name variants, code search; about 450 candidates scre
 ## 2026-12-06 — Merge main into GitHub data sources audit
 
 Preserved both branches' backlog items and journal entries. The audit item was renumbered from W-0014 to W-0041 because main had already assigned W-0014.
+## 2026-12-06 — PR #5 merged; slice 5 continues on a new branch
+
+- PR #5 (fetch-side dedupe, song identity, 1977 data) merged to main. Work continues on `slice/change-over-time` with W-0039 (since-last-run `addeddate` query, W-0028), then W-0027, W-0021, W-0022.
+- Phase 1 definition of done is not met: only idempotency (condition 3) is fully met; see BACKLOG W-0030.
+
+## 2026-12-06 — discovery spike on local datasets (W-0042)
+
+- Added `scripts/explore_local_datasets.py` (read-only) and W-0042. Findings in `learnings.md`: date agreement is full, venue and setlists agree closely for gdshowsdb, deadlyarchive has no show number, and our show number is the jerrybase suffix, which does not match dataset numbering. W-0040 refined from this.
+
+## 2026-12-06 — source-to-source discovery of the local datasets (W-0044), universal event id proposed
+
+- Added `scripts/inventory_datasets.py` (structure of all 93 pinned files) and `scripts/compare_sources.py` (22 datasets compared with each other, not with our data). Findings in `learnings.md`, which also corrects the W-0042 entry.
+- Wrote ADR-0017 (Proposed): a universal event id with a crosswalk from each source's own id, matched by explicit rules; refined W-0043 from the evidence. No data or pipeline change.
+
+## 2026-12-06 — architecture documented; connector detail moved out of core docs (W-0045)
+
+- Added `docs/architecture.md` and ADR-0018 (connector per source, common stage, upsert load). Split `docs/sources.md` into a brief summary plus one page per connector in `docs/connectors/`; removed data tables and counts from reference docs. Rewrote ADR-0017 so identity is resolved from normalised fields and source-specific numbering stays in connectors. Added the architecture and no-data-in-docs rules to the Copilot instructions.
+
+## 2026-12-06 — connector port and registry (W-0046)
+
+- Designed (ADR-0019), documented, then built: `src/connector.py` (port), `src/registry.py`, `config/sources.yaml`, a connector class and `create` factory in each of jerrybase, deadlists and archive_org. `src/pipeline.py`, `src/matching.py`, `src/recheck.py` and `scripts/populate.py` no longer name a source.
+- `tests/test_connector_port.py` covers ordering, a fake connector, config validation, the matching rules on `ShowRef`, and an import check on core modules. Older pipeline tests were moved onto the connectors with the same assertions.
+- Corrected `docs/architecture.md` (it claimed a boundary the code lacked) and made ADR-0017 source-neutral.
+
+## 2026-12-07 — live run after the connector port; backlog refined
+
+- Live populate run 47763667968 on the branch (1977, all months): `data/` byte-identical to the committed files, rerun and restart checks OK, no unattached rows. Confirms W-0046 changed no stored output.
+- Refined W-0021 (now ready, first slice is one field), W-0036, W-0040, W-0043 and W-0007 after a sub-agent review; added W-0047 (local reader, ready). Owner questions left: accept or revise ADR-0017 (id format, crosswalk storage), which sources are retained and their licences, and whether the W-0007 comparison stays in phase 1.
+
+## 2026-12-07 — plain naming
+
+- Renamed "crosswalk" to "lookup table" in reference docs, ADR-0017 (file renamed) and the backlog. Earlier dated entries keep the old word.
+
+## 2026-12-07 — ADR-0017 accepted
+
+- Owner accepted ADR-0017 and the lookup table in `data/`. Id format set to a random UUID by the agent as a default. W-0043 is ready; first slice is migrating stored events to ids.
+
+## 2026-12-07 — W-0021 first slice: precedence in YAML
+
+- Added `config/precedence.yaml`, `src/precedence.py` (resolved view: value and source, or unresolved) and ADR-0020. Tests cover missing rule, tie, self-disagreement, changed rule without reload, and facts and conflicts unchanged.
+- `src/queries.py` no longer names sources; it reads the `setlist` rule.
+
+## 2026-12-07 — W-0043 first slice: event UUIDs and lookup table
+
+- `events.event_id` (random UUID, assigned once, kept through export, import and reload); `event_lookup` table filled on load and never remapped; schema v3 migration gives ids to existing events. Committed `data/` regenerated once to carry the ids. Tests in `tests/test_event_ids.py`.
+
+## 2026-12-07 — W-0047 first slice: local reader and gdshowsdb connector
+
+- Added `src/sources/gdshowsdb.py`, its fixture and tests, its connector page and a `config/sources.yaml` entry. The core is unchanged. It follows shows found by earlier connectors and skips, with a reason, any date it cannot match one to one.
+- Dataset keyed by its own per-date order, so multi-show dates are skipped, not guessed (numbering is the connector's concern).
+
+## 2026-12-07 — deadlyarchive connector
+
+- Added `src/sources/deadlyarchive.py`, fixture, tests, page and config entry. Core unchanged. The real file has comment lines with an empty date column; they are ignored.
+
+## 2026-12-07 — one-off seed from local datasets
+
+- Ran a throwaway script (not committed) that fed the two local connectors, loaded once per year, and exported `data/`. Existing events and ids were kept. Multi-show dates were not seeded; the live run handles them. Tests now take longer because the round-trip test reads the larger `data/`.
+
+## 2026-12-07 — coverage against a published total
+
+- Reference: DeadBase X (set lists chapter) states 2,318 concerts and 37,118 listed songs for 1965 to 1995. It is a published book, not a database; the song figure counts every set list entry, so it is comparable, not exact. Other web figures differ because they count different things (setlisting.com 1,744 concerts; gratefulstats.com 2,302 shows) and were not used.
+- Result on `data/` (one setlist per event, order from `config/precedence.yaml`): 2,238 events (96.5% of the published shows), 2,029 events with a setlist, 209 without, 39,271 entries (105.8% of the published entries).
+- Reading: about 80 shows are missing, most likely the multi-show dates the seed left for the live run; the entry count runs above the book's, so entry definitions differ and this is a sanity bound, not a match.
+
+## 2026-12-08 — missing shows explained; act options per source
+
+- Compared the catalogue's dates with gdshowsdb's: every date it lacks is a multi-show date (the seed only created single-show dates), and the missing shows are exactly those. Closing them needs the live jerrybase run or the `multi_show_date` match rule; seeding them from gdshowsdb's own numbering was not done because it could create duplicates when jerrybase numbers them differently.
+- W-0036 first slice: `Act` no longer has jerrybase fields; each connector reads its own entry under `sources:` in `config/acts.yaml`. Still open: the jerrybase song id scheme in `src/songs.py`.
+
+## 2026-12-08 — W-0023 refined; ADR-0021 proposed
+
+- Researched logging conventions with a research sub-agent instead of choosing from habit. Result: standard library `logging`, handlers only at entry points, JSON lines to stdout and an artifact, no committed logs.
+- ADR-0021 (Proposed) records the choices and rejected alternatives. W-0023 is now `ready` with testable acceptance, pending the owner accepting the ADR.
+
+## 2026-12-09 — ADR-0021 reviewed and amended
+
+- A rubber-duck sub-agent reviewed ADR-0021 and W-0023. It found the draft contradicted ADR-0011/0012 (a committed run ledger), would have removed counters that enforce the retry budget, covered too few secret paths, uploaded the fetch cache with the logs, and left the idempotency test aimed at the wrong directory. The ADR and acceptance list were amended; the ADR stays Proposed.
+
+## 2026-12-09 — ADR-0021 simplified
+
+- The owner said the logs only need to be readable. Dropped the summary file, counting handler and extra throttle fields. Kept standard logging, JSON lines to stdout and an artifact, secret redaction, and the ADR-0011 ledger row. W-0023 acceptance cut to match.
+
+## 2026-12-09 — W-0023 built
+
+- ADR-0021 accepted. Added `src/runlog.py`, named fetch events, a rewritten `scripts/populate.py` log, the `runs` ledger row, and the artifact change (no cache, 90 days). Eight new tests; the full suite, ruff and mypy pass.
+- Not yet exercised against live sites. The first live run will show the real log.
+
+## 2026-12-10 — W-0033 built; W-0022 archived; runs on demand
+
+- ADR-0022 (on demand, git is the history) and ADR-0023 (resumable batches). Added `src/batches.py`, atomic exports, SIGTERM handling, `resume_run` input and a concurrency group. Six new tests; suite, ruff and mypy pass.
+- W-0036 reduced to moving the jerrybase song-id scheme and source names out of core code; W-0048 added for the current-setlist-version rule.
+
+## 2026-12-10 — W-0027 built; phase-1 review (W-0030) run
+
+- Per-decade queries gained an insufficient-data rule and a pair-level segue share. The phase-1 review found: full load (W-0028), W-0026 tuning, W-0029 and the second-run test still open. New items W-0049 (HTTP guard), W-0050 (`INSERT OR IGNORE` audit), W-0051 (song names, rare-pair lift). Weekly wording reconciled with ADR-0022.
+
+## 2026-12-11 — Short legs, progress line, per-leg publish
+
+- Full run now chains 10-minute legs (`budget_minutes`), each continuing the last automatically.
+- Added a `progress` log event per batch; archive_org items with empty metadata go to `unattached`.
+- Each leg commits its exports to the `data/populate` branch via `scripts/publish.py` (never `main`), so finished months are in git, not only in an artifact. Tests use a temp repo and a bare remote.
+
+## 2026-12-11 — Publish onto the run's own branch
+
+- Changed the per-leg publish: no `data/populate` branch and no PR. The leg commits `data/` onto the branch the run started from, rebasing if it moved. Owner decision; ADR-0023 and the workflow rule in copilot-instructions updated.
+
+## 2026-12-11 — Skills update and a GitHub Pages site
+
+- Updated the skills submodule to the latest.
+- Added `site/index.html` (placeholder) and a `pages` workflow (ADR-0024). Enabling Pages through the API was refused (403), so the owner must set Source to GitHub Actions in settings.
+- New backlog items W-0053 to W-0056: live site, first chart, exploration list, Last.fm assessment.
+
+## 2026-12-11 — Pages from a branch
+
+- Owner pointed out Pages can deploy from any branch. Moved the page to `docs/index.html` with `.nojekyll`, removed the `pages` workflow, and amended ADR-0024 and W-0053. The earlier `site/` copy was never committed (`/site` is gitignored).
+
+## 2026-12-11 — Backlog grooming for the site and Last.fm (discovery only)
+
+- Added discovery notes to W-0053 to W-0056. Last.fm terms (from a web search; last.fm itself is not reachable from the build environment): non-commercial only, a 100 MB Reasonable Usage Cap on storage and publication, rate limits at its discretion. Whether it can be committed to this public repository is an owner decision.
+
+## 2026-12-11 — Last.fm correction
+
+- W-0056: the wanted data is the owner's own listening, and rate limits are read from server signals, not looked up as a number.
+
+## 2026-12-11 — Last.fm spike set up
+
+- Owner added `LASTFM_API_KEY` and `LASTFM_USER` as repository secrets (not verified: the workflow token cannot list secrets).
+- Fetcher now redacts credential query parameters (tests first). Added `scripts/explore_lastfm.py` and the `lastfm-spike` workflow, which record status, headers and JSON shape only.
+
+## 2026-12-12 — Documentation update, Last.fm spike read
+
+- README rewritten for the current state: populate inputs, chained runs, `data/` committed, the site, checks.
+- `docs/architecture.md` gained a Runs section; `docs/quality.md` rows for reliability, secrets and integrity updated; `docs/sources.md` notes Last.fm as an unbuilt candidate.
+- Guiding Policy condition 6, ADR-0022 (superseded item 4) and the repository instructions now say data refreshes are committed onto the run's own branch.
+- The Last.fm spike succeeded; findings recorded in W-0056.
+
+## 2026-12-12 — Per-source settings
+
+- jerrybase returned 403 for every request in a leg, which failed each remaining month and stopped the chain. Added `enabled`, `years`, `on_error` and `recheck_weeks` per source in `config/sources.yaml` (`src/registry.py`, `src/recheck.py`), with tests. jerrybase is set to skip on error.
+- The publish step now runs only for `workflow_dispatch` runs; pull-request test runs have no branch to commit to.
+- Field-by-source choices already live in `config/precedence.yaml` (venue, location, city, show label, setlist); no field has a duration entry yet.
+
+## 2026-12-12 — Recordings out of scope
+
+- `archive_org` disabled in `config/sources.yaml`: the catalogue is of shows. W-0057 holds the discovery items for fewer remote requests. The populate chain was restarted from run 48783021562.
+
+## 2026-12-12 — Publish retries; chain continues after a publish failure
+
+- A leg's push was rejected and the failed step skipped the continue step, stopping the chain at 363 of 372 months. `publish.py` now retries the push (fetch, rebase, push) and prints git's error; the continue step runs `always()`. Resumed from run 48913033828, whose artifact still held the leg.
+
+## 2026-12-12 — Skills update and review findings
+
+- Updated the skills submodule. Read `remote-client-etiquette`, `tdd`, `code-review` and `adr` against my recent work and found four lapses: no test for the push retry, `on_error: skip` kept asking a host that refused, no independent review, and no ADR.
+- A code-review sub-agent found three issues, all fixed with tests first: the fetch client did not open its circuit on 403 or a challenge; a skipped source left no trace in the ledger (now a `partial` row); and publish could leave a half-done rebase on a data conflict (now it resets to the remote branch and copies the leg's files over it). ADR-0025 records the decisions.
+
+## 2026-12-12 — Final leg failed: file size limit and a nameless song
+
+- Read the final leg's log. The push was rejected because `data/catalogue.json` was 100.67 MB, over GitHub's 100 MB file limit. A stale reference was not the cause of this rejection; earlier rejections were never read, so their cause is still unconfirmed. The catalogue file is now written compact (about 79 MB). W-0058 covers the growth.
+- Month 1995-06 failed because a setlist entry had no song name. jerrybase and deadlists now leave such entries out (test first).
+
+## 2026-12-12 — JSON export dropped
+
+- The owner asked why the JSON existed beside the CSV files. It was a duplicate, so `catalogue.json` is no longer written or committed (test first). ADR-0002 carries a dated note; W-0058 lists the open structure work.
+- Correction: I had said `performances` repeats song names. It stores `song_id`, so songs are already normalised; it repeats `set_label` and keeps one row per song per source version. `event_lookup` is the recording matcher's output.
+
+## 2026-12-12 — W-0058 merged into one item
+
+- Owner asked that removing the recording tables and reviewing the schema be one backlog item. W-0058 now covers both, with its outcome rewritten (still `needing_refinement`) and the schema review to end in an ADR before any table changes.
+
+## 2026-12-12 — Documented the findings; no code or design changed
+
+- Owner stopped all fixing and asked for documentation only. Backlog W-0058 now records what was found about recordings, `performances`, `facts`, `event_lookup` and the gap between the design and the build; W-0057 points to it. `docs/sources.md`, the connector index and pages, and `docs/architecture.md` now say recordings are out of scope and that the stored setlists differ from the design. Nothing else changed.
+
+## 2026-12-12 — Merge-readiness review of PR #8
+
+- Checks pass (ruff, format, mypy, 228 tests, the PR's build and deploy). Merge state is blocked only by the required review. The PR description was stale and is rewritten.
+- Corrected a false claim I had written into W-0058 (stray quote marks in `facts`): it came from splitting the CSV on commas. A CSV reader found none.
+- Open and unresolved, logged in W-0052: one row in `runs.csv`, the coverage check's entry and no-setlist figures, and the leftover `data/populate` branch.

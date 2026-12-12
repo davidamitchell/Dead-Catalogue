@@ -9,7 +9,42 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- `data/catalogue.json` is no longer written. It duplicated the CSV files and passed GitHub's 100 MB limit, which got a push rejected. The CSV files hold every table.
+- jerrybase and deadlists leave out a setlist entry that has no song name instead of failing the whole month.
+- A 401, a 403 or a verification challenge now stops requests to that host until the cool-off ends (ADR-0025). A source skipped by `on_error: skip` adds a `partial` row to `runs.csv` naming the source and month.
+- `scripts/publish.py` copies the leg's files over the current remote branch and retries the push, instead of rebasing.
+- `config/sources.yaml` gains per-source settings: `enabled`, `years`, `on_error` (`fail` or `skip`) and `recheck_weeks`. jerrybase is set to `on_error: skip`, so a block on it no longer stops a populate chain.
+- The populate workflow's publish step runs only for a manual (`workflow_dispatch`) run, not for pull-request test runs.
+
+- Documentation brought up to date: README (how to run a populate, where data lands, the site), architecture (runs and publishing), quality plan, sources (Last.fm candidate), ADR-0022 status note, and the repository instructions.
+
 ### Added
+- The fetcher keeps credentials in URL query parameters (`api_key`, `token` and similar) out of logs, errors and the cache, and silences httpx's own URL logging.
+- A one-off Last.fm probe workflow (`lastfm-spike`) for the owner's listening (W-0056).
+- A minimal static site in `docs/index.html`, published by pointing GitHub Pages at a branch and `/docs` (ADR-0024).
+- The skills submodule is updated to the latest.
+- Each run leg commits its exports onto the branch the run started from.
+- Runs stop at a time budget and continue in a new run automatically (ADR-0023 amendment).
+- Per-decade queries: decades with too few shows report `insufficient_data`; a pair is left out only when it segues in at least `segue_share` of its shared shows.
+- Resumable batches: each month loads with a completion marker in one transaction; failed months are retried on a re-dispatch with `resume_run`; SIGTERM stops cleanly (ADR-0023).
+- Runs are on demand only; change history is dropped in favour of git (ADR-0022).
+
+### Changed
+- Exports are written atomically (temp file, then replace).
+- The reason stored for an unattached archive.org recording now counts shows known on its date, not events loaded in the run.
+
+### Changed
+- Act selection options moved from the shared act fields to `sources:` in `config/acts.yaml`, read only by their own connector (W-0036 first slice). Exports unchanged.
+
+### Added
+- Run log (W-0023, ADR-0021): `populate` writes one JSON line per event to stdout and `build/populate/run.jsonl`, the fetch client names its requests, cache hits, throttles, robots refusals and challenges, URL credentials and query values are redacted, and each run adds a row to the `runs` ledger. The workflow uploads the outputs without the fetch cache.
+- Coverage check (`src/coverage.py`, `scripts/coverage.py`) comparing the catalogue with published totals recorded with their source in `config/coverage_reference.yaml`; the setlist order now includes the two dataset sources (W-0027).
+- `data/` seeded once from the pinned gdshowsdb and deadlyarchive datasets for 1965 to 1995, so a full load needs far fewer requests. Only dates with one show in gdshowsdb got new events; multi-show dates are left to the live run (W-0040).
+- deadlyarchive connector (`src/sources/deadlyarchive.py`) reading the pinned local CSV dataset (W-0047).
+- gdshowsdb connector (`src/sources/gdshowsdb.py`) reading the pinned local dataset through `reader: local`; one connector per dataset schema (W-0047).
+- Every event has a stored UUID (`events.event_id`) and `data/event_lookup.csv` maps each source reference to it; schema version 3. Existing events were given ids once (W-0043, ADR-0017).
+- Precedence: `config/precedence.yaml` and a resolved view (`src/precedence.py`) giving a value and its source per event field, or unresolved; the per-decade queries read their setlist order from it (W-0021, ADR-0020).
+- Connector port (`src/connector.py`), registry (`src/registry.py`) and `config/sources.yaml`: sources are chosen and ordered by configuration; the core imports no source (W-0046, ADR-0019).
 - Fetch-side dedupe for jerrybase and deadlists: stored pages are skipped except on a rolling recheck (`recheck_weeks` in `config/acts.yaml`); repeat URLs within a run are not re-requested (W-0039).
 - Fetch-side dedupe for archive.org: one year search instead of one per date, and no metadata request for a stored recording (W-0039).
 - Song identity (W-0032): `performances.song_id` filled by rule; curated aliases in `config/songs.yaml`; `song_aliases` gains `source_id`.

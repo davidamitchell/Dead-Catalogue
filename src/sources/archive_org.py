@@ -17,7 +17,10 @@ from collections.abc import Callable, Collection
 from typing import Any
 from urllib.parse import quote
 
+from src.config import ConfigError
+from src.connector import Batch, Kind, Period, ReadContext
 from src.fetch import Fetcher
+from src.matching import MATCHER_SOURCE, attachment_fact, build_assigner
 
 SOURCE_ID = "archive_org"
 SOURCE_NAME = "Internet Archive"
@@ -155,7 +158,110 @@ def collect(
                 }
             )
             continue
-        part = parse_metadata(fetcher.get(ref).text, show_date, numbers)
+        body = fetcher.get(ref).text
+        if not json.loads(body).get("metadata"):
+            # a removed or restricted item answers with an empty document
+            data["unattached"].append(
+                {
+                    "source_id": SOURCE_ID,
+                    "source_ref": ref,
+                    "show_date": show_date,
+                    "reason": "item metadata is empty",
+                }
+            )
+            continue
+        part = parse_metadata(body, show_date, numbers)
         data["recording_facts"].extend(part["recording_facts"])
         data["recordings"].extend(part["recordings"])
     return data
+
+
+class ArchiveOrgConnector:
+    """Recordings connector: attaches each date's recordings to the shows found for it."""
+
+    kind: Kind = "recordings"
+
+    def __init__(
+        self,
+        source_id: str = SOURCE_ID,
+        *,
+        year_index: bool = True,
+        index: dict[str, list[str]] | None = None,
+    ) -> None:
+        self.source_id = source_id
+        self.year_index = year_index
+        self._index = index
+        self._year: int | None = None
+
+    def _listing(self, year: int, ctx: ReadContext) -> dict[str, list[str]] | None:
+        if self._index is not None and self._year in (None, year):
+            return self._index
+        if not self.year_index:
+            return None
+        self._index, self._year = search_year(ctx.fetcher, year), year
+        return self._index
+
+    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
+        listing = self._listing(period.year, ctx)
+        if listing is None:
+            return None
+        known = ctx.stored.recordings_of(self.source_id)
+        return {
+            d
+            for d, ids in listing.items()
+            if d.startswith(period.prefix) and any(i not in known for i in ids)
+        }
+
+    def read(self, period: Period, ctx: ReadContext) -> Batch:
+        listing = self._listing(period.year, ctx)
+        known = ctx.stored.recordings_of(self.source_id)
+        data: dict[str, Any] = {"sources": [MATCHER_SOURCE]}
+        for show_date in sorted({s.show_date for s in ctx.shows}):
+            if (
+                listing is not None
+                and ctx.attach_dates is not None
+                and show_date not in ctx.attach_dates
+            ):
+                continue
+            on_date = [s for s in ctx.shows if s.show_date == show_date]
+            assign = build_assigner(on_date, show_date)
+            reasons: dict[str, str] = {}
+
+            def decide(
+                identifier: str, assign: Any = assign, reasons: dict[str, str] = reasons
+            ) -> list[int]:
+                decision = assign(identifier)
+                reasons[identifier] = decision.method
+                return list(decision.show_numbers)
+
+            part = collect(
+                ctx.fetcher,
+                show_date,
+                decide,
+                identifiers=None if listing is None else listing.get(show_date, []),
+                known=known,
+            )
+            part["facts"] = [
+                attachment_fact(r, reasons[r["recording_id"]]) for r in part["recordings"]
+            ]
+            for row in part["unattached"]:
+                ident = row["source_ref"].rsplit("/", 1)[-1]
+                row["reason"] = (
+                    f"{reasons.get(ident, 'undecided')} ({len(on_date)} shows known on the date)"
+                )
+            merge_rows(data, part)
+        return Batch(data=data)
+
+
+def merge_rows(into: dict[str, Any], part: dict[str, Any]) -> None:
+    for key, rows in part.items():
+        into.setdefault(key, [])
+        for row in rows:
+            if row not in into[key]:
+                into[key].append(row)
+
+
+def create(source_id: str, reader: str, options: dict[str, Any]) -> ArchiveOrgConnector:
+    if reader != "remote":
+        raise ConfigError(f"{source_id}: the {reader} reader is not built yet")
+    return ArchiveOrgConnector(source_id, year_index=bool(options.get("year_index", True)))

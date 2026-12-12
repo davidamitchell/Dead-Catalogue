@@ -1,0 +1,308 @@
+"""The connector port: the core runs configured connectors and never names a source."""
+
+from __future__ import annotations
+
+import ast
+import sys
+import textwrap
+from pathlib import Path
+
+import pytest
+
+from src import config as cfg
+from src.connector import Batch, Period, ReadContext, ShowRef, Stored
+from src.matching import build_assigner
+from src.pipeline import build_month
+from src.registry import load_sources, make_connectors
+
+SRC = Path(__file__).parent.parent / "src"
+
+
+class FakeShows:
+    source_id = "fake_shows"
+    kind = "shows"
+
+    def __init__(self) -> None:
+        self.saw: ReadContext | None = None
+
+    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
+        return set()
+
+    def read(self, period: Period, ctx: ReadContext) -> Batch:
+        self.saw = ctx
+        ref = ShowRef("fake_shows", "1970-02-14", 1, "Grateful Dead", "", ("rec-1",))
+        data = {
+            "sources": [{"source_id": "fake_shows", "name": "Fake"}],
+            "events": [{"show_date": "1970-02-14", "show_number": 1}],
+        }
+        return Batch(data=data, shows=[ref], skipped=[("x", "reason")])
+
+
+class FakeRecordings:
+    source_id = "fake_recs"
+    kind = "recordings"
+
+    def __init__(self, dates: set[str] | None) -> None:
+        self.dates = dates
+        self.saw: ReadContext | None = None
+
+    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
+        return self.dates
+
+    def read(self, period: Period, ctx: ReadContext) -> Batch:
+        self.saw = ctx
+        decision = build_assigner(ctx.shows, "1970-02-14")("rec-1")
+        data = {
+            "sources": [{"source_id": "fake_recs", "name": "Fake"}],
+            "recordings": [
+                {
+                    "show_date": "1970-02-14",
+                    "show_number": decision.show_numbers[0],
+                    "source_id": "fake_recs",
+                    "recording_id": "rec-1",
+                    "source_ref": "r",
+                }
+            ],
+        }
+        return Batch(data=data)
+
+
+def _run(connectors, stored: Stored | None = None):
+    return build_month(None, cfg.load(), connectors, 1970, 2, stored or Stored())  # type: ignore[arg-type]
+
+
+def test_shows_connectors_run_before_recordings_whatever_the_configured_order():
+    shows, recs = FakeShows(), FakeRecordings({"1970-02-14"})
+    data, skipped = _run([recs, shows])
+    assert [s.source_id for s in recs.saw.shows] == ["fake_shows"]
+    assert data["recordings"][0]["show_number"] == 1
+    assert skipped == [("x", "reason")]
+
+
+def test_batches_are_merged_with_the_configured_acts():
+    data, _ = _run([FakeShows()])
+    assert data["events"] == [{"show_date": "1970-02-14", "show_number": 1}]
+    assert data["acts"] == [{"act_id": "grateful_dead", "name": "Grateful Dead"}]
+
+
+def test_a_shows_connector_is_told_which_dates_need_recordings_attached():
+    shows = FakeShows()
+    _run([shows, FakeRecordings({"1970-02-14"})])
+    assert shows.saw.attach_dates == frozenset({"1970-02-14"})
+
+
+def test_attach_dates_are_unknown_when_a_recordings_connector_cannot_say():
+    shows = FakeShows()
+    _run([shows, FakeRecordings(None)])
+    assert shows.saw.attach_dates is None
+
+
+def test_attach_dates_are_empty_when_no_recordings_connector_is_configured():
+    shows = FakeShows()
+    _run([shows])
+    assert shows.saw.attach_dates == frozenset()
+
+
+def test_a_connector_is_given_what_is_already_stored():
+    shows = FakeShows()
+    stored = Stored(pages={"fake_shows": {("1970-02-14", 1)}}, recordings={"fake_recs": {"a"}})
+    _run([shows], stored)
+    assert shows.saw.stored is stored
+
+
+def _sources_file(tmp_path: Path, body: str) -> Path:
+    path = tmp_path / "sources.yaml"
+    path.write_text(textwrap.dedent(body))
+    return path
+
+
+def _plugin(tmp_path: Path, monkeypatch, body: str) -> None:
+    sys.modules.pop("plug", None)
+    (tmp_path / "plug.py").write_text(textwrap.dedent(body))
+    monkeypatch.syspath_prepend(str(tmp_path))
+
+
+PLUGIN = """
+    from src.config import ConfigError
+
+    class C:
+        kind = "shows"
+        def __init__(self, source_id, options):
+            self.source_id, self.options = source_id, options
+
+    def create(source_id, reader, options):
+        if reader != "remote":
+            raise ConfigError(f"{source_id}: no {reader} reader")
+        return C(source_id, options)
+"""
+
+
+def test_connectors_are_built_from_configuration_in_listed_order(tmp_path, monkeypatch):
+    _plugin(tmp_path, monkeypatch, PLUGIN)
+    path = _sources_file(
+        tmp_path,
+        """
+        sources:
+          - {id: b, factory: "plug:create", reader: remote, options: {k: 1}}
+          - {id: a, factory: "plug:create"}
+        """,
+    )
+    made = make_connectors(load_sources(path))
+    assert [c.source_id for c in made] == ["b", "a"]
+    assert made[0].options == {"k": 1}
+    assert load_sources(path)[1].reader == "remote"
+
+
+def test_switching_a_source_between_readers_is_a_configuration_change(tmp_path, monkeypatch):
+    _plugin(tmp_path, monkeypatch, PLUGIN)
+    path = _sources_file(tmp_path, "sources:\n  - {id: a, factory: 'plug:create', reader: local}\n")
+    with pytest.raises(cfg.ConfigError, match="no local reader"):
+        make_connectors(load_sources(path))
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "sources: []",
+        "nothing: 1",
+        "sources: [{id: a}]",
+        "sources: [{id: a, factory: nocolon}]",
+        "sources: [{id: a, factory: 'plug:create', reader: sideways}]",
+        "sources: [{id: a, factory: 'plug:create'}, {id: a, factory: 'plug:create'}]",
+    ],
+)
+def test_bad_source_configuration_is_rejected(tmp_path, body):
+    with pytest.raises(cfg.ConfigError):
+        load_sources(_sources_file(tmp_path, body))
+
+
+def test_a_factory_that_cannot_be_imported_is_a_configuration_error(tmp_path):
+    path = _sources_file(tmp_path, "sources: [{id: a, factory: 'no_such_module:create'}]")
+    with pytest.raises(cfg.ConfigError, match="no_such_module"):
+        make_connectors(load_sources(path))
+
+
+def test_the_committed_sources_file_builds_every_connector():
+    made = make_connectors(load_sources())
+    assert {c.source_id for c in made} >= {"jerrybase", "deadlists"}
+
+
+def test_core_modules_do_not_import_a_source_module():
+    core = list(SRC.glob("*.py"))
+    assert core
+    for path in core:
+        for node in ast.walk(ast.parse(path.read_text())):
+            names = []
+            if isinstance(node, ast.ImportFrom):
+                names = [node.module or ""] + [f"{node.module}.{a.name}" for a in node.names]
+            elif isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            assert not [n for n in names if n.startswith("src.sources")], path.name
+
+
+def _shows(*specs):
+    return [ShowRef("s", d, n, "Grateful Dead", label, tuple(ids)) for d, n, label, ids in specs]
+
+
+def test_a_recording_linked_by_a_show_goes_to_every_show_that_links_it():
+    shows = _shows(("1970-02-14", 1, "Early", ["a"]), ("1970-02-14", 2, "Late", ["a"]))
+    decision = build_assigner(shows, "1970-02-14")("a")
+    assert decision.show_numbers == [1, 2] and decision.method == "linked by s"
+
+
+def test_a_recording_on_a_date_with_one_show_goes_to_it():
+    decision = build_assigner(_shows(("1977-05-08", 1, "", [])), "1977-05-08")("x")
+    assert decision.show_numbers == [1] and decision.method == "only event on the date"
+
+
+def test_a_label_word_in_the_identifier_picks_one_of_two_shows():
+    shows = _shows(("1970-02-14", 1, "Early", []), ("1970-02-14", 2, "Late", []))
+    decision = build_assigner(shows, "1970-02-14")("gd70.late.sbd")
+    assert decision.show_numbers == [2] and decision.method == "label late in identifier"
+
+
+def test_an_unclear_recording_is_undecided():
+    shows = _shows(("1970-02-14", 1, "Early", []), ("1970-02-14", 2, "Late", []))
+    assert build_assigner(shows, "1970-02-14")("gd70.sbd").show_numbers == []
+
+
+FLAKY = """
+    from src.connector import Batch
+    from src.fetch import FetchError
+
+    class C:
+        kind = "shows"
+        def __init__(self, source_id):
+            self.source_id = source_id
+        def new_dates(self, period, ctx):
+            return set()
+        def read(self, period, ctx):
+            raise FetchError("blocked", 403)
+
+    def create(source_id, reader, options):
+        return C(source_id)
+"""
+
+PERIOD = Period(1985, 7)
+
+
+def _read(connector):
+    return connector.read(PERIOD, ReadContext(None, None, Stored()))
+
+
+def test_a_disabled_source_is_not_built(tmp_path, monkeypatch):
+    _plugin(tmp_path, monkeypatch, FLAKY)
+    path = _sources_file(
+        tmp_path,
+        """
+        sources:
+          - {id: a, factory: "plug:create", enabled: false}
+          - {id: b, factory: "plug:create"}
+        """,
+    )
+    assert [c.source_id for c in make_connectors(load_sources(path))] == ["b"]
+
+
+def test_a_source_set_to_skip_reports_the_failure_and_the_month_goes_on(tmp_path, monkeypatch):
+    _plugin(tmp_path, monkeypatch, FLAKY)
+    path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create', on_error: skip}]")
+    [made] = make_connectors(load_sources(path))
+    batch = _read(made)
+    assert batch.data == {}
+    assert batch.skipped == [("1985-07", "incomplete: a skipped after blocked")]
+
+
+def test_a_source_set_to_fail_still_raises(tmp_path, monkeypatch):
+    from src.fetch import FetchError
+
+    _plugin(tmp_path, monkeypatch, FLAKY)
+    path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create'}]")
+    [made] = make_connectors(load_sources(path))
+    with pytest.raises(FetchError):
+        _read(made)
+
+
+def test_months_outside_a_sources_years_are_not_requested(tmp_path, monkeypatch):
+    _plugin(tmp_path, monkeypatch, FLAKY)
+    path = _sources_file(
+        tmp_path, "sources: [{id: a, factory: 'plug:create', years: [1965, 1984]}]"
+    )
+    [made] = make_connectors(load_sources(path))
+    batch = _read(made)  # 1985 is past the range, so the raising connector is never called
+    assert batch.data == {}
+    assert made.new_dates(PERIOD, ReadContext(None, None, Stored())) == set()
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        "enabled: maybe",
+        "on_error: ignore",
+        "years: [1990, 1980]",
+        "years: 1977",
+        "recheck_weeks: 0",
+    ],
+)
+def test_bad_per_source_settings_are_rejected(tmp_path, extra):
+    with pytest.raises(cfg.ConfigError):
+        load_sources(_sources_file(tmp_path, f"sources: [{{id: a, factory: 'p:c', {extra}}}]"))

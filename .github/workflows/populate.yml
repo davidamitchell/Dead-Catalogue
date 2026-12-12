@@ -5,10 +5,17 @@ on:
   workflow_dispatch:
     inputs:
       year:
+        description: "A year, or a range such as 1965-1995"
         default: "1977"
       months:
         description: "Space-separated month numbers, or all"
         default: "5"
+      budget_minutes:
+        description: "Minutes before the run stops starting batches and continues in a new run"
+        default: "10"
+      resume_run:
+        description: "Id of an earlier run to continue (its finished batches are skipped)"
+        default: ""
   pull_request:
     paths:
       - scripts/populate.py
@@ -21,23 +28,53 @@ on:
       - .github/workflows/populate.yml
 
 permissions:
-  contents: read
+  contents: write
+  actions: write
+
+# runs queue rather than cancel one another, so a half-done run is never killed by a new one
+concurrency:
+  group: populate
+  cancel-in-progress: false
 
 jobs:
   populate:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
       - run: pip install .
+      - name: Fetch the earlier run's output
+        if: inputs.resume_run != ''
+        run: gh run download "${{ inputs.resume_run }}" --name populate --dir build/populate
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: python scripts/populate.py ${{ inputs.year }} ${{ inputs.months }}
         env:
           PYTHONPATH: .
+          RUN_ID: populate-${{ inputs.resume_run || github.run_id }}
+          RESUME: ${{ inputs.resume_run }}
+          # short legs give frequent feedback; a leg ends at most one batch after this
+          BUDGET_MINUTES: ${{ inputs.budget_minutes || '10' }}
+      - name: Commit this leg's exports to this branch
+        if: always() && github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/publish.py build/populate/data "populate leg ${{ github.run_id }} [skip ci]"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: populate
-          path: build/populate
+          # the run log and outputs; the fetch cache holds raw pages and is left out
+          path: |
+            build/populate
+            !build/populate/_cache
+          retention-days: 90
+      - name: Continue in a new run when time ran out
+        if: always() && hashFiles('build/populate/continue') != ''
+        run: gh workflow run populate.yml --ref "${{ github.ref_name }}" -f year="${{ inputs.year }}" -f months="${{ inputs.months }}" -f budget_minutes="${{ inputs.budget_minutes }}" -f resume_run="${{ github.run_id }}"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,8 @@
+order,show_date,set_name,title,song_id
+1,1977-05-08,Set I,New Minglewood Blues,new_minglewood_blues
+2,1977-05-08,Set I,Loser,loser
+# 1,1977-05-08,Set II,Scarlet Begonias,scarlet_begonias
+2,1977-05-08,Set II,Fire On The Mountain,fire_on_the_mountain
+3,1977-05-08,Set III,One More Saturday Night,one_more_saturday_night
+1,1977-05-09,,Jack Straw,jack_straw
+# We don't have this show in the shows table yet

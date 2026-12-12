@@ -1,0 +1,80 @@
+"""Precedence (ADR-0020): which source's value is shown for an event field.
+
+Precedence only chooses what the resolved view shows. It never deletes a stored
+fact or a conflict. A field with sources that disagree and no rule is reported as
+unresolved; the first source never wins by default.
+"""
+
+from __future__ import annotations
+
+import sqlite3
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from src.config import ConfigError
+from src.db import SINGLE_VALUED_FIELDS
+
+DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "precedence.yaml"
+
+
+@dataclass(frozen=True)
+class Precedence:
+    """Per field, source ids from most to least trusted."""
+
+    fields: dict[str, list[str]] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class Resolved:
+    show_date: str
+    show_number: int
+    field: str
+    value: str
+    source_id: str
+    status: str
+
+
+def load_precedence(path: Path = DEFAULT_PATH) -> Precedence:
+    raw: Any = yaml.safe_load(path.read_text(encoding="utf-8"))
+    fields = raw.get("fields") if isinstance(raw, dict) else None
+    if not isinstance(fields, dict):
+        raise ConfigError(f"{path}: expected a 'fields' mapping")
+    rules: dict[str, list[str]] = {}
+    for name, sources in fields.items():
+        if not isinstance(sources, list) or len(set(sources)) != len(sources):
+            raise ConfigError(f"{path}: {name}: a list of distinct source ids is needed")
+        rules[str(name)] = [str(s) for s in sources]
+    return Precedence(rules)
+
+
+def resolve(conn: sqlite3.Connection, rules: Precedence) -> list[Resolved]:
+    """One row per event and single-valued field, reading the stored facts as they are."""
+    marks = ", ".join("?" for _ in SINGLE_VALUED_FIELDS)
+    seen: dict[tuple[str, int, str], dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    for date, number, name, value, source in conn.execute(
+        f"SELECT show_date, show_number, field, value, source_id FROM facts "
+        f"WHERE field IN ({marks})",
+        SINGLE_VALUED_FIELDS,
+    ):
+        seen[(date, number, name)][source].add(value)
+    out = []
+    for (date, number, name), by_source in sorted(seen.items()):
+        order = rules.fields.get(name, [])
+        ranked = sorted(by_source, key=lambda s: (order.index(s) if s in order else len(order), s))
+        values = {v for vs in by_source.values() for v in vs}
+        if len(values) == 1:
+            value, source, status = next(iter(values)), ranked[0], "resolved"
+        elif not any(s in order for s in by_source):
+            value, source, status = "", "", "unresolved: no rule"
+        elif len(by_source[ranked[0]]) > 1:
+            value, source = "", ""
+            status = f"unresolved: {ranked[0]} gives several values"
+        else:
+            source = ranked[0]
+            value, status = next(iter(by_source[source])), "resolved"
+        out.append(Resolved(date, number, name, value, source, status))
+    return out

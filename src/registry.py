@@ -1,0 +1,148 @@
+"""Choose and build connectors from config/sources.yaml (ADR-0019).
+
+Each entry names a factory as "module:function". The registry imports it by that
+text, so the core carries no import of any connector.
+"""
+
+from __future__ import annotations
+
+import importlib
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from src.config import ConfigError
+from src.connector import INCOMPLETE, Batch, Connector, Period, ReadContext
+from src.fetch import FetchError
+
+DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "sources.yaml"
+READERS = ("remote", "local")
+
+
+@dataclass(frozen=True)
+class SourceSpec:
+    id: str
+    factory: str
+    reader: str = "remote"
+    options: dict[str, Any] = field(default_factory=dict)
+    enabled: bool = True
+    # first and last year the source is asked about; months outside are not requested
+    years: tuple[int, int] | None = None
+    # "skip": a failed request skips this source for the month and the run goes on
+    on_error: str = "fail"
+    # how often held pages are fetched again; None uses recheck_weeks in config/acts.yaml
+    recheck_weeks: int | None = None
+
+
+def _years(path: Path, source: str, value: Any) -> tuple[int, int] | None:
+    if value is None:
+        return None
+    if (
+        not isinstance(value, list)
+        or len(value) != 2
+        or not all(isinstance(y, int) and not isinstance(y, bool) for y in value)
+        or value[0] > value[1]
+    ):
+        raise ConfigError(f"{path}: {source}: years must be [first, last]")
+    return (value[0], value[1])
+
+
+def load_sources(path: Path = DEFAULT_PATH) -> list[SourceSpec]:
+    raw: Any = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict) or not isinstance(raw.get("sources"), list) or not raw["sources"]:
+        raise ConfigError(f"{path}: expected a non-empty 'sources' list")
+    specs: list[SourceSpec] = []
+    for item in raw["sources"]:
+        if not isinstance(item, dict) or not item.get("id") or ":" not in str(item.get("factory")):
+            raise ConfigError(f"{path}: each source needs an id and a 'module:function' factory")
+        reader = item.get("reader", "remote")
+        if reader not in READERS:
+            raise ConfigError(f"{path}: {item['id']}: reader must be one of {READERS}")
+        options = item.get("options") or {}
+        if not isinstance(options, dict):
+            raise ConfigError(f"{path}: {item['id']}: options must be a mapping")
+        sid = str(item["id"])
+        enabled = item.get("enabled", True)
+        if not isinstance(enabled, bool):
+            raise ConfigError(f"{path}: {sid}: enabled must be true or false")
+        on_error = item.get("on_error", "fail")
+        if on_error not in ("fail", "skip"):
+            raise ConfigError(f"{path}: {sid}: on_error must be fail or skip")
+        weeks = item.get("recheck_weeks")
+        if weeks is not None and (
+            not isinstance(weeks, int) or isinstance(weeks, bool) or weeks < 1
+        ):
+            raise ConfigError(f"{path}: {sid}: recheck_weeks must be a positive whole number")
+        specs.append(
+            SourceSpec(
+                sid,
+                str(item["factory"]),
+                reader,
+                dict(options),
+                enabled,
+                _years(path, sid, item.get("years")),
+                on_error,
+                weeks,
+            )
+        )
+    ids = [s.id for s in specs]
+    if len(set(ids)) != len(ids):
+        raise ConfigError(f"{path}: duplicate source id")
+    return specs
+
+
+class Guarded:
+    """Applies a source's years and on_error settings around its connector."""
+
+    def __init__(self, inner: Connector, spec: SourceSpec) -> None:
+        self._inner = inner
+        self._spec = spec
+        self.source_id = inner.source_id
+        self.kind = inner.kind
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._inner, name)
+
+    def _outside(self, period: Period) -> bool:
+        years = self._spec.years
+        return years is not None and not years[0] <= period.year <= years[1]
+
+    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
+        if self._outside(period):
+            return set()
+        try:
+            return self._inner.new_dates(period, ctx)
+        except FetchError:
+            if self._spec.on_error == "skip":
+                return None
+            raise
+
+    def read(self, period: Period, ctx: ReadContext) -> Batch:
+        if self._outside(period):
+            return Batch(data={}, skipped=[(period.prefix, f"{self.source_id}: outside years")])
+        try:
+            return self._inner.read(period, ctx)
+        except FetchError as exc:
+            if self._spec.on_error != "skip":
+                raise
+            reason = f"{INCOMPLETE}: {self.source_id} skipped after {exc}"
+            return Batch(data={}, skipped=[(period.prefix, reason)])
+
+
+def make_connectors(specs: list[SourceSpec]) -> list[Connector]:
+    """Build each enabled connector, in the configured order."""
+    made: list[Connector] = []
+    for spec in specs:
+        if not spec.enabled:
+            continue
+        module_name, _, function = spec.factory.partition(":")
+        try:
+            factory = getattr(importlib.import_module(module_name), function)
+        except (ImportError, AttributeError) as exc:
+            raise ConfigError(f"{spec.id}: cannot load {spec.factory}: {exc}") from exc
+        connector = factory(spec.id, spec.reader, spec.options)
+        guarded = spec.years is not None or spec.on_error != "fail"
+        made.append(Guarded(connector, spec) if guarded else connector)
+    return made

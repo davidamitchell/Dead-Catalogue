@@ -178,3 +178,129 @@ The build environment has no network, so the spike ran as the `spike-archive-org
 ## 2026-12-06 — Concurrent backlog IDs
 
 - Parallel branches can assign the same backlog ID to different work. Preserve both items and assign the incoming item the next unused ID when merging.
+
+## 2026-12-06 — local datasets against loaded 1977 (W-0042)
+
+Read-only comparison (`scripts/explore_local_datasets.py 1977`) of gdshowsdb and deadlyarchive-data with our 60 events.
+
+- **Show identity.** Both datasets agree on dates with us: gdshowsdb 60 of 60; deadlyarchive 62 (two dates we do not have: 1977-02-17 and 1977-02-20). Neither has our show number. gdshowsdb keys a date as `YYYY/MM/DD` in 1977 and as `YYYY/MM/DD/0` and `/1` (zero-based) on 122 multi-show days from 1966. deadlyarchive has one row per date and no show number, so it cannot hold two shows on one day.
+- **Our show number is not "first or second show of the day".** In 1977 it is the jerrybase event suffix: 54 events are 1, and others are 2, 4 or 5 on days with a single show. The key in ADR-0004 (date plus show number) therefore does not line up with a dataset that numbers shows from 0 per day. This needs a decision before any seed.
+- **Venue and location.** gdshowsdb: venue equal to ours on 60 of 60, location on 59. deadlyarchive: venue equal on 46 of 60, location on 59. Equal means equal after lowercasing and dropping punctuation, against either of our two sources.
+- **Setlists.** gdshowsdb has 1,233 song rows and a segue flag; 1,232 titles match our songs (the one miss is "Alhambra"). deadlyarchive has 1,254 rows in two sets only ("Set I", "Set II"), 1,139 titles match, and 17 rows have no `song_id`. Unmatched deadlyarchive titles are mostly "&" for "and", a trailing ">" and spelling variants.
+- **Song count per show against our setlists.** Same count as jerrybase in 59 of 60 shows for gdshowsdb and 44 for deadlyarchive; against deadlists 47 and 49. gdshowsdb is described as Deadlists-derived, but in 1977 it agrees more with jerrybase. Not explained here.
+- **Recordings.** deadlyarchive names 407 archive.org identifiers for 1977; 402 are in our 416, 5 are not, and 14 of ours are not named.
+- **Not examined:** other years, personnel, remote origins, or how much of this is right. Agreement with us is not evidence of correctness.
+
+## 2026-12-06 — source against source, 22 datasets (W-0044); corrects the W-0042 entry
+
+`python -m scripts.inventory_datasets` lists every pinned file as delivered (93 files); `python -m scripts.compare_sources` compares 22 date-bearing datasets with each other for 1965 to 1995 and writes to stdout (redirect to `build/`).
+
+- **Correction to the W-0042 entry.** It compared two datasets with our loaded data, which is the wrong comparison, and it said deadlyarchive has no show number and that our numbers were "on days with a single show". deadlyarchive marks a second show with `_2` on the date (`1966-01-29_2`), and the jerrybase suffix is jerrybase's own counter (see below).
+- **Show identifiers do not line up.** jerrybase `-NN` is a counter over all that day's events: `19660201` has `-01` and `-06`, `19700103` has `-02` and `-03`, `19700107-02` is cancelled. Private (94), studio (335) and cancelled (451) events share it; only `type=show, public=1, canceled=0` events are concerts. gdshowsdb appends `/0` and `/1`, DeadEditor `(Early)`/`(Late)`, deadlyarchive `_2`. After removing archive.org (one row per recording), 124 dates have different show counts in different sources.
+- **Lineage.** deadbot (2,357 of 2,358 shows), Setlist-Dynamics (2,187 of 2,300) and ArchiveDownload `db_parsed` carry gdshowsdb UUIDs. Their agreement with gdshowsdb is copying, not confirmation.
+- **Repeated setlists.** No repeat in gdshowsdb, deadbot, touring-map, JerryBase, gd.db, LunarDrift or the CMU scrape. Repeats elsewhere are mostly errors: gdql `1981-10-04` and `1991-10-04`, deadlyarchive and gdql `1981-02-17` and `1981-03-04`, deadrank 6 pairs (consecutive nights duplicated), Setlist-Dynamics 3 pairs. The check finds source errors; it does not prove a show is real.
+- **Dates held by one source (180 of about 2,500).** Mostly not concerts: gdql studio and rehearsal entries on the first of a month, JerryBase csv studio and cancelled rows (107, the csv is unfiltered), Terrapin Station outtakes in deadlyarchive. A date being new is not enough; check it is a concert.
+- Non-year files in the gdshowsdb folder (`shows-debug.yaml`, `song_refs.yaml`) must be skipped; deadlyarchive `order` can be "# 1".
+- Not done: song-title agreement between sources, venue agreement between sources, 1959 to 1964 and Dead and Company data, DeadBase OCR text, SQL dumps (agtilden, krueger-matt). The ArchiveDownload `db_parsed` setlist songs are not plain strings, so its setlist column reads 0.
+
+## 2026-12-06 — documentation boundary
+
+- Reference documents must not contain counts or data values, and source-specific detail belongs on the connector's own page. Dated logs are the place for evidence; ADRs and architecture pages state rules only.
+
+## 2026-12-06 — a documented boundary is not a built one
+
+- ADR-0018 and the architecture page described a connector boundary while `pipeline.py` imported three sources by name and `matching.py` imported one source's type. Check the imports before writing that a boundary exists; `tests/test_connector_port.py` now does.
+- The old unattached reason counted events loaded in that run, so it changed when stored pages were skipped. It now counts shows known on the date, which does not depend on the run.
+
+## 2026-12-07 — precedence is a view, not a write
+
+- Resolving on demand from stored facts means a rule change needs no reload and cannot lose a losing value. A tie or missing rule is reported, never picked.
+
+## 2026-12-07 — random ids need the stored data as their source
+
+- A random id is only stable because `data/` is imported before each run; an empty database would mint different ids. Import must precede load, which the populate flow already does.
+
+## 2026-12-07 — one connector per dataset schema
+
+- Datasets of the same repository family still differ in schema, so each is its own connector. A local connector takes a `path` option and has no remote counterpart; the core only loops over connectors.
+
+## 2026-12-07 — real files have comment lines
+
+- deadlyarchive `setlists.csv` contains `#` comment rows with no date. Run a new connector over the real file offline before trusting fixtures.
+
+## 2026-12-07 — load once per batch, not per month
+
+- `load_dataset` rebuilds conflicts and song resolution each call, so looping it per month made the seed take far too long. Merge a year's batches and load once.
+- A seeded single-show date takes show number 1; if jerrybase numbers it differently the live run will add a second event for it. Check for this after the first live run.
+
+## 2026-12-07 — published totals differ by what they count
+
+- Three web totals for 'how many shows' disagree because they count different things. DeadBase X is the reference used; check any new figure's definition before comparing.
+
+## 2026-12-08 — the show gap is the multi-show dates
+
+- The seed only created dates with one show, so the shortfall against published totals is the multi-show dates. Check this first before suspecting a source is incomplete.
+
+## 2026-12-08 — a run record in `data/` breaks re-run identity
+
+- A timestamped run row in the committed exports changes them on every run, which contradicts same-rows-same-exports. Keep run summaries in the artifact. The research agent could not open docs.python.org or OWASP directly; those citations rest on search snippets, and the run-summary practice has no authoritative source.
+
+## 2026-12-09 — check earlier ADRs before writing a new one
+
+- ADR-0011 had already decided the run ledger; the first draft of ADR-0021 ignored it. Search `docs-adr/` for the table or concept before proposing. Populate reads `data/` and writes exports under `build/populate`, so an idempotency check must compare the build output.
+
+## 2026-12-09 — configure logging before anything can fail
+
+- `run()` configures the log before parsing arguments, so even a bad argument ends with a `failed` line. The fetcher's host key is the origin (`https://host`), not the bare host. httpx logs each request at INFO, so `configure` raises it to WARNING to avoid duplicate lines.
+
+## 2026-12-10 — resume needs the earlier output, not just markers
+
+- A runner's database does not outlive the job, so a resume must restore the earlier run's exported files (the artifact). Markers are keyed by run id and removed on success, otherwise they would sit in committed data and a later run could skip work. Directories cannot be swapped atomically over a non-empty one (POSIX), so only single files are replaced atomically.
+
+- Review found chained resumes lost markers (the id came from the immediate predecessor). The first run id is now stored in `run_id.txt` in the output and reused on resume.
+
+## 2026-12-10 — run the queries on real data early
+
+- On the committed data the decade query ran well inside a second, but showed songs by id and ranked rare pairs highest by lift. Fixtures alone would not have shown either.
+
+## 2026-12-11 — full run hit the job limit; one empty archive.org item
+
+- The 1965-1995 run finished about half its months in 330 minutes, then was cancelled; batch markers let a re-dispatch with `resume_run` continue. Month 1974-05 failed because archive.org answers a removed item with an empty document; such items now go to `unattached`.
+
+- A running job's log cannot be read through `gh run view --log` or the logs API until the job ends; only the web UI streams it. Each batch now logs a `progress` line (`done`, `of`, `batch`); after a leg ends filter with `gh run view <id> --log | grep -v '"event": "\(request\|cache_hit\|throttle\)"'`.
+
+## 2026-12-11 — Git in tests
+
+The agent environment injects git signing through `GIT_CONFIG_COUNT` variables; tests that commit must set `GIT_CONFIG_COUNT=0` or commits fail with "failed to write commit object".
+
+## 2026-12-11 — Pages needs a manual switch
+
+The workflow token cannot create a Pages site (`POST /pages` returns 403). The owner sets Settings, Pages, Source once. Branch deploy works from any branch but serves only `/` or `/docs`, so the page lives in `docs/` with a `.nojekyll`; an Actions deploy would be refused from non-`main` branches by the default environment rule.
+
+## 2026-12-11 — Keys in URLs
+
+Last.fm accepts the API key only as a query parameter, and the fetcher logged and cached full URLs; httpx also logs them at INFO. `redact_url` in `src/fetch.py` now masks credential parameters in events, errors and cache metadata, and the httpx logger is set to WARNING. Any connector that puts a secret in a URL relies on this; add the parameter name to `SECRET_PARAMS` if it differs. The cache hash is of the real URL, which is not reversible.
+
+## 2026-12-12 — Last.fm responses carry no rate-limit headers
+
+The five spike calls returned no rate-limit or `Retry-After` headers, and the artist-tracks method gave a JSON error body with HTTP 200. Check the body for an `error` key as well as the status code when adding a Last.fm client.
+
+## 2026-12-12 — A blocked source must not fail the month
+
+A source answering 403 to everything (even `robots.txt`) failed every remaining month because a connector error failed the batch. A per-source `on_error: skip` turns that into a logged skip. Skipped months have no data from that source until a later run with a new run id fetches the pages that are not held. Pages already held are only rechecked on the rolling schedule, so a longer `recheck_weeks` for a source means fewer remote requests.
+
+## 2026-12-12 — Read the skills before building outbound or unattended code
+
+Three lapses each had a rule in a skill I had not reread: a 403 is a stop (remote-client-etiquette), a retry loop needs a failing test first (tdd), and unattended publish code needs an independent review (code-review). Publishing whole generated files should replace, not rebase: conflicting rebases on exports are likely, and a copy over the current remote branch is idempotent.
+
+## 2026-12-12 — Read the push error, and check file sizes
+
+The retry code printed git's stderr for the first time and showed the real cause at once: a file over GitHub's 100 MB limit. Swallowing stderr hid this for several legs. A retry cannot fix a deterministic rejection; it should fail fast on one. Generated exports need a size check before they are committed. Parsers should drop entries with no name rather than let one stop a month.
+
+## 2026-12-12 — Check the schema before describing it
+
+I described a table's size from its row count without reading its columns, and was wrong. Read the schema and a few rows first. A second export format of the same data is a cost with no use unless someone consumes it.
+
+## 2026-12-12 — A design is only a design until the build is checked against it
+
+The design says setlists are one version per source and that precedence resolves them. The build stored every version and resolved only inside queries, and nobody compared the stored tables with the design. After each slice, read the stored tables beside the design page. Do not start fixes the owner has not asked for.

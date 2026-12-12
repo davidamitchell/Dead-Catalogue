@@ -1,0 +1,32 @@
+# Which connectors run, and in what order. A connector is built by its factory
+# ("module:function"). Shows connectors run first, in this order, then recordings.
+# `reader` chooses where a connector reads from (remote now; local is for ADR-0016).
+# Optional per source:
+#   enabled: false        leave the source out of every run (default true)
+#   years: [1965, 1995]   only ask the source about months in this range
+#   on_error: skip        a failed request skips the source for that month instead of
+#                         failing the month (default fail); the month's skip list says why
+#   recheck_weeks: 8      how often pages already held are fetched again (default: acts.yaml)
+sources:
+  - id: jerrybase
+    factory: "src.sources.jerrybase:create"
+    # jerrybase answered 403 to every request in one run; carry on with the other sources
+    on_error: skip
+  - id: deadlists
+    factory: "src.sources.deadlists:create"
+  - id: archive_org
+    factory: "src.sources.archive_org:create"
+    # the catalogue is of shows, not recordings (owner, 2026-12-11)
+    enabled: false
+    options:
+      year_index: true
+  - id: gdshowsdb
+    factory: "src.sources.gdshowsdb:create"
+    reader: local
+    options:
+      path: Claude-investigation/data/jefmsmit__gdshowsdb/data/gdshowsdb
+  - id: deadlyarchive
+    factory: "src.sources.deadlyarchive:create"
+    reader: local
+    options:
+      path: Claude-investigation/data/ednunezg__deadlyarchive-data

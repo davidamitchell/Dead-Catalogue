@@ -34,3 +34,19 @@ def test_the_same_day_gives_the_same_answer_for_the_whole_week():
     monday = _week(5)
     for key in KEYS[:20]:
         assert len({due(key, monday + timedelta(days=d), 8) for d in range(7)}) == 1
+
+
+def test_a_source_can_have_its_own_recheck_period():
+    from src.db import connect
+    from src.recheck import stored_state
+
+    conn = connect(":memory:")
+    conn.execute("PRAGMA foreign_keys = OFF")
+    for source in ("a", "b"):
+        for key in KEYS[:30]:
+            day = f"{key[:4]}-{key[4:6]}-{key[6:8]}"
+            conn.execute("INSERT INTO setlist_versions VALUES (?, 1, ?, 'r', 'h')", (day, source))
+    # a period of one week makes every page of "a" due, so "a" holds none; "b" keeps most
+    state = stored_state(conn, _week(0), 8, {"a": 1})
+    assert state.held("a") == frozenset()
+    assert len(state.held("b")) > 20

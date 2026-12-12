@@ -1,0 +1,15 @@
+"""Print coverage of data/ against the published totals as JSON."""
+
+from __future__ import annotations
+
+import json
+
+from src.coverage import coverage, load_reference
+from src.db import connect
+from src.export import import_all
+from src.precedence import load_precedence
+
+conn = connect(":memory:")
+import_all(conn, "data")
+order = load_precedence().fields.get("setlist", [])
+print(json.dumps(coverage(conn, load_reference(), order), indent=2))

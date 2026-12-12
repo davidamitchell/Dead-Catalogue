@@ -16,6 +16,8 @@ from typing import Any
 
 from bs4 import BeautifulSoup
 
+from src.config import ConfigError
+from src.connector import Batch, Kind, Period, ReadContext
 from src.fetch import Fetcher, FetchError
 
 SOURCE_ID = "deadlists"
@@ -100,6 +102,8 @@ def parse_show(html: str, show_id: str) -> Show:
             if first is None:
                 continue
             name, segue = _song(first.get_text())
+            if not name:
+                continue
             songs.append({"set": label, "position": len(songs) + 1, "song": name, "segue": segue})
     return Show(
         show_id=show_id,
@@ -188,3 +192,27 @@ def collect(
                     }
                 )
     return data, skipped
+
+
+class DeadlistsConnector:
+    """Shows connector that follows: setlists and venue facts for shows other connectors found."""
+
+    kind: Kind = "shows"
+
+    def __init__(self, source_id: str = SOURCE_ID) -> None:
+        self.source_id = source_id
+
+    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
+        return set()
+
+    def read(self, period: Period, ctx: ReadContext) -> Batch:
+        wanted = [(s.show_date, s.show_number, s.act_name) for s in ctx.shows]
+        data, not_added = collect(ctx.fetcher, period.year, wanted, ctx.stored.held(self.source_id))
+        skipped = [(date, f"deadlists: {reason}") for date, reason in not_added]
+        return Batch(data=data, skipped=skipped)
+
+
+def create(source_id: str, reader: str, options: dict[str, Any]) -> DeadlistsConnector:
+    if reader != "remote":
+        raise ConfigError(f"{source_id}: the {reader} reader is not built yet")
+    return DeadlistsConnector(source_id)

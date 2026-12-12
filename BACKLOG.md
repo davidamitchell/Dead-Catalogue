@@ -28,7 +28,7 @@
 3. The load is tested for idempotency: a second run changes no rows and no exports.
 4. Conflicts are handled by precedence rules per source and per data item, because sources are better at different things. Losing values stay recorded.
 5. Later runs fill gaps and pick up changes.
-6. The job runs on a weekly schedule.
+6. The job runs on demand and commits the new data onto the branch it was started from (ADR-0022, ADR-0023; the owner dropped the weekly schedule).
 7. Logs are kept for every run.
 8. The work is compliant with ISO/IEC 25010 (assumption A4), with evidence per characteristic.
 9. The database is tested for function and performance, and tuned where the tests show a need.
@@ -40,7 +40,7 @@
 - **A2 Queries.** The queries in condition 10 verify the store works for analysis. They are saved and tested, but the results are not a product, and phase 2 analysis stays out of this backlog.
 - **A3 Affinity.** Two songs are affine in a decade when they appear in the same show more often than chance (lift above 1) across enough shows. Pairs that are linked by a segue in the setlist are left out, because one song leading into the other explains the pairing. Anti-affinity is lift below 1 with the same minimum support. The support threshold is set in W-0027 from the data. Confirmed by the user 2026-12-06.
 - **A4 ISO/IEC 25010.** The product quality model (2023 edition, nine characteristics). Compliance means a written requirement and evidence per characteristic, not an external certification (confirmed by the user 2026-12-06). The standard is paywalled, so characteristic names come from public summaries and should be checked.
-- **A5 Schedule.** Weekly means a GitHub Actions cron trigger.
+- **A5 Schedule.** On demand only: a manually dispatched GitHub Actions workflow, no cron (ADR-0022).
 - **A6 Config format.** Precedence is configuration, not code. Decided 2026-12-06: YAML (the user's choice, matching the instructions). W-0021 re-adds PyYAML and records an ADR. Bands, sources and precedence are all data: adding a band (for example Dead & Company) means editing config, never code.
 - **A7 Storage between runs.** Decided in ADR-0011: the committed exports are the stored state and the database is rebuilt from them each run.
 - **A8 Fewer sources.** etree may be dropped (Turnstile). Everything must work with the sources that survive.
@@ -73,7 +73,7 @@
 
 Work proceeds in **thin vertical slices**. A slice goes through every layer (fetch, parse, match, load, export, query) for a small set of shows, runs live through GitHub Actions, and proves a second run changes nothing. Each slice adds one new kind of difficulty, so a missing linkage or a bad assumption shows up while the data is small. After each slice, revise this file and `docs/sources.md` with what it taught us. Slices are listed in order; the items under each are the pieces it needs.
 
-**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0025, W-0031, W-0034, W-0035, W-0041.
+**Done**: W-0001 to W-0006, W-0010, W-0014 to W-0020, W-0021, W-0023, W-0027, W-0033, W-0025, W-0031, W-0032, W-0034, W-0035, W-0037, W-0038, W-0041, W-0042, W-0044, W-0045, W-0046.
 
 **Slice 1: three shows, two sources, end to end** (W-0034). 1977-05-08 and both 1970-02-14 shows from jerrybase, plus every archive.org recording of those dates, matched to events, loaded, exported, reloaded. Code and offline tests done; the live run is `populate` (workflow). Remaining: W-0007 (compare recording-level venue with the event venue, which needs normalisation).
 
@@ -83,11 +83,13 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Slice 3: a second setlist source and precedence** (W-0037, with W-0021). deadlists joins jerrybase. W-0021 depends only on the sources in use, not on W-0008 and W-0009. New difficulty: competing setlist versions, per-field precedence in YAML config, setlist conflicts, completeness and current-version state (needed by W-0027).
 
-**Loaded so far:** all of 1977 (60 events, run 47600744567), one run, within the timeout. Next widening is by year, after W-0033.
+**Loaded so far:** all of 1977 (60 events, run 47600744567), one run, within the timeout. Widening to 1965-1995 is by the local seed (W-0040, below), not by scraping year by year.
+
+**Slice 3b: seed from local data** (W-0040, after W-0021). The pinned third-party datasets in `Claude-investigation/data/` seed the database through a local reader per source; a config change later points each source at its origin instead (ADR-0016). Placed after W-0021 so the seed runs against the YAML precedence table (chosen by the user 2026-12-06). Overlaps W-0028 (full historical load) and W-0036 (plug-in sources); refine those when W-0040 is broken down.
 
 **Slice 4: song identity and the first real queries** (W-0032 done, W-0027). Aliases resolved, most and least played, affinity and anti-affinity per decade on loaded data.
 
-**Slice 5: change over time** (W-0039 first, then W-0022, W-0023, W-0033, W-0024). Gap-fill and change handling on a second run with altered input (including a late-found second show attaching recordings), run log, resumable batches, then the weekly schedule and the `data/weekly` PR (ADR-0011). Idempotency applies to the catalogue tables; the run log is kept apart from that comparison.
+**Slice 5: change over time** (W-0039 first, then W-0022, W-0023, W-0033, W-0024). Gap-fill and change handling on a second run with altered input (including a late-found second show attaching recordings), run log, resumable batches, then the on-demand run that opens a PR (ADR-0022). Idempotency applies to the catalogue tables; the run log is kept apart from that comparison.
 
 **Slice 6: scale** (W-0008 and W-0009 spikes, W-0011 for etree and jerrygarcia, W-0013 the 1977 loaded across all sources, W-0028 the full historical load, W-0026 performance tests and tuning).
 
@@ -241,11 +243,11 @@ Refine to `ready` once W-0005 is underway.
 
 status: needing_refinement
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-07
 
 ### Outcome
 
-jerrybase data for 1977-05-08 and 1970-02-14 is loaded. Where jerrybase and archive_org disagree, both values and both sources appear in the conflicts table and neither is overwritten. 1970-02-14 produces two separate events, early and late.
+A fixture-backed comparison lists recording-level venue claims beside the attached event's venue claims, each with its source, and flags disagreements without overwriting either.
 
 ### Context
 
@@ -256,6 +258,8 @@ Gate: differences land in the conflicts table with nothing overwritten, and 1970
 ### Notes
 
 - The event key is date plus show number, never the venue (ADR-0004).
+
+- Refined 2026-12-07 (sub-agent review): The loading part is covered by W-0034. Recording venues are recording facts, not event facts, so they are not promoted to event conflicts. Owner decision: keep this comparison in phase 1, or archive.
 
 ---
 
@@ -565,13 +569,13 @@ Depends on W-0006 (jerrybase setlist structure) and W-0015 slice 2 (real setlist
 
 ## W-0021
 
-status: needing_refinement
+status: done
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 
 ### Outcome
 
-A precedence table says, for each data item and each source, how much that source is trusted, for example venue from jerrybase over archive_org, recording lineage from archive_org over everyone, setlists from jerrybase over deadlists. A resolved view applies it and exposes one value per event and field with the winning source named. The losing values and the conflict rows stay in the database. Precedence changes take effect without reloading sources.
+A configured precedence rule resolves an event field to a value and its source, or reports it unresolved. Changing the rule changes the resolved result without reloading facts, and stored values and conflicts are unchanged.
 
 ### Context
 
@@ -586,13 +590,16 @@ Depends on W-0007 (real conflicts) and the spikes W-0008 to W-0010. Config forma
 - Recording-level fields (lineage, taper) resolve per recording, not per event.
 - Test with the 1977-05-08 venue disagreement, where archive_org alone has three spellings.
 
+- First slice done 2026-12-07 (ADR-0020): single-valued event fields resolved from `config/precedence.yaml`; `src/queries.py` reads the setlist order from it. Open: recording-level fields, whole-setlist resolution, current-version handling.
+- Refined 2026-12-07 (sub-agent review): Smallest slice: one field with evidence from jerrybase and deadlists facts. Tests: missing rule, tie, changed config, losing facts kept. Follow-ups, not in this slice: recording-level fields, whole-setlist resolution, current-version handling (needs W-0022). No longer waits on W-0007, W-0008 or W-0009. Replaces the fixed preference list in `src/queries.py`.
+
 ---
 
 ## W-0022
 
-status: needing_refinement
+status: archived
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 
 ### Outcome
 
@@ -606,6 +613,9 @@ Depends on W-0019, W-0020, W-0018.
 
 ### Notes
 
+- Archived 2026-12-10 (ADR-0022): the owner does not want change history in the data because git holds it. Not built. The correct-setlist-version question that was recorded near here is now W-0048.
+- Old notes, kept for the record:
+
 - Tests: unchanged rerun, field added upstream, field changed upstream, field removed upstream, value that goes A to B and back to A, page temporarily down, and a partial page (must not look like removal).
 - A failed or partial fetch is not a removal. Withdrawal is recorded only after a complete, successful snapshot of that source's page no longer holds the fact. Define "complete snapshot" per source in the ADR.
 - History is change-only (ADR-0011): record when a fact was first seen and when a complete snapshot stopped showing it, so a fact's state at any run can be answered from the run ledger. An unchanged week adds no rows. Run timestamps stay out of fact rows; the run ledger carries them.
@@ -617,46 +627,56 @@ Depends on W-0019, W-0020, W-0018.
 
 ## W-0023
 
-status: needing_refinement
+status: done
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-09
 
 ### Outcome
 
-Every run writes a structured log (one JSON line per event) and a run summary row: start, end, source, requests made, cache hits, throttling events with wait and signal, challenge and robots refusals, rows added, conflicts found, and exit status. Logs are uploaded as workflow artifacts and the retention period is stated. Secrets never appear in them.
+A run's log is readable: one JSON line per event on stdout, also saved as `run.jsonl` and uploaded as a workflow artifact (90 days). From it a person can see what was fetched, served from cache, throttled (with the wait and what set it), refused (robots, challenge), and why a run failed. No credential or URL token appears. Exports are unchanged by logging.
 
 ### Context
 
-Condition 7. `remote-client-etiquette` asks that every throttling event be logged so limits are observable. The fetch client logs through `logging` today with no format or storage.
+Condition 7. `remote-client-etiquette` asks that every throttling event be logged. The convention was researched, not assumed; see ADR-0021 (Proposed): standard library `logging`, JSON lines, handlers configured only in script entry points, counts derived from events, and logs and counts in the artifact, only the thin ledger row of ADR-0011 committed.
 
-Depends on W-0020 (run table) and W-0018.
+Depends on W-0020 (done) and W-0018. Feeds W-0024 (the weekly workflow uploads the artifact).
+
+### Acceptance
+
+- ADR-0021 is accepted by the owner first.
+- Handlers are configured only in script entry points; every stdout line of `populate` is JSON.
+- The fetch client logs named events for request, cache hit, throttle (wait and what set it), robots refusal and challenge; tested offline with an injected transport and clock.
+- One test sends a credentialed URL through a failing request and asserts it is absent from the log.
+- A failed run exits non-zero with the reason on its last line; one `runs` row is written per run (ADR-0011).
+- Re-running on the same input and run id gives identical exports under `build/populate`.
+- The workflow uploads the log (not the cache) with `retention-days: 90` and `if: always()`.
 
 ### Notes
 
-- Decide whether logs are also kept in the repo or only as artifacts; artifacts expire. Tie to W-0019.
-- Test that a run's log can answer: what was fetched, what was refused, what changed.
+- Done 2026-12-09 (ADR-0021 accepted). `src/runlog.py` (JSON-lines formatter, URL redaction, `configure`, `event`); the fetch client logs `request`, `cache_hit`, `throttle`, `robots_refused` and `challenge`; `scripts/populate.py` logs through events, writes one `runs` row per run (id from `RUN_ID` or the year and months) and ends a failed run with a `failed` line and exit 1. The workflow uploads the outputs without the fetch cache, 90 days. Tests: `tests/test_runlog.py`. First real run still to come, so the `runs` ledger in `data/` fills then.
+- Kept deliberately small at the owner's direction. No summary file or counting handler; add one only if reading logs proves slow. The richer ledger question is W-0022's.
 
 ---
 
 ## W-0024
 
-status: needing_refinement
+status: ready
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 
 ### Outcome
 
-A workflow runs the load once a week on a cron trigger, can also be started by hand, stores its result where W-0019 decided, uploads logs, and opens a PR rather than pushing to `main`. A failed run leaves the stored database unchanged and reports why.
+A workflow is started by hand with a year and months (no schedule), runs the load, uploads the log, and opens or updates a PR with the new `data/` rather than pushing to `main`. A failed or cancelled run leaves `data/` and the PR branch unchanged and reports why. Two runs never overlap.
 
 ### Context
 
-Condition 6, assumption A5. Cron schedules in GitHub Actions run only from the default branch and may be delayed or disabled after 60 days of repository inactivity; the plan must say how that is noticed. Per the instructions, logic goes in `scripts/` with tests, not inline in the workflow.
+Condition 6, assumption A5. On demand only (ADR-0022), so there is no cron to go quiet. Per the instructions, logic goes in `scripts/` with tests, not inline in the workflow.
 
-Depends on W-0013 (a working end-to-end run), W-0022, W-0023.
+Depends on W-0013 (a working end-to-end run), W-0023 and W-0033. W-0022 was archived.
 
 ### Notes
 
-- Verify by a manual run first, then watch one scheduled run.
+- Verify by a manual run on the branch.
 - Concurrency group so two runs never overlap.
 
 ---
@@ -701,6 +721,8 @@ Depends on W-0020 and W-0027 (the queries are what gets timed).
 
 ### Notes
 
+- 2026-12-10: a full-scale timing test exists in `tests/test_queries.py`; `EXPLAIN QUERY PLAN` review and thresholds in `docs/quality.md` are still to do.
+
 - Define the pass thresholds first (for example, each verification query under a stated time on the CI runner) and record them in `docs/quality.md`.
 - Keep the benchmark offline and deterministic: seeded synthetic data.
 
@@ -709,9 +731,9 @@ Depends on W-0020 and W-0027 (the queries are what gets timed).
 
 ## W-0027
 
-status: needing_refinement
+status: done
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 
 ### Outcome
 
@@ -727,7 +749,7 @@ Definitions to write down before building:
 - **Support** is defined separately for songs (shows in the decade containing the song) and for pairs. Never-co-occurring pairs are kept for anti-affinity; the song-level support threshold, not a pair threshold, filters noise.
 - **Eligible shows** are those with a complete setlist from the winning source; shows with partial setlists are excluded from denominators.
 - **Repeated songs** in one show count once.
-- **Segue exclusion** is pair-level. A pair is excluded when the songs are segue-linked in at least a set share of their co-occurrences (the share is chosen from the data and recorded). This reads "ignoring those that always go together because one leads into the other" as a property of the pair, not of single shows. Confirm with the user before building.
+- **Segue exclusion** is pair-level. A pair is excluded when the songs are segue-linked in at least a set share of their co-occurrences (built as `segue_share`, default 0.5, a stated assumption the owner can change). This reads "ignoring those that always go together because one leads into the other" as a property of the pair, not of single shows. Confirm with the user before building.
 
 Depends on W-0020; real results need W-0028.
 
@@ -735,6 +757,7 @@ Depends on W-0020; real results need W-0028.
 
 - Affinity is lift (observed co-occurrence over expected from each song's rate). The segue exclusion is pair-level as defined above.
 - Anti-affinity needs enough shows per decade to mean anything; 1965 has very few. Report decades with too few shows as "insufficient data".
+- Done 2026-12-10. Built in `src/queries.py` (`per_decade`: `min_support`, `min_shows` with `insufficient_data`, `segue_share` default 0.5, an assumption stated for the owner to change). Tests use a hand-built dataset plus a full-scale timing test. Gate 2: run on the committed data, sub-second, output reviewed; follow-ups in W-0051.
 
 ---
 
@@ -859,9 +882,9 @@ Depends on W-0006 and W-0015 slice 2 for real name variants, and on W-0020 for t
 
 ## W-0033
 
-status: needing_refinement
+status: done
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 
 ### Outcome
 
@@ -929,17 +952,17 @@ Follows W-0034. Uses `/events?year=1977` to list shows (one request) and the eve
 
 ## W-0036
 
-status: needing_refinement
+status: ready
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-10
 
 ### Outcome
 
-The architecture follows SOLID and clean-code practice, so a new source or a different persistence layer can be added without changing the core logic, and each pipeline step can be tested alone.
+The act selection fields that belong to one source are configured under that source's connector options, not in the shared act configuration, and the exports are unchanged.
 
 ### Context
 
-Added at the user's request. Pick it up at a natural seam: after slice 3 (a second setlist source) is live, because two real sources show where the current shape strains, and before slice 5 (change over time) builds more on `src/pipeline.py` and `src/db.py`. Write an ADR when closing.
+Added at the user's request. Pick it up at a natural break: after slice 3 (a second setlist source) is live, because two real sources show where the current shape strains, and before slice 5 (change over time) builds more on `src/pipeline.py` and `src/db.py`. Write an ADR when closing.
 
 ### Acceptance
 
@@ -956,6 +979,8 @@ Added at the user's request. Pick it up at a natural seam: after slice 3 (a seco
 - Do not refactor ahead of need; a practical result beats a perfect one. Do it as a thin slice with the golden-export comparison as the safety net.
 - Related: W-0021 (precedence config), W-0029 (Dead & Company: new acts and sources by config only), W-0030 (ISO 25010 maintainability and portability).
 
+- Refined 2026-12-07 (sub-agent review): The configured-source part is done by W-0046 (ADR-0019). Left: act mapping per source, and the source names in `src/queries.py` and `src/songs.py` (with W-0021). A persistence abstraction stays out unless the owner states a need.
+- 2026-12-10: the owner did not follow the open question. It was whether to hide SQLite behind an interface so another database could be swapped in. Decision: no, nothing needs it. The persistence acceptance bullet is dropped. What remains is moving the jerrybase `jb-<n>` song id scheme out of `src/songs.py` and source names out of `src/queries.py`.
 
 ---
 - From the slice 3 code review: `build_month` calls deadlists directly and a new source needs an edit there; make enrichment sources a list with a common call and a failure that is recorded, not fatal. Persistence: `populate.py` and `queries.py` use `sqlite3.Connection` directly. Deadlists now records its skips in `unattached` and a failed page no longer aborts the month.
@@ -1052,17 +1077,19 @@ Depends on W-0033 for batches (the ledger and the batch checkpoint can be one re
 
 status: needing_refinement
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 
 ### Outcome
 
-A decision on which third-party datasets in `Claude-investigation/data/` become sources in the Phase 1 pipeline, with the derivation of each recorded.
+A selected source's local dataset is staged as delivered and loaded through the configured connector pipeline, and a repeat seed gives the same stored rows and exports.
 
 ### Context
 
-`Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos and `data/` holds 35 pinned copies. `Claude-investigation/reports/PHASE2_REPORT.md` shows setlist.fm is the only new lineage that looks independent; JerryBase is a 96% copy of Deadlists and deadbot is a gdshowsdb copy. Not yet broken down. (Added on main as W-0014; renumbered because that ID was already used.)
+`data/` holds 35 pinned copies; `Claude-investigation/reports/REPO_INDEX.md` indexes 418 repos. Spike W-0042 compared two datasets with our loaded data. The owner corrected the method (2026-12-06): compare source data with source data, not with the canonical data, and cover every candidate dataset, not two. Each source is first read into its own staged tables exactly as delivered; conforming to the canonical store comes after, through the universal event id (W-0043). A date a source adds is included if it is a concert and its setlist does not repeat another date's. A repeated setlist is flagged: gdshowsdb has none across 2,006 dates, deadlyarchive has one pair (1981-02-17 and 1981-03-04). Two deadlyarchive 1977 dates are Terrapin Station studio outtakes at Sound City, not concerts. Plan: a local reader and a remote reader per source returning the same normalised dataset; config picks one. Steps: config schema, one source end to end (local reader, test on a fixture, seed run, idempotency check), then the remote reader, then the next source. (Added on main as W-0014; renumbered because that ID was already used.)
 
 ### Notes
+
+- Refined 2026-12-07 (sub-agent review): Split: the local reader is W-0047 (ready). Loading into the shared store depends on W-0043 (identity) and W-0021. Switching to the origin is a configuration change only after both readers exist. Owner questions: which sources are retained, and whether each dataset's licence allows its use (see `Claude-investigation/data/README.md`).
 
 ---
 
@@ -1085,3 +1112,384 @@ Requested outside the build order. Documentation only; nothing is ingested. Disc
 Originally W-0014 on the audit branch; renumbered during the merge because main already used that ID.
 
 Follow-up candidates, not scheduled: fork the repos listed in REPO_INDEX §7, and check W-0007 source choices against the lineage map. A second wider sweep added 30 repos and three new upstream sources.
+
+---
+
+## W-0042
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+A written result in `learnings.md` says, for gdshowsdb and deadlyarchive-data over 1977, which of our tables each fills, how each keys shows and songs, how far each agrees with the 1977 data already loaded, and where each is weak. It is read-only: nothing is written to the database.
+
+### Context
+
+Discovery for W-0040. `scripts/explore_local_datasets.py` compares both datasets with `data/`. Findings are in `learnings.md` (2026-12-06, local datasets).
+
+### Notes
+
+Done. W-0040, W-0021 and W-0028 can now be refined from the findings.
+
+---
+
+## W-0043
+
+status: ready
+created: 2026-12-06
+updated: 2026-12-07
+
+### Outcome
+
+Stored events have persistent source-independent ids, and each source's reference is linked through a lookup table that records the evidence. An ambiguous reference stays unmatched. A repeat load keeps ids and exports.
+
+### Context
+
+Today our show number is copied from the jerrybase link suffix. In the jerrybase 1970 list, `19700107-02` appears with no `-01`, so the suffix is jerrybase's own order among that day's events, not "the Nth Grateful Dead show of the day" as ADR-0004 says. gdshowsdb numbers multi-show days from 0; deadlyarchive has no number. The same string in two sources is not assumed to mean the same thing. If adopted this replaces the show-number part of ADR-0004.
+
+### Notes
+
+Needs discovery across all candidate datasets before design. Duplicate guard: the same ordered setlist on two dates is flagged.
+
+- First slice done 2026-12-07: every event has a stored UUID (`events.event_id`, kept through export, import and reload); `event_lookup` is committed in `data/` and filled with `own_event` / `date_match` rows, never remapped. Dependent tables are still keyed by date and show number. Open: the shared_reference, single_show_date and multi_show_date rules with evidence, unmatched ambiguous references, repeated-setlist flag.
+- Refined 2026-12-07 (sub-agent review): ADR-0017 accepted 2026-12-07; the lookup table is committed under `data/`; id is a random UUID (agent default, owner can revisit). First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
+
+---
+
+## W-0044
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+The pinned datasets are inventoried as delivered and 22 of them are compared with each other, source against source, giving evidence for how sources identify shows, which dates are only in one source, and where setlists repeat.
+
+### Context
+
+Redo of W-0042 on the method the owner set: source data against source data, every candidate dataset. `scripts/inventory_datasets.py` and `scripts/compare_sources.py`; findings in `learnings.md` (2026-12-06, source against source). ADR-0017 (Proposed) follows from it.
+
+### Notes
+
+Done for dates, show identifiers and repeated setlists. Not yet compared between sources: song titles, venues, 1959 to 1964, SQL dumps and the DeadBase OCR text. Those belong with W-0040 refinement.
+
+---
+
+## W-0045
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+The architecture (connector per source, common stage, upsert load) is documented in `docs/architecture.md` and ADR-0018. Source-specific details are on per-connector pages in `docs/connectors/`; core documents hold only a brief summary and links. Documentation contains no counts or data values.
+
+### Context
+
+Owner's model: sources feed connectors that check, clean and transform; the output goes through check, deduplicate and stage, then an upsert load. Numbering and naming complexity belongs to each connector. ADR-0017 was rewritten to match and its data counts removed.
+
+### Notes
+
+Older logs (`learnings.md`, `PROGRESS.md`) still carry counts as dated records; they are history, not reference documentation.
+
+
+---
+
+## W-0046
+
+status: done
+created: 2026-12-06
+updated: 2026-12-06
+
+### Outcome
+
+The core runs connectors chosen in `config/sources.yaml` through a port it owns, and imports no source module. A fake connector runs through the pipeline with no core change, and a test fails if a core module imports `src.sources`.
+
+### Context
+
+The pipeline imported each source by name, so the architecture in ADR-0018 was documented but not true of the code. ADR-0019 records the design.
+
+### Notes
+
+Open: the `local` reader (W-0047, ADR-0016); act-mapping fields for one source still sit in `config/acts.yaml`. Live run 47763667968 (1977, all months, over committed data): `data/` byte-identical, rerun and restart checks OK.
+
+---
+
+## W-0047
+
+status: ready
+created: 2026-12-07
+updated: 2026-12-07
+
+### Outcome
+
+A source's connector can be configured with `reader: local`: it reads a saved file from a configured path and returns the same normalised batch shape as the remote reader, keeping the source reference. Offline tests on a fixture show it, and a `remote` entry still works unchanged.
+
+### Context
+
+ADR-0016 and ADR-0019. The registry accepts `reader: local` but every factory rejects it. Split out of W-0040 by the sub-agent review. It does not claim a safe load into the shared store; that waits for W-0043 and W-0021.
+
+### Notes
+
+Pick one source with a pinned dataset to prove it; the choice is an implementation decision.
+
+- First slice done 2026-12-07: gdshowsdb connector with `reader: local` and a `path` option, offline fixture tests, registered in `config/sources.yaml` with no core change. Seed run 2026-12-07 with a throwaway script (deleted): events created only for dates with one gdshowsdb show, existing events and ids kept. Coverage check built (`src/coverage.py`, reference in `config/coverage_reference.yaml`); results in PROGRESS 2026-12-07. Second connector: deadlyarchive (two CSV files). Open: a path to read the web sources from saved files, and further dataset connectors (one per schema).
+
+---
+
+## W-0048
+
+status: needing_refinement
+created: 2026-12-10
+updated: 2026-12-10
+
+### Outcome
+
+When a source republishes a corrected setlist, the catalogue states which version is current by an explicit rule, and a test covers two versions from one source.
+
+### Context
+
+Split out of the archived W-0022 (ADR-0022). Setlist versions are kept by content hash and `src/queries.py` picks the highest hash, which is arbitrary. With no change history in the data, the rule must come from the load order or a stored marker, not from time stamps in rows.
+
+### Notes
+
+- Decide the rule first (for example, the version from the latest load wins), then record it in an ADR.
+
+---
+
+## W-0049
+
+status: ready
+created: 2026-12-10
+updated: 2026-12-10
+
+### Outcome
+
+A test fails if any code outside `src/fetch.py` sends HTTP (any `httpx` call or client use, including `src/sources/` and `scripts/` other than the single place that builds the fetcher's client), and the explore scripts use the fetcher.
+
+### Context
+
+Found by the W-0030 review: the guard in `tests/test_fetch.py` checks only `httpx.get(` in `scripts/*.py` and `src/*.py`.
+
+### Notes
+
+---
+
+## W-0050
+
+status: ready
+created: 2026-12-10
+updated: 2026-12-10
+
+### Outcome
+
+Every `INSERT OR IGNORE` in `src/db.py` and `src/songs.py` is either on a key that includes the value, or has a test showing that a changed non-key column is recorded as a conflict and not silently dropped.
+
+### Context
+
+W-0030 review: `db.py` event_lookup, acts, songs, setlist versions and performances rows keep the first row on a key clash.
+
+### Notes
+
+---
+
+## W-0051
+
+status: needing_refinement
+created: 2026-12-10
+updated: 2026-12-10
+
+### Outcome
+
+Queries show songs by name, not by the `#jb-<n>` key, and lift rankings are not dominated by pairs seen in two shows.
+
+### Context
+
+Seen on the saved per-decade output from the committed data (W-0027 gate 2): top songs print as ids, and the highest lift pairs are rare songs that co-occur twice. Needs a decision on the minimum support for affinity.
+
+### Notes
+
+---
+
+## W-0052
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+After the full 1965–1995 populate finishes, the complete data is on `main` through the pull request from `slice/change-over-time`, the leftover `data/populate` branch no longer exists, and `data/runs.csv` holds no batch markers.
+
+### Context
+
+Populate legs now commit `data/` onto the branch the run started from (ADR-0023), so the data accumulates on `slice/change-over-time`. An earlier leg also pushed to a separate `data/populate` branch before that rule changed. The chain dispatches itself against `slice/change-over-time`, so that branch must not be deleted until the last leg succeeds.
+
+### Notes
+
+- Wait for the last leg to succeed, then merge PR #8 and delete `data/populate`; keep the slice branch until then.
+- Check that the committed data matches the last leg's artifact, and that the legs after the rule change committed onto the slice branch.
+- Later runs started from `main` commit straight to `main`, with no PR.
+
+Update 2026-12-12: the last leg of the 1965–1995 chain succeeded (run 48924458412) and `data/runs.csv` holds no batch markers or `partial` rows. PR #8 is open, its checks pass, and merging waits on the required review. `data/populate` still exists. Open questions found in review, not resolved: `data/runs.csv` holds a single run row rather than one per leg, and its run id is not the id of the last leg; the coverage check reports more setlist entries than the published total and a number of events with no setlist, which has not been investigated.
+
+---
+
+## W-0053
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+The static site in `docs/` is live on GitHub Pages at the repository's Pages address, and a push to the chosen branch redeploys it with no manual step.
+
+### Context
+
+The owner wants a user interface published to GitHub Pages, starting with the simplest page (ADR-0024). Discovery: Pages from a branch serves only `/` or `/docs`; the page is in `docs/` with `.nojekyll`. Free for a public repository. The site is plain files, so any data it shows must be a file in the repository and small enough to load in a browser (see W-0054). A custom domain is not needed. Open: whether to allow Pages on the slice branch now or wait for the merge. A placeholder page is in `docs/index.html`. The owner sets Settings, Pages, Source to Deploy from a branch, the chosen branch, folder `/docs`, once (the workflow token cannot). Any branch works, so it does not wait for the merge.
+
+### Notes
+
+---
+
+## W-0054
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+The site shows at least one chart or table made from the published data, such as shows per year, with the data loaded in the browser from a file small enough to load quickly.
+
+### Context
+
+First step beyond the placeholder. The full exports are large, so the site needs a small extract. The extract is made by the pipeline, not by hand.
+
+### Notes
+
+Discovery: the committed `data/` is tens of megabytes, which is too much for a page to load, so the site needs derived files (for example shows per year, top songs per decade, the per-decade queries already in `src/queries.py`). The existing queries run in under a second on the full data, so an extract step is cheap. Open: where extracts live (a `docs/data/` folder written by the pipeline), how to keep them deterministic (same rule as the exports), and which charting approach (plain SVG, or a small library loaded from a CDN; a library needs an ADR as a new dependency). Doc rule: the docs hold no counts or data values, so the extracts must not be quoted in prose.
+
+---
+
+## W-0055
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A short written list of the explorations worth building (graphs, charts, patterns, ways to find insight in the data), each with the question it answers and the data it needs, chosen with the owner.
+
+### Context
+
+The owner wants to think about visualisations and ways to find patterns once the simplest site works. This is the analysis phase that the Guiding Policy keeps out of phase 1; it needs the policy revised when work starts.
+
+### Notes
+
+Candidate explorations from what the data already holds (to be chosen with the owner; none are built):
+
+- Shows per year and per venue or state (touring over time).
+- Song frequency and first and last play by year; how a song's play rate changes.
+- Songs that run together (segue pairs) and how that changes by decade; the per-decade queries already exist.
+- Setlist length and set structure over time.
+- Debut and retirement of songs; gaps between plays.
+- Recording counts per show (how well each show is covered by tapes).
+- Where sources disagree (the conflicts table): a view of data quality by source.
+- Last.fm popularity against how often the band played a song (needs W-0056).
+
+Known weak spot before charting: songs show as `#jb-<n>` ids and rare pairs dominate lift rankings (W-0051), so naming songs comes first.
+
+---
+
+## W-0056
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+Last.fm is assessed as a source: what it offers about the Dead (listening counts, tags, similar artists), its terms of use and rate limits, and whether it fits the connector rules. The result is a decision to build a connector, or a recorded reason not to.
+
+Acceptance: the owner can read one page that says whether Last.fm data may be stored and published in this public repository, with the exact clauses quoted, and what a connector would load.
+
+### Context
+
+The owner asked whether Last.fm can be integrated. It describes listening, not live shows, so it would add a different kind of fact from the current sources, not another show record. It needs an API key kept as an environment secret.
+
+### Notes
+
+Discovery 2026-12-11 (web search of the API Terms of Service; the build environment cannot reach last.fm, so the full text and the API pages are not yet read):
+
+- Use is licensed for non-commercial purposes only. If the project's use is in doubt, the terms say to ask Last.fm.
+- The licence is "temporary and restricted to a small portion" of the data, with a Reasonable Usage Cap of 100 MB in total. Use, storage, publication or distribution above the cap is prohibited.
+- Last.fm sets rate limits at its sole discretion and forbids circumventing them. The number is not in the text found.
+- Consequence: this project commits its data to a public repository, which is storage and publication. Last.fm data would have to stay small (well under the cap), or be fetched and shown without being committed, or not be used. That is a licensing call for the owner, not an engineering one.
+- Correction (owner, 2026-12-11): the wanted data is the owner's own listening history (their scrobbles), not global Last.fm data. The per-second rate is not needed up front: the client obeys the server's signals (status codes, `Retry-After`, rate-limit headers) per `remote-client-etiquette` and ADR-0010. The owner will check the API access. It would also be normalised, and only a small extract goes to the web page.
+- Open: the full terms text, whether the cap counts only stored data, and which fields exist (artist and track listener and play counts, top tags, similar artists are the expected ones). A spike needs an API key from the owner as an environment secret.
+- Fit: Last.fm names are typed by users and are not Grateful Dead show data, so it would be lower trust and would need its own precedence and matching rules (W-0043), not a show-level connector.
+- Spike result 2026-12-11 (run of `lastfm-spike`, success): the repository secrets work. Recent tracks, top artists, artist info and track info all returned HTTP 200 with JSON. Recent tracks and top artists are paged (`page`, `perPage`, `total`, `totalPages` under `@attr`); recent tracks carry track, artist, album, date and mbid. The artist-tracks method returned a JSON error body for the Grateful Dead query, so it is not usable as called. No rate-limit or `Retry-After` headers were seen on any response, so pacing relies on the 1.5 second host floor (ADR-0010) and on reacting to status codes. Next: decide the licence question, then design a normalised store for the owner's scrobbles.
+
+---
+
+## W-0057
+
+status: needing_refinement
+created: 2026-12-11
+updated: 2026-12-11
+
+### Outcome
+
+A populate run makes the fewest remote requests that still give a complete, current show catalogue, and the investigation below says which of the options is worth building.
+
+### Context
+
+The catalogue is of shows: setlists and the facts about each show. Recordings are out of scope (owner, 2026-12-11), so `archive_org` is disabled in `config/sources.yaml`. A 403 from jerrybase failed a whole chain, and each leg started with an empty page cache.
+
+### Notes
+
+Discovery only; each needs investigation before any build:
+
+- Persist the fetch cache between legs (`actions/cache` or the artifact). Check the size and what the sources allow us to keep.
+- Remote fetching exists to fill gaps in and enrich the local seed (owner, 2026-12-12), so it is never skipped wholesale. Reduce requests only where a show's page is already held and current. Measure what each remote source adds over gdshowsdb and deadlyarchive, show by show, to find shows the local data already covers well.
+- Read each source's year index once per run and compare it with what is held, so event pages are fetched only for new or changed shows.
+- Recording removal is W-0058.
+- Add a duration field to `config/precedence.yaml` if song durations are wanted (deadlists is the known source).
+
+---
+
+## W-0058
+
+status: needing_refinement
+created: 2026-12-12
+updated: 2026-12-12
+
+### Outcome
+
+The stored data holds shows only: no recording tables, a reviewed and normalised schema in which each fact of a show is stored once, and every stored file well under GitHub's 100 MB file limit with a size check that fails before a push.
+
+### Context
+
+The catalogue is of shows, not recordings (owner, 2026-12-11). Findings from reading the schema and the data on 2026-12-12; nothing has been changed yet:
+
+- Recordings are still built and stored. They come from two places: the archive_org connector (now disabled, but its earlier rows remain) and the archive links on jerrybase event pages. The tables `recordings`, `recording_facts` and `event_lookup` hold them, the matching rules in `src/matching.py` attach them, and a large share of the `facts` table is the matcher's own `recording_attachment` facts (source `catalogue`). `event_lookup` is mostly recordings; it also holds one row per source page, which can be derived from `facts` and `setlist_versions`.
+- `deadlyarchive` and `gdshowsdb` describe shows, despite the name. They stay.
+- `performances` is the largest table. It holds one row per song for every source's version of a show's setlist, so a show seen by four sources is stored four times, with `set_label` repeated on each row. The design page says "setlists, one version per source", and ADR-0020 resolves the choice only inside queries, so the build never stores one resolved setlist per show. The owner expected one. This is a gap between the design and the build, and the build did not check itself against the design.
+- `facts` is one row per claim per source (event, field, value, source, reference), kept so disagreements are never overwritten (ADR-0009). Its `value` column mixes unrelated fields (venue, location, personnel, tags, show label, and the matcher's recording attachments). An earlier version of this note said some values carry stray quote marks; that was wrong, an artefact of splitting the CSV on commas, and a check with a CSV reader found none.
+- 14 CSV files are committed, one per table. The JSON copy was dropped. `data/catalogue.json` had reached 100.67 MB and GitHub rejected the final leg's push.
+- Row counts and sizes belong in the investigation, not in the documentation.
+
+### Notes
+
+One item, two parts, done together because the schema review depends on what is removed:
+
+1. Remove the recording tables (`recordings`, `recording_facts`, `event_lookup`), the recording connectors, the matching rules, the matcher's `recording_attachment` facts, the archive links parsed from jerrybase, and the stored recording data in `data/`.
+2. Review the whole schema against the pipeline design: what each table is for, why raw per-source setlists are stored beside the resolved one, whether the stored state can hold one setlist per show plus a record of disagreement, and whether `facts` and `performances` can be normalised. Write the result as an ADR before changing tables.
+3. Afterwards, if any CSV still approaches the limit, split it by year. Add a size check to the export.

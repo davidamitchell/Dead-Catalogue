@@ -19,8 +19,8 @@ class ConfigError(ValueError):
 class Act:
     act_id: str
     name: str
-    jerrybase_band: str
-    jerrybase_act_type: str
+    # Per-source selection options, keyed by source id; only that connector reads its entry.
+    sources: dict[str, dict[str, str]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -42,8 +42,10 @@ def load(path: Path = DEFAULT_PATH) -> Config:
                 Act(
                     act_id=str(item["act_id"]),
                     name=str(item["name"]),
-                    jerrybase_band=str(item["jerrybase"]["band"]),
-                    jerrybase_act_type=str(item["jerrybase"]["act_type"]),
+                    sources={
+                        str(source): {str(k): str(v) for k, v in options.items()}
+                        for source, options in (item.get("sources") or {}).items()
+                    },
                 )
             )
         except (KeyError, TypeError) as exc:

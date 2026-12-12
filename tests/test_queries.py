@@ -87,7 +87,7 @@ def test_deadlists_fills_an_event_only_when_the_preferred_source_has_none():
 
 
 def test_pairs_that_segue_are_left_out_and_the_rest_have_exact_lift():
-    out = per_decade(_db(), top=50)["1970s"]
+    out = per_decade(_db(), top=50, min_shows=1)["1970s"]
     pairs = {tuple(p["songs"]): (p["shows_together"], p["lift"]) for p in out["affinity"]}
     assert ("dark star", "st stephen") not in pairs
     # 4 shows; truckin 4, casey jones 3, together in 3: lift 3*4/(4*3) = 1.0
@@ -106,13 +106,13 @@ def test_a_song_needs_min_support_shows_to_appear_in_any_pair():
     load_dataset(conn, data)
     songs = {
         s
-        for p in per_decade(conn, top=99, min_support=2)["1970s"]["anti_affinity"]
+        for p in per_decade(conn, top=99, min_support=2, min_shows=1)["1970s"]["anti_affinity"]
         for s in p["songs"]
     }
     assert "rare one" not in songs
     songs = {
         s
-        for p in per_decade(conn, top=99, min_support=1)["1970s"]["anti_affinity"]
+        for p in per_decade(conn, top=99, min_support=1, min_shows=1)["1970s"]["anti_affinity"]
         for s in p["songs"]
     }
     assert "rare one" in songs
@@ -123,3 +123,46 @@ def test_results_repeat_after_a_reload():
     first = per_decade(conn)
     load_dataset(conn, _data())
     assert per_decade(conn) == first
+
+
+def test_a_decade_with_too_few_shows_reports_insufficient_data_for_pairs():
+    out = per_decade(_db(), min_shows=4)
+    assert out["1970s"]["insufficient_data"] is False
+    assert out["1970s"]["affinity"] != []
+    assert out["1980s"]["insufficient_data"] is True
+    assert out["1980s"]["affinity"] == [] and out["1980s"]["anti_affinity"] == []
+    # song counts are still reported
+    assert out["1980s"]["most_played"] == [{"song": "estimated prophet", "shows": 1}]
+
+
+def test_the_decade_query_runs_at_full_scale_within_the_budget():
+    import time
+
+    conn = connect(":memory:")
+    shows = []
+    for i in range(2400):  # about the size of the full catalogue
+        year, rest = 1965 + i % 31, i // 31
+        day = f"{year}-{rest // 28 % 12 + 1:02d}-{rest % 28 + 1:02d}"
+        names = [f"song {(i * 7 + k * 13) % 600}" for k in range(25)]
+        shows.append(_show(day, 1 + i // 868, "jerrybase", names))
+    load_dataset(conn, {"sources": [{"source_id": "jerrybase", "name": "j"}], "setlists": shows})
+    start = time.perf_counter()
+    per_decade(conn)
+    assert time.perf_counter() - start < 30
+
+
+def test_a_pair_is_excluded_only_when_segued_in_enough_of_its_shows():
+    names = ["Alpha", "Beta", "Gamma"]
+    shows = [
+        _show(f"1970-02-{d:02d}", 1, "jerrybase", names, {"Alpha"} if d == 1 else set())
+        for d in range(1, 11)
+    ]
+    conn = connect(":memory:")
+    load_dataset(conn, {"sources": [{"source_id": "jerrybase", "name": "j"}], "setlists": shows})
+    pairs = {
+        tuple(p["songs"]) for p in per_decade(conn, top=99, min_shows=1)["1970s"]["anti_affinity"]
+    }
+    # alpha leads into beta in 1 of 10 shows: that is not "always goes together"
+    assert ("alpha", "beta") in pairs
+    strict = per_decade(conn, top=99, min_shows=1, segue_share=0.1)["1970s"]["anti_affinity"]
+    assert ("alpha", "beta") not in {tuple(p["songs"]) for p in strict}

@@ -122,8 +122,7 @@ def test_exports_are_byte_identical_across_runs(dummy, tmp_path):
     load_dataset(conn, dummy)
     second = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "b")}
     assert first == second
-    assert set(first) == {f"{t}.csv" for t in TABLES} | {"catalogue.json"}
-    assert json.loads(first["catalogue.json"])["conflicts"][0]["field"] == "venue"
+    assert set(first) == {f"{t}.csv" for t in TABLES}
 
 
 def test_check_command_passes_on_dummy_data(tmp_path):
@@ -231,4 +230,4 @@ def test_v1_database_is_migrated_with_rows_kept(tmp_path):
     assert conn.execute("SELECT show_date, show_number, act_id FROM events").fetchall() == [
         ("1970-02-14", 2, "grateful_dead")
     ]
-    assert conn.execute("PRAGMA user_version").fetchone()[0] == 2
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == 3

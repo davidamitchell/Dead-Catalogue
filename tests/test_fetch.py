@@ -23,6 +23,7 @@ import httpx
 import pytest
 
 from src.fetch import (
+    CIRCUIT_COOLOFF,
     ChallengeError,
     Fetcher,
     FetchError,
@@ -32,6 +33,7 @@ from src.fetch import (
     parse_retry_after,
     rate_limit_pace,
     rate_limit_wait,
+    redact_url,
 )
 
 ROBOTS_OK = httpx.Response(404)
@@ -267,9 +269,9 @@ def test_challenge_page_is_an_error_and_not_cached(tmp_path: Path) -> None:
     f, _, seen = make(tmp_path, handler)
     with pytest.raises(ChallengeError):
         f.get("https://a.test/p")
-    with pytest.raises(ChallengeError):
-        f.get("https://a.test/p")
-    assert seen.count("/p") == 2
+    with pytest.raises(FetchError, match="blocked"):
+        f.get("https://a.test/q")
+    assert seen.count("/p") == 1 and "/q" not in seen
 
 
 def test_cf_mitigated_header_is_a_challenge(tmp_path: Path) -> None:
@@ -557,3 +559,62 @@ def test_without_a_reuse_window_max_age_zero_is_asked_again(tmp_path: Path) -> N
     f.get("https://a.test/p")
     f.get("https://a.test/p")
     assert seen.count("/p") == 2
+
+
+SECRET_URL = "https://api.test/2.0/?method=x&api_key=SECRETKEY&user=me"
+
+
+def test_redact_url_hides_credentials_and_keeps_the_rest() -> None:
+    shown = redact_url(SECRET_URL)
+    assert "SECRETKEY" not in shown
+    assert "method=x" in shown and "user=me" in shown
+    assert redact_url("https://a.test/p?q=1") == "https://a.test/p?q=1"
+
+
+def test_a_credential_in_the_url_reaches_neither_the_log_nor_the_cache(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    f, _, _ = make(tmp_path, lambda r: ROBOTS_OK if r.url.path == "/robots.txt" else ok("x"))
+    with caplog.at_level("INFO"):
+        f.get(SECRET_URL, check_robots=False)
+        f.get(SECRET_URL, check_robots=False)  # a cache hit is logged too
+    on_disk = "".join(
+        p.read_text(errors="ignore") for p in (tmp_path / "cache").rglob("*") if p.is_file()
+    )
+    logged = caplog.text + "".join(str(getattr(r, "event_fields", "")) for r in caplog.records)
+    assert "SECRETKEY" not in on_disk and "SECRETKEY" not in logged
+
+
+def test_a_credential_in_the_url_is_not_in_the_error(tmp_path: Path) -> None:
+    f, _, _ = make(tmp_path, lambda r: httpx.Response(403))
+    with pytest.raises(FetchError) as err:
+        f.get(SECRET_URL, check_robots=False)
+    assert "SECRETKEY" not in str(err.value)
+
+
+def test_a_403_stops_requests_to_that_host_until_the_cool_off(tmp_path: Path) -> None:
+    def handler(r: httpx.Request) -> httpx.Response:
+        return ROBOTS_OK if r.url.path == "/robots.txt" else httpx.Response(403)
+
+    f, clock, seen = make(tmp_path, handler)
+    with pytest.raises(FetchError, match="status 403"):
+        f.get("https://a.test/p")
+    with pytest.raises(FetchError, match="blocked"):
+        f.get("https://a.test/q")
+    assert "/q" not in seen
+    clock.sleep(CIRCUIT_COOLOFF + 1)
+    with pytest.raises(FetchError, match="status 403"):
+        f.get("https://a.test/q")
+    assert seen.count("/q") == 1
+
+
+def test_a_403_on_one_host_does_not_stop_another(tmp_path: Path) -> None:
+    def handler(r: httpx.Request) -> httpx.Response:
+        if r.url.path == "/robots.txt":
+            return ROBOTS_OK
+        return httpx.Response(403 if r.url.host == "a.test" else 200, text="ok")
+
+    f, _, _ = make(tmp_path, handler)
+    with pytest.raises(FetchError):
+        f.get("https://a.test/p")
+    assert f.get("https://b.test/p").text == "ok"

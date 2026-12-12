@@ -7,11 +7,14 @@ line endings, so identical data produces byte-identical files.
 from __future__ import annotations
 
 import csv
-import json
+import os
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
+from typing import IO
 
-from src.db import TABLES, rebuild_conflicts
+from src.db import TABLES, assign_event_ids, rebuild_conflicts, record_lookup
 from src.songs import resolve_songs
 
 
@@ -23,27 +26,33 @@ def table_rows(conn: sqlite3.Connection, table: str) -> tuple[list[str], list[tu
     return columns, rows
 
 
+@contextmanager
+def _atomic(path: Path, newline: str | None = None) -> Iterator[IO[str]]:
+    """Write to a temp file beside ``path``, then replace it, so a kill leaves the old file whole."""
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        with tmp.open("w", newline=newline, encoding="utf-8") as fh:
+            yield fh
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def export_all(conn: sqlite3.Connection, out_dir: str | Path) -> list[Path]:
-    """Write one CSV per table plus catalogue.json. Returns the files written."""
+    """Write one CSV per table. Returns the files written."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
-    document: dict[str, list[dict[str, object]]] = {}
     for table in TABLES:
         columns, rows = table_rows(conn, table)
         path = out / f"{table}.csv"
-        with path.open("w", newline="", encoding="utf-8") as fh:
+        with _atomic(path, newline="") as fh:
             writer = csv.writer(fh, lineterminator="\n")
             writer.writerow(columns)
             writer.writerows(rows)
         written.append(path)
-        document[table] = [dict(zip(columns, row, strict=True)) for row in rows]
-    json_path = out / "catalogue.json"
-    json_path.write_text(
-        json.dumps(document, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    written.append(json_path)
     return written
 
 
@@ -83,6 +92,9 @@ def import_all(conn: sqlite3.Connection, data_dir: str | Path) -> int:
                 rows,
             )
             total += len(rows)
+    with conn:
+        assign_event_ids(conn)
+        record_lookup(conn)
     rebuild_conflicts(conn)
     resolve_songs(conn)
     return total
