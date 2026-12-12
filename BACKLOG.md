@@ -95,7 +95,7 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 
 **Targeted refactor** (W-0036), after slice 3 and before slice 5. Practical, not a rewrite: only what the second source showed was needed.
 
-**Audit follow-ups** (2026-12-13, Clean Code and SOLID audit): W-0070 (data rebuildable from code) first, because it is wrong data; then W-0071 to W-0075. Findings on `event_lookup` and recording matching are notes on W-0043 and W-0058, since W-0058 may remove those tables.
+**Audit follow-ups** (2026-12-13, Clean Code and SOLID audit): W-0070 (data rebuildable from code) first, because it is wrong data; then W-0071 to W-0076. Findings on `event_lookup` and recording matching are notes on W-0043 and W-0058, since W-0058 may remove those tables.
 
 **Close-out**: W-0029 (Dead & Company plan), W-0030 (completion review against the eleven conditions and the ISO check). W-0030 gates on the items named in the slices above; deferred items (W-0012) are not gates.
 
@@ -1624,3 +1624,23 @@ Pipeline-stage review 2026-12-13. `docs/architecture.md` and ADR-0018 name the s
 
 - A layout failure should go through `on_error` like a fetch failure, so `skip` still lets other sources load.
 - The common stage's deduplicate and stage steps are not built either (identity is equality on date and show number); that is W-0043.
+
+---
+
+## W-0076
+
+status: needing_refinement
+created: 2026-12-13
+updated: 2026-12-13
+
+### Outcome
+
+CI checks the committed data against the rules it must obey, not only that it reloads unchanged: a source reference without a show number sits on at most one event, no lookup link is dropped, conflicts equal what the facts derive, every event has one id, and every date is in scope. A violation fails the build. CI also runs the type check that `docs/quality.md` cites as evidence.
+
+### Context
+
+Audit 2026-12-13. All tests passed while the committed data broke the "never force a record onto an event" and "never let the first source win silently" rules (W-0070, W-0043 note). The only tests on `data/` are round trips in `tests/test_data_files.py`, and a round trip passes on wrong data. The CI workflow runs ruff and pytest but not mypy, although `make typecheck` is listed as evidence in `docs/quality.md`.
+
+### Notes
+
+- Write the checks as tests over `data/`; they will fail on today's data until W-0070 is done, so land them together or mark the known failures in W-0070.

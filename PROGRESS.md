@@ -370,3 +370,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Findings are backlog items W-0070 to W-0074 and notes on W-0030, W-0043 and W-0058. IDs start at W-0070 because open PR #9 adds W-0059 to W-0069.
 - No code or data changed.
 - Pipeline-stage review (same day): checked the documented stages against the code. Added W-0075 (connector check step missing; parsers skip unreadable pages) and a note on W-0070 (raw pages are not kept, so remote sources cannot be rebuilt offline).
+- Gap review (same day): added W-0076 (CI checks committed data against its rules, and runs mypy). Checked and found no new item needed for workflow permissions (least privilege, read-only except populate), repository size (packed size is modest) or run observability (ADR-0021 log and ledger; the silent-skip gap is W-0075).
