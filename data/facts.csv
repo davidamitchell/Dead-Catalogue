@@ -42141,391 +42141,1395 @@ show_date,show_number,field,value,source_id,source_ref
 1994-06-26,1,venue,Sam Boyd Silver Bowl,gdshowsdb,c74526d8-5c9f-43a8-88cb-b45467dc5884
 1994-06-26,1,venue,Sam Boyd Silver Bowl,jerrybase,https://jerrybase.com/events/19940626-01
 1994-06-26,1,venue,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive,shows.csv 1994-06-26
+1994-07-01,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2313&embed=1
 1994-07-01,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1994-07-01
 1994-07-01,1,location,"Mountain View, CA",gdshowsdb,09591269-8660-4ea4-8d14-616737dd2a98
+1994-07-01,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19940701-01
+1994-07-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940701-01
+1994-07-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940701-01
+1994-07-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940701-01
+1994-07-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940701-01
+1994-07-01,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940701-01
+1994-07-01,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940701-01
+1994-07-01,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2313&embed=1
 1994-07-01,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1994-07-01
 1994-07-01,1,venue,Shoreline Amphitheatre,gdshowsdb,09591269-8660-4ea4-8d14-616737dd2a98
+1994-07-01,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19940701-01
+1994-07-02,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2314&embed=1
 1994-07-02,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1994-07-02
 1994-07-02,1,location,"Mountain View, CA",gdshowsdb,ec0e8141-e85e-4ae0-b5fe-23eab6922472
+1994-07-02,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19940702-01
+1994-07-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940702-01
+1994-07-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940702-01
+1994-07-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940702-01
+1994-07-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940702-01
+1994-07-02,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940702-01
+1994-07-02,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940702-01
+1994-07-02,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2314&embed=1
 1994-07-02,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1994-07-02
 1994-07-02,1,venue,Shoreline Amphitheatre,gdshowsdb,ec0e8141-e85e-4ae0-b5fe-23eab6922472
+1994-07-02,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19940702-01
+1994-07-03,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2315&embed=1
 1994-07-03,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1994-07-03
 1994-07-03,1,location,"Mountain View, CA",gdshowsdb,51f9727c-5a3a-4685-b042-1e08348e1c00
+1994-07-03,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19940703-01
+1994-07-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940703-01
+1994-07-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940703-01
+1994-07-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940703-01
+1994-07-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940703-01
+1994-07-03,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940703-01
+1994-07-03,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940703-01
+1994-07-03,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2315&embed=1
 1994-07-03,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1994-07-03
 1994-07-03,1,venue,Shoreline Amphitheatre,gdshowsdb,51f9727c-5a3a-4685-b042-1e08348e1c00
+1994-07-03,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19940703-01
+1994-07-13,1,location,"Highgate, VT",deadlists,https://www.deadlists.com/index.php?show=2316&embed=1
 1994-07-13,1,location,"Highgate, VT",deadlyarchive,shows.csv 1994-07-13
 1994-07-13,1,location,"Highgate, VT",gdshowsdb,45564dd3-24da-412b-a42e-fc617a073b91
+1994-07-13,1,location,"Highgate, VT",jerrybase,https://jerrybase.com/events/19940713-01
+1994-07-13,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940713-01
+1994-07-13,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940713-01
+1994-07-13,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940713-01
+1994-07-13,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940713-01
+1994-07-13,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940713-01
+1994-07-13,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940713-01
+1994-07-13,1,venue,Franklin County Airport,deadlists,https://www.deadlists.com/index.php?show=2316&embed=1
 1994-07-13,1,venue,Franklin County Airport,deadlyarchive,shows.csv 1994-07-13
 1994-07-13,1,venue,Franklin County Field,gdshowsdb,45564dd3-24da-412b-a42e-fc617a073b91
+1994-07-13,1,venue,Franklin County Field,jerrybase,https://jerrybase.com/events/19940713-01
+1994-07-16,1,location,"Washington, DC",deadlists,https://www.deadlists.com/index.php?show=2317&embed=1
 1994-07-16,1,location,"Washington, DC",deadlyarchive,shows.csv 1994-07-16
 1994-07-16,1,location,"Washington, DC",gdshowsdb,eb3da9c3-957a-4c97-9a67-4afa3202259e
+1994-07-16,1,location,"Washington, DC",jerrybase,https://jerrybase.com/events/19940716-01
+1994-07-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940716-01
+1994-07-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940716-01
+1994-07-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940716-01
+1994-07-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940716-01
+1994-07-16,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940716-01
+1994-07-16,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940716-01
+1994-07-16,1,venue,RFK Stadium,deadlists,https://www.deadlists.com/index.php?show=2317&embed=1
 1994-07-16,1,venue,Robert F. Kennedy Stadium,deadlyarchive,shows.csv 1994-07-16
 1994-07-16,1,venue,Robert F. Kennedy Stadium,gdshowsdb,eb3da9c3-957a-4c97-9a67-4afa3202259e
+1994-07-16,1,venue,Robert F. Kennedy Stadium,jerrybase,https://jerrybase.com/events/19940716-01
+1994-07-17,1,location,"Washington, DC",deadlists,https://www.deadlists.com/index.php?show=2318&embed=1
 1994-07-17,1,location,"Washington, DC",deadlyarchive,shows.csv 1994-07-17
 1994-07-17,1,location,"Washington, DC",gdshowsdb,13d63b8b-34de-4260-b154-166ab3fb2543
+1994-07-17,1,location,"Washington, DC",jerrybase,https://jerrybase.com/events/19940717-01
+1994-07-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940717-01
+1994-07-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940717-01
+1994-07-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940717-01
+1994-07-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940717-01
+1994-07-17,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940717-01
+1994-07-17,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940717-01
+1994-07-17,1,venue,RFK Stadium,deadlists,https://www.deadlists.com/index.php?show=2318&embed=1
 1994-07-17,1,venue,Robert F. Kennedy Stadium,deadlyarchive,shows.csv 1994-07-17
 1994-07-17,1,venue,Robert F. Kennedy Stadium,gdshowsdb,13d63b8b-34de-4260-b154-166ab3fb2543
+1994-07-17,1,venue,Robert F. Kennedy Stadium,jerrybase,https://jerrybase.com/events/19940717-01
+1994-07-19,1,location,"Noblesville, IN",deadlists,https://www.deadlists.com/index.php?show=2319&embed=1
 1994-07-19,1,location,"Noblesville, IN",deadlyarchive,shows.csv 1994-07-19
 1994-07-19,1,location,"Noblesville, IN",gdshowsdb,4ba77710-c868-495c-811e-1b9fc8b203b4
+1994-07-19,1,location,"Noblesville, IN",jerrybase,https://jerrybase.com/events/19940719-01
+1994-07-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940719-01
+1994-07-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940719-01
+1994-07-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940719-01
+1994-07-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940719-01
+1994-07-19,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940719-01
+1994-07-19,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940719-01
+1994-07-19,1,venue,Deer Creek Music Center,deadlists,https://www.deadlists.com/index.php?show=2319&embed=1
 1994-07-19,1,venue,Deer Creek Music Center,deadlyarchive,shows.csv 1994-07-19
 1994-07-19,1,venue,Deer Creek Music Center,gdshowsdb,4ba77710-c868-495c-811e-1b9fc8b203b4
+1994-07-19,1,venue,Deer Creek Music Center,jerrybase,https://jerrybase.com/events/19940719-01
+1994-07-20,1,location,"Noblesville, IN",deadlists,https://www.deadlists.com/index.php?show=2320&embed=1
 1994-07-20,1,location,"Noblesville, IN",deadlyarchive,shows.csv 1994-07-20
 1994-07-20,1,location,"Noblesville, IN",gdshowsdb,e5c08277-0a6b-4a32-87d5-35fd6611c331
+1994-07-20,1,location,"Noblesville, IN",jerrybase,https://jerrybase.com/events/19940720-01
+1994-07-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940720-01
+1994-07-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940720-01
+1994-07-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940720-01
+1994-07-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940720-01
+1994-07-20,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940720-01
+1994-07-20,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940720-01
+1994-07-20,1,venue,Deer Creek Music Center,deadlists,https://www.deadlists.com/index.php?show=2320&embed=1
 1994-07-20,1,venue,Deer Creek Music Center,deadlyarchive,shows.csv 1994-07-20
 1994-07-20,1,venue,Deer Creek Music Center,gdshowsdb,e5c08277-0a6b-4a32-87d5-35fd6611c331
+1994-07-20,1,venue,Deer Creek Music Center,jerrybase,https://jerrybase.com/events/19940720-01
+1994-07-21,1,location,"Noblesville, IN",deadlists,https://www.deadlists.com/index.php?show=2321&embed=1
 1994-07-21,1,location,"Noblesville, IN",deadlyarchive,shows.csv 1994-07-21
 1994-07-21,1,location,"Noblesville, IN",gdshowsdb,082c34a4-dd23-4ed9-8104-684df915b8fc
+1994-07-21,1,location,"Noblesville, IN",jerrybase,https://jerrybase.com/events/19940721-01
+1994-07-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940721-01
+1994-07-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940721-01
+1994-07-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940721-01
+1994-07-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940721-01
+1994-07-21,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940721-01
+1994-07-21,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940721-01
+1994-07-21,1,venue,Deer Creek Music Center,deadlists,https://www.deadlists.com/index.php?show=2321&embed=1
 1994-07-21,1,venue,Deer Creek Music Center,deadlyarchive,shows.csv 1994-07-21
 1994-07-21,1,venue,Deer Creek Music Center,gdshowsdb,082c34a4-dd23-4ed9-8104-684df915b8fc
+1994-07-21,1,venue,Deer Creek Music Center,jerrybase,https://jerrybase.com/events/19940721-01
+1994-07-23,1,location,"Chicago, IL",deadlists,https://www.deadlists.com/index.php?show=2322&embed=1
 1994-07-23,1,location,"Chicago, IL",deadlyarchive,shows.csv 1994-07-23
 1994-07-23,1,location,"Chicago, IL",gdshowsdb,27a3aa31-70f6-4cbc-a8cf-d9e34e7cb190
+1994-07-23,1,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19940723-01
+1994-07-23,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940723-01
+1994-07-23,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940723-01
+1994-07-23,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940723-01
+1994-07-23,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940723-01
+1994-07-23,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940723-01
+1994-07-23,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940723-01
+1994-07-23,1,venue,Soldier Field,deadlists,https://www.deadlists.com/index.php?show=2322&embed=1
 1994-07-23,1,venue,Soldier Field,deadlyarchive,shows.csv 1994-07-23
 1994-07-23,1,venue,Soldier Field,gdshowsdb,27a3aa31-70f6-4cbc-a8cf-d9e34e7cb190
+1994-07-23,1,venue,Soldier Field,jerrybase,https://jerrybase.com/events/19940723-01
+1994-07-24,1,location,"Chicago, IL",deadlists,https://www.deadlists.com/index.php?show=2323&embed=1
 1994-07-24,1,location,"Chicago, IL",deadlyarchive,shows.csv 1994-07-24
 1994-07-24,1,location,"Chicago, IL",gdshowsdb,1d82cf46-77eb-4755-97e7-60a3b90fde7c
+1994-07-24,1,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19940724-01
+1994-07-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940724-01
+1994-07-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940724-01
+1994-07-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940724-01
+1994-07-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940724-01
+1994-07-24,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940724-01
+1994-07-24,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940724-01
+1994-07-24,1,venue,Soldier Field,deadlists,https://www.deadlists.com/index.php?show=2323&embed=1
 1994-07-24,1,venue,Soldier Field,deadlyarchive,shows.csv 1994-07-24
 1994-07-24,1,venue,Soldier Field,gdshowsdb,1d82cf46-77eb-4755-97e7-60a3b90fde7c
+1994-07-24,1,venue,Soldier Field,jerrybase,https://jerrybase.com/events/19940724-01
+1994-07-26,1,location,"Maryland Heights, MO",deadlists,https://www.deadlists.com/index.php?show=2324&embed=1
 1994-07-26,1,location,"Maryland Heights, MO",deadlyarchive,shows.csv 1994-07-26
 1994-07-26,1,location,"Maryland Heights, MO",gdshowsdb,aa325f43-528f-4949-b509-a0848cd36568
+1994-07-26,1,location,"Maryland Heights, MO",jerrybase,https://jerrybase.com/events/19940726-01
+1994-07-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940726-01
+1994-07-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940726-01
+1994-07-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940726-01
+1994-07-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940726-01
+1994-07-26,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940726-01
+1994-07-26,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940726-01
+1994-07-26,1,venue,Riverport Amphitheater,deadlists,https://www.deadlists.com/index.php?show=2324&embed=1
 1994-07-26,1,venue,Riverport Amphitheatre,deadlyarchive,shows.csv 1994-07-26
 1994-07-26,1,venue,Riverport Amphitheatre,gdshowsdb,aa325f43-528f-4949-b509-a0848cd36568
+1994-07-26,1,venue,Riverport Amphitheatre,jerrybase,https://jerrybase.com/events/19940726-01
+1994-07-27,1,location,"Maryland Heights, MO",deadlists,https://www.deadlists.com/index.php?show=2325&embed=1
 1994-07-27,1,location,"Maryland Heights, MO",deadlyarchive,shows.csv 1994-07-27
 1994-07-27,1,location,"Maryland Heights, MO",gdshowsdb,2e22852c-ad9e-48f6-9cbe-370bc2b9193f
+1994-07-27,1,location,"Maryland Heights, MO",jerrybase,https://jerrybase.com/events/19940727-01
+1994-07-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940727-01
+1994-07-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940727-01
+1994-07-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940727-01
+1994-07-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940727-01
+1994-07-27,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940727-01
+1994-07-27,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940727-01
+1994-07-27,1,venue,Riverport Amphitheater,deadlists,https://www.deadlists.com/index.php?show=2325&embed=1
 1994-07-27,1,venue,Riverport Amphitheatre,deadlyarchive,shows.csv 1994-07-27
 1994-07-27,1,venue,Riverport Amphitheatre,gdshowsdb,2e22852c-ad9e-48f6-9cbe-370bc2b9193f
+1994-07-27,1,venue,Riverport Amphitheatre,jerrybase,https://jerrybase.com/events/19940727-01
+1994-07-29,1,location,"Hebron, OH",deadlists,https://www.deadlists.com/index.php?show=2326&embed=1
 1994-07-29,1,location,"Hebron, OH",deadlyarchive,shows.csv 1994-07-29
 1994-07-29,1,location,"Thornville, OH",gdshowsdb,befeea23-3e60-44ca-a456-6545ffaa20b0
+1994-07-29,1,location,"Thornville, OH",jerrybase,https://jerrybase.com/events/19940729-01
+1994-07-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940729-01
+1994-07-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940729-01
+1994-07-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940729-01
+1994-07-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940729-01
+1994-07-29,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940729-01
+1994-07-29,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940729-01
+1994-07-29,1,venue,Buckeye Lake Music Center,deadlists,https://www.deadlists.com/index.php?show=2326&embed=1
 1994-07-29,1,venue,Buckeye Lake Music Center,deadlyarchive,shows.csv 1994-07-29
 1994-07-29,1,venue,Buckeye Lake Music Center,gdshowsdb,befeea23-3e60-44ca-a456-6545ffaa20b0
+1994-07-29,1,venue,Buckeye Lake Music Center,jerrybase,https://jerrybase.com/events/19940729-01
+1994-07-31,1,location,"Auburn Hills, MI",deadlists,https://www.deadlists.com/index.php?show=2327&embed=1
 1994-07-31,1,location,"Auburn Hills, MI",deadlyarchive,shows.csv 1994-07-31
 1994-07-31,1,location,"Auburn Hills, MI",gdshowsdb,f41e4e9d-137c-408a-822d-76c09de35f7d
+1994-07-31,1,location,"Auburn Hills, MI",jerrybase,https://jerrybase.com/events/19940731-01
+1994-07-31,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940731-01
+1994-07-31,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940731-01
+1994-07-31,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940731-01
+1994-07-31,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940731-01
+1994-07-31,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940731-01
+1994-07-31,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940731-01
+1994-07-31,1,tag,official-release,jerrybase,https://jerrybase.com/events/19940731-01
+1994-07-31,1,venue,The Palace,deadlists,https://www.deadlists.com/index.php?show=2327&embed=1
 1994-07-31,1,venue,The Palace,deadlyarchive,shows.csv 1994-07-31
 1994-07-31,1,venue,The Palace,gdshowsdb,f41e4e9d-137c-408a-822d-76c09de35f7d
+1994-07-31,1,venue,The Palace,jerrybase,https://jerrybase.com/events/19940731-01
+1994-08-01,1,location,"Auburn Hills, MI",deadlists,https://www.deadlists.com/index.php?show=2328&embed=1
 1994-08-01,1,location,"Auburn Hills, MI",deadlyarchive,shows.csv 1994-08-01
 1994-08-01,1,location,"Auburn Hills, MI",gdshowsdb,1d188d7f-8ee0-45e2-b582-1a323ba83e96
+1994-08-01,1,location,"Auburn Hills, MI",jerrybase,https://jerrybase.com/events/19940801-01
+1994-08-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940801-01
+1994-08-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940801-01
+1994-08-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940801-01
+1994-08-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940801-01
+1994-08-01,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940801-01
+1994-08-01,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940801-01
+1994-08-01,1,venue,The Palace,deadlists,https://www.deadlists.com/index.php?show=2328&embed=1
 1994-08-01,1,venue,The Palace,deadlyarchive,shows.csv 1994-08-01
 1994-08-01,1,venue,The Palace,gdshowsdb,1d188d7f-8ee0-45e2-b582-1a323ba83e96
+1994-08-01,1,venue,The Palace,jerrybase,https://jerrybase.com/events/19940801-01
+1994-08-03,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=2329&embed=1
 1994-08-03,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1994-08-03
 1994-08-03,1,location,"East Rutherford, NJ",gdshowsdb,e41776a9-b7eb-4a0f-a0b7-411cff6e8f2f
+1994-08-03,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19940803-01
+1994-08-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940803-01
+1994-08-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940803-01
+1994-08-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940803-01
+1994-08-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940803-01
+1994-08-03,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940803-01
+1994-08-03,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940803-01
+1994-08-03,1,venue,Giants Stadium,deadlists,https://www.deadlists.com/index.php?show=2329&embed=1
 1994-08-03,1,venue,Giants Stadium,deadlyarchive,shows.csv 1994-08-03
 1994-08-03,1,venue,Giants Stadium,gdshowsdb,e41776a9-b7eb-4a0f-a0b7-411cff6e8f2f
+1994-08-03,1,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19940803-01
 1994-08-04,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1994-08-04
 1994-08-04,1,location,"East Rutherford, NJ",gdshowsdb,fdbcb7c2-2ffd-471b-8c5e-852f5bb18992
 1994-08-04,1,venue,Giants Stadium,deadlyarchive,shows.csv 1994-08-04
 1994-08-04,1,venue,Giants Stadium,gdshowsdb,fdbcb7c2-2ffd-471b-8c5e-852f5bb18992
+1994-08-04,3,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=2330&embed=1
+1994-08-04,3,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1994-08-04
+1994-08-04,3,location,"East Rutherford, NJ",gdshowsdb,fdbcb7c2-2ffd-471b-8c5e-852f5bb18992
+1994-08-04,3,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,3,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,3,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,3,venue,Giants Stadium,deadlists,https://www.deadlists.com/index.php?show=2330&embed=1
+1994-08-04,3,venue,Giants Stadium,deadlyarchive,shows.csv 1994-08-04
+1994-08-04,3,venue,Giants Stadium,gdshowsdb,fdbcb7c2-2ffd-471b-8c5e-852f5bb18992
+1994-08-04,3,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19940804-03
+1994-09-16,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2331&embed=1
 1994-09-16,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1994-09-16
 1994-09-16,1,location,"Mountain View, CA",gdshowsdb,668bfb1d-e1ce-4270-a0ae-98d616369997
+1994-09-16,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19940916-01
+1994-09-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940916-01
+1994-09-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940916-01
+1994-09-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940916-01
+1994-09-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940916-01
+1994-09-16,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940916-01
+1994-09-16,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940916-01
+1994-09-16,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2331&embed=1
 1994-09-16,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1994-09-16
 1994-09-16,1,venue,Shoreline Amphitheatre,gdshowsdb,668bfb1d-e1ce-4270-a0ae-98d616369997
+1994-09-16,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19940916-01
+1994-09-17,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2332&embed=1
 1994-09-17,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1994-09-17
 1994-09-17,1,location,"Mountain View, CA",gdshowsdb,3c112dd2-3d2a-4490-866d-65be27df146c
+1994-09-17,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19940917-01
+1994-09-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940917-01
+1994-09-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940917-01
+1994-09-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940917-01
+1994-09-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940917-01
+1994-09-17,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940917-01
+1994-09-17,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940917-01
+1994-09-17,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2332&embed=1
 1994-09-17,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1994-09-17
 1994-09-17,1,venue,Shoreline Amphitheatre,gdshowsdb,3c112dd2-3d2a-4490-866d-65be27df146c
+1994-09-17,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19940917-01
+1994-09-18,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2333&embed=1
 1994-09-18,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1994-09-18
 1994-09-18,1,location,"Mountain View, CA",gdshowsdb,2d38122f-eb60-4ed5-8adb-254c3a4d0b91
+1994-09-18,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19940918-01
+1994-09-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940918-01
+1994-09-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940918-01
+1994-09-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940918-01
+1994-09-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940918-01
+1994-09-18,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940918-01
+1994-09-18,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940918-01
+1994-09-18,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2333&embed=1
 1994-09-18,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1994-09-18
 1994-09-18,1,venue,Shoreline Amphitheatre,gdshowsdb,2d38122f-eb60-4ed5-8adb-254c3a4d0b91
+1994-09-18,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19940918-01
+1994-09-27,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2334&embed=1
 1994-09-27,1,location,"Boston, MA",deadlyarchive,shows.csv 1994-09-27
 1994-09-27,1,location,"Boston, MA",gdshowsdb,04b70f9b-80c3-496a-9a2f-d17f5e09a8d2
+1994-09-27,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19940927-01
+1994-09-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940927-01
+1994-09-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940927-01
+1994-09-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940927-01
+1994-09-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940927-01
+1994-09-27,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940927-01
+1994-09-27,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940927-01
+1994-09-27,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2334&embed=1
 1994-09-27,1,venue,Boston Garden,deadlyarchive,shows.csv 1994-09-27
 1994-09-27,1,venue,Boston Garden,gdshowsdb,04b70f9b-80c3-496a-9a2f-d17f5e09a8d2
+1994-09-27,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19940927-01
+1994-09-28,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2335&embed=1
 1994-09-28,1,location,"Boston, MA",deadlyarchive,shows.csv 1994-09-28
 1994-09-28,1,location,"Boston, MA",gdshowsdb,3d92bc3c-29c2-489e-8c70-7b0c2424c10e
+1994-09-28,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19940928-01
+1994-09-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940928-01
+1994-09-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940928-01
+1994-09-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940928-01
+1994-09-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940928-01
+1994-09-28,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940928-01
+1994-09-28,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940928-01
+1994-09-28,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2335&embed=1
 1994-09-28,1,venue,Boston Garden,deadlyarchive,shows.csv 1994-09-28
 1994-09-28,1,venue,Boston Garden,gdshowsdb,3d92bc3c-29c2-489e-8c70-7b0c2424c10e
+1994-09-28,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19940928-01
+1994-09-29,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2336&embed=1
 1994-09-29,1,location,"Boston, MA",deadlyarchive,shows.csv 1994-09-29
 1994-09-29,1,location,"Boston, MA",gdshowsdb,658ed010-d916-4eb1-aa50-93de904dc0a2
+1994-09-29,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19940929-01
+1994-09-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940929-01
+1994-09-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940929-01
+1994-09-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940929-01
+1994-09-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940929-01
+1994-09-29,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940929-01
+1994-09-29,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940929-01
+1994-09-29,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2336&embed=1
 1994-09-29,1,venue,Boston Garden,deadlyarchive,shows.csv 1994-09-29
 1994-09-29,1,venue,Boston Garden,gdshowsdb,658ed010-d916-4eb1-aa50-93de904dc0a2
+1994-09-29,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19940929-01
+1994-10-01,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2337&embed=1
 1994-10-01,1,location,"Boston, MA",deadlyarchive,shows.csv 1994-10-01
 1994-10-01,1,location,"Boston, MA",gdshowsdb,3dc53b8d-d374-478d-a696-407d453f65a6
+1994-10-01,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19941001-01
+1994-10-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941001-01
+1994-10-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941001-01
+1994-10-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941001-01
+1994-10-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941001-01
+1994-10-01,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941001-01
+1994-10-01,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941001-01
+1994-10-01,1,tag,official-release,jerrybase,https://jerrybase.com/events/19941001-01
+1994-10-01,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2337&embed=1
 1994-10-01,1,venue,Boston Garden,deadlyarchive,shows.csv 1994-10-01
 1994-10-01,1,venue,Boston Garden,gdshowsdb,3dc53b8d-d374-478d-a696-407d453f65a6
+1994-10-01,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19941001-01
+1994-10-02,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2338&embed=1
 1994-10-02,1,location,"Boston, MA",deadlyarchive,shows.csv 1994-10-02
 1994-10-02,1,location,"Boston, MA",gdshowsdb,1628ab15-5ed3-4123-9d23-394500925cc8
+1994-10-02,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19941002-01
+1994-10-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941002-01
+1994-10-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941002-01
+1994-10-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941002-01
+1994-10-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941002-01
+1994-10-02,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941002-01
+1994-10-02,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941002-01
+1994-10-02,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2338&embed=1
 1994-10-02,1,venue,Boston Garden,deadlyarchive,shows.csv 1994-10-02
 1994-10-02,1,venue,Boston Garden,gdshowsdb,1628ab15-5ed3-4123-9d23-394500925cc8
+1994-10-02,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19941002-01
+1994-10-03,1,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2339&embed=1
 1994-10-03,1,location,"Boston, MA",deadlyarchive,shows.csv 1994-10-03
 1994-10-03,1,location,"Boston, MA",gdshowsdb,cc40bf36-d8b6-40e2-949e-500bdb6fa8cd
+1994-10-03,1,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19941003-01
+1994-10-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941003-01
+1994-10-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941003-01
+1994-10-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941003-01
+1994-10-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941003-01
+1994-10-03,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941003-01
+1994-10-03,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941003-01
+1994-10-03,1,tag,official-release,jerrybase,https://jerrybase.com/events/19941003-01
+1994-10-03,1,venue,Boston Garden,deadlists,https://www.deadlists.com/index.php?show=2339&embed=1
 1994-10-03,1,venue,Boston Garden,deadlyarchive,shows.csv 1994-10-03
 1994-10-03,1,venue,Boston Garden,gdshowsdb,cc40bf36-d8b6-40e2-949e-500bdb6fa8cd
+1994-10-03,1,venue,Boston Garden,jerrybase,https://jerrybase.com/events/19941003-01
+1994-10-05,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=2340&embed=1
 1994-10-05,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1994-10-05
 1994-10-05,1,location,"Philadelphia, PA",gdshowsdb,79c1d811-5d7d-44a3-a0b5-1a7f24aca7a1
+1994-10-05,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19941005-01
+1994-10-05,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941005-01
+1994-10-05,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941005-01
+1994-10-05,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941005-01
+1994-10-05,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941005-01
+1994-10-05,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941005-01
+1994-10-05,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941005-01
 1994-10-05,1,venue,Spectrum,gdshowsdb,79c1d811-5d7d-44a3-a0b5-1a7f24aca7a1
+1994-10-05,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19941005-01
+1994-10-05,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=2340&embed=1
 1994-10-05,1,venue,The Spectrum,deadlyarchive,shows.csv 1994-10-05
+1994-10-06,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=2341&embed=1
 1994-10-06,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1994-10-06
 1994-10-06,1,location,"Philadelphia, PA",gdshowsdb,5473aae0-e0ab-477d-9000-7fe3b38180ca
+1994-10-06,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19941006-01
+1994-10-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941006-01
+1994-10-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941006-01
+1994-10-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941006-01
+1994-10-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941006-01
+1994-10-06,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941006-01
+1994-10-06,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941006-01
 1994-10-06,1,venue,Spectrum,gdshowsdb,5473aae0-e0ab-477d-9000-7fe3b38180ca
+1994-10-06,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19941006-01
+1994-10-06,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=2341&embed=1
 1994-10-06,1,venue,The Spectrum,deadlyarchive,shows.csv 1994-10-06
+1994-10-07,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=2342&embed=1
 1994-10-07,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1994-10-07
 1994-10-07,1,location,"Philadelphia, PA",gdshowsdb,a70876ed-0f0c-4ad1-ac6c-b08008e05aa6
+1994-10-07,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19941007-01
+1994-10-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941007-01
+1994-10-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941007-01
+1994-10-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941007-01
+1994-10-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941007-01
+1994-10-07,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941007-01
+1994-10-07,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941007-01
 1994-10-07,1,venue,Spectrum,gdshowsdb,a70876ed-0f0c-4ad1-ac6c-b08008e05aa6
+1994-10-07,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19941007-01
+1994-10-07,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=2342&embed=1
 1994-10-07,1,venue,The Spectrum,deadlyarchive,shows.csv 1994-10-07
+1994-10-09,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=2343&embed=1
 1994-10-09,1,location,"Landover, MD",deadlyarchive,shows.csv 1994-10-09
 1994-10-09,1,location,"Landover, MD",gdshowsdb,8980bb1f-f564-4648-aa46-93ea965da155
+1994-10-09,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19941009-01
+1994-10-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941009-01
+1994-10-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941009-01
+1994-10-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941009-01
+1994-10-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941009-01
+1994-10-09,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941009-01
+1994-10-09,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941009-01
+1994-10-09,1,tag,benefit,jerrybase,https://jerrybase.com/events/19941009-01
+1994-10-09,1,venue,USAir Arena,deadlists,https://www.deadlists.com/index.php?show=2343&embed=1
 1994-10-09,1,venue,USAir Arena,deadlyarchive,shows.csv 1994-10-09
 1994-10-09,1,venue,USAir Arena,gdshowsdb,8980bb1f-f564-4648-aa46-93ea965da155
+1994-10-09,1,venue,USAir Arena,jerrybase,https://jerrybase.com/events/19941009-01
+1994-10-10,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=2344&embed=1
 1994-10-10,1,location,"Landover, MD",deadlyarchive,shows.csv 1994-10-10
 1994-10-10,1,location,"Landover, MD",gdshowsdb,0c0f68d7-6fd2-4abb-b784-9882598f4fff
+1994-10-10,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19941010-01
+1994-10-10,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941010-01
+1994-10-10,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941010-01
+1994-10-10,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941010-01
+1994-10-10,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941010-01
+1994-10-10,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941010-01
+1994-10-10,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941010-01
+1994-10-10,1,venue,USAir Arena,deadlists,https://www.deadlists.com/index.php?show=2344&embed=1
 1994-10-10,1,venue,USAir Arena,deadlyarchive,shows.csv 1994-10-10
 1994-10-10,1,venue,USAir Arena,gdshowsdb,0c0f68d7-6fd2-4abb-b784-9882598f4fff
+1994-10-10,1,venue,USAir Arena,jerrybase,https://jerrybase.com/events/19941010-01
+1994-10-11,1,location,"Landover, MD",deadlists,https://www.deadlists.com/index.php?show=2345&embed=1
 1994-10-11,1,location,"Landover, MD",deadlyarchive,shows.csv 1994-10-11
 1994-10-11,1,location,"Landover, MD",gdshowsdb,c64d18b6-c6ad-4a14-aa91-b6cd5613e4b6
+1994-10-11,1,location,"Landover, MD",jerrybase,https://jerrybase.com/events/19941011-01
+1994-10-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941011-01
+1994-10-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941011-01
+1994-10-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941011-01
+1994-10-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941011-01
+1994-10-11,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941011-01
+1994-10-11,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941011-01
+1994-10-11,1,venue,USAir Arena,deadlists,https://www.deadlists.com/index.php?show=2345&embed=1
 1994-10-11,1,venue,USAir Arena,deadlyarchive,shows.csv 1994-10-11
 1994-10-11,1,venue,USAir Arena,gdshowsdb,c64d18b6-c6ad-4a14-aa91-b6cd5613e4b6
+1994-10-11,1,venue,USAir Arena,jerrybase,https://jerrybase.com/events/19941011-01
+1994-10-13,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2346&embed=1
 1994-10-13,1,location,"New York, NY",deadlyarchive,shows.csv 1994-10-13
 1994-10-13,1,location,"New York, NY",gdshowsdb,35499f4a-f5c2-4535-829f-2bcbc82bc751
+1994-10-13,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19941013-01
+1994-10-13,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941013-01
+1994-10-13,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941013-01
+1994-10-13,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941013-01
+1994-10-13,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941013-01
+1994-10-13,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941013-01
+1994-10-13,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941013-01
+1994-10-13,1,tag,official-release,jerrybase,https://jerrybase.com/events/19941013-01
+1994-10-13,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2346&embed=1
 1994-10-13,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1994-10-13
 1994-10-13,1,venue,Madison Square Garden,gdshowsdb,35499f4a-f5c2-4535-829f-2bcbc82bc751
+1994-10-13,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19941013-01
+1994-10-14,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2347&embed=1
 1994-10-14,1,location,"New York, NY",deadlyarchive,shows.csv 1994-10-14
 1994-10-14,1,location,"New York, NY",gdshowsdb,8606951c-18dc-4602-b758-4a9229ac6706
+1994-10-14,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19941014-01
+1994-10-14,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941014-01
+1994-10-14,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941014-01
+1994-10-14,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941014-01
+1994-10-14,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941014-01
+1994-10-14,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941014-01
+1994-10-14,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941014-01
+1994-10-14,1,tag,official-release,jerrybase,https://jerrybase.com/events/19941014-01
+1994-10-14,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2347&embed=1
 1994-10-14,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1994-10-14
 1994-10-14,1,venue,Madison Square Garden,gdshowsdb,8606951c-18dc-4602-b758-4a9229ac6706
+1994-10-14,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19941014-01
+1994-10-15,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2348&embed=1
 1994-10-15,1,location,"New York, NY",deadlyarchive,shows.csv 1994-10-15
 1994-10-15,1,location,"New York, NY",gdshowsdb,83aa3755-d4d2-473f-a508-c7e864332d94
+1994-10-15,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19941015-01
+1994-10-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941015-01
+1994-10-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941015-01
+1994-10-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941015-01
+1994-10-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941015-01
+1994-10-15,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941015-01
+1994-10-15,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941015-01
+1994-10-15,1,tag,official-release,jerrybase,https://jerrybase.com/events/19941015-01
+1994-10-15,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2348&embed=1
 1994-10-15,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1994-10-15
 1994-10-15,1,venue,Madison Square Garden,gdshowsdb,83aa3755-d4d2-473f-a508-c7e864332d94
+1994-10-15,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19941015-01
+1994-10-17,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2349&embed=1
 1994-10-17,1,location,"New York, NY",deadlyarchive,shows.csv 1994-10-17
 1994-10-17,1,location,"New York, NY",gdshowsdb,70bccc83-ddac-428c-877a-22d30973b23b
+1994-10-17,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19941017-01
+1994-10-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941017-01
+1994-10-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941017-01
+1994-10-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941017-01
+1994-10-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941017-01
+1994-10-17,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941017-01
+1994-10-17,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941017-01
+1994-10-17,1,tag,official-release,jerrybase,https://jerrybase.com/events/19941017-01
+1994-10-17,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2349&embed=1
 1994-10-17,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1994-10-17
 1994-10-17,1,venue,Madison Square Garden,gdshowsdb,70bccc83-ddac-428c-877a-22d30973b23b
+1994-10-17,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19941017-01
+1994-10-18,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2350&embed=1
 1994-10-18,1,location,"New York, NY",deadlyarchive,shows.csv 1994-10-18
 1994-10-18,1,location,"New York, NY",gdshowsdb,1b554789-82a4-4e0d-82a6-943565fbc03e
+1994-10-18,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19941018-01
+1994-10-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941018-01
+1994-10-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941018-01
+1994-10-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941018-01
+1994-10-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941018-01
+1994-10-18,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941018-01
+1994-10-18,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941018-01
+1994-10-18,1,tag,official-release,jerrybase,https://jerrybase.com/events/19941018-01
+1994-10-18,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2350&embed=1
 1994-10-18,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1994-10-18
 1994-10-18,1,venue,Madison Square Garden,gdshowsdb,1b554789-82a4-4e0d-82a6-943565fbc03e
+1994-10-18,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19941018-01
+1994-10-19,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2351&embed=1
 1994-10-19,1,location,"New York, NY",deadlyarchive,shows.csv 1994-10-19
 1994-10-19,1,location,"New York, NY",gdshowsdb,19c4abb0-8e8c-47b1-86fa-5c477ef79dd2
+1994-10-19,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19941019-01
+1994-10-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941019-01
+1994-10-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941019-01
+1994-10-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941019-01
+1994-10-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941019-01
+1994-10-19,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941019-01
+1994-10-19,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941019-01
+1994-10-19,1,tag,official-release,jerrybase,https://jerrybase.com/events/19941019-01
+1994-10-19,1,venue,Madison Square Garden,deadlists,https://www.deadlists.com/index.php?show=2351&embed=1
 1994-10-19,1,venue,Madison Square Garden,deadlyarchive,shows.csv 1994-10-19
 1994-10-19,1,venue,Madison Square Garden,gdshowsdb,19c4abb0-8e8c-47b1-86fa-5c477ef79dd2
+1994-10-19,1,venue,Madison Square Garden,jerrybase,https://jerrybase.com/events/19941019-01
+1994-11-29,1,location,"Denver, CO",deadlists,https://www.deadlists.com/index.php?show=2352&embed=1
 1994-11-29,1,location,"Denver, CO",deadlyarchive,shows.csv 1994-11-29
 1994-11-29,1,location,"Denver, CO",gdshowsdb,24a33e03-de4f-43a7-b1ee-010ec505be81
+1994-11-29,1,location,"Denver, CO",jerrybase,https://jerrybase.com/events/19941129-01
+1994-11-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941129-01
+1994-11-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941129-01
+1994-11-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941129-01
+1994-11-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941129-01
+1994-11-29,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941129-01
+1994-11-29,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941129-01
+1994-11-29,1,venue,McNichols Arena,deadlists,https://www.deadlists.com/index.php?show=2352&embed=1
 1994-11-29,1,venue,McNichols Sports Arena,deadlyarchive,shows.csv 1994-11-29
 1994-11-29,1,venue,McNichols Sports Arena,gdshowsdb,24a33e03-de4f-43a7-b1ee-010ec505be81
+1994-11-29,1,venue,McNichols Sports Arena,jerrybase,https://jerrybase.com/events/19941129-01
+1994-11-30,1,location,"Denver, CO",deadlists,https://www.deadlists.com/index.php?show=2353&embed=1
 1994-11-30,1,location,"Denver, CO",deadlyarchive,shows.csv 1994-11-30
 1994-11-30,1,location,"Denver, CO",gdshowsdb,55859202-3b93-46b4-ac14-e8fde7d78a84
+1994-11-30,1,location,"Denver, CO",jerrybase,https://jerrybase.com/events/19941130-01
+1994-11-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941130-01
+1994-11-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941130-01
+1994-11-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941130-01
+1994-11-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941130-01
+1994-11-30,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941130-01
+1994-11-30,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941130-01
+1994-11-30,1,venue,McNichols Arena,deadlists,https://www.deadlists.com/index.php?show=2353&embed=1
 1994-11-30,1,venue,McNichols Sports Arena,deadlyarchive,shows.csv 1994-11-30
 1994-11-30,1,venue,McNichols Sports Arena,gdshowsdb,55859202-3b93-46b4-ac14-e8fde7d78a84
+1994-11-30,1,venue,McNichols Sports Arena,jerrybase,https://jerrybase.com/events/19941130-01
+1994-12-01,1,location,"Denver, CO",deadlists,https://www.deadlists.com/index.php?show=2354&embed=1
 1994-12-01,1,location,"Denver, CO",deadlyarchive,shows.csv 1994-12-01
 1994-12-01,1,location,"Denver, CO",gdshowsdb,ffe7d291-3c1a-4628-b854-921be7882e0d
+1994-12-01,1,location,"Denver, CO",jerrybase,https://jerrybase.com/events/19941201-01
+1994-12-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941201-01
+1994-12-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941201-01
+1994-12-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941201-01
+1994-12-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941201-01
+1994-12-01,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941201-01
+1994-12-01,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941201-01
+1994-12-01,1,venue,McNichols Arena,deadlists,https://www.deadlists.com/index.php?show=2354&embed=1
 1994-12-01,1,venue,McNichols Sports Arena,deadlyarchive,shows.csv 1994-12-01
 1994-12-01,1,venue,McNichols Sports Arena,gdshowsdb,ffe7d291-3c1a-4628-b854-921be7882e0d
+1994-12-01,1,venue,McNichols Sports Arena,jerrybase,https://jerrybase.com/events/19941201-01
+1994-12-08,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2355&embed=1
 1994-12-08,1,location,"Oakland, CA",deadlyarchive,shows.csv 1994-12-08
 1994-12-08,1,location,"Oakland, CA",gdshowsdb,f28b660a-7d19-4fff-86f6-a4fed3b644ea
+1994-12-08,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19941208-01
+1994-12-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941208-01
+1994-12-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941208-01
+1994-12-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941208-01
+1994-12-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941208-01
+1994-12-08,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941208-01
+1994-12-08,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941208-01
 1994-12-08,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1994-12-08
 1994-12-08,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,f28b660a-7d19-4fff-86f6-a4fed3b644ea
+1994-12-08,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19941208-01
+1994-12-08,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2355&embed=1
+1994-12-09,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2356&embed=1
 1994-12-09,1,location,"Oakland, CA",deadlyarchive,shows.csv 1994-12-09
 1994-12-09,1,location,"Oakland, CA",gdshowsdb,917b29ce-6628-4d66-b72e-702ec1ecd4fc
+1994-12-09,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19941209-01
+1994-12-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941209-01
+1994-12-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941209-01
+1994-12-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941209-01
+1994-12-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941209-01
+1994-12-09,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941209-01
+1994-12-09,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941209-01
 1994-12-09,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1994-12-09
 1994-12-09,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,917b29ce-6628-4d66-b72e-702ec1ecd4fc
+1994-12-09,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19941209-01
+1994-12-09,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2356&embed=1
+1994-12-11,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2357&embed=1
 1994-12-11,1,location,"Oakland, CA",deadlyarchive,shows.csv 1994-12-11
 1994-12-11,1,location,"Oakland, CA",gdshowsdb,b66973bc-4cc7-4043-b78b-cc672edf19db
+1994-12-11,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19941211-01
+1994-12-11,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941211-01
+1994-12-11,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941211-01
+1994-12-11,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941211-01
+1994-12-11,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941211-01
+1994-12-11,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941211-01
+1994-12-11,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941211-01
+1994-12-11,1,tag,official-release,jerrybase,https://jerrybase.com/events/19941211-01
 1994-12-11,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1994-12-11
 1994-12-11,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,b66973bc-4cc7-4043-b78b-cc672edf19db
+1994-12-11,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19941211-01
+1994-12-11,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2357&embed=1
+1994-12-12,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2358&embed=1
 1994-12-12,1,location,"Oakland, CA",deadlyarchive,shows.csv 1994-12-12
 1994-12-12,1,location,"Oakland, CA",gdshowsdb,87394d46-242a-4acd-adf4-9cbc23e8eab7
+1994-12-12,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19941212-01
+1994-12-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941212-01
+1994-12-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941212-01
+1994-12-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941212-01
+1994-12-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941212-01
+1994-12-12,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941212-01
+1994-12-12,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941212-01
 1994-12-12,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1994-12-12
 1994-12-12,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,87394d46-242a-4acd-adf4-9cbc23e8eab7
+1994-12-12,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19941212-01
+1994-12-12,1,venue,Oakland-Alameda County Coliseum Stadium,deadlists,https://www.deadlists.com/index.php?show=2358&embed=1
+1994-12-15,1,location,"Los Angeles, CA",deadlists,https://www.deadlists.com/index.php?show=2359&embed=1
 1994-12-15,1,location,"Los Angeles, CA",deadlyarchive,shows.csv 1994-12-15
 1994-12-15,1,location,"Los Angeles, CA",gdshowsdb,ae36f00b-91de-4c09-8f6a-fa202f446576
+1994-12-15,1,location,"Los Angeles, CA",jerrybase,https://jerrybase.com/events/19941215-01
+1994-12-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941215-01
+1994-12-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941215-01
+1994-12-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941215-01
+1994-12-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941215-01
+1994-12-15,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941215-01
+1994-12-15,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941215-01
 1994-12-15,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,ae36f00b-91de-4c09-8f6a-fa202f446576
+1994-12-15,1,venue,Los Angeles Memorial Sports Arena,jerrybase,https://jerrybase.com/events/19941215-01
+1994-12-15,1,venue,Los Angeles Sports Arena,deadlists,https://www.deadlists.com/index.php?show=2359&embed=1
 1994-12-15,1,venue,Sports Arena,deadlyarchive,shows.csv 1994-12-15
+1994-12-16,1,location,"Los Angeles, CA",deadlists,https://www.deadlists.com/index.php?show=2360&embed=1
 1994-12-16,1,location,"Los Angeles, CA",deadlyarchive,shows.csv 1994-12-16
 1994-12-16,1,location,"Los Angeles, CA",gdshowsdb,267a9973-e23f-44bd-87ed-b4f574c6f770
+1994-12-16,1,location,"Los Angeles, CA",jerrybase,https://jerrybase.com/events/19941216-01
+1994-12-16,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941216-01
+1994-12-16,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941216-01
+1994-12-16,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941216-01
+1994-12-16,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941216-01
+1994-12-16,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941216-01
+1994-12-16,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941216-01
 1994-12-16,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,267a9973-e23f-44bd-87ed-b4f574c6f770
+1994-12-16,1,venue,Los Angeles Memorial Sports Arena,jerrybase,https://jerrybase.com/events/19941216-01
+1994-12-16,1,venue,Los Angeles Sports Arena,deadlists,https://www.deadlists.com/index.php?show=2360&embed=1
 1994-12-16,1,venue,Sports Arena,deadlyarchive,shows.csv 1994-12-16
+1994-12-18,1,location,"Los Angeles, CA",deadlists,https://www.deadlists.com/index.php?show=2361&embed=1
 1994-12-18,1,location,"Los Angeles, CA",deadlyarchive,shows.csv 1994-12-18
 1994-12-18,1,location,"Los Angeles, CA",gdshowsdb,0328eef3-8de8-475e-8443-8112bf020183
+1994-12-18,1,location,"Los Angeles, CA",jerrybase,https://jerrybase.com/events/19941218-01
+1994-12-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941218-01
+1994-12-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941218-01
+1994-12-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941218-01
+1994-12-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941218-01
+1994-12-18,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941218-01
+1994-12-18,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941218-01
 1994-12-18,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,0328eef3-8de8-475e-8443-8112bf020183
+1994-12-18,1,venue,Los Angeles Memorial Sports Arena,jerrybase,https://jerrybase.com/events/19941218-01
+1994-12-18,1,venue,Los Angeles Sports Arena,deadlists,https://www.deadlists.com/index.php?show=2361&embed=1
 1994-12-18,1,venue,Sports Arena,deadlyarchive,shows.csv 1994-12-18
+1994-12-19,1,location,"Los Angeles, CA",deadlists,https://www.deadlists.com/index.php?show=2362&embed=1
 1994-12-19,1,location,"Los Angeles, CA",deadlyarchive,shows.csv 1994-12-19
 1994-12-19,1,location,"Los Angeles, CA",gdshowsdb,67d2c0de-240b-430c-a2f9-f8db9313df97
+1994-12-19,1,location,"Los Angeles, CA",jerrybase,https://jerrybase.com/events/19941219-01
+1994-12-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19941219-01
+1994-12-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19941219-01
+1994-12-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19941219-01
+1994-12-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19941219-01
+1994-12-19,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19941219-01
+1994-12-19,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19941219-01
 1994-12-19,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,67d2c0de-240b-430c-a2f9-f8db9313df97
+1994-12-19,1,venue,Los Angeles Memorial Sports Arena,jerrybase,https://jerrybase.com/events/19941219-01
+1994-12-19,1,venue,Los Angeles Sports Arena,deadlists,https://www.deadlists.com/index.php?show=2362&embed=1
 1994-12-19,1,venue,Sports Arena,deadlyarchive,shows.csv 1994-12-19
+1995-02-19,1,location,"Salt Lake City, UT",deadlists,https://www.deadlists.com/index.php?show=2363&embed=1
 1995-02-19,1,location,"Salt Lake City, UT",deadlyarchive,shows.csv 1995-02-19
 1995-02-19,1,location,"Salt Lake City, UT",gdshowsdb,82404d4f-fdfa-42de-a980-e944dc7061b0
+1995-02-19,1,location,"Salt Lake City, UT",jerrybase,https://jerrybase.com/events/19950219-01
+1995-02-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950219-01
+1995-02-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950219-01
+1995-02-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950219-01
+1995-02-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950219-01
+1995-02-19,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950219-01
+1995-02-19,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950219-01
+1995-02-19,1,venue,Delta Center,deadlists,https://www.deadlists.com/index.php?show=2363&embed=1
 1995-02-19,1,venue,Delta Center,deadlyarchive,shows.csv 1995-02-19
 1995-02-19,1,venue,Delta Center,gdshowsdb,82404d4f-fdfa-42de-a980-e944dc7061b0
+1995-02-19,1,venue,Delta Center,jerrybase,https://jerrybase.com/events/19950219-01
+1995-02-20,1,location,"Salt Lake City, UT",deadlists,https://www.deadlists.com/index.php?show=2364&embed=1
 1995-02-20,1,location,"Salt Lake City, UT",deadlyarchive,shows.csv 1995-02-20
 1995-02-20,1,location,"Salt Lake City, UT",gdshowsdb,9daafeea-c4e7-4fc9-929e-89f7d7d1b808
+1995-02-20,1,location,"Salt Lake City, UT",jerrybase,https://jerrybase.com/events/19950220-01
+1995-02-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950220-01
+1995-02-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950220-01
+1995-02-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950220-01
+1995-02-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950220-01
+1995-02-20,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950220-01
+1995-02-20,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950220-01
+1995-02-20,1,venue,Delta Center,deadlists,https://www.deadlists.com/index.php?show=2364&embed=1
 1995-02-20,1,venue,Delta Center,deadlyarchive,shows.csv 1995-02-20
 1995-02-20,1,venue,Delta Center,gdshowsdb,9daafeea-c4e7-4fc9-929e-89f7d7d1b808
+1995-02-20,1,venue,Delta Center,jerrybase,https://jerrybase.com/events/19950220-01
+1995-02-21,1,location,"Salt Lake City, UT",deadlists,https://www.deadlists.com/index.php?show=2365&embed=1
 1995-02-21,1,location,"Salt Lake City, UT",deadlyarchive,shows.csv 1995-02-21
 1995-02-21,1,location,"Salt Lake City, UT",gdshowsdb,ea93160d-9835-493b-8fc2-a88adac6d3b0
+1995-02-21,1,location,"Salt Lake City, UT",jerrybase,https://jerrybase.com/events/19950221-01
+1995-02-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950221-01
+1995-02-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950221-01
+1995-02-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950221-01
+1995-02-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950221-01
+1995-02-21,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950221-01
+1995-02-21,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950221-01
+1995-02-21,1,tag,official-release,jerrybase,https://jerrybase.com/events/19950221-01
+1995-02-21,1,venue,Delta Center,deadlists,https://www.deadlists.com/index.php?show=2365&embed=1
 1995-02-21,1,venue,Delta Center,deadlyarchive,shows.csv 1995-02-21
 1995-02-21,1,venue,Delta Center,gdshowsdb,ea93160d-9835-493b-8fc2-a88adac6d3b0
+1995-02-21,1,venue,Delta Center,jerrybase,https://jerrybase.com/events/19950221-01
+1995-02-24,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2366&embed=1
 1995-02-24,1,location,"Oakland, CA",deadlyarchive,shows.csv 1995-02-24
 1995-02-24,1,location,"Oakland, CA",gdshowsdb,708ae294-9450-4b38-a9c6-d3e7e5e8a7b2
+1995-02-24,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19950224-01
+1995-02-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950224-01
+1995-02-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950224-01
+1995-02-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950224-01
+1995-02-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950224-01
+1995-02-24,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950224-01
+1995-02-24,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950224-01
 1995-02-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1995-02-24
+1995-02-24,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=2366&embed=1
 1995-02-24,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,708ae294-9450-4b38-a9c6-d3e7e5e8a7b2
+1995-02-24,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19950224-01
+1995-02-25,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2367&embed=1
 1995-02-25,1,location,"Oakland, CA",deadlyarchive,shows.csv 1995-02-25
 1995-02-25,1,location,"Oakland, CA",gdshowsdb,ca7f8880-209f-4e54-b46e-f6d8bc5c53b0
+1995-02-25,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19950225-01
+1995-02-25,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950225-01
+1995-02-25,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950225-01
+1995-02-25,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950225-01
+1995-02-25,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950225-01
+1995-02-25,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950225-01
+1995-02-25,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950225-01
 1995-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1995-02-25
+1995-02-25,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=2367&embed=1
 1995-02-25,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,ca7f8880-209f-4e54-b46e-f6d8bc5c53b0
+1995-02-25,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19950225-01
+1995-02-26,1,location,"Oakland, CA",deadlists,https://www.deadlists.com/index.php?show=2368&embed=1
 1995-02-26,1,location,"Oakland, CA",deadlyarchive,shows.csv 1995-02-26
 1995-02-26,1,location,"Oakland, CA",gdshowsdb,8b605286-0d05-40f5-8420-68ccd5408eb0
+1995-02-26,1,location,"Oakland, CA",jerrybase,https://jerrybase.com/events/19950226-01
+1995-02-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950226-01
+1995-02-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950226-01
+1995-02-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950226-01
+1995-02-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950226-01
+1995-02-26,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950226-01
+1995-02-26,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950226-01
+1995-02-26,1,tag,mardi-gras,jerrybase,https://jerrybase.com/events/19950226-01
 1995-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,shows.csv 1995-02-26
+1995-02-26,1,venue,Oakland-Alameda County Coliseum Arena,deadlists,https://www.deadlists.com/index.php?show=2368&embed=1
 1995-02-26,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,8b605286-0d05-40f5-8420-68ccd5408eb0
+1995-02-26,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,https://jerrybase.com/events/19950226-01
+1995-03-17,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=2369&embed=1
 1995-03-17,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1995-03-17
 1995-03-17,1,location,"Philadelphia, PA",gdshowsdb,486e8800-ebec-4925-8079-e0419bf5ab73
+1995-03-17,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19950317-01
+1995-03-17,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950317-01
+1995-03-17,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950317-01
+1995-03-17,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950317-01
+1995-03-17,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950317-01
+1995-03-17,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950317-01
+1995-03-17,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950317-01
 1995-03-17,1,venue,Spectrum,gdshowsdb,486e8800-ebec-4925-8079-e0419bf5ab73
+1995-03-17,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19950317-01
+1995-03-17,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=2369&embed=1
 1995-03-17,1,venue,The Spectrum,deadlyarchive,shows.csv 1995-03-17
+1995-03-18,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=2370&embed=1
 1995-03-18,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1995-03-18
 1995-03-18,1,location,"Philadelphia, PA",gdshowsdb,1794dc68-7381-40c2-9700-258d78cb7fb7
+1995-03-18,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19950318-01
+1995-03-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950318-01
+1995-03-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950318-01
+1995-03-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950318-01
+1995-03-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950318-01
+1995-03-18,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950318-01
+1995-03-18,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950318-01
+1995-03-18,1,tag,birthday-joke,jerrybase,https://jerrybase.com/events/19950318-01
+1995-03-18,1,tag,official-release,jerrybase,https://jerrybase.com/events/19950318-01
 1995-03-18,1,venue,Spectrum,gdshowsdb,1794dc68-7381-40c2-9700-258d78cb7fb7
+1995-03-18,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19950318-01
+1995-03-18,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=2370&embed=1
 1995-03-18,1,venue,The Spectrum,deadlyarchive,shows.csv 1995-03-18
+1995-03-19,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=2371&embed=1
 1995-03-19,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1995-03-19
 1995-03-19,1,location,"Philadelphia, PA",gdshowsdb,49cd83a8-1b7f-4bf3-adf7-efa4b27a2769
+1995-03-19,1,location,"Philadelphia, PA",jerrybase,https://jerrybase.com/events/19950319-01
+1995-03-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950319-01
+1995-03-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950319-01
+1995-03-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950319-01
+1995-03-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950319-01
+1995-03-19,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950319-01
+1995-03-19,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950319-01
 1995-03-19,1,venue,Spectrum,gdshowsdb,49cd83a8-1b7f-4bf3-adf7-efa4b27a2769
+1995-03-19,1,venue,Spectrum,jerrybase,https://jerrybase.com/events/19950319-01
+1995-03-19,1,venue,The Spectrum,deadlists,https://www.deadlists.com/index.php?show=2371&embed=1
 1995-03-19,1,venue,The Spectrum,deadlyarchive,shows.csv 1995-03-19
+1995-03-22,1,location,"Charlotte, NC",deadlists,https://www.deadlists.com/index.php?show=2372&embed=1
 1995-03-22,1,location,"Charlotte, NC",deadlyarchive,shows.csv 1995-03-22
 1995-03-22,1,location,"Charlotte, NC",gdshowsdb,48efb43a-35a0-4595-b112-26a4d5a850da
+1995-03-22,1,location,"Charlotte, NC",jerrybase,https://jerrybase.com/events/19950322-01
+1995-03-22,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950322-01
+1995-03-22,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950322-01
+1995-03-22,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950322-01
+1995-03-22,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950322-01
+1995-03-22,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950322-01
+1995-03-22,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950322-01
+1995-03-22,1,venue,Charlotte Coliseum,deadlists,https://www.deadlists.com/index.php?show=2372&embed=1
 1995-03-22,1,venue,Charlotte Coliseum,deadlyarchive,shows.csv 1995-03-22
 1995-03-22,1,venue,Charlotte Coliseum,gdshowsdb,48efb43a-35a0-4595-b112-26a4d5a850da
+1995-03-22,1,venue,Charlotte Coliseum,jerrybase,https://jerrybase.com/events/19950322-01
+1995-03-23,1,location,"Charlotte, NC",deadlists,https://www.deadlists.com/index.php?show=2373&embed=1
 1995-03-23,1,location,"Charlotte, NC",deadlyarchive,shows.csv 1995-03-23
 1995-03-23,1,location,"Charlotte, NC",gdshowsdb,58ddea64-fc06-4fdc-b3f5-2daa2f2cd91b
+1995-03-23,1,location,"Charlotte, NC",jerrybase,https://jerrybase.com/events/19950323-01
+1995-03-23,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950323-01
+1995-03-23,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950323-01
+1995-03-23,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950323-01
+1995-03-23,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950323-01
+1995-03-23,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950323-01
+1995-03-23,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950323-01
+1995-03-23,1,venue,Charlotte Coliseum,deadlists,https://www.deadlists.com/index.php?show=2373&embed=1
 1995-03-23,1,venue,Charlotte Coliseum,deadlyarchive,shows.csv 1995-03-23
 1995-03-23,1,venue,Charlotte Coliseum,gdshowsdb,58ddea64-fc06-4fdc-b3f5-2daa2f2cd91b
+1995-03-23,1,venue,Charlotte Coliseum,jerrybase,https://jerrybase.com/events/19950323-01
+1995-03-24,1,location,"Charlotte, NC",deadlists,https://www.deadlists.com/index.php?show=2374&embed=1
 1995-03-24,1,location,"Charlotte, NC",deadlyarchive,shows.csv 1995-03-24
 1995-03-24,1,location,"Charlotte, NC",gdshowsdb,91028dde-a6d3-46c6-a97a-0c33310e46ed
+1995-03-24,1,location,"Charlotte, NC",jerrybase,https://jerrybase.com/events/19950324-01
+1995-03-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950324-01
+1995-03-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950324-01
+1995-03-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950324-01
+1995-03-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950324-01
+1995-03-24,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950324-01
+1995-03-24,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950324-01
+1995-03-24,1,venue,Charlotte Coliseum,deadlists,https://www.deadlists.com/index.php?show=2374&embed=1
 1995-03-24,1,venue,Charlotte Coliseum,deadlyarchive,shows.csv 1995-03-24
 1995-03-24,1,venue,Charlotte Coliseum,gdshowsdb,91028dde-a6d3-46c6-a97a-0c33310e46ed
+1995-03-24,1,venue,Charlotte Coliseum,jerrybase,https://jerrybase.com/events/19950324-01
+1995-03-26,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2375&embed=1
 1995-03-26,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1995-03-26
 1995-03-26,1,location,"Atlanta, GA",gdshowsdb,0573c3a7-c08f-4898-861f-4b14ae53db2a
+1995-03-26,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19950326-01
+1995-03-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950326-01
+1995-03-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950326-01
+1995-03-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950326-01
+1995-03-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950326-01
+1995-03-26,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950326-01
+1995-03-26,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950326-01
+1995-03-26,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2375&embed=1
 1995-03-26,1,venue,The Omni,deadlyarchive,shows.csv 1995-03-26
 1995-03-26,1,venue,The Omni,gdshowsdb,0573c3a7-c08f-4898-861f-4b14ae53db2a
+1995-03-26,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19950326-01
+1995-03-27,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2376&embed=1
 1995-03-27,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1995-03-27
 1995-03-27,1,location,"Atlanta, GA",gdshowsdb,7a8b8aba-f8e8-44f4-a6d7-e37da25b41e8
+1995-03-27,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19950327-01
+1995-03-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950327-01
+1995-03-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950327-01
+1995-03-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950327-01
+1995-03-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950327-01
+1995-03-27,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950327-01
+1995-03-27,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950327-01
+1995-03-27,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2376&embed=1
 1995-03-27,1,venue,The Omni,deadlyarchive,shows.csv 1995-03-27
 1995-03-27,1,venue,The Omni,gdshowsdb,7a8b8aba-f8e8-44f4-a6d7-e37da25b41e8
+1995-03-27,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19950327-01
+1995-03-29,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2377&embed=1
 1995-03-29,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1995-03-29
 1995-03-29,1,location,"Atlanta, GA",gdshowsdb,e5e7272e-50fe-4590-ad49-21700c76ce8d
+1995-03-29,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19950329-01
+1995-03-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950329-01
+1995-03-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950329-01
+1995-03-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950329-01
+1995-03-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950329-01
+1995-03-29,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950329-01
+1995-03-29,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950329-01
+1995-03-29,1,tag,official-release,jerrybase,https://jerrybase.com/events/19950329-01
+1995-03-29,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2377&embed=1
 1995-03-29,1,venue,The Omni,deadlyarchive,shows.csv 1995-03-29
 1995-03-29,1,venue,The Omni,gdshowsdb,e5e7272e-50fe-4590-ad49-21700c76ce8d
+1995-03-29,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19950329-01
+1995-03-30,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2378&embed=1
 1995-03-30,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1995-03-30
 1995-03-30,1,location,"Atlanta, GA",gdshowsdb,1f91cf21-5acd-4a13-80c3-9415e97f8bae
+1995-03-30,1,location,"Atlanta, GA",jerrybase,https://jerrybase.com/events/19950330-01
+1995-03-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950330-01
+1995-03-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950330-01
+1995-03-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950330-01
+1995-03-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950330-01
+1995-03-30,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950330-01
+1995-03-30,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950330-01
+1995-03-30,1,tag,official-release,jerrybase,https://jerrybase.com/events/19950330-01
+1995-03-30,1,venue,The Omni,deadlists,https://www.deadlists.com/index.php?show=2378&embed=1
 1995-03-30,1,venue,The Omni,deadlyarchive,shows.csv 1995-03-30
 1995-03-30,1,venue,The Omni,gdshowsdb,1f91cf21-5acd-4a13-80c3-9415e97f8bae
+1995-03-30,1,venue,The Omni,jerrybase,https://jerrybase.com/events/19950330-01
+1995-04-01,1,location,"Memphis, TN",deadlists,https://www.deadlists.com/index.php?show=2379&embed=1
 1995-04-01,1,location,"Memphis, TN",deadlyarchive,shows.csv 1995-04-01
 1995-04-01,1,location,"Memphis, TN",gdshowsdb,bd508d5e-fd4f-46c8-8fdd-219c17979424
+1995-04-01,1,location,"Memphis, TN",jerrybase,https://jerrybase.com/events/19950401-01
+1995-04-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950401-01
+1995-04-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950401-01
+1995-04-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950401-01
+1995-04-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950401-01
+1995-04-01,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950401-01
+1995-04-01,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950401-01
 1995-04-01,1,venue,Pyramid Arena,deadlyarchive,shows.csv 1995-04-01
+1995-04-01,1,venue,The Pyramid,deadlists,https://www.deadlists.com/index.php?show=2379&embed=1
 1995-04-01,1,venue,The Pyramid,gdshowsdb,bd508d5e-fd4f-46c8-8fdd-219c17979424
+1995-04-01,1,venue,The Pyramid,jerrybase,https://jerrybase.com/events/19950401-01
+1995-04-02,1,location,"Memphis, TN",deadlists,https://www.deadlists.com/index.php?show=2380&embed=1
 1995-04-02,1,location,"Memphis, TN",deadlyarchive,shows.csv 1995-04-02
 1995-04-02,1,location,"Memphis, TN",gdshowsdb,5b989217-da35-492a-8baf-ce573cf81652
+1995-04-02,1,location,"Memphis, TN",jerrybase,https://jerrybase.com/events/19950402-01
+1995-04-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950402-01
+1995-04-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950402-01
+1995-04-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950402-01
+1995-04-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950402-01
+1995-04-02,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950402-01
+1995-04-02,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950402-01
+1995-04-02,1,tag,official-release,jerrybase,https://jerrybase.com/events/19950402-01
 1995-04-02,1,venue,Pyramid Arena,deadlyarchive,shows.csv 1995-04-02
+1995-04-02,1,venue,The Pyramid,deadlists,https://www.deadlists.com/index.php?show=2380&embed=1
 1995-04-02,1,venue,The Pyramid,gdshowsdb,5b989217-da35-492a-8baf-ce573cf81652
+1995-04-02,1,venue,The Pyramid,jerrybase,https://jerrybase.com/events/19950402-01
+1995-04-04,1,location,"Birmingham, AL",deadlists,https://www.deadlists.com/index.php?show=2381&embed=1
 1995-04-04,1,location,"Birmingham, AL",deadlyarchive,shows.csv 1995-04-04
 1995-04-04,1,location,"Birmingham, AL",gdshowsdb,014fca5f-25f9-4fea-ac57-d1914d9a45d1
+1995-04-04,1,location,"Birmingham, AL",jerrybase,https://jerrybase.com/events/19950404-01
+1995-04-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950404-01
+1995-04-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950404-01
+1995-04-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950404-01
+1995-04-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950404-01
+1995-04-04,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950404-01
+1995-04-04,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950404-01
+1995-04-04,1,venue,Birmingham Coliseum,deadlists,https://www.deadlists.com/index.php?show=2381&embed=1
 1995-04-04,1,venue,Birmingham Jefferson Convention Complex Coliseum,gdshowsdb,014fca5f-25f9-4fea-ac57-d1914d9a45d1
+1995-04-04,1,venue,Birmingham Jefferson Convention Complex Coliseum,jerrybase,https://jerrybase.com/events/19950404-01
 1995-04-04,1,venue,Jefferson Civic Center Coliseum,deadlyarchive,shows.csv 1995-04-04
+1995-04-05,1,location,"Birmingham, AL",deadlists,https://www.deadlists.com/index.php?show=2382&embed=1
 1995-04-05,1,location,"Birmingham, AL",deadlyarchive,shows.csv 1995-04-05
 1995-04-05,1,location,"Birmingham, AL",gdshowsdb,0005216a-67a5-4363-b814-2c5b98880c87
+1995-04-05,1,location,"Birmingham, AL",jerrybase,https://jerrybase.com/events/19950405-01
+1995-04-05,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950405-01
+1995-04-05,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950405-01
+1995-04-05,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950405-01
+1995-04-05,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950405-01
+1995-04-05,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950405-01
+1995-04-05,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950405-01
+1995-04-05,1,venue,Birmingham Coliseum,deadlists,https://www.deadlists.com/index.php?show=2382&embed=1
 1995-04-05,1,venue,Birmingham Jefferson Convention Complex Coliseum,gdshowsdb,0005216a-67a5-4363-b814-2c5b98880c87
+1995-04-05,1,venue,Birmingham Jefferson Convention Complex Coliseum,jerrybase,https://jerrybase.com/events/19950405-01
 1995-04-05,1,venue,Jefferson Civic Center Coliseum,deadlyarchive,shows.csv 1995-04-05
+1995-04-07,1,location,"Tampa, FL",deadlists,https://www.deadlists.com/index.php?show=2383&embed=1
 1995-04-07,1,location,"Tampa, FL",deadlyarchive,shows.csv 1995-04-07
 1995-04-07,1,location,"Tampa, FL",gdshowsdb,e436d3a5-092e-4697-8f29-abe0770151a9
+1995-04-07,1,location,"Tampa, FL",jerrybase,https://jerrybase.com/events/19950407-01
+1995-04-07,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950407-01
+1995-04-07,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950407-01
+1995-04-07,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950407-01
+1995-04-07,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950407-01
+1995-04-07,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950407-01
+1995-04-07,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950407-01
+1995-04-07,1,venue,Tampa Stadium,deadlists,https://www.deadlists.com/index.php?show=2383&embed=1
 1995-04-07,1,venue,Tampa Stadium,deadlyarchive,shows.csv 1995-04-07
 1995-04-07,1,venue,Tampa Stadium,gdshowsdb,e436d3a5-092e-4697-8f29-abe0770151a9
+1995-04-07,1,venue,Tampa Stadium,jerrybase,https://jerrybase.com/events/19950407-01
+1995-05-19,1,location,"Las Vegas, NV",deadlists,https://www.deadlists.com/index.php?show=2384&embed=1
 1995-05-19,1,location,"Las Vegas, NV",deadlyarchive,shows.csv 1995-05-19
 1995-05-19,1,location,"Las Vegas, NV",gdshowsdb,d5d3394a-2170-4422-9d2e-c57d28ef4bf6
+1995-05-19,1,location,"Las Vegas, NV",jerrybase,https://jerrybase.com/events/19950519-01
+1995-05-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950519-01
+1995-05-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950519-01
+1995-05-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950519-01
+1995-05-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950519-01
+1995-05-19,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950519-01
+1995-05-19,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950519-01
+1995-05-19,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19950519-01
+1995-05-19,1,venue,Sam Boyd Silver Bowl,deadlists,https://www.deadlists.com/index.php?show=2384&embed=1
 1995-05-19,1,venue,Sam Boyd Silver Bowl,gdshowsdb,d5d3394a-2170-4422-9d2e-c57d28ef4bf6
+1995-05-19,1,venue,Sam Boyd Silver Bowl,jerrybase,https://jerrybase.com/events/19950519-01
 1995-05-19,1,venue,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive,shows.csv 1995-05-19
+1995-05-20,1,location,"Las Vegas, NV",deadlists,https://www.deadlists.com/index.php?show=2385&embed=1
 1995-05-20,1,location,"Las Vegas, NV",deadlyarchive,shows.csv 1995-05-20
 1995-05-20,1,location,"Las Vegas, NV",gdshowsdb,4b7a82a2-64fa-4add-9cc0-6725a7e769d6
+1995-05-20,1,location,"Las Vegas, NV",jerrybase,https://jerrybase.com/events/19950520-01
+1995-05-20,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950520-01
+1995-05-20,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950520-01
+1995-05-20,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950520-01
+1995-05-20,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950520-01
+1995-05-20,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950520-01
+1995-05-20,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950520-01
+1995-05-20,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19950520-01
+1995-05-20,1,venue,Sam Boyd Silver Bowl,deadlists,https://www.deadlists.com/index.php?show=2385&embed=1
 1995-05-20,1,venue,Sam Boyd Silver Bowl,gdshowsdb,4b7a82a2-64fa-4add-9cc0-6725a7e769d6
+1995-05-20,1,venue,Sam Boyd Silver Bowl,jerrybase,https://jerrybase.com/events/19950520-01
 1995-05-20,1,venue,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive,shows.csv 1995-05-20
+1995-05-21,1,location,"Las Vegas, NV",deadlists,https://www.deadlists.com/index.php?show=2386&embed=1
 1995-05-21,1,location,"Las Vegas, NV",deadlyarchive,shows.csv 1995-05-21
 1995-05-21,1,location,"Las Vegas, NV",gdshowsdb,e73f4805-2f22-4b1e-86bf-75bdd7d62d8c
+1995-05-21,1,location,"Las Vegas, NV",jerrybase,https://jerrybase.com/events/19950521-01
+1995-05-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950521-01
+1995-05-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950521-01
+1995-05-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950521-01
+1995-05-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950521-01
+1995-05-21,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950521-01
+1995-05-21,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950521-01
+1995-05-21,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19950521-01
+1995-05-21,1,venue,Sam Boyd Silver Bowl,deadlists,https://www.deadlists.com/index.php?show=2386&embed=1
 1995-05-21,1,venue,Sam Boyd Silver Bowl,gdshowsdb,e73f4805-2f22-4b1e-86bf-75bdd7d62d8c
+1995-05-21,1,venue,Sam Boyd Silver Bowl,jerrybase,https://jerrybase.com/events/19950521-01
 1995-05-21,1,venue,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive,shows.csv 1995-05-21
+1995-05-24,1,location,"Seattle, WA",deadlists,https://www.deadlists.com/index.php?show=2387&embed=1
 1995-05-24,1,location,"Seattle, WA",deadlyarchive,shows.csv 1995-05-24
 1995-05-24,1,location,"Seattle, WA",gdshowsdb,12c824ce-ca88-46e3-ba61-a26d0ff3c6d4
+1995-05-24,1,location,"Seattle, WA",jerrybase,https://jerrybase.com/events/19950524-01
+1995-05-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950524-01
+1995-05-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950524-01
+1995-05-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950524-01
+1995-05-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950524-01
+1995-05-24,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950524-01
+1995-05-24,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950524-01
+1995-05-24,1,venue,Memorial Stadium,deadlists,https://www.deadlists.com/index.php?show=2387&embed=1
 1995-05-24,1,venue,Memorial Stadium,deadlyarchive,shows.csv 1995-05-24
 1995-05-24,1,venue,Seattle Center Memorial Stadium,gdshowsdb,12c824ce-ca88-46e3-ba61-a26d0ff3c6d4
+1995-05-24,1,venue,Seattle Center Memorial Stadium,jerrybase,https://jerrybase.com/events/19950524-01
+1995-05-25,1,location,"Seattle, WA",deadlists,https://www.deadlists.com/index.php?show=2388&embed=1
 1995-05-25,1,location,"Seattle, WA",deadlyarchive,shows.csv 1995-05-25
 1995-05-25,1,location,"Seattle, WA",gdshowsdb,701eefb2-8166-4a88-9f7c-6b4a4ffb9f92
+1995-05-25,1,location,"Seattle, WA",jerrybase,https://jerrybase.com/events/19950525-01
+1995-05-25,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950525-01
+1995-05-25,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950525-01
+1995-05-25,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950525-01
+1995-05-25,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950525-01
+1995-05-25,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950525-01
+1995-05-25,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950525-01
+1995-05-25,1,venue,Memorial Stadium,deadlists,https://www.deadlists.com/index.php?show=2388&embed=1
 1995-05-25,1,venue,Memorial Stadium,deadlyarchive,shows.csv 1995-05-25
 1995-05-25,1,venue,Seattle Center Memorial Stadium,gdshowsdb,701eefb2-8166-4a88-9f7c-6b4a4ffb9f92
+1995-05-25,1,venue,Seattle Center Memorial Stadium,jerrybase,https://jerrybase.com/events/19950525-01
+1995-05-26,1,location,"Seattle, WA",deadlists,https://www.deadlists.com/index.php?show=2389&embed=1
 1995-05-26,1,location,"Seattle, WA",deadlyarchive,shows.csv 1995-05-26
 1995-05-26,1,location,"Seattle, WA",gdshowsdb,11d30f39-e3e2-4b53-b537-ea500461b2a2
+1995-05-26,1,location,"Seattle, WA",jerrybase,https://jerrybase.com/events/19950526-01
+1995-05-26,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950526-01
+1995-05-26,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950526-01
+1995-05-26,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950526-01
+1995-05-26,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950526-01
+1995-05-26,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950526-01
+1995-05-26,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950526-01
+1995-05-26,1,venue,Memorial Stadium,deadlists,https://www.deadlists.com/index.php?show=2389&embed=1
 1995-05-26,1,venue,Memorial Stadium,deadlyarchive,shows.csv 1995-05-26
 1995-05-26,1,venue,Seattle Center Memorial Stadium,gdshowsdb,11d30f39-e3e2-4b53-b537-ea500461b2a2
+1995-05-26,1,venue,Seattle Center Memorial Stadium,jerrybase,https://jerrybase.com/events/19950526-01
+1995-05-28,1,location,"Portland, OR",deadlists,https://www.deadlists.com/index.php?show=2390&embed=1
 1995-05-28,1,location,"Portland, OR",deadlyarchive,shows.csv 1995-05-28
 1995-05-28,1,location,"Portland, OR",gdshowsdb,2235f4ed-8acc-4ff9-9c3b-9b87099785fa
+1995-05-28,1,location,"Portland, OR",jerrybase,https://jerrybase.com/events/19950528-01
+1995-05-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950528-01
+1995-05-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950528-01
+1995-05-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950528-01
+1995-05-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950528-01
+1995-05-28,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950528-01
+1995-05-28,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950528-01
+1995-05-28,1,venue,Portland Meadows,deadlists,https://www.deadlists.com/index.php?show=2390&embed=1
 1995-05-28,1,venue,Portland Meadows,deadlyarchive,shows.csv 1995-05-28
 1995-05-28,1,venue,Portland Meadows,gdshowsdb,2235f4ed-8acc-4ff9-9c3b-9b87099785fa
+1995-05-28,1,venue,Portland Meadows,jerrybase,https://jerrybase.com/events/19950528-01
+1995-05-29,1,location,"Portland, OR",deadlists,https://www.deadlists.com/index.php?show=2391&embed=1
 1995-05-29,1,location,"Portland, OR",deadlyarchive,shows.csv 1995-05-29
 1995-05-29,1,location,"Portland, OR",gdshowsdb,d5be84a5-8c95-46bd-a04d-fe1fc9234d1e
+1995-05-29,1,location,"Portland, OR",jerrybase,https://jerrybase.com/events/19950529-01
+1995-05-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950529-01
+1995-05-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950529-01
+1995-05-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950529-01
+1995-05-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950529-01
+1995-05-29,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950529-01
+1995-05-29,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950529-01
+1995-05-29,1,venue,Portland Meadows,deadlists,https://www.deadlists.com/index.php?show=2391&embed=1
 1995-05-29,1,venue,Portland Meadows,deadlyarchive,shows.csv 1995-05-29
 1995-05-29,1,venue,Portland Meadows,gdshowsdb,d5be84a5-8c95-46bd-a04d-fe1fc9234d1e
+1995-05-29,1,venue,Portland Meadows,jerrybase,https://jerrybase.com/events/19950529-01
 1995-06-02,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1995-06-02
 1995-06-02,1,location,"Mountain View, CA",gdshowsdb,9f3682c3-a00c-486e-a2cf-dd344258ad54
 1995-06-02,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1995-06-02
 1995-06-02,1,venue,Shoreline Amphitheatre,gdshowsdb,9f3682c3-a00c-486e-a2cf-dd344258ad54
+1995-06-02,2,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2392&embed=1
+1995-06-02,2,location,"Mountain View, CA",deadlyarchive,shows.csv 1995-06-02
+1995-06-02,2,location,"Mountain View, CA",gdshowsdb,9f3682c3-a00c-486e-a2cf-dd344258ad54
+1995-06-02,2,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19950602-02
+1995-06-02,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950602-02
+1995-06-02,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950602-02
+1995-06-02,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950602-02
+1995-06-02,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950602-02
+1995-06-02,2,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950602-02
+1995-06-02,2,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950602-02
+1995-06-02,2,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2392&embed=1
+1995-06-02,2,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1995-06-02
+1995-06-02,2,venue,Shoreline Amphitheatre,gdshowsdb,9f3682c3-a00c-486e-a2cf-dd344258ad54
+1995-06-02,2,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19950602-02
+1995-06-03,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2393&embed=1
 1995-06-03,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1995-06-03
 1995-06-03,1,location,"Mountain View, CA",gdshowsdb,5d10538a-dc13-4d41-ac09-fa25103ca8ae
+1995-06-03,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19950603-01
+1995-06-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950603-01
+1995-06-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950603-01
+1995-06-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950603-01
+1995-06-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950603-01
+1995-06-03,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950603-01
+1995-06-03,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950603-01
+1995-06-03,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2393&embed=1
 1995-06-03,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1995-06-03
 1995-06-03,1,venue,Shoreline Amphitheatre,gdshowsdb,5d10538a-dc13-4d41-ac09-fa25103ca8ae
+1995-06-03,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19950603-01
+1995-06-04,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2394&embed=1
 1995-06-04,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1995-06-04
 1995-06-04,1,location,"Mountain View, CA",gdshowsdb,0e6f4798-e2db-44b2-b600-ef253b52b11c
+1995-06-04,1,location,"Mountain View, CA",jerrybase,https://jerrybase.com/events/19950604-01
+1995-06-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950604-01
+1995-06-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950604-01
+1995-06-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950604-01
+1995-06-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950604-01
+1995-06-04,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950604-01
+1995-06-04,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950604-01
+1995-06-04,1,venue,Shoreline Amphitheatre,deadlists,https://www.deadlists.com/index.php?show=2394&embed=1
 1995-06-04,1,venue,Shoreline Amphitheatre,deadlyarchive,shows.csv 1995-06-04
 1995-06-04,1,venue,Shoreline Amphitheatre,gdshowsdb,0e6f4798-e2db-44b2-b600-ef253b52b11c
+1995-06-04,1,venue,Shoreline Amphitheatre,jerrybase,https://jerrybase.com/events/19950604-01
+1995-06-15,1,location,"Highgate, VT",deadlists,https://www.deadlists.com/index.php?show=2395&embed=1
 1995-06-15,1,location,"Highgate, VT",deadlyarchive,shows.csv 1995-06-15
 1995-06-15,1,location,"Highgate, VT",gdshowsdb,815ad9c7-12ea-40fa-af31-50e4674e2ad5
+1995-06-15,1,location,"Highgate, VT",jerrybase,https://jerrybase.com/events/19950615-01
+1995-06-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950615-01
+1995-06-15,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950615-01
+1995-06-15,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950615-01
+1995-06-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950615-01
+1995-06-15,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950615-01
+1995-06-15,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950615-01
+1995-06-15,1,venue,Franklin County Airport,deadlists,https://www.deadlists.com/index.php?show=2395&embed=1
 1995-06-15,1,venue,Franklin County Airport,deadlyarchive,shows.csv 1995-06-15
 1995-06-15,1,venue,Franklin County Field,gdshowsdb,815ad9c7-12ea-40fa-af31-50e4674e2ad5
+1995-06-15,1,venue,Franklin County Field,jerrybase,https://jerrybase.com/events/19950615-01
+1995-06-18,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=2396&embed=1
 1995-06-18,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1995-06-18
 1995-06-18,1,location,"East Rutherford, NJ",gdshowsdb,c0603591-6b90-4819-9c0d-8466b748f474
+1995-06-18,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19950618-01
+1995-06-18,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950618-01
+1995-06-18,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950618-01
+1995-06-18,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950618-01
+1995-06-18,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950618-01
+1995-06-18,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950618-01
+1995-06-18,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950618-01
+1995-06-18,1,venue,Giants Stadium,deadlists,https://www.deadlists.com/index.php?show=2396&embed=1
 1995-06-18,1,venue,Giants Stadium,deadlyarchive,shows.csv 1995-06-18
 1995-06-18,1,venue,Giants Stadium,gdshowsdb,c0603591-6b90-4819-9c0d-8466b748f474
+1995-06-18,1,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19950618-01
+1995-06-19,1,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=3212&embed=1
 1995-06-19,1,location,"East Rutherford, NJ",deadlyarchive,shows.csv 1995-06-19
 1995-06-19,1,location,"East Rutherford, NJ",gdshowsdb,ff6cdc52-6214-4ec1-a1f4-b1167bd74a1f
+1995-06-19,1,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19950619-01
+1995-06-19,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950619-01
+1995-06-19,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950619-01
+1995-06-19,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950619-01
+1995-06-19,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950619-01
+1995-06-19,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950619-01
+1995-06-19,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950619-01
+1995-06-19,1,venue,Giants Stadium,deadlists,https://www.deadlists.com/index.php?show=3212&embed=1
 1995-06-19,1,venue,Giants Stadium,deadlyarchive,shows.csv 1995-06-19
 1995-06-19,1,venue,Giants Stadium,gdshowsdb,ff6cdc52-6214-4ec1-a1f4-b1167bd74a1f
+1995-06-19,1,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19950619-01
 1995-06-21,1,location,"Albany, NY",deadlyarchive,shows.csv 1995-06-21
 1995-06-21,1,location,"Albany, NY",gdshowsdb,af013b91-2d05-4b38-8bad-d65c8e2b2291
+1995-06-21,1,location,"Albany, NY",jerrybase,https://jerrybase.com/events/19950621-01
+1995-06-21,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950621-01
+1995-06-21,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950621-01
+1995-06-21,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950621-01
+1995-06-21,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950621-01
+1995-06-21,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950621-01
+1995-06-21,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950621-01
 1995-06-21,1,venue,Knickerbocker Arena,deadlyarchive,shows.csv 1995-06-21
 1995-06-21,1,venue,Knickerbocker Arena,gdshowsdb,af013b91-2d05-4b38-8bad-d65c8e2b2291
+1995-06-21,1,venue,Knickerbocker Arena,jerrybase,https://jerrybase.com/events/19950621-01
+1995-06-22,1,location,"Albany, NY",deadlists,https://www.deadlists.com/index.php?show=2398&embed=1
 1995-06-22,1,location,"Albany, NY",deadlyarchive,shows.csv 1995-06-22
 1995-06-22,1,location,"Albany, NY",gdshowsdb,edde4bbc-8ae8-4e78-a435-b71ea31d69e8
+1995-06-22,1,location,"Albany, NY",jerrybase,https://jerrybase.com/events/19950622-01
+1995-06-22,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950622-01
+1995-06-22,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950622-01
+1995-06-22,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950622-01
+1995-06-22,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950622-01
+1995-06-22,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950622-01
+1995-06-22,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950622-01
+1995-06-22,1,venue,Knickerbocker Arena,deadlists,https://www.deadlists.com/index.php?show=2398&embed=1
 1995-06-22,1,venue,Knickerbocker Arena,deadlyarchive,shows.csv 1995-06-22
 1995-06-22,1,venue,Knickerbocker Arena,gdshowsdb,edde4bbc-8ae8-4e78-a435-b71ea31d69e8
+1995-06-22,1,venue,Knickerbocker Arena,jerrybase,https://jerrybase.com/events/19950622-01
+1995-06-24,1,location,"Washington, DC",deadlists,https://www.deadlists.com/index.php?show=2399&embed=1
 1995-06-24,1,location,"Washington, DC",deadlyarchive,shows.csv 1995-06-24
 1995-06-24,1,location,"Washington, DC",gdshowsdb,a7a72628-19ba-4ebd-8161-eafe7104cd33
+1995-06-24,1,location,"Washington, DC",jerrybase,https://jerrybase.com/events/19950624-01
+1995-06-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950624-01
+1995-06-24,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950624-01
+1995-06-24,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950624-01
+1995-06-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950624-01
+1995-06-24,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950624-01
+1995-06-24,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950624-01
+1995-06-24,1,venue,RFK Stadium,deadlists,https://www.deadlists.com/index.php?show=2399&embed=1
 1995-06-24,1,venue,Robert F. Kennedy Stadium,deadlyarchive,shows.csv 1995-06-24
 1995-06-24,1,venue,Robert F. Kennedy Stadium,gdshowsdb,a7a72628-19ba-4ebd-8161-eafe7104cd33
+1995-06-24,1,venue,Robert F. Kennedy Stadium,jerrybase,https://jerrybase.com/events/19950624-01
 1995-06-25,1,location,"Washington, DC",deadlyarchive,shows.csv 1995-06-25
 1995-06-25,1,location,"Washington, DC",gdshowsdb,edb8cd2c-4cad-4a8c-b1d3-553770189303
 1995-06-25,1,venue,Robert F. Kennedy Stadium,deadlyarchive,shows.csv 1995-06-25
 1995-06-25,1,venue,Robert F. Kennedy Stadium,gdshowsdb,edb8cd2c-4cad-4a8c-b1d3-553770189303
+1995-06-25,2,location,"Washington, DC",deadlists,https://www.deadlists.com/index.php?show=2400&embed=1
+1995-06-25,2,location,"Washington, DC",deadlyarchive,shows.csv 1995-06-25
+1995-06-25,2,location,"Washington, DC",gdshowsdb,edb8cd2c-4cad-4a8c-b1d3-553770189303
+1995-06-25,2,location,"Washington, DC",jerrybase,https://jerrybase.com/events/19950625-02
+1995-06-25,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950625-02
+1995-06-25,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950625-02
+1995-06-25,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950625-02
+1995-06-25,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950625-02
+1995-06-25,2,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950625-02
+1995-06-25,2,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950625-02
+1995-06-25,2,venue,RFK Stadium,deadlists,https://www.deadlists.com/index.php?show=2400&embed=1
+1995-06-25,2,venue,Robert F. Kennedy Stadium,deadlyarchive,shows.csv 1995-06-25
+1995-06-25,2,venue,Robert F. Kennedy Stadium,gdshowsdb,edb8cd2c-4cad-4a8c-b1d3-553770189303
+1995-06-25,2,venue,Robert F. Kennedy Stadium,jerrybase,https://jerrybase.com/events/19950625-02
+1995-06-27,1,location,"Auburn Hills, MI",deadlists,https://www.deadlists.com/index.php?show=2401&embed=1
 1995-06-27,1,location,"Auburn Hills, MI",deadlyarchive,shows.csv 1995-06-27
 1995-06-27,1,location,"Auburn Hills, MI",gdshowsdb,02a18fcf-783b-4fbe-9470-c199bf9dbd04
+1995-06-27,1,location,"Auburn Hills, MI",jerrybase,https://jerrybase.com/events/19950627-01
+1995-06-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950627-01
+1995-06-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950627-01
+1995-06-27,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950627-01
+1995-06-27,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950627-01
+1995-06-27,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950627-01
+1995-06-27,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950627-01
+1995-06-27,1,venue,The Palace,deadlists,https://www.deadlists.com/index.php?show=2401&embed=1
 1995-06-27,1,venue,The Palace,deadlyarchive,shows.csv 1995-06-27
 1995-06-27,1,venue,The Palace,gdshowsdb,02a18fcf-783b-4fbe-9470-c199bf9dbd04
+1995-06-27,1,venue,The Palace,jerrybase,https://jerrybase.com/events/19950627-01
+1995-06-28,1,location,"Auburn Hills, MI",deadlists,https://www.deadlists.com/index.php?show=2402&embed=1
 1995-06-28,1,location,"Auburn Hills, MI",deadlyarchive,shows.csv 1995-06-28
 1995-06-28,1,location,"Auburn Hills, MI",gdshowsdb,474302d7-cd89-4ec1-8f46-ce2733ce72c4
+1995-06-28,1,location,"Auburn Hills, MI",jerrybase,https://jerrybase.com/events/19950628-01
+1995-06-28,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950628-01
+1995-06-28,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950628-01
+1995-06-28,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950628-01
+1995-06-28,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950628-01
+1995-06-28,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950628-01
+1995-06-28,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950628-01
+1995-06-28,1,venue,The Palace,deadlists,https://www.deadlists.com/index.php?show=2402&embed=1
 1995-06-28,1,venue,The Palace,deadlyarchive,shows.csv 1995-06-28
 1995-06-28,1,venue,The Palace,gdshowsdb,474302d7-cd89-4ec1-8f46-ce2733ce72c4
+1995-06-28,1,venue,The Palace,jerrybase,https://jerrybase.com/events/19950628-01
+1995-06-30,1,location,"Pittsburgh, PA",deadlists,https://www.deadlists.com/index.php?show=2403&embed=1
 1995-06-30,1,location,"Pittsburgh, PA",deadlyarchive,shows.csv 1995-06-30
 1995-06-30,1,location,"Pittsburgh, PA",gdshowsdb,675e0ca6-bb8b-4b00-8274-b53342171cbb
+1995-06-30,1,location,"Pittsburgh, PA",jerrybase,https://jerrybase.com/events/19950630-01
+1995-06-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950630-01
+1995-06-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950630-01
+1995-06-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950630-01
+1995-06-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950630-01
+1995-06-30,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950630-01
+1995-06-30,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950630-01
+1995-06-30,1,venue,Three Rivers Stadium,deadlists,https://www.deadlists.com/index.php?show=2403&embed=1
 1995-06-30,1,venue,Three Rivers Stadium,deadlyarchive,shows.csv 1995-06-30
 1995-06-30,1,venue,Three Rivers Stadium,gdshowsdb,675e0ca6-bb8b-4b00-8274-b53342171cbb
+1995-06-30,1,venue,Three Rivers Stadium,jerrybase,https://jerrybase.com/events/19950630-01
+1995-07-02,1,location,"Noblesville, IN",deadlists,https://www.deadlists.com/index.php?show=2404&embed=1
 1995-07-02,1,location,"Noblesville, IN",deadlyarchive,shows.csv 1995-07-02
 1995-07-02,1,location,"Noblesville, IN",gdshowsdb,92a61ab9-2481-4e3e-af44-18b5b4382274
+1995-07-02,1,location,"Noblesville, IN",jerrybase,https://jerrybase.com/events/19950702-01
+1995-07-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950702-01
+1995-07-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950702-01
+1995-07-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950702-01
+1995-07-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950702-01
+1995-07-02,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950702-01
+1995-07-02,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950702-01
+1995-07-02,1,tag,benefit,jerrybase,https://jerrybase.com/events/19950702-01
+1995-07-02,1,venue,Deer Creek Music Center,deadlists,https://www.deadlists.com/index.php?show=2404&embed=1
 1995-07-02,1,venue,Deer Creek Music Center,deadlyarchive,shows.csv 1995-07-02
 1995-07-02,1,venue,Deer Creek Music Center,gdshowsdb,92a61ab9-2481-4e3e-af44-18b5b4382274
+1995-07-02,1,venue,Deer Creek Music Center,jerrybase,https://jerrybase.com/events/19950702-01
+1995-07-05,1,location,"Maryland Heights, MO",deadlists,https://www.deadlists.com/index.php?show=2406&embed=1
 1995-07-05,1,location,"Maryland Heights, MO",deadlyarchive,shows.csv 1995-07-05
 1995-07-05,1,location,"Maryland Heights, MO",gdshowsdb,9e098593-4ead-4d89-b124-3a2694ea4928
+1995-07-05,1,location,"Maryland Heights, MO",jerrybase,https://jerrybase.com/events/19950705-01
+1995-07-05,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950705-01
+1995-07-05,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950705-01
+1995-07-05,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950705-01
+1995-07-05,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950705-01
+1995-07-05,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950705-01
+1995-07-05,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950705-01
+1995-07-05,1,venue,Riverport Amphitheater,deadlists,https://www.deadlists.com/index.php?show=2406&embed=1
 1995-07-05,1,venue,Riverport Amphitheatre,deadlyarchive,shows.csv 1995-07-05
 1995-07-05,1,venue,Riverport Amphitheatre,gdshowsdb,9e098593-4ead-4d89-b124-3a2694ea4928
+1995-07-05,1,venue,Riverport Amphitheatre,jerrybase,https://jerrybase.com/events/19950705-01
+1995-07-06,1,location,"Maryland Heights, MO",deadlists,https://www.deadlists.com/index.php?show=2407&embed=1
 1995-07-06,1,location,"Maryland Heights, MO",deadlyarchive,shows.csv 1995-07-06
 1995-07-06,1,location,"Maryland Heights, MO",gdshowsdb,b26f8be5-4413-4ce9-9689-d0113e9e716f
+1995-07-06,1,location,"Maryland Heights, MO",jerrybase,https://jerrybase.com/events/19950706-01
+1995-07-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950706-01
+1995-07-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950706-01
+1995-07-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950706-01
+1995-07-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950706-01
+1995-07-06,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950706-01
+1995-07-06,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950706-01
+1995-07-06,1,venue,Riverport Amphitheater,deadlists,https://www.deadlists.com/index.php?show=2407&embed=1
 1995-07-06,1,venue,Riverport Amphitheatre,deadlyarchive,shows.csv 1995-07-06
 1995-07-06,1,venue,Riverport Amphitheatre,gdshowsdb,b26f8be5-4413-4ce9-9689-d0113e9e716f
+1995-07-06,1,venue,Riverport Amphitheatre,jerrybase,https://jerrybase.com/events/19950706-01
+1995-07-08,1,location,"Chicago, IL",deadlists,https://www.deadlists.com/index.php?show=2408&embed=1
 1995-07-08,1,location,"Chicago, IL",deadlyarchive,shows.csv 1995-07-08
 1995-07-08,1,location,"Chicago, IL",gdshowsdb,9d517535-f4b2-4b4e-86a4-f572451eac70
+1995-07-08,1,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19950708-01
+1995-07-08,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950708-01
+1995-07-08,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950708-01
+1995-07-08,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950708-01
+1995-07-08,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950708-01
+1995-07-08,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950708-01
+1995-07-08,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950708-01
+1995-07-08,1,tag,official-release,jerrybase,https://jerrybase.com/events/19950708-01
+1995-07-08,1,venue,Soldier Field,deadlists,https://www.deadlists.com/index.php?show=2408&embed=1
 1995-07-08,1,venue,Soldier Field,deadlyarchive,shows.csv 1995-07-08
 1995-07-08,1,venue,Soldier Field,gdshowsdb,9d517535-f4b2-4b4e-86a4-f572451eac70
+1995-07-08,1,venue,Soldier Field,jerrybase,https://jerrybase.com/events/19950708-01
+1995-07-09,1,location,"Chicago, IL",deadlists,https://www.deadlists.com/index.php?show=2409&embed=1
 1995-07-09,1,location,"Chicago, IL",deadlyarchive,shows.csv 1995-07-09
 1995-07-09,1,location,"Chicago, IL",gdshowsdb,98d2c34f-e754-42d4-817d-de1fb0dde224
+1995-07-09,1,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19950709-01
+1995-07-09,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19950709-01
+1995-07-09,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19950709-01
+1995-07-09,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19950709-01
+1995-07-09,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19950709-01
+1995-07-09,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19950709-01
+1995-07-09,1,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19950709-01
+1995-07-09,1,tag,official-release,jerrybase,https://jerrybase.com/events/19950709-01
+1995-07-09,1,venue,Soldier Field,deadlists,https://www.deadlists.com/index.php?show=2409&embed=1
 1995-07-09,1,venue,Soldier Field,deadlyarchive,shows.csv 1995-07-09
 1995-07-09,1,venue,Soldier Field,gdshowsdb,98d2c34f-e754-42d4-817d-de1fb0dde224
+1995-07-09,1,venue,Soldier Field,jerrybase,https://jerrybase.com/events/19950709-01

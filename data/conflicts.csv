@@ -4521,33 +4521,158 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1994-06-26,1,venue,Sam Boyd Silver Bowl,deadlists,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
 1994-06-26,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
 1994-06-26,1,venue,Sam Boyd Silver Bowl,jerrybase,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1994-07-13,1,venue,Franklin County Airport,deadlists,Franklin County Field,gdshowsdb
+1994-07-13,1,venue,Franklin County Airport,deadlists,Franklin County Field,jerrybase
 1994-07-13,1,venue,Franklin County Airport,deadlyarchive,Franklin County Field,gdshowsdb
+1994-07-13,1,venue,Franklin County Airport,deadlyarchive,Franklin County Field,jerrybase
+1994-07-16,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1994-07-16,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1994-07-16,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
+1994-07-17,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1994-07-17,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1994-07-17,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
+1994-07-26,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,deadlyarchive
+1994-07-26,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,gdshowsdb
+1994-07-26,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,jerrybase
+1994-07-27,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,deadlyarchive
+1994-07-27,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,gdshowsdb
+1994-07-27,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,jerrybase
+1994-07-29,1,location,"Hebron, OH",deadlists,"Thornville, OH",gdshowsdb
+1994-07-29,1,location,"Hebron, OH",deadlists,"Thornville, OH",jerrybase
 1994-07-29,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",gdshowsdb
+1994-07-29,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",jerrybase
+1994-10-05,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1994-10-05,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1994-10-05,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1994-10-05,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1994-10-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1994-10-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1994-10-06,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1994-10-06,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1994-10-07,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1994-10-07,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1994-10-07,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1994-10-07,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1994-11-29,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,deadlyarchive
+1994-11-29,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,gdshowsdb
+1994-11-29,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,jerrybase
+1994-11-30,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,deadlyarchive
+1994-11-30,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,gdshowsdb
+1994-11-30,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,jerrybase
+1994-12-01,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,deadlyarchive
+1994-12-01,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,gdshowsdb
+1994-12-01,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,jerrybase
 1994-12-08,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-12-08,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1994-12-08,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-12-08,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-12-08,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
 1994-12-09,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-12-09,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1994-12-09,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-12-09,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-12-09,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
 1994-12-11,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-12-11,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1994-12-11,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-12-11,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-12-11,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
 1994-12-12,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-12-12,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1994-12-12,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-12-12,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-12-12,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-12-15,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Los Angeles Sports Arena,deadlists
 1994-12-15,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1994-12-15,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Los Angeles Sports Arena,deadlists
+1994-12-15,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Sports Arena,deadlyarchive
+1994-12-15,1,venue,Los Angeles Sports Arena,deadlists,Sports Arena,deadlyarchive
+1994-12-16,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Los Angeles Sports Arena,deadlists
 1994-12-16,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1994-12-16,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Los Angeles Sports Arena,deadlists
+1994-12-16,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Sports Arena,deadlyarchive
+1994-12-16,1,venue,Los Angeles Sports Arena,deadlists,Sports Arena,deadlyarchive
+1994-12-18,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Los Angeles Sports Arena,deadlists
 1994-12-18,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1994-12-18,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Los Angeles Sports Arena,deadlists
+1994-12-18,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Sports Arena,deadlyarchive
+1994-12-18,1,venue,Los Angeles Sports Arena,deadlists,Sports Arena,deadlyarchive
+1994-12-19,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Los Angeles Sports Arena,deadlists
 1994-12-19,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1994-12-19,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Los Angeles Sports Arena,deadlists
+1994-12-19,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Sports Arena,deadlyarchive
+1994-12-19,1,venue,Los Angeles Sports Arena,deadlists,Sports Arena,deadlyarchive
+1995-02-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1995-02-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1995-02-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1995-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1995-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1995-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1995-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1995-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1995-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1995-03-17,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1995-03-17,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1995-03-17,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1995-03-17,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1995-03-18,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1995-03-18,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1995-03-18,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1995-03-18,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1995-03-19,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1995-03-19,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1995-03-19,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1995-03-19,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1995-04-01,1,venue,Pyramid Arena,deadlyarchive,The Pyramid,deadlists
 1995-04-01,1,venue,Pyramid Arena,deadlyarchive,The Pyramid,gdshowsdb
+1995-04-01,1,venue,Pyramid Arena,deadlyarchive,The Pyramid,jerrybase
+1995-04-02,1,venue,Pyramid Arena,deadlyarchive,The Pyramid,deadlists
 1995-04-02,1,venue,Pyramid Arena,deadlyarchive,The Pyramid,gdshowsdb
+1995-04-02,1,venue,Pyramid Arena,deadlyarchive,The Pyramid,jerrybase
+1995-04-04,1,venue,Birmingham Coliseum,deadlists,Birmingham Jefferson Convention Complex Coliseum,gdshowsdb
+1995-04-04,1,venue,Birmingham Coliseum,deadlists,Birmingham Jefferson Convention Complex Coliseum,jerrybase
+1995-04-04,1,venue,Birmingham Coliseum,deadlists,Jefferson Civic Center Coliseum,deadlyarchive
 1995-04-04,1,venue,Birmingham Jefferson Convention Complex Coliseum,gdshowsdb,Jefferson Civic Center Coliseum,deadlyarchive
+1995-04-04,1,venue,Birmingham Jefferson Convention Complex Coliseum,jerrybase,Jefferson Civic Center Coliseum,deadlyarchive
+1995-04-05,1,venue,Birmingham Coliseum,deadlists,Birmingham Jefferson Convention Complex Coliseum,gdshowsdb
+1995-04-05,1,venue,Birmingham Coliseum,deadlists,Birmingham Jefferson Convention Complex Coliseum,jerrybase
+1995-04-05,1,venue,Birmingham Coliseum,deadlists,Jefferson Civic Center Coliseum,deadlyarchive
 1995-04-05,1,venue,Birmingham Jefferson Convention Complex Coliseum,gdshowsdb,Jefferson Civic Center Coliseum,deadlyarchive
+1995-04-05,1,venue,Birmingham Jefferson Convention Complex Coliseum,jerrybase,Jefferson Civic Center Coliseum,deadlyarchive
+1995-05-19,1,venue,Sam Boyd Silver Bowl,deadlists,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
 1995-05-19,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1995-05-19,1,venue,Sam Boyd Silver Bowl,jerrybase,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1995-05-20,1,venue,Sam Boyd Silver Bowl,deadlists,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
 1995-05-20,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1995-05-20,1,venue,Sam Boyd Silver Bowl,jerrybase,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1995-05-21,1,venue,Sam Boyd Silver Bowl,deadlists,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
 1995-05-21,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1995-05-21,1,venue,Sam Boyd Silver Bowl,jerrybase,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1995-05-24,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,gdshowsdb
+1995-05-24,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,jerrybase
 1995-05-24,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1995-05-24,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,jerrybase
+1995-05-25,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,gdshowsdb
+1995-05-25,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,jerrybase
 1995-05-25,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1995-05-25,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,jerrybase
+1995-05-26,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,gdshowsdb
+1995-05-26,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,jerrybase
 1995-05-26,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1995-05-26,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,jerrybase
+1995-06-15,1,venue,Franklin County Airport,deadlists,Franklin County Field,gdshowsdb
+1995-06-15,1,venue,Franklin County Airport,deadlists,Franklin County Field,jerrybase
 1995-06-15,1,venue,Franklin County Airport,deadlyarchive,Franklin County Field,gdshowsdb
+1995-06-15,1,venue,Franklin County Airport,deadlyarchive,Franklin County Field,jerrybase
+1995-06-24,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1995-06-24,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1995-06-24,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
+1995-06-25,2,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1995-06-25,2,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1995-06-25,2,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
+1995-07-05,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,deadlyarchive
+1995-07-05,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,gdshowsdb
+1995-07-05,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,jerrybase
+1995-07-06,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,deadlyarchive
+1995-07-06,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,gdshowsdb
+1995-07-06,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,jerrybase

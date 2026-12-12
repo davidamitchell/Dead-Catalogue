@@ -2464,6 +2464,7 @@ show_date,show_number,act_id,event_id
 1994-08-01,1,grateful_dead,c7dab6f7-512e-4954-9d4a-4699c2f3fcbe
 1994-08-03,1,grateful_dead,edd81386-5562-4a31-9e0b-9978fb514e7b
 1994-08-04,1,grateful_dead,762c5132-f754-4b19-920e-acc0d0e65866
+1994-08-04,3,grateful_dead,4cebfdc0-b9be-4b42-a63b-8b02fec97130
 1994-09-16,1,grateful_dead,44e38529-74cb-4a9b-9150-60b0160bad87
 1994-09-17,1,grateful_dead,c59e558f-1deb-4666-9105-86a68b957fb4
 1994-09-18,1,grateful_dead,fd5116f0-837f-470b-a3e6-a62f3ee22be4
@@ -2526,6 +2527,7 @@ show_date,show_number,act_id,event_id
 1995-05-28,1,grateful_dead,51af31f2-c2d4-487e-9267-45cd776a8362
 1995-05-29,1,grateful_dead,4758af6d-d094-4361-b438-504a9f04629b
 1995-06-02,1,grateful_dead,71b6147e-36d1-4d79-9cce-922c9c7bcb04
+1995-06-02,2,grateful_dead,4317fbd4-70b0-4eb4-92fd-4b38c4694cbe
 1995-06-03,1,grateful_dead,14c1b638-f388-4a53-935c-21c0293472f0
 1995-06-04,1,grateful_dead,0fdf8090-7e17-4063-b325-ab524ca25e8f
 1995-06-15,1,grateful_dead,4c6ad844-f240-4d51-a1bc-47970719ea65
@@ -2535,6 +2537,7 @@ show_date,show_number,act_id,event_id
 1995-06-22,1,grateful_dead,f1982943-17d8-4b47-a63c-fae69dbdb640
 1995-06-24,1,grateful_dead,1b7682f3-c306-4f17-98dd-28a336b87d15
 1995-06-25,1,grateful_dead,c1a9c314-9671-4064-9a08-434bf4dc0e26
+1995-06-25,2,grateful_dead,882eddff-3d43-4955-a4fe-4cbe87960ab7
 1995-06-27,1,grateful_dead,d60a0761-2b6d-4fc4-89f8-994010e56cb2
 1995-06-28,1,grateful_dead,20376a76-e87f-4e1b-9029-b69ed37a5af7
 1995-06-30,1,grateful_dead,70435008-cca2-489a-b919-ee68a4d75830
