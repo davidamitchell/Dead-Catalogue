@@ -1471,14 +1471,16 @@ updated: 2026-12-12
 
 ### Outcome
 
-The stored exports stay below GitHub's 100 MB file limit as the catalogue grows, with a documented plan for when they approach it.
+The stored data holds shows only: no recording tables, a reviewed and normalised schema in which each fact of a show is stored once, and every stored file well under GitHub's 100 MB file limit with a size check that fails before a push.
 
 ### Context
 
-`data/catalogue.json` reached 100.67 MB pretty-printed and GitHub rejected the push of the final leg. It is now written compact, which leaves limited headroom. Recording tables are the bulk, and recordings are out of scope.
+The catalogue is of shows, not recordings (owner, 2026-12-11), yet `recordings`, `recording_facts` and `event_lookup` (the recording matcher's output) are still built and stored, and the local deadlyarchive recording data is still loaded. `data/catalogue.json` reached 100.67 MB and GitHub rejected the final leg's push; the JSON duplicated the CSV files and has been dropped. `performances` is the largest table: it keeps one row per song for every source's version of a setlist, so a show seen by four sources is stored four times, with `set_label` repeated on each row. The owner expected one resolved setlist per show, as the precedence design (ADR-0020) describes.
 
 ### Notes
 
-Discovery: drop the recording tables from the JSON, gzip it, split it per table, or stop committing it and publish it as a release asset. Add a size check to the export that fails before the push.
+One item, two parts, done together because the schema review depends on what is removed:
 
-Update 2026-12-12 (owner): the JSON export duplicated the CSV files and has been dropped. Still open, in this order: (1) remove the recording tables and the `event_lookup` table (the recording matcher's output, the largest after `performances`) now that recordings are out of scope; (2) review the data structure, in particular `performances`, which keeps one row per song per source version with `set_label` and `song_raw` repeated on each row; (3) if CSV files still approach the limit, split `performances` by year.
+1. Remove the recording tables, their connectors' loading and matching code, and their exports. Remove their data from `data/`.
+2. Review the whole schema against the pipeline design: what each table is for, why raw per-source setlists are stored beside the resolved one, whether the stored state can hold one setlist per show plus a record of disagreement, and whether `facts` and `performances` can be normalised. Write the result as an ADR before changing tables.
+3. Afterwards, if any CSV still approaches the limit, split it by year. Add a size check to the export.

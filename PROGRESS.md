@@ -349,3 +349,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - The owner asked why the JSON existed beside the CSV files. It was a duplicate, so `catalogue.json` is no longer written or committed (test first). ADR-0002 carries a dated note; W-0058 lists the open structure work.
 - Correction: I had said `performances` repeats song names. It stores `song_id`, so songs are already normalised; it repeats `set_label` and keeps one row per song per source version. `event_lookup` is the recording matcher's output.
+
+## 2026-12-12 — W-0058 merged into one item
+
+- Owner asked that removing the recording tables and reviewing the schema be one backlog item. W-0058 now covers both, with its outcome rewritten (still `needing_refinement`) and the schema review to end in an ADR before any table changes.
