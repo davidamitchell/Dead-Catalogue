@@ -344,3 +344,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Read the final leg's log. The push was rejected because `data/catalogue.json` was 100.67 MB, over GitHub's 100 MB file limit. A stale reference was not the cause of this rejection; earlier rejections were never read, so their cause is still unconfirmed. The catalogue file is now written compact (about 79 MB). W-0058 covers the growth.
 - Month 1995-06 failed because a setlist entry had no song name. jerrybase and deadlists now leave such entries out (test first).
+
+## 2026-12-12 — JSON export dropped
+
+- The owner asked why the JSON existed beside the CSV files. It was a duplicate, so `catalogue.json` is no longer written or committed (test first). ADR-0002 carries a dated note; W-0058 lists the open structure work.
+- Correction: I had said `performances` repeats song names. It stores `song_id`, so songs are already normalised; it repeats `set_label` and keeps one row per song per source version. `event_lookup` is the recording matcher's output.

@@ -296,3 +296,7 @@ Three lapses each had a rule in a skill I had not reread: a 403 is a stop (remot
 ## 2026-12-12 — Read the push error, and check file sizes
 
 The retry code printed git's stderr for the first time and showed the real cause at once: a file over GitHub's 100 MB limit. Swallowing stderr hid this for several legs. A retry cannot fix a deterministic rejection; it should fail fast on one. Generated exports need a size check before they are committed. Parsers should drop entries with no name rather than let one stop a month.
+
+## 2026-12-12 — Check the schema before describing it
+
+I described a table's size from its row count without reading its columns, and was wrong. Read the schema and a few rows first. A second export format of the same data is a cost with no use unless someone consumes it.

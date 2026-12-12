@@ -13,7 +13,7 @@ Collects historical Grateful Dead live performance data from several public sour
 
 ## Where the data is
 
-`data/` holds the catalogue as CSV files and `catalogue.json`. These files are the stored state between runs (ADR-0011): the pipeline restores the database from them, loads new facts, and writes them back. Only the pipeline writes them. Git history is the record of change (ADR-0022).
+`data/` holds the catalogue as one CSV file per table. These files are the stored state between runs (ADR-0011): the pipeline restores the database from them, loads new facts, and writes them back. Only the pipeline writes them. Git history is the record of change (ADR-0022).
 
 ## How to run
 

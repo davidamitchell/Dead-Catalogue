@@ -9,7 +9,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
-- `data/catalogue.json` is now written compact (no indentation). The pretty-printed file passed GitHub's 100 MB limit and the push was rejected.
+- `data/catalogue.json` is no longer written. It duplicated the CSV files and passed GitHub's 100 MB limit, which got a push rejected. The CSV files hold every table.
 - jerrybase and deadlists leave out a setlist entry that has no song name instead of failing the whole month.
 - A 401, a 403 or a verification challenge now stops requests to that host until the cool-off ends (ADR-0025). A source skipped by `on_error: skip` adds a `partial` row to `runs.csv` naming the source and month.
 - `scripts/publish.py` copies the leg's files over the current remote branch and retries the push, instead of rebasing.

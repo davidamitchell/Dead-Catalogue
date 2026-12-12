@@ -1480,3 +1480,5 @@ The stored exports stay below GitHub's 100 MB file limit as the catalogue grows,
 ### Notes
 
 Discovery: drop the recording tables from the JSON, gzip it, split it per table, or stop committing it and publish it as a release asset. Add a size check to the export that fails before the push.
+
+Update 2026-12-12 (owner): the JSON export duplicated the CSV files and has been dropped. Still open, in this order: (1) remove the recording tables and the `event_lookup` table (the recording matcher's output, the largest after `performances`) now that recordings are out of scope; (2) review the data structure, in particular `performances`, which keeps one row per song per source version with `set_label` and `song_raw` repeated on each row; (3) if CSV files still approach the limit, split `performances` by year.

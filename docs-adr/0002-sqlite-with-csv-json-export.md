@@ -8,6 +8,8 @@ supersedes: ""
 superseded_by: ""
 ---
 
+> Update 2026-12-12: the JSON export was dropped. It duplicated the CSV files and passed the 100 MB file limit. The CSV files are the export.
+
 ## Status
 
 Accepted. Amended by [ADR-0011](0011-state-lives-in-committed-exports.md): between runs the committed exports, not the database file, are the stored state.
