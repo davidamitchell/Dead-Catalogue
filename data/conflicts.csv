@@ -3519,30 +3519,147 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1987-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1987-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
 1987-12-31,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1988-03-24,1,venue,Omni Coliseum,deadlists,The Omni,deadlyarchive
+1988-03-24,1,venue,Omni Coliseum,deadlists,The Omni,gdshowsdb
+1988-03-24,1,venue,Omni Coliseum,deadlists,The Omni,jerrybase
+1988-03-26,1,venue,Coliseum,deadlists,Hampton Coliseum,deadlyarchive
+1988-03-26,1,venue,Coliseum,deadlists,Hampton Coliseum,gdshowsdb
+1988-03-26,1,venue,Coliseum,deadlists,Hampton Coliseum,jerrybase
+1988-03-27,1,venue,Coliseum,deadlists,Hampton Coliseum,deadlyarchive
+1988-03-27,1,venue,Coliseum,deadlists,Hampton Coliseum,gdshowsdb
+1988-03-27,1,venue,Coliseum,deadlists,Hampton Coliseum,jerrybase
+1988-03-28,1,venue,Coliseum,deadlists,Hampton Coliseum,deadlyarchive
+1988-03-28,1,venue,Coliseum,deadlists,Hampton Coliseum,gdshowsdb
+1988-03-28,1,venue,Coliseum,deadlists,Hampton Coliseum,jerrybase
+1988-03-30,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,deadlyarchive
+1988-03-30,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,gdshowsdb
+1988-03-30,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,jerrybase
+1988-03-31,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,deadlyarchive
+1988-03-31,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,gdshowsdb
+1988-03-31,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,jerrybase
+1988-04-01,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,deadlyarchive
+1988-04-01,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,gdshowsdb
+1988-04-01,1,venue,Brendan Byrne Arena,deadlists,Meadowlands Arena,jerrybase
+1988-04-03,1,venue,Civic Center,deadlists,Hartford Civic Center,deadlyarchive
+1988-04-03,1,venue,Civic Center,deadlists,Hartford Civic Center,gdshowsdb
+1988-04-03,1,venue,Civic Center,deadlists,Hartford Civic Center,jerrybase
+1988-04-04,1,venue,Civic Center,deadlists,Hartford Civic Center,deadlyarchive
+1988-04-04,1,venue,Civic Center,deadlists,Hartford Civic Center,gdshowsdb
+1988-04-04,1,venue,Civic Center,deadlists,Hartford Civic Center,jerrybase
+1988-04-05,1,venue,Civic Center,deadlists,Hartford Civic Center,deadlyarchive
+1988-04-05,1,venue,Civic Center,deadlists,Hartford Civic Center,gdshowsdb
+1988-04-05,1,venue,Civic Center,deadlists,Hartford Civic Center,jerrybase
+1988-04-07,1,venue,Centrum,gdshowsdb,The Centrum,deadlists
 1988-04-07,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1988-04-07,1,venue,Centrum,jerrybase,The Centrum,deadlists
+1988-04-07,1,venue,Centrum,jerrybase,The Centrum,deadlyarchive
+1988-04-08,1,venue,Centrum,gdshowsdb,The Centrum,deadlists
 1988-04-08,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1988-04-08,1,venue,Centrum,jerrybase,The Centrum,deadlists
+1988-04-08,1,venue,Centrum,jerrybase,The Centrum,deadlyarchive
+1988-04-09,1,venue,Centrum,gdshowsdb,The Centrum,deadlists
 1988-04-09,1,venue,Centrum,gdshowsdb,The Centrum,deadlyarchive
+1988-04-09,1,venue,Centrum,jerrybase,The Centrum,deadlists
+1988-04-09,1,venue,Centrum,jerrybase,The Centrum,deadlyarchive
+1988-04-13,1,location,"Chicago, IL",deadlists,"Rosemont, IL",deadlyarchive
+1988-04-13,1,location,"Chicago, IL",deadlists,"Rosemont, IL",gdshowsdb
+1988-04-13,1,location,"Chicago, IL",deadlists,"Rosemont, IL",jerrybase
+1988-04-14,1,location,"Chicago, IL",deadlists,"Rosemont, IL",deadlyarchive
+1988-04-14,1,location,"Chicago, IL",deadlists,"Rosemont, IL",gdshowsdb
+1988-04-14,1,location,"Chicago, IL",deadlists,"Rosemont, IL",jerrybase
+1988-04-15,1,location,"Chicago, IL",deadlists,"Rosemont, IL",deadlyarchive
+1988-04-15,1,location,"Chicago, IL",deadlists,"Rosemont, IL",gdshowsdb
+1988-04-15,1,location,"Chicago, IL",deadlists,"Rosemont, IL",jerrybase
+1988-04-22,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1988-04-22,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1988-04-22,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1988-04-23,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1988-04-23,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1988-04-23,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1988-04-24,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,deadlists
 1988-04-24,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,gdshowsdb
+1988-04-24,1,venue,Irvine Meadows,deadlyarchive,Irvine Meadows Amphitheatre,jerrybase
+1988-04-30,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1988-04-30,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1988-04-30,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1988-04-30,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1988-04-30,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1988-05-01,1,venue,Frost Amphitheatre,deadlyarchive,Frost Amphitheatre - Stanford University,deadlists
 1988-05-01,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",gdshowsdb
+1988-05-01,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
+1988-05-01,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
+1988-05-01,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
+1988-06-17,1,venue,Metropolitan Sports Center,deadlyarchive,The Met Center,deadlists
+1988-06-17,1,venue,Metropolitan Sports Center,gdshowsdb,The Met Center,deadlists
+1988-06-17,1,venue,Metropolitan Sports Center,jerrybase,The Met Center,deadlists
+1988-06-25,1,location,"Hebron, OH",deadlists,"Thornville, OH",gdshowsdb
+1988-06-25,1,location,"Hebron, OH",deadlists,"Thornville, OH",jerrybase
 1988-06-25,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",gdshowsdb
+1988-06-25,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",jerrybase
+1988-06-26,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,deadlists
 1988-06-26,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1988-06-26,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,jerrybase
+1988-06-30,1,venue,Rochester Silver Stadium,deadlists,Silver Stadium,deadlyarchive
+1988-06-30,1,venue,Rochester Silver Stadium,deadlists,Silver Stadium,gdshowsdb
+1988-06-30,1,venue,Rochester Silver Stadium,deadlists,Silver Stadium,jerrybase
+1988-07-15,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1988-07-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1988-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1988-07-16,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-16,2,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1988-07-16,2,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-16,2,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1988-07-16,2,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-16,2,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1988-07-17,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1988-07-17,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-17,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1988-07-17,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-17,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1988-07-29,1,location,"Monterey, CA",deadlists,"Salinas, CA",gdshowsdb
+1988-07-29,1,location,"Monterey, CA",deadlists,"Salinas, CA",jerrybase
 1988-07-29,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",gdshowsdb
+1988-07-29,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",jerrybase
+1988-07-29,1,venue,Laguna Seca Raceway,deadlists,Laguna Seca Recreation Area,deadlyarchive
 1988-07-29,1,venue,Laguna Seca Raceway,gdshowsdb,Laguna Seca Recreation Area,deadlyarchive
+1988-07-29,1,venue,Laguna Seca Raceway,jerrybase,Laguna Seca Recreation Area,deadlyarchive
+1988-07-30,1,location,"Monterey, CA",deadlists,"Salinas, CA",gdshowsdb
+1988-07-30,1,location,"Monterey, CA",deadlists,"Salinas, CA",jerrybase
 1988-07-30,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",gdshowsdb
+1988-07-30,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",jerrybase
+1988-07-30,1,venue,Laguna Seca Raceway,deadlists,Laguna Seca Recreation Area,deadlyarchive
 1988-07-30,1,venue,Laguna Seca Raceway,gdshowsdb,Laguna Seca Recreation Area,deadlyarchive
+1988-07-30,1,venue,Laguna Seca Raceway,jerrybase,Laguna Seca Recreation Area,deadlyarchive
+1988-07-31,1,location,"Monterey, CA",deadlists,"Salinas, CA",gdshowsdb
+1988-07-31,1,location,"Monterey, CA",deadlists,"Salinas, CA",jerrybase
 1988-07-31,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",gdshowsdb
+1988-07-31,1,location,"Monterey, CA",deadlyarchive,"Salinas, CA",jerrybase
+1988-07-31,1,venue,Laguna Seca Raceway,deadlists,Laguna Seca Recreation Area,deadlyarchive
 1988-07-31,1,venue,Laguna Seca Raceway,gdshowsdb,Laguna Seca Recreation Area,deadlyarchive
+1988-07-31,1,venue,Laguna Seca Raceway,jerrybase,Laguna Seca Recreation Area,deadlyarchive
+1988-08-28,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University Of Oregon",deadlyarchive
+1988-08-28,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",gdshowsdb
+1988-08-28,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",jerrybase
 1988-08-28,1,venue,"Autzen Stadium, University Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1988-08-28,1,venue,"Autzen Stadium, University Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",jerrybase
+1988-09-08,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1988-09-08,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1988-09-08,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1988-09-08,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1988-09-09,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1988-09-09,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1988-09-09,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1988-09-09,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1988-09-11,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1988-09-11,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1988-09-11,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1988-09-11,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1988-09-12,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1988-09-12,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1988-09-12,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1988-09-12,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
 1988-10-16,1,venue,Bayfront Center,deadlyarchive,Bayfront Center Arena,gdshowsdb
 1988-10-18,1,venue,Keifer Lakefront Arena,deadlyarchive,"Kiefer Lakefront Arena, University of New Orleans",gdshowsdb
 1988-12-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
