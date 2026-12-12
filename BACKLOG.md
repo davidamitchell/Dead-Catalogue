@@ -100,7 +100,7 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
 
-**Phase 2: exploration and visualization (recorded 2026-12-12, not started)**. The owner asked for the exploration ideas to be kept as items: W-0059 (data layer and site, after W-0058), then views W-0060 song walker, W-0061 repertoire ecosystem, W-0062 affinity and suites, W-0063 slot fingerprint, W-0064 show map, eras and surprise, W-0065 place and calendar (after W-0068 venue coordinates), W-0066 song length (after W-0069 duration source), W-0067 Last.fm overlay (after W-0056). Shared definitions live in W-0059 and every view uses them. Each view item is decomposed by `backlog-worker` when started; its Outcome lists its parts. They do not change the phase 1 completion conditions.
+**Phase 2: exploration and visualization (recorded 2026-12-12, not started)**. The owner asked for the exploration ideas to be kept as items: W-0059 (data layer and site, after W-0058), then views W-0060 song walker, W-0061 repertoire ecosystem, W-0062 affinity and suites, W-0063 slot fingerprint, W-0064 show map, eras and surprise, W-0065 place and calendar (after W-0068 venue coordinates), W-0066 song length (after W-0069 duration source), W-0067 Last.fm overlay (after W-0056). Shared definitions and the way of working live in W-0059, and every view uses them. Every view follows the `data-visualization` skill. Each view item is decomposed by `backlog-worker` when started; its Outcome lists its parts. They do not change the phase 1 completion conditions.
 
 ---
 
@@ -1519,6 +1519,13 @@ A tested command (`python -m src.main explore --out build/explore`) builds one J
 
 Phase 2 base (owner, 2026-12-12). The stored data is too large for a browser, so each view gets its own aggregate. Every view in W-0060 to W-0067 uses the definitions below; a view item changes a definition only by editing this list.
 
+**Way of working for every view item** (owner, 2026-12-13). Each view follows the `data-visualization` skill (in `.github/skills/`). This backlog does not restate its rules.
+
+1. **Discover first.** Before building, write the skill's design record (its Section 8) for the item's questions. Generate further questions from the data readings (skill Sections 1 and 2). Record the ones kept and the ones dropped, each with a reason, in the item's Notes.
+2. **Build variations.** Where the item lists variants, build at least two for its main question: different forms or encodings, behind a toggle on the same data. Show them to the owner and run the skill's reader check (Section 7, step 6) on each. Record which answered the question best and why in the design record. Keep the winner, and keep a runner-up only if it answers a different question.
+3. **Test patterns.** A pattern reported from a view is labelled observed, tested against the null model, or conjecture. It is called a finding only after the skill's lineup test (Section 4, step 5) or a check on a period not used to find it.
+4. **Verify.** The skill's Section 7 checks are the item's acceptance, alongside the outcomes listed in the item.
+
 **Shared definitions**
 
 - **Show**: one event (`event_id`, date plus show number, ADR-0004). Two shows on one date are two shows.
@@ -1531,14 +1538,14 @@ Phase 2 base (owner, 2026-12-12). The stored data is too large for a browser, so
 - **Performance and appearance**: a song played twice in one show (a sandwich or reprise) is two performances and one appearance. Frequency views state which they count.
 - **Normalised position**: index divided by (n minus 1) within the show and within the set, with non-song segments excluded from n; a one-song set is 0.5.
 - **Common song**: played in at least 5% of a window's shows and in at least 10 of them.
-- **Expected count (null model)**: the count expected if songs were independent given each song's show count in the window (hypergeometric for co-occurrence, product of row and column rates for transitions). **Deviation** = (observed minus expected) divided by the square root of expected. Views colour by deviation and show lift on demand.
+- **Expected count (null model)**: the count expected if songs were independent given each song's show count in the window (hypergeometric for co-occurrence, product of row and column rates for transitions). This is the analytic form of the skill's shuffle null that keeps each song's frequency and each show's length. **Deviation** = (observed minus expected) divided by the square root of expected. Views colour by deviation and show lift on demand.
 - **Lineup**: the core members of a year = musicians named in the personnel facts (from jerrybase, present for 2,354 shows) of at least half of that year's shows that have personnel facts. A year with no personnel facts has no core set. A lineup change is the first show of a year whose core set differs from the previous year's, refined to the first show where the new member appears. Guests are not core.
 - **Phi**: the correlation of two songs' presence across the window's shows (the Pearson correlation of two 0/1 vectors).
 - **Data notes**, shown on every view for the chosen window: shows in the data, with a setlist, complete; unmatched rows; and "insufficient data" when the window has fewer than the W-0027 minimum shows.
 
 **Determinism**: no LLM, sorted keys, fixed float rounding (4 decimals), fixed random seeds, no timestamps in output.
 
-**Rendering**: SVG up to 1,000 marks, Canvas above. Charts follow the data visualization skill (colour-blind-safe palettes, tap as well as hover).
+**Rendering**: as the `data-visualization` skill sets (Section 6): vector by default, raster only when a measured frame is too slow on the slowest target device; smallest screen first; tap and keyboard as well as hover.
 
 ### Notes
 
@@ -1563,6 +1570,8 @@ A song walker on the site. Done when, for a chosen song and window:
 3. Given two songs, it shows the most plausible chain between them, up to 10 transitions long: shortest path with edge weight minus log P(B given A), using only transitions seen at least twice in the window.
 4. For a year, it shows the real show whose setlist is most typical: the highest mean log-probability per transition under that year's first-order model (add-0.5 smoothing), at least 8 songs long.
 5. Tests on a toy corpus confirm neighbours, the never-follows list and the shortest chain.
+
+Variants for the walker: a centred node-link (ego network), a word tree of what precedes and follows, and paired flow bars in and out.
 
 ### Context
 
@@ -1592,6 +1601,8 @@ The repertoire as an ecosystem on the site. Done when:
 4. **Survival**: Kaplan-Meier curves for time from debut to last play, censored at the last show in the data, and the distribution of gaps between plays.
 5. Each measure has a toy-data test.
 
+Variants: the river as a stream graph or as small-multiple area charts by song family; lifelines sorted by debut or clustered by co-occurrence.
+
 ### Context
 
 Phase 2 (owner, 2026-12-12). Songs read as species, the repertoire as a population. The river's band widths use activity instead of a "played at least N times" threshold: each play adds 1, which decays with one half-life equal to the median gap (in days) between consecutive plays of the same song across the whole span, fixed per build. The footprint's repertoire size is the plain count of distinct songs played that year.
@@ -1615,6 +1626,8 @@ Affinity and suites on the site. Done when:
 3. Returns are listed: songs played twice or more in one show, with the songs between and how often.
 4. Tests on toy data find a planted pair, a planted avoidance and a planted suite.
 
+Variants: the reordered matrix against a node-link view coloured by community; suites as an arc diagram over one show against a ranked list.
+
 ### Context
 
 Phase 2 (owner, 2026-12-12). W-0027 computes lift per decade as a verification query, and W-0051 fixes its naming and support. This item reuses the W-0027 code and parameters and adds the view, any window, and deviation against the shared null model.
@@ -1636,6 +1649,8 @@ A slot fingerprint for any song. Done when:
 1. For each year, it shows the share of the song's performances that open the show, open a set, close a set, sit mid-set, or are the encore, plus a 10-bin histogram of normalised position within the show (W-0059). Set slots use labelled sets only; the show opener counts for every show.
 2. Years with fewer than 5 performances are blank, not zero; songs with fewer than 5 performances in total show a notice.
 3. The set-label map and the position function have tests.
+
+Variants: stacked bars per year, a year by slot heatmap, and a ridgeline of position by year.
 
 ### Context
 
@@ -1659,6 +1674,8 @@ Shows compared with each other. Done when:
 2. **Eras**: change points found by PELT with an L2 (mean-shift) cost on monthly song-share vectors from W-0059 (standardised, reduced to the first 10 principal components or all if fewer, penalty d times ln(n) for d components and n months, minimum segment 6 months, months with fewer than 3 shows merged with the next month), drawn on a timeline with the W-0059 lineup changes and the gap in days to the nearest one.
 3. **Surprise**: each show scored as the mean minus log2-probability per song under the song shares of the 12 calendar months before its month (add-0.5 smoothing over the vocabulary). Shows with fewer than 10 shows in that prior window get no score; debuts are flagged.
 4. Tests: a toy corpus with a planted regime change finds the break within 2 months, and a planted odd show scores highest.
+
+Variants: the show map by classical MDS against a seeded UMAP; surprise as a timeline against a ranked list with each show's unexpected songs named.
 
 ### Context
 
@@ -1684,6 +1701,8 @@ Place and time on the site. Done when:
 4. **Space-time cube**: a rotatable 3D view (three.js, pinned locally, no CDN) with the map as the floor and time rising. A tour is a chain of shows no more than 7 days apart, drawn as a thread. The view redraws only on change.
 5. Each place shows the window caveat: a place's songs are confounded with the years the band played there.
 
+Variants: the space-time cube against small-multiple maps by era; keyness as diverging bars against a symbol map of one song's over-play.
+
 ### Context
 
 Phase 2 (owner, 2026-12-12). Depends on W-0059 and W-0068 (coordinates).
@@ -1698,7 +1717,7 @@ updated: 2026-12-12
 
 ### Outcome
 
-Song length over time on the site: for a song, the median duration per year with the 10th to 90th percentile band, for years with at least 5 timed performances (a performance with a duration from the W-0069 source), with segued performances flagged (their time includes the transition) and performances with an unknown segue flag counted as not segued but marked.
+Song length over time on the site: for a song, the median duration per year with the 10th to 90th percentile band, for years with at least 5 timed performances (a performance with a duration from the W-0069 source), with segued performances flagged (their time includes the transition) and performances with an unknown segue flag counted as not segued but marked. Variants: a median line with a percentile band, against a beeswarm of every timed performance.
 
 ### Context
 
@@ -1725,11 +1744,13 @@ The owner's Last.fm listening as a layer on the site. Done when:
 5. **Next listen**: the 10 unheard shows with a complete setlist most similar (weighted mean Jaccard, the W-0064 distance) to the owner's most-played dated shows (up to 20; with fewer than 5 the view says so instead), each linked to an archive.org search for its date built in the browser.
 6. Tests use a synthetic scrobble file only.
 
+Variants: heard shown by colour against by outline; coverage as accumulation curves against a ranked gap list.
+
 ### Context
 
 Phase 2 (owner, 2026-12-12). W-0056 covers Last.fm access (API key and user as environment secrets, the terms of use). Official live releases (Dick's Picks and the like) count at song level only: no release-to-show lookup in this item.
 
-Depends on W-0056, W-0059 and W-0064 (show map).
+Depends on W-0056, W-0059 and W-0064 (show map). The listening history is data about a person: apply the skill's disclosure step (Section 6, step 7).
 
 ### Notes
 

@@ -48,6 +48,7 @@ Load the relevant skill at the start of any task that matches its description â€
 | `swe` | Implementing features and making design decisions. |
 | `tdd` | Writing tests before or alongside implementation. |
 | `code-review` | Reviewing completed code. Apply at the end of every `backlog-worker` cycle. |
+| `data-visualization` | Designing, building, testing or critiquing any chart or exploration view (phase 2, W-0059 onward). Produce its design record before code. |
 | `remote-client-etiquette` | Any code or review touching outbound HTTP: headers, retries, rate limits, robots.txt, caching. |
 | `adversarial-review` | Reviewing plans and phase-end results for hidden risks. |
 | `peer-reviewer` / `research-reviewer` | Auditing a finished research item or spike write-up before marking it done. |
