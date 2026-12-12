@@ -12,7 +12,10 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
+
+PUSH_ATTEMPTS = 4
 
 
 def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -35,10 +38,15 @@ def publish(repo: Path, src: Path, message: str) -> bool:
     if _git(repo, "diff", "--cached", "--quiet", check=False).returncode == 0:
         return False
     _git(repo, "commit", "-m", message)
-    if _git(repo, "fetch", "origin", branch, check=False).returncode == 0:
-        _git(repo, "rebase", "FETCH_HEAD")
-    _git(repo, "push", "origin", branch)
-    return True
+    for attempt in range(PUSH_ATTEMPTS):
+        if _git(repo, "fetch", "origin", branch, check=False).returncode == 0:
+            _git(repo, "rebase", "FETCH_HEAD")
+        pushed = _git(repo, "push", "origin", branch, check=False)
+        if pushed.returncode == 0:
+            return True
+        print(pushed.stderr, file=sys.stderr)
+        time.sleep(attempt + 1)
+    raise RuntimeError(f"could not push {branch} after {PUSH_ATTEMPTS} attempts")
 
 
 if __name__ == "__main__":

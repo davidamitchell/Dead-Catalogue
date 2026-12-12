@@ -330,3 +330,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-12 — Recordings out of scope
 
 - `archive_org` disabled in `config/sources.yaml`: the catalogue is of shows. W-0057 holds the discovery items for fewer remote requests. The populate chain was restarted from run 48783021562.
+
+## 2026-12-12 — Publish retries; chain continues after a publish failure
+
+- A leg's push was rejected and the failed step skipped the continue step, stopping the chain at 363 of 372 months. `publish.py` now retries the push (fetch, rebase, push) and prints git's error; the continue step runs `always()`. Resumed from run 48913033828, whose artifact still held the leg.
