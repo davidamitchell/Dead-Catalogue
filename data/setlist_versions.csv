@@ -7642,126 +7642,248 @@ show_date,show_number,source_id,source_ref,content_hash
 1993-08-27,1,deadlyarchive,setlists.csv 1993-08-27,c7cac0c93efe1de1
 1993-08-27,1,gdshowsdb,b2d97031-6832-4f42-91aa-d3736eb37c87,f7c5116e13c69fd8
 1993-08-27,1,jerrybase,https://jerrybase.com/events/19930827-01,11f1c1e9a27465d5
+1993-09-08,1,deadlists,https://www.deadlists.com/index.php?show=2262&embed=1,6aafd4cc892de271
 1993-09-08,1,deadlyarchive,setlists.csv 1993-09-08,62a15e0ab5110f00
 1993-09-08,1,gdshowsdb,c65d455f-7680-4153-96ee-a9679c37382d,95eee1e1f57fca78
+1993-09-08,1,jerrybase,https://jerrybase.com/events/19930908-01,a34ff44b136b7b1a
+1993-09-09,1,deadlists,https://www.deadlists.com/index.php?show=2263&embed=1,d1e98e4207510627
 1993-09-09,1,deadlyarchive,setlists.csv 1993-09-09,5a6c2c439fb715c0
 1993-09-09,1,gdshowsdb,a97fe0c1-2bbc-4db1-ad23-c33c4dbee1de,4b961962a5f2cfb9
+1993-09-09,1,jerrybase,https://jerrybase.com/events/19930909-01,8f17be7ac476d36c
+1993-09-10,1,deadlists,https://www.deadlists.com/index.php?show=2264&embed=1,1e1c7a4f505465bf
 1993-09-10,1,deadlyarchive,setlists.csv 1993-09-10,c8bcbe381c905553
 1993-09-10,1,gdshowsdb,a22860d1-5fbd-4a67-a13b-1c7f5405abb9,b01d13282d75231d
+1993-09-10,1,jerrybase,https://jerrybase.com/events/19930910-01,44047fc0db895353
+1993-09-12,1,deadlists,https://www.deadlists.com/index.php?show=2265&embed=1,cf75cf2f1114d021
 1993-09-12,1,deadlyarchive,setlists.csv 1993-09-12,33462758f48b50f2
 1993-09-12,1,gdshowsdb,6688aec3-5d7b-46d0-9142-5b5184004539,f24a8262494124a5
+1993-09-12,1,jerrybase,https://jerrybase.com/events/19930912-01,2f6c2e57550583d5
+1993-09-13,1,deadlists,https://www.deadlists.com/index.php?show=2266&embed=1,9de8cb93e95cfe3f
 1993-09-13,1,deadlyarchive,setlists.csv 1993-09-13,391d4e250798a154
 1993-09-13,1,gdshowsdb,540a1e58-27bf-4d94-a729-cf0da9c027e6,b4c3b0d6518c596b
+1993-09-13,1,jerrybase,https://jerrybase.com/events/19930913-01,e6f5aecef6b71a3d
+1993-09-14,1,deadlists,https://www.deadlists.com/index.php?show=2267&embed=1,3c0190b55295c65b
 1993-09-14,1,deadlyarchive,setlists.csv 1993-09-14,d4d3580c08bf1030
 1993-09-14,1,gdshowsdb,9db7e57d-7f12-43c4-8fcc-34a84368c5ee,da520669b2089091
+1993-09-14,1,jerrybase,https://jerrybase.com/events/19930914-01,9a0efe379383fdb6
+1993-09-16,1,deadlists,https://www.deadlists.com/index.php?show=2268&embed=1,9168e489ee7c4844
 1993-09-16,1,deadlyarchive,setlists.csv 1993-09-16,dfbb2c98d4bea448
 1993-09-16,1,gdshowsdb,70f0139d-56c6-434e-ae44-80ee247462f9,20cd87987d5035ec
+1993-09-16,1,jerrybase,https://jerrybase.com/events/19930916-01,a9417f0e953858ad
 1993-09-17,1,deadlyarchive,setlists.csv 1993-09-17,52bf34ca0e7a4a12
 1993-09-17,1,gdshowsdb,ef411144-401d-4fbf-bed4-26527561a0ff,31a38d5120d0aed5
+1993-09-17,2,deadlists,https://www.deadlists.com/index.php?show=2269&embed=1,833d18ae06d98134
+1993-09-17,2,deadlyarchive,setlists.csv 1993-09-17,52bf34ca0e7a4a12
+1993-09-17,2,gdshowsdb,ef411144-401d-4fbf-bed4-26527561a0ff,31a38d5120d0aed5
+1993-09-17,2,jerrybase,https://jerrybase.com/events/19930917-02,80822aa8ebeec30b
+1993-09-18,1,deadlists,https://www.deadlists.com/index.php?show=2270&embed=1,eaf51cb0c17b0e7d
 1993-09-18,1,deadlyarchive,setlists.csv 1993-09-18,ff84cd34f7904928
 1993-09-18,1,gdshowsdb,b0c4af51-ba04-4ead-b457-9a635be00f1e,c1e47e63104b8ac4
+1993-09-18,1,jerrybase,https://jerrybase.com/events/19930918-01,24a14a1dde063a4f
+1993-09-20,1,deadlists,https://www.deadlists.com/index.php?show=2082&embed=1,b2aead13c53cb709
 1993-09-20,1,deadlyarchive,setlists.csv 1993-09-20,4bf2416625849f8f
 1993-09-20,1,gdshowsdb,22c3b2b6-72c3-4617-ad6f-ad013766c981,1024c411231ac69d
+1993-09-20,1,jerrybase,https://jerrybase.com/events/19930920-01,fdc750c85a1c12ab
+1993-09-21,1,deadlists,https://www.deadlists.com/index.php?show=2083&embed=1,dca03239d784d29e
 1993-09-21,1,deadlyarchive,setlists.csv 1993-09-21,84043848d31034eb
 1993-09-21,1,gdshowsdb,5440d8b1-ea76-4a8d-bd01-d061817ffab0,0097076ba98d0d95
+1993-09-21,1,jerrybase,https://jerrybase.com/events/19930921-01,530866206d4fec98
+1993-09-22,1,deadlists,https://www.deadlists.com/index.php?show=2084&embed=1,2ea8ff71088494b7
 1993-09-22,1,deadlyarchive,setlists.csv 1993-09-22,c2fad4f592fc97e5
 1993-09-22,1,gdshowsdb,324268af-8de1-4d75-9bb4-4ab05342360f,3119fd4152ad9e3c
+1993-09-22,1,jerrybase,https://jerrybase.com/events/19930922-01,8bac97b74dd3901e
+1993-09-24,1,deadlists,https://www.deadlists.com/index.php?show=2085&embed=1,8e4aadccebe2253a
 1993-09-24,1,deadlyarchive,setlists.csv 1993-09-24,db28c9a194cd6a6a
 1993-09-24,1,gdshowsdb,2e055d24-39ab-4c3b-b737-eccc16a29b3f,ae70d2452071658e
+1993-09-24,1,jerrybase,https://jerrybase.com/events/19930924-01,9bf4c82e1e2f7335
+1993-09-25,1,deadlists,https://www.deadlists.com/index.php?show=2086&embed=1,a4ada7ac126c2a1d
 1993-09-25,1,deadlyarchive,setlists.csv 1993-09-25,8b6e3b29f9482763
 1993-09-25,1,gdshowsdb,8bc23290-6f1b-4c21-812e-5cad4d4664e9,88bdf66bce36b046
+1993-09-25,1,jerrybase,https://jerrybase.com/events/19930925-01,853eaf1846a58f54
+1993-09-26,1,deadlists,https://www.deadlists.com/index.php?show=2087&embed=1,5b8219847e1282fb
 1993-09-26,1,deadlyarchive,setlists.csv 1993-09-26,b77c74572a6406fc
 1993-09-26,1,gdshowsdb,fe333eb0-b79b-4e16-8fc2-b789d7f7f7d1,7d5758bb9addfe14
+1993-09-26,1,jerrybase,https://jerrybase.com/events/19930926-01,87750b148cf9ac3e
+1993-09-28,1,deadlists,https://www.deadlists.com/index.php?show=2088&embed=1,2c9b45ab2d2eba1f
 1993-09-28,1,deadlyarchive,setlists.csv 1993-09-28,69edd5e815ce64c5
 1993-09-28,1,gdshowsdb,a497c998-74ae-433d-aa6a-c1f9557323b8,b2f78e675cdb84d5
+1993-09-28,1,jerrybase,https://jerrybase.com/events/19930928-01,78cec568c4ffdc8a
+1993-09-29,1,deadlists,https://www.deadlists.com/index.php?show=2089&embed=1,1b0076c0ddec415f
 1993-09-29,1,deadlyarchive,setlists.csv 1993-09-29,3018c4bbc5b49a7e
 1993-09-29,1,gdshowsdb,7952be23-5c8d-4cba-bdcc-cbc4d1ff61dd,1d992e156f825495
+1993-09-29,1,jerrybase,https://jerrybase.com/events/19930929-01,5adaaefa399278f6
+1993-09-30,1,deadlists,https://www.deadlists.com/index.php?show=2090&embed=1,ffe8b572f1213f18
 1993-09-30,1,deadlyarchive,setlists.csv 1993-09-30,bc90e7bfe39aa3f9
 1993-09-30,1,gdshowsdb,053bcdda-b490-42aa-9534-1fcea5c11223,bfb276462963b01f
+1993-09-30,1,jerrybase,https://jerrybase.com/events/19930930-01,ba12f2b85eba058d
+1993-12-08,1,deadlists,https://www.deadlists.com/index.php?show=2271&embed=1,fa7d268a5c1423f0
 1993-12-08,1,deadlyarchive,setlists.csv 1993-12-08,f305fd1336b61ada
 1993-12-08,1,gdshowsdb,56d72054-8bd1-4984-988a-7af0d1ea76a9,d45dfe16962dddb5
+1993-12-08,1,jerrybase,https://jerrybase.com/events/19931208-01,e282e5e3d2dba482
+1993-12-09,1,deadlists,https://www.deadlists.com/index.php?show=2272&embed=1,c5d58354b8e6d594
 1993-12-09,1,deadlyarchive,setlists.csv 1993-12-09,75af5f08838a96b7
 1993-12-09,1,gdshowsdb,c3696d47-d4e8-40ce-b30c-3ef8aae55279,a1c425a93c421844
+1993-12-09,1,jerrybase,https://jerrybase.com/events/19931209-01,d74a965ad2f7c417
+1993-12-10,1,deadlists,https://www.deadlists.com/index.php?show=2273&embed=1,8a72ec0d0baa4f01
 1993-12-10,1,deadlyarchive,setlists.csv 1993-12-10,757fe87ef4108511
 1993-12-10,1,gdshowsdb,8dddf0c0-4f45-4f9b-ac32-7cf0ea38902f,d0304fbdb3117bc2
+1993-12-10,1,jerrybase,https://jerrybase.com/events/19931210-01,680f5f739031903b
+1993-12-12,1,deadlists,https://www.deadlists.com/index.php?show=2274&embed=1,dd8b163586a439c6
 1993-12-12,1,deadlyarchive,setlists.csv 1993-12-12,538b5e163f1fa453
 1993-12-12,1,gdshowsdb,85f9e201-4377-4bd8-80e0-5c4b81ddd819,bf9a4b645d61cb11
+1993-12-12,1,jerrybase,https://jerrybase.com/events/19931212-01,95d78cb3b79b0ac6
+1993-12-13,1,deadlists,https://www.deadlists.com/index.php?show=2275&embed=1,60d26f735058f291
 1993-12-13,1,deadlyarchive,setlists.csv 1993-12-13,ba47df558194e626
 1993-12-13,1,gdshowsdb,1cb2adee-fb0b-4caa-b3a8-8f5ba1ebe236,296a244bb4f28659
+1993-12-13,1,jerrybase,https://jerrybase.com/events/19931213-01,828ea64161cb0a89
+1993-12-17,1,deadlists,https://www.deadlists.com/index.php?show=2276&embed=1,e46cee08337d61fd
 1993-12-17,1,deadlyarchive,setlists.csv 1993-12-17,5a688c39a28e8693
 1993-12-17,1,gdshowsdb,86c3a4c4-6430-4c63-846b-5a5235886c4a,a3f3bde9101a5c24
+1993-12-17,1,jerrybase,https://jerrybase.com/events/19931217-01,cf54c207b9e170fc
+1993-12-18,1,deadlists,https://www.deadlists.com/index.php?show=2277&embed=1,4dd20754dbd06f91
 1993-12-18,1,deadlyarchive,setlists.csv 1993-12-18,8e78437a0a1351d5
 1993-12-18,1,gdshowsdb,ec423335-830d-4589-ac63-a03b775be07b,7f2de5b0a7ae9e6f
+1993-12-18,1,jerrybase,https://jerrybase.com/events/19931218-01,24ff9ea884c710e9
+1993-12-19,1,deadlists,https://www.deadlists.com/index.php?show=2278&embed=1,17d04975bc516a58
 1993-12-19,1,deadlyarchive,setlists.csv 1993-12-19,9f43d262e5648ba5
 1993-12-19,1,gdshowsdb,1009c4e2-5c1d-45c6-a21d-98a78b3403d9,e013a4d6ffc729fb
+1993-12-19,1,jerrybase,https://jerrybase.com/events/19931219-01,0328fe33f31cca27
+1994-02-25,1,deadlists,https://www.deadlists.com/index.php?show=2279&embed=1,18d5606d66bfd4d3
 1994-02-25,1,deadlyarchive,setlists.csv 1994-02-25,83e36fd731666f0b
 1994-02-25,1,gdshowsdb,7a59e857-d27f-4d08-9761-120657d4f82d,ade5ab7a9020279a
+1994-02-25,1,jerrybase,https://jerrybase.com/events/19940225-01,cd7b62fed22dac8b
+1994-02-26,1,deadlists,https://www.deadlists.com/index.php?show=2280&embed=1,054403ada8392c77
 1994-02-26,1,deadlyarchive,setlists.csv 1994-02-26,09292ce2dbc4acb4
 1994-02-26,1,gdshowsdb,495512b7-66d5-4f16-93bf-56666ce5afe0,c2076ed338f31928
+1994-02-26,1,jerrybase,https://jerrybase.com/events/19940226-01,0d913136c40443c5
+1994-02-27,1,deadlists,https://www.deadlists.com/index.php?show=2281&embed=1,5b8fad1cd88b4d70
 1994-02-27,1,deadlyarchive,setlists.csv 1994-02-27,ea2e0c3f548e5808
 1994-02-27,1,gdshowsdb,ded3c3d7-c39f-4a38-9f28-74e01e551fb7,45b63408628e2793
+1994-02-27,1,jerrybase,https://jerrybase.com/events/19940227-01,b5c04f66f1bbafd0
+1994-03-04,1,deadlists,https://www.deadlists.com/index.php?show=2282&embed=1,8d7e74b47b4ed812
 1994-03-04,1,deadlyarchive,setlists.csv 1994-03-04,a582c9a5b22af666
 1994-03-04,1,gdshowsdb,2a68bc88-7ddb-4bd6-8043-08aac289e790,44d9f85bde715d64
+1994-03-04,1,jerrybase,https://jerrybase.com/events/19940304-01,271b452c4892b726
+1994-03-05,1,deadlists,https://www.deadlists.com/index.php?show=2283&embed=1,6eb54de3174831f5
 1994-03-05,1,deadlyarchive,setlists.csv 1994-03-05,bd4aa0e41b28273b
 1994-03-05,1,gdshowsdb,77334c81-a346-4a44-901b-9ff3beb923df,69d19c8c49cd4aec
+1994-03-05,1,jerrybase,https://jerrybase.com/events/19940305-01,278252d932d330b1
+1994-03-06,1,deadlists,https://www.deadlists.com/index.php?show=2284&embed=1,b31ac8d9dd7b3fd8
 1994-03-06,1,deadlyarchive,setlists.csv 1994-03-06,a36ea8793121c2c8
 1994-03-06,1,gdshowsdb,4af52988-b2cc-4186-8acb-7da754c78ea4,aaa7ab3118a80c99
+1994-03-06,1,jerrybase,https://jerrybase.com/events/19940306-01,dcf6271229770b86
+1994-03-16,1,deadlists,https://www.deadlists.com/index.php?show=2285&embed=1,5aaaeab220bd352f
 1994-03-16,1,deadlyarchive,setlists.csv 1994-03-16,84d0cac7ca1b89cb
 1994-03-16,1,gdshowsdb,75df6d92-416b-4852-b2e9-6b0f8e3686e2,8f11f14c5a70e74a
+1994-03-16,1,jerrybase,https://jerrybase.com/events/19940316-01,dcc8f0c700042944
+1994-03-17,1,deadlists,https://www.deadlists.com/index.php?show=2286&embed=1,8c5645a12b703e2e
 1994-03-17,1,deadlyarchive,setlists.csv 1994-03-17,c608b627d74fa642
 1994-03-17,1,gdshowsdb,87c125bb-54ff-4ff3-981d-d0006448f856,ab473628bc4e353d
+1994-03-17,1,jerrybase,https://jerrybase.com/events/19940317-01,10126bb08dbdb332
+1994-03-18,1,deadlists,https://www.deadlists.com/index.php?show=2287&embed=1,1076053fd2e3e981
 1994-03-18,1,deadlyarchive,setlists.csv 1994-03-18,3d6a5734ca0b6e84
 1994-03-18,1,gdshowsdb,7464fe65-8dda-47ae-b0e6-78b519449b4e,979c4fa228e19a7a
+1994-03-18,1,jerrybase,https://jerrybase.com/events/19940318-01,1b5fd035caf65194
+1994-03-20,1,deadlists,https://www.deadlists.com/index.php?show=2288&embed=1,3257883015dbc031
 1994-03-20,1,deadlyarchive,setlists.csv 1994-03-20,518374dd7f38e5b3
 1994-03-20,1,gdshowsdb,ef281192-f515-4052-8d84-b9e0fb797236,27d06d03d1d42c03
+1994-03-20,1,jerrybase,https://jerrybase.com/events/19940320-01,af228ed368e99f01
+1994-03-21,1,deadlists,https://www.deadlists.com/index.php?show=2289&embed=1,217d208bf41b78fc
 1994-03-21,1,deadlyarchive,setlists.csv 1994-03-21,cd30c6b2a2bf32a9
 1994-03-21,1,gdshowsdb,9f9c5e88-5f02-46a4-9c16-46d3801d9075,27897df93b7cbd8d
+1994-03-21,1,jerrybase,https://jerrybase.com/events/19940321-01,2d5626ae017d5395
+1994-03-23,1,deadlists,https://www.deadlists.com/index.php?show=2290&embed=1,2d2b1d3695699cdb
 1994-03-23,1,deadlyarchive,setlists.csv 1994-03-23,73c348eb79c94db2
 1994-03-23,1,gdshowsdb,40fbe19d-f9a9-406d-b5ee-95b4dad46adf,e156caaaeeefff1b
+1994-03-23,1,jerrybase,https://jerrybase.com/events/19940323-01,9fb3f1c243013feb
+1994-03-24,1,deadlists,https://www.deadlists.com/index.php?show=2291&embed=1,26616a5735f9f9c9
 1994-03-24,1,deadlyarchive,setlists.csv 1994-03-24,b152a06a5089bdce
 1994-03-24,1,gdshowsdb,e66d2d21-00d4-4c25-8e4a-5be7986fdf66,12034cc0b8b1e1b0
+1994-03-24,1,jerrybase,https://jerrybase.com/events/19940324-01,6747170dc5026f6c
+1994-03-25,1,deadlists,https://www.deadlists.com/index.php?show=2292&embed=1,bbce087168e6bf2f
 1994-03-25,1,deadlyarchive,setlists.csv 1994-03-25,dd8719f1e7203869
 1994-03-25,1,gdshowsdb,ae191ed8-c829-4eb7-bce8-d92c8aaeb094,753f070c7b8301d2
+1994-03-25,1,jerrybase,https://jerrybase.com/events/19940325-01,027f6ff6cab55a41
+1994-03-27,1,deadlists,https://www.deadlists.com/index.php?show=2293&embed=1,cb41f8357a22a9a0
 1994-03-27,1,deadlyarchive,setlists.csv 1994-03-27,f5d2d91a8fb0150d
 1994-03-27,1,gdshowsdb,2b5c3445-6c94-4e16-a64d-7d7ff49edf46,08b86b9b1c03a35e
+1994-03-27,1,jerrybase,https://jerrybase.com/events/19940327-01,0309fb84d4577687
+1994-03-28,1,deadlists,https://www.deadlists.com/index.php?show=2294&embed=1,2bfbd9786c8045b1
 1994-03-28,1,deadlyarchive,setlists.csv 1994-03-28,b219cec52c14018e
 1994-03-28,1,gdshowsdb,be6b94cc-dd21-487c-938a-a0fe2bbbe291,3aeff1578264cdc6
+1994-03-28,1,jerrybase,https://jerrybase.com/events/19940328-01,8c2e2fd703ed16b5
+1994-03-30,1,deadlists,https://www.deadlists.com/index.php?show=2295&embed=1,5e492caee7988818
 1994-03-30,1,deadlyarchive,setlists.csv 1994-03-30,dc08f7f6419d273f
 1994-03-30,1,gdshowsdb,a3c18eea-043a-4039-9574-c1631e1dcca4,da9b7ac34ca2c32b
+1994-03-30,1,jerrybase,https://jerrybase.com/events/19940330-01,a32b457bcaea338d
+1994-03-31,1,deadlists,https://www.deadlists.com/index.php?show=2296&embed=1,22c903b9080b90da
 1994-03-31,1,deadlyarchive,setlists.csv 1994-03-31,4fbccca08682eda9
 1994-03-31,1,gdshowsdb,0b140852-7f21-412b-903c-e014c9798cbf,9880ab7b4aa8e11c
+1994-03-31,1,jerrybase,https://jerrybase.com/events/19940331-01,f753fec1d54e1579
+1994-04-01,1,deadlists,https://www.deadlists.com/index.php?show=2297&embed=1,1908850f734569df
 1994-04-01,1,deadlyarchive,setlists.csv 1994-04-01,bda2d4ff8b30e42e
 1994-04-01,1,gdshowsdb,b184f128-aab5-4013-9f15-2785d559b7a3,4f7949547ac3879f
+1994-04-01,1,jerrybase,https://jerrybase.com/events/19940401-01,5d6291018ab5b108
+1994-04-04,1,deadlists,https://www.deadlists.com/index.php?show=2298&embed=1,3800db364be34d55
 1994-04-04,1,deadlyarchive,setlists.csv 1994-04-04,be9a1754ce993f4e
 1994-04-04,1,gdshowsdb,b0f7013b-1665-4979-b1a2-a66a5f1ee7b2,409cf095e9c23e99
+1994-04-04,1,jerrybase,https://jerrybase.com/events/19940404-01,f51f4e20be295a4e
+1994-04-06,1,deadlists,https://www.deadlists.com/index.php?show=2299&embed=1,c08434284737c237
 1994-04-06,1,deadlyarchive,setlists.csv 1994-04-06,77f776396e471d37
 1994-04-06,1,gdshowsdb,6c489ec9-311a-40d4-a0c4-9b431ea217e0,9c638b6b70c4e94b
+1994-04-06,1,jerrybase,https://jerrybase.com/events/19940406-01,db0fb1b49b68ca38
+1994-04-07,1,deadlists,https://www.deadlists.com/index.php?show=2300&embed=1,0a7e5ec15f0b8f3a
 1994-04-07,1,deadlyarchive,setlists.csv 1994-04-07,95ac02395f386ad0
 1994-04-07,1,gdshowsdb,50a2594e-393d-44da-8cc7-42d0175a670e,6de91bc2307949d9
+1994-04-07,1,jerrybase,https://jerrybase.com/events/19940407-01,93082570f1f3b069
+1994-04-08,1,deadlists,https://www.deadlists.com/index.php?show=2301&embed=1,0362cfb73405d42b
 1994-04-08,1,deadlyarchive,setlists.csv 1994-04-08,83eb3b9afd522176
 1994-04-08,1,gdshowsdb,bdba27e0-867a-4cba-8f26-f160f3bdc0a2,d3ef8bc251f81b7a
+1994-04-08,1,jerrybase,https://jerrybase.com/events/19940408-01,abddd87c5bd46b3a
+1994-06-08,1,deadlists,https://www.deadlists.com/index.php?show=2302&embed=1,0108872c2a839485
 1994-06-08,1,deadlyarchive,setlists.csv 1994-06-08,f8fbfc2b41a2afe9
 1994-06-08,1,gdshowsdb,aa8205e2-7698-41f2-bdd7-4917096f243f,532708374f4d9ac5
+1994-06-08,1,jerrybase,https://jerrybase.com/events/19940608-01,dde62a9a77735fd5
+1994-06-09,1,deadlists,https://www.deadlists.com/index.php?show=2303&embed=1,407081c99739566d
 1994-06-09,1,deadlyarchive,setlists.csv 1994-06-09,f5eefd624dfabac6
 1994-06-09,1,gdshowsdb,00b2f1b4-91df-44ac-8a4b-e7ab129491a5,b5c8cf34d6d9b59f
+1994-06-09,1,jerrybase,https://jerrybase.com/events/19940609-01,6ae2e53804c29472
+1994-06-10,1,deadlists,https://www.deadlists.com/index.php?show=2304&embed=1,279eea784e209366
 1994-06-10,1,deadlyarchive,setlists.csv 1994-06-10,1da5bcafb498fce3
 1994-06-10,1,gdshowsdb,bf853211-e9c3-4474-a839-944222a6a4ab,503aa850c17e3570
+1994-06-10,1,jerrybase,https://jerrybase.com/events/19940610-01,fb031426ba13145a
+1994-06-13,1,deadlists,https://www.deadlists.com/index.php?show=2305&embed=1,3af74030107636a3
 1994-06-13,1,deadlyarchive,setlists.csv 1994-06-13,ffb95ca300c8f899
 1994-06-13,1,gdshowsdb,fe3a7f34-8f5b-4e36-87fd-3fe50c3449f2,714ee901f44ba2ad
+1994-06-13,1,jerrybase,https://jerrybase.com/events/19940613-01,a8b11ac250c56f1c
+1994-06-14,1,deadlists,https://www.deadlists.com/index.php?show=2306&embed=1,029b9bf12fcca7a4
 1994-06-14,1,deadlyarchive,setlists.csv 1994-06-14,2f479b5fd8626920
 1994-06-14,1,gdshowsdb,7ae6fd9f-dd1b-41b9-8288-2689569b4ab3,bad561b5a6260342
+1994-06-14,1,jerrybase,https://jerrybase.com/events/19940614-01,f2f0d364b764f171
+1994-06-17,1,deadlists,https://www.deadlists.com/index.php?show=2307&embed=1,ea9402317e22132d
 1994-06-17,1,deadlyarchive,setlists.csv 1994-06-17,76b41deeb62a3d52
 1994-06-17,1,gdshowsdb,1f473f64-4e77-431b-9a7f-7e524cd4677b,3d16e704805e084b
+1994-06-17,1,jerrybase,https://jerrybase.com/events/19940617-01,836b35f8e9f31345
+1994-06-18,1,deadlists,https://www.deadlists.com/index.php?show=2308&embed=1,959f26610ad9df62
 1994-06-18,1,deadlyarchive,setlists.csv 1994-06-18,ab8f68ab8f567e39
 1994-06-18,1,gdshowsdb,106543ad-ce60-4d09-b93c-7ab66bce016c,7eadb6e895dfe1b0
+1994-06-18,1,jerrybase,https://jerrybase.com/events/19940618-01,2e568b1012aa9c19
+1994-06-19,1,deadlists,https://www.deadlists.com/index.php?show=2309&embed=1,aaa3fec8f6a2590a
 1994-06-19,1,deadlyarchive,setlists.csv 1994-06-19,baa2c214334ac61d
 1994-06-19,1,gdshowsdb,2519691d-6e4c-4322-86a1-30429da897ad,814029e5fc12e08c
+1994-06-19,1,jerrybase,https://jerrybase.com/events/19940619-01,3b9a9c23354fe053
+1994-06-24,1,deadlists,https://www.deadlists.com/index.php?show=2310&embed=1,74ac9688d34e86f7
 1994-06-24,1,deadlyarchive,setlists.csv 1994-06-24,7d903befc4d3902d
 1994-06-24,1,gdshowsdb,a3a8fae9-91a1-45bd-b0ce-b0ca816f5bfd,ce4ac6298ee3f98c
+1994-06-24,1,jerrybase,https://jerrybase.com/events/19940624-01,a10b282e039a8a22
+1994-06-25,1,deadlists,https://www.deadlists.com/index.php?show=2311&embed=1,5cfae47297f23a2c
 1994-06-25,1,deadlyarchive,setlists.csv 1994-06-25,11f7d67c6f4cb19e
 1994-06-25,1,gdshowsdb,bb790933-a105-4b77-97f5-f391bde2d1f6,04c69cf4c44df2d2
+1994-06-25,1,jerrybase,https://jerrybase.com/events/19940625-01,df04e5c5422fc81f
+1994-06-26,1,deadlists,https://www.deadlists.com/index.php?show=2312&embed=1,2646f8b97e7aca6d
 1994-06-26,1,deadlyarchive,setlists.csv 1994-06-26,a97e33ee6f2367d2
 1994-06-26,1,gdshowsdb,c74526d8-5c9f-43a8-88cb-b45467dc5884,0445bd441dac9920
+1994-06-26,1,jerrybase,https://jerrybase.com/events/19940626-01,9817c4d263f5db8f
 1994-07-01,1,deadlyarchive,setlists.csv 1994-07-01,21c7f9520c2788e8
 1994-07-01,1,gdshowsdb,09591269-8660-4ea4-8d14-616737dd2a98,749e28a894060f6e
 1994-07-02,1,deadlyarchive,setlists.csv 1994-07-02,812be996aa186659

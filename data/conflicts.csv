@@ -4381,38 +4381,146 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1993-08-22,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",jerrybase
 1993-08-22,1,venue,"Autzen Stadium, University Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
 1993-08-22,1,venue,"Autzen Stadium, University Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",jerrybase
+1993-09-12,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1993-09-12,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1993-09-12,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1993-09-12,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1993-09-13,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1993-09-13,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1993-09-13,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1993-09-13,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1993-09-14,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1993-09-14,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1993-09-14,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1993-09-14,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
+1993-12-08,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Los Angeles Sports Arena,deadlists
 1993-12-08,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1993-12-08,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Los Angeles Sports Arena,deadlists
+1993-12-08,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Sports Arena,deadlyarchive
+1993-12-08,1,venue,Los Angeles Sports Arena,deadlists,Sports Arena,deadlyarchive
+1993-12-09,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Los Angeles Sports Arena,deadlists
 1993-12-09,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1993-12-09,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Los Angeles Sports Arena,deadlists
+1993-12-09,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Sports Arena,deadlyarchive
+1993-12-09,1,venue,Los Angeles Sports Arena,deadlists,Sports Arena,deadlyarchive
+1993-12-10,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Los Angeles Sports Arena,deadlists
 1993-12-10,1,venue,Los Angeles Memorial Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
+1993-12-10,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Los Angeles Sports Arena,deadlists
+1993-12-10,1,venue,Los Angeles Memorial Sports Arena,jerrybase,Sports Arena,deadlyarchive
+1993-12-10,1,venue,Los Angeles Sports Arena,deadlists,Sports Arena,deadlyarchive
+1993-12-12,1,venue,San Diego International Sports Arena,deadlists,San Diego Sports Arena,deadlyarchive
+1993-12-12,1,venue,San Diego International Sports Arena,deadlists,San Diego Sports Arena,gdshowsdb
+1993-12-12,1,venue,San Diego International Sports Arena,deadlists,San Diego Sports Arena,jerrybase
+1993-12-13,1,venue,San Diego International Sports Arena,deadlists,San Diego Sports Arena,deadlyarchive
+1993-12-13,1,venue,San Diego International Sports Arena,deadlists,San Diego Sports Arena,gdshowsdb
+1993-12-13,1,venue,San Diego International Sports Arena,deadlists,San Diego Sports Arena,jerrybase
+1993-12-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1993-12-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-12-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1993-12-18,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1993-12-18,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-12-18,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1993-12-19,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1993-12-19,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-12-19,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
 1994-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1994-02-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-02-25,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-02-25,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
 1994-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1994-02-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-02-26,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-02-26,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
 1994-02-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1994-02-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1994-02-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-02-27,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-02-27,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
+1994-03-04,1,venue,Blockbuster Desert Sky Pavilion,gdshowsdb,Blockbuster Desert Sky Pavillion,deadlists
 1994-03-04,1,venue,Blockbuster Desert Sky Pavilion,gdshowsdb,Desert Sky Pavilion,deadlyarchive
+1994-03-04,1,venue,Blockbuster Desert Sky Pavilion,jerrybase,Blockbuster Desert Sky Pavillion,deadlists
+1994-03-04,1,venue,Blockbuster Desert Sky Pavilion,jerrybase,Desert Sky Pavilion,deadlyarchive
+1994-03-04,1,venue,Blockbuster Desert Sky Pavillion,deadlists,Desert Sky Pavilion,deadlyarchive
+1994-03-05,1,venue,Blockbuster Desert Sky Pavilion,gdshowsdb,Blockbuster Desert Sky Pavillion,deadlists
 1994-03-05,1,venue,Blockbuster Desert Sky Pavilion,gdshowsdb,Desert Sky Pavilion,deadlyarchive
+1994-03-05,1,venue,Blockbuster Desert Sky Pavilion,jerrybase,Blockbuster Desert Sky Pavillion,deadlists
+1994-03-05,1,venue,Blockbuster Desert Sky Pavilion,jerrybase,Desert Sky Pavilion,deadlyarchive
+1994-03-05,1,venue,Blockbuster Desert Sky Pavillion,deadlists,Desert Sky Pavilion,deadlyarchive
+1994-03-06,1,venue,Blockbuster Desert Sky Pavilion,gdshowsdb,Blockbuster Desert Sky Pavillion,deadlists
 1994-03-06,1,venue,Blockbuster Desert Sky Pavilion,gdshowsdb,Desert Sky Pavilion,deadlyarchive
+1994-03-06,1,venue,Blockbuster Desert Sky Pavilion,jerrybase,Blockbuster Desert Sky Pavillion,deadlists
+1994-03-06,1,venue,Blockbuster Desert Sky Pavilion,jerrybase,Desert Sky Pavilion,deadlyarchive
+1994-03-06,1,venue,Blockbuster Desert Sky Pavillion,deadlists,Desert Sky Pavilion,deadlyarchive
+1994-03-16,1,venue,Rosemont Horizon,deadlyarchive,Rosemont Horizon Arena,deadlists
+1994-03-16,1,venue,Rosemont Horizon,gdshowsdb,Rosemont Horizon Arena,deadlists
+1994-03-16,1,venue,Rosemont Horizon,jerrybase,Rosemont Horizon Arena,deadlists
+1994-03-17,1,venue,Rosemont Horizon,deadlyarchive,Rosemont Horizon Arena,deadlists
+1994-03-17,1,venue,Rosemont Horizon,gdshowsdb,Rosemont Horizon Arena,deadlists
+1994-03-17,1,venue,Rosemont Horizon,jerrybase,Rosemont Horizon Arena,deadlists
+1994-03-18,1,venue,Rosemont Horizon,deadlyarchive,Rosemont Horizon Arena,deadlists
+1994-03-18,1,venue,Rosemont Horizon,gdshowsdb,Rosemont Horizon Arena,deadlists
+1994-03-18,1,venue,Rosemont Horizon,jerrybase,Rosemont Horizon Arena,deadlists
+1994-03-23,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,deadlists
 1994-03-23,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-03-23,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,jerrybase
+1994-03-24,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,deadlists
 1994-03-24,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-03-24,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,jerrybase
+1994-03-25,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,deadlists
 1994-03-25,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-03-25,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,jerrybase
+1994-03-27,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,deadlists
 1994-03-27,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-03-27,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,jerrybase
+1994-03-28,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,deadlists
 1994-03-28,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
+1994-03-28,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,jerrybase
+1994-04-04,1,venue,Orlando Arena,deadlists,Sports Arena,deadlyarchive
 1994-04-04,1,venue,Orlando Arena,gdshowsdb,Sports Arena,deadlyarchive
+1994-04-04,1,venue,Orlando Arena,jerrybase,Sports Arena,deadlyarchive
+1994-06-08,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,deadlists
 1994-06-08,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1994-06-08,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,jerrybase
+1994-06-09,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,deadlists
 1994-06-09,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1994-06-09,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,jerrybase
+1994-06-10,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,deadlists
 1994-06-10,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
+1994-06-10,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,jerrybase
+1994-06-13,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,gdshowsdb
+1994-06-13,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,jerrybase
 1994-06-13,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1994-06-13,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,jerrybase
+1994-06-14,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,gdshowsdb
+1994-06-14,1,venue,Memorial Stadium,deadlists,Seattle Center Memorial Stadium,jerrybase
 1994-06-14,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,gdshowsdb
+1994-06-14,1,venue,Memorial Stadium,deadlyarchive,Seattle Center Memorial Stadium,jerrybase
+1994-06-17,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, U. of Oregon",deadlyarchive
+1994-06-17,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",gdshowsdb
+1994-06-17,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",jerrybase
 1994-06-17,1,venue,"Autzen Stadium, U. of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1994-06-17,1,venue,"Autzen Stadium, U. of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",jerrybase
+1994-06-18,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, U. Of Oregon",deadlyarchive
+1994-06-18,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",gdshowsdb
+1994-06-18,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",jerrybase
 1994-06-18,1,venue,"Autzen Stadium, U. Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1994-06-18,1,venue,"Autzen Stadium, U. Of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",jerrybase
+1994-06-19,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, U. of Oregon",deadlyarchive
+1994-06-19,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",gdshowsdb
+1994-06-19,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",jerrybase
 1994-06-19,1,venue,"Autzen Stadium, U. of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",gdshowsdb
+1994-06-19,1,venue,"Autzen Stadium, U. of Oregon",deadlyarchive,"Autzen Stadium, University of Oregon",jerrybase
+1994-06-24,1,venue,Sam Boyd Silver Bowl,deadlists,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
 1994-06-24,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1994-06-24,1,venue,Sam Boyd Silver Bowl,jerrybase,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1994-06-25,1,venue,Sam Boyd Silver Bowl,deadlists,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
 1994-06-25,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1994-06-25,1,venue,Sam Boyd Silver Bowl,jerrybase,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1994-06-26,1,venue,Sam Boyd Silver Bowl,deadlists,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
 1994-06-26,1,venue,Sam Boyd Silver Bowl,gdshowsdb,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
+1994-06-26,1,venue,Sam Boyd Silver Bowl,jerrybase,"Sam Boyd Silver Bowl, U.N.L.V.",deadlyarchive
 1994-07-13,1,venue,Franklin County Airport,deadlyarchive,Franklin County Field,gdshowsdb
 1994-07-29,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",gdshowsdb
 1994-10-05,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
