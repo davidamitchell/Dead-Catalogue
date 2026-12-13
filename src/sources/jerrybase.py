@@ -14,7 +14,7 @@ from typing import Any
 from bs4 import BeautifulSoup, Tag
 
 from src.config import Config, ConfigError
-from src.connector import Batch, Kind, Period, ReadContext, ShowRef
+from src.connector import Batch, Kind, LayoutError, Period, ReadContext, ShowRef
 from src.fetch import Fetcher
 
 SOURCE_ID = "jerrybase"
@@ -23,6 +23,7 @@ BASE = "https://jerrybase.com"
 ARCHIVE_DETAILS = "https://archive.org/details/"
 EVENT_ID = re.compile(r"^(\d{4})(\d{2})(\d{2})-(\d{2})$")
 LABEL = re.compile(r"\b(Early|Late)\s*$")
+YEAR_HEADINGS = ("Date", "Venue", "Band", "Category", "Act Type")
 
 
 @dataclass
@@ -55,18 +56,24 @@ def year_url(year: int) -> str:
     return f"{BASE}/events?year={year}"
 
 
+def _year_table(soup: BeautifulSoup) -> Tag:
+    """The events table, found by its column headings. Raises LayoutError when absent."""
+    for table in soup.find_all("table"):
+        headings = {th.get_text(strip=True) for th in table.find_all("th")}
+        if headings.issuperset(YEAR_HEADINGS):
+            return table
+    raise LayoutError("jerrybase year page: no events table with the expected headings")
+
+
 def parse_year(html: str) -> list[YearRow]:
     """Read a jerrybase year list. Rows are shows, sessions, private and cancelled events."""
-    soup = BeautifulSoup(html, "html.parser")
-    table = next((t for t in soup.find_all("table") if "Venue" in t.get_text()), None)
+    table = _year_table(BeautifulSoup(html, "html.parser"))
     rows: list[YearRow] = []
-    if table is None:
-        return rows
     for tr in table.select("tbody tr"):
         cells = tr.find_all("td")
         link = tr.find("a", href=re.compile(r"^/events/\d{8}-\d{2}$"))
         if len(cells) < 6 or link is None:
-            continue
+            raise LayoutError("jerrybase year page: an event row has no event link or cells")
         date_cell = " ".join(cells[0].get_text(" ", strip=True).split())
         label = LABEL.search(date_cell)
         rows.append(
@@ -116,6 +123,21 @@ def event_url(event_id: str) -> str:
     return f"{BASE}/events/{event_id}"
 
 
+def _read_header(soup: BeautifulSoup, event: Event) -> None:
+    """Take the label, venue and location from the <h4> headings; LayoutError when absent."""
+    headings = [h for h in soup.find_all("h4") if isinstance(h, Tag)]
+    if not headings:
+        raise LayoutError(f"jerrybase event {event.ref}: no <h4> date and venue heading")
+    label = LABEL.search(headings[0].get_text(" ", strip=True))
+    event.label = label.group(1) if label else ""
+    if len(headings) > 1:
+        links = [a.get_text(strip=True) for a in headings[1].find_all("a")]
+        if links:
+            event.venue = links[0]
+        if len(links) > 1:
+            event.location = links[1]
+
+
 def parse_event(html: str, event_id: str) -> Event:
     m = EVENT_ID.match(event_id)
     if not m:
@@ -124,16 +146,7 @@ def parse_event(html: str, event_id: str) -> Event:
     event = Event(f"{year}-{month}-{day}", int(number), event_url(event_id))
     soup = BeautifulSoup(html, "html.parser")
 
-    headings = [h for h in soup.find_all("h4") if isinstance(h, Tag)]
-    if headings:
-        label = LABEL.search(headings[0].get_text(" ", strip=True))
-        event.label = label.group(1) if label else ""
-    if len(headings) > 1:
-        links = [a.get_text(strip=True) for a in headings[1].find_all("a")]
-        if links:
-            event.venue = links[0]
-        if len(links) > 1:
-            event.location = links[1]
+    _read_header(soup, event)
 
     event.tags = [b.get_text(strip=True) for b in soup.select("#event_tags .badge")]
     musicians = soup.select_one("#musicians-content")
@@ -168,7 +181,7 @@ def _parse_setlist(soup: BeautifulSoup) -> list[dict[str, Any]]:
         None,
     )
     if heading is None:
-        return []
+        raise LayoutError("jerrybase event page: no Setlist heading")
     songs: list[dict[str, Any]] = []
     for block in heading.find_all_next("div", class_="stacked-field"):
         strong = block.find("strong")

@@ -16,7 +16,7 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
-from src.connector import Batch, DateLevelRule, Kind, Period, ReadContext, ShowRef
+from src.connector import Batch, DateLevelRule, Kind, LayoutError, Period, ReadContext, ShowRef
 
 SOURCE_NAME = "gdshowsdb (pinned local copy)"
 KEY = re.compile(r"^(\d{4})/(\d{2})/(\d{2})(?:/(\d+))?$")
@@ -37,15 +37,33 @@ def _load_year(directory: Path, year: int) -> dict[str, list[dict[str, Any]]] | 
     path = directory / f"{year}.yaml"
     if not path.exists():
         return None
-    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict) or not raw:
+        raise LayoutError(f"gdshowsdb {path.name}: expected a mapping of dates to shows")
     by_date: dict[str, list[dict[str, Any]]] = {}
     for key, show in sorted(raw.items(), key=lambda kv: str(kv[0])):
-        match = KEY.match(str(key))
-        if match is None or not isinstance(show, dict):
-            continue
-        y, m, d, _ = match.groups()
-        by_date.setdefault(f"{y}-{m}-{d}", []).append(show)
+        by_date.setdefault(_iso_date(path, key), []).append(_checked_show(path, key, show))
     return by_date
+
+
+def _iso_date(path: Path, key: object) -> str:
+    match = KEY.match(str(key))
+    if match is None:
+        raise LayoutError(f"gdshowsdb {path.name}: key {key!r} is not a show date")
+    y, m, d, _ = match.groups()
+    return f"{y}-{m}-{d}"
+
+
+def _checked_show(path: Path, key: object, show: object) -> dict[str, Any]:
+    if not isinstance(show, dict) or ":uuid" not in show:
+        raise LayoutError(f"gdshowsdb {path.name}: show {key!r} has no :uuid")
+    return show
+
+
+def _song_name(item: dict[str, Any]) -> str:
+    if ":name" not in item:
+        raise LayoutError("gdshowsdb: a song has no :name")
+    return str(item[":name"]).strip()
 
 
 def _songs(show: dict[str, Any]) -> list[dict[str, Any]]:
@@ -56,7 +74,7 @@ def _songs(show: dict[str, Any]) -> list[dict[str, Any]]:
                 {
                     "set": f"Set {number}",
                     "position": len(songs) + 1,
-                    "song": str(item[":name"]).strip(),
+                    "song": _song_name(item),
                     "segue": bool(item.get(":segued")),
                 }
             )

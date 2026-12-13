@@ -306,3 +306,29 @@ def test_months_outside_a_sources_years_are_not_requested(tmp_path, monkeypatch)
 def test_bad_per_source_settings_are_rejected(tmp_path, extra):
     with pytest.raises(cfg.ConfigError):
         load_sources(_sources_file(tmp_path, f"sources: [{{id: a, factory: 'p:c', {extra}}}]"))
+
+
+LAYOUT_CHANGED = FLAKY.replace(
+    "from src.fetch import FetchError", "from src.connector import LayoutError"
+).replace('raise FetchError("blocked", 403)', 'raise LayoutError("a: page layout changed")')
+
+
+def test_a_source_set_to_skip_skips_the_month_on_a_layout_error_and_others_load(
+    tmp_path, monkeypatch
+):
+    _plugin(tmp_path, monkeypatch, LAYOUT_CHANGED)
+    path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create', on_error: skip}]")
+    [made] = make_connectors(load_sources(path))
+    batch = _read(made)
+    assert batch.data == {}
+    assert batch.skipped == [("1985-07", "incomplete: a skipped after a: page layout changed")]
+
+
+def test_a_source_set_to_fail_raises_the_layout_error(tmp_path, monkeypatch):
+    from src.connector import LayoutError
+
+    _plugin(tmp_path, monkeypatch, LAYOUT_CHANGED)
+    path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create'}]")
+    [made] = make_connectors(load_sources(path))
+    with pytest.raises(LayoutError):
+        _read(made)

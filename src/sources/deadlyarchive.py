@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config import ConfigError
-from src.connector import Batch, DateLevelRule, Kind, Period, ReadContext, ShowRef
+from src.connector import Batch, DateLevelRule, Kind, LayoutError, Period, ReadContext, ShowRef
 
 SOURCE_NAME = "deadlyarchive-data (pinned local copy)"
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -31,9 +31,18 @@ MULTI_SHOW_RULE = DateLevelRule(
 )
 
 
-def _rows(path: Path) -> list[dict[str, str]]:
+SHOWS_COLUMNS = ("date", "venue", "city", "state")
+SETLISTS_COLUMNS = ("show_date", "set_name", "title")
+
+
+def _rows(path: Path, columns: tuple[str, ...]) -> list[dict[str, str]]:
+    """The file's rows. Raises LayoutError when a column the connector reads is missing."""
     with path.open(newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+        reader = csv.DictReader(fh)
+        missing = [c for c in columns if c not in (reader.fieldnames or [])]
+        if missing:
+            raise LayoutError(f"deadlyarchive {path.name}: missing columns {missing}")
+        return list(reader)
 
 
 class DeadlyarchiveConnector:
@@ -48,9 +57,9 @@ class DeadlyarchiveConnector:
     def _load(self) -> dict[str, list[dict[str, str]]]:
         if self._shows is None:
             self._shows = {}
-            for row in _rows(self.directory / "shows.csv"):
+            for row in _rows(self.directory / "shows.csv", SHOWS_COLUMNS):
                 self._shows.setdefault(row["date"], []).append(row)
-            for row in _rows(self.directory / "setlists.csv"):
+            for row in _rows(self.directory / "setlists.csv", SETLISTS_COLUMNS):
                 if row["show_date"] is None:  # a comment line such as "# not in shows yet"
                     continue
                 songs = self._songs.setdefault(row["show_date"], [])

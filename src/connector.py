@@ -22,6 +22,15 @@ Kind = Literal["shows", "recordings"]
 INCOMPLETE = "incomplete"
 
 
+class LayoutError(Exception):
+    """Input no longer has the structure its source is documented to deliver.
+
+    A connector raises this from its check step instead of returning nothing, so a
+    redesigned page or a changed file never loads as empty or wrong rows (ADR-0003).
+    A valid page that holds no shows is not a layout error.
+    """
+
+
 @dataclass(frozen=True)
 class Period:
     year: int
