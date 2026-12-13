@@ -371,3 +371,9 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - No code or data changed.
 - Pipeline-stage review (same day): checked the documented stages against the code. Added W-0075 (connector check step missing; parsers skip unreadable pages) and a note on W-0070 (raw pages are not kept, so remote sources cannot be rebuilt offline).
 - Gap review (same day): added W-0076 (CI checks committed data against its rules, and runs mypy). Checked and found no new item needed for workflow permissions (least privilege, read-only except populate), repository size (packed size is modest) or run observability (ADR-0021 log and ledger; the silent-skip gap is W-0075).
+
+## 2026-12-13 — Audit follow-ups, wave 1
+
+- Four agents worked in parallel on separate worktrees, merged onto this branch: data invariant tests and mypy in CI (W-0076, done); the multi-show data repair (W-0070, multi-show part done, raw-page retention open); a layout check in every connector (W-0075, done); populate orchestration moved into `src/` (W-0074, done). A fifth ran the W-0030 completion check, read-only; it added W-0077 and W-0078.
+- An independent reviewer failed the first merge: the new jerrybase check rejected live event pages that have no setlist (1965-12-04 is one), which would have dropped whole months; a layout error stopped the run where it should fail one month; the repair script left song aliases stale on a single pass; the populate PR trigger missed the moved files. All four fixed with tests; one pass of the repair from the earlier data now reproduces `data/`.
+- ADR-0023 decision 2 amended to say which batch errors the run survives.

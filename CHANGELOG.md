@@ -9,6 +9,11 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- `data/` no longer holds deadlyarchive or gdshowsdb facts, setlists or performances on dates with several shows; those dates are in `unattached` with the connector's reason, and conflicts and song aliases are derived again (`scripts/detach_multi_show_dates.py`).
+- Each connector checks that its input still has the structure the source delivers. A changed page or file raises `LayoutError` and loads nothing for that source's month, instead of recording every date as missing and reporting success. `on_error` and the batch runner treat it like a fetch failure.
+- A programming error in a batch now fails the run with its traceback logged. Only fetch, layout and dataset errors are recorded as batch failures and let the run continue.
+- Populate orchestration moved from `scripts/populate.py` into `src/populate_run.py`, `src/runplan.py` and `src/verify.py`; one idempotence check serves `src.main check` and the populate run. CLI and environment variables are unchanged.
+
 - `data/catalogue.json` is no longer written. It duplicated the CSV files and passed GitHub's 100 MB limit, which got a push rejected. The CSV files hold every table.
 - jerrybase and deadlists leave out a setlist entry that has no song name instead of failing the whole month.
 - A 401, a 403 or a verification challenge now stops requests to that host until the cool-off ends (ADR-0025). A source skipped by `on_error: skip` adds a `partial` row to `runs.csv` naming the source and month.
@@ -19,6 +24,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 - Documentation brought up to date: README (how to run a populate, where data lands, the site), architecture (runs and publishing), quality plan, sources (Last.fm candidate), ADR-0022 status note, and the repository instructions.
 
 ### Added
+- CI tests the committed data against its rules (`tests/test_data_invariants.py`) and runs `mypy src`.
 - The fetcher keeps credentials in URL query parameters (`api_key`, `token` and similar) out of logs, errors and the cache, and silences httpx's own URL logging.
 - A one-off Last.fm probe workflow (`lastfm-spike`) for the owner's listening (W-0056).
 - A minimal static site in `docs/index.html`, published by pointing GitHub Pages at a branch and `/docs` (ADR-0024).

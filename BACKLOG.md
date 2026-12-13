@@ -831,6 +831,7 @@ Depends on everything above.
 - Check the characteristic names in `docs/quality.md` against a public source; they were written from memory because the standard is paywalled and the build environment had no network.
 - Run it as a checklist against the condition list in the Guiding Policy.
 - Condition 10 is met only by the saved query output from the loaded database (W-0027 gate 2), not by fixture tests.
+- 2026-12-13: completion check run by a read-only reviewer. No condition is fully met; 1, 2, 3, 4, 7 and 10 are partly met; 5, 6, 8, 9 and 11 are not. Existing items cover most gaps (W-0011, W-0028, W-0039, W-0024, W-0026, W-0029, W-0051). New: W-0077 (run ledger matches workflow runs) and W-0078 (why populate runs after the full load fail). The nine ISO/IEC 25010 characteristic names in `docs/quality.md` match one public summary (arc42); sub-characteristics differ and are unchecked against the standard.
 
 ---
 
@@ -1316,6 +1317,7 @@ Queries show songs by name, not by the `#jb-<n>` key, and lift rankings are not 
 Seen on the saved per-decade output from the committed data (W-0027 gate 2): top songs print as ids, and the highest lift pairs are rare songs that co-occur twice. Needs a decision on the minimum support for affinity.
 
 ### Notes
+- 2026-12-13: phase-1 condition 10 needs the verification queries' output saved from the committed data with the commit it came from, and a test that fails when it is stale (W-0030 check, 2026-12-13).
 
 ---
 
@@ -1522,6 +1524,7 @@ Audit 2026-12-13 (logic review). On dates with two or more shows, deadlyarchive 
 - Decide per source: remove the forced rows, or keep them unattached with a reason, as the connectors do now.
 - Then re-derive conflicts and check which multi-show conflicts remain.
 - `matching.py` attaching a record to the "only event on the date" has the same exposure when a second show is found later (see the W-0058 note).
+- 2026-12-13: the multi-show part is done: `src/detach.py` and `scripts/detach_multi_show_dates.py` apply each connector's multi-show rule to `data/` (one pass from the earlier data reproduces the committed files). Still open: keeping raw remote pages so remote sources can be rebuilt offline.
 
 ---
 
@@ -1588,7 +1591,7 @@ Audit 2026-12-13 (Clean Code, duplication). `merge_rows` in `src/sources/archive
 
 ## W-0074
 
-status: active
+status: done
 created: 2026-12-13
 updated: 2026-12-13
 
@@ -1603,12 +1606,13 @@ Audit 2026-12-13 (Clean Code). `scripts/populate.py` `main` is long and holds br
 ### Notes
 
 - Catch the source and dataset errors the batch is meant to survive; let anything else raise.
+- 2026-12-13: done. Orchestration is in `src/populate_run.py`, `src/runplan.py` and `src/verify.py`; `scripts/populate.py` only wires. Batches survive only fetch, layout and dataset errors; anything else fails the run with its traceback. `Fetcher.__init__` was left as is.
 
 ---
 
 ## W-0075
 
-status: active
+status: done
 created: 2026-12-13
 updated: 2026-12-13
 
@@ -1624,12 +1628,13 @@ Pipeline-stage review 2026-12-13. `docs/architecture.md` and ADR-0018 name the s
 
 - A layout failure should go through `on_error` like a fetch failure, so `skip` still lets other sources load.
 - The common stage's deduplicate and stage steps are not built either (identity is equality on date and show number); that is W-0043.
+- 2026-12-13: done. Each connector raises `LayoutError` (owned by `src/connector.py`) when its input lost the expected structure; it is handled like a fetch failure by `on_error` and by the batch runner. A jerrybase event page without a Setlist heading is valid (live events with no known setlist look like that); the `<h4>` headings are the check.
 
 ---
 
 ## W-0076
 
-status: active
+status: done
 created: 2026-12-13
 updated: 2026-12-13
 
@@ -1644,3 +1649,36 @@ Audit 2026-12-13. All tests passed while the committed data broke the "never for
 ### Notes
 
 - Write the checks as tests over `data/`; they will fail on today's data until W-0070 is done, so land them together or mark the known failures in W-0070.
+- 2026-12-13: done. `tests/test_data_invariants.py` checks the committed CSVs (date-level records on at most one event and never on a multi-show date, conflicts equal the derivation, one unique id per event, dates in scope); CI runs `mypy src`.
+
+---
+
+## W-0077
+
+status: needing_refinement
+created: 2026-12-13
+updated: 2026-12-13
+
+### Outcome
+
+Every populate run, including failed and cancelled ones, has one row in the run ledger carrying the workflow run id, and each row's log can be found for as long as the data it produced exists.
+
+### Context
+
+W-0030 check, 2026-12-13. `data/runs.csv` holds one row whose id does not match the workflow run that wrote the data, and the runs that failed after it left no row. Logs are artifacts that expire after 90 days.
+
+---
+
+## W-0078
+
+status: needing_refinement
+created: 2026-12-13
+updated: 2026-12-13
+
+### Outcome
+
+The cause of each populate run failure since the full load is written down, and a populate run over the full range completes with status ok.
+
+### Context
+
+W-0030 check, 2026-12-13. One full-range run succeeded; several later runs failed after 24 to 53 minutes, and one ran for 7.5 hours. Nothing in the backlog explains them. W-0024 assumes a working end-to-end run.

@@ -3,7 +3,7 @@
 Usage: detach_multi_show_dates.py [DATA_DIR]  (default: data)
 
 Loads the files into a scratch database through the normal import, applies each
-connector's multi-show rule (src/detach.py), derives conflicts again, and writes the
+connector's multi-show rule (src/detach.py), derives conflicts and song aliases again, and writes the
 files back through the normal export. Running it twice changes nothing.
 """
 
@@ -17,6 +17,7 @@ from src.db import connect, rebuild_conflicts
 from src.detach import detach_from_multi_show_dates
 from src.export import export_all, import_all
 from src.registry import date_level_rules, load_sources
+from src.songs import resolve_songs
 
 
 def main(data_dir: Path) -> None:
@@ -25,6 +26,7 @@ def main(data_dir: Path) -> None:
         import_all(conn, data_dir)
         removed = detach_from_multi_show_dates(conn, date_level_rules(load_sources()))
         rebuild_conflicts(conn)
+        resolve_songs(conn)
         export_all(conn, data_dir)
         conn.close()
     for (source_id, table), rows in sorted(removed.items()):

@@ -19,7 +19,7 @@ A live run can fail on one fetch, be cancelled, hit the job time limit or lose i
 ## Decision
 
 1. **A batch is one month of one run.** It is built, then loaded together with a marker row (`runs`, status `batch`, note `YYYY-MM`, keyed by run id) in one transaction (`src/batches.py`). A batch is fully loaded with its marker or not at all.
-2. **A batch that raises is recorded and the run goes on.** The run exits non-zero. A fetch failure is never treated as removed data and never marks a batch complete.
+2. **A batch that fails on a fetch, a changed source layout or invalid data is recorded and the run goes on** (amended 2026-12-13; any other exception is a bug and fails the run with its traceback). The run exits non-zero. A fetch failure is never treated as removed data and never marks a batch complete.
 3. **Resume is by run id.** Re-dispatching with `resume_run` downloads that run's output, restores from it, and skips batches already marked. A new run id checks everything again, so ordinary runs are never silently skipped.
 4. **Markers are removed when the run succeeds.** They exist only for resume, so committed data does not carry them.
 5. **Exports are written atomically.** Each file is written to a temp file, flushed, fsynced and replaced, so a kill leaves each file whole (old or new).

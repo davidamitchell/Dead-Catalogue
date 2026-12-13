@@ -101,7 +101,7 @@ def test_jerrybase_year_row_that_lost_its_event_link_or_cells_is_a_layout_error(
         jerrybase.parse_year(html.replace("<td>Private</td><td>Side-Project</td>", "", 1))
 
 
-# jerrybase event page: <h4> headings for date and venue, and an <h2> Setlist heading
+# jerrybase event page: <h4> headings for date and venue; the Setlist heading is optional
 
 
 def test_jerrybase_event_page_without_its_headings_is_a_layout_error():
@@ -109,11 +109,12 @@ def test_jerrybase_event_page_without_its_headings_is_a_layout_error():
         jerrybase.parse_event(REDESIGNED, "19770508-01")
 
 
-def test_jerrybase_event_page_without_the_setlist_heading_is_a_layout_error():
+def test_jerrybase_event_page_without_a_setlist_is_valid_and_has_no_songs():
+    # live pages for events with no known setlist have no Setlist heading (1965-12-04)
     html = _text("jerrybase", "event_19770508-01.html")
-    assert '<h2 class="section-heading">Setlist' in html or ">Setlist<" in html
-    with pytest.raises(LayoutError, match="jerrybase"):
-        jerrybase.parse_event(html.replace(">Setlist<", ">Songs<"), "19770508-01")
+    assert ">Setlist<" in html
+    event = jerrybase.parse_event(html.replace(">Setlist<", ">Musicians<"), "19770508-01")
+    assert event.songs == []
 
 
 # gdshowsdb year file: keys YYYY/MM/DD[/N] holding mappings with a :uuid

@@ -181,7 +181,7 @@ def _parse_setlist(soup: BeautifulSoup) -> list[dict[str, Any]]:
         None,
     )
     if heading is None:
-        raise LayoutError("jerrybase event page: no Setlist heading")
+        return []  # an event with no known setlist; the <h4> headings are the layout check
     songs: list[dict[str, Any]] = []
     for block in heading.find_all_next("div", class_="stacked-field"):
         strong = block.find("strong")

@@ -20,14 +20,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from src.connector import INCOMPLETE
+from src.connector import INCOMPLETE, LayoutError
 from src.db import DatasetError, load_dataset
 from src.fetch import FetchError
 from src.runlog import event
 
 log = logging.getLogger("batches")
 MARKER = "batch"
-SURVIVABLE = (FetchError, DatasetError)  # a batch may fail like this and the run goes on
+SURVIVABLE = (
+    FetchError,
+    LayoutError,
+    DatasetError,
+)  # a batch may fail like this and the run goes on
 
 
 @dataclass

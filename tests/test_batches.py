@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 
 from src.batches import clear_markers, completed, finished_row, run_batches
+from src.connector import LayoutError
 from src.db import connect
 from src.export import export_all
 from src.fetch import FetchError
@@ -46,6 +47,19 @@ def test_a_failed_batch_leaves_no_rows_or_marker_and_the_others_still_load():
     assert report.failed == {"1967-02": "FetchError: boom"}
     assert _events(conn) == ["1967-01-01", "1967-03-01"]
     assert completed(conn, "r1") == {"1967-01", "1967-03"}
+
+
+def test_a_layout_change_fails_its_batch_and_the_others_still_load():
+    conn = connect(":memory:")
+
+    def build(key: str) -> dict[str, Any]:
+        if key == "1967-02":
+            raise LayoutError("page changed")
+        return _data(f"{key}-01")
+
+    report = run_batches(conn, "r1", ["1967-01", "1967-02", "1967-03"], build)
+    assert report.failed == {"1967-02": "LayoutError: page changed"}
+    assert _events(conn) == ["1967-01-01", "1967-03-01"]
 
 
 def test_a_batch_that_breaks_while_loading_rolls_back_whole():

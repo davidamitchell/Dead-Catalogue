@@ -308,3 +308,7 @@ The design says setlists are one version per source and that precedence resolves
 ## 2026-12-13 — Data the code cannot rebuild
 
 The seed rows for date-level sources on multi-show dates came from a script that was not committed, and the committed connectors would not produce them. Passing tests and a byte-identical export round trip did not catch it, because both start from the committed data. Check that stored rows can be produced by the code, not only reloaded.
+
+## 2026-12-13 — A layout check must come from the live site, not the fixtures
+
+The fixtures all had a Setlist heading, so a check that required one passed every test, while live jerrybase pages for events with no known setlist have none. Check a structural marker against a few live pages of different kinds before making it mandatory. Separately, `record_lookup` only adds rows, so deleting facts leaves stale `event_lookup` rows unless the delete removes them.
