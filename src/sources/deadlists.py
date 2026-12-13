@@ -14,10 +14,10 @@ from collections.abc import Container
 from dataclasses import dataclass
 from typing import Any
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 from src.config import ConfigError
-from src.connector import Batch, Kind, Period, ReadContext
+from src.connector import Batch, Kind, LayoutError, Period, ReadContext
 from src.fetch import Fetcher, FetchError
 
 SOURCE_ID = "deadlists"
@@ -53,21 +53,23 @@ def show_url(show_id: str) -> str:
     return f"{BASE}/index.php?show={show_id}&embed=1"
 
 
+def _year_row(card: Tag) -> YearRow:
+    date = card.find("strong")
+    holder = card.select_one("[data-url]")
+    match = DATE.match(date.get_text(strip=True)) if date else None
+    ref = SHOW_ID.search(str(holder["data-url"])) if holder else None
+    if match is None or ref is None:
+        raise LayoutError("deadlists year page: a show card has no date or show link")
+    month, day, year = (int(g) for g in match.groups())
+    return YearRow(ref.group(1), f"{year:04d}-{month:02d}-{day:02d}")
+
+
 def parse_year(html: str) -> list[YearRow]:
-    rows = []
-    soup = BeautifulSoup(html, "html.parser")
-    for card in soup.select("article.show-card"):
-        date = card.find("strong")
-        holder = card.select_one("[data-url]")
-        if date is None or holder is None:
-            continue
-        match = DATE.match(date.get_text(strip=True))
-        ref = SHOW_ID.search(str(holder["data-url"]))
-        if match is None or ref is None:
-            continue
-        month, day, year = (int(g) for g in match.groups())
-        rows.append(YearRow(ref.group(1), f"{year:04d}-{month:02d}-{day:02d}"))
-    return rows
+    """Read a year page. Raises LayoutError when it has no show cards or a card is unreadable."""
+    cards = BeautifulSoup(html, "html.parser").select("article.show-card")
+    if not cards:
+        raise LayoutError("deadlists year page: no article.show-card found")
+    return [_year_row(card) for card in cards]
 
 
 def _set_label(heading: str) -> str:
@@ -88,11 +90,15 @@ def parse_show(html: str, show_id: str) -> Show:
         found = soup.select_one(selector)
         return found.get_text(strip=True) if found else ""
 
+    band = text_of("p.band-label")
+    total = TOTAL.match(text_of("p.show-total"))
+    panels = soup.select("section.set")
+    if not band or total is None or not panels:
+        raise LayoutError(f"deadlists show page {show_id}: band, song total or sets not found")
     city = text_of('a[href*="type=city"]')
     state = text_of('a[href*="type=state"]')
-    total = TOTAL.match(text_of("p.show-total"))
     songs: list[dict[str, Any]] = []
-    for panel in soup.select("section.set"):
+    for panel in panels:
         heading = panel.find("h2")
         if heading is None:
             continue
@@ -107,10 +113,10 @@ def parse_show(html: str, show_id: str) -> Show:
             songs.append({"set": label, "position": len(songs) + 1, "song": name, "segue": segue})
     return Show(
         show_id=show_id,
-        band=text_of("p.band-label"),
+        band=band,
         venue=text_of('a[href*="type=venue"]'),
         location=", ".join(part for part in (city, state) if part),
-        declared_total=int(total.group(1)) if total else -1,
+        declared_total=int(total.group(1)),
         songs=songs,
     )
 

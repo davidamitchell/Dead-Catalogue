@@ -111,7 +111,10 @@ def _month_fetcher(tmp_path, seen):
             return httpx.Response(404)
         seen.append(f"{url.host}{url.path}")
         if url.host == "www.deadlists.com":
-            return httpx.Response(200, text="<html></html>")
+            # a valid year page that has no show on these dates
+            return httpx.Response(
+                200, text=(FIX / "deadlists" / "year_1977_may.html").read_text(encoding="utf-8")
+            )
         if url.host == "jerrybase.com" and url.path == "/events":
             return httpx.Response(200, text=year_html)
         if url.host == "jerrybase.com":

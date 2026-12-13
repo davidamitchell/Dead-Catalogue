@@ -14,11 +14,13 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
-from src.connector import INCOMPLETE, Batch, Connector, Period, ReadContext
+from src.connector import INCOMPLETE, Batch, Connector, LayoutError, Period, ReadContext
 from src.fetch import FetchError
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "sources.yaml"
 READERS = ("remote", "local")
+# what on_error: skip steps over: the source could not be reached, or no longer looks right
+SOURCE_FAILURES = (FetchError, LayoutError)
 
 
 @dataclass(frozen=True)
@@ -114,7 +116,7 @@ class Guarded:
             return set()
         try:
             return self._inner.new_dates(period, ctx)
-        except FetchError:
+        except SOURCE_FAILURES:
             if self._spec.on_error == "skip":
                 return None
             raise
@@ -124,7 +126,7 @@ class Guarded:
             return Batch(data={}, skipped=[(period.prefix, f"{self.source_id}: outside years")])
         try:
             return self._inner.read(period, ctx)
-        except FetchError as exc:
+        except SOURCE_FAILURES as exc:
             if self._spec.on_error != "skip":
                 raise
             reason = f"{INCOMPLETE}: {self.source_id} skipped after {exc}"
