@@ -1,4 +1,4 @@
-"""Song identity: one canonical song per jerrybase song id, other spellings resolved by rule."""
+"""Song identity: a source says which canonical song a reference means; other spellings resolve by rule."""
 
 from __future__ import annotations
 
@@ -6,7 +6,8 @@ import pytest
 
 from src import config
 from src.db import connect, load_dataset
-from src.songs import normalise
+from src.registry import SourceSpec, configured_song_identity, song_identity
+from src.songs import normalise, resolve_songs
 
 
 def _show(date, source, songs):
@@ -127,3 +128,37 @@ def test_a_curated_song_without_aliases_is_a_config_error(tmp_path):
     path = _config_dir(tmp_path, "songs:\n  - {song_id: jb-9, name: Minglewood Blues}\n")
     with pytest.raises(config.ConfigError):
         config.load(path)
+
+
+def test_the_core_resolves_a_song_by_the_identity_a_source_offers():
+    conn = connect(":memory:")
+    load_dataset(
+        conn,
+        {
+            "sources": [{"source_id": "fake", "name": "fake"}],
+            "setlists": [
+                _show("1977-05-05", "fake", [("Dark Star", "song/xyz"), ("Jam", "other")])
+            ],
+        },
+    )
+    identity = lambda source, ref: "s-1" if (source, ref) == ("fake", "song/xyz") else None  # noqa: E731
+    resolve_songs(conn, identity)
+    assert dict(conn.execute("SELECT song_raw, song_id FROM performances")) == {
+        "Dark Star": "s-1",
+        "Jam": None,
+    }
+    assert dict(conn.execute("SELECT song_id, name FROM songs")) == {"s-1": "Dark Star"}
+
+
+def test_a_source_that_offers_no_identity_never_claims_a_song():
+    specs = [SourceSpec("plain", "src.sources.deadlists:create")]
+    assert song_identity(specs)("plain", "/songs/7") is None
+    assert song_identity(specs)("unlisted", "/songs/7") is None
+
+
+def test_the_jerrybase_song_scheme_is_unchanged():
+    identity = configured_song_identity()
+    assert identity("jerrybase", "/songs/353") == "jb-353"
+    assert identity("jerrybase", "/songs/353/x") is None
+    assert identity("jerrybase", "") is None
+    assert identity("deadlists", "/songs/353") is None

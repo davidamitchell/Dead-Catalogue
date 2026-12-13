@@ -23,7 +23,7 @@ def _show(date: str, number: int = 1) -> ShowRef:
 
 
 def _read(shows: list[ShowRef], month: int = 5, year: int = 1977):
-    ctx = ReadContext(fetcher=None, config=None, stored=Stored(), shows=shows)  # type: ignore[arg-type]
+    ctx = ReadContext(fetcher=None, stored=Stored(), shows=shows)  # type: ignore[arg-type]
     return _connector().read(Period(year, month), ctx)
 
 

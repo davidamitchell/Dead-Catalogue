@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import re
 import sys
 import textwrap
 from pathlib import Path
@@ -200,6 +201,63 @@ def test_core_modules_do_not_import_a_source_module():
             assert not [n for n in names if n.startswith("src.sources")], path.name
 
 
+CONFIG = SRC.parent / "config"
+# Configuration that names sources on purpose: the registry lists them, and the precedence
+# table ranks them by id. No other core configuration may name one.
+NAMES_SOURCES = {"sources.yaml", "precedence.yaml"}
+WORD = r"[A-Za-z0-9_]"
+
+
+def _source_names() -> set[str]:
+    """Every name that identifies a source: its id, its module name and its web hosts."""
+    names = {p.stem for p in (SRC / "sources").glob("*.py") if p.stem != "__init__"}
+    names |= {s.id for s in load_sources()}
+    for path in (SRC / "sources").glob("*.py"):
+        for host in re.findall(r"https?://(?:www\.)?([A-Za-z0-9.-]+\.[a-z]{2,})", path.read_text()):
+            names.add(host)
+    return names
+
+
+def _mentions(text: str, names: set[str]) -> set[str]:
+    return {
+        n
+        for n in names
+        if re.search(rf"(?<!{WORD}){re.escape(n)}(?!{WORD})", text, flags=re.IGNORECASE)
+    }
+
+
+def test_the_names_a_source_goes_by_are_found():
+    names = _source_names()
+    assert {"jerrybase", "deadlists", "archive_org", "jerrybase.com", "deadlists.com"} <= names
+
+
+def test_the_scan_finds_an_id_a_host_and_nothing_in_a_longer_word():
+    names = {"jerrybase", "jerrybase.com", "etree"}
+    assert _mentions("see https://www.JerryBase.com/x", names) == {"jerrybase.com", "jerrybase"}
+    assert _mentions("a street tree", names) == set()
+    assert _mentions("my_jerrybase_id", names) == set()
+
+
+def test_core_modules_name_no_source():
+    names = _source_names()
+    core = list(SRC.glob("*.py"))
+    assert core
+    found = {p.name: _mentions(p.read_text(), names) for p in core}
+    assert {k: v for k, v in found.items() if v} == {}
+
+
+def test_core_configuration_names_no_source():
+    names = _source_names()
+    files = [p for p in CONFIG.glob("*.yaml") if p.name not in NAMES_SOURCES]
+    assert files
+    found = {p.name: _mentions(p.read_text(), names) for p in files}
+    assert {k: v for k, v in found.items() if v} == {}
+
+
+def test_a_connector_is_given_no_core_configuration():
+    assert "config" not in ReadContext.__dataclass_fields__
+
+
 def _shows(*specs):
     return [ShowRef("s", d, n, "Grateful Dead", label, tuple(ids)) for d, n, label, ids in specs]
 
@@ -247,7 +305,7 @@ PERIOD = Period(1985, 7)
 
 
 def _read(connector):
-    return connector.read(PERIOD, ReadContext(None, None, Stored()))
+    return connector.read(PERIOD, ReadContext(None, Stored()))
 
 
 def test_a_disabled_source_is_not_built(tmp_path, monkeypatch):
@@ -290,7 +348,7 @@ def test_months_outside_a_sources_years_are_not_requested(tmp_path, monkeypatch)
     [made] = make_connectors(load_sources(path))
     batch = _read(made)  # 1985 is past the range, so the raising connector is never called
     assert batch.data == {}
-    assert made.new_dates(PERIOD, ReadContext(None, None, Stored())) == set()
+    assert made.new_dates(PERIOD, ReadContext(None, Stored())) == set()
 
 
 @pytest.mark.parametrize(

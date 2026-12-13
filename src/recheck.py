@@ -1,6 +1,6 @@
 """Which stored pages need no request this run (W-0039).
 
-Neither jerrybase nor deadlists says when a page changed, so a stored page is
+No source says when a page changed, so a stored page is
 fetched again on a rolling schedule: each key falls due once every `weeks` weeks, at
 a week derived from a hash of the key. No state is kept, and a run on any day of a
 week gives the same answer.

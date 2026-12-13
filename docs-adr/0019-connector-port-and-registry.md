@@ -37,7 +37,7 @@ Accepted. Implements the boundary decided in [ADR-0018](0018-connector-per-sourc
 
 - **NEG-001**: Factories are named by string, so a typo is found when the registry builds, not at import time. Validation reports the entry.
 - **NEG-002**: The unattached-reason text changed to a per-date show count, so existing stored reasons differ from new ones until reloaded.
-- **NEG-003**: `config/acts.yaml` still holds one source's selection fields per act; moving them into that connector's options is open work.
+- **NEG-003**: `config/acts.yaml` held one source's selection fields per act. Resolved by the amendment below.
 
 ## Alternatives Considered
 
@@ -50,6 +50,10 @@ Accepted. Implements the boundary decided in [ADR-0018](0018-connector-per-sourc
 
 - **ALT-003**: **Description**: Connectors inherit from an abstract class.
 - **ALT-004**: **Rejection Reason**: A structural `Protocol` lets connectors, including test fakes, satisfy the port without importing a base.
+
+## Amendment (2026-12-13): no source name in core
+
+Decision 1 is extended. A connector is built with its own `options` and is not handed the core configuration (`ReadContext` has no `config`). One source's act selection and categories moved from `config/acts.yaml` into that source's `options`. A connector module may offer `song_identity(ref)`, which the registry hands to the core so it stores song ids without parsing a source's references. The one source the core owns, the curated `catalogue`, has a single named constant. A test fails if a core module or core configuration contains a connector's id, module name or web host.
 
 ## References
 

@@ -11,12 +11,23 @@ from src import config as cfg
 from src.connector import Stored
 from src.fetch import Fetcher
 from src.pipeline import build_month
+from src.registry import load_sources
 from src.sources import jerrybase
 from src.sources.archive_org import ArchiveOrgConnector
 from src.sources.deadlists import DeadlistsConnector
 from src.sources.jerrybase import JerrybaseConnector
 
 FIX = Path(__file__).parent / "fixtures"
+
+
+GD = {"band": "Grateful Dead", "act_type": "GD", "act_id": "grateful_dead"}
+NRPS = {"band": "New Riders of the Purple Sage", "act_type": "Side-Project", "act_id": "nrps"}
+
+
+def _selection(*acts, categories=("Public",)):
+    return jerrybase.Selection.from_options(
+        "jerrybase", {"acts": list(acts), "include_categories": list(categories)}
+    )
 
 
 def _row(event_id: str, date: str, band: str, category: str, act_type: str) -> str:
@@ -54,7 +65,7 @@ def test_selection_uses_config_and_reports_skips():
         ),
         _row("19700200-01", "1970-02-00 [Sun]", "Grateful Dead", "Public", "GD"),
     )
-    chosen, skipped = jerrybase.select_events(jerrybase.parse_year(html), cfg.load(), "1970-02")
+    chosen, skipped = jerrybase.select_events(jerrybase.parse_year(html), _selection(GD), "1970-02")
     assert chosen == [("19700214-01", "grateful_dead")]
     assert skipped == [
         ("19700215-01", "category Canceled"),
@@ -62,13 +73,7 @@ def test_selection_uses_config_and_reports_skips():
     ]
 
 
-def test_a_band_is_added_by_config_alone(tmp_path):
-    path = tmp_path / "acts.yaml"
-    path.write_text(
-        "acts:\n"
-        "  - {act_id: gd, name: Grateful Dead, sources: {jerrybase: {band: Grateful Dead, act_type: GD}}}\n"
-        "  - {act_id: nrps, name: NRPS, sources: {jerrybase: {band: New Riders of the Purple Sage, act_type: Side-Project}}}\n"
-    )
+def test_a_band_is_added_by_the_sources_options_alone():
     html = _year(
         _row(
             "19700216-01",
@@ -78,8 +83,35 @@ def test_a_band_is_added_by_config_alone(tmp_path):
             "Side-Project",
         ),
     )
-    chosen, _ = jerrybase.select_events(jerrybase.parse_year(html), cfg.load(path))
+    chosen, _ = jerrybase.select_events(jerrybase.parse_year(html), _selection(GD, NRPS))
     assert chosen == [("19700216-01", "nrps")]
+
+
+def test_the_categories_kept_are_the_sources_option():
+    html = _year(_row("19700215-01", "1970-02-15 [Sun]", "Grateful Dead", "Canceled", "GD"))
+    rows = jerrybase.parse_year(html)
+    kept, _ = jerrybase.select_events(rows, _selection(GD, categories=("Public", "Canceled")))
+    assert kept == [("19700215-01", "grateful_dead")]
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {},
+        {"acts": []},
+        {"acts": [{"band": "A"}]},
+        {"acts": [GD], "include_categories": []},
+    ],
+)
+def test_bad_source_options_are_rejected(options):
+    with pytest.raises(cfg.ConfigError):
+        jerrybase.create("jerrybase", "remote", options)
+
+
+def test_the_committed_options_select_the_grateful_dead():
+    [spec] = [s for s in load_sources() if s.id == "jerrybase"]
+    connector = jerrybase.create(spec.id, spec.reader, spec.options)
+    assert connector.selection.acts == {("Grateful Dead", "GD"): "grateful_dead"}
 
 
 @pytest.mark.parametrize(
@@ -88,7 +120,7 @@ def test_a_band_is_added_by_config_alone(tmp_path):
         "acts: []",
         "nothing: 1",
         "acts: [{act_id: a}]",
-        "recheck_weeks: 0\nacts: [{act_id: a, name: A, sources: {jerrybase: {band: A, act_type: A}}}]",
+        "recheck_weeks: 0\nacts: [{act_id: a, name: A}]",
     ],
 )
 def test_bad_config_is_rejected(tmp_path, text):
@@ -139,7 +171,7 @@ def _month(fetcher, index=None, held=()):
     """One month through the three connectors; `index` stands in for the archive.org year list."""
     archive = ArchiveOrgConnector(year_index=index is not None, index=index)
     stored = Stored(pages={"jerrybase": set(held)})
-    connectors = [JerrybaseConnector(), DeadlistsConnector(), archive]
+    connectors = [JerrybaseConnector(_selection(GD)), DeadlistsConnector(), archive]
     return build_month(fetcher, cfg.load(), connectors, 1970, 2, stored)
 
 

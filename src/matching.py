@@ -17,10 +17,11 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from src.config import CATALOGUE
 from src.connector import ShowRef
 
 LABEL_WORDS = {"early": "Early", "late": "Late"}
-MATCHER_ID = "catalogue"
+MATCHER_ID = CATALOGUE
 MATCHER_SOURCE = {"source_id": MATCHER_ID, "name": "Catalogue matching rules"}
 
 

@@ -1,4 +1,7 @@
-"""Collection configuration (config/acts.yaml). Adding a band is a config change."""
+"""Collection configuration (config/acts.yaml): the acts the catalogue holds.
+
+How a source finds an act is that source's own option in config/sources.yaml.
+"""
 
 from __future__ import annotations
 
@@ -15,18 +18,20 @@ class ConfigError(ValueError):
     pass
 
 
+# The catalogue's own curated source: hand-written song aliases and the matcher's decisions.
+# It is the core's, not a connector's, so the core may name it.
+CATALOGUE = "catalogue"
+
+
 @dataclass(frozen=True)
 class Act:
     act_id: str
     name: str
-    # Per-source selection options, keyed by source id; only that connector reads its entry.
-    sources: dict[str, dict[str, str]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
 class Config:
     acts: list[Act]
-    include_categories: list[str]
     songs: list[dict[str, Any]] = field(default_factory=list)
     recheck_weeks: int = 8
 
@@ -42,10 +47,6 @@ def load(path: Path = DEFAULT_PATH) -> Config:
                 Act(
                     act_id=str(item["act_id"]),
                     name=str(item["name"]),
-                    sources={
-                        str(source): {str(k): str(v) for k, v in options.items()}
-                        for source, options in (item.get("sources") or {}).items()
-                    },
                 )
             )
         except (KeyError, TypeError) as exc:
@@ -53,16 +54,12 @@ def load(path: Path = DEFAULT_PATH) -> Config:
     ids = [a.act_id for a in acts]
     if len(set(ids)) != len(ids):
         raise ConfigError(f"{path}: duplicate act_id")
-    categories = raw.get("include_categories", ["Public"])
-    if not isinstance(categories, list) or not categories:
-        raise ConfigError(f"{path}: include_categories must be a non-empty list")
     weeks = raw.get("recheck_weeks", 8)
     if not isinstance(weeks, int) or isinstance(weeks, bool) or weeks < 1:
         raise ConfigError(f"{path}: recheck_weeks must be a positive whole number")
     return Config(
         recheck_weeks=weeks,
         acts=acts,
-        include_categories=[str(c) for c in categories],
         songs=_load_songs(path.with_name("songs.yaml")),
     )
 

@@ -79,7 +79,9 @@ CSV and JSON files in `data/` are the stored state between runs ([ADR-0011](../d
 2. Add an entry to `config/sources.yaml`.
 3. Add one page under `docs/connectors/` and fixtures under `tests/fixtures/<source>/`.
 
-`src/pipeline.py`, `src/matching.py` and the store are not edited. `tests/test_connector_port.py` runs a fake connector through the pipeline to show this, and fails if a core module imports `src.sources`.
+`src/pipeline.py`, `src/matching.py` and the store are not edited. `tests/test_connector_port.py` runs a fake connector through the pipeline to show this. It fails if a core module imports `src.sources`, and if a core module or core configuration (all of `config/` except the registry, `sources.yaml`, and the precedence table, `precedence.yaml`) contains the id, module name or web host of any connector.
+
+A source's own settings are its `options` in `config/sources.yaml`, and a connector is built with them; it is not handed the core configuration. A connector module that names songs by a reference of its own offers `song_identity(ref)`, which gives the catalogue's song id for the reference; the registry passes these to the core as a `SongIdentity`.
 
 ## Runs
 
@@ -93,5 +95,4 @@ Not built:
 
 - Switching a source between `local` and `remote` by configuration (ADR-0016). A dataset connector reads from a configured path and has no remote counterpart; the web connectors have no local one.
 - Event-id resolution beyond the first step (ADR-0017). Events carry a stored UUID and the lookup table records each reference, but the match rules with evidence are not built, and dependent tables are still keyed by date and show number.
-- A source name left in core code outside the run path, in `src/songs.py`. It belongs in configuration.
-- Act mapping per source. `config/acts.yaml` still carries one source's selection fields inside each act; moving them into that connector's options is open work.
+- Switching a source's song ids to be stored on the performance. A source's song reference is turned into the catalogue's song id on every load by the source's own `song_identity` function, because the exports hold no column that says which ids a source claimed.

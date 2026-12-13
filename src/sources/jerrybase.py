@@ -13,11 +13,12 @@ from typing import Any
 
 from bs4 import BeautifulSoup, Tag
 
-from src.config import Config, ConfigError
+from src.config import ConfigError
 from src.connector import Batch, Kind, LayoutError, Period, ReadContext, ShowRef
 from src.fetch import Fetcher
 
 SOURCE_ID = "jerrybase"
+SONG_REF = re.compile(r"^/songs/(\d+)$")
 SOURCE_NAME = "Jerrybase"
 BASE = "https://jerrybase.com"
 ARCHIVE_DETAILS = "https://archive.org/details/"
@@ -90,18 +91,58 @@ def parse_year(html: str) -> list[YearRow]:
     return rows
 
 
+def song_identity(ref: str) -> str | None:
+    """The catalogue's song id for one of this site's song page references, else None.
+
+    The registry offers this to the core (`src/registry.py`), which stores and resolves the
+    id without knowing how it is made. Every song id the catalogue holds from this site
+    came from here, so the scheme must not change.
+    """
+    match = SONG_REF.match(ref)
+    return f"jb-{match.group(1)}" if match else None
+
+
+@dataclass(frozen=True)
+class Selection:
+    """Which year-list rows to collect: the bands wanted and the categories kept.
+
+    Built from this source's `options` in config/sources.yaml, so adding a band is a
+    configuration change and the core never sees these fields.
+    """
+
+    # (band, act type) as the site writes them -> the act id the core knows
+    acts: dict[tuple[str, str], str]
+    categories: frozenset[str]
+
+    @classmethod
+    def from_options(cls, source_id: str, options: dict[str, Any]) -> Selection:
+        items = options.get("acts")
+        categories = options.get("include_categories", ["Public"])
+        if not isinstance(items, list) or not items:
+            raise ConfigError(f"{source_id}: options.acts must be a non-empty list")
+        if not isinstance(categories, list) or not categories:
+            raise ConfigError(f"{source_id}: options.include_categories must be a non-empty list")
+        acts: dict[tuple[str, str], str] = {}
+        for item in items:
+            try:
+                acts[(str(item["band"]), str(item["act_type"]))] = str(item["act_id"])
+            except (KeyError, TypeError) as exc:
+                raise ConfigError(f"{source_id}: bad entry in options.acts: {item!r}") from exc
+        return cls(acts, frozenset(str(c) for c in categories))
+
+    def bands(self) -> dict[str, str]:
+        """act id -> the band name this site uses for it."""
+        return {act: band for (band, _), act in self.acts.items()}
+
+
 def select_events(
-    rows: list[YearRow], config: Config, month: str | None = None
+    rows: list[YearRow], selection: Selection, month: str | None = None
 ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
     """Pick the rows to collect. Returns ([(event_id, act_id)], [(event_id, reason)]).
 
     Skipped rows are returned with the reason, never dropped silently.
     """
-    by_band = {
-        (a.sources["jerrybase"]["band"], a.sources["jerrybase"]["act_type"]): a.act_id
-        for a in config.acts
-        if "jerrybase" in a.sources
-    }
+    by_band = selection.acts
     chosen: list[tuple[str, str]] = []
     skipped: list[tuple[str, str]] = []
     for row in rows:
@@ -110,7 +151,7 @@ def select_events(
         act = by_band.get((row.band, row.act_type))
         if act is None:
             continue  # another band: out of scope by configuration, not a skipped show
-        if row.category not in config.include_categories:
+        if row.category not in selection.categories:
             skipped.append((row.event_id, f"category {row.category}"))
         elif row.date_text.endswith("-00") or "-00-" in row.date_text:
             skipped.append((row.event_id, "date has no day or month"))
@@ -263,16 +304,17 @@ class JerrybaseConnector:
 
     kind: Kind = "shows"
 
-    def __init__(self, source_id: str = SOURCE_ID) -> None:
+    def __init__(self, selection: Selection, source_id: str = SOURCE_ID) -> None:
         self.source_id = source_id
+        self.selection = selection
 
     def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
         return set()
 
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         rows = parse_year(ctx.fetcher.get(year_url(period.year)).text)
-        chosen, skipped = select_events(rows, ctx.config, period.prefix)
-        names = {a.act_id: a.name for a in ctx.config.acts}
+        chosen, skipped = select_events(rows, self.selection, period.prefix)
+        names = self.selection.bands()
         held = ctx.stored.held(self.source_id)
 
         def needed(event_id: str) -> bool:
@@ -318,4 +360,4 @@ def _event_date(event_id: str) -> str:
 def create(source_id: str, reader: str, options: dict[str, Any]) -> JerrybaseConnector:
     if reader != "remote":
         raise ConfigError(f"{source_id}: the {reader} reader is not built yet")
-    return JerrybaseConnector(source_id)
+    return JerrybaseConnector(Selection.from_options(source_id, options), source_id)

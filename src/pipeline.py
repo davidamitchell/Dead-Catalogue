@@ -48,7 +48,7 @@ def build_month(
     period = Period(year, month)
     shows_from = [c for c in connectors if c.kind == "shows"]
     recorders = [c for c in connectors if c.kind == "recordings"]
-    ctx = ReadContext(fetcher, config, stored)
+    ctx = ReadContext(fetcher, stored)
     ctx = replace(ctx, attach_dates=_attach_dates(recorders, period, ctx))
     data: dict[str, Any] = {}
     skipped: list[tuple[str, str]] = []

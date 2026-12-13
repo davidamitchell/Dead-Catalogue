@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +23,7 @@ from src.connector import (
     LayoutError,
     Period,
     ReadContext,
+    SongIdentity,
 )
 from src.fetch import FetchError
 
@@ -153,6 +155,27 @@ def date_level_rules(specs: list[SourceSpec]) -> dict[str, DateLevelRule]:
     """The rule of every configured source whose connector has no show number (enabled or not)."""
     rules = {spec.id: getattr(_factory_module(spec), "MULTI_SHOW_RULE", None) for spec in specs}
     return {source_id: rule for source_id, rule in rules.items() if rule is not None}
+
+
+@cache
+def configured_song_identity() -> SongIdentity:
+    """The song identity of every configured source, enabled or not, from config/sources.yaml."""
+    return song_identity(load_sources())
+
+
+def song_identity(specs: list[SourceSpec]) -> SongIdentity:
+    """Resolve (source id, song reference) to a canonical song id, or None.
+
+    A connector module that names songs by a reference of its own offers `song_identity(ref)`;
+    sources that do not offer one never claim a song.
+    """
+    by_source = {s.id: getattr(_factory_module(s), "song_identity", None) for s in specs}
+
+    def identity(source_id: str, ref: str) -> str | None:
+        resolve = by_source.get(source_id)
+        return resolve(ref) if resolve is not None and ref else None
+
+    return identity
 
 
 def make_connectors(specs: list[SourceSpec]) -> list[Connector]:

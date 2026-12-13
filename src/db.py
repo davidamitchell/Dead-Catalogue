@@ -21,6 +21,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from src.config import CATALOGUE
 from src.songs import resolve_songs
 
 SCHEMA = """
@@ -476,14 +477,14 @@ def _load_reference(conn: sqlite3.Connection, data: dict[str, Any]) -> None:
         conn.execute("INSERT OR IGNORE INTO songs VALUES (?, ?)", (sg["song_id"], sg["name"]))
         for alias in sg.get("aliases", []):
             owner = conn.execute(
-                "SELECT song_id FROM song_aliases WHERE alias = ? AND source_id = 'catalogue'",
-                (alias,),
+                "SELECT song_id FROM song_aliases WHERE alias = ? AND source_id = ?",
+                (alias, CATALOGUE),
             ).fetchone()
             if owner is not None and owner[0] != sg["song_id"]:
                 raise DatasetError(f"alias {alias!r} already belongs to {owner[0]!r}")
             conn.execute(
-                "INSERT OR IGNORE INTO song_aliases VALUES (?, 'catalogue', ?)",
-                (alias, sg["song_id"]),
+                "INSERT OR IGNORE INTO song_aliases VALUES (?, ?, ?)",
+                (alias, CATALOGUE, sg["song_id"]),
             )
 
 

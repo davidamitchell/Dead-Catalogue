@@ -20,7 +20,7 @@ def _show(date: str, number: int = 1) -> ShowRef:
 
 def _read(shows: list[ShowRef], path: Path = FIXTURES):
     connector = create("deadlyarchive", "local", {"path": str(path)})
-    ctx = ReadContext(fetcher=None, config=None, stored=Stored(), shows=shows)  # type: ignore[arg-type]
+    ctx = ReadContext(fetcher=None, stored=Stored(), shows=shows)  # type: ignore[arg-type]
     return connector.read(Period(1977, 5), ctx)
 
 

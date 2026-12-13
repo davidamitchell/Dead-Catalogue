@@ -12,6 +12,11 @@ sources:
     factory: "src.sources.jerrybase:create"
     # jerrybase answered 403 to every request in one run; carry on with the other sources
     on_error: skip
+    # Which year-list rows to collect. Adding a band is an entry here plus its act in acts.yaml.
+    options:
+      include_categories: [Public]
+      acts:
+        - {act_id: grateful_dead, band: Grateful Dead, act_type: GD}
   - id: deadlists
     factory: "src.sources.deadlists:create"
   - id: archive_org

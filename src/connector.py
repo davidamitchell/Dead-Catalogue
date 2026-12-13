@@ -13,10 +13,14 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 if TYPE_CHECKING:
-    from src.config import Config
     from src.fetch import Fetcher
 
 Kind = Literal["shows", "recordings"]
+
+# (source id, that source's song reference) -> the catalogue's song id, or None when the
+# source's reference does not name a song. A connector module offers the source's half as
+# `song_identity(ref)`; the core stores and resolves the id and never reads the reference.
+SongIdentity = Callable[[str, str], str | None]
 
 # a skip reason starting with this means a source gave nothing for the month
 INCOMPLETE = "incomplete"
@@ -72,7 +76,6 @@ class Stored:
 @dataclass(frozen=True)
 class ReadContext:
     fetcher: Fetcher
-    config: Config
     stored: Stored
     # shows already read this month: earlier shows connectors for a shows connector,
     # all of them for a recordings connector
