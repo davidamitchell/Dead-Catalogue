@@ -14,7 +14,7 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
-from src.connector import INCOMPLETE, Batch, Connector, Period, ReadContext
+from src.connector import INCOMPLETE, Batch, Connector, DateLevelRule, Period, ReadContext
 from src.fetch import FetchError
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "sources.yaml"
@@ -131,16 +131,30 @@ class Guarded:
             return Batch(data={}, skipped=[(period.prefix, reason)])
 
 
+def _factory_module(spec: SourceSpec) -> Any:
+    module_name, _, _ = spec.factory.partition(":")
+    try:
+        return importlib.import_module(module_name)
+    except ImportError as exc:
+        raise ConfigError(f"{spec.id}: cannot load {spec.factory}: {exc}") from exc
+
+
+def date_level_rules(specs: list[SourceSpec]) -> dict[str, DateLevelRule]:
+    """The rule of every configured source whose connector has no show number (enabled or not)."""
+    rules = {spec.id: getattr(_factory_module(spec), "MULTI_SHOW_RULE", None) for spec in specs}
+    return {source_id: rule for source_id, rule in rules.items() if rule is not None}
+
+
 def make_connectors(specs: list[SourceSpec]) -> list[Connector]:
     """Build each enabled connector, in the configured order."""
     made: list[Connector] = []
     for spec in specs:
         if not spec.enabled:
             continue
-        module_name, _, function = spec.factory.partition(":")
+        _, _, function = spec.factory.partition(":")
         try:
-            factory = getattr(importlib.import_module(module_name), function)
-        except (ImportError, AttributeError) as exc:
+            factory = getattr(_factory_module(spec), function)
+        except AttributeError as exc:
             raise ConfigError(f"{spec.id}: cannot load {spec.factory}: {exc}") from exc
         connector = factory(spec.id, spec.reader, spec.options)
         guarded = spec.years is not None or spec.on_error != "fail"

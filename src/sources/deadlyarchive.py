@@ -14,12 +14,21 @@ from pathlib import Path
 from typing import Any
 
 from src.config import ConfigError
-from src.connector import Batch, Kind, Period, ReadContext, ShowRef
+from src.connector import Batch, DateLevelRule, Kind, Period, ReadContext, ShowRef
 
 SOURCE_NAME = "deadlyarchive-data (pinned local copy)"
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 SET_NAMES = {"Set I": "Set 1", "Set II": "Set 2", "Set III": "Set 3"}
 UNLABELLED = "Unlabelled set"
+
+
+def _date_ref(date: str) -> str:
+    return f"shows.csv {date}"
+
+
+MULTI_SHOW_RULE = DateLevelRule(
+    reason="several shows on the date; it has no show number", ref_for=_date_ref
+)
 
 
 def _rows(path: Path) -> list[dict[str, str]]:
@@ -88,9 +97,9 @@ class DeadlyarchiveConnector:
         for date, refs in sorted(known.items()):
             ours = shows.get(date, [])
             if len(refs) != 1:
-                skip(date, "several shows on the date; it has no show number", "shows.csv " + date)
+                skip(date, MULTI_SHOW_RULE.reason, MULTI_SHOW_RULE.ref_for(date))
             elif len(ours) != 1:
-                skip(date, f"{len(ours)} shows on the date here", "shows.csv " + date)
+                skip(date, f"{len(ours)} shows on the date here", _date_ref(date))
             else:
                 self._attach(data, date, refs[0].show_number, ours[0])
         return Batch(data=data, skipped=skipped)
@@ -98,7 +107,7 @@ class DeadlyarchiveConnector:
     def _attach(self, data: dict[str, Any], date: str, number: int, show: dict[str, str]) -> None:
         key = {"show_date": date, "show_number": number}
         place = ", ".join(p.strip() for p in (show["city"], show["state"]) if p.strip())
-        ref = f"shows.csv {date}"
+        ref = _date_ref(date)
         for name, value in (("venue", show["venue"].strip()), ("location", place)):
             if value:
                 data["facts"].append(

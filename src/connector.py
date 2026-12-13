@@ -8,7 +8,7 @@ its connector, which hands back only the common shapes defined here.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Literal, Protocol
 
@@ -77,6 +77,20 @@ class Batch:
     data: dict[str, Any]
     shows: list[ShowRef] = field(default_factory=list)
     skipped: list[tuple[str, str]] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class DateLevelRule:
+    """How a source that has no show number treats a date with several shows.
+
+    Such a source cannot say which show a record belongs to, so on those dates its
+    records are not attached: each is reported as unattached with `reason`, under the
+    reference `ref_for(date)`. A connector that has this limit publishes one rule and
+    uses it itself, so the stored data can be held to the same rule.
+    """
+
+    reason: str
+    ref_for: Callable[[str], str]
 
 
 class Connector(Protocol):

@@ -16,11 +16,20 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
-from src.connector import Batch, Kind, Period, ReadContext, ShowRef
+from src.connector import Batch, DateLevelRule, Kind, Period, ReadContext, ShowRef
 
 SOURCE_NAME = "gdshowsdb (pinned local copy)"
 KEY = re.compile(r"^(\d{4})/(\d{2})/(\d{2})(?:/(\d+))?$")
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+def _date_ref(date: str) -> str:
+    return f"{date[:4]}.yaml {date}"
+
+
+MULTI_SHOW_RULE = DateLevelRule(
+    reason="several shows on the date; its numbering is not comparable", ref_for=_date_ref
+)
 
 
 def _load_year(directory: Path, year: int) -> dict[str, list[dict[str, Any]]] | None:
@@ -92,12 +101,12 @@ class GdshowsdbConnector:
             )
 
         for date, shows in sorted(known.items()):
-            ref = f"{period.year}.yaml {date}"
+            ref = _date_ref(date)
             ours = (by_date or {}).get(date, [])
             if by_date is None:
                 skip(date, f"no file for {period.year}", ref)
             elif len(shows) != 1:
-                skip(date, "several shows on the date; its numbering is not comparable", ref)
+                skip(date, MULTI_SHOW_RULE.reason, ref)
             elif len(ours) != 1:
                 skip(date, f"{len(ours)} shows on the date here", ref)
             else:
