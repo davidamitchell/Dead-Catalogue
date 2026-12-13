@@ -3,17 +3,13 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
 
 from src.db import DatasetError, connect, counts, load_dataset
 from src.export import export_all
-
-
-def _digest(files: list[Path]) -> dict[str, str]:
-    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+from src.verify import reload_and_compare
 
 
 def load_file(db: Path, dataset: Path) -> None:
@@ -37,16 +33,15 @@ def check(dataset: Path, out_dir: Path) -> int:
     conn = connect(db)
     try:
         first_counts = load_dataset(conn, data)
-        first = _digest(export_all(conn, out_dir / "run1"))
-        second_counts = load_dataset(conn, data)
-        second = _digest(export_all(conn, out_dir / "run2"))
+        reload = reload_and_compare(conn, [data], out_dir / "run1", out_dir / "run2")
+        second_counts = reload.loads[0]
         final = counts(conn)
     finally:
         conn.close()
 
     print(f"run 1 rows: {first_counts}")
     print(f"run 2 rows: {second_counts}")
-    if first_counts != second_counts or first != second or final != second_counts:
+    if first_counts != second_counts or not reload.identical or final != second_counts:
         print("FAIL: second run changed rows or exports", file=sys.stderr)
         return 1
     print("OK: second run gave identical rows and identical exports")

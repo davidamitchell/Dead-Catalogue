@@ -194,3 +194,32 @@ def test_a_failed_run_exits_non_zero_and_its_last_line_says_why(
         .strip()
         .endswith(json.dumps(last, ensure_ascii=False))
     )
+
+
+def test_a_programming_error_in_a_run_logs_its_traceback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "populate", Path(__file__).parent.parent / "scripts" / "populate.py"
+    )
+    assert spec and spec.loader
+    populate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(populate)
+    monkeypatch.setattr(populate, "OUT", tmp_path / "out")
+
+    def broken(*_args: object, **_kwargs: object) -> int:
+        raise KeyError("typo")
+
+    monkeypatch.setattr(populate, "populate", broken)
+    try:
+        code = populate.run(["1977"])
+    finally:
+        logging.getLogger().handlers.clear()
+    lines = [json.loads(x) for x in capsys.readouterr().out.strip().splitlines()]
+    assert code == 1
+    assert any(
+        "Traceback" in line.get("error", "") and "KeyError" in line["error"] for line in lines
+    )
+    assert lines[-1]["event"] == "failed"
