@@ -76,6 +76,7 @@ CSV and JSON files in `data/` are the stored state between runs ([ADR-0011](../d
 ## Adding a source
 
 1. Add a module under `src/sources/` with a connector class and a `create(source_id, reader, options)` factory.
+   Use the shared building blocks in `src/connector_kit.py` (dataset skeleton, skip recording, fact rows, local path, reader check, merging, the `ShowsConnector` base) instead of writing them again.
 2. Add an entry to `config/sources.yaml`.
 3. Add one page under `docs/connectors/` and fixtures under `tests/fixtures/<source>/`.
 

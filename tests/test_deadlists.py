@@ -6,9 +6,9 @@ from pathlib import Path
 
 import httpx
 
+from src.connector_kit import merge_rows
 from src.db import connect, load_dataset
 from src.fetch import Fetcher
-from src.pipeline import _merge
 from src.sources import deadlists, jerrybase
 
 FIX = Path(__file__).parent / "fixtures"
@@ -87,7 +87,7 @@ def test_two_sources_give_two_setlist_versions_and_no_first_source_wins(tmp_path
     )
     data = jerrybase.to_dataset([event])
     part, _ = deadlists.collect(_fetcher(tmp_path), 1977, [("1977-05-08", 1, "Grateful Dead")])
-    _merge(data, part)
+    merge_rows(data, part)
     conn = connect(tmp_path / "x.db")
     load_dataset(conn, data)
     sources = {

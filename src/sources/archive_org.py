@@ -17,8 +17,8 @@ from collections.abc import Callable, Collection
 from typing import Any
 from urllib.parse import quote
 
-from src.config import ConfigError
 from src.connector import Batch, Kind, Period, ReadContext
+from src.connector_kit import merge_rows, new_dataset, require_reader, unattached_row
 from src.fetch import Fetcher
 from src.matching import MATCHER_SOURCE, attachment_fact, build_assigner
 
@@ -137,12 +137,9 @@ def collect(
     """
     if identifiers is None:
         identifiers = parse_search(fetcher.get(search_url(show_date)).text)
-    data: dict[str, Any] = {
-        "sources": [{"source_id": SOURCE_ID, "name": SOURCE_NAME}],
-        "recording_facts": [],
-        "recordings": [],
-        "unattached": [],
-    }
+    data = new_dataset(
+        SOURCE_ID, SOURCE_NAME, tables=("recording_facts", "recordings", "unattached")
+    )
     for identifier in identifiers:
         if identifier in known:
             continue
@@ -150,24 +147,14 @@ def collect(
         ref = f"{METADATA_URL}{identifier}"
         if not numbers:
             data["unattached"].append(
-                {
-                    "source_id": SOURCE_ID,
-                    "source_ref": ref,
-                    "show_date": show_date,
-                    "reason": "no event could be decided",
-                }
+                unattached_row(SOURCE_ID, show_date, "no event could be decided", ref)
             )
             continue
         body = fetcher.get(ref).text
         if not json.loads(body).get("metadata"):
             # a removed or restricted item answers with an empty document
             data["unattached"].append(
-                {
-                    "source_id": SOURCE_ID,
-                    "source_ref": ref,
-                    "show_date": show_date,
-                    "reason": "item metadata is empty",
-                }
+                unattached_row(SOURCE_ID, show_date, "item metadata is empty", ref)
             )
             continue
         part = parse_metadata(body, show_date, numbers)
@@ -253,15 +240,6 @@ class ArchiveOrgConnector:
         return Batch(data=data)
 
 
-def merge_rows(into: dict[str, Any], part: dict[str, Any]) -> None:
-    for key, rows in part.items():
-        into.setdefault(key, [])
-        for row in rows:
-            if row not in into[key]:
-                into[key].append(row)
-
-
 def create(source_id: str, reader: str, options: dict[str, Any]) -> ArchiveOrgConnector:
-    if reader != "remote":
-        raise ConfigError(f"{source_id}: the {reader} reader is not built yet")
+    require_reader(source_id, reader, "remote")
     return ArchiveOrgConnector(source_id, year_index=bool(options.get("year_index", True)))

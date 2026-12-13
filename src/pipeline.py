@@ -13,15 +13,8 @@ from typing import Any
 
 from src.config import Config
 from src.connector import Connector, Period, ReadContext, ShowRef, Stored
+from src.connector_kit import merge_rows
 from src.fetch import Fetcher
-
-
-def _merge(into: dict[str, Any], part: dict[str, Any]) -> None:
-    for key, rows in part.items():
-        into.setdefault(key, [])
-        for row in rows:
-            if row not in into[key]:
-                into[key].append(row)
 
 
 def _attach_dates(
@@ -55,9 +48,9 @@ def build_month(
     shows: list[ShowRef] = []
     for connector in shows_from + recorders:
         batch = connector.read(period, replace(ctx, shows=list(shows)))
-        _merge(data, batch.data)
+        merge_rows(data, batch.data)
         skipped += batch.skipped
         shows += batch.shows
-    _merge(data, {"acts": [{"act_id": a.act_id, "name": a.name} for a in config.acts]})
-    _merge(data, {"songs": config.songs})
+    merge_rows(data, {"acts": [{"act_id": a.act_id, "name": a.name} for a in config.acts]})
+    merge_rows(data, {"songs": config.songs})
     return data, skipped
