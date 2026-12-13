@@ -1530,7 +1530,7 @@ Audit 2026-12-13 (logic review). On dates with two or more shows, deadlyarchive 
 
 ## W-0071
 
-status: needing_refinement
+status: active
 created: 2026-12-13
 updated: 2026-12-13
 
@@ -1571,7 +1571,7 @@ Audit 2026-12-13 (SOLID, single responsibility). `src/db.py` holds the DDL and m
 
 ## W-0073
 
-status: needing_refinement
+status: active
 created: 2026-12-13
 updated: 2026-12-13
 
