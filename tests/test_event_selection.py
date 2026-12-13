@@ -8,10 +8,10 @@ import httpx
 import pytest
 
 from src import config as cfg
-from src.connector import Stored
+from src.connector import Period, ReadContext, Stored
 from src.fetch import Fetcher
 from src.pipeline import build_month
-from src.registry import load_sources
+from src.registry import load_sources, make_connectors
 from src.sources import jerrybase
 from src.sources.archive_org import ArchiveOrgConnector
 from src.sources.deadlists import DeadlistsConnector
@@ -20,6 +20,7 @@ from src.sources.jerrybase import JerrybaseConnector
 FIX = Path(__file__).parent / "fixtures"
 
 
+NAMES = {"grateful_dead": "Grateful Dead", "nrps": "New Riders"}
 GD = {"band": "Grateful Dead", "act_type": "GD", "act_id": "grateful_dead"}
 NRPS = {"band": "New Riders of the Purple Sage", "act_type": "Side-Project", "act_id": "nrps"}
 
@@ -105,12 +106,12 @@ def test_the_categories_kept_are_the_sources_option():
 )
 def test_bad_source_options_are_rejected(options):
     with pytest.raises(cfg.ConfigError):
-        jerrybase.create("jerrybase", "remote", options)
+        jerrybase.create("jerrybase", "remote", options, NAMES)
 
 
 def test_the_committed_options_select_the_grateful_dead():
     [spec] = [s for s in load_sources() if s.id == "jerrybase"]
-    connector = jerrybase.create(spec.id, spec.reader, spec.options)
+    connector = jerrybase.create(spec.id, spec.reader, spec.options, NAMES)
     assert connector.selection.acts == {("Grateful Dead", "GD"): "grateful_dead"}
 
 
@@ -171,7 +172,11 @@ def _month(fetcher, index=None, held=()):
     """One month through the three connectors; `index` stands in for the archive.org year list."""
     archive = ArchiveOrgConnector(year_index=index is not None, index=index)
     stored = Stored(pages={"jerrybase": set(held)})
-    connectors = [JerrybaseConnector(_selection(GD)), DeadlistsConnector(), archive]
+    connectors = [
+        JerrybaseConnector(_selection(GD), act_names=NAMES),
+        DeadlistsConnector(),
+        archive,
+    ]
     return build_month(fetcher, cfg.load(), connectors, 1970, 2, stored)
 
 
@@ -185,6 +190,36 @@ def test_build_month_loads_events_with_their_act_and_a_reason_for_skips(tmp_path
         (2, "grateful_dead"),
     }
     assert data["acts"] == [{"act_id": "grateful_dead", "name": "Grateful Dead"}]
+
+
+def test_a_show_carries_the_catalogue_act_name_not_the_sources_band_string(tmp_path):
+    fetcher = _month_fetcher(tmp_path, [])
+    connector = JerrybaseConnector(_selection(GD), act_names={"grateful_dead": "The Dead"})
+    batch = connector.read(Period(1970, 2), ReadContext(fetcher, Stored()))
+    assert {s.act_name for s in batch.shows} == {"The Dead"}
+
+
+def test_an_act_the_catalogue_does_not_hold_is_a_configuration_error():
+    options = {"acts": [GD]}
+    with pytest.raises(cfg.ConfigError, match="grateful_dead"):
+        jerrybase.create("jerrybase", "remote", options, {"nrps": "New Riders"})
+
+
+def test_every_row_uses_the_configured_source_id(tmp_path):
+    fetcher = _month_fetcher(tmp_path, [])
+    connector = JerrybaseConnector(_selection(GD), "renamed", NAMES)
+    data = connector.read(Period(1970, 2), ReadContext(fetcher, Stored())).data
+    ids = {
+        row.get("source_id")
+        for table in ("facts", "setlists", "recordings", "unattached")
+        for row in data[table]
+    }
+    assert ids == {"renamed"}
+
+
+def test_the_committed_configuration_names_only_acts_the_catalogue_holds():
+    names = {a.act_id: a.name for a in cfg.load().acts}
+    make_connectors(load_sources(), names)
 
 
 HELD = {("1970-02-14", 1), ("1970-02-14", 2)}

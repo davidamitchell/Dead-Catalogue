@@ -18,6 +18,8 @@ from src.registry import load_sources, make_connectors
 
 SRC = Path(__file__).parent.parent / "src"
 
+ACT_NAMES = {"grateful_dead": "Grateful Dead"}
+
 
 class FakeShows:
     source_id = "fake_shows"
@@ -131,7 +133,7 @@ PLUGIN = """
         def __init__(self, source_id, options):
             self.source_id, self.options = source_id, options
 
-    def create(source_id, reader, options):
+    def create(source_id, reader, options, act_names):
         if reader != "remote":
             raise ConfigError(f"{source_id}: no {reader} reader")
         return C(source_id, options)
@@ -148,7 +150,7 @@ def test_connectors_are_built_from_configuration_in_listed_order(tmp_path, monke
           - {id: a, factory: "plug:create"}
         """,
     )
-    made = make_connectors(load_sources(path))
+    made = make_connectors(load_sources(path), ACT_NAMES)
     assert [c.source_id for c in made] == ["b", "a"]
     assert made[0].options == {"k": 1}
     assert load_sources(path)[1].reader == "remote"
@@ -158,7 +160,7 @@ def test_switching_a_source_between_readers_is_a_configuration_change(tmp_path, 
     _plugin(tmp_path, monkeypatch, PLUGIN)
     path = _sources_file(tmp_path, "sources:\n  - {id: a, factory: 'plug:create', reader: local}\n")
     with pytest.raises(cfg.ConfigError, match="no local reader"):
-        make_connectors(load_sources(path))
+        make_connectors(load_sources(path), ACT_NAMES)
 
 
 @pytest.mark.parametrize(
@@ -180,11 +182,11 @@ def test_bad_source_configuration_is_rejected(tmp_path, body):
 def test_a_factory_that_cannot_be_imported_is_a_configuration_error(tmp_path):
     path = _sources_file(tmp_path, "sources: [{id: a, factory: 'no_such_module:create'}]")
     with pytest.raises(cfg.ConfigError, match="no_such_module"):
-        make_connectors(load_sources(path))
+        make_connectors(load_sources(path), ACT_NAMES)
 
 
 def test_the_committed_sources_file_builds_every_connector():
-    made = make_connectors(load_sources())
+    made = make_connectors(load_sources(), ACT_NAMES)
     assert {c.source_id for c in made} >= {"jerrybase", "deadlists"}
 
 
@@ -205,6 +207,8 @@ CONFIG = SRC.parent / "config"
 # Configuration that names sources on purpose: the registry lists them, and the precedence
 # table ranks them by id. No other core configuration may name one.
 NAMES_SOURCES = {"sources.yaml", "precedence.yaml"}
+# The scans below find a source by its id, module name, web host and URL path prefixes. They do
+# not look for identifier formats (regex bodies, query keys) or for a source described in prose.
 WORD = r"[A-Za-z0-9_]"
 
 
@@ -224,6 +228,35 @@ def _mentions(text: str, names: set[str]) -> set[str]:
         for n in names
         if re.search(rf"(?<!{WORD}){re.escape(n)}(?!{WORD})", text, flags=re.IGNORECASE)
     }
+
+
+PATH_PREFIX = re.compile(r"/[A-Za-z_]{3,}/")
+
+
+def _source_paths() -> set[str]:
+    """The URL path prefixes a connector writes in its string constants, such as "/songs/".
+
+    Only paths between two slashes are taken; query keys and bare words are not.
+    """
+    found: set[str] = set()
+    for path in (SRC / "sources").glob("*.py"):
+        for node in ast.walk(ast.parse(path.read_text())):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                found |= set(PATH_PREFIX.findall(node.value))
+    return found
+
+
+def test_the_path_prefixes_a_source_writes_are_found():
+    assert {"/songs/", "/events/", "/metadata/"} <= _source_paths()
+
+
+def test_core_modules_and_configuration_hold_no_source_url_path():
+    paths = _source_paths()
+    core = list(SRC.glob("*.py")) + [
+        p for p in CONFIG.glob("*.yaml") if p.name not in NAMES_SOURCES
+    ]
+    found = {p.name: {x for x in paths if x in p.read_text()} for p in core}
+    assert {k: v for k, v in found.items() if v} == {}
 
 
 def test_the_names_a_source_goes_by_are_found():
@@ -297,7 +330,7 @@ FLAKY = """
         def read(self, period, ctx):
             raise FetchError("blocked", 403)
 
-    def create(source_id, reader, options):
+    def create(source_id, reader, options, act_names):
         return C(source_id)
 """
 
@@ -318,13 +351,13 @@ def test_a_disabled_source_is_not_built(tmp_path, monkeypatch):
           - {id: b, factory: "plug:create"}
         """,
     )
-    assert [c.source_id for c in make_connectors(load_sources(path))] == ["b"]
+    assert [c.source_id for c in make_connectors(load_sources(path), ACT_NAMES)] == ["b"]
 
 
 def test_a_source_set_to_skip_reports_the_failure_and_the_month_goes_on(tmp_path, monkeypatch):
     _plugin(tmp_path, monkeypatch, FLAKY)
     path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create', on_error: skip}]")
-    [made] = make_connectors(load_sources(path))
+    [made] = make_connectors(load_sources(path), ACT_NAMES)
     batch = _read(made)
     assert batch.data == {}
     assert batch.skipped == [("1985-07", "incomplete: a skipped after blocked")]
@@ -335,7 +368,7 @@ def test_a_source_set_to_fail_still_raises(tmp_path, monkeypatch):
 
     _plugin(tmp_path, monkeypatch, FLAKY)
     path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create'}]")
-    [made] = make_connectors(load_sources(path))
+    [made] = make_connectors(load_sources(path), ACT_NAMES)
     with pytest.raises(FetchError):
         _read(made)
 
@@ -345,7 +378,7 @@ def test_months_outside_a_sources_years_are_not_requested(tmp_path, monkeypatch)
     path = _sources_file(
         tmp_path, "sources: [{id: a, factory: 'plug:create', years: [1965, 1984]}]"
     )
-    [made] = make_connectors(load_sources(path))
+    [made] = make_connectors(load_sources(path), ACT_NAMES)
     batch = _read(made)  # 1985 is past the range, so the raising connector is never called
     assert batch.data == {}
     assert made.new_dates(PERIOD, ReadContext(None, Stored())) == set()
@@ -376,7 +409,7 @@ def test_a_source_set_to_skip_skips_the_month_on_a_layout_error_and_others_load(
 ):
     _plugin(tmp_path, monkeypatch, LAYOUT_CHANGED)
     path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create', on_error: skip}]")
-    [made] = make_connectors(load_sources(path))
+    [made] = make_connectors(load_sources(path), ACT_NAMES)
     batch = _read(made)
     assert batch.data == {}
     assert batch.skipped == [("1985-07", "incomplete: a skipped after a: page layout changed")]
@@ -387,7 +420,7 @@ def test_a_source_set_to_fail_raises_the_layout_error(tmp_path, monkeypatch):
 
     _plugin(tmp_path, monkeypatch, LAYOUT_CHANGED)
     path = _sources_file(tmp_path, "sources: [{id: a, factory: 'plug:create'}]")
-    [made] = make_connectors(load_sources(path))
+    [made] = make_connectors(load_sources(path), ACT_NAMES)
     with pytest.raises(LayoutError):
         _read(made)
 

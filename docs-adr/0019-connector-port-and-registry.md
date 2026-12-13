@@ -55,6 +55,8 @@ Accepted. Implements the boundary decided in [ADR-0018](0018-connector-per-sourc
 
 Decision 1 is extended. A connector is built with its own `options` and is not handed the core configuration (`ReadContext` has no `config`). One source's act selection and categories moved from `config/acts.yaml` into that source's `options`. A connector module may offer `song_identity(ref)`, which the registry hands to the core so it stores song ids without parsing a source's references. The one source the core owns, the curated `catalogue`, has a single named constant. A test fails if a core module or core configuration contains a connector's id, module name or web host.
 
+Further amendment (2026-12-13): every factory is called as `create(source_id, reader, options, act_names)`, where `act_names` maps each act id in `config/acts.yaml` to its name. A connector names a show's act as the catalogue does, and a factory rejects an option that names an act the catalogue does not hold. The song identity is passed to the store by the entry points; the store imports no registry. The shared building blocks split by reason to change: row shapes and merging are in `src/dataset.py`, options helpers and the `ShowsConnector` base are in `src/connector_kit.py`. The source-name test also finds each connector's URL path prefixes (for example `/songs/`) in core modules and core configuration; it does not look for identifier formats or query keys.
+
 ## References
 
 - **REF-001**: [`docs/architecture.md`](../docs/architecture.md), [ADR-0016](0016-local-seed-then-source-by-configuration.md), [ADR-0018](0018-connector-per-source-common-stage.md).

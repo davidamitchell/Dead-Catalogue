@@ -36,3 +36,7 @@ The project must collect more bands later (Dead & Company, side projects) withou
 ## References
 
 - ADR-0011, `config/acts.yaml`, `src/config.py`
+
+## Amendment (2026-12-13): selection fields moved out of `config/acts.yaml`
+
+Decision 1 no longer describes the file. `config/acts.yaml` holds only `act_id` and `name`. The way jerrybase names an act (`band`, `act_type`) and `include_categories` are that source's `options` in `config/sources.yaml`; see the amendment to [ADR-0019](0019-connector-port-and-registry.md). Adding a band is now an act entry here plus an entry in that source's options, and the source's factory rejects an `act_id` this file does not hold.

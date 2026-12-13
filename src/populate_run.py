@@ -87,7 +87,7 @@ def fetch_and_load(
     ) as client:
         fetcher = Fetcher(client, out / "_cache", reuse_for=3600.0)
         specs = load_sources()
-        connectors = make_connectors(specs)
+        connectors = make_connectors(specs, {a.act_id: a.name for a in config.load().acts})
         weeks_by_source = {x.id: x.recheck_weeks for x in specs if x.recheck_weeks}
         weeks = config.load().recheck_weeks
 

@@ -14,8 +14,17 @@ from typing import Any
 from bs4 import BeautifulSoup, Tag
 
 from src.config import ConfigError
-from src.connector import Batch, LayoutError, Period, ReadContext, ShowRef
-from src.connector_kit import ShowsConnector, require_reader, unattached_row
+from src.connector import (
+    NO_ACT_NAMES,
+    ActNames,
+    Batch,
+    LayoutError,
+    Period,
+    ReadContext,
+    ShowRef,
+)
+from src.connector_kit import ShowsConnector, require_reader
+from src.dataset import new_dataset, setlist_row, show_facts, unattached_row
 from src.fetch import Fetcher
 
 SOURCE_ID = "jerrybase"
@@ -130,10 +139,6 @@ class Selection:
             except (KeyError, TypeError) as exc:
                 raise ConfigError(f"{source_id}: bad entry in options.acts: {item!r}") from exc
         return cls(acts, frozenset(str(c) for c in categories))
-
-    def bands(self) -> dict[str, str]:
-        """act id -> the band name this site uses for it."""
-        return {act: band for (band, _), act in self.acts.items()}
 
 
 def select_events(
@@ -252,46 +257,31 @@ def _parse_setlist(soup: BeautifulSoup) -> list[dict[str, Any]]:
     return songs
 
 
-def to_dataset(events: list[Event], acts: dict[str, str] | None = None) -> dict[str, Any]:
+def to_dataset(
+    events: list[Event], acts: dict[str, str] | None = None, source_id: str = SOURCE_ID
+) -> dict[str, Any]:
     """Turn parsed events into a loadable dataset. Everything cites the event page."""
-    data: dict[str, Any] = {
-        "sources": [{"source_id": SOURCE_ID, "name": SOURCE_NAME}],
-        "events": [],
-        "facts": [],
-        "setlists": [],
-        "recordings": [],
-    }
+    data = new_dataset(source_id, SOURCE_NAME, tables=("events", "facts", "setlists", "recordings"))
     for e in events:
         key = {"show_date": e.show_date, "show_number": e.show_number}
         act_id = (acts or {}).get(e.ref.rsplit("/", 1)[-1])
         data["events"].append({**key, "act_id": act_id} if act_id else dict(key))
 
-        def fact(name: str, value: str, e: Event = e, key: dict[str, Any] = key) -> None:
-            if value:
-                data["facts"].append(
-                    {
-                        **key,
-                        "field": name,
-                        "value": value,
-                        "source_id": SOURCE_ID,
-                        "source_ref": e.ref,
-                    }
-                )
+        def facts(fields: dict[str, str], e: Event = e) -> list[dict[str, Any]]:
+            return show_facts(source_id, e.show_date, e.show_number, e.ref, fields)
 
-        fact("venue", e.venue)
-        fact("location", e.location)
-        fact("show_label", e.label)
+        data["facts"] += facts({"venue": e.venue, "location": e.location, "show_label": e.label})
         for tag in e.tags:
-            fact("tag", tag)
+            data["facts"] += facts({"tag": tag})
         for line in e.musicians:
-            fact("personnel", line)
+            data["facts"] += facts({"personnel": line})
         if e.songs:
             data["setlists"].append(
-                {**key, "source_id": SOURCE_ID, "source_ref": e.ref, "songs": e.songs}
+                setlist_row(source_id, e.show_date, e.show_number, e.ref, e.songs)
             )
         for archive_id in e.archive_ids:
             data["recordings"].append(
-                {**key, "source_id": SOURCE_ID, "recording_id": archive_id, "source_ref": e.ref}
+                {**key, "source_id": source_id, "recording_id": archive_id, "source_ref": e.ref}
             )
     return data
 
@@ -303,14 +293,19 @@ def collect(fetcher: Fetcher, event_ids: list[str]) -> list[Event]:
 class JerrybaseConnector(ShowsConnector):
     """Shows connector: the shows of every configured act, from the year list and event pages."""
 
-    def __init__(self, selection: Selection, source_id: str = SOURCE_ID) -> None:
+    def __init__(
+        self,
+        selection: Selection,
+        source_id: str = SOURCE_ID,
+        act_names: ActNames = NO_ACT_NAMES,
+    ) -> None:
         super().__init__(source_id)
         self.selection = selection
+        self.act_names = act_names
 
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         rows = parse_year(ctx.fetcher.get(year_url(period.year)).text)
         chosen, skipped = select_events(rows, self.selection, period.prefix)
-        names = self.selection.bands()
         held = ctx.stored.held(self.source_id)
 
         def needed(event_id: str) -> bool:
@@ -322,9 +317,9 @@ class JerrybaseConnector(ShowsConnector):
         acts = dict(chosen)
         events = collect(ctx.fetcher, [i for i, _ in chosen if needed(i)])
         by_id = {e.ref.rsplit("/", 1)[-1]: e for e in events}
-        data = to_dataset(events, acts)
+        data = to_dataset(events, acts, self.source_id)
         data["unattached"] = [
-            unattached_row(SOURCE_ID, period.prefix, reason, event_url(event_id))
+            unattached_row(self.source_id, period.prefix, reason, event_url(event_id))
             for event_id, reason in skipped
             if reason.startswith("date")
         ]
@@ -336,7 +331,7 @@ class JerrybaseConnector(ShowsConnector):
                     self.source_id,
                     _event_date(event_id),
                     int(event_id[-2:]),
-                    names.get(act, ""),
+                    self.act_names.get(act, ""),
                     found.label if found else "",
                     tuple(found.archive_ids) if found else (),
                 )
@@ -348,6 +343,17 @@ def _event_date(event_id: str) -> str:
     return f"{event_id[:4]}-{event_id[4:6]}-{event_id[6:8]}"
 
 
-def create(source_id: str, reader: str, options: dict[str, Any]) -> JerrybaseConnector:
+def create(
+    source_id: str,
+    reader: str,
+    options: dict[str, Any],
+    act_names: ActNames = NO_ACT_NAMES,
+) -> JerrybaseConnector:
     require_reader(source_id, reader, "remote")
-    return JerrybaseConnector(Selection.from_options(source_id, options), source_id)
+    selection = Selection.from_options(source_id, options)
+    unknown = sorted(set(selection.acts.values()) - set(act_names))
+    if unknown:
+        raise ConfigError(
+            f"{source_id}: options.acts names acts the catalogue does not hold: {unknown}"
+        )
+    return JerrybaseConnector(selection, source_id, act_names)

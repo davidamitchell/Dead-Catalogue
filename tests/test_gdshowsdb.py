@@ -13,6 +13,8 @@ from src.sources.gdshowsdb import create
 
 FIXTURES = Path(__file__).parent / "fixtures" / "gdshowsdb"
 
+ACT_NAMES = {"grateful_dead": "Grateful Dead"}
+
 
 def _connector():
     return create("gdshowsdb", "local", {"path": str(FIXTURES)})
@@ -94,5 +96,5 @@ def test_it_needs_a_local_reader_and_a_path():
 
 def test_the_registry_builds_it_from_configuration_alone():
     spec = SourceSpec("gdshowsdb", "src.sources.gdshowsdb:create", "local", {"path": str(FIXTURES)})
-    [made] = make_connectors([spec])
+    [made] = make_connectors([spec], ACT_NAMES)
     assert made.source_id == "gdshowsdb"

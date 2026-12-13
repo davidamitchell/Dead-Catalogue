@@ -13,7 +13,7 @@ from typing import Any
 
 from src.config import Config
 from src.connector import Connector, Period, ReadContext, ShowRef, Stored
-from src.connector_kit import merge_rows
+from src.dataset import merge_rows
 from src.fetch import Fetcher
 
 

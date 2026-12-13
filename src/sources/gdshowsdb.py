@@ -15,17 +15,22 @@ from typing import Any
 
 import yaml
 
-from src.connector import Batch, DateLevelRule, LayoutError, Period, ReadContext
+from src.connector import (
+    NO_ACT_NAMES,
+    ActNames,
+    Batch,
+    DateLevelRule,
+    LayoutError,
+    Period,
+    ReadContext,
+)
 from src.connector_kit import (
     ShowsConnector,
-    Skips,
-    join_place,
     local_path,
-    new_dataset,
     require_reader,
-    show_facts,
     shows_by_date,
 )
+from src.dataset import Skips, join_place, new_dataset, setlist_row, show_facts
 
 SOURCE_NAME = "gdshowsdb (pinned local copy)"
 KEY = re.compile(r"^(\d{4})/(\d{2})/(\d{2})(?:/(\d+))?$")
@@ -123,15 +128,7 @@ class GdshowsdbConnector(ShowsConnector):
         if not songs:
             skips.record(date, "no songs", ref)
             return
-        data["setlists"].append(
-            {
-                "show_date": date,
-                "show_number": number,
-                "source_id": self.source_id,
-                "source_ref": ref,
-                "songs": songs,
-            }
-        )
+        data["setlists"].append(setlist_row(self.source_id, date, number, ref, songs))
         fields = {
             "venue": show.get(":venue"),
             "location": join_place(show.get(":city"), show.get(":state")),
@@ -139,6 +136,11 @@ class GdshowsdbConnector(ShowsConnector):
         data["facts"] += show_facts(self.source_id, date, number, ref, fields)
 
 
-def create(source_id: str, reader: str, options: dict[str, Any]) -> GdshowsdbConnector:
+def create(
+    source_id: str,
+    reader: str,
+    options: dict[str, Any],
+    act_names: ActNames = NO_ACT_NAMES,
+) -> GdshowsdbConnector:
     require_reader(source_id, reader, "local")
     return GdshowsdbConnector(source_id, local_path(source_id, options))

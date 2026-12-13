@@ -17,6 +17,7 @@ import yaml
 from src.config import ConfigError
 from src.connector import (
     INCOMPLETE,
+    ActNames,
     Batch,
     Connector,
     DateLevelRule,
@@ -178,8 +179,12 @@ def song_identity(specs: list[SourceSpec]) -> SongIdentity:
     return identity
 
 
-def make_connectors(specs: list[SourceSpec]) -> list[Connector]:
-    """Build each enabled connector, in the configured order."""
+def make_connectors(specs: list[SourceSpec], act_names: ActNames) -> list[Connector]:
+    """Build each enabled connector, in the configured order.
+
+    Each factory is called as `create(source_id, reader, options, act_names)`; a connector that
+    names acts in its options checks them against `act_names` (the acts the catalogue holds).
+    """
     made: list[Connector] = []
     for spec in specs:
         if not spec.enabled:
@@ -189,7 +194,7 @@ def make_connectors(specs: list[SourceSpec]) -> list[Connector]:
             factory = getattr(_factory_module(spec), function)
         except AttributeError as exc:
             raise ConfigError(f"{spec.id}: cannot load {spec.factory}: {exc}") from exc
-        connector = factory(spec.id, spec.reader, spec.options)
+        connector = factory(spec.id, spec.reader, spec.options, act_names)
         guarded = spec.years is not None or spec.on_error != "fail"
         made.append(Guarded(connector, spec) if guarded else connector)
     return made

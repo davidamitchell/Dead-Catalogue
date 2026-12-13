@@ -10,7 +10,7 @@ import httpx
 import pytest
 
 from src.connector import Period, ReadContext, ShowRef, Stored, no_song_identity
-from src.connector_kit import merge_rows
+from src.dataset import merge_rows
 from src.db import connect, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
@@ -57,7 +57,9 @@ def build_dataset(fetcher, event_ids, *, archive_index=None, known_recordings=()
     events = jerrybase.collect(fetcher, event_ids)
     data = jerrybase.to_dataset(events)
     shows = [
-        ShowRef("jerrybase", e.show_date, e.show_number, "", e.label, tuple(e.archive_ids))
+        ShowRef(
+            "jerrybase", e.show_date, e.show_number, "Grateful Dead", e.label, tuple(e.archive_ids)
+        )
         for e in events
     ]
     stored = Stored(recordings={"archive_org": set(known_recordings)})

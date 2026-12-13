@@ -13,6 +13,8 @@ from src.sources.deadlyarchive import create
 
 FIXTURES = Path(__file__).parent / "fixtures" / "deadlyarchive"
 
+ACT_NAMES = {"grateful_dead": "Grateful Dead"}
+
 
 def _show(date: str, number: int = 1) -> ShowRef:
     return ShowRef("jerrybase", date, number, "Grateful Dead", "")
@@ -78,7 +80,7 @@ def test_the_registry_builds_it_from_configuration_alone():
     spec = SourceSpec(
         "deadlyarchive", "src.sources.deadlyarchive:create", "local", {"path": str(FIXTURES)}
     )
-    [made] = make_connectors([spec])
+    [made] = make_connectors([spec], ACT_NAMES)
     assert made.source_id == "deadlyarchive"
 
 

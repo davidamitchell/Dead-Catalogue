@@ -14,17 +14,17 @@ from pathlib import Path
 from typing import Any
 
 from src.config import ConfigError
-from src.connector import Batch, DateLevelRule, LayoutError, Period, ReadContext
-from src.connector_kit import (
-    ShowsConnector,
-    Skips,
-    join_place,
-    local_path,
-    new_dataset,
-    require_reader,
-    show_facts,
-    shows_by_date,
+from src.connector import (
+    NO_ACT_NAMES,
+    ActNames,
+    Batch,
+    DateLevelRule,
+    LayoutError,
+    Period,
+    ReadContext,
 )
+from src.connector_kit import ShowsConnector, local_path, require_reader, shows_by_date
+from src.dataset import Skips, join_place, new_dataset, setlist_row, show_facts
 
 SOURCE_NAME = "deadlyarchive-data (pinned local copy)"
 SET_NAMES = {"Set I": "Set 1", "Set II": "Set 2", "Set III": "Set 3"}
@@ -99,22 +99,20 @@ class DeadlyarchiveConnector(ShowsConnector):
         return Batch(data=data, skipped=skips.labelled())
 
     def _attach(self, data: dict[str, Any], date: str, number: int, show: dict[str, str]) -> None:
-        key = {"show_date": date, "show_number": number}
         fields = {"venue": show["venue"], "location": join_place(show["city"], show["state"])}
         data["facts"] += show_facts(self.source_id, date, number, _date_ref(date), fields)
         songs = self._songs.get(date)
         if songs:
-            data["setlists"].append(
-                {
-                    **key,
-                    "source_id": self.source_id,
-                    "source_ref": f"setlists.csv {date}",
-                    "songs": songs,
-                }
-            )
+            ref = f"setlists.csv {date}"
+            data["setlists"].append(setlist_row(self.source_id, date, number, ref, songs))
 
 
-def create(source_id: str, reader: str, options: dict[str, Any]) -> DeadlyarchiveConnector:
+def create(
+    source_id: str,
+    reader: str,
+    options: dict[str, Any],
+    act_names: ActNames = NO_ACT_NAMES,
+) -> DeadlyarchiveConnector:
     require_reader(source_id, reader, "local")
     directory = local_path(source_id, options)
     if not (directory / "shows.csv").exists() or not (directory / "setlists.csv").exists():

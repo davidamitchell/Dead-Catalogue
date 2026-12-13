@@ -17,8 +17,9 @@ from collections.abc import Callable, Collection
 from typing import Any
 from urllib.parse import quote
 
-from src.connector import Batch, Kind, Period, ReadContext
-from src.connector_kit import merge_rows, new_dataset, require_reader, unattached_row
+from src.connector import NO_ACT_NAMES, ActNames, Batch, Kind, Period, ReadContext
+from src.connector_kit import require_reader
+from src.dataset import merge_rows, new_dataset, unattached_row
 from src.fetch import Fetcher
 from src.matching import MATCHER_SOURCE, attachment_fact, build_assigner
 
@@ -82,7 +83,7 @@ def _as_text(value: Any) -> str:
 
 
 def parse_metadata(
-    body: str, show_date: str, show_numbers: list[int]
+    body: str, show_date: str, show_numbers: list[int], source_id: str = SOURCE_ID
 ) -> dict[str, list[dict[str, Any]]]:
     """Turn one item's metadata into recording rows (one per show) and recording facts.
 
@@ -96,14 +97,14 @@ def parse_metadata(
     for src_key, field in FIELDS.items():
         value = _as_text(meta[src_key]) if src_key in meta else ""
         if value:
-            facts.append(_fact(identifier, field, value, ref))
+            facts.append(_fact(source_id, identifier, field, value, ref))
     if "stream_only" in meta.get("collection", []):
-        facts.append(_fact(identifier, "stream_only", "yes", ref))
+        facts.append(_fact(source_id, identifier, "stream_only", "yes", ref))
     recordings = [
         {
             "show_date": show_date,
             "show_number": n,
-            "source_id": SOURCE_ID,
+            "source_id": source_id,
             "recording_id": identifier,
             "source_ref": ref,
         }
@@ -112,9 +113,9 @@ def parse_metadata(
     return {"recording_facts": facts, "recordings": recordings}
 
 
-def _fact(identifier: str, field: str, value: str, ref: str) -> dict[str, Any]:
+def _fact(source_id: str, identifier: str, field: str, value: str, ref: str) -> dict[str, Any]:
     return {
-        "source_id": SOURCE_ID,
+        "source_id": source_id,
         "recording_id": identifier,
         "field": field,
         "value": value,
@@ -129,6 +130,7 @@ def collect(
     *,
     identifiers: list[str] | None = None,
     known: Collection[str] = (),
+    source_id: str = SOURCE_ID,
 ) -> dict[str, Any]:
     """Fetch and parse the archive.org recordings of one date into a dataset.
 
@@ -138,7 +140,7 @@ def collect(
     if identifiers is None:
         identifiers = parse_search(fetcher.get(search_url(show_date)).text)
     data = new_dataset(
-        SOURCE_ID, SOURCE_NAME, tables=("recording_facts", "recordings", "unattached")
+        source_id, SOURCE_NAME, tables=("recording_facts", "recordings", "unattached")
     )
     for identifier in identifiers:
         if identifier in known:
@@ -147,17 +149,17 @@ def collect(
         ref = f"{METADATA_URL}{identifier}"
         if not numbers:
             data["unattached"].append(
-                unattached_row(SOURCE_ID, show_date, "no event could be decided", ref)
+                unattached_row(source_id, show_date, "no event could be decided", ref)
             )
             continue
         body = fetcher.get(ref).text
         if not json.loads(body).get("metadata"):
             # a removed or restricted item answers with an empty document
             data["unattached"].append(
-                unattached_row(SOURCE_ID, show_date, "item metadata is empty", ref)
+                unattached_row(source_id, show_date, "item metadata is empty", ref)
             )
             continue
-        part = parse_metadata(body, show_date, numbers)
+        part = parse_metadata(body, show_date, numbers, source_id)
         data["recording_facts"].extend(part["recording_facts"])
         data["recordings"].extend(part["recordings"])
     return data
@@ -227,6 +229,7 @@ class ArchiveOrgConnector:
                 decide,
                 identifiers=None if listing is None else listing.get(show_date, []),
                 known=known,
+                source_id=self.source_id,
             )
             part["facts"] = [
                 attachment_fact(r, reasons[r["recording_id"]]) for r in part["recordings"]
@@ -240,6 +243,11 @@ class ArchiveOrgConnector:
         return Batch(data=data)
 
 
-def create(source_id: str, reader: str, options: dict[str, Any]) -> ArchiveOrgConnector:
+def create(
+    source_id: str,
+    reader: str,
+    options: dict[str, Any],
+    act_names: ActNames = NO_ACT_NAMES,
+) -> ArchiveOrgConnector:
     require_reader(source_id, reader, "remote")
     return ArchiveOrgConnector(source_id, year_index=bool(options.get("year_index", True)))

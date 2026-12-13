@@ -8,18 +8,15 @@ import pytest
 
 from src.config import ConfigError
 from src.connector import Period, ShowRef
-from src.connector_kit import (
-    REPO_ROOT,
-    ShowsConnector,
+from src.connector_kit import REPO_ROOT, ShowsConnector, local_path, require_reader, shows_by_date
+from src.dataset import (
     Skips,
     join_place,
     labelled,
-    local_path,
     merge_rows,
     new_dataset,
-    require_reader,
+    setlist_row,
     show_facts,
-    shows_by_date,
     unattached_row,
 )
 
@@ -144,8 +141,21 @@ def test_local_path_keeps_an_absolute_path():
 
 def test_require_reader_rejects_a_reader_the_connector_does_not_build():
     require_reader("x", "local", "local")
-    with pytest.raises(ConfigError, match="x: the remote reader is not built yet"):
+    with pytest.raises(ConfigError, match="x: the remote reader is not built; only the local"):
         require_reader("x", "remote", "local")
+    with pytest.raises(ConfigError, match="only the remote and local readers are built"):
+        require_reader("x", "other", "remote", "local")
+
+
+def test_a_setlist_row_cites_its_source_and_page():
+    songs = [{"set": "Set 1", "position": 1, "song": "A"}]
+    assert setlist_row("x", "1977-05-08", 2, "ref", songs) == {
+        "show_date": "1977-05-08",
+        "show_number": 2,
+        "source_id": "x",
+        "source_ref": "ref",
+        "songs": songs,
+    }
 
 
 def test_a_shows_connector_has_nothing_new_to_report_and_is_a_shows_kind():

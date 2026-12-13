@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 if TYPE_CHECKING:
@@ -27,6 +28,11 @@ def no_song_identity(source_id: str, ref: str) -> str | None:
     """A SongIdentity for a catalogue in which no source claims a song by its own reference."""
     return None
 
+
+# catalogue act id -> the act's name; the composition root hands this to every connector factory
+# so a connector can name an act the way the catalogue does
+ActNames = Mapping[str, str]
+NO_ACT_NAMES: ActNames = MappingProxyType({})
 
 # a skip reason starting with this means a source gave nothing for the month
 INCOMPLETE = "incomplete"

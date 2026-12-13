@@ -75,12 +75,12 @@ CSV and JSON files in `data/` are the stored state between runs ([ADR-0011](../d
 
 ## Adding a source
 
-1. Add a module under `src/sources/` with a connector class and a `create(source_id, reader, options)` factory.
-   Use the shared building blocks in `src/connector_kit.py` (dataset skeleton, skip recording, fact rows, local path, reader check, merging, the `ShowsConnector` base) instead of writing them again.
+1. Add a module under `src/sources/` with a connector class and a `create(source_id, reader, options, act_names)` factory.
+   Use the shared building blocks instead of writing them again: `src/dataset.py` (dataset skeleton, fact, setlist and unattached rows, skip recording, merging) and `src/connector_kit.py` (local path, reader check, grouping shows by date, the `ShowsConnector` base).
 2. Add an entry to `config/sources.yaml`.
 3. Add one page under `docs/connectors/` and fixtures under `tests/fixtures/<source>/`.
 
-`src/pipeline.py`, `src/matching.py` and the store are not edited. `tests/test_connector_port.py` runs a fake connector through the pipeline to show this. It fails if a core module imports `src.sources`, and if a core module or core configuration (all of `config/` except the registry, `sources.yaml`, and the precedence table, `precedence.yaml`) contains the id, module name or web host of any connector.
+`src/pipeline.py`, `src/matching.py` and the store are not edited. `tests/test_connector_port.py` runs a fake connector through the pipeline to show this. It fails if a core module imports `src.sources`, and if a core module or core configuration (all of `config/` except the registry, `sources.yaml`, and the precedence table, `precedence.yaml`) contains the id, module name, web host or URL path prefix of any connector.
 
 A source's own settings are its `options` in `config/sources.yaml`, and a connector is built with them; it is not handed the core configuration. A connector module that names songs by a reference of its own offers `song_identity(ref)`, which gives the catalogue's song id for the reference; the registry passes these to the core as a `SongIdentity`.
 
