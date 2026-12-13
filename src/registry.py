@@ -14,7 +14,15 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
-from src.connector import INCOMPLETE, Batch, Connector, DateLevelRule, LayoutError, Period, ReadContext
+from src.connector import (
+    INCOMPLETE,
+    Batch,
+    Connector,
+    DateLevelRule,
+    LayoutError,
+    Period,
+    ReadContext,
+)
 from src.fetch import FetchError
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "sources.yaml"
