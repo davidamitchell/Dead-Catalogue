@@ -1504,7 +1504,7 @@ One item, two parts, done together because the schema review depends on what is 
 
 ## W-0070
 
-status: needing_refinement
+status: active
 created: 2026-12-13
 updated: 2026-12-13
 
@@ -1588,7 +1588,7 @@ Audit 2026-12-13 (Clean Code, duplication). `merge_rows` in `src/sources/archive
 
 ## W-0074
 
-status: needing_refinement
+status: active
 created: 2026-12-13
 updated: 2026-12-13
 
@@ -1608,7 +1608,7 @@ Audit 2026-12-13 (Clean Code). `scripts/populate.py` `main` is long and holds br
 
 ## W-0075
 
-status: needing_refinement
+status: active
 created: 2026-12-13
 updated: 2026-12-13
 
@@ -1629,7 +1629,7 @@ Pipeline-stage review 2026-12-13. `docs/architecture.md` and ADR-0018 name the s
 
 ## W-0076
 
-status: needing_refinement
+status: active
 created: 2026-12-13
 updated: 2026-12-13
 
