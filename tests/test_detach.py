@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from src.connector import DateLevelRule
+from src.connector import DateLevelRule, no_song_identity
 from src.db import connect, load_dataset
 from src.detach import detach_from_multi_show_dates
 from src.registry import date_level_rules, load_sources
@@ -33,8 +33,12 @@ def _attached(source_id: str, date: str, number: int, ref: str) -> dict[str, obj
 def conn(tmp_path: Path) -> sqlite3.Connection:
     conn = connect(tmp_path / "t.db")
     for number in (1, 2):  # the same record on both shows of 1970-01-01
-        load_dataset(conn, _attached("dated", "1970-01-01", number, "file 1970-01-01"))
-    load_dataset(conn, _attached("dated", "1970-02-02", 1, "file 1970-02-02"))  # one show only
+        load_dataset(
+            conn, _attached("dated", "1970-01-01", number, "file 1970-01-01"), no_song_identity
+        )
+    load_dataset(
+        conn, _attached("dated", "1970-02-02", 1, "file 1970-02-02"), no_song_identity
+    )  # one show only
     return conn
 
 

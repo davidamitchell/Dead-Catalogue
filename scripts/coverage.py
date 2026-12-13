@@ -8,8 +8,9 @@ from src.coverage import coverage, load_reference
 from src.db import connect
 from src.export import import_all
 from src.precedence import load_precedence
+from src.registry import configured_song_identity
 
 conn = connect(":memory:")
-import_all(conn, "data")
+import_all(conn, "data", configured_song_identity())
 order = load_precedence().fields.get("setlist", [])
 print(json.dumps(coverage(conn, load_reference(), order), indent=2))

@@ -12,7 +12,7 @@ import pytest
 
 from src.db import connect, rebuild_conflicts
 from src.export import import_all
-from src.registry import date_level_rules, load_sources
+from src.registry import configured_song_identity, date_level_rules, load_sources
 
 DATA = Path(__file__).parent.parent / "data"
 FIRST_DATE = "1965-01-01"
@@ -27,7 +27,7 @@ def _csv_rows(name: str) -> list[dict[str, str]]:
 @pytest.fixture(scope="module")
 def committed(tmp_path_factory: pytest.TempPathFactory) -> Iterator[sqlite3.Connection]:
     conn = connect(tmp_path_factory.mktemp("invariants") / "committed.db")
-    import_all(conn, DATA)
+    import_all(conn, DATA, configured_song_identity())
     yield conn
     conn.close()
 

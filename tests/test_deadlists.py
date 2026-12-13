@@ -6,6 +6,7 @@ from pathlib import Path
 
 import httpx
 
+from src.connector import no_song_identity
 from src.connector_kit import merge_rows
 from src.db import connect, load_dataset
 from src.fetch import Fetcher
@@ -89,7 +90,7 @@ def test_two_sources_give_two_setlist_versions_and_no_first_source_wins(tmp_path
     part, _ = deadlists.collect(_fetcher(tmp_path), 1977, [("1977-05-08", 1, "Grateful Dead")])
     merge_rows(data, part)
     conn = connect(tmp_path / "x.db")
-    load_dataset(conn, data)
+    load_dataset(conn, data, no_song_identity)
     sources = {
         r[0]
         for r in conn.execute(

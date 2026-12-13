@@ -37,7 +37,7 @@ def _db(extra=None):
         ],
     }
     data.update(extra or {})
-    load_dataset(conn, data)
+    load_dataset(conn, data, configured_song_identity())
     return conn
 
 
@@ -88,6 +88,7 @@ def test_two_songs_with_one_normalised_name_are_ambiguous_and_never_merged():
                 _show("1977-05-06", "deadlists", [("JAM", "")]),
             ],
         },
+        configured_song_identity(),
     )
     assert _ids(conn, "deadlists")["JAM"] is None
 
@@ -103,6 +104,7 @@ def test_a_curated_alias_resolves_a_spelling_that_normalisation_cannot():
             "sources": [],
             "setlists": [_show("1977-05-06", "deadlists", [("New Minglewood", "")])],
         },
+        configured_song_identity(),
     )
     assert _ids(conn, "deadlists")["New Minglewood"] == "jb-9"
 
@@ -140,6 +142,7 @@ def test_the_core_resolves_a_song_by_the_identity_a_source_offers():
                 _show("1977-05-05", "fake", [("Dark Star", "song/xyz"), ("Jam", "other")])
             ],
         },
+        configured_song_identity(),
     )
     identity = lambda source, ref: "s-1" if (source, ref) == ("fake", "song/xyz") else None  # noqa: E731
     resolve_songs(conn, identity)

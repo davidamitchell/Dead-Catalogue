@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from src.connector import SongIdentity
 from src.db import LoadResult, connect, load_dataset
 from src.export import export_all, import_all
 from src.queries import per_decade
@@ -33,11 +34,15 @@ class Reload:
 
 
 def reload_and_compare(
-    conn: sqlite3.Connection, datasets: list[dict[str, Any]], before_dir: Path, after_dir: Path
+    conn: sqlite3.Connection,
+    datasets: list[dict[str, Any]],
+    identity: SongIdentity,
+    before_dir: Path,
+    after_dir: Path,
 ) -> Reload:
     """Export, load every dataset again, export again."""
     before = digest(export_all(conn, before_dir))
-    loads = [load_dataset(conn, d) for d in datasets]
+    loads = [load_dataset(conn, d, identity) for d in datasets]
     return Reload(before, digest(export_all(conn, after_dir)), loads)
 
 
@@ -48,14 +53,18 @@ class Restart:
 
 
 def restart_from_files(
-    db_path: Path, data_dir: Path, datasets: list[dict[str, Any]], out_dir: Path
+    db_path: Path,
+    data_dir: Path,
+    datasets: list[dict[str, Any]],
+    identity: SongIdentity,
+    out_dir: Path,
 ) -> Restart:
     """A fresh database built only from the written files, loaded again, then exported."""
     fresh = connect(db_path)
     try:
-        import_all(fresh, data_dir)
+        import_all(fresh, data_dir, identity)
         for d in datasets:
-            load_dataset(fresh, d)
+            load_dataset(fresh, d, identity)
         return Restart(digest(export_all(fresh, out_dir)), per_decade(fresh))
     finally:
         fresh.close()

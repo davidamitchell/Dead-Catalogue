@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config import CATALOGUE
+from src.connector import SongIdentity
 from src.songs import resolve_songs
 
 SCHEMA = """
@@ -316,8 +317,14 @@ def _text(record: dict[str, Any], key: str, kind: str) -> str:
     return value
 
 
-def load_dataset(conn: sqlite3.Connection, data: dict[str, Any]) -> LoadResult:
-    """Load a dataset in one transaction. Returns table row counts afterwards."""
+def load_dataset(
+    conn: sqlite3.Connection, data: dict[str, Any], identity: SongIdentity
+) -> LoadResult:
+    """Load a dataset in one transaction. Returns table row counts afterwards.
+
+    `identity` says which canonical song a source's own song reference means; the caller
+    supplies it, so the store reads no configuration.
+    """
     sources = data.get("sources", [])
     facts = data.get("facts", [])
     recordings = data.get("recordings", [])
@@ -438,7 +445,7 @@ def load_dataset(conn: sqlite3.Connection, data: dict[str, Any]) -> LoadResult:
         )
         record_lookup(conn)
         rebuild_conflicts(conn)
-        resolve_songs(conn)
+        resolve_songs(conn, identity)
     return counts(conn)
 
 

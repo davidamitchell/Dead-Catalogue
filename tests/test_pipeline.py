@@ -9,7 +9,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from src.connector import Period, ReadContext, ShowRef, Stored
+from src.connector import Period, ReadContext, ShowRef, Stored, no_song_identity
 from src.connector_kit import merge_rows
 from src.db import connect, load_dataset
 from src.export import export_all, import_all
@@ -75,7 +75,7 @@ def build_dataset(fetcher, event_ids, *, archive_index=None, known_recordings=()
 def loaded(tmp_path: Path):
     data = build_dataset(_fetcher(tmp_path), EVENTS)
     conn = connect(tmp_path / "c.db")
-    load_dataset(conn, data)
+    load_dataset(conn, data, no_song_identity)
     return conn, data
 
 
@@ -165,7 +165,7 @@ def test_second_load_and_second_build_give_identical_exports(tmp_path, loaded):
     one = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in export_all(conn, tmp_path / "a")
     }
-    load_dataset(conn, data)
+    load_dataset(conn, data, no_song_identity)
     two = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in export_all(conn, tmp_path / "b")
     }
@@ -178,8 +178,8 @@ def test_loading_the_same_data_on_top_of_restored_files_changes_nothing(tmp_path
     conn, data = loaded
     one = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "a")}
     restored = connect(tmp_path / "restored.db")
-    import_all(restored, tmp_path / "a")
-    load_dataset(restored, data)
+    import_all(restored, tmp_path / "a", no_song_identity)
+    load_dataset(restored, data, no_song_identity)
     two = {p.name: p.read_bytes() for p in export_all(restored, tmp_path / "b")}
     assert one == two
 

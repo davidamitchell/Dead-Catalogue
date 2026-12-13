@@ -8,6 +8,7 @@ from pathlib import Path
 
 import httpx
 
+from src.connector import no_song_identity
 from src.db import connect, load_dataset
 from src.export import export_all
 from src.fetch import Fetcher
@@ -52,11 +53,11 @@ def test_all_recordings_attach_to_one_event(tmp_path: Path) -> None:
 def test_second_run_gives_same_rows_and_exports(tmp_path: Path) -> None:
     data = collect(_fetcher(tmp_path), "1977-05-08", lambda _i: [1])
     conn = connect(tmp_path / "c.db")
-    first = load_dataset(conn, data)
+    first = load_dataset(conn, data, no_song_identity)
     one = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in export_all(conn, tmp_path / "a")
     }
-    second = load_dataset(conn, data)
+    second = load_dataset(conn, data, no_song_identity)
     two = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in export_all(conn, tmp_path / "b")
     }

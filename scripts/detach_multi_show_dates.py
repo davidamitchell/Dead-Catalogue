@@ -16,17 +16,19 @@ from pathlib import Path
 from src.db import connect, rebuild_conflicts
 from src.detach import detach_from_multi_show_dates
 from src.export import export_all, import_all
-from src.registry import date_level_rules, load_sources
+from src.registry import date_level_rules, load_sources, song_identity
 from src.songs import resolve_songs
 
 
 def main(data_dir: Path) -> None:
     with tempfile.TemporaryDirectory() as scratch:
         conn = connect(Path(scratch) / "detach.db")
-        import_all(conn, data_dir)
-        removed = detach_from_multi_show_dates(conn, date_level_rules(load_sources()))
+        specs = load_sources()
+        identity = song_identity(specs)
+        import_all(conn, data_dir, identity)
+        removed = detach_from_multi_show_dates(conn, date_level_rules(specs))
         rebuild_conflicts(conn)
-        resolve_songs(conn)
+        resolve_songs(conn, identity)
         export_all(conn, data_dir)
         conn.close()
     for (source_id, table), rows in sorted(removed.items()):

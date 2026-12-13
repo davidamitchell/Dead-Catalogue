@@ -26,13 +26,14 @@ from src.batches import (
     resolve_run_id,
     run_batches,
 )
+from src.connector import SongIdentity
 from src.db import connect, counts, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
 from src.pipeline import build_month
 from src.queries import per_decade
 from src.recheck import stored_state
-from src.registry import load_sources, make_connectors
+from src.registry import load_sources, make_connectors, song_identity
 from src.runlog import event
 from src.runplan import RunSettings, Selection
 from src.verify import reload_and_compare, restart_from_files
@@ -57,11 +58,13 @@ def prepare_workspace(out: Path) -> Path:
     return db
 
 
-def restore(conn: sqlite3.Connection, out: Path, committed: Path, resume: bool) -> None:
+def restore(
+    conn: sqlite3.Connection, out: Path, committed: Path, resume: bool, identity: SongIdentity
+) -> None:
     """Start from the committed files, or from this run's own files when resuming."""
     source = out / "data" if resume and (out / "data").exists() else committed
     if source.exists():
-        event(log, "restored", rows=import_all(conn, source), source=str(source))
+        event(log, "restored", rows=import_all(conn, source, identity), source=str(source))
 
 
 def fetch_and_load(
@@ -71,6 +74,7 @@ def fetch_and_load(
     selection: Selection,
     settings: RunSettings,
     datasets: list[dict[str, Any]],
+    identity: SongIdentity,
 ) -> BatchReport:
     """Build and load each month. Exports are rewritten after every batch so a timeout keeps them."""
     requests: Counter[str] = Counter()
@@ -107,6 +111,7 @@ def fetch_and_load(
             run_id,
             selection.batch_keys(),
             build,
+            identity,
             after_load=lambda key: _write_exports(conn, out),
             deadline=settings.deadline(time.monotonic),
         )
@@ -124,11 +129,16 @@ def _write_exports(conn: sqlite3.Connection, out: Path) -> None:
 
 
 def record_finished_run(
-    conn: sqlite3.Connection, run_id: str, started: str, note: str, datasets: list[dict[str, Any]]
+    conn: sqlite3.Connection,
+    run_id: str,
+    started: str,
+    note: str,
+    datasets: list[dict[str, Any]],
+    identity: SongIdentity,
 ) -> None:
     ledger = {"runs": [finished_row(run_id, started, _now(), note)]}
     datasets.append(ledger)
-    load_dataset(conn, ledger)
+    load_dataset(conn, ledger, identity)
 
 
 def write_stats(out: Path, stats: Any) -> None:
@@ -137,12 +147,16 @@ def write_stats(out: Path, stats: Any) -> None:
     )
 
 
-def verify_repeatable(conn: sqlite3.Connection, out: Path, datasets: list[dict[str, Any]]) -> bool:
+def verify_repeatable(
+    conn: sqlite3.Connection, out: Path, datasets: list[dict[str, Any]], identity: SongIdentity
+) -> bool:
     """Reload and restart from files must change neither exports nor query results."""
-    reload = reload_and_compare(conn, datasets, out / "data", out / "data_rerun")
+    reload = reload_and_compare(conn, datasets, identity, out / "data", out / "data_rerun")
     stats = per_decade(conn)
     write_stats(out, stats)
-    restart = restart_from_files(out / "restart.db", out / "data", datasets, out / "data_restart")
+    restart = restart_from_files(
+        out / "restart.db", out / "data", datasets, identity, out / "data_restart"
+    )
     event(log, "unattached", rows=conn.execute("SELECT * FROM unattached").fetchall())
     event(log, "counts", counts=str(counts(conn)))
     return reload.identical and reload.before == restart.digest and stats == restart.stats
@@ -154,9 +168,10 @@ def populate(selection: Selection, settings: RunSettings, out: Path, committed: 
     run_id = resolve_run_id(out, settings.run_id or selection.default_run_id(), settings.resume)
     conn = connect(prepare_workspace(out))
     datasets: list[dict[str, Any]] = []
+    identity = song_identity(load_sources())
     try:
-        restore(conn, out, committed, settings.resume)
-        report = fetch_and_load(conn, out, run_id, selection, settings, datasets)
+        restore(conn, out, committed, settings.resume, identity)
+        report = fetch_and_load(conn, out, run_id, selection, settings, datasets, identity)
         if report.failed:
             export_all(conn, out / "data")
             event(
@@ -169,8 +184,8 @@ def populate(selection: Selection, settings: RunSettings, out: Path, committed: 
             event(log, "continue", reason="time budget used", done=len(report.loaded))
             return 0
         clear_markers(conn)
-        record_finished_run(conn, run_id, started, selection.describe(), datasets)
-        repeatable = verify_repeatable(conn, out, datasets)
+        record_finished_run(conn, run_id, started, selection.describe(), datasets, identity)
+        repeatable = verify_repeatable(conn, out, datasets, identity)
     finally:
         conn.close()
     if not repeatable:

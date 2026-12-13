@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from src.connector import no_song_identity
 from src.db import TABLES, DatasetError, connect, load_dataset
 from src.export import export_all, table_rows
 from src.main import check, main
@@ -23,16 +24,16 @@ def _rows(conn, table):
 
 def test_loading_twice_changes_nothing(dummy):
     conn = connect(":memory:")
-    first = load_dataset(conn, dummy)
+    first = load_dataset(conn, dummy, no_song_identity)
     snapshot = {t: _rows(conn, t) for t in ("events", "facts", "recordings", "conflicts")}
-    second = load_dataset(conn, dummy)
+    second = load_dataset(conn, dummy, no_song_identity)
     assert first == second
     assert snapshot == {t: _rows(conn, t) for t in snapshot}
 
 
 def test_disagreeing_sources_keep_both_values_and_log_a_conflict(dummy):
     conn = connect(":memory:")
-    load_dataset(conn, dummy)
+    load_dataset(conn, dummy, no_song_identity)
     venues = conn.execute(
         "SELECT value, source_id FROM facts WHERE field='venue' AND show_date='2000-01-01'"
         " ORDER BY source_id"
@@ -46,7 +47,7 @@ def test_disagreeing_sources_keep_both_values_and_log_a_conflict(dummy):
 
 def test_agreeing_sources_log_no_conflict(dummy):
     conn = connect(":memory:")
-    load_dataset(conn, dummy)
+    load_dataset(conn, dummy, no_song_identity)
     assert conn.execute("SELECT COUNT(*) FROM conflicts WHERE field='city'").fetchone()[0] == 0
 
 
@@ -57,20 +58,20 @@ def test_first_source_does_not_win_and_order_does_not_matter(dummy):
     b_only["facts"] = [f for f in dummy["facts"] if f["source_id"] == "dummy_b"]
 
     forward, backward = connect(":memory:"), connect(":memory:")
-    load_dataset(forward, a_only)
-    load_dataset(forward, b_only)
-    load_dataset(backward, b_only)
-    load_dataset(backward, a_only)
+    load_dataset(forward, a_only, no_song_identity)
+    load_dataset(forward, b_only, no_song_identity)
+    load_dataset(backward, b_only, no_song_identity)
+    load_dataset(backward, a_only, no_song_identity)
     for table in ("facts", "conflicts"):
         assert _rows(forward, table) == _rows(backward, table)
 
 
 def test_a_source_changing_its_value_adds_a_row_and_a_conflict(dummy):
     conn = connect(":memory:")
-    load_dataset(conn, dummy)
+    load_dataset(conn, dummy, no_song_identity)
     changed = copy.deepcopy(dummy)
     changed["facts"] = [dict(dummy["facts"][0], value="Venue Uno")]
-    load_dataset(conn, changed)
+    load_dataset(conn, changed, no_song_identity)
     values = {
         v
         for (v,) in conn.execute(
@@ -82,7 +83,7 @@ def test_a_source_changing_its_value_adds_a_row_and_a_conflict(dummy):
 
 def test_early_and_late_shows_are_separate_events(dummy):
     conn = connect(":memory:")
-    load_dataset(conn, dummy)
+    load_dataset(conn, dummy, no_song_identity)
     events = conn.execute(
         "SELECT show_number FROM events WHERE show_date='2000-02-02' ORDER BY 1"
     ).fetchall()
@@ -102,7 +103,7 @@ def test_bad_record_loads_nothing(dummy, mutate):
     mutate(dummy)
     conn = connect(":memory:")
     with pytest.raises(DatasetError):
-        load_dataset(conn, dummy)
+        load_dataset(conn, dummy, no_song_identity)
     assert conn.execute("SELECT COUNT(*) FROM facts").fetchone()[0] == 0
     assert conn.execute("SELECT COUNT(*) FROM sources").fetchone()[0] == 0
 
@@ -111,22 +112,22 @@ def test_fact_for_unknown_source_is_rejected(dummy):
     dummy["facts"][0]["source_id"] = "nobody"
     conn = connect(":memory:")
     with pytest.raises(Exception):  # noqa: B017 - sqlite3.IntegrityError
-        load_dataset(conn, dummy)
+        load_dataset(conn, dummy, no_song_identity)
     assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
 
 
 def test_exports_are_byte_identical_across_runs(dummy, tmp_path):
     conn = connect(":memory:")
-    load_dataset(conn, dummy)
+    load_dataset(conn, dummy, no_song_identity)
     first = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "a")}
-    load_dataset(conn, dummy)
+    load_dataset(conn, dummy, no_song_identity)
     second = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "b")}
     assert first == second
     assert set(first) == {f"{t}.csv" for t in TABLES}
 
 
 def test_check_command_passes_on_dummy_data(tmp_path):
-    assert check(DUMMY, tmp_path) == 0
+    assert check(DUMMY, tmp_path, no_song_identity) == 0
 
 
 def test_cli_load_and_export(tmp_path):
@@ -165,7 +166,7 @@ A = [
 
 def test_setlist_loads_as_one_version_with_ordered_performances_and_segues():
     conn = connect(":memory:")
-    load_dataset(conn, {**_src(), "setlists": [_setlist(list(reversed(A)))]})
+    load_dataset(conn, {**_src(), "setlists": [_setlist(list(reversed(A)))]}, no_song_identity)
     rows = conn.execute("SELECT position, song_raw, segue FROM performances ORDER BY position")
     assert rows.fetchall() == [(1, "Dark Star", 1), (2, "St. Stephen", 0)]
     assert conn.execute("SELECT COUNT(*) FROM setlist_versions").fetchone()[0] == 1
@@ -175,7 +176,7 @@ def test_changed_setlist_is_a_second_version_and_nothing_is_overwritten():
     conn = connect(":memory:")
     b = [{**A[0], "segue": False}, A[1]]
     for songs in (A, b, A):  # A, then B, then A again
-        load_dataset(conn, {**_src(), "setlists": [_setlist(songs)]})
+        load_dataset(conn, {**_src(), "setlists": [_setlist(songs)]}, no_song_identity)
     assert conn.execute("SELECT COUNT(*) FROM setlist_versions").fetchone()[0] == 2
     assert conn.execute("SELECT COUNT(*) FROM performances").fetchone()[0] == 4
 
@@ -185,6 +186,7 @@ def test_two_shows_one_date_are_two_events_with_default_act():
     load_dataset(
         conn,
         {**_src(), "setlists": [_setlist(A, number=1), _setlist(A, number=2)]},
+        no_song_identity,
     )
     assert conn.execute("SELECT show_number, act_id FROM events ORDER BY 1").fetchall() == [
         (1, "grateful_dead"),
@@ -195,23 +197,27 @@ def test_two_shows_one_date_are_two_events_with_default_act():
 def test_changing_an_events_act_is_rejected():
     conn = connect(":memory:")
     ev = {"show_date": "1970-02-14", "show_number": 1}
-    load_dataset(conn, {"events": [{**ev, "act_id": "dead_and_company"}]})
+    load_dataset(conn, {"events": [{**ev, "act_id": "dead_and_company"}]}, no_song_identity)
     with pytest.raises(DatasetError):
-        load_dataset(conn, {"events": [{**ev, "act_id": "grateful_dead"}]})
+        load_dataset(conn, {"events": [{**ev, "act_id": "grateful_dead"}]}, no_song_identity)
 
 
 def test_alias_cannot_move_to_another_song():
     conn = connect(":memory:")
-    load_dataset(conn, {"songs": [{"song_id": "a", "name": "A", "aliases": ["Alpha"]}]})
+    load_dataset(
+        conn, {"songs": [{"song_id": "a", "name": "A", "aliases": ["Alpha"]}]}, no_song_identity
+    )
     with pytest.raises(DatasetError):
-        load_dataset(conn, {"songs": [{"song_id": "b", "name": "B", "aliases": ["Alpha"]}]})
+        load_dataset(
+            conn, {"songs": [{"song_id": "b", "name": "B", "aliases": ["Alpha"]}]}, no_song_identity
+        )
 
 
 def test_bad_setlist_loads_nothing():
     conn = connect(":memory:")
     bad = _setlist([A[0], {**A[1], "position": 1}])
     with pytest.raises(DatasetError):
-        load_dataset(conn, {**_src(), "setlists": [bad]})
+        load_dataset(conn, {**_src(), "setlists": [bad]}, no_song_identity)
     assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
 
 

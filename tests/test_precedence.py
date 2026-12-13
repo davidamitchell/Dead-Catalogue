@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from src.config import ConfigError
+from src.connector import no_song_identity
 from src.db import connect, load_dataset
 from src.export import table_rows
 from src.precedence import Precedence, load_precedence, resolve
@@ -31,6 +32,7 @@ def _db(*facts: tuple[str, str, str]):
                 for f, v, s in facts
             ],
         },
+        no_song_identity,
     )
     return conn
 

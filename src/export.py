@@ -14,6 +14,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import IO
 
+from src.connector import SongIdentity
 from src.db import TABLES, assign_event_ids, rebuild_conflicts, record_lookup
 from src.songs import resolve_songs
 
@@ -56,7 +57,7 @@ def export_all(conn: sqlite3.Connection, out_dir: str | Path) -> list[Path]:
     return written
 
 
-def import_all(conn: sqlite3.Connection, data_dir: str | Path) -> int:
+def import_all(conn: sqlite3.Connection, data_dir: str | Path, identity: SongIdentity) -> int:
     """Load every table's CSV from ``data_dir`` into the database. Returns rows read.
 
     Empty cells become NULL, except in NOT NULL columns, where they stay empty text. The database should be
@@ -96,5 +97,5 @@ def import_all(conn: sqlite3.Connection, data_dir: str | Path) -> int:
         assign_event_ids(conn)
         record_lookup(conn)
     rebuild_conflicts(conn)
-    resolve_songs(conn)
+    resolve_songs(conn, identity)
     return total

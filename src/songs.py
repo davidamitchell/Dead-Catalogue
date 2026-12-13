@@ -15,7 +15,6 @@ from collections import defaultdict
 
 from src.config import CATALOGUE
 from src.connector import SongIdentity
-from src.registry import configured_song_identity
 
 NON_WORD = re.compile(r"[^a-z0-9]+")
 
@@ -25,9 +24,8 @@ def normalise(name: str) -> str:
     return text[4:] if text.startswith("the ") else text
 
 
-def resolve_songs(conn: sqlite3.Connection, identity: SongIdentity | None = None) -> None:
+def resolve_songs(conn: sqlite3.Connection, identity: SongIdentity) -> None:
     """Rebuild derived songs, aliases and `performances.song_id` from the stored rows."""
-    identity = identity or configured_song_identity()
     claimed: dict[tuple[str, str], str] = {}
     for source, ref, name in conn.execute(
         "SELECT source_id, source_song_ref, MIN(song_raw) FROM performances"

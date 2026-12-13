@@ -390,3 +390,18 @@ def test_a_source_set_to_fail_raises_the_layout_error(tmp_path, monkeypatch):
     [made] = make_connectors(load_sources(path))
     with pytest.raises(LayoutError):
         _read(made)
+
+
+def _imports(path):
+    found = set()
+    for node in ast.walk(ast.parse(path.read_text())):
+        if isinstance(node, ast.ImportFrom):
+            found |= {node.module or ""} | {f"{node.module}.{a.name}" for a in node.names}
+        elif isinstance(node, ast.Import):
+            found |= {a.name for a in node.names}
+    return found
+
+
+def test_the_store_does_not_import_the_composition_root():
+    for name in ("songs.py", "db.py"):
+        assert "src.registry" not in _imports(SRC / name), name

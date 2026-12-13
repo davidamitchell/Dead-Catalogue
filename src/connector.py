@@ -22,6 +22,12 @@ Kind = Literal["shows", "recordings"]
 # `song_identity(ref)`; the core stores and resolves the id and never reads the reference.
 SongIdentity = Callable[[str, str], str | None]
 
+
+def no_song_identity(source_id: str, ref: str) -> str | None:
+    """A SongIdentity for a catalogue in which no source claims a song by its own reference."""
+    return None
+
+
 # a skip reason starting with this means a source gave nothing for the month
 INCOMPLETE = "incomplete"
 

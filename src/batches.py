@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from src.connector import INCOMPLETE, LayoutError
+from src.connector import INCOMPLETE, LayoutError, SongIdentity
 from src.db import DatasetError, load_dataset
 from src.fetch import FetchError
 from src.runlog import event
@@ -57,6 +57,7 @@ def run_batches(
     run_id: str,
     keys: list[str],
     build: Callable[[str], dict[str, Any]],
+    identity: SongIdentity,
     after_load: Callable[[str], None] | None = None,
     deadline: float | None = None,
     clock: Callable[[], float] = time.monotonic,
@@ -76,7 +77,7 @@ def run_batches(
             data = build(key)
             # the marker rides in the batch's own transaction
             data = {**data, "runs": [*data.get("runs", []), _marker(run_id, key)]}
-            load_dataset(conn, data)
+            load_dataset(conn, data, identity)
             if after_load:
                 after_load(key)
         except SURVIVABLE as exc:

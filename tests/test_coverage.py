@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from src.connector import no_song_identity
 from src.coverage import Reference, coverage, load_reference
 from src.db import connect, load_dataset
 
@@ -38,6 +39,7 @@ def _db():
                 },
             ],
         },
+        no_song_identity,
     )
     return conn
 
