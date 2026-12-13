@@ -2,7 +2,9 @@
 
 A batch is built, then loaded together with a completion marker in one
 transaction, so a batch is either fully in the database with its marker or not
-there at all. A batch that raises is recorded and the run goes on; an interrupt
+there at all. A batch that fails in a way it is meant to survive (a fetch failure or invalid
+data) is recorded and the run goes on; any other exception is a programming
+error and ends the run with its traceback. An interrupt
 (Ctrl-C, SIGTERM turned into an exit) stops the run and keeps finished batches.
 Markers belong to a run id: re-running with the same id skips finished batches
 and retries the rest; a new id checks everything again.
@@ -19,11 +21,13 @@ from pathlib import Path
 from typing import Any
 
 from src.connector import INCOMPLETE
-from src.db import load_dataset
+from src.db import DatasetError, load_dataset
+from src.fetch import FetchError
 from src.runlog import event
 
 log = logging.getLogger("batches")
 MARKER = "batch"
+SURVIVABLE = (FetchError, DatasetError)  # a batch may fail like this and the run goes on
 
 
 @dataclass
@@ -71,7 +75,7 @@ def run_batches(
             load_dataset(conn, data)
             if after_load:
                 after_load(key)
-        except Exception as exc:
+        except SURVIVABLE as exc:
             reason = f"{type(exc).__name__}: {exc}"
             report.failed[key] = reason
             event(log, "batch_failed", level=logging.ERROR, batch=key, reason=reason)
@@ -82,6 +86,23 @@ def run_batches(
             log, "progress", batch=key, done=len(report.loaded) + len(report.skipped), of=len(keys)
         )
     return report
+
+
+def clear_markers(conn: sqlite3.Connection) -> None:
+    """Drop every batch marker. Markers only serve a resume; a finished run no longer needs them."""
+    with conn:
+        conn.execute("DELETE FROM runs WHERE status = ?", (MARKER,))
+
+
+def finished_row(run_id: str, started_at: str, finished_at: str, note: str) -> dict[str, str]:
+    """The ledger row for a run that finished well."""
+    return {
+        "run_id": run_id,
+        "started_at": started_at,
+        "finished_at": finished_at,
+        "status": "ok",
+        "note": note,
+    }
 
 
 def partial_rows(run_id: str, key: str, skipped: list[tuple[str, str]]) -> list[dict[str, str]]:
