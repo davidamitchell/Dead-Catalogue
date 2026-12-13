@@ -11,10 +11,10 @@ import pytest
 
 from src import config as cfg
 from src.connector import Period, ReadContext, ShowRef, Stored
+from src.connector_kit import merge_rows
 from src.db import connect, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
-from src.pipeline import _merge
 from src.sources import jerrybase
 from src.sources.archive_org import ArchiveOrgConnector
 
@@ -68,7 +68,7 @@ def build_dataset(fetcher, event_ids, *, archive_index=None, known_recordings=()
         for month in sorted({e.show_date[5:7] for e in events if e.show_date[:4] == year}):
             period = Period(int(year), int(month))
             ctx = ReadContext(fetcher, cfg.load(), stored, shows, connector.new_dates(period, ctx))
-            _merge(data, connector.read(period, ctx).data)
+            merge_rows(data, connector.read(period, ctx).data)
     return data
 
 

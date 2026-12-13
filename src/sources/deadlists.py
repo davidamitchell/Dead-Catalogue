@@ -16,8 +16,15 @@ from typing import Any
 
 from bs4 import BeautifulSoup, Tag
 
-from src.config import ConfigError
-from src.connector import Batch, Kind, LayoutError, Period, ReadContext
+from src.connector import Batch, LayoutError, Period, ReadContext
+from src.connector_kit import (
+    ShowsConnector,
+    Skips,
+    labelled,
+    new_dataset,
+    require_reader,
+    show_facts,
+)
 from src.fetch import Fetcher, FetchError
 
 SOURCE_ID = "deadlists"
@@ -133,26 +140,15 @@ def collect(
 
     Returns (dataset part, skipped [(date, reason)]).
     """
-    data: dict[str, Any] = {
-        "sources": [{"source_id": SOURCE_ID, "name": SOURCE_NAME}],
-        "facts": [],
-        "setlists": [],
-        "unattached": [],
-    }
-    skipped: list[tuple[str, str]] = []
-
-    def skip(date: str, reason: str, ref: str) -> None:
-        skipped.append((date, reason))
-        data["unattached"].append(
-            {"source_id": SOURCE_ID, "source_ref": ref, "show_date": date, "reason": reason}
-        )
-
+    data = new_dataset(SOURCE_ID, SOURCE_NAME)
+    skips = Skips(SOURCE_ID, data)
+    skip = skips.record
     try:
         rows = parse_year(fetcher.get(year_url(year)).text)
     except FetchError as exc:
         for date, _number, _band in wanted:
             skip(date, f"year list fetch failed: {exc}", year_url(year))
-        return data, skipped
+        return data, skips.skipped
     by_date: dict[str, list[YearRow]] = {}
     for row in rows:
         by_date.setdefault(row.show_date, []).append(row)
@@ -182,43 +178,32 @@ def collect(
         if not show.songs or show.declared_total != len(show.songs):
             skip(date, f"parsed {len(show.songs)} songs, page says {show.declared_total}", ref)
             continue
-        key = {"show_date": date, "show_number": number}
         data["setlists"].append(
-            {**key, "source_id": SOURCE_ID, "source_ref": ref, "songs": show.songs}
+            {
+                "show_date": date,
+                "show_number": number,
+                "source_id": SOURCE_ID,
+                "source_ref": ref,
+                "songs": show.songs,
+            }
         )
-        for name, value in (("venue", show.venue), ("location", show.location)):
-            if value:
-                data["facts"].append(
-                    {
-                        **key,
-                        "field": name,
-                        "value": value,
-                        "source_id": SOURCE_ID,
-                        "source_ref": ref,
-                    }
-                )
-    return data, skipped
+        fields = {"venue": show.venue, "location": show.location}
+        data["facts"] += show_facts(SOURCE_ID, date, number, ref, fields)
+    return data, skips.skipped
 
 
-class DeadlistsConnector:
+class DeadlistsConnector(ShowsConnector):
     """Shows connector that follows: setlists and venue facts for shows other connectors found."""
 
-    kind: Kind = "shows"
-
     def __init__(self, source_id: str = SOURCE_ID) -> None:
-        self.source_id = source_id
-
-    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
-        return set()
+        super().__init__(source_id)
 
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         wanted = [(s.show_date, s.show_number, s.act_name) for s in ctx.shows]
         data, not_added = collect(ctx.fetcher, period.year, wanted, ctx.stored.held(self.source_id))
-        skipped = [(date, f"deadlists: {reason}") for date, reason in not_added]
-        return Batch(data=data, skipped=skipped)
+        return Batch(data=data, skipped=labelled(self.source_id, not_added))
 
 
 def create(source_id: str, reader: str, options: dict[str, Any]) -> DeadlistsConnector:
-    if reader != "remote":
-        raise ConfigError(f"{source_id}: the {reader} reader is not built yet")
+    require_reader(source_id, reader, "remote")
     return DeadlistsConnector(source_id)

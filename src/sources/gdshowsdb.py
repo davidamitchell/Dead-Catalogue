@@ -15,12 +15,20 @@ from typing import Any
 
 import yaml
 
-from src.config import ConfigError
-from src.connector import Batch, DateLevelRule, Kind, LayoutError, Period, ReadContext, ShowRef
+from src.connector import Batch, DateLevelRule, LayoutError, Period, ReadContext
+from src.connector_kit import (
+    ShowsConnector,
+    Skips,
+    join_place,
+    local_path,
+    new_dataset,
+    require_reader,
+    show_facts,
+    shows_by_date,
+)
 
 SOURCE_NAME = "gdshowsdb (pinned local copy)"
 KEY = re.compile(r"^(\d{4})/(\d{2})/(\d{2})(?:/(\d+))?$")
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def _date_ref(date: str) -> str:
@@ -81,89 +89,56 @@ def _songs(show: dict[str, Any]) -> list[dict[str, Any]]:
     return songs
 
 
-class GdshowsdbConnector:
-    kind: Kind = "shows"
-
+class GdshowsdbConnector(ShowsConnector):
     def __init__(self, source_id: str, directory: Path) -> None:
-        self.source_id = source_id
+        super().__init__(source_id)
         self.directory = directory
 
-    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
-        return set()
-
     def read(self, period: Period, ctx: ReadContext) -> Batch:
-        data: dict[str, Any] = {
-            "sources": [{"source_id": self.source_id, "name": SOURCE_NAME}],
-            "facts": [],
-            "setlists": [],
-            "unattached": [],
-        }
-        skipped: list[tuple[str, str]] = []
-        known: dict[str, list[ShowRef]] = {}
-        for show in ctx.shows:
-            if show.show_date.startswith(period.prefix):
-                known.setdefault(show.show_date, []).append(show)
+        data = new_dataset(self.source_id, SOURCE_NAME)
+        skips = Skips(self.source_id, data)
+        known = shows_by_date(ctx.shows, period)
         if not known:
             return Batch(data=data)
         by_date = _load_year(self.directory, period.year)
-
-        def skip(date: str, reason: str, ref: str) -> None:
-            skipped.append((date, f"{self.source_id}: {reason}"))
-            data["unattached"].append(
-                {
-                    "source_id": self.source_id,
-                    "source_ref": ref,
-                    "show_date": date,
-                    "reason": reason,
-                }
-            )
 
         for date, shows in sorted(known.items()):
             ref = _date_ref(date)
             ours = (by_date or {}).get(date, [])
             if by_date is None:
-                skip(date, f"no file for {period.year}", ref)
+                skips.record(date, f"no file for {period.year}", ref)
             elif len(shows) != 1:
-                skip(date, MULTI_SHOW_RULE.reason, ref)
+                skips.record(date, MULTI_SHOW_RULE.reason, ref)
             elif len(ours) != 1:
-                skip(date, f"{len(ours)} shows on the date here", ref)
+                skips.record(date, f"{len(ours)} shows on the date here", ref)
             else:
-                self._attach(data, skip, date, shows[0].show_number, ours[0])
-        return Batch(data=data, skipped=skipped)
+                self._attach(data, skips, date, shows[0].show_number, ours[0])
+        return Batch(data=data, skipped=skips.labelled())
 
     def _attach(
-        self, data: dict[str, Any], skip: Any, date: str, number: int, show: dict[str, Any]
+        self, data: dict[str, Any], skips: Skips, date: str, number: int, show: dict[str, Any]
     ) -> None:
         ref = str(show[":uuid"])
         songs = _songs(show)
         if not songs:
-            skip(date, "no songs", ref)
+            skips.record(date, "no songs", ref)
             return
-        key = {"show_date": date, "show_number": number}
         data["setlists"].append(
-            {**key, "source_id": self.source_id, "source_ref": ref, "songs": songs}
+            {
+                "show_date": date,
+                "show_number": number,
+                "source_id": self.source_id,
+                "source_ref": ref,
+                "songs": songs,
+            }
         )
-        place = ", ".join(str(p) for p in (show.get(":city"), show.get(":state")) if p)
-        for name, value in (("venue", show.get(":venue")), ("location", place)):
-            if value:
-                data["facts"].append(
-                    {
-                        **key,
-                        "field": name,
-                        "value": str(value).strip(),
-                        "source_id": self.source_id,
-                        "source_ref": ref,
-                    }
-                )
+        fields = {
+            "venue": show.get(":venue"),
+            "location": join_place(show.get(":city"), show.get(":state")),
+        }
+        data["facts"] += show_facts(self.source_id, date, number, ref, fields)
 
 
 def create(source_id: str, reader: str, options: dict[str, Any]) -> GdshowsdbConnector:
-    if reader != "local":
-        raise ConfigError(f"{source_id}: this dataset is only available through the local reader")
-    path = options.get("path")
-    if not path:
-        raise ConfigError(f"{source_id}: option 'path' is required")
-    directory = Path(str(path))
-    return GdshowsdbConnector(
-        source_id, directory if directory.is_absolute() else REPO_ROOT / directory
-    )
+    require_reader(source_id, reader, "local")
+    return GdshowsdbConnector(source_id, local_path(source_id, options))

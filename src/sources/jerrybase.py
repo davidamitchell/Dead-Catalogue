@@ -13,8 +13,9 @@ from typing import Any
 
 from bs4 import BeautifulSoup, Tag
 
-from src.config import Config, ConfigError
-from src.connector import Batch, Kind, LayoutError, Period, ReadContext, ShowRef
+from src.config import Config
+from src.connector import Batch, LayoutError, Period, ReadContext, ShowRef
+from src.connector_kit import ShowsConnector, require_reader, unattached_row
 from src.fetch import Fetcher
 
 SOURCE_ID = "jerrybase"
@@ -258,16 +259,11 @@ def collect(fetcher: Fetcher, event_ids: list[str]) -> list[Event]:
     return [parse_event(fetcher.get(event_url(i)).text, i) for i in event_ids]
 
 
-class JerrybaseConnector:
+class JerrybaseConnector(ShowsConnector):
     """Shows connector: the shows of every configured act, from the year list and event pages."""
 
-    kind: Kind = "shows"
-
     def __init__(self, source_id: str = SOURCE_ID) -> None:
-        self.source_id = source_id
-
-    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
-        return set()
+        super().__init__(source_id)
 
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         rows = parse_year(ctx.fetcher.get(year_url(period.year)).text)
@@ -286,12 +282,7 @@ class JerrybaseConnector:
         by_id = {e.ref.rsplit("/", 1)[-1]: e for e in events}
         data = to_dataset(events, acts)
         data["unattached"] = [
-            {
-                "source_id": SOURCE_ID,
-                "source_ref": event_url(event_id),
-                "show_date": period.prefix,
-                "reason": reason,
-            }
+            unattached_row(SOURCE_ID, period.prefix, reason, event_url(event_id))
             for event_id, reason in skipped
             if reason.startswith("date")
         ]
@@ -316,6 +307,5 @@ def _event_date(event_id: str) -> str:
 
 
 def create(source_id: str, reader: str, options: dict[str, Any]) -> JerrybaseConnector:
-    if reader != "remote":
-        raise ConfigError(f"{source_id}: the {reader} reader is not built yet")
+    require_reader(source_id, reader, "remote")
     return JerrybaseConnector(source_id)
