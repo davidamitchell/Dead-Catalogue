@@ -1530,7 +1530,7 @@ Audit 2026-12-13 (logic review). On dates with two or more shows, deadlyarchive 
 
 ## W-0071
 
-status: active
+status: done
 created: 2026-12-13
 updated: 2026-12-13
 
@@ -1545,6 +1545,7 @@ Audit 2026-12-13 (SOLID, dependency inversion). The connector port keeps imports
 ### Notes
 
 - Direction: the connector emits the canonical song id on each performance, and per-source act selection moves into that source's options in `config/sources.yaml`. Connectors receive only their own options, not the whole `Config`.
+- 2026-12-13: done. Connectors get their own `options` and the catalogue act names, not the core `Config`; jerrybase selection moved to `config/sources.yaml`; song ids come through a `SongIdentity` the entry points pass in, so `src/songs.py` and `src/db.py` import no composition code; a test scans core modules and core config for source ids, module names, hosts and URL path prefixes. `config/precedence.yaml` is exempt because it ranks sources by id. Left: deadlists matches shows on the catalogue act name, so a renamed act or a second act needs a mapping (W-0029); the factories' `NO_ACT_NAMES` default and the test-only `no_song_identity` in `src/connector.py` could go.
 
 ---
 
@@ -1571,7 +1572,7 @@ Audit 2026-12-13 (SOLID, single responsibility). `src/db.py` holds the DDL and m
 
 ## W-0073
 
-status: active
+status: done
 created: 2026-12-13
 updated: 2026-12-13
 
@@ -1586,6 +1587,7 @@ Audit 2026-12-13 (Clean Code, duplication). `merge_rows` in `src/sources/archive
 ### Notes
 
 - If W-0058 removes recording connectors, the two-role split may go with them; check before splitting the protocol.
+- 2026-12-13: done. Dataset rows and merging are in `src/dataset.py` (linear `merge_rows`, order kept); connector helpers (reader check, local path, `ShowsConnector`, `shows_by_date`) in `src/connector_kit.py`. Every connector writes rows with its configured id. Some setlist-matching branches in `read()` still look alike across the two local datasets and were left.
 
 ---
 

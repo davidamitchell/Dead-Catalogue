@@ -9,6 +9,9 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- The core no longer names any source. jerrybase's act selection (band, act type) and category filter moved from `config/acts.yaml` to its `options` in `config/sources.yaml`; connectors receive their own options and the catalogue act names, not the core configuration. Song ids come from each source's `song_identity`, passed in by the entry points. The committed `data/` is byte-identical.
+- An unknown `act_id` in a source's options is a configuration error.
+
 - `data/` no longer holds deadlyarchive or gdshowsdb facts, setlists or performances on dates with several shows; those dates are in `unattached` with the connector's reason, and conflicts and song aliases are derived again (`scripts/detach_multi_show_dates.py`).
 - Each connector checks that its input still has the structure the source delivers. A changed page or file raises `LayoutError` and loads nothing for that source's month, instead of recording every date as missing and reporting success. `on_error` and the batch runner treat it like a fetch failure.
 - A programming error in a batch now fails the run with its traceback logged. Only fetch, layout and dataset errors are recorded as batch failures and let the run continue.
