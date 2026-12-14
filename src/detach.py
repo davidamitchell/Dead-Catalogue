@@ -5,6 +5,11 @@ describes. Its connector therefore reports such a date as unattached. Data store
 before that rule existed can still carry the record on every show of the date. This
 module removes those rows and records each as unattached, exactly as the connector
 would have. It knows the rule only as a `DateLevelRule`, never a source by name.
+
+The same limit means a date-level source cannot attest a show of its own. Older data holds
+events that only such sources record, beside the real show of the date, and events no
+source records at all; they are folded away before the rule is applied, so no record is
+detached from a date that has one show and every event holds a record.
 """
 
 from __future__ import annotations
@@ -22,6 +27,76 @@ ON_A_CROWDED_DATE = (
 )
 
 Removed = Counter[tuple[str, str]]  # (source_id, table) -> rows removed
+
+# Every table keyed by (show_date, show_number) that holds a record of the show.
+RECORD_TABLES = ("facts", "recordings", "setlist_versions", "performances")
+
+
+def fold_unattested_events(
+    conn: sqlite3.Connection, rules: Mapping[str, DateLevelRule]
+) -> list[tuple[str, int]]:
+    """Remove each event that no source with show numbers records, where it is not needed.
+
+    On a date with another, attested event, its rows move to the date's first attested
+    event; where the date still has several events, the detach that follows reports them as
+    unattached. A date no such source records keeps its lowest event that holds a record.
+    An event no source records at all is removed. Returns the removed (date, number) pairs;
+    a second call removes nothing.
+    """
+    folded: list[tuple[str, int]] = []
+    with conn:
+        if not conn.in_transaction:
+            conn.execute("BEGIN")
+        conn.execute("PRAGMA defer_foreign_keys = ON")
+        for show_date, numbers in _events_by_date(conn).items():
+            attested = [n for n in numbers if _recorded(conn, show_date, n, exclude=rules)]
+            if not attested:
+                attested = [n for n in numbers if _recorded(conn, show_date, n, exclude={})][:1]
+            target = attested[0] if attested else None
+            for number in numbers:
+                if number not in attested:
+                    _fold(conn, show_date, number, target)
+                    folded.append((show_date, number))
+    return folded
+
+
+def _events_by_date(conn: sqlite3.Connection) -> dict[str, list[int]]:
+    by_date: dict[str, list[int]] = {}
+    for show_date, number in conn.execute(
+        "SELECT show_date, show_number FROM events ORDER BY 1, 2"
+    ):
+        by_date.setdefault(show_date, []).append(number)
+    return by_date
+
+
+def _recorded(
+    conn: sqlite3.Connection, show_date: str, number: int, exclude: Mapping[str, object]
+) -> bool:
+    """Whether a source not in `exclude` holds a record of the event."""
+    marks = ", ".join("?" for _ in exclude)
+    return any(
+        conn.execute(
+            f"SELECT 1 FROM {table} WHERE show_date = ? AND show_number = ?"
+            f" AND source_id NOT IN ({marks}) LIMIT 1",
+            (show_date, number, *exclude),
+        ).fetchone()
+        for table in RECORD_TABLES
+    )
+
+
+def _fold(conn: sqlite3.Connection, show_date: str, number: int, target: int | None) -> None:
+    """Move the event's rows to `target`, if any (a row the target already holds is
+    dropped), then delete what is left and the event itself. Keys are checked at commit."""
+    key = (show_date, number)
+    for table in (*RECORD_TABLES, "conflicts"):
+        if target is not None and table != "conflicts":  # conflicts are derived again
+            conn.execute(
+                f"UPDATE OR IGNORE {table} SET show_number = ?"
+                " WHERE show_date = ? AND show_number = ?",
+                (target, *key),
+            )
+        conn.execute(f"DELETE FROM {table} WHERE show_date = ? AND show_number = ?", key)
+    conn.execute("DELETE FROM events WHERE show_date = ? AND show_number = ?", key)
 
 
 def detach_from_multi_show_dates(

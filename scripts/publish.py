@@ -39,7 +39,8 @@ def publish(repo: Path, src: Path, message: str) -> bool:
         data = repo / "data"
         data.mkdir(exist_ok=True)
         for path in src.iterdir():
-            if path.is_file():
+            # only finished table files: a leg killed mid-write can leave a *.csv.tmp behind
+            if path.is_file() and path.suffix == ".csv":
                 shutil.copy2(path, data / path.name)
         _git(repo, "add", "data")
         if _git(repo, "diff", "--cached", "--quiet", check=False).returncode == 0:

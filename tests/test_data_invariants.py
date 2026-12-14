@@ -119,3 +119,37 @@ def test_every_date_is_within_the_years_of_the_band() -> None:
         if "show_date" in row and not _in_range(row["show_date"])
     ]
     assert outside == []
+
+
+def test_every_event_holds_at_least_one_record(committed: sqlite3.Connection) -> None:
+    empty = committed.execute(
+        """
+        SELECT e.show_date, e.show_number FROM events e
+        WHERE NOT EXISTS (SELECT 1 FROM facts t
+                          WHERE t.show_date = e.show_date AND t.show_number = e.show_number)
+          AND NOT EXISTS (SELECT 1 FROM setlist_versions t
+                          WHERE t.show_date = e.show_date AND t.show_number = e.show_number)
+          AND NOT EXISTS (SELECT 1 FROM recordings t
+                          WHERE t.show_date = e.show_date AND t.show_number = e.show_number)
+        """
+    ).fetchall()
+    assert empty == []
+
+
+def test_a_jerrybase_show_number_is_its_place_among_that_dates_jerrybase_pages(
+    committed: sqlite3.Connection,
+) -> None:
+    """jerrybase numbers a day's pages in the order played (ADR-0026), so a stored number
+    that differs from the page's rank on its date would split a show on the next live run."""
+    pages: dict[str, set[tuple[str, int]]] = {}
+    for show_date, number, ref in committed.execute(
+        "SELECT DISTINCT show_date, show_number, source_ref FROM facts WHERE source_id = 'jerrybase'"
+    ):
+        pages.setdefault(show_date, set()).add((ref, number))
+    wrong = [
+        (show_date, ref, number, place)
+        for show_date, held in pages.items()
+        for place, (ref, number) in enumerate(sorted(held), start=1)
+        if number != place
+    ]
+    assert wrong == []

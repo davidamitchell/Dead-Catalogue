@@ -31,7 +31,9 @@ We will identify an event by its date and its show of the day, and by nothing el
 3. jerrybase derives it from its year list: the selected events of a date are numbered 1..n. When every selected show of the date carries a different early/late label, the label gives the order; otherwise the event id suffix does, because jerrybase numbers a day's events in the order they happened. The event id stays the source reference of every row the connector writes.
 4. deadlists, deadlyarchive and gdshowsdb keep refusing a date with several shows. gdshowsdb's `YYYY/MM/DD/N` key orders its shows of a day, but it often counts a different set of shows from ours on the same date, so its N is not our show of the day.
 5. No random id and no lookup table are stored. Schema version 4 drops `events.event_id` and the `event_lookup` table; files exported before it are still read, without those values.
-6. Stored data that predates the rule is renumbered by code (`src/show_numbers.py`, run by `scripts/number_shows_in_order.py`): on each date the stored numbers keep their order and become 1..n in every table keyed by date and show number.
+6. An event that only date-level sources record is not a show: those sources cannot tell the shows of a date apart, so they cannot attest one. Older data holds 184 such events, each beside the real show of its date (often at show 1, pushing the real show to 2), and one event no source records. `src/detach.py` folds them away first (their rows move to the date's attested show), then holds date-level records to the multi-show rule (`scripts/detach_multi_show_dates.py`).
+7. Stored data that predates the rule is then renumbered by code (`src/show_numbers.py`, run by `scripts/number_shows_in_order.py`): on each date the stored numbers keep their order and become 1..n in every table keyed by date and show number.
+8. Importing or migrating a store does not renumber or fold. Both are one-off repairs of data written before this rule, run by the two scripts in that order; the invariants in `tests/test_data_invariants.py` fail if a store needs them again.
 
 The derived key is chosen because it can be computed again from the sources at any time, it is what every table was already keyed by, and it keeps source knowledge inside the connector.
 
@@ -72,7 +74,7 @@ The derived key is chosen because it can be computed again from the sources at a
 
 - **IMP-001**: `number_of_the_day` in the jerrybase connector derives the number; `parse_event` and `collect` take it as an argument.
 - **IMP-002**: `src/db.py` lists retired tables and columns. `connect` drops them from an existing database; `import_all` does not read them; `export_all` deletes the retired tables' files.
-- **IMP-003**: `tests/test_data_invariants.py` checks that the show numbers of every date in `data/events.csv` run 1..n and that no retired table's file is committed. Running `scripts/number_shows_in_order.py` on the committed data changes nothing.
+- **IMP-003**: `tests/test_data_invariants.py` checks that the show numbers of every date in `data/events.csv` run 1..n, that every event holds at least one record, that each stored jerrybase page's number is its place among that date's stored pages (what a live run derives), and that no retired table's file is committed. Running the two scripts on the committed data changes nothing.
 
 ## References
 

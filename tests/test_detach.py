@@ -9,7 +9,7 @@ import pytest
 
 from src.connector import DateLevelRule, no_song_identity
 from src.db import connect, load_dataset
-from src.detach import detach_from_multi_show_dates
+from src.detach import detach_from_multi_show_dates, fold_unattested_events
 from src.registry import date_level_rules, load_sources
 from src.sources import deadlyarchive, gdshowsdb
 
@@ -89,3 +89,69 @@ def test_the_rules_are_the_ones_the_connectors_use() -> None:
     assert set(rules) == {"deadlyarchive", "gdshowsdb"}
     assert gdshowsdb.MULTI_SHOW_RULE.ref_for("1966-01-08") == "1966.yaml 1966-01-08"
     assert deadlyarchive.MULTI_SHOW_RULE.ref_for("1966-01-08") == "shows.csv 1966-01-08"
+
+
+def _attested(conn: sqlite3.Connection, date: str, number: int) -> None:
+    """An event that a source with show numbers records."""
+    load_dataset(
+        conn, _attached("numbered", date, number, f"page {date}-{number}"), no_song_identity
+    )
+
+
+@pytest.fixture
+def ghost(tmp_path: Path) -> sqlite3.Connection:
+    """1970-03-03: show 1 holds only the date-level record, show 2 is the real show."""
+    conn = connect(tmp_path / "g.db")
+    load_dataset(conn, _attached("dated", "1970-03-03", 1, "file 1970-03-03"), no_song_identity)
+    _attested(conn, "1970-03-03", 2)
+    return conn
+
+
+def test_an_event_only_a_date_level_source_records_is_folded_into_the_real_show(
+    ghost: sqlite3.Connection,
+) -> None:
+    folded = fold_unattested_events(ghost, {"dated": RULE})
+    assert folded == [("1970-03-03", 1)]
+    assert ghost.execute("SELECT show_number FROM events").fetchall() == [(2,)]
+    sources = ghost.execute(
+        "SELECT DISTINCT source_id FROM performances WHERE show_number = 2 ORDER BY 1"
+    ).fetchall()
+    assert sources == [("dated",), ("numbered",)]
+
+
+def test_a_folded_date_keeps_its_date_level_records_through_detach(
+    ghost: sqlite3.Connection,
+) -> None:
+    fold_unattested_events(ghost, {"dated": RULE})
+    detach_from_multi_show_dates(ghost, {"dated": RULE})
+    assert ghost.execute("SELECT COUNT(*) FROM unattached").fetchone()[0] == 0
+    assert _count(ghost, "facts", "1970-03-03") == 2
+
+
+def test_with_two_real_shows_the_unattested_event_goes_and_detach_reports_it(
+    ghost: sqlite3.Connection,
+) -> None:
+    _attested(ghost, "1970-03-03", 3)
+    fold_unattested_events(ghost, {"dated": RULE})
+    detach_from_multi_show_dates(ghost, {"dated": RULE})
+    assert ghost.execute("SELECT show_number FROM events ORDER BY 1").fetchall() == [(2,), (3,)]
+    assert ghost.execute("SELECT source_ref FROM unattached").fetchall() == [("file 1970-03-03",)]
+
+
+def test_events_that_only_date_level_sources_record_collapse_to_one(
+    conn: sqlite3.Connection,
+) -> None:
+    fold_unattested_events(conn, {"dated": RULE})
+    assert conn.execute(
+        "SELECT show_number FROM events WHERE show_date = '1970-01-01'"
+    ).fetchall() == [(1,)]
+    assert _count(conn, "performances", "1970-01-01") == 1
+
+
+def test_an_event_no_source_records_is_removed(tmp_path: Path) -> None:
+    conn = connect(tmp_path / "e.db")
+    load_dataset(
+        conn, {"events": [{"show_date": "1965-10-12", "show_number": 1}]}, no_song_identity
+    )
+    assert fold_unattested_events(conn, {"dated": RULE}) == [("1965-10-12", 1)]
+    assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0

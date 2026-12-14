@@ -139,3 +139,11 @@ def test_a_leg_wins_over_a_conflicting_change_on_the_branch(repo, tmp_path, monk
         "someone else",
     ]
     assert git(work, "status", "--porcelain") == ""
+
+
+def test_a_half_written_export_left_by_a_killed_leg_is_not_published(repo, tmp_path):
+    work, remote = repo
+    src = _exports(tmp_path / "o", "a\n")
+    (src / "facts.csv.tmp").write_text("partial")
+    publish.publish(work, src, "leg 1")
+    assert git(remote, "ls-tree", "--name-only", "main", "data/") == "data/events.csv"

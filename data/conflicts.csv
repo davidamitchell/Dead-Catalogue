@@ -11,6 +11,7 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1966-01-16,1,venue,Matrix,jerrybase,The Matrix,deadlyarchive
 1966-01-28,1,venue,Matrix,gdshowsdb,The Matrix,deadlyarchive
 1966-01-28,1,venue,Matrix,jerrybase,The Matrix,deadlyarchive
+1966-01-29,1,venue,Matrix,jerrybase,Sound City Acid Test,deadlyarchive
 1966-02-01,1,location,"Los Angeles, CA",deadlyarchive,"San Francisco, CA",jerrybase
 1966-02-01,1,venue,Fillmore Auditorium,jerrybase,Viola Lee Blues Rehearsals,deadlyarchive
 1966-02-06,1,location,"Los Angeles, CA",deadlyarchive,"North Hills, CA",gdshowsdb
@@ -115,10 +116,13 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1967-06-07,1,venue,Cafe au Go-Go,deadlyarchive,Café au Go-Go,jerrybase
 1967-06-07,1,venue,Cafe au Go-Go,deadlyarchive,Caf� au Go-Go,gdshowsdb
 1967-06-07,1,venue,Café au Go-Go,jerrybase,Caf� au Go-Go,gdshowsdb
+1967-06-09,1,venue,Cafe au Go-Go,deadlyarchive,Café au Go-Go,jerrybase
 1967-06-10,1,venue,Cafe au Go-Go,deadlyarchive,Café au Go-Go,jerrybase
 1967-06-11,1,venue,Cafe au Go-Go,deadlyarchive,Café au Go-Go,jerrybase
 1967-06-12,1,venue,Cheetah,jerrybase,The Cheetah,deadlyarchive
-1967-06-18,2,venue,Monterey County Fairgrounds,jerrybase,The Monterey International Pop Music Festival - Monterey County Fairgrounds,deadlists
+1967-06-18,1,venue,Monterey County Fairgrounds,deadlyarchive,The Monterey International Pop Music Festival - Monterey County Fairgrounds,deadlists
+1967-06-18,1,venue,Monterey County Fairgrounds,gdshowsdb,The Monterey International Pop Music Festival - Monterey County Fairgrounds,deadlists
+1967-06-18,1,venue,Monterey County Fairgrounds,jerrybase,The Monterey International Pop Music Festival - Monterey County Fairgrounds,deadlists
 1967-06-28,1,venue,Oakland Auditorium,gdshowsdb,Oakland Auditorium Arena,deadlyarchive
 1967-06-28,1,venue,Oakland Auditorium,jerrybase,Oakland Auditorium Arena,deadlyarchive
 1967-07-06,1,venue,"Spreckels Bandshell, Golden Gate Park",deadlyarchive,"Spreckles Temple of Music Bandshell, Golden Gate Park",jerrybase
@@ -302,8 +306,12 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1969-02-05,1,venue,Soldier's And Sailors Memorial Hall,deadlists,Soldiers & Sailors Memorial Hall,jerrybase
 1969-02-05,1,venue,Soldiers & Sailors Memorial Auditorium,deadlyarchive,Soldiers & Sailors Memorial Hall,gdshowsdb
 1969-02-05,1,venue,Soldiers & Sailors Memorial Auditorium,deadlyarchive,Soldiers & Sailors Memorial Hall,jerrybase
-1969-02-19,2,location,"San Francisco, CA",jerrybase,"Unknown, Unknown",deadlists
-1969-02-19,2,venue,Fillmore West,jerrybase,Unknown Venue,deadlists
+1969-02-19,1,location,"San Francisco, CA",deadlyarchive,"Unknown, Unknown",deadlists
+1969-02-19,1,location,"San Francisco, CA",gdshowsdb,"Unknown, Unknown",deadlists
+1969-02-19,1,location,"San Francisco, CA",jerrybase,"Unknown, Unknown",deadlists
+1969-02-19,1,venue,Fillmore West,deadlyarchive,Unknown Venue,deadlists
+1969-02-19,1,venue,Fillmore West,gdshowsdb,Unknown Venue,deadlists
+1969-02-19,1,venue,Fillmore West,jerrybase,Unknown Venue,deadlists
 1969-03-17,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
 1969-04-11,1,venue,"University Auditorium, U. of Az.",deadlyarchive,"University Auditorium, University of Arizona",deadlists
 1969-04-11,1,venue,"University Auditorium, U. of Az.",deadlyarchive,"University Auditorium, University of Arizona",gdshowsdb
@@ -381,7 +389,10 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1969-06-27,1,venue,Veterans Auditorium,deadlists,Veterans Memorial Auditorium,jerrybase
 1969-06-27,1,venue,Veterans Auditorium,deadlyarchive,Veterans Memorial Auditorium,gdshowsdb
 1969-06-27,1,venue,Veterans Auditorium,deadlyarchive,Veterans Memorial Auditorium,jerrybase
-1969-06-28,2,venue,Veterans Auditorium,deadlists,Veterans Memorial Auditorium,jerrybase
+1969-06-28,1,venue,Veterans Auditorium,deadlists,Veterans Memorial Auditorium,gdshowsdb
+1969-06-28,1,venue,Veterans Auditorium,deadlists,Veterans Memorial Auditorium,jerrybase
+1969-06-28,1,venue,Veterans Auditorium,deadlyarchive,Veterans Memorial Auditorium,gdshowsdb
+1969-06-28,1,venue,Veterans Auditorium,deadlyarchive,Veterans Memorial Auditorium,jerrybase
 1969-07-03,1,location,"Colorado Springs, CO",deadlists,"Franktown, CO",gdshowsdb
 1969-07-03,1,location,"Colorado Springs, CO",deadlists,"Franktown, CO",jerrybase
 1969-07-03,1,location,"Colorado Springs, CO",deadlyarchive,"Franktown, CO",gdshowsdb
@@ -410,7 +421,10 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1969-07-12,1,venue,"NY State Pavilion, Flushing Meadow Park, Queens",deadlists,"NY State Pavilion, Flushing Meadows Park",deadlyarchive
 1969-07-12,1,venue,"NY State Pavilion, Flushing Meadow Park, Queens",deadlists,"NY State Pavilion, Flushing Meadows Park",gdshowsdb
 1969-07-12,1,venue,"NY State Pavilion, Flushing Meadow Park, Queens",deadlists,"NY State Pavilion, Flushing Meadows Park",jerrybase
-1969-08-02,2,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
+1969-08-02,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlists
+1969-08-02,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-08-02,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
+1969-08-02,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlyarchive
 1969-08-03,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlists
 1969-08-03,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
 1969-08-03,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
@@ -418,19 +432,38 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1969-08-16,1,venue,Max Yasgur's Farm,deadlyarchive,Woodstock Music & Arts Fair - Max Yasgur's Farm,deadlists
 1969-08-16,1,venue,Max Yasgur's Farm,gdshowsdb,Woodstock Music & Arts Fair - Max Yasgur's Farm,deadlists
 1969-08-16,1,venue,Max Yasgur's Farm,jerrybase,Woodstock Music & Arts Fair - Max Yasgur's Farm,deadlists
-1969-08-20,2,venue,Aqua Theater,deadlists,El Roach Tavern,jerrybase
+1969-08-20,1,venue,Aqua Theater,deadlists,Aquatheatre,deadlyarchive
+1969-08-20,1,venue,Aqua Theater,deadlists,El Roach Tavern,jerrybase
+1969-08-20,1,venue,Aquatheatre,deadlyarchive,El Roach Tavern,jerrybase
+1969-08-21,1,venue,Aqua Theater,deadlyarchive,Green Lake Aqua Theatre,gdshowsdb
+1969-08-21,1,venue,Aqua Theater,deadlyarchive,Green Lake Aqua Theatre,jerrybase
 1969-08-24,1,location,"San Francisco, CA",jerrybase,"Squamish, B.C., CA",deadlyarchive
 1969-08-24,1,venue,"Hippy Hill, Golden Gate Park",jerrybase,Paradise Valley Resort,deadlyarchive
-1969-08-29,2,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
-1969-08-30,2,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
+1969-08-29,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlists
+1969-08-29,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-08-29,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
+1969-08-29,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlyarchive
+1969-08-30,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlists
+1969-08-30,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-08-30,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
+1969-08-30,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlyarchive
 1969-09-01,1,location,"Baton Rouge, LA",deadlists,"Prairieville, LA",deadlyarchive
 1969-09-01,1,location,"Baton Rouge, LA",gdshowsdb,"Prairieville, LA",deadlyarchive
 1969-09-01,1,location,"Baton Rouge, LA",jerrybase,"Prairieville, LA",deadlyarchive
-1969-09-06,2,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
-1969-09-07,2,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
+1969-09-06,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlists
+1969-09-06,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-09-06,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
+1969-09-06,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlyarchive
+1969-09-07,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlists
+1969-09-07,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
+1969-09-07,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
+1969-09-07,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlyarchive
 1969-10-01,1,venue,Cafe Au Go-Go,deadlyarchive,Café au Go-Go,jerrybase
 1969-10-06,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlyarchive
-1969-10-24,2,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1969-10-24,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1969-10-24,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1969-10-24,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1969-10-24,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
 1969-10-25,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
 1969-10-25,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1969-10-25,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
@@ -551,19 +584,42 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1970-04-19,1,venue,Family Dog On The Great Highway,gdshowsdb,Family Dog at the Great Highway,deadlyarchive
 1970-04-19,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlists
 1970-04-19,1,venue,Family Dog On The Great Highway,jerrybase,Family Dog at the Great Highway,deadlyarchive
-1970-05-03,2,venue,Field House - Wesleyan University,deadlists,"Foss Hill, Wesleyan University",jerrybase
+1970-05-01,1,venue,Alfred College,deadlyarchive,"Orvis Student Activities Center Gymnasium, State University of New York College of Technology at Alfred",deadlists
+1970-05-01,1,venue,Alfred College,deadlyarchive,"Orvis Student Activities Center Gymnasium, State University of New York College of Technology at Alfred",gdshowsdb
+1970-05-01,1,venue,Alfred College,deadlyarchive,"Orvis Student Activities Center Gymnasium, State University of New York College of Technology at Alfred",jerrybase
+1970-05-02,1,venue,Harpur College,deadlyarchive,"West Gym, Harpur College",gdshowsdb
+1970-05-02,1,venue,Harpur College,deadlyarchive,"West Gym, Harpur College",jerrybase
+1970-05-03,1,venue,Field House - Wesleyan University,deadlists,"Field House, Wesleyan University",deadlyarchive
+1970-05-03,1,venue,Field House - Wesleyan University,deadlists,"Foss Hill, Wesleyan University",gdshowsdb
+1970-05-03,1,venue,Field House - Wesleyan University,deadlists,"Foss Hill, Wesleyan University",jerrybase
+1970-05-03,1,venue,"Field House, Wesleyan University",deadlyarchive,"Foss Hill, Wesleyan University",gdshowsdb
+1970-05-03,1,venue,"Field House, Wesleyan University",deadlyarchive,"Foss Hill, Wesleyan University",jerrybase
 1970-05-06,1,venue,Kresge Plaza - MIT,deadlists,"Kresge Plaza, M.I.T.",deadlyarchive
 1970-05-06,1,venue,Kresge Plaza - MIT,deadlists,"Kresge Plaza, Massachusetts Institute of Technology",gdshowsdb
 1970-05-06,1,venue,Kresge Plaza - MIT,deadlists,"Kresge Plaza, Massachusetts Institute of Technology",jerrybase
 1970-05-06,1,venue,"Kresge Plaza, M.I.T.",deadlyarchive,"Kresge Plaza, Massachusetts Institute of Technology",gdshowsdb
 1970-05-06,1,venue,"Kresge Plaza, M.I.T.",deadlyarchive,"Kresge Plaza, Massachusetts Institute of Technology",jerrybase
-1970-05-07,2,venue,DuPont Gym - MIT,deadlists,"DuPont Gym, MIT",jerrybase
-1970-05-08,2,venue,"Farrell Hall, SUCNY",deadlists,"Farrell Hall, SUNY",jerrybase
-1970-05-09,2,venue,"Harrington Auditorium, Worcester Polytechnic Institute",jerrybase,Worcester Polytechnic Institute,deadlists
+1970-05-07,1,venue,DuPont Gym - MIT,deadlists,"DuPont Gym, MIT",gdshowsdb
+1970-05-07,1,venue,DuPont Gym - MIT,deadlists,"DuPont Gym, MIT",jerrybase
+1970-05-07,1,venue,DuPont Gym - MIT,deadlists,"Dupont Gymnasium, MIT",deadlyarchive
+1970-05-07,1,venue,"DuPont Gym, MIT",gdshowsdb,"Dupont Gymnasium, MIT",deadlyarchive
+1970-05-07,1,venue,"DuPont Gym, MIT",jerrybase,"Dupont Gymnasium, MIT",deadlyarchive
+1970-05-08,1,venue,Farrell Hall,deadlyarchive,"Farrell Hall, SUCNY",deadlists
+1970-05-08,1,venue,Farrell Hall,deadlyarchive,"Farrell Hall, SUNY",gdshowsdb
+1970-05-08,1,venue,Farrell Hall,deadlyarchive,"Farrell Hall, SUNY",jerrybase
+1970-05-08,1,venue,"Farrell Hall, SUCNY",deadlists,"Farrell Hall, SUNY",gdshowsdb
+1970-05-08,1,venue,"Farrell Hall, SUCNY",deadlists,"Farrell Hall, SUNY",jerrybase
+1970-05-09,1,venue,"Harrington Auditorium, Worcester Polytechnic Institute",gdshowsdb,Worcester Polytechnic Institute,deadlists
+1970-05-09,1,venue,"Harrington Auditorium, Worcester Polytechnic Institute",gdshowsdb,Worcester Polytechnic Institute,deadlyarchive
+1970-05-09,1,venue,"Harrington Auditorium, Worcester Polytechnic Institute",jerrybase,Worcester Polytechnic Institute,deadlists
+1970-05-09,1,venue,"Harrington Auditorium, Worcester Polytechnic Institute",jerrybase,Worcester Polytechnic Institute,deadlyarchive
 1970-05-10,1,venue,Atlanta Sports Arena,deadlists,Sports Arena,deadlyarchive
 1970-05-10,1,venue,Atlanta Sports Arena,gdshowsdb,Sports Arena,deadlyarchive
 1970-05-10,1,venue,Atlanta Sports Arena,jerrybase,Sports Arena,deadlyarchive
-1970-05-14,2,location,"Kirkwood, MO",deadlists,"St. Louis, MO",jerrybase
+1970-05-14,1,location,"Kirkwood, MO",deadlists,"St. Louis, MO",gdshowsdb
+1970-05-14,1,location,"Kirkwood, MO",deadlists,"St. Louis, MO",jerrybase
+1970-05-14,1,location,"Kirkwood, MO",deadlyarchive,"St. Louis, MO",gdshowsdb
+1970-05-14,1,location,"Kirkwood, MO",deadlyarchive,"St. Louis, MO",jerrybase
 1970-05-16,1,venue,"Temple Stadium, Temple University",deadlists,Temple University,deadlyarchive
 1970-05-16,1,venue,"Temple Stadium, Temple University",gdshowsdb,Temple University,deadlyarchive
 1970-05-16,1,venue,"Temple Stadium, Temple University",jerrybase,Temple University,deadlyarchive
@@ -577,17 +633,45 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1970-05-24,1,venue,Holly Wood (Newcastle-Under-Lyme),jerrybase,Newcastle-Under-Lyme,deadlyarchive
 1970-05-24,1,venue,Holly Wood (Newcastle-Under-Lyme),jerrybase,"Ted Askeys Lower Pig Farm, Leycett",deadlists
 1970-05-24,1,venue,Newcastle-Under-Lyme,deadlyarchive,"Ted Askeys Lower Pig Farm, Leycett",deadlists
-1970-06-21,2,venue,Pauley Ballroom - University of California,deadlists,"Pauley Ballroom, UC Berkeley",jerrybase
-1970-06-28,2,location,Toronto,jerrybase,"Toronto, Ontario, ON, Canada",deadlists
+1970-06-12,1,location,"Honolulu, HI",deadlists,"Oahu, HI",deadlyarchive
+1970-06-12,1,location,"Honolulu, HI",gdshowsdb,"Oahu, HI",deadlyarchive
+1970-06-12,1,location,"Honolulu, HI",jerrybase,"Oahu, HI",deadlyarchive
+1970-06-12,1,venue,Honolulu Civic Auditorium,deadlists,Red Vest,deadlyarchive
+1970-06-12,1,venue,Honolulu Civic Auditorium,gdshowsdb,Red Vest,deadlyarchive
+1970-06-12,1,venue,Honolulu Civic Auditorium,jerrybase,Red Vest,deadlyarchive
+1970-06-13,1,location,"Honolulu, HI",deadlists,"Oahu, HI",deadlyarchive
+1970-06-13,1,location,"Honolulu, HI",gdshowsdb,"Oahu, HI",deadlyarchive
+1970-06-13,1,location,"Honolulu, HI",jerrybase,"Oahu, HI",deadlyarchive
+1970-06-13,1,venue,Honolulu Civic Auditorium,deadlists,Red Vest,deadlyarchive
+1970-06-13,1,venue,Honolulu Civic Auditorium,gdshowsdb,Red Vest,deadlyarchive
+1970-06-13,1,venue,Honolulu Civic Auditorium,jerrybase,Red Vest,deadlyarchive
+1970-06-21,1,venue,Pauley Ballroom - University of California,deadlists,"Pauley Ballroom, U. of California",deadlyarchive
+1970-06-21,1,venue,Pauley Ballroom - University of California,deadlists,"Pauley Ballroom, UC Berkeley",gdshowsdb
+1970-06-21,1,venue,Pauley Ballroom - University of California,deadlists,"Pauley Ballroom, UC Berkeley",jerrybase
+1970-06-21,1,venue,"Pauley Ballroom, U. of California",deadlyarchive,"Pauley Ballroom, UC Berkeley",gdshowsdb
+1970-06-21,1,venue,"Pauley Ballroom, U. of California",deadlyarchive,"Pauley Ballroom, UC Berkeley",jerrybase
+1970-06-28,1,location,Toronto,gdshowsdb,"Toronto, ON",deadlyarchive
+1970-06-28,1,location,Toronto,gdshowsdb,"Toronto, Ontario, ON, Canada",deadlists
+1970-06-28,1,location,Toronto,jerrybase,"Toronto, ON",deadlyarchive
+1970-06-28,1,location,Toronto,jerrybase,"Toronto, Ontario, ON, Canada",deadlists
+1970-06-28,1,location,"Toronto, ON",deadlyarchive,"Toronto, Ontario, ON, Canada",deadlists
 1970-07-01,1,location,Winnipeg,gdshowsdb,"Winnipeg, MB",deadlyarchive
 1970-07-01,1,location,Winnipeg,gdshowsdb,"Winnipeg, MB, Canada",deadlists
 1970-07-01,1,location,Winnipeg,jerrybase,"Winnipeg, MB",deadlyarchive
 1970-07-01,1,location,Winnipeg,jerrybase,"Winnipeg, MB, Canada",deadlists
 1970-07-01,1,location,"Winnipeg, MB",deadlyarchive,"Winnipeg, MB, Canada",deadlists
+1970-07-04,1,location,Calgary,gdshowsdb,"Calgary, AB",deadlyarchive
+1970-07-04,1,location,Calgary,jerrybase,"Calgary, AB",deadlyarchive
 1970-07-08,1,venue,Southern Illinois University,deadlyarchive,"Southern Illinois University, Mississippi River Festival",gdshowsdb
 1970-07-08,1,venue,Southern Illinois University,deadlyarchive,"Southern Illinois University, Mississippi River Festival",jerrybase
-1970-07-14,2,venue,Euphoria,jerrybase,Euphoria Ballroom,deadlists
-1970-07-16,2,venue,Euphoria,jerrybase,Euphoria Ballroom,deadlists
+1970-07-14,1,venue,Euphoria,gdshowsdb,Euphoria Ballroom,deadlists
+1970-07-14,1,venue,Euphoria,gdshowsdb,Euphoria Ballroom,deadlyarchive
+1970-07-14,1,venue,Euphoria,jerrybase,Euphoria Ballroom,deadlists
+1970-07-14,1,venue,Euphoria,jerrybase,Euphoria Ballroom,deadlyarchive
+1970-07-16,1,venue,Euphoria,gdshowsdb,Euphoria Ballroom,deadlists
+1970-07-16,1,venue,Euphoria,gdshowsdb,Euphoria Ballroom,deadlyarchive
+1970-07-16,1,venue,Euphoria,jerrybase,Euphoria Ballroom,deadlists
+1970-07-16,1,venue,Euphoria,jerrybase,Euphoria Ballroom,deadlyarchive
 1970-07-27,1,venue,Matrix,jerrybase,The Matrix,deadlyarchive
 1970-07-28,1,venue,Matrix,gdshowsdb,The Matrix,deadlyarchive
 1970-07-28,1,venue,Matrix,jerrybase,The Matrix,deadlyarchive
@@ -595,8 +679,16 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1970-07-30,1,location,"San Anselmo, CA",jerrybase,"San Francisco, CA",deadlists
 1970-07-30,1,venue,Lion's Share,deadlyarchive,The Matrix,deadlists
 1970-07-30,1,venue,Lion's Share,jerrybase,The Matrix,deadlists
-1970-10-04,2,venue,Winterland,jerrybase,Winterland Arena,deadlists
-1970-10-05,2,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1970-08-28,1,venue,The Club,deadlyarchive,Thee Club,jerrybase
+1970-08-29,1,venue,The Club,deadlyarchive,Thee Club,jerrybase
+1970-10-04,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1970-10-04,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1970-10-04,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1970-10-04,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1970-10-05,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1970-10-05,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1970-10-05,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1970-10-05,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
 1970-10-10,1,location,"Flushing, NY",deadlyarchive,"New York, NY",deadlists
 1970-10-10,1,location,"Flushing, NY",deadlyarchive,"Queens, NY",gdshowsdb
 1970-10-10,1,location,"Flushing, NY",deadlyarchive,"Queens, NY",jerrybase
@@ -608,48 +700,161 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1970-10-10,1,venue,Colden Auditorium - Queens College,deadlyarchive,"Colden Auditorium, Queens College",jerrybase
 1970-10-16,1,venue,Irvine Auditorium,deadlyarchive,"Irvine Auditorium, University of Pennsylvania",gdshowsdb
 1970-10-16,1,venue,Irvine Auditorium,deadlyarchive,"Irvine Auditorium, University of Pennsylvania",jerrybase
-1970-10-23,2,venue,McDonough Arena - Georgetown University,deadlists,"McDonough Arena, Georgetown University",jerrybase
-1970-11-05,2,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
-1970-11-08,2,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
-1970-11-20,2,venue,The Palestra - University of Rochester,deadlists,"The Palestra, University of Rochester",jerrybase
-1970-11-21,2,venue,Sargent Gym - Boston University,deadlists,"Sargent Gym, Boston University",jerrybase
-1970-11-27,2,location,"Chicago, IL",jerrybase,"Chicago, NY",deadlists
-1970-12-12,2,venue,Santa Rosa Fairgrounds,jerrybase,Sonoma County Fairgrounds,deadlists
-1970-12-23,2,venue,Winterland,jerrybase,Winterland Arena,deadlists
-1970-12-31,2,venue,Winterland,jerrybase,Winterland Arena,deadlists
-1971-01-21,2,venue,Freeborn Hall,deadlists,"Freeborn Hall, UC Davis",jerrybase
-1971-01-22,2,venue,"Gymnasium, Lane Community College",jerrybase,Lane Community College,deadlists
-1971-02-18,2,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
-1971-02-19,2,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
-1971-02-20,2,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
-1971-02-21,2,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
-1971-02-23,2,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
-1971-02-24,2,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
+1970-10-23,1,venue,McDonough Arena - Georgetown University,deadlists,"McDonough Arena, Georgetown U.",deadlyarchive
+1970-10-23,1,venue,McDonough Arena - Georgetown University,deadlists,"McDonough Arena, Georgetown University",gdshowsdb
+1970-10-23,1,venue,McDonough Arena - Georgetown University,deadlists,"McDonough Arena, Georgetown University",jerrybase
+1970-10-23,1,venue,"McDonough Arena, Georgetown U.",deadlyarchive,"McDonough Arena, Georgetown University",gdshowsdb
+1970-10-23,1,venue,"McDonough Arena, Georgetown U.",deadlyarchive,"McDonough Arena, Georgetown University",jerrybase
+1970-11-05,1,venue,Capitol Theater,deadlists,Capitol Theatre,gdshowsdb
+1970-11-05,1,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
+1970-11-05,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1970-11-05,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1970-11-06,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1970-11-06,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1970-11-07,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1970-11-07,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1970-11-08,1,venue,Capitol Theater,deadlists,Capitol Theatre,gdshowsdb
+1970-11-08,1,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
+1970-11-08,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1970-11-08,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1970-11-20,1,venue,The Palestra - University of Rochester,deadlists,"The Palestra, U. of Rochester",deadlyarchive
+1970-11-20,1,venue,The Palestra - University of Rochester,deadlists,"The Palestra, University of Rochester",gdshowsdb
+1970-11-20,1,venue,The Palestra - University of Rochester,deadlists,"The Palestra, University of Rochester",jerrybase
+1970-11-20,1,venue,"The Palestra, U. of Rochester",deadlyarchive,"The Palestra, University of Rochester",gdshowsdb
+1970-11-20,1,venue,"The Palestra, U. of Rochester",deadlyarchive,"The Palestra, University of Rochester",jerrybase
+1970-11-21,1,venue,Sargent Gym - Boston University,deadlists,"Sargent Gym, Boston University",deadlyarchive
+1970-11-21,1,venue,Sargent Gym - Boston University,deadlists,"Sargent Gym, Boston University",gdshowsdb
+1970-11-21,1,venue,Sargent Gym - Boston University,deadlists,"Sargent Gym, Boston University",jerrybase
+1970-11-23,1,venue,Anderson Theater,deadlyarchive,Anderson Theatre,gdshowsdb
+1970-11-23,1,venue,Anderson Theater,deadlyarchive,Anderson Theatre,jerrybase
+1970-11-27,1,location,"Chicago, IL",deadlyarchive,"Chicago, NY",deadlists
+1970-11-27,1,location,"Chicago, IL",gdshowsdb,"Chicago, NY",deadlists
+1970-11-27,1,location,"Chicago, IL",jerrybase,"Chicago, NY",deadlists
+1970-12-12,1,venue,Santa Rosa Fairgrounds,deadlyarchive,Sonoma County Fairgrounds,deadlists
+1970-12-12,1,venue,Santa Rosa Fairgrounds,gdshowsdb,Sonoma County Fairgrounds,deadlists
+1970-12-12,1,venue,Santa Rosa Fairgrounds,jerrybase,Sonoma County Fairgrounds,deadlists
+1970-12-23,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1970-12-23,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1970-12-23,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1970-12-23,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1970-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1970-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1970-12-31,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1970-12-31,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1971-01-21,1,venue,Freeborn Hall,deadlists,"Freeborn Hall, UC Davis",gdshowsdb
+1971-01-21,1,venue,Freeborn Hall,deadlists,"Freeborn Hall, UC Davis",jerrybase
+1971-01-21,1,venue,Freeborn Hall,deadlists,"Freeborn Hall, University of California",deadlyarchive
+1971-01-21,1,venue,"Freeborn Hall, UC Davis",gdshowsdb,"Freeborn Hall, University of California",deadlyarchive
+1971-01-21,1,venue,"Freeborn Hall, UC Davis",jerrybase,"Freeborn Hall, University of California",deadlyarchive
+1971-01-22,1,venue,"Gymnasium, Lane Community College",gdshowsdb,Lane Community College,deadlists
+1971-01-22,1,venue,"Gymnasium, Lane Community College",gdshowsdb,Lane Community College,deadlyarchive
+1971-01-22,1,venue,"Gymnasium, Lane Community College",jerrybase,Lane Community College,deadlists
+1971-01-22,1,venue,"Gymnasium, Lane Community College",jerrybase,Lane Community College,deadlyarchive
+1971-02-18,1,venue,Capitol Theater,deadlists,Capitol Theatre,gdshowsdb
+1971-02-18,1,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
+1971-02-18,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-02-18,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1971-02-19,1,venue,Capitol Theater,deadlists,Capitol Theatre,deadlyarchive
+1971-02-19,1,venue,Capitol Theater,deadlists,Capitol Theatre,gdshowsdb
+1971-02-19,1,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
+1971-02-20,1,venue,Capitol Theater,deadlists,Capitol Theatre,gdshowsdb
+1971-02-20,1,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
+1971-02-20,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-02-20,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1971-02-21,1,venue,Capitol Theater,deadlists,Capitol Theatre,gdshowsdb
+1971-02-21,1,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
+1971-02-21,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-02-21,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1971-02-23,1,venue,Capitol Theater,deadlists,Capitol Theatre,gdshowsdb
+1971-02-23,1,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
+1971-02-23,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-02-23,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
+1971-02-24,1,venue,Capitol Theater,deadlists,Capitol Theatre,gdshowsdb
+1971-02-24,1,venue,Capitol Theater,deadlists,Capitol Theatre,jerrybase
+1971-02-24,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,gdshowsdb
+1971-02-24,1,venue,Capitol Theater,deadlyarchive,Capitol Theatre,jerrybase
 1971-03-03,1,venue,Carousel Ballroom,gdshowsdb,Fillmore West,deadlists
 1971-03-03,1,venue,Carousel Ballroom,gdshowsdb,Fillmore West,deadlyarchive
 1971-03-03,1,venue,Carousel Ballroom,jerrybase,Fillmore West,deadlists
 1971-03-03,1,venue,Carousel Ballroom,jerrybase,Fillmore West,deadlyarchive
 1971-03-05,1,venue,Oakland Auditorium,jerrybase,Oakland Auditorium Arena,deadlyarchive
-1971-03-14,2,venue,Camp Randall Field House - University Of Wisconsin,deadlists,"Camp Randall Field House, University of Wisconsin",jerrybase
-1971-03-20,2,venue,"Fieldhouse, University of Iowa",jerrybase,Iowa Fieldhouse - University of Iowa,deadlists
-1971-03-21,2,venue,Expo Milwaukee Convention Center,jerrybase,Exposition Center,deadlists
-1971-03-24,2,venue,Winterland,jerrybase,Winterland Arena,deadlists
-1971-04-07,2,venue,Boston Music Hall,deadlists,Music Hall,jerrybase
-1971-04-08,2,venue,Boston Music Hall,deadlists,Music Hall,jerrybase
-1971-04-10,2,venue,East Hall - Franklin & Marshall College,deadlists,"Mayser Center, Franklin & Marshall College",jerrybase
-1971-04-13,2,venue,Catholic Youth Center,jerrybase,Scranton Catholic Youth Center,deadlists
-1971-04-14,2,venue,Christy Mathewson Stadium - Bucknell University,deadlists,"Davis Gym, Bucknell University",jerrybase
-1971-04-15,2,venue,David Mead Field House - Allegheny College,deadlists,"David Mead Field House, Allegheny College",jerrybase
-1971-04-17,2,venue,Dillon Gym - Princeton University,deadlists,"Dillon Gym, Princeton University",jerrybase
-1971-04-18,2,venue,Lusk Field House - State University Of New York,deadlists,"Lusk Field House, SUNY",jerrybase
-1971-04-22,2,venue,Bangor Auditorium,jerrybase,Bangor Municipal Auditorium,deadlists
-1971-04-24,2,venue,Wallace Wade Stadium - Duke University,deadlists,"Wallace Wade Stadium, Duke University",jerrybase
+1971-03-13,1,location,"East Lansing, MI",gdshowsdb,"Lansing, MI",deadlyarchive
+1971-03-13,1,location,"East Lansing, MI",jerrybase,"Lansing, MI",deadlyarchive
+1971-03-13,1,venue,"Jenison Field House, Mi. State U.",deadlyarchive,"Jenison Field House, Michigan State University",gdshowsdb
+1971-03-13,1,venue,"Jenison Field House, Mi. State U.",deadlyarchive,"Jenison Field House, Michigan State University",jerrybase
+1971-03-14,1,venue,Camp Randall Field House - University Of Wisconsin,deadlists,"Camp Randall Field House, University of Wisconsin",deadlyarchive
+1971-03-14,1,venue,Camp Randall Field House - University Of Wisconsin,deadlists,"Camp Randall Field House, University of Wisconsin",gdshowsdb
+1971-03-14,1,venue,Camp Randall Field House - University Of Wisconsin,deadlists,"Camp Randall Field House, University of Wisconsin",jerrybase
+1971-03-20,1,venue,"Fieldhouse, University of Iowa",gdshowsdb,Iowa Fieldhouse - University of Iowa,deadlists
+1971-03-20,1,venue,"Fieldhouse, University of Iowa",gdshowsdb,University of Iowa,deadlyarchive
+1971-03-20,1,venue,"Fieldhouse, University of Iowa",jerrybase,Iowa Fieldhouse - University of Iowa,deadlists
+1971-03-20,1,venue,"Fieldhouse, University of Iowa",jerrybase,University of Iowa,deadlyarchive
+1971-03-20,1,venue,Iowa Fieldhouse - University of Iowa,deadlists,University of Iowa,deadlyarchive
+1971-03-21,1,venue,Expo Milwaukee Convention Center,gdshowsdb,Exposition Center,deadlists
+1971-03-21,1,venue,Expo Milwaukee Convention Center,gdshowsdb,Exposition Center,deadlyarchive
+1971-03-21,1,venue,Expo Milwaukee Convention Center,jerrybase,Exposition Center,deadlists
+1971-03-21,1,venue,Expo Milwaukee Convention Center,jerrybase,Exposition Center,deadlyarchive
+1971-03-24,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1971-03-24,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1971-03-24,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1971-03-24,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1971-04-07,1,venue,Boston Music Hall,deadlists,Music Hall,deadlyarchive
+1971-04-07,1,venue,Boston Music Hall,deadlists,Music Hall,gdshowsdb
+1971-04-07,1,venue,Boston Music Hall,deadlists,Music Hall,jerrybase
+1971-04-08,1,venue,Boston Music Hall,deadlists,Music Hall,deadlyarchive
+1971-04-08,1,venue,Boston Music Hall,deadlists,Music Hall,gdshowsdb
+1971-04-08,1,venue,Boston Music Hall,deadlists,Music Hall,jerrybase
+1971-04-10,1,venue,East Hall - Franklin & Marshall College,deadlists,"East Hall, Franklin & Marshall College",deadlyarchive
+1971-04-10,1,venue,East Hall - Franklin & Marshall College,deadlists,"Mayser Center, Franklin & Marshall College",gdshowsdb
+1971-04-10,1,venue,East Hall - Franklin & Marshall College,deadlists,"Mayser Center, Franklin & Marshall College",jerrybase
+1971-04-10,1,venue,"East Hall, Franklin & Marshall College",deadlyarchive,"Mayser Center, Franklin & Marshall College",gdshowsdb
+1971-04-10,1,venue,"East Hall, Franklin & Marshall College",deadlyarchive,"Mayser Center, Franklin & Marshall College",jerrybase
+1971-04-12,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,deadlists
+1971-04-12,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,gdshowsdb
+1971-04-12,1,venue,Civic Arena,deadlyarchive,Pittsburgh Civic Arena,jerrybase
+1971-04-13,1,venue,Catholic Youth Center,deadlyarchive,Scranton Catholic Youth Center,deadlists
+1971-04-13,1,venue,Catholic Youth Center,gdshowsdb,Scranton Catholic Youth Center,deadlists
+1971-04-13,1,venue,Catholic Youth Center,jerrybase,Scranton Catholic Youth Center,deadlists
+1971-04-14,1,venue,Christy Mathewson Stadium - Bucknell University,deadlists,"Davis Gym, Bucknell University",gdshowsdb
+1971-04-14,1,venue,Christy Mathewson Stadium - Bucknell University,deadlists,"Davis Gym, Bucknell University",jerrybase
+1971-04-14,1,venue,Christy Mathewson Stadium - Bucknell University,deadlists,Davis Gymnasium,deadlyarchive
+1971-04-14,1,venue,"Davis Gym, Bucknell University",gdshowsdb,Davis Gymnasium,deadlyarchive
+1971-04-14,1,venue,"Davis Gym, Bucknell University",jerrybase,Davis Gymnasium,deadlyarchive
+1971-04-15,1,venue,Allegheny College,deadlyarchive,David Mead Field House - Allegheny College,deadlists
+1971-04-15,1,venue,Allegheny College,deadlyarchive,"David Mead Field House, Allegheny College",gdshowsdb
+1971-04-15,1,venue,Allegheny College,deadlyarchive,"David Mead Field House, Allegheny College",jerrybase
+1971-04-15,1,venue,David Mead Field House - Allegheny College,deadlists,"David Mead Field House, Allegheny College",gdshowsdb
+1971-04-15,1,venue,David Mead Field House - Allegheny College,deadlists,"David Mead Field House, Allegheny College",jerrybase
+1971-04-17,1,venue,Dillon Gym - Princeton University,deadlists,"Dillon Gym, Princeton University",deadlyarchive
+1971-04-17,1,venue,Dillon Gym - Princeton University,deadlists,"Dillon Gym, Princeton University",gdshowsdb
+1971-04-17,1,venue,Dillon Gym - Princeton University,deadlists,"Dillon Gym, Princeton University",jerrybase
+1971-04-18,1,venue,Lusk Field House - State University Of New York,deadlists,"Lusk Field House, S.U.C.N.Y",deadlyarchive
+1971-04-18,1,venue,Lusk Field House - State University Of New York,deadlists,"Lusk Field House, SUNY",gdshowsdb
+1971-04-18,1,venue,Lusk Field House - State University Of New York,deadlists,"Lusk Field House, SUNY",jerrybase
+1971-04-18,1,venue,"Lusk Field House, S.U.C.N.Y",deadlyarchive,"Lusk Field House, SUNY",gdshowsdb
+1971-04-18,1,venue,"Lusk Field House, S.U.C.N.Y",deadlyarchive,"Lusk Field House, SUNY",jerrybase
+1971-04-22,1,venue,Bangor Auditorium,gdshowsdb,Bangor Municipal Auditorium,deadlists
+1971-04-22,1,venue,Bangor Auditorium,gdshowsdb,Bangor Municipal Auditorium,deadlyarchive
+1971-04-22,1,venue,Bangor Auditorium,jerrybase,Bangor Municipal Auditorium,deadlists
+1971-04-22,1,venue,Bangor Auditorium,jerrybase,Bangor Municipal Auditorium,deadlyarchive
+1971-04-24,1,venue,Wallace Wade Stadium - Duke University,deadlists,"Wallace Wade Stadium, Duke University",deadlyarchive
+1971-04-24,1,venue,Wallace Wade Stadium - Duke University,deadlists,"Wallace Wade Stadium, Duke University",gdshowsdb
+1971-04-24,1,venue,Wallace Wade Stadium - Duke University,deadlists,"Wallace Wade Stadium, Duke University",jerrybase
 1971-05-29,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
 1971-05-29,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1971-05-29,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
 1971-05-29,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
-1971-05-30,2,venue,Winterland,jerrybase,Winterland Arena,deadlists
-1971-06-21,2,location,Herouville,jerrybase,"Herouville, France",deadlists
+1971-05-30,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1971-05-30,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1971-05-30,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1971-05-30,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
+1971-06-21,1,location,Herouville,gdshowsdb,"Herouville, France",deadlists
+1971-06-21,1,location,Herouville,gdshowsdb,"Herouville, France",deadlyarchive
+1971-06-21,1,location,Herouville,jerrybase,"Herouville, France",deadlists
+1971-06-21,1,location,Herouville,jerrybase,"Herouville, France",deadlyarchive
+1971-06-21,1,venue,Chateau D'Herouville,deadlyarchive,Chateau d'Herouville,deadlists
+1971-06-21,1,venue,Chateau D'Herouville,deadlyarchive,Chateau d'Herouville,gdshowsdb
+1971-06-21,1,venue,Chateau D'Herouville,deadlyarchive,Chateau d'Herouville,jerrybase
 1971-07-31,1,venue,Yale Bowl,gdshowsdb,Yale Bowl - Yale University,deadlists
 1971-07-31,1,venue,Yale Bowl,gdshowsdb,"Yale Bowl, Yale University",deadlyarchive
 1971-07-31,1,venue,Yale Bowl,jerrybase,Yale Bowl - Yale University,deadlists
@@ -658,13 +863,31 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1971-08-04,1,venue,Terminal Island Correctional Fac.,deadlyarchive,Terminal Island Correctional Facility,deadlists
 1971-08-04,1,venue,Terminal Island Correctional Fac.,deadlyarchive,Terminal Island Correctional Facility,gdshowsdb
 1971-08-04,1,venue,Terminal Island Correctional Fac.,deadlyarchive,Terminal Island Correctional Facility,jerrybase
-1971-08-07,2,venue,Community Concourse Golden Hall,jerrybase,Unknown,deadlists
+1971-08-07,1,venue,Community Concourse Golden Hall,gdshowsdb,Golden Hall Community Concourse,deadlyarchive
+1971-08-07,1,venue,Community Concourse Golden Hall,gdshowsdb,Unknown,deadlists
+1971-08-07,1,venue,Community Concourse Golden Hall,jerrybase,Golden Hall Community Concourse,deadlyarchive
+1971-08-07,1,venue,Community Concourse Golden Hall,jerrybase,Unknown,deadlists
+1971-08-07,1,venue,Golden Hall Community Concourse,deadlyarchive,Unknown,deadlists
 1971-08-26,1,location,"Bronx, NY",deadlyarchive,"New York, NY",deadlists
 1971-08-26,1,location,"Bronx, NY",gdshowsdb,"New York, NY",deadlists
 1971-08-26,1,location,"Bronx, NY",jerrybase,"New York, NY",deadlists
-1971-10-23,2,venue,Eastown Theatre,jerrybase,Easttown Theatre,deadlists
-1971-10-24,2,venue,Eastown Theatre,jerrybase,Easttown Theatre,deadlists
-1971-10-26,2,venue,The Palestra - University of Rochester,deadlists,"The Palestra, University of Rochester",jerrybase
+1971-10-19,1,venue,"Northrop Auditorium, U. of Minn.",deadlyarchive,"Northrop Auditorium, University of Minnesota",gdshowsdb
+1971-10-19,1,venue,"Northrop Auditorium, U. of Minn.",deadlyarchive,"Northrop Auditorium, University of Minnesota",jerrybase
+1971-10-23,1,venue,Eastown Theater,deadlyarchive,Eastown Theatre,gdshowsdb
+1971-10-23,1,venue,Eastown Theater,deadlyarchive,Eastown Theatre,jerrybase
+1971-10-23,1,venue,Eastown Theater,deadlyarchive,Easttown Theatre,deadlists
+1971-10-23,1,venue,Eastown Theatre,gdshowsdb,Easttown Theatre,deadlists
+1971-10-23,1,venue,Eastown Theatre,jerrybase,Easttown Theatre,deadlists
+1971-10-24,1,venue,Eastown Theater,deadlyarchive,Eastown Theatre,gdshowsdb
+1971-10-24,1,venue,Eastown Theater,deadlyarchive,Eastown Theatre,jerrybase
+1971-10-24,1,venue,Eastown Theater,deadlyarchive,Easttown Theatre,deadlists
+1971-10-24,1,venue,Eastown Theatre,gdshowsdb,Easttown Theatre,deadlists
+1971-10-24,1,venue,Eastown Theatre,jerrybase,Easttown Theatre,deadlists
+1971-10-26,1,venue,The Palestra - University of Rochester,deadlists,"The Palestra, U. of Rochester",deadlyarchive
+1971-10-26,1,venue,The Palestra - University of Rochester,deadlists,"The Palestra, University of Rochester",gdshowsdb
+1971-10-26,1,venue,The Palestra - University of Rochester,deadlists,"The Palestra, University of Rochester",jerrybase
+1971-10-26,1,venue,"The Palestra, U. of Rochester",deadlyarchive,"The Palestra, University of Rochester",gdshowsdb
+1971-10-26,1,venue,"The Palestra, U. of Rochester",deadlyarchive,"The Palestra, University of Rochester",jerrybase
 1971-11-06,1,venue,Harding Theater,deadlyarchive,Harding Theatre,deadlists
 1971-11-06,1,venue,Harding Theater,gdshowsdb,Harding Theatre,deadlists
 1971-11-06,1,venue,Harding Theater,jerrybase,Harding Theatre,deadlists
@@ -695,11 +918,16 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1971-12-07,1,venue,Felt Forum - Madison Square Garden,deadlists,"Felt Forum, Madison Square Garden",deadlyarchive
 1971-12-07,1,venue,Felt Forum - Madison Square Garden,deadlists,"Felt Forum, Madison Square Garden",gdshowsdb
 1971-12-07,1,venue,Felt Forum - Madison Square Garden,deadlists,"Felt Forum, Madison Square Garden",jerrybase
+1971-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1971-12-31,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
 1972-01-02,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
 1972-01-02,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1972-01-02,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
 1972-01-02,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
-1972-03-05,2,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1972-03-05,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlists
+1972-03-05,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
+1972-03-05,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
+1972-03-05,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
 1972-03-21,1,venue,Academy Of Music,deadlyarchive,Academy of Music,deadlists
 1972-03-21,1,venue,Academy Of Music,deadlyarchive,Academy of Music,gdshowsdb
 1972-03-21,1,venue,Academy Of Music,deadlyarchive,Academy of Music,jerrybase
@@ -719,8 +947,14 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1972-04-08,1,venue,Empire Pool,gdshowsdb,Wembley Empire Pool,deadlyarchive
 1972-04-08,1,venue,Empire Pool,jerrybase,Wembley Empire Pool,deadlists
 1972-04-08,1,venue,Empire Pool,jerrybase,Wembley Empire Pool,deadlyarchive
-1972-04-11,2,location,Newcastle,jerrybase,"Newcastle, England",deadlists
-1972-04-11,2,venue,City Hall,jerrybase,Newcastle City Hall,deadlists
+1972-04-11,1,location,Newcastle,gdshowsdb,"Newcastle, England",deadlists
+1972-04-11,1,location,Newcastle,gdshowsdb,"Newcastle, England",deadlyarchive
+1972-04-11,1,location,Newcastle,jerrybase,"Newcastle, England",deadlists
+1972-04-11,1,location,Newcastle,jerrybase,"Newcastle, England",deadlyarchive
+1972-04-11,1,venue,City Hall,gdshowsdb,Newcastle City Hall,deadlists
+1972-04-11,1,venue,City Hall,gdshowsdb,Newcastle City Hall,deadlyarchive
+1972-04-11,1,venue,City Hall,jerrybase,Newcastle City Hall,deadlists
+1972-04-11,1,venue,City Hall,jerrybase,Newcastle City Hall,deadlyarchive
 1972-04-14,1,location,Copenhagen,gdshowsdb,"Copenhagen, Denmark",deadlyarchive
 1972-04-14,1,location,Copenhagen,gdshowsdb,"København (Copenhagen), Dänemark (Denmark)",deadlists
 1972-04-14,1,location,Copenhagen,jerrybase,"Copenhagen, Denmark",deadlyarchive
@@ -845,8 +1079,15 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1972-05-24,1,venue,Lyceum,jerrybase,Lyceum Ballroom,deadlyarchive
 1972-05-24,1,venue,Lyceum,jerrybase,Strand Lyceum,deadlists
 1972-05-24,1,venue,Lyceum Ballroom,deadlyarchive,Strand Lyceum,deadlists
-1972-05-25,2,location,London,jerrybase,"London, England",deadlists
-1972-05-25,2,venue,Lyceum,jerrybase,Strand Lyceum,deadlists
+1972-05-25,1,location,London,gdshowsdb,"London, England",deadlists
+1972-05-25,1,location,London,gdshowsdb,"London, England",deadlyarchive
+1972-05-25,1,location,London,jerrybase,"London, England",deadlists
+1972-05-25,1,location,London,jerrybase,"London, England",deadlyarchive
+1972-05-25,1,venue,Lyceum,gdshowsdb,Lyceum Ballroom,deadlyarchive
+1972-05-25,1,venue,Lyceum,gdshowsdb,Strand Lyceum,deadlists
+1972-05-25,1,venue,Lyceum,jerrybase,Lyceum Ballroom,deadlyarchive
+1972-05-25,1,venue,Lyceum,jerrybase,Strand Lyceum,deadlists
+1972-05-25,1,venue,Lyceum Ballroom,deadlyarchive,Strand Lyceum,deadlists
 1972-05-26,1,location,London,gdshowsdb,"London, England",deadlists
 1972-05-26,1,location,London,gdshowsdb,"London, England",deadlyarchive
 1972-05-26,1,location,London,jerrybase,"London, England",deadlists
@@ -944,7 +1185,9 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1972-11-15,1,venue,Civic Center Music Hall,deadlyarchive,Oklahoma City Music Hall,deadlists
 1972-11-15,1,venue,Civic Center Music Hall,gdshowsdb,Oklahoma City Music Hall,deadlists
 1972-11-15,1,venue,Civic Center Music Hall,jerrybase,Oklahoma City Music Hall,deadlists
-1972-11-18,2,venue,Hofheinz Pavilion,jerrybase,Hofheinz Pavilion - University of Houston,deadlists
+1972-11-18,1,venue,Hofheinz Pavilion,deadlyarchive,Hofheinz Pavilion - University of Houston,deadlists
+1972-11-18,1,venue,Hofheinz Pavilion,gdshowsdb,Hofheinz Pavilion - University of Houston,deadlists
+1972-11-18,1,venue,Hofheinz Pavilion,jerrybase,Hofheinz Pavilion - University of Houston,deadlists
 1972-11-19,1,venue,Hofheinz Pavilion,deadlyarchive,Hofheinz Pavilion - University of Houston,deadlists
 1972-11-19,1,venue,Hofheinz Pavilion,gdshowsdb,Hofheinz Pavilion - University of Houston,deadlists
 1972-11-19,1,venue,Hofheinz Pavilion,jerrybase,Hofheinz Pavilion - University of Houston,deadlists
@@ -1143,13 +1386,28 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1974-05-14,1,venue,Adams Field House - University of Montana,deadlists,"Adams Field House, University of Montana",jerrybase
 1974-05-14,1,venue,"Adams Field House, University Of Montana",deadlyarchive,"Adams Field House, University of Montana",gdshowsdb
 1974-05-14,1,venue,"Adams Field House, University Of Montana",deadlyarchive,"Adams Field House, University of Montana",jerrybase
-1974-05-17,2,location,Vancouver,jerrybase,"Vancouver, Canada",deadlists
+1974-05-17,1,location,Vancouver,gdshowsdb,"Vancouver, BC",deadlyarchive
+1974-05-17,1,location,Vancouver,gdshowsdb,"Vancouver, Canada",deadlists
+1974-05-17,1,location,Vancouver,jerrybase,"Vancouver, BC",deadlyarchive
+1974-05-17,1,location,Vancouver,jerrybase,"Vancouver, Canada",deadlists
+1974-05-17,1,location,"Vancouver, BC",deadlyarchive,"Vancouver, Canada",deadlists
 1974-05-19,1,venue,Memorial Coliseum,deadlists,Portland Memorial Coliseum,deadlyarchive
 1974-05-19,1,venue,Memorial Coliseum,deadlists,Portland Memorial Coliseum,gdshowsdb
 1974-05-19,1,venue,Memorial Coliseum,deadlists,Portland Memorial Coliseum,jerrybase
-1974-05-21,2,venue,Hec Edmundson Pavilion,deadlists,"Hec S. Edmundson Pavilion, University of Washington",jerrybase
-1974-05-25,2,location,"Goleta, CA",jerrybase,"Santa Barbara, CA",deadlists
-1974-05-25,2,venue,Campus Stadium - University Of California,deadlists,"Harder Stadium, UC Santa Barbara",jerrybase
+1974-05-21,1,venue,"Edmundson Pavilion, University Of Washington",deadlyarchive,Hec Edmundson Pavilion,deadlists
+1974-05-21,1,venue,"Edmundson Pavilion, University Of Washington",deadlyarchive,"Hec S. Edmundson Pavilion, University of Washington",gdshowsdb
+1974-05-21,1,venue,"Edmundson Pavilion, University Of Washington",deadlyarchive,"Hec S. Edmundson Pavilion, University of Washington",jerrybase
+1974-05-21,1,venue,Hec Edmundson Pavilion,deadlists,"Hec S. Edmundson Pavilion, University of Washington",gdshowsdb
+1974-05-21,1,venue,Hec Edmundson Pavilion,deadlists,"Hec S. Edmundson Pavilion, University of Washington",jerrybase
+1974-05-25,1,location,"Goleta, CA",gdshowsdb,"Santa Barbara, CA",deadlists
+1974-05-25,1,location,"Goleta, CA",gdshowsdb,"Santa Barbara, CA",deadlyarchive
+1974-05-25,1,location,"Goleta, CA",jerrybase,"Santa Barbara, CA",deadlists
+1974-05-25,1,location,"Goleta, CA",jerrybase,"Santa Barbara, CA",deadlyarchive
+1974-05-25,1,venue,Campus Stadium - University Of California,deadlists,"Campus Stadium, UCSB",deadlyarchive
+1974-05-25,1,venue,Campus Stadium - University Of California,deadlists,"Harder Stadium, UC Santa Barbara",gdshowsdb
+1974-05-25,1,venue,Campus Stadium - University Of California,deadlists,"Harder Stadium, UC Santa Barbara",jerrybase
+1974-05-25,1,venue,"Campus Stadium, UCSB",deadlyarchive,"Harder Stadium, UC Santa Barbara",gdshowsdb
+1974-05-25,1,venue,"Campus Stadium, UCSB",deadlyarchive,"Harder Stadium, UC Santa Barbara",jerrybase
 1974-06-08,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",deadlists
 1974-06-08,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",deadlyarchive
 1974-06-08,1,location,"Oakand, CA",gdshowsdb,"Oakland, CA",jerrybase
@@ -1166,6 +1424,9 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1974-06-30,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,deadlists
 1974-06-30,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,gdshowsdb
 1974-06-30,1,venue,Springfield Civic Center,deadlyarchive,Springfield Civic Center Arena,jerrybase
+1974-07-21,1,location,"Hollywood, CA",deadlists,"Los Angeles, CA",deadlyarchive
+1974-07-21,1,location,"Hollywood, CA",gdshowsdb,"Los Angeles, CA",deadlyarchive
+1974-07-21,1,location,"Hollywood, CA",jerrybase,"Los Angeles, CA",deadlyarchive
 1974-07-25,1,venue,International Amphitheater,deadlyarchive,International Amphitheatre,deadlists
 1974-07-25,1,venue,International Amphitheater,deadlyarchive,International Amphitheatre,gdshowsdb
 1974-07-25,1,venue,International Amphitheater,deadlyarchive,International Amphitheatre,jerrybase
@@ -1491,11 +1752,22 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1977-12-31,1,venue,Winterland,gdshowsdb,Winterland Arena,deadlyarchive
 1977-12-31,1,venue,Winterland,jerrybase,Winterland Arena,deadlists
 1977-12-31,1,venue,Winterland,jerrybase,Winterland Arena,deadlyarchive
-1978-01-07,2,venue,Community Concourse Golden Hall,jerrybase,Golden Hall - San Diego Community Concourse,deadlists
-1978-01-08,2,venue,Community Concourse Golden Hall,jerrybase,Golden Hall - San Diego Community Concourse,deadlists
+1978-01-07,1,venue,Community Concourse Golden Hall,gdshowsdb,Golden Hall - San Diego Community Concourse,deadlists
+1978-01-07,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1978-01-07,1,venue,Community Concourse Golden Hall,jerrybase,Golden Hall - San Diego Community Concourse,deadlists
+1978-01-07,1,venue,Community Concourse Golden Hall,jerrybase,"Golden Hall, Community Concourse",deadlyarchive
+1978-01-07,1,venue,Golden Hall - San Diego Community Concourse,deadlists,"Golden Hall, Community Concourse",deadlyarchive
+1978-01-08,1,venue,Community Concourse Golden Hall,gdshowsdb,Golden Hall - San Diego Community Concourse,deadlists
+1978-01-08,1,venue,Community Concourse Golden Hall,gdshowsdb,"Golden Hall, Community Concourse",deadlyarchive
+1978-01-08,1,venue,Community Concourse Golden Hall,jerrybase,Golden Hall - San Diego Community Concourse,deadlists
+1978-01-08,1,venue,Community Concourse Golden Hall,jerrybase,"Golden Hall, Community Concourse",deadlyarchive
+1978-01-08,1,venue,Golden Hall - San Diego Community Concourse,deadlists,"Golden Hall, Community Concourse",deadlyarchive
 1978-01-13,1,venue,Arlington Theater,deadlyarchive,Arlington Theatre,deadlists
 1978-01-13,1,venue,Arlington Theater,deadlyarchive,Arlington Theatre,gdshowsdb
 1978-01-13,1,venue,Arlington Theater,deadlyarchive,Arlington Theatre,jerrybase
+1978-01-14,1,venue,Bakersfield Civic Auditorium,deadlists,Bakersfield Memorial Auditorium,deadlyarchive
+1978-01-14,1,venue,Bakersfield Civic Auditorium,gdshowsdb,Bakersfield Memorial Auditorium,deadlyarchive
+1978-01-14,1,venue,Bakersfield Civic Auditorium,jerrybase,Bakersfield Memorial Auditorium,deadlyarchive
 1978-01-22,1,venue,"MacArthur Court, University of Oregon",gdshowsdb,McArthur Court - University of Oregon,deadlists
 1978-01-22,1,venue,"MacArthur Court, University of Oregon",gdshowsdb,"McArthur Court, University Of Oregon",deadlyarchive
 1978-01-22,1,venue,"MacArthur Court, University of Oregon",jerrybase,McArthur Court - University of Oregon,deadlists
@@ -1582,8 +1854,14 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1978-05-17,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,deadlists
 1978-05-17,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
 1978-05-17,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,jerrybase
-1978-06-04,2,location,"Goleta, CA",jerrybase,"Santa Barbara, CA",deadlists
-1978-06-04,2,venue,Campus Stadium - University Of California,deadlists,"Harder Stadium, UC Santa Barbara",jerrybase
+1978-06-04,1,location,"Goleta, CA",deadlyarchive,"Santa Barbara, CA",deadlists
+1978-06-04,1,location,"Goleta, CA",gdshowsdb,"Santa Barbara, CA",deadlists
+1978-06-04,1,location,"Goleta, CA",jerrybase,"Santa Barbara, CA",deadlists
+1978-06-04,1,venue,Campus Stadium - University Of California,deadlists,"Campus Stadium, UC Santa Barbara",deadlyarchive
+1978-06-04,1,venue,Campus Stadium - University Of California,deadlists,"Harder Stadium, UC Santa Barbara",gdshowsdb
+1978-06-04,1,venue,Campus Stadium - University Of California,deadlists,"Harder Stadium, UC Santa Barbara",jerrybase
+1978-06-04,1,venue,"Campus Stadium, UC Santa Barbara",deadlyarchive,"Harder Stadium, UC Santa Barbara",gdshowsdb
+1978-06-04,1,venue,"Campus Stadium, UC Santa Barbara",deadlyarchive,"Harder Stadium, UC Santa Barbara",jerrybase
 1978-06-25,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University Of Oregon",deadlyarchive
 1978-06-25,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",gdshowsdb
 1978-06-25,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",jerrybase
@@ -1648,6 +1926,8 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1978-11-16,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,deadlists
 1978-11-16,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
 1978-11-16,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,jerrybase
+1978-11-17,1,venue,"Rambler Room, Loyola College",deadlyarchive,Uptown Theatre,gdshowsdb
+1978-11-17,1,venue,"Rambler Room, Loyola College",deadlyarchive,Uptown Theatre,jerrybase
 1978-11-18,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,deadlists
 1978-11-18,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,gdshowsdb
 1978-11-18,1,venue,Uptown Theater,deadlyarchive,Uptown Theatre,jerrybase
@@ -1724,7 +2004,9 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1979-02-17,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
 1979-02-17,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
 1979-02-17,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
-1979-04-22,2,venue,Spartan Stadium - San Jose State University,deadlists,"Spartan Stadium, San Jose State University",jerrybase
+1979-04-22,1,venue,Spartan Stadium - San Jose State University,deadlists,"Spartan Stadium, San Jose State University",deadlyarchive
+1979-04-22,1,venue,Spartan Stadium - San Jose State University,deadlists,"Spartan Stadium, San Jose State University",gdshowsdb
+1979-04-22,1,venue,Spartan Stadium - San Jose State University,deadlists,"Spartan Stadium, San Jose State University",jerrybase
 1979-05-07,1,venue,Allan Kirby Field House - Lafayette College,deadlists,"Allan Kirby Field House, Lafayette College",deadlyarchive
 1979-05-07,1,venue,Allan Kirby Field House - Lafayette College,deadlists,"Kirby Fieldhouse, Lafayette College",gdshowsdb
 1979-05-07,1,venue,Allan Kirby Field House - Lafayette College,deadlists,"Kirby Fieldhouse, Lafayette College",jerrybase
@@ -1788,7 +2070,10 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1979-11-05,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
 1979-11-05,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
 1979-11-05,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
-1979-11-06,2,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1979-11-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
+1979-11-06,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
+1979-11-06,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
+1979-11-06,1,venue,Spectrum,jerrybase,The Spectrum,deadlyarchive
 1979-11-09,1,venue,Buffalo Auditorium,deadlists,Buffalo Memorial Auditorium,gdshowsdb
 1979-11-09,1,venue,Buffalo Auditorium,deadlists,Buffalo Memorial Auditorium,jerrybase
 1979-11-09,1,venue,Buffalo Auditorium,deadlists,Community War Memorial Auditorium,deadlyarchive
@@ -2064,7 +2349,11 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1981-03-24,1,location,London,gdshowsdb,"London, England",deadlyarchive
 1981-03-24,1,location,London,jerrybase,"London, England",deadlists
 1981-03-24,1,location,London,jerrybase,"London, England",deadlyarchive
-1981-03-28,2,location,Essen,jerrybase,"Essen, West Germany",deadlists
+1981-03-28,1,location,Essen,gdshowsdb,"Essen, Germany",deadlyarchive
+1981-03-28,1,location,Essen,gdshowsdb,"Essen, West Germany",deadlists
+1981-03-28,1,location,Essen,jerrybase,"Essen, Germany",deadlyarchive
+1981-03-28,1,location,Essen,jerrybase,"Essen, West Germany",deadlists
+1981-03-28,1,location,"Essen, Germany",deadlyarchive,"Essen, West Germany",deadlists
 1981-05-02,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlists
 1981-05-02,1,venue,Spectrum,gdshowsdb,The Spectrum,deadlyarchive
 1981-05-02,1,venue,Spectrum,jerrybase,The Spectrum,deadlists
@@ -2104,6 +2393,9 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1981-07-07,1,venue,Kansas City Municipal Auditorium Arena,deadlyarchive,Music Hall (Municipal Auditorium Arena),jerrybase
 1981-07-07,1,venue,Kansas City Municipal Auditorium Arena,deadlyarchive,Music Hall (Municipal Auditorium),gdshowsdb
 1981-07-07,1,venue,Music Hall (Municipal Auditorium Arena),jerrybase,Music Hall (Municipal Auditorium),gdshowsdb
+1981-07-10,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,deadlists
+1981-07-10,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,gdshowsdb
+1981-07-10,1,venue,St. Paul Civic Center,deadlyarchive,St. Paul Civic Center Arena,jerrybase
 1981-07-13,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,deadlyarchive
 1981-07-13,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,gdshowsdb
 1981-07-13,1,venue,McNichols Arena,deadlists,McNichols Sports Arena,jerrybase
@@ -2792,7 +3084,11 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1985-04-28,1,venue,Frost Amphitheatre,deadlyarchive,"Frost Amphitheatre, Stanford University",jerrybase
 1985-04-28,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",gdshowsdb
 1985-04-28,1,venue,Frost Amphitheatre - Stanford University,deadlists,"Frost Amphitheatre, Stanford University",jerrybase
-1985-06-14,2,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1985-06-14,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1985-06-14,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-14,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1985-06-14,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1985-06-14,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1985-06-15,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
 1985-06-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
 1985-06-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
@@ -2965,6 +3261,9 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1987-01-30,1,venue,San Francisco Civic Auditorium,deadlyarchive,San Francisco Civic Center,deadlists
 1987-01-30,1,venue,San Francisco Civic Auditorium,gdshowsdb,San Francisco Civic Center,deadlists
 1987-01-30,1,venue,San Francisco Civic Auditorium,jerrybase,San Francisco Civic Center,deadlists
+1987-03-02,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,deadlists
+1987-03-02,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
+1987-03-02,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,jerrybase
 1987-03-03,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,deadlists
 1987-03-03,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,gdshowsdb
 1987-03-03,1,venue,Henry J Kaiser Convention Center,deadlyarchive,Henry J. Kaiser Convention Center,jerrybase
@@ -3226,7 +3525,11 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1988-07-15,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1988-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
 1988-07-15,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
-1988-07-16,2,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1988-07-16,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
+1988-07-16,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-16,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
+1988-07-16,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
+1988-07-16,1,venue,"Greek Theatre, U. Of California",deadlyarchive,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
 1988-07-17,1,venue,Greek Theatre - University of California,deadlists,"Greek Theatre, U. Of California",deadlyarchive
 1988-07-17,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",gdshowsdb
 1988-07-17,1,venue,Greek Theatre - University of California,deadlists,"William Randolph Hearst Greek Theatre, UC Berkeley",jerrybase
@@ -3751,7 +4054,11 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1991-08-14,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,deadlists
 1991-08-14,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,gdshowsdb
 1991-08-14,1,venue,Cal Expo,deadlyarchive,Cal Expo Amphitheatre,jerrybase
-1991-10-27,2,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
+1991-10-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1991-10-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1991-10-27,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
+1991-10-27,1,venue,Oakland-Alameda County Coliseum Arena,gdshowsdb,Oakland-Alameda County Coliseum Stadium,deadlists
+1991-10-27,1,venue,Oakland-Alameda County Coliseum Arena,jerrybase,Oakland-Alameda County Coliseum Stadium,deadlists
 1991-10-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
 1991-10-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
 1991-10-28,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Stadium,deadlists
@@ -3796,6 +4103,9 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1992-02-23,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1992-02-23,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
 1992-02-23,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1992-02-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
+1992-02-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1992-02-24,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
 1992-03-11,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,deadlists
 1992-03-11,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,gdshowsdb
 1992-03-11,1,venue,Nassau Coliseum,deadlyarchive,Nassau Veterans Memorial Coliseum,jerrybase
@@ -3895,12 +4205,18 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1993-01-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1993-01-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
 1993-01-25,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1993-01-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
+1993-01-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-01-26,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
 1993-02-21,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1993-02-21,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
 1993-02-21,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
 1993-02-22,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
 1993-02-22,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
 1993-02-22,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
+1993-02-23,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,deadlists
+1993-02-23,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,gdshowsdb
+1993-02-23,1,venue,Oakland-Alameda County Coliseum,deadlyarchive,Oakland-Alameda County Coliseum Arena,jerrybase
 1993-03-09,1,venue,Rosemont Horizon,deadlyarchive,Rosemont Horizon Arena,deadlists
 1993-03-09,1,venue,Rosemont Horizon,gdshowsdb,Rosemont Horizon Arena,deadlists
 1993-03-09,1,venue,Rosemont Horizon,jerrybase,Rosemont Horizon Arena,deadlists
@@ -3959,9 +4275,16 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1993-06-11,1,location,"Hebron, OH",deadlists,"Thornville, OH",jerrybase
 1993-06-11,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",gdshowsdb
 1993-06-11,1,location,"Hebron, OH",deadlyarchive,"Thornville, OH",jerrybase
-1993-06-13,2,location,"Buffalo, NY",jerrybase,"Orchard Park, NY",deadlists
-1993-06-25,2,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
-1993-06-26,2,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
+1993-06-13,1,location,"Buffalo, NY",gdshowsdb,"Orchard Park, NY",deadlists
+1993-06-13,1,location,"Buffalo, NY",gdshowsdb,"Orchard Park, NY",deadlyarchive
+1993-06-13,1,location,"Buffalo, NY",jerrybase,"Orchard Park, NY",deadlists
+1993-06-13,1,location,"Buffalo, NY",jerrybase,"Orchard Park, NY",deadlyarchive
+1993-06-25,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1993-06-25,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1993-06-25,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
+1993-06-26,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1993-06-26,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1993-06-26,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
 1993-08-21,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",deadlyarchive
 1993-08-21,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",gdshowsdb
 1993-08-21,1,venue,Autzen Stadium - University of Oregon,deadlists,"Autzen Stadium, University of Oregon",jerrybase
@@ -4256,7 +4579,9 @@ show_date,show_number,field,value_a,source_a,value_b,source_b
 1995-06-24,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
 1995-06-24,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
 1995-06-24,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
-1995-06-25,2,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
+1995-06-25,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,deadlyarchive
+1995-06-25,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,gdshowsdb
+1995-06-25,1,venue,RFK Stadium,deadlists,Robert F. Kennedy Stadium,jerrybase
 1995-07-05,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,deadlyarchive
 1995-07-05,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,gdshowsdb
 1995-07-05,1,venue,Riverport Amphitheater,deadlists,Riverport Amphitheatre,jerrybase

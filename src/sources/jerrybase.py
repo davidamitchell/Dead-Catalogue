@@ -13,7 +13,7 @@ the source reference.
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -340,7 +340,8 @@ class JerrybaseConnector(ShowsConnector):
         chosen, skipped = select_events(rows, self.selection, period.prefix)
         by_id = {row.event_id: row for row in rows}
         numbers = number_of_the_day([by_id[event_id] for event_id, _ in chosen])
-        wanted = {i: numbers[i] for i, _ in chosen if self._needed(i, numbers[i], ctx)}
+        held = None if ctx.attach_dates is None else ctx.stored.held(self.source_id)
+        wanted = {i: numbers[i] for i, _ in chosen if self._needed(i, numbers[i], held, ctx)}
         events = collect(ctx.fetcher, wanted)
         data = to_dataset(events, dict(chosen), self.source_id)
         data["unattached"] = [
@@ -350,12 +351,13 @@ class JerrybaseConnector(ShowsConnector):
         ]
         return Batch(data=data, shows=self._show_refs(chosen, numbers, events), skipped=skipped)
 
-    def _needed(self, event_id: str, number: int, ctx: ReadContext) -> bool:
+    def _needed(
+        self, event_id: str, number: int, held: Collection[tuple[str, int]] | None, ctx: ReadContext
+    ) -> bool:
         """A stored event page is fetched again only when a recording may attach on its date."""
-        if ctx.attach_dates is None:
+        if held is None or ctx.attach_dates is None:
             return True
         day = _event_date(event_id)
-        held = ctx.stored.held(self.source_id)
         return (day, number) not in held or day in ctx.attach_dates
 
     def _show_refs(
