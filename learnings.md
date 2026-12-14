@@ -312,3 +312,8 @@ The seed rows for date-level sources on multi-show dates came from a script that
 ## 2026-12-13 — A layout check must come from the live site, not the fixtures
 
 The fixtures all had a Setlist heading, so a check that required one passed every test, while live jerrybase pages for events with no known setlist have none. Check a structural marker against a few live pages of different kinds before making it mandatory. Separately, `record_lookup` only adds rows, so deleting facts leaves stale `event_lookup` rows unless the delete removes them.
+
+## 2026-12-14 — Check a repair against what a live run would produce
+
+The first multi-show repair passed every test and reproduced `data/` from code, yet it was wrong: it treated events that only date-level sources recorded as real shows, and detached 368 records from dates that had one show. The tests compared the repair with itself. An invariant that compares stored numbers with what the connector would derive on a live run (each jerrybase page's place among the date's pages) caught it. For a data repair, test the result against the source's own rule, not only against a rerun of the repair.
+

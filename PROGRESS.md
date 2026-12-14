@@ -397,3 +397,11 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-13 — Audit follow-ups, wave 2
 
 - Two agents in parallel: the core stops naming any source (W-0071, done) and shared connector building blocks (W-0073, done). An independent reviewer passed it with fixes; eight were made (store no longer reaches the composition root for song ids, one configured source id in every row, catalogue act names restored in `ShowRef`, act ids validated, URL paths added to the source scan, ADR-0014 and ADR-0019 amended, dataset helpers split from connector helpers, clearer reader errors). A re-check passed them; leftovers are notes on W-0071. 336 tests pass; `data/` unchanged.
+
+## 2026-12-14 — Audit follow-ups, wave 3
+
+- Derived event id (W-0043, done): jerrybase derives the show of the day; schema v4 drops the random id and `event_lookup`; ADR-0026 supersedes ADR-0017. Run ledger (W-0077, ledger part done; log retention is an owner decision). W-0078 causes written down; a full-range run is still owed. Merged main (PR #9 backlog items).
+- An independent review failed the derived id on one blocking issue: 184 events only date-level sources recorded sat beside the real show of their date, and the earlier repair had detached 368 records from those single-show dates. Fixed: such events are folded into the real show before the multi-show rule runs, and `data/` is rebuilt from main's data by the two repair scripts in one pass. Two new invariants guard it. Should-fix items done: publish copies only `*.csv`; ADR-0026 says import does not renumber.
+- `src/db.py` split by reason to change (W-0072, done).
+- Added W-0079 (archive.org metadata guard) and W-0080 (ledger row for a failed rerun check).
+

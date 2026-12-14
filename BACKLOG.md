@@ -1143,7 +1143,7 @@ Done. W-0040, W-0021 and W-0028 can now be refined from the findings.
 
 ## W-0043
 
-status: active
+status: done
 created: 2026-12-06
 updated: 2026-12-14
 
@@ -1163,6 +1163,8 @@ Needs discovery across all candidate datasets before design. Duplicate guard: th
 - Audit 2026-12-13 (ADR-0017 is accepted but not built; this item builds it). Found in the current lookup: `record_lookup` inserts with `INSERT OR IGNORE` on (source, reference), so a reference that sits on two events keeps one, chosen by sort order, and the other link is dropped silently; `evidence` is empty in every row; `match_rule` is mislabelled because `date_match` sorts before `own_event`, so jerrybase's own event pages are labelled `date_match`. W-0058 proposes removing `event_lookup`; decide which item wins before building either.
 - Refined 2026-12-07 (sub-agent review): ADR-0017 accepted 2026-12-07; the lookup table is committed under `data/`; id is a random UUID (agent default, owner can revisit). First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
 - 2026-12-14: refined by the owner's decision (2026-12-13): each source derives the core id instead of a lookup table mapping to random UUIDs. Supersedes ADR-0017's UUID and `event_lookup`; the earlier notes on the lookup table no longer apply.
+
+- 2026-12-14: Done on PR #10 (ADR-0026). jerrybase derives the show of the day; schema v4 drops `event_id` and `event_lookup`. An independent review failed the first build: 184 events that only date-level sources recorded sat beside the real show of their date, mostly as show 1, so a live run would have split those shows. They are folded into the real show (`src/detach.py`), one event no source recorded is removed, and `data/` is rebuilt from main's data by the two scripts in one pass (a second pass changes nothing). Invariants now check that every event holds a record and that each stored jerrybase page's number is its place among the date's pages. 2,362 events.
 
 ---
 
@@ -1863,7 +1865,7 @@ Audit 2026-12-13 (SOLID, dependency inversion). The connector port keeps imports
 
 ## W-0072
 
-status: active
+status: done
 created: 2026-12-13
 updated: 2026-12-14
 
@@ -1879,6 +1881,8 @@ Audit 2026-12-13 (SOLID, single responsibility). `src/db.py` holds the DDL and m
 
 - Depends on W-0058: the schema review decides which tables survive. Do this after it, on the tables that remain.
 - The dataset passed from connectors to the store is an untyped dict that four modules edit; typed rows at the connector boundary remove most of the validation code.
+
+- 2026-12-14: Done on PR #10. `src/db.py` split into `schema.py` (tables and migration), `validate.py` (connector output contract), `load.py` (write rules) and `derive.py` (derived tables). `derive` is the one derivation step used by load, import and both repair scripts. `precedence.chosen_setlists` is the one setlist pick used by queries and coverage; the two old versions gave the same result on `data/`. Done before W-0058 because the split does not depend on which tables survive. Left: `queries.song_key` and `songs.normalise` are two different name normalisers; merging them changes `per_decade` output.
 
 ---
 
@@ -1981,6 +1985,10 @@ Every populate run, including failed and cancelled ones, has one row in the run 
 
 W-0030 check, 2026-12-13. `data/runs.csv` holds one row whose id does not match the workflow run that wrote the data, and the runs that failed after it left no row. Logs are artifacts that expire after 90 days.
 
+### Notes
+
+- 2026-12-14: Ledger part done on PR #10: every leg that gets past the restore records `populate-<GITHUB_RUN_ID>` with status ok, failed, cancelled or continued and the run URL; the chain id stays in the note for resume. Open: Actions logs expire after 90 days while the data stays. Owner decision: keep logs longer (for example commit a trimmed log with the data), or accept 90 days and narrow this outcome.
+
 ---
 
 ## W-0078
@@ -1996,3 +2004,39 @@ The cause of each populate run failure since the full load is written down, and 
 ### Context
 
 W-0030 check, 2026-12-13. One full-range run succeeded; several later runs failed after 24 to 53 minutes, and one ran for 7.5 hours. Nothing in the backlog explains them. W-0024 assumes a working end-to-end run.
+
+### Notes
+
+- 2026-12-14: Causes written down on PR #10. The five recent failures were PR #8 pull-request runs GitHub never started, failed together when PR #8 closed. Earlier dispatch failures: the 100 MB push and a nameless song (both fixed in 8c14680), jerrybase 403s (by design, `on_error: skip`) and hand cancels. Open: a full-range dispatch run completing with status ok, which needs the owner to start one; and W-0079.
+
+---
+
+## W-0079
+
+status: ready
+created: 2026-12-14
+updated: 2026-12-14
+
+### Outcome
+
+An archive.org metadata response without a `metadata` key is recorded as a skipped recording with a reason, and the run carries on.
+
+### Context
+
+W-0078 investigation, 2026-12-14. `src/sources/archive_org.py` reads `json.loads(body)["metadata"]` unguarded, so such a response ends the run with a `KeyError`. archive_org is disabled in `config/sources.yaml`, so no run hits it today.
+
+---
+
+## W-0080
+
+status: ready
+created: 2026-12-14
+updated: 2026-12-14
+
+### Outcome
+
+A populate run whose reload or restart check fails has a ledger row that says so, instead of `ok`.
+
+### Context
+
+W-0077 work, 2026-12-14. `populate_run.populate` records the `ok` row before `verify_repeatable` runs, so a run that fails the check exits 1 but leaves `ok` in `runs.csv`.
