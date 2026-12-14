@@ -1757,7 +1757,7 @@ Depends on W-0056, W-0059 and W-0064 (show map). The listening history is data a
 
 Owner decision (2026-12-14): the build fetches the owner's scrobbles with the key and user from environment secrets, and the site publishes derived views of them. The owner's listening is his own and public on Last.fm. Conditions from the Last.fm API Terms of Service (https://www.last.fm/api/tos, read 2026-12-14):
 
-- API use other than scrobbling needs an active Last.fm Pro account, held throughout use. The owner confirms he holds one before this item starts.
+- API use other than scrobbling needs an active Last.fm Pro account, held throughout use. The owner confirmed he holds one (2026-12-14).
 - Data may be cached temporarily, processed and displayed for a non-commercial personal project. It must be refreshed, and no permanent or static copy may stand in for API access. So scrobbles are fetched at deploy time and never committed. The site shows the date of its last fetch, and raw scrobbles are never offered as a download or feed (clause 4.3.6).
 - Stay under the 50 MB Reasonable Usage Cap, an average of 2 requests per second over five minutes, and 50,000 requests per month, with backoff on rate-limit responses (clause 4.4, ADR-0010).
 - Show the "powered by AudioScrobbler and Last.fm" logo, linking to the owner's Last.fm user page.
