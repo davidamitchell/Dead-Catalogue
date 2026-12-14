@@ -12,6 +12,8 @@ superseded_by: ""
 
 Accepted. Implements backlog item W-0020. Extends ADR-0009 and keeps the event key of ADR-0004.
 
+Amended in part by [ADR-0027](0027-shows-only-recordings-removed.md) on 2026-12-14: `recording_facts` (point 7) is retired with the other recording tables.
+
 ## Context
 
 The verification queries (most and least played song, affinity, anti-affinity per decade) need one row per song performance with its set, position and segue flag. Free-text facts cannot answer them quickly or correctly. Sources also disagree on setlists, and a source may report A, then B, then A again.

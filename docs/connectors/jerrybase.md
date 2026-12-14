@@ -4,12 +4,12 @@
 
 ## Connector
 
-Kind: shows. Class `JerrybaseConnector` in `src/sources/jerrybase.py`, built by `create` and listed in `config/sources.yaml`. It selects the configured acts' rows from the year list, fetches event pages (skipping stored ones unless a recordings connector reports new recordings for the date), and emits one `ShowRef` per selected show with its linked recording ids.
+Kind: shows. Class `JerrybaseConnector` in `src/sources/jerrybase.py`, built by `create` and listed in `config/sources.yaml`. It selects the configured acts' rows from the year list, fetches event pages (skipping stored ones unless the rolling recheck makes them due), and emits one `ShowRef` per selected show.
 
 ## Lookup
 
 - `/events?year=YYYY` lists the year's shows with date, venue, act and the full setlist on one page.
-- `/events/<event id>` gives the detail: personnel with instruments, set labels, `>` segue markers, release footnotes, and a recordings table pairing each SHNID with an archive.org identifier and its SBD or AUD type.
+- `/events/<event id>` gives the detail: personnel with instruments, set labels, `>` segue markers, release footnotes, and a recordings table pairing each SHNID with an archive.org identifier and its SBD or AUD type. The connector does not read the recordings table: the catalogue holds shows only ([ADR-0027](../../docs-adr/0027-shows-only-recordings-removed.md)).
 - Server-rendered HTML, parsed with BeautifulSoup.
 
 ## Identifiers and numbering
@@ -30,7 +30,7 @@ Kind: shows. Class `JerrybaseConnector` in `src/sources/jerrybase.py`, built by 
 
 ## Gaps
 
-- The per-SHNID `/events/<n>/sources` path is disallowed by robots.txt and is not followed; the pairing is already on the event page.
+- The per-SHNID `/events/<n>/sources` path is disallowed by robots.txt and is not followed.
 
 ## Access
 

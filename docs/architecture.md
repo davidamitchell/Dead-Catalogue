@@ -33,10 +33,10 @@ Everything particular to a source stays inside its connector: identifier formats
 
 The core owns the connector contract in `src/connector.py`. A connector module implements it; the core never imports a connector. This is dependency inversion: the core defines what it needs (`Connector`, `Period`, `ShowRef`, `Stored`, `ReadContext`, `Batch`) and connectors depend on that, not the other way round.
 
-- **Kinds.** (Recordings are out of scope since 2026-12-11 and W-0058 removes that kind; this describes what is built today.) A `shows` connector produces events. A `recordings` connector describes recordings and attaches them to events found by others.
-- **Run order.** Shows connectors run first in configured order, each seeing the shows of those before it. Recordings connectors then run, seeing every show.
-- **`ShowRef`.** The only description of a show that crosses the boundary: source, date, show number, act name, label, linked recording ids. The matching rules in `src/matching.py` work on it alone.
-- **`Stored`.** What the catalogue already holds, so a connector can skip requests. It is keyed by source id; the core attaches no meaning to the keys.
+- **One kind.** Every connector describes shows. The catalogue holds shows only; recordings were removed by [ADR-0027](../docs-adr/0027-shows-only-recordings-removed.md).
+- **Run order.** Connectors run in configured order, each seeing the shows of those before it.
+- **`ShowRef`.** The only description of a show that crosses the boundary: source, date, show number, act name.
+- **`Stored`.** What the catalogue already holds, so a connector can skip requests: the pages of each source not due for a recheck. It is keyed by source id; the core attaches no meaning to the keys.
 - **Choice and order** come from `config/sources.yaml`. Each entry names a factory as `module:function`; `src/registry.py` imports it from that text. Adding or removing a source is a configuration entry. Each entry can also turn the source off (`enabled`), limit the years it is asked about (`years`), say whether a failed request skips the source for that month or fails the month (`on_error`), and set how often held pages are fetched again (`recheck_weeks`). A skipped source is named in the month's skip list and in a `partial` row of the run ledger, and a later run with a new id fills it in. A 401, 403 or challenge stops requests to that host until the cool-off ends ([ADR-0025](../docs-adr/0025-per-source-settings-and-blocks-as-a-stop.md)).
 - **Readers.** Each entry has a `reader` of `remote` or `local`. A factory rejects a reader it does not implement. Only `remote` is implemented; `local` is the seed reader of ADR-0016.
 
@@ -49,8 +49,7 @@ A connector returns records of a fixed shape, whatever the source:
 - the source it came from and the source's own reference for the record (opaque to the common stage);
 - the date, and the show of the day: 1 for the first or only show, then 2, 3 in the order played. The connector derives it from its source's own markers, or refuses the record with a reason; it never passes on the source's own numbering ([ADR-0026](../docs-adr/0026-derived-event-id-show-of-the-day.md));
 - attributes (venue, city, personnel, tags) as facts with their source;
-- setlists, one version per source (as built, every version is kept in `setlist_versions` and `performances`, and no single resolved setlist per show is stored; W-0058 reviews this against the design);
-- recordings, where the source describes recordings (out of scope; see W-0058).
+- setlists, one version per source (as built, every version is kept in `setlist_versions` and `performances`, and no single resolved setlist per show is stored; W-0058 reviews this against the design).
 
 The shape is enforced by the loader. A connector that cannot fill a field leaves it out; it does not guess.
 
@@ -64,7 +63,7 @@ Runs on normalised records from all connectors, never on raw source data.
 
 ## Load and store
 
-- The store is four modules, each with one reason to change: `src/schema.py` (tables, DDL and the migration of older databases), `src/validate.py` (the shape of the dataset a connector hands over), `src/load.py` (the write rules) and `src/derive.py` (the derived tables). `derive` rebuilds every derived table, conflicts and song identity (`src/songs.py`); both the load and the import of exported files call it.
+- The store is four modules, each with one reason to change: `src/schema.py` (tables, DDL and the migration of older databases, which drops retired tables such as the recording tables of ADR-0027), `src/validate.py` (the shape of the dataset a connector hands over), `src/load.py` (the write rules) and `src/derive.py` (the derived tables). `derive` rebuilds every derived table, conflicts and song identity (`src/songs.py`); both the load and the import of exported files call it.
 - Load is an upsert keyed by the date, the show of the day and the fact's source. A stored value is never overwritten ([ADR-0005](../docs-adr/0005-never-overwrite-conflicts-table.md), [ADR-0009](../docs-adr/0009-append-only-facts-derived-conflicts.md)).
 - Conflicts are derived from the facts on every load, with both values and both sources kept.
 - Which source wins for a field is a precedence table in `config/precedence.yaml` (ADR-0020), applied when building the resolved view; losing values stay stored.
@@ -82,7 +81,7 @@ CSV and JSON files in `data/` are the stored state between runs ([ADR-0011](../d
 2. Add an entry to `config/sources.yaml`.
 3. Add one page under `docs/connectors/` and fixtures under `tests/fixtures/<source>/`.
 
-`src/pipeline.py`, `src/matching.py` and the store are not edited. `tests/test_connector_port.py` runs a fake connector through the pipeline to show this. It fails if a core module imports `src.sources`, and if a core module or core configuration (all of `config/` except the registry, `sources.yaml`, and the precedence table, `precedence.yaml`) contains the id, module name, web host or URL path prefix of any connector.
+`src/pipeline.py` and the store are not edited. `tests/test_connector_port.py` runs a fake connector through the pipeline to show this. It fails if a core module imports `src.sources`, and if a core module or core configuration (all of `config/` except the registry, `sources.yaml`, and the precedence table, `precedence.yaml`) contains the id, module name, web host or URL path prefix of any connector.
 
 A source's own settings are its `options` in `config/sources.yaml`, and a connector is built with them; it is not handed the core configuration. A connector module that names songs by a reference of its own offers `song_identity(ref)`, which gives the catalogue's song id for the reference; the registry passes these to the core as a `SongIdentity`.
 

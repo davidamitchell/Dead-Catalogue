@@ -12,6 +12,8 @@ superseded_by: ""
 
 Accepted 2026-12-12. Follows a populate run in which one source answered 403 to every request and failed every remaining month.
 
+Amended in part by [ADR-0027](0027-shows-only-recordings-removed.md) on 2026-12-14: the disabled recordings source of point 5 is removed, with its code and configuration entry.
+
 ## Context
 
 A source that refuses us failed whole months and stopped the chain of runs. The owner asked for sources to be turned on and off and tuned individually. The `remote-client-etiquette` skill and ADR-0010 say a refusal or challenge is a stop, and no other 4xx is retried. Skipping a failing source must not turn into asking it again every month.

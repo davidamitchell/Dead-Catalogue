@@ -12,6 +12,8 @@ superseded_by: ""
 
 Accepted. Implements the boundary decided in [ADR-0018](0018-connector-per-source-common-stage.md), which the code did not yet honour: the pipeline imported each source by name.
 
+Amended in part by [ADR-0027](0027-shows-only-recordings-removed.md) on 2026-12-14: there is one kind of connector; the `recordings` kind, `new_dates`, the matching rules and the label and recording ids on `ShowRef` (points 2 and 4) are removed.
+
 ## Context
 
 `src/pipeline.py` imported the three sources, fixed their order, and called each with a different signature. `src/matching.py` imported one source's `Event` type. Adding a source meant editing the core, so ADR-0018's claim that a source is added without touching the common stage was false.
