@@ -9,12 +9,8 @@ from __future__ import annotations
 import sqlite3
 
 from src.connector import SongIdentity
+from src.precedence import SINGLE_VALUED_FIELDS
 from src.songs import resolve_songs
-
-# Event fields that have one true value, so two values are a conflict. Other
-# fields (personnel, tags) are sets and never conflict. This list moves to the
-# YAML configuration with the precedence rules (W-0021).
-SINGLE_VALUED_FIELDS = ("venue", "city", "location", "show_label")
 
 
 def derive(conn: sqlite3.Connection, identity: SongIdentity) -> None:

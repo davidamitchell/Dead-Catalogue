@@ -139,14 +139,17 @@ def test_with_two_real_shows_the_unattested_event_goes_and_detach_reports_it(
     assert ghost.execute("SELECT source_ref FROM unattached").fetchall() == [("file 1970-03-03",)]
 
 
-def test_events_that_only_date_level_sources_record_collapse_to_one(
+def test_events_only_date_level_sources_record_are_not_merged_but_detached(
     conn: sqlite3.Connection,
 ) -> None:
-    fold_unattested_events(conn, {"dated": RULE})
+    """Two such events may be two real shows; merging them would put one show's records on
+    the other, so they stay apart, the detach reports them, and the emptied events go."""
+    assert fold_unattested_events(conn, {"dated": RULE}) == []
+    detach_from_multi_show_dates(conn, {"dated": RULE})
     assert conn.execute(
-        "SELECT show_number FROM events WHERE show_date = '1970-01-01'"
-    ).fetchall() == [(1,)]
-    assert _count(conn, "performances", "1970-01-01") == 1
+        "SELECT COUNT(*) FROM events WHERE show_date = '1970-01-01'"
+    ).fetchone() == (0,)
+    assert conn.execute("SELECT source_ref FROM unattached").fetchall() == [("file 1970-01-01",)]
 
 
 def test_an_event_no_source_records_is_removed(tmp_path: Path) -> None:

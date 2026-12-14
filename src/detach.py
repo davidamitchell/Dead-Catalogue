@@ -39,8 +39,8 @@ def fold_unattested_events(
 
     On a date with another, attested event, its rows move to the date's first attested
     event; where the date still has several events, the detach that follows reports them as
-    unattached. A date no such source records keeps its lowest event that holds a record.
-    An event no source records at all is removed. Returns the removed (date, number) pairs;
+    unattached. On a date no such source records, the events are not merged, because they
+    may be different shows; only events no source records at all are removed. Returns the removed (date, number) pairs;
     a second call removes nothing.
     """
     folded: list[tuple[str, int]] = []
@@ -51,7 +51,9 @@ def fold_unattested_events(
         for show_date, numbers in _events_by_date(conn).items():
             attested = [n for n in numbers if _recorded(conn, show_date, n, exclude=rules)]
             if not attested:
-                attested = [n for n in numbers if _recorded(conn, show_date, n, exclude={})][:1]
+                # several events only date-level sources record may be several real shows:
+                # they are kept apart, and only events with no record at all go
+                attested = [n for n in numbers if _recorded(conn, show_date, n, exclude={})]
             target = attested[0] if attested else None
             for number in numbers:
                 if number not in attested:
@@ -116,7 +118,21 @@ def _detach_source(conn: sqlite3.Connection, source_id: str, rule: DateLevelRule
     for table in DETACHED_TABLES:
         removed[(source_id, table)] = _delete_on_crowded_dates(conn, table, source_id)
     _record_unattached(conn, source_id, rule, dates)
+    _drop_emptied_events(conn, dates)
     return removed
+
+
+def _drop_emptied_events(conn: sqlite3.Connection, dates: list[str]) -> None:
+    """An event left with no record is no longer known to exist: its records are unattached."""
+    held = " OR ".join(
+        f"EXISTS (SELECT 1 FROM {t} r WHERE r.show_date = e.show_date"
+        " AND r.show_number = e.show_number)"
+        for t in RECORD_TABLES
+    )
+    conn.executemany(
+        f"DELETE FROM events AS e WHERE e.show_date = ? AND NOT ({held})",
+        [(date,) for date in dates],
+    )
 
 
 def _crowded_dates_with_records(conn: sqlite3.Connection, source_id: str) -> list[str]:

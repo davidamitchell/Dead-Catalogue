@@ -29,4 +29,4 @@ Sources disagree on single-valued event fields (ADR-0005, ADR-0009). The query c
 
 - Source names leave the query code; the rules are reviewable data.
 - Recording-level fields, whole-setlist resolution and current-version handling are not covered (W-0022).
-- The list of single-valued fields is still in `src/db.py`.
+- The list of single-valued fields is still in `src/db.py`. (Amended 2026-12-14: `src/db.py` was split (W-0072); the list is now in `src/precedence.py`, beside the rules it will join in YAML.)

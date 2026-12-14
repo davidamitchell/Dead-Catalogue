@@ -52,6 +52,7 @@ The derived key is chosen because it can be computed again from the sources at a
 - **NEG-002**: If jerrybase's selection for a date changes (an event recategorised from private to public, or a second act configured), its derived numbers for that date change.
 - **NEG-003**: Records from date-level sources on dates with several shows stay unattached; no marker exists to place them.
 - **NEG-004**: The early/late label and the suffix could disagree on a date; the label wins without a recorded conflict. They agree on every labelled date held when this was written.
+- **NEG-005**: A date where jerrybase knows one show but a date-level source held records for a second, real show cannot be told from a ghost: the fold moves those records onto jerrybase's show. No such date exists in the data folded on 2026-12-14 (each folded date had one attested show, checked by review). Where no source with show numbers records a date, its events are kept apart and detached rather than merged.
 
 ## Alternatives Considered
 

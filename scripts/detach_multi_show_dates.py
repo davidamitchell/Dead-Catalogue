@@ -3,8 +3,9 @@
 Usage: detach_multi_show_dates.py [DATA_DIR]  (default: data)
 
 Loads the files into a scratch database through the normal import, folds away events that
-only date-level sources record, applies each connector's multi-show rule (src/detach.py), derives conflicts and song aliases again, and writes the
-files back through the normal export. Running it twice changes nothing.
+only date-level sources record, applies each connector's multi-show rule (src/detach.py),
+derives conflicts and song aliases again, and writes the files back through the normal
+export. Running it twice changes nothing.
 """
 
 from __future__ import annotations
