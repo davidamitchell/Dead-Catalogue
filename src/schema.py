@@ -5,6 +5,8 @@ versions with their performances, a run table, and unattached records.
 
 Schema v4 (ADR-0026): an event is identified by its date and its show number of the
 day, and by nothing else. The stored random id and the lookup table of v3 are dropped.
+
+Schema v5 (ADR-0027): the catalogue holds shows only. The recording tables are dropped.
 """
 
 from __future__ import annotations
@@ -34,25 +36,6 @@ CREATE TABLE IF NOT EXISTS facts (
     source_ref TEXT NOT NULL,
     PRIMARY KEY (show_date, show_number, field, source_id, value, source_ref),
     FOREIGN KEY (show_date, show_number) REFERENCES events (show_date, show_number)
-);
-
-CREATE TABLE IF NOT EXISTS recordings (
-    source_id TEXT NOT NULL REFERENCES sources (source_id),
-    recording_id TEXT NOT NULL,
-    show_date TEXT NOT NULL,
-    show_number INTEGER NOT NULL,
-    source_ref TEXT NOT NULL,
-    PRIMARY KEY (source_id, recording_id, show_date, show_number, source_ref),
-    FOREIGN KEY (show_date, show_number) REFERENCES events (show_date, show_number)
-);
-
-CREATE TABLE IF NOT EXISTS recording_facts (
-    source_id TEXT NOT NULL REFERENCES sources (source_id),
-    recording_id TEXT NOT NULL,
-    field TEXT NOT NULL,
-    value TEXT NOT NULL,
-    source_ref TEXT NOT NULL,
-    PRIMARY KEY (source_id, recording_id, field, value, source_ref)
 );
 
 CREATE TABLE IF NOT EXISTS conflicts (
@@ -128,7 +111,7 @@ CREATE TABLE IF NOT EXISTS unattached (
 );
 """
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 DEFAULT_ACT = "grateful_dead"
 
 TABLES = (
@@ -136,8 +119,6 @@ TABLES = (
     "acts",
     "events",
     "facts",
-    "recordings",
-    "recording_facts",
     "conflicts",
     "songs",
     "song_aliases",
@@ -147,9 +128,9 @@ TABLES = (
     "unattached",
 )
 
-# Tables and columns of earlier schemas that no longer exist (ADR-0026). A database is
+# Tables and columns of earlier schemas that no longer exist (ADR-0026, ADR-0027). A database is
 # migrated by dropping them, and their values in exported files are not read back.
-RETIRED_TABLES = ("event_lookup",)
+RETIRED_TABLES = ("event_lookup", "recordings", "recording_facts")
 RETIRED_COLUMNS = {"events": ("event_id",)}
 
 

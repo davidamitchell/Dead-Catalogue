@@ -13,7 +13,6 @@ from src.fetch import Fetcher
 from src.pipeline import build_month
 from src.registry import load_sources, make_connectors
 from src.sources import jerrybase
-from src.sources.archive_org import ArchiveOrgConnector
 from src.sources.deadlists import DeadlistsConnector
 from src.sources.jerrybase import JerrybaseConnector
 
@@ -155,12 +154,7 @@ def _month_fetcher(tmp_path, seen):
             return httpx.Response(
                 200, content=(FIX / "jerrybase" / f"event_{name}.html").read_bytes()
             )
-        if url.path == "/advancedsearch.php":
-            return httpx.Response(
-                200, content=(FIX / "archive_org" / "search_1970-02-14.json").read_bytes()
-            )
-        name = url.path.rsplit("/", 1)[-1]
-        return httpx.Response(200, json={"metadata": {"identifier": name, "collection": ["etree"]}})
+        return httpx.Response(404)
 
     client = httpx.Client(
         transport=httpx.MockTransport(handler), headers={"user-agent": "t (+https://x.test)"}
@@ -168,14 +162,12 @@ def _month_fetcher(tmp_path, seen):
     return Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
 
 
-def _month(fetcher, index=None, held=()):
-    """One month through the three connectors; `index` stands in for the archive.org year list."""
-    archive = ArchiveOrgConnector(year_index=index is not None, index=index)
+def _month(fetcher, held=()):
+    """One month through two connectors, with the jerrybase pages in `held` already stored."""
     stored = Stored(pages={"jerrybase": set(held)})
     connectors = [
         JerrybaseConnector(_selection(GD), act_names=NAMES),
         DeadlistsConnector(),
-        archive,
     ]
     return build_month(fetcher, cfg.load(), connectors, 1970, 2, stored)
 
@@ -210,9 +202,7 @@ def test_every_row_uses_the_configured_source_id(tmp_path):
     connector = JerrybaseConnector(_selection(GD), "renamed", NAMES)
     data = connector.read(Period(1970, 2), ReadContext(fetcher, Stored())).data
     ids = {
-        row.get("source_id")
-        for table in ("facts", "setlists", "recordings", "unattached")
-        for row in data[table]
+        row.get("source_id") for table in ("facts", "setlists", "unattached") for row in data[table]
     }
     assert ids == {"renamed"}
 
@@ -229,29 +219,11 @@ def _event_pages(seen):
     return [u for u in seen if u.startswith("jerrybase.com/events/")]
 
 
-def test_a_stored_event_with_no_new_recording_is_not_fetched_again(tmp_path):
+def test_a_stored_event_page_is_not_fetched_again(tmp_path):
     seen: list[str] = []
-    data, _ = _month(_month_fetcher(tmp_path, seen), index={}, held=HELD)
+    data, _ = _month(_month_fetcher(tmp_path, seen), held=HELD)
     assert _event_pages(seen) == []
     assert data["events"] == []
-
-
-def test_a_new_recording_on_the_date_brings_its_events_back(tmp_path):
-    seen: list[str] = []
-    data, _ = _month(
-        _month_fetcher(tmp_path, seen), index={"1970-02-14": ["gd1970-02-14.new"]}, held=HELD
-    )
-    assert sorted(_event_pages(seen)) == [
-        "jerrybase.com/events/19700214-01",
-        "jerrybase.com/events/19700214-02",
-    ]
-    assert len(data["events"]) == 2
-
-
-def test_stored_events_are_ignored_without_a_year_index(tmp_path):
-    seen: list[str] = []
-    _month(_month_fetcher(tmp_path, seen), held=HELD)
-    assert len(_event_pages(seen)) == 2
 
 
 def _numbered(*rows: str) -> dict[str, int]:

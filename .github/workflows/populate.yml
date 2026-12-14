@@ -30,7 +30,6 @@ on:
       - src/sources/**
       - src/config.py
       - config/**
-      - src/matching.py
       - .github/workflows/populate.yml
 
 permissions:

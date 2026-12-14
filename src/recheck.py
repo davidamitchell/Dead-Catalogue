@@ -27,7 +27,7 @@ def stored_state(
     weeks: int,
     per_source: Mapping[str, int] | None = None,
 ) -> Stored:
-    """Stored pages not due for a recheck, and stored recordings, each keyed by source.
+    """Stored pages not due for a recheck, keyed by source.
 
     `per_source` overrides `weeks` for the sources it names."""
     pages: dict[str, set[tuple[str, int]]] = {}
@@ -38,7 +38,4 @@ def stored_state(
             f"{day.replace('-', '')}-{number:02d}", today, (per_source or {}).get(source, weeks)
         ):
             pages.setdefault(source, set()).add((day, number))
-    recordings: dict[str, set[str]] = {}
-    for source, recording in conn.execute("SELECT source_id, recording_id FROM recordings"):
-        recordings.setdefault(source, set()).add(recording)
-    return Stored(pages=pages, recordings=recordings)
+    return Stored(pages=pages)

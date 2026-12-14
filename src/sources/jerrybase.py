@@ -2,8 +2,7 @@
 
 jerrybase is show-based: the event id `YYYYMMDD-NN` carries the date and the site's own
 order among all its events that day (other bands and private events included), and the
-page lists the setlist with segue marks, personnel, and the archive.org items recorded at
-that show. Parsing is deterministic (BeautifulSoup).
+page lists the setlist with segue marks and personnel. Parsing is deterministic (BeautifulSoup).
 
 The show number is derived here, not copied from the suffix: the selected events of a date
 are numbered 1..n in the order they were played (`number_of_the_day`). The event id stays
@@ -13,7 +12,7 @@ the source reference.
 from __future__ import annotations
 
 import re
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -37,7 +36,6 @@ SOURCE_ID = "jerrybase"
 SONG_REF = re.compile(r"^/songs/(\d+)$")
 SOURCE_NAME = "Jerrybase"
 BASE = "https://jerrybase.com"
-ARCHIVE_DETAILS = "https://archive.org/details/"
 EVENT_ID = re.compile(r"^(\d{4})(\d{2})(\d{2})-(\d{2})$")
 LABEL = re.compile(r"\b(Early|Late)\s*$")
 PLAYED_ORDER = {"Early": 0, "Late": 1}
@@ -55,8 +53,6 @@ class Event:
     tags: list[str] = field(default_factory=list)
     musicians: list[str] = field(default_factory=list)
     songs: list[dict[str, Any]] = field(default_factory=list)
-    archive_ids: list[str] = field(default_factory=list)
-    shnids: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -235,21 +231,6 @@ def parse_event(html: str, event_id: str, show_number: int) -> Event:
             " ".join(part.split()) for part in musicians.get_text().split("|") if part.strip()
         ]
     event.songs = _parse_setlist(soup)
-
-    for table in soup.find_all("table"):
-        if "SHNID" not in table.get_text():
-            continue
-        for row in table.select("tbody tr"):
-            cells = row.find_all("td")
-            if not cells:
-                continue
-            event.shnids.append(cells[0].get_text(strip=True))
-            for a in row.find_all("a", href=True):
-                href = str(a["href"])
-                if href.startswith(ARCHIVE_DETAILS):
-                    event.archive_ids.append(href[len(ARCHIVE_DETAILS) :])
-    event.archive_ids = sorted(set(event.archive_ids))
-    event.shnids = sorted(set(event.shnids))
     return event
 
 
@@ -292,7 +273,7 @@ def to_dataset(
     events: list[Event], acts: dict[str, str] | None = None, source_id: str = SOURCE_ID
 ) -> dict[str, Any]:
     """Turn parsed events into a loadable dataset. Everything cites the event page."""
-    data = new_dataset(source_id, SOURCE_NAME, tables=("events", "facts", "setlists", "recordings"))
+    data = new_dataset(source_id, SOURCE_NAME, tables=("events", "facts", "setlists"))
     for e in events:
         key = {"show_date": e.show_date, "show_number": e.show_number}
         act_id = (acts or {}).get(e.ref.rsplit("/", 1)[-1])
@@ -309,10 +290,6 @@ def to_dataset(
         if e.songs:
             data["setlists"].append(
                 setlist_row(source_id, e.show_date, e.show_number, e.ref, e.songs)
-            )
-        for archive_id in e.archive_ids:
-            data["recordings"].append(
-                {**key, "source_id": source_id, "recording_id": archive_id, "source_ref": e.ref}
             )
     return data
 
@@ -340,8 +317,8 @@ class JerrybaseConnector(ShowsConnector):
         chosen, skipped = select_events(rows, self.selection, period.prefix)
         by_id = {row.event_id: row for row in rows}
         numbers = number_of_the_day([by_id[event_id] for event_id, _ in chosen])
-        held = None if ctx.attach_dates is None else ctx.stored.held(self.source_id)
-        wanted = {i: numbers[i] for i, _ in chosen if self._needed(i, numbers[i], held, ctx)}
+        held = ctx.stored.held(self.source_id)
+        wanted = {i: numbers[i] for i, _ in chosen if (_event_date(i), numbers[i]) not in held}
         events = collect(ctx.fetcher, wanted)
         data = to_dataset(events, dict(chosen), self.source_id)
         data["unattached"] = [
@@ -349,35 +326,11 @@ class JerrybaseConnector(ShowsConnector):
             for event_id, reason in skipped
             if reason.startswith("date")
         ]
-        return Batch(data=data, shows=self._show_refs(chosen, numbers, events), skipped=skipped)
-
-    def _needed(
-        self, event_id: str, number: int, held: Collection[tuple[str, int]] | None, ctx: ReadContext
-    ) -> bool:
-        """A stored event page is fetched again only when a recording may attach on its date."""
-        if held is None or ctx.attach_dates is None:
-            return True
-        day = _event_date(event_id)
-        return (day, number) not in held or day in ctx.attach_dates
-
-    def _show_refs(
-        self, chosen: list[tuple[str, str]], numbers: Mapping[str, int], events: list[Event]
-    ) -> list[ShowRef]:
-        parsed = {e.ref.rsplit("/", 1)[-1]: e for e in events}
-        shows = []
-        for event_id, act in chosen:
-            found = parsed.get(event_id)
-            shows.append(
-                ShowRef(
-                    self.source_id,
-                    _event_date(event_id),
-                    numbers[event_id],
-                    self.act_names.get(act, ""),
-                    found.label if found else "",
-                    tuple(found.archive_ids) if found else (),
-                )
-            )
-        return shows
+        shows = [
+            ShowRef(self.source_id, _event_date(i), numbers[i], self.act_names.get(act, ""))
+            for i, act in chosen
+        ]
+        return Batch(data=data, shows=shows, skipped=skipped)
 
 
 def _event_date(event_id: str) -> str:

@@ -10,7 +10,7 @@ from src.connector import no_song_identity
 from src.export import export_all, import_all, table_rows
 from src.load import load_dataset
 from src.main import check, main
-from src.schema import TABLES, connect
+from src.schema import SCHEMA_VERSION, TABLES, connect
 from src.validate import DatasetError
 
 DUMMY = Path(__file__).parent / "fixtures" / "dummy.json"
@@ -28,7 +28,7 @@ def _rows(conn, table):
 def test_loading_twice_changes_nothing(dummy):
     conn = connect(":memory:")
     first = load_dataset(conn, dummy, no_song_identity)
-    snapshot = {t: _rows(conn, t) for t in ("events", "facts", "recordings", "conflicts")}
+    snapshot = {t: _rows(conn, t) for t in ("events", "facts", "conflicts")}
     second = load_dataset(conn, dummy, no_song_identity)
     assert first == second
     assert snapshot == {t: _rows(conn, t) for t in snapshot}
@@ -239,7 +239,54 @@ def test_v1_database_is_migrated_with_rows_kept(tmp_path):
     assert conn.execute("SELECT show_date, show_number, act_id FROM events").fetchall() == [
         ("1970-02-14", 2, "grateful_dead")
     ]
-    assert conn.execute("PRAGMA user_version").fetchone()[0] == 4
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
+
+
+RECORDING_TABLES_DDL = (
+    "CREATE TABLE recordings (source_id TEXT NOT NULL, recording_id TEXT NOT NULL,"
+    " show_date TEXT NOT NULL, show_number INTEGER NOT NULL, source_ref TEXT NOT NULL);"
+    "CREATE TABLE recording_facts (source_id TEXT NOT NULL, recording_id TEXT NOT NULL,"
+    " field TEXT NOT NULL, value TEXT NOT NULL, source_ref TEXT NOT NULL);"
+    "INSERT INTO recordings VALUES ('a', 'rec', '1977-05-08', 1, 'r');"
+    "INSERT INTO recording_facts VALUES ('a', 'rec', 'taper', 'x', 'r');"
+)
+
+
+def test_a_database_holding_recording_tables_loses_them_and_keeps_its_shows(tmp_path):
+    # Rule (ADR-0027): the catalogue holds shows only; connecting drops the recording tables.
+    path = tmp_path / "v4.db"
+    old = sqlite3.connect(path)
+    old.executescript(
+        "CREATE TABLE events (show_date TEXT NOT NULL, show_number INTEGER NOT NULL,"
+        " act_id TEXT NOT NULL DEFAULT 'grateful_dead', PRIMARY KEY (show_date, show_number));"
+        "INSERT INTO events VALUES ('1977-05-08', 1, 'grateful_dead');" + RECORDING_TABLES_DDL
+    )
+    old.commit()
+    old.close()
+    conn = connect(path)
+    tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    assert not tables & {"recordings", "recording_facts"}
+    assert conn.execute("SELECT * FROM events").fetchall() == [("1977-05-08", 1, "grateful_dead")]
+
+
+def test_files_exported_with_recording_tables_import_and_export_without_them(tmp_path):
+    # Rule (ADR-0027): an older export's recording files are not read back, and the next
+    # export deletes them, while the show tables come through unchanged.
+    events = "show_date,show_number,act_id\n1977-05-08,1,grateful_dead\n"
+    (tmp_path / "events.csv").write_text(events, "utf-8")
+    (tmp_path / "recordings.csv").write_text(
+        "source_id,recording_id,show_date,show_number,source_ref\na,rec,1977-05-08,1,r\n",
+        "utf-8",
+    )
+    (tmp_path / "recording_facts.csv").write_text(
+        "source_id,recording_id,field,value,source_ref\na,rec,taper,x,r\n", "utf-8"
+    )
+    conn = connect(":memory:")
+    import_all(conn, tmp_path, no_song_identity)
+    export_all(conn, tmp_path)
+    assert (tmp_path / "events.csv").read_text("utf-8") == events
+    assert not (tmp_path / "recordings.csv").exists()
+    assert not (tmp_path / "recording_facts.csv").exists()
 
 
 def _claims(source, ref):

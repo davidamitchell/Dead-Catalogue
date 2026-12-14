@@ -126,7 +126,7 @@ def _gdshowsdb(tmp_path: Path, text: str):
 
 
 def _ctx(date: str = "1977-05-08") -> ReadContext:
-    shows = [ShowRef("jerrybase", date, 1, "Grateful Dead", "")]
+    shows = [ShowRef("jerrybase", date, 1, "Grateful Dead")]
     return ReadContext(fetcher=None, stored=Stored(), shows=shows)  # type: ignore[arg-type]
 
 

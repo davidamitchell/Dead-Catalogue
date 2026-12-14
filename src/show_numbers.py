@@ -18,7 +18,6 @@ from dataclasses import dataclass, field
 KEYED_TABLES = (
     "events",
     "facts",
-    "recordings",
     "setlist_versions",
     "performances",
     "conflicts",

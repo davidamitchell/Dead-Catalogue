@@ -5,8 +5,7 @@ from __future__ import annotations
 import pytest
 
 from src.config import ConfigError
-from src.connector import Period
-from src.connector_kit import ShowsConnector, require_reader
+from src.connector_kit import require_reader
 from src.dataset import merge_rows
 
 
@@ -30,12 +29,3 @@ def test_require_reader_rejects_a_reader_the_connector_does_not_build():
         require_reader("x", "remote", "local")
     with pytest.raises(ConfigError, match="only the remote and local readers are built"):
         require_reader("x", "other", "remote", "local")
-
-
-def test_a_shows_connector_has_nothing_new_to_report_and_is_a_shows_kind():
-    class Mine(ShowsConnector):
-        pass
-
-    connector = Mine("m")
-    assert (connector.kind, connector.source_id) == ("shows", "m")
-    assert connector.new_dates(Period(1977, 5), None) == set()  # type: ignore[arg-type]

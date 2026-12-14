@@ -17,7 +17,7 @@ ACT_NAMES = {"grateful_dead": "Grateful Dead"}
 
 
 def _show(date: str, number: int = 1) -> ShowRef:
-    return ShowRef("jerrybase", date, number, "Grateful Dead", "")
+    return ShowRef("jerrybase", date, number, "Grateful Dead")
 
 
 def _read(shows: list[ShowRef], path: Path = FIXTURES):

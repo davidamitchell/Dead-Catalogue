@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config import ConfigError
-from src.connector import Kind, Period, ReadContext, ShowRef
+from src.connector import Period, ShowRef
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -46,12 +46,7 @@ def require_reader(source_id: str, reader: str, *built: str) -> None:
 
 
 class ShowsConnector:
-    """Base for a connector that describes shows: it has no recordings to announce."""
-
-    kind: Kind = "shows"
+    """Base for a connector that describes shows."""
 
     def __init__(self, source_id: str) -> None:
         self.source_id = source_id
-
-    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
-        return set()

@@ -12,7 +12,6 @@ import pytest
 
 from src import config as cfg
 from src.connector import Batch, Period, ReadContext, ShowRef, Stored
-from src.matching import build_assigner
 from src.pipeline import build_month
 from src.registry import load_sources, make_connectors
 
@@ -22,64 +21,30 @@ ACT_NAMES = {"grateful_dead": "Grateful Dead"}
 
 
 class FakeShows:
-    source_id = "fake_shows"
-    kind = "shows"
-
-    def __init__(self) -> None:
+    def __init__(self, source_id: str = "fake_shows") -> None:
+        self.source_id = source_id
         self.saw: ReadContext | None = None
-
-    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
-        return set()
 
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         self.saw = ctx
-        ref = ShowRef("fake_shows", "1970-02-14", 1, "Grateful Dead", "", ("rec-1",))
+        ref = ShowRef(self.source_id, "1970-02-14", 1, "Grateful Dead")
         data = {
-            "sources": [{"source_id": "fake_shows", "name": "Fake"}],
+            "sources": [{"source_id": self.source_id, "name": "Fake"}],
             "events": [{"show_date": "1970-02-14", "show_number": 1}],
         }
         return Batch(data=data, shows=[ref], skipped=[("x", "reason")])
-
-
-class FakeRecordings:
-    source_id = "fake_recs"
-    kind = "recordings"
-
-    def __init__(self, dates: set[str] | None) -> None:
-        self.dates = dates
-        self.saw: ReadContext | None = None
-
-    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
-        return self.dates
-
-    def read(self, period: Period, ctx: ReadContext) -> Batch:
-        self.saw = ctx
-        decision = build_assigner(ctx.shows, "1970-02-14")("rec-1")
-        data = {
-            "sources": [{"source_id": "fake_recs", "name": "Fake"}],
-            "recordings": [
-                {
-                    "show_date": "1970-02-14",
-                    "show_number": decision.show_numbers[0],
-                    "source_id": "fake_recs",
-                    "recording_id": "rec-1",
-                    "source_ref": "r",
-                }
-            ],
-        }
-        return Batch(data=data)
 
 
 def _run(connectors, stored: Stored | None = None):
     return build_month(None, cfg.load(), connectors, 1970, 2, stored or Stored())  # type: ignore[arg-type]
 
 
-def test_shows_connectors_run_before_recordings_whatever_the_configured_order():
-    shows, recs = FakeShows(), FakeRecordings({"1970-02-14"})
-    data, skipped = _run([recs, shows])
-    assert [s.source_id for s in recs.saw.shows] == ["fake_shows"]
-    assert data["recordings"][0]["show_number"] == 1
-    assert skipped == [("x", "reason")]
+def test_each_connector_sees_the_shows_of_the_ones_configured_before_it():
+    first, second = FakeShows("first"), FakeShows("second")
+    _, skipped = _run([first, second])
+    assert first.saw.shows == []
+    assert [s.source_id for s in second.saw.shows] == ["first"]
+    assert skipped == [("x", "reason"), ("x", "reason")]
 
 
 def test_batches_are_merged_with_the_configured_acts():
@@ -88,27 +53,9 @@ def test_batches_are_merged_with_the_configured_acts():
     assert data["acts"] == [{"act_id": "grateful_dead", "name": "Grateful Dead"}]
 
 
-def test_a_shows_connector_is_told_which_dates_need_recordings_attached():
-    shows = FakeShows()
-    _run([shows, FakeRecordings({"1970-02-14"})])
-    assert shows.saw.attach_dates == frozenset({"1970-02-14"})
-
-
-def test_attach_dates_are_unknown_when_a_recordings_connector_cannot_say():
-    shows = FakeShows()
-    _run([shows, FakeRecordings(None)])
-    assert shows.saw.attach_dates is None
-
-
-def test_attach_dates_are_empty_when_no_recordings_connector_is_configured():
-    shows = FakeShows()
-    _run([shows])
-    assert shows.saw.attach_dates == frozenset()
-
-
 def test_a_connector_is_given_what_is_already_stored():
     shows = FakeShows()
-    stored = Stored(pages={"fake_shows": {("1970-02-14", 1)}}, recordings={"fake_recs": {"a"}})
+    stored = Stored(pages={"fake_shows": {("1970-02-14", 1)}})
     _run([shows], stored)
     assert shows.saw.stored is stored
 
@@ -129,7 +76,6 @@ PLUGIN = """
     from src.config import ConfigError
 
     class C:
-        kind = "shows"
         def __init__(self, source_id, options):
             self.source_id, self.options = source_id, options
 
@@ -247,7 +193,7 @@ def _source_paths() -> set[str]:
 
 
 def test_the_path_prefixes_a_source_writes_are_found():
-    assert {"/songs/", "/events/", "/metadata/"} <= _source_paths()
+    assert {"/songs/", "/events/"} <= _source_paths()
 
 
 def test_core_modules_and_configuration_hold_no_source_url_path():
@@ -261,7 +207,7 @@ def test_core_modules_and_configuration_hold_no_source_url_path():
 
 def test_the_names_a_source_goes_by_are_found():
     names = _source_names()
-    assert {"jerrybase", "deadlists", "archive_org", "jerrybase.com", "deadlists.com"} <= names
+    assert {"jerrybase", "deadlists", "jerrybase.com", "deadlists.com"} <= names
 
 
 def test_the_scan_finds_an_id_a_host_and_nothing_in_a_longer_word():
@@ -291,42 +237,13 @@ def test_a_connector_is_given_no_core_configuration():
     assert "config" not in ReadContext.__dataclass_fields__
 
 
-def _shows(*specs):
-    return [ShowRef("s", d, n, "Grateful Dead", label, tuple(ids)) for d, n, label, ids in specs]
-
-
-def test_a_recording_linked_by_a_show_goes_to_every_show_that_links_it():
-    shows = _shows(("1970-02-14", 1, "Early", ["a"]), ("1970-02-14", 2, "Late", ["a"]))
-    decision = build_assigner(shows, "1970-02-14")("a")
-    assert decision.show_numbers == [1, 2] and decision.method == "linked by s"
-
-
-def test_a_recording_on_a_date_with_one_show_goes_to_it():
-    decision = build_assigner(_shows(("1977-05-08", 1, "", [])), "1977-05-08")("x")
-    assert decision.show_numbers == [1] and decision.method == "only event on the date"
-
-
-def test_a_label_word_in_the_identifier_picks_one_of_two_shows():
-    shows = _shows(("1970-02-14", 1, "Early", []), ("1970-02-14", 2, "Late", []))
-    decision = build_assigner(shows, "1970-02-14")("gd70.late.sbd")
-    assert decision.show_numbers == [2] and decision.method == "label late in identifier"
-
-
-def test_an_unclear_recording_is_undecided():
-    shows = _shows(("1970-02-14", 1, "Early", []), ("1970-02-14", 2, "Late", []))
-    assert build_assigner(shows, "1970-02-14")("gd70.sbd").show_numbers == []
-
-
 FLAKY = """
     from src.connector import Batch
     from src.fetch import FetchError
 
     class C:
-        kind = "shows"
         def __init__(self, source_id):
             self.source_id = source_id
-        def new_dates(self, period, ctx):
-            return set()
         def read(self, period, ctx):
             raise FetchError("blocked", 403)
 
@@ -381,7 +298,6 @@ def test_months_outside_a_sources_years_are_not_requested(tmp_path, monkeypatch)
     [made] = make_connectors(load_sources(path), ACT_NAMES)
     batch = _read(made)  # 1985 is past the range, so the raising connector is never called
     assert batch.data == {}
-    assert made.new_dates(PERIOD, ReadContext(None, Stored())) == set()
 
 
 @pytest.mark.parametrize(

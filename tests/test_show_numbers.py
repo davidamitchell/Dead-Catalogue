@@ -10,7 +10,7 @@ import pytest
 from src.connector import no_song_identity
 from src.export import export_all, import_all, table_rows
 from src.load import load_dataset
-from src.schema import connect
+from src.schema import SCHEMA_VERSION, connect
 from src.show_numbers import KEYED_TABLES, number_shows_in_order, numbers_in_order
 
 SONGS = [{"set": "Set 1", "position": 1, "song": "Dark Star", "segue": False}]
@@ -26,9 +26,6 @@ def _show(date: str, number: int, venue: str, source: str = "s") -> dict[str, ob
             {**key, "field": "venue", "value": venue, "source_id": source, "source_ref": ref}
         ],
         "setlists": [{**key, "source_id": source, "source_ref": ref, "songs": SONGS}],
-        "recordings": [
-            {**key, "source_id": source, "recording_id": f"r{number}", "source_ref": ref}
-        ],
     }
 
 
@@ -108,7 +105,7 @@ def test_a_version_3_database_loses_the_random_id_and_the_lookup_table(tmp_path:
     assert conn.execute("SELECT * FROM events").fetchall() == [("1977-05-08", 1, "grateful_dead")]
     tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
     assert "event_lookup" not in tables
-    assert conn.execute("PRAGMA user_version").fetchone()[0] == 4
+    assert conn.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
 
 
 def test_files_exported_before_the_change_import_and_export_without_the_id(tmp_path: Path) -> None:

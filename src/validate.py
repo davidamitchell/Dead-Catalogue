@@ -29,7 +29,6 @@ def check_dataset(data: dict[str, Any]) -> CheckedDataset:
     """Check every record of ``data``; raise `DatasetError` on the first malformed one."""
     sources = data.get("sources", [])
     facts = data.get("facts", [])
-    recordings = data.get("recordings", [])
 
     for s in sources:
         _require(s, ("source_id", "name"), "source")
@@ -43,20 +42,7 @@ def check_dataset(data: dict[str, Any]) -> CheckedDataset:
         events.add(_event_key(f, "fact"))
         for key in ("field", "value", "source_id", "source_ref"):
             _text(f, key, "fact")
-    for r in recordings:
-        _require(
-            r, ("source_id", "recording_id", "show_date", "show_number", "source_ref"), "recording"
-        )
-        events.add(_event_key(r, "recording"))
-        for key in ("source_id", "recording_id", "source_ref"):
-            _text(r, key, "recording")
     acts_by_event: dict[tuple[str, int], str] = {}
-    for rf in data.get("recording_facts", []):
-        _require(
-            rf, ("source_id", "recording_id", "field", "value", "source_ref"), "recording fact"
-        )
-        for key in ("source_id", "recording_id", "field", "value", "source_ref"):
-            _text(rf, key, "recording fact")
     for e in data.get("events", []):
         _require(e, ("show_date", "show_number"), "event")
         ekey = _event_key(e, "event")

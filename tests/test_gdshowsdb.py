@@ -21,7 +21,7 @@ def _connector():
 
 
 def _show(date: str, number: int = 1) -> ShowRef:
-    return ShowRef("jerrybase", date, number, "Grateful Dead", "")
+    return ShowRef("jerrybase", date, number, "Grateful Dead")
 
 
 def _read(shows: list[ShowRef], month: int = 5, year: int = 1977):
@@ -80,11 +80,6 @@ def test_a_missing_year_file_skips_the_shows_and_does_not_fail():
     batch = _read([_show("1978-05-08")], year=1978)
     assert batch.data["setlists"] == []
     assert len(batch.skipped) == 1
-
-
-def test_it_makes_no_requests_and_is_a_shows_connector():
-    connector = _connector()
-    assert (connector.kind, connector.source_id) == ("shows", "gdshowsdb")
 
 
 def test_it_needs_a_local_reader_and_a_path():

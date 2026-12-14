@@ -16,10 +16,6 @@ UA = "Dead-Catalogue/0.1 (+https://github.com/davidamitchell/Dead-Catalogue)"
 
 # Starting points only. Each run's artifact shows where to go next.
 SEEDS: dict[str, list[str]] = {
-    "archive_org": [
-        "https://archive.org/metadata/gd1977-05-08.sbd.cube.87486.flac16",
-        "https://archive.org/advancedsearch.php?q=collection%3AGratefulDead+AND+date%3A1970-02-14&fl%5B%5D=identifier&rows=50&output=json",
-    ],
     "jerrybase": [
         "https://www.jerrybase.com/",
         "https://www.jerrybase.com/events?year=1977",

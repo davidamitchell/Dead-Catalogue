@@ -113,7 +113,6 @@ class Guarded:
         self._inner = inner
         self._spec = spec
         self.source_id = inner.source_id
-        self.kind = inner.kind
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self._inner, name)
@@ -121,16 +120,6 @@ class Guarded:
     def _outside(self, period: Period) -> bool:
         years = self._spec.years
         return years is not None and not years[0] <= period.year <= years[1]
-
-    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
-        if self._outside(period):
-            return set()
-        try:
-            return self._inner.new_dates(period, ctx)
-        except SOURCE_FAILURES:
-            if self._spec.on_error == "skip":
-                return None
-            raise
 
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         if self._outside(period):

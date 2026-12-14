@@ -130,8 +130,6 @@ def test_every_event_holds_at_least_one_record(committed: sqlite3.Connection) ->
                           WHERE t.show_date = e.show_date AND t.show_number = e.show_number)
           AND NOT EXISTS (SELECT 1 FROM setlist_versions t
                           WHERE t.show_date = e.show_date AND t.show_number = e.show_number)
-          AND NOT EXISTS (SELECT 1 FROM recordings t
-                          WHERE t.show_date = e.show_date AND t.show_number = e.show_number)
         """
     ).fetchall()
     assert empty == []

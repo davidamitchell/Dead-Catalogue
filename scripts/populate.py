@@ -2,8 +2,8 @@
 
 Usage: populate.py [YEAR [MONTH ... | all]]  (default 1977 5)
 
-Every configured act's public shows in the month come from jerrybase, with the
-archive.org recordings for their dates matched to events. The committed `data/`
+Every configured act's public shows in the month come from the configured shows
+connectors (config/sources.yaml). The committed `data/`
 files are restored first (ADR-0011), so earlier months are kept. The new month is
 loaded, written out, then loaded a second time to prove the files do not change.
 The work is in `src/populate_run.py`; this script parses arguments and wires parts.

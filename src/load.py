@@ -27,9 +27,7 @@ class LoadResult:
     sources: int
     events: int
     facts: int
-    recordings: int
     conflicts: int
-    recording_facts: int = 0
     acts: int = 0
     songs: int = 0
     song_aliases: int = 0
@@ -56,7 +54,6 @@ def load_dataset(
     checked = check_dataset(data)
     sources = data.get("sources", [])
     facts = data.get("facts", [])
-    recordings = data.get("recordings", [])
 
     with conn:
         conn.executemany(
@@ -77,26 +74,6 @@ def load_dataset(
                     f["source_ref"],
                 )
                 for f in facts
-            ],
-        )
-        conn.executemany(
-            "INSERT OR IGNORE INTO recordings VALUES (?, ?, ?, ?, ?)",
-            [
-                (
-                    r["source_id"],
-                    r["recording_id"],
-                    r["show_date"],
-                    r["show_number"],
-                    r["source_ref"],
-                )
-                for r in recordings
-            ],
-        )
-        conn.executemany(
-            "INSERT OR IGNORE INTO recording_facts VALUES (?, ?, ?, ?, ?)",
-            [
-                (r["source_id"], r["recording_id"], r["field"], r["value"], r["source_ref"])
-                for r in data.get("recording_facts", [])
             ],
         )
         _load_setlists(conn, checked.setlists)

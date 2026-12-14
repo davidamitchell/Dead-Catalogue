@@ -18,7 +18,7 @@ class ConfigError(ValueError):
     pass
 
 
-# The catalogue's own curated source: hand-written song aliases and the matcher's decisions.
+# The catalogue's own curated source: the hand-written song aliases.
 # It is the core's, not a connector's, so the core may name it.
 CATALOGUE = "catalogue"
 

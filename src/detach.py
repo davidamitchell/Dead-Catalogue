@@ -29,7 +29,7 @@ ON_A_CROWDED_DATE = (
 Removed = Counter[tuple[str, str]]  # (source_id, table) -> rows removed
 
 # Every table keyed by (show_date, show_number) that holds a record of the show.
-RECORD_TABLES = ("facts", "recordings", "setlist_versions", "performances")
+RECORD_TABLES = ("facts", "setlist_versions", "performances")
 
 
 def fold_unattested_events(
