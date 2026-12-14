@@ -147,3 +147,18 @@ def test_a_half_written_export_left_by_a_killed_leg_is_not_published(repo, tmp_p
     (src / "facts.csv.tmp").write_text("partial")
     publish.publish(work, src, "leg 1")
     assert git(remote, "ls-tree", "--name-only", "main", "data/") == "data/events.csv"
+
+
+def test_a_file_github_would_warn_about_is_refused_before_any_push(repo, tmp_path, monkeypatch):
+    """GitHub warns on files over 50 MiB and rejects them over 100 MiB; a leg must not
+    find that out from a rejected push (W-0058)."""
+    work, remote = repo
+    monkeypatch.setattr(publish, "MAX_FILE_BYTES", 4)
+    with pytest.raises(ValueError, match="events.csv"):
+        publish.publish(work, _exports(tmp_path / "o", "too big\n"), "leg 1")
+    assert "data" not in git(remote, "ls-tree", "--name-only", "main")
+
+
+def test_every_committed_data_file_is_under_the_publish_limit():
+    data = Path(__file__).parent.parent / "data"
+    assert [p.name for p in data.glob("*.csv") if p.stat().st_size > publish.MAX_FILE_BYTES] == []
