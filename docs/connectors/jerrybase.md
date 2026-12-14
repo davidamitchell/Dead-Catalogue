@@ -15,8 +15,9 @@ Kind: shows. Class `JerrybaseConnector` in `src/sources/jerrybase.py`, built by 
 ## Identifiers and numbering
 
 - The event id is `YYYYMMDD-NN`. NN is jerrybase's own ordinal among the events it lists for that date. It is not a count of Grateful Dead shows, and it can start above 1. Private, studio and cancelled events share the ordinal.
-- Early and late shows carry an Early or Late label on the event.
-- The connector currently passes NN on as the show number. ADR-0017 replaces this with the event id and a lookup table.
+- Early and late shows carry an Early or Late label, on the year list and on the event page.
+- The show number is derived, not copied from NN (ADR-0026). The selected events of a date are numbered 1..n: by the Early/Late label when every selected show of that date carries a different one, otherwise by NN, since jerrybase numbers a day's events in the order they happened. On the saved year list every two-show date has Early on the lower NN.
+- The event id stays the source reference: every row cites its event page.
 
 ## Naming
 

@@ -84,7 +84,7 @@ def test_truncated_page_is_not_loaded(tmp_path):
 
 def test_two_sources_give_two_setlist_versions_and_no_first_source_wins(tmp_path):
     event = jerrybase.parse_event(
-        (FIX / "jerrybase" / "event_19770508-01.html").read_text(encoding="utf-8"), "19770508-01"
+        (FIX / "jerrybase" / "event_19770508-01.html").read_text(encoding="utf-8"), "19770508-01", 1
     )
     data = jerrybase.to_dataset([event])
     part, _ = deadlists.collect(_fetcher(tmp_path), 1977, [("1977-05-08", 1, "Grateful Dead")])

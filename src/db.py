@@ -8,6 +8,9 @@ the order in which sources are loaded.
 
 Schema v2 (W-0020, ADR-0012) adds acts, songs with aliases, per-source setlist
 versions with their performances, a run table, and unattached records.
+
+Schema v4 (ADR-0026): an event is identified by its date and its show number of the
+day, and by nothing else. The stored random id and the lookup table of v3 are dropped.
 """
 
 from __future__ import annotations
@@ -15,7 +18,6 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
-import uuid
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -35,7 +37,6 @@ CREATE TABLE IF NOT EXISTS events (
     show_date TEXT NOT NULL,
     show_number INTEGER NOT NULL CHECK (show_number >= 1),
     act_id TEXT NOT NULL DEFAULT 'grateful_dead',
-    event_id TEXT,
     PRIMARY KEY (show_date, show_number)
 );
 
@@ -124,15 +125,6 @@ CREATE TABLE IF NOT EXISTS performances (
         REFERENCES setlist_versions (show_date, show_number, source_id, source_ref, content_hash)
 );
 
-CREATE TABLE IF NOT EXISTS event_lookup (
-    source_id TEXT NOT NULL,
-    source_reference TEXT NOT NULL,
-    event_id TEXT NOT NULL REFERENCES events (event_id),
-    match_rule TEXT NOT NULL,
-    evidence TEXT NOT NULL,
-    PRIMARY KEY (source_id, source_reference)
-);
-
 CREATE TABLE IF NOT EXISTS runs (
     run_id TEXT NOT NULL,
     started_at TEXT NOT NULL,
@@ -151,7 +143,7 @@ CREATE TABLE IF NOT EXISTS unattached (
 );
 """
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 DEFAULT_ACT = "grateful_dead"
 
 # Event fields that have one true value, so two values are a conflict. Other
@@ -163,7 +155,6 @@ TABLES = (
     "sources",
     "acts",
     "events",
-    "event_lookup",
     "facts",
     "recordings",
     "recording_facts",
@@ -196,7 +187,6 @@ class LoadResult:
     performances: int = 0
     runs: int = 0
     unattached: int = 0
-    event_lookup: int = 0
 
 
 def connect(path: str | Path) -> sqlite3.Connection:
@@ -207,47 +197,26 @@ def connect(path: str | Path) -> sqlite3.Connection:
     return conn
 
 
+# Tables and columns of earlier schemas that no longer exist (ADR-0026). A database is
+# migrated by dropping them, and their values in exported files are not read back.
+RETIRED_TABLES = ("event_lookup",)
+RETIRED_COLUMNS = {"events": ("event_id",)}
+
+
 def _migrate(conn: sqlite3.Connection) -> None:
-    """Bring a schema v1 database up to date without touching its rows."""
+    """Bring an older database up to date. Rows are kept; retired columns and tables go."""
     columns = {row[1] for row in conn.execute("PRAGMA table_info(events)")}
     if "act_id" not in columns:
         conn.execute(f"ALTER TABLE events ADD COLUMN act_id TEXT NOT NULL DEFAULT '{DEFAULT_ACT}'")
-    if "event_id" not in columns:
-        conn.execute("ALTER TABLE events ADD COLUMN event_id TEXT")
-    conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS events_event_id ON events (event_id)")
-    assign_event_ids(conn)
+    for table in RETIRED_TABLES:
+        conn.execute(f"DROP TABLE IF EXISTS {table}")
+    conn.execute("DROP INDEX IF EXISTS events_event_id")
+    for table, retired in RETIRED_COLUMNS.items():
+        present = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+        for column in retired:
+            if column in present:
+                conn.execute(f"ALTER TABLE {table} DROP COLUMN {column}")
     conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
-
-
-def assign_event_ids(conn: sqlite3.Connection) -> None:
-    """Give every event without one a random UUID. An id is never changed (ADR-0017)."""
-    rows = conn.execute(
-        "SELECT show_date, show_number FROM events WHERE event_id IS NULL ORDER BY 1, 2"
-    ).fetchall()
-    for show_date, show_number in rows:
-        conn.execute(
-            "UPDATE events SET event_id = ? WHERE show_date = ? AND show_number = ?",
-            (str(uuid.uuid4()), show_date, show_number),
-        )
-
-
-def record_lookup(conn: sqlite3.Connection) -> None:
-    """Add a lookup row for each source reference not yet seen. Existing rows are kept."""
-    conn.execute(
-        """
-        INSERT OR IGNORE INTO event_lookup
-        SELECT s.source_id, s.source_ref, e.event_id, s.rule, ''
-        FROM (
-            SELECT source_id, source_ref, show_date, show_number, 'own_event' AS rule FROM facts
-            UNION
-            SELECT source_id, source_ref, show_date, show_number, 'own_event' FROM setlist_versions
-            UNION
-            SELECT source_id, source_ref, show_date, show_number, 'date_match' FROM recordings
-        ) s
-        JOIN events e USING (show_date, show_number)
-        ORDER BY s.source_id, s.source_ref, s.rule
-        """
-    )
 
 
 def setlist_hash(songs: list[dict[str, Any]]) -> str:
@@ -443,7 +412,6 @@ def load_dataset(
                 for u in data.get("unattached", [])
             ],
         )
-        record_lookup(conn)
         rebuild_conflicts(conn)
         resolve_songs(conn, identity)
     return counts(conn)
@@ -461,8 +429,8 @@ def _load_events(
         wanted = acts.get((show_date, show_number))
         if row is None:
             conn.execute(
-                "INSERT INTO events (show_date, show_number, act_id, event_id) VALUES (?, ?, ?, ?)",
-                (show_date, show_number, wanted or DEFAULT_ACT, str(uuid.uuid4())),
+                "INSERT INTO events (show_date, show_number, act_id) VALUES (?, ?, ?)",
+                (show_date, show_number, wanted or DEFAULT_ACT),
             )
         elif wanted is not None and wanted != row[0]:
             raise DatasetError(

@@ -14,9 +14,9 @@ There are three kinds of component.
 
 | Component | Knows about | Does not know about |
 |---|---|---|
-| Connector (one per source) | Its source: how to fetch it, its identifiers, names, numbering, quirks, and trust | Any other source, the store, or the event id |
+| Connector (one per source) | Its source: how to fetch it, its identifiers, names, numbering, quirks, and trust; how to derive each record's show of the day from them | Any other source, or the store |
 | Common stage | The normalised record shape and the rules for combining records from many connectors | How any source names or numbers anything |
-| Store and export | Tables, the event id, conflicts, the CSV and JSON exports | Where a record came from beyond its recorded source |
+| Store and export | Tables keyed by date and show of the day, conflicts, the CSV and JSON exports | Where a record came from beyond its recorded source |
 
 ## Connectors
 
@@ -47,7 +47,7 @@ Design record: [ADR-0019](../docs-adr/0019-connector-port-and-registry.md).
 A connector returns records of a fixed shape, whatever the source:
 
 - the source it came from and the source's own reference for the record (opaque to the common stage);
-- the date, and the show number as the connector's own claim (the connector decides how its source numbers several shows on a day);
+- the date, and the show of the day: 1 for the first or only show, then 2, 3 in the order played. The connector derives it from its source's own markers, or refuses the record with a reason; it never passes on the source's own numbering ([ADR-0026](../docs-adr/0026-derived-event-id-show-of-the-day.md));
 - attributes (venue, city, personnel, tags) as facts with their source;
 - setlists, one version per source (as built, every version is kept in `setlist_versions` and `performances`, and no single resolved setlist per show is stored; W-0058 reviews this against the design);
 - recordings, where the source describes recordings (out of scope; see W-0058).
@@ -59,15 +59,16 @@ The shape is enforced by the loader. A connector that cannot fill a field leaves
 Runs on normalised records from all connectors, never on raw source data.
 
 1. **Check.** Validate the shape and required fields; fail the run on a malformed dataset.
-2. **Deduplicate.** Decide which records describe the same real-world event, using the rules in [ADR-0017](../docs-adr/0017-universal-event-id-and-lookup-table.md). The same string or number in two sources is not evidence of the same event.
-3. **Stage.** Hold the resolved records, with the lookup table from each source's reference to the event id, ready to load.
+2. **Deduplicate.** Records describe the same event when they have the same date and show of the day ([ADR-0026](../docs-adr/0026-derived-event-id-show-of-the-day.md)). The event id is that pair; nothing else is stored for it. The same string or number in two sources' own references is not evidence of the same event.
+3. **Stage.** Hold the records, each keyed by its date and show of the day and citing its source reference, ready to load.
 
 ## Load and store
 
-- Load is an upsert keyed by the event id and the fact's source. A stored value is never overwritten ([ADR-0005](../docs-adr/0005-never-overwrite-conflicts-table.md), [ADR-0009](../docs-adr/0009-append-only-facts-derived-conflicts.md)).
+- Load is an upsert keyed by the date, the show of the day and the fact's source. A stored value is never overwritten ([ADR-0005](../docs-adr/0005-never-overwrite-conflicts-table.md), [ADR-0009](../docs-adr/0009-append-only-facts-derived-conflicts.md)).
 - Conflicts are derived from the facts on every load, with both values and both sources kept.
 - Which source wins for a field is a precedence table in `config/precedence.yaml` (ADR-0020), applied when building the resolved view; losing values stay stored.
 - Re-running with the same inputs gives the same rows and the same exports.
+- Stored show numbers run 1..n on every date. Data stored before that rule is renumbered by `src/show_numbers.py` (run as `scripts/number_shows_in_order.py`), which keeps each date's order.
 
 ## Export
 
@@ -90,10 +91,9 @@ A run is started by hand and loads one month at a time (ADR-0022, ADR-0023). Eac
 
 ## Status
 
-Built: the connector port, the registry and `config/sources.yaml`, connectors for the three sources in use, loader checks, conflict derivation and exports.
+Built: the connector port, the registry and `config/sources.yaml`, connectors for the three sources in use, the derived event id (ADR-0026), loader checks, conflict derivation and exports.
 
 Not built:
 
 - Switching a source between `local` and `remote` by configuration (ADR-0016). A dataset connector reads from a configured path and has no remote counterpart; the web connectors have no local one.
-- Event-id resolution beyond the first step (ADR-0017). Events carry a stored UUID and the lookup table records each reference, but the match rules with evidence are not built, and dependent tables are still keyed by date and show number.
 - Switching a source's song ids to be stored on the performance. A source's song reference is turned into the catalogue's song id on every load by the source's own `song_identity` function, because the exports hold no column that says which ids a source claimed.

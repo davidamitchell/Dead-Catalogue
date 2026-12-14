@@ -1,13 +1,19 @@
 """jerrybase adapter (W-0006, W-0007).
 
-jerrybase is show-based: the event id `YYYYMMDD-NN` carries the date and the show
-number, and the page lists the setlist with segue marks, personnel, and the
-archive.org items recorded at that show. Parsing is deterministic (BeautifulSoup).
+jerrybase is show-based: the event id `YYYYMMDD-NN` carries the date and the site's own
+order among all its events that day (other bands and private events included), and the
+page lists the setlist with segue marks, personnel, and the archive.org items recorded at
+that show. Parsing is deterministic (BeautifulSoup).
+
+The show number is derived here, not copied from the suffix: the selected events of a date
+are numbered 1..n in the order they were played (`number_of_the_day`). The event id stays
+the source reference.
 """
 
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -34,6 +40,7 @@ BASE = "https://jerrybase.com"
 ARCHIVE_DETAILS = "https://archive.org/details/"
 EVENT_ID = re.compile(r"^(\d{4})(\d{2})(\d{2})-(\d{2})$")
 LABEL = re.compile(r"\b(Early|Late)\s*$")
+PLAYED_ORDER = {"Early": 0, "Late": 1}
 YEAR_HEADINGS = ("Date", "Venue", "Band", "Category", "Act Type")
 
 
@@ -166,6 +173,31 @@ def select_events(
     return chosen, skipped
 
 
+def number_of_the_day(rows: Sequence[YearRow]) -> dict[str, int]:
+    """Show number of each selected event: 1..n per date, in the order the shows were played.
+
+    The early/late label decides the order when every show of the date carries a different
+    one. Otherwise the event id suffix does: the site numbers a day's events in the order
+    they happened, and skips the numbers of events that were not selected.
+    """
+    by_date: dict[str, list[YearRow]] = {}
+    for row in rows:
+        by_date.setdefault(row.date_text, []).append(row)
+    numbers: dict[str, int] = {}
+    for same_day in by_date.values():
+        for number, row in enumerate(_in_played_order(same_day), start=1):
+            numbers[row.event_id] = number
+    return numbers
+
+
+def _in_played_order(same_day: list[YearRow]) -> list[YearRow]:
+    labels = [row.label for row in same_day]
+    labelled = all(labels) and len(set(labels)) == len(labels)
+    if labelled:
+        return sorted(same_day, key=lambda row: (PLAYED_ORDER[row.label], row.event_id))
+    return sorted(same_day, key=lambda row: row.event_id)
+
+
 def event_url(event_id: str) -> str:
     return f"{BASE}/events/{event_id}"
 
@@ -185,12 +217,11 @@ def _read_header(soup: BeautifulSoup, event: Event) -> None:
             event.location = links[1]
 
 
-def parse_event(html: str, event_id: str) -> Event:
-    m = EVENT_ID.match(event_id)
-    if not m:
+def parse_event(html: str, event_id: str, show_number: int) -> Event:
+    """Read one event page. `show_number` is the event's number of the day (`number_of_the_day`)."""
+    if not EVENT_ID.match(event_id):
         raise ValueError(f"bad jerrybase event id: {event_id!r}")
-    year, month, day, number = m.groups()
-    event = Event(f"{year}-{month}-{day}", int(number), event_url(event_id))
+    event = Event(_event_date(event_id), show_number, event_url(event_id))
     soup = BeautifulSoup(html, "html.parser")
 
     _read_header(soup, event)
@@ -286,8 +317,9 @@ def to_dataset(
     return data
 
 
-def collect(fetcher: Fetcher, event_ids: list[str]) -> list[Event]:
-    return [parse_event(fetcher.get(event_url(i)).text, i) for i in event_ids]
+def collect(fetcher: Fetcher, numbers: Mapping[str, int]) -> list[Event]:
+    """Fetch and parse the event pages named by id, each with its number of the day."""
+    return [parse_event(fetcher.get(event_url(i)).text, i, n) for i, n in numbers.items()]
 
 
 class JerrybaseConnector(ShowsConnector):
@@ -306,37 +338,44 @@ class JerrybaseConnector(ShowsConnector):
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         rows = parse_year(ctx.fetcher.get(year_url(period.year)).text)
         chosen, skipped = select_events(rows, self.selection, period.prefix)
-        held = ctx.stored.held(self.source_id)
-
-        def needed(event_id: str) -> bool:
-            if ctx.attach_dates is None:
-                return True
-            day = _event_date(event_id)
-            return (day, int(event_id[-2:])) not in held or day in ctx.attach_dates
-
-        acts = dict(chosen)
-        events = collect(ctx.fetcher, [i for i, _ in chosen if needed(i)])
-        by_id = {e.ref.rsplit("/", 1)[-1]: e for e in events}
-        data = to_dataset(events, acts, self.source_id)
+        by_id = {row.event_id: row for row in rows}
+        numbers = number_of_the_day([by_id[event_id] for event_id, _ in chosen])
+        wanted = {i: numbers[i] for i, _ in chosen if self._needed(i, numbers[i], ctx)}
+        events = collect(ctx.fetcher, wanted)
+        data = to_dataset(events, dict(chosen), self.source_id)
         data["unattached"] = [
             unattached_row(self.source_id, period.prefix, reason, event_url(event_id))
             for event_id, reason in skipped
             if reason.startswith("date")
         ]
+        return Batch(data=data, shows=self._show_refs(chosen, numbers, events), skipped=skipped)
+
+    def _needed(self, event_id: str, number: int, ctx: ReadContext) -> bool:
+        """A stored event page is fetched again only when a recording may attach on its date."""
+        if ctx.attach_dates is None:
+            return True
+        day = _event_date(event_id)
+        held = ctx.stored.held(self.source_id)
+        return (day, number) not in held or day in ctx.attach_dates
+
+    def _show_refs(
+        self, chosen: list[tuple[str, str]], numbers: Mapping[str, int], events: list[Event]
+    ) -> list[ShowRef]:
+        parsed = {e.ref.rsplit("/", 1)[-1]: e for e in events}
         shows = []
         for event_id, act in chosen:
-            found = by_id.get(event_id)
+            found = parsed.get(event_id)
             shows.append(
                 ShowRef(
                     self.source_id,
                     _event_date(event_id),
-                    int(event_id[-2:]),
+                    numbers[event_id],
                     self.act_names.get(act, ""),
                     found.label if found else "",
                     tuple(found.archive_ids) if found else (),
                 )
             )
-        return Batch(data=data, shows=shows, skipped=skipped)
+        return shows
 
 
 def _event_date(event_id: str) -> str:

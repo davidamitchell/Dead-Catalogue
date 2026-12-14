@@ -70,12 +70,6 @@ def test_a_date_with_one_show_is_left_alone(conn: sqlite3.Connection) -> None:
     assert _count(conn, "performances", "1970-02-02") == 1
 
 
-def test_lookup_rows_for_removed_references_are_dropped(conn: sqlite3.Connection) -> None:
-    detach_from_multi_show_dates(conn, {"dated": RULE})
-    refs = [r[0] for r in conn.execute("SELECT source_reference FROM event_lookup")]
-    assert refs == ["file 1970-02-02"]
-
-
 def test_a_second_run_removes_nothing(conn: sqlite3.Connection) -> None:
     detach_from_multi_show_dates(conn, {"dated": RULE})
     again = detach_from_multi_show_dates(conn, {"dated": RULE})

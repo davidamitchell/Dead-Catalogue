@@ -18,7 +18,7 @@ from src.sources import jerrybase
 from src.sources.archive_org import ArchiveOrgConnector
 
 FIX = Path(__file__).parent / "fixtures"
-EVENTS = ["19700214-01", "19700214-02", "19770508-01"]
+EVENTS = {"19700214-01": 1, "19700214-02": 2, "19770508-01": 1}
 
 
 def _fetcher(tmp_path: Path, seen: list[str] | None = None) -> Fetcher:
@@ -52,9 +52,9 @@ def _fetcher(tmp_path: Path, seen: list[str] | None = None) -> Fetcher:
     return Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
 
 
-def build_dataset(fetcher, event_ids, *, archive_index=None, known_recordings=()):
+def build_dataset(fetcher, numbers, *, archive_index=None, known_recordings=()):
     """Shows from saved jerrybase pages, then their recordings through the archive.org connector."""
-    events = jerrybase.collect(fetcher, event_ids)
+    events = jerrybase.collect(fetcher, numbers)
     data = jerrybase.to_dataset(events)
     shows = [
         ShowRef(

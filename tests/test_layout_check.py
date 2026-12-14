@@ -106,14 +106,14 @@ def test_jerrybase_year_row_that_lost_its_event_link_or_cells_is_a_layout_error(
 
 def test_jerrybase_event_page_without_its_headings_is_a_layout_error():
     with pytest.raises(LayoutError, match="jerrybase"):
-        jerrybase.parse_event(REDESIGNED, "19770508-01")
+        jerrybase.parse_event(REDESIGNED, "19770508-01", 1)
 
 
 def test_jerrybase_event_page_without_a_setlist_is_valid_and_has_no_songs():
     # live pages for events with no known setlist have no Setlist heading (1965-12-04)
     html = _text("jerrybase", "event_19770508-01.html")
     assert ">Setlist<" in html
-    event = jerrybase.parse_event(html.replace(">Setlist<", ">Musicians<"), "19770508-01")
+    event = jerrybase.parse_event(html.replace(">Setlist<", ">Musicians<"), "19770508-01", 1)
     assert event.songs == []
 
 

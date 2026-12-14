@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from src.db import connect, rebuild_conflicts
+from src.db import RETIRED_TABLES, connect, rebuild_conflicts
 from src.export import import_all
 from src.registry import configured_song_identity, date_level_rules, load_sources
 
@@ -82,11 +82,20 @@ def test_conflicts_are_exactly_what_the_facts_derive(committed: sqlite3.Connecti
     assert stored == derived
 
 
-def test_every_event_has_one_non_empty_unique_event_id() -> None:
-    events = _csv_rows("events")
-    ids = [row["event_id"] for row in events]
-    assert all(ids)
-    assert len(set(ids)) == len(ids)
+def test_the_show_numbers_of_every_date_run_from_one_with_no_gap() -> None:
+    by_date: dict[str, list[int]] = {}
+    for row in _csv_rows("events"):
+        by_date.setdefault(row["show_date"], []).append(int(row["show_number"]))
+    gapped = {
+        day: sorted(numbers)
+        for day, numbers in by_date.items()
+        if sorted(numbers) != list(range(1, len(numbers) + 1))
+    }
+    assert gapped == {}
+
+
+def test_no_file_of_a_retired_table_is_committed() -> None:
+    assert [t for t in RETIRED_TABLES if (DATA / f"{t}.csv").exists()] == []
 
 
 def _in_range(text: str) -> bool:

@@ -29,7 +29,7 @@ Kind: shows (follower). Class `GdshowsdbConnector` in `src/sources/gdshowsdb.py`
 
 ## Gaps
 
-- No show number, early/late label or timings.
+- No early/late label or timings. A date with several shows is keyed `YYYY/MM/DD/N`, N counting from 0 in the dataset's own order. Where its count of shows on a date equals ours and both have setlists, that order matched ours, but on most dates with several shows it counts a different set of shows, so N is not used as our show of the day (ADR-0026) and such dates are refused.
 - Location is built from city and state.
 
 ## Access
