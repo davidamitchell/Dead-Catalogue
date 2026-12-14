@@ -374,3 +374,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Bumped the `.github/skills` submodule to Skills main (ff6eb0a), which adds the `data-visualization` skill, and added it to the skill table in the instructions.
 - W-0059 now sets a way of working for every view: the skill's design record before code, at least two variants per view behind a toggle with a reader check to choose between them, patterns labelled and tested before they are called findings, and the skill's checks as acceptance. Rendering and the null model now defer to the skill. Each view item names its variants; the data items W-0068 and W-0069 have none.
+
+## 2026-12-13 to 2026-12-14 — Owner decisions on phase 2
+
+- W-0059 waits for W-0058. In W-0068 the agent reviews uncertain venue matches and the owner spot-checks. W-0069 may take durations from recording track lists as an exception, storing durations only.
+- W-0067: the build fetches the owner's scrobbles and the site publishes derived views. The Last.fm API terms, read in full, require an active Pro account, temporary refreshed caching (nothing committed), a 50 MB cap, rate limits and attribution. They are recorded in W-0067 and W-0056.

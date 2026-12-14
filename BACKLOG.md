@@ -1435,6 +1435,7 @@ Discovery 2026-12-11 (web search of the API Terms of Service; the build environm
 - Last.fm sets rate limits at its sole discretion and forbids circumventing them. The number is not in the text found.
 - Consequence: this project commits its data to a public repository, which is storage and publication. Last.fm data would have to stay small (well under the cap), or be fetched and shown without being committed, or not be used. That is a licensing call for the owner, not an engineering one.
 - Correction (owner, 2026-12-11): the wanted data is the owner's own listening history (their scrobbles), not global Last.fm data. The per-second rate is not needed up front: the client obeys the server's signals (status codes, `Retry-After`, rate-limit headers) per `remote-client-etiquette` and ADR-0010. The owner will check the API access. It would also be normalised, and only a small extract goes to the web page.
+- Terms read in full 2026-12-14 (https://www.last.fm/api/tos): API use other than scrobbling needs an active Pro account; temporary caching and display are licensed for small non-commercial personal projects; no permanent or static copy; 50 MB usage cap; 2 requests per second averaged over five minutes and 50,000 per month; attribution logo required. W-0067 records how the site applies them.
 - Open: the full terms text, whether the cap counts only stored data, and which fields exist (artist and track listener and play counts, top tags, similar artists are the expected ones). A spike needs an API key from the owner as an environment secret.
 - Fit: Last.fm names are typed by users and are not Grateful Dead show data, so it would be lower trust and would need its own precedence and matching rules (W-0043), not a show-level connector.
 - Spike result 2026-12-11 (run of `lastfm-spike`, success): the repository secrets work. Recent tracks, top artists, artist info and track info all returned HTTP 200 with JSON. Recent tracks and top artists are paged (`page`, `perPage`, `total`, `totalPages` under `@attr`); recent tracks carry track, artist, album, date and mbid. The artist-tracks method returned a JSON error body for the Grateful Dead query, so it is not usable as called. No rate-limit or `Retry-After` headers were seen on any response, so pacing relies on the 1.5 second host floor (ADR-0010) and on reacting to status codes. Next: decide the licence question, then design a normalised store for the owner's scrobbles.
@@ -1551,7 +1552,7 @@ Phase 2 base (owner, 2026-12-12). The stored data is too large for a browser, so
 
 Depends on W-0058 for the resolved setlist (see Owner decisions). The thresholds above (3 shows for stored pairs, 5% and 10 shows for "common", 1 MB) are stated defaults kept in one config file so the owner can change them.
 
-Owner decisions: wait for W-0058 or build now on the ADR-0020 query layer; whole-year windows only (recommended) or day-level ranges.
+Owner decision (2026-12-13): wait for W-0058; W-0059 starts only once the resolved setlist exists.
 
 ---
 
@@ -1754,7 +1755,12 @@ Depends on W-0056, W-0059 and W-0064 (show map). The listening history is data a
 
 ### Notes
 
-Owner decision: the owner's listening on a public Pages site. Either the build fetches scrobbles and publishes a small derived extract (public, and subject to the Last.fm terms in W-0056), or the page loads the owner's export in the browser and nothing is published.
+Owner decision (2026-12-14): the build fetches the owner's scrobbles with the key and user from environment secrets, and the site publishes derived views of them. The owner's listening is his own and public on Last.fm. Conditions from the Last.fm API Terms of Service (https://www.last.fm/api/tos, read 2026-12-14):
+
+- API use other than scrobbling needs an active Last.fm Pro account, held throughout use. The owner confirms he holds one before this item starts.
+- Data may be cached temporarily, processed and displayed for a non-commercial personal project. It must be refreshed, and no permanent or static copy may stand in for API access. So scrobbles are fetched at deploy time and never committed. The site shows the date of its last fetch, and raw scrobbles are never offered as a download or feed (clause 4.3.6).
+- Stay under the 50 MB Reasonable Usage Cap, an average of 2 requests per second over five minutes, and 50,000 requests per month, with backoff on rate-limit responses (clause 4.4, ADR-0010).
+- Show the "powered by AudioScrobbler and Last.fm" logo, linking to the owner's Last.fm user page.
 
 ---
 
@@ -1776,7 +1782,7 @@ Overlaps W-0007 (venue normalisation) and W-0058 (schema review): an ADR decides
 
 ### Notes
 
-Owner decisions: which geocoder (OpenStreetMap Nominatim, recommended for free use with caching and attribution, or Wikidata), and who reviews the review list.
+Owner decision (2026-12-13): the agent resolves each match in the review band with stated evidence, and the owner spot-checks a sample. Geocoder: OpenStreetMap Nominatim by default (free with caching and attribution), changeable by the owner.
 
 ---
 
@@ -1796,4 +1802,4 @@ Needed by W-0066. Recordings are out of scope (owner, 2026-12-11), but they hold
 
 ### Notes
 
-Owner decision: may durations come from recording track listings (one recording per show, soundboard first) as an exception to the recordings scope, or only from a setlist source?
+Owner decision (2026-12-13): durations may come from recording track listings as an exception to the recordings scope: one recording per show, soundboard first, storing only a duration per performance, never the recordings. The spike measures coverage by year from that source and checks how track boundaries map to performances (segues, medleys).
