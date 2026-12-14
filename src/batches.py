@@ -99,13 +99,15 @@ def clear_markers(conn: sqlite3.Connection) -> None:
         conn.execute("DELETE FROM runs WHERE status = ?", (MARKER,))
 
 
-def finished_row(run_id: str, started_at: str, finished_at: str, note: str) -> dict[str, str]:
-    """The ledger row for a run that finished well."""
+def run_row(
+    run_id: str, started_at: str, finished_at: str, status: str, note: str
+) -> dict[str, str]:
+    """The ledger row for one run: status is ok, failed, cancelled or continued."""
     return {
         "run_id": run_id,
         "started_at": started_at,
         "finished_at": finished_at,
-        "status": "ok",
+        "status": status,
         "note": note,
     }
 

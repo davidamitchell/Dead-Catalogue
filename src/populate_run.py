@@ -21,10 +21,10 @@ from src import config
 from src.batches import (
     BatchReport,
     clear_markers,
-    finished_row,
     partial_rows,
     resolve_run_id,
     run_batches,
+    run_row,
 )
 from src.connector import SongIdentity
 from src.db import connect, counts, load_dataset
@@ -128,17 +128,25 @@ def _write_exports(conn: sqlite3.Connection, out: Path) -> None:
     export_all(conn, out / "data")
 
 
-def record_finished_run(
+def record_run(
     conn: sqlite3.Connection,
-    run_id: str,
-    started: str,
-    note: str,
+    row: dict[str, str],
     datasets: list[dict[str, Any]],
     identity: SongIdentity,
 ) -> None:
-    ledger = {"runs": [finished_row(run_id, started, _now(), note)]}
+    ledger = {"runs": [row]}
     datasets.append(ledger)
     load_dataset(conn, ledger, identity)
+
+
+def ledger_note(selection: Selection, chain_id: str, ledger_id: str, url: str | None) -> str:
+    """What the run was asked to do, the chain it continues, and where its log is."""
+    parts = [selection.describe()]
+    if chain_id != ledger_id:
+        parts.append(f"chain {chain_id}")
+    if url:
+        parts.append(url)
+    return "; ".join(parts)
 
 
 def write_stats(out: Path, stats: Any) -> None:
@@ -163,29 +171,56 @@ def verify_repeatable(
 
 
 def populate(selection: Selection, settings: RunSettings, out: Path, committed: Path) -> int:
-    """Run one populate. Returns the exit status; a programming error propagates."""
+    """Run one populate. Returns the exit status.
+
+    Every run that gets past the restore leaves one ledger row in the exports, whether it
+    finishes, fails, stops for time or is interrupted; a crash or interrupt is re-raised."""
     started = _now()
-    run_id = resolve_run_id(out, settings.run_id or selection.default_run_id(), settings.resume)
+    chain_id = resolve_run_id(out, settings.run_id or selection.default_run_id(), settings.resume)
+    ledger_id = settings.ledger_id(chain_id)
+    note = ledger_note(selection, chain_id, ledger_id, settings.run_url)
     conn = connect(prepare_workspace(out))
     datasets: list[dict[str, Any]] = []
     identity = song_identity(load_sources())
+
+    def row(status: str) -> dict[str, str]:
+        return run_row(ledger_id, started, _now(), status, note)
+
+    def leave_row(status: str) -> None:
+        # a run that did not finish still publishes its months and says how it ended
+        record_run(conn, row(status), datasets, identity)
+        _write_exports(conn, out)
+
     try:
+        # a failed restore has loaded nothing, and exports now would replace the committed files
         restore(conn, out, committed, settings.resume, identity)
-        report = fetch_and_load(conn, out, run_id, selection, settings, datasets, identity)
-        if report.failed:
-            export_all(conn, out / "data")
-            event(
-                log, "failed", level=logging.ERROR, reason="batches failed", batches=report.failed
-            )
-            return 1
-        if report.stopped:
-            # out of time, not failed: the workflow sees this file and starts the next leg
-            (out / CONTINUE).write_text("more batches remain\n", encoding="utf-8")
-            event(log, "continue", reason="time budget used", done=len(report.loaded))
-            return 0
-        clear_markers(conn)
-        record_finished_run(conn, run_id, started, selection.describe(), datasets, identity)
-        repeatable = verify_repeatable(conn, out, datasets, identity)
+        try:
+            report = fetch_and_load(conn, out, chain_id, selection, settings, datasets, identity)
+            if report.failed:
+                leave_row("failed")
+                event(
+                    log,
+                    "failed",
+                    level=logging.ERROR,
+                    reason="batches failed",
+                    batches=report.failed,
+                )
+                return 1
+            if report.stopped:
+                # out of time, not failed: the workflow sees this file and starts the next leg
+                leave_row("continued")
+                (out / CONTINUE).write_text("more batches remain\n", encoding="utf-8")
+                event(log, "continue", reason="time budget used", done=len(report.loaded))
+                return 0
+            clear_markers(conn)
+            record_run(conn, row("ok"), datasets, identity)
+            repeatable = verify_repeatable(conn, out, datasets, identity)
+        except KeyboardInterrupt:
+            leave_row("cancelled")
+            raise
+        except Exception:
+            leave_row("failed")
+            raise
     finally:
         conn.close()
     if not repeatable:

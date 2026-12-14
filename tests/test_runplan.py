@@ -56,3 +56,21 @@ def test_settings_default_to_no_resume_no_id_and_no_budget():
 
 def test_an_empty_resume_variable_is_not_a_resume():
     assert not RunSettings.from_environ({"RESUME": ""}).resume
+
+
+def test_settings_name_the_github_run_and_its_page():
+    s = RunSettings.from_environ(
+        {
+            "GITHUB_RUN_ID": "123",
+            "GITHUB_SERVER_URL": "https://github.com",
+            "GITHUB_REPOSITORY": "o/r",
+        }
+    )
+    assert s.run_url == "https://github.com/o/r/actions/runs/123"
+    assert s.ledger_id("populate-9") == "populate-123"
+
+
+def test_settings_outside_actions_keep_the_run_id_and_have_no_page():
+    s = RunSettings.from_environ({})
+    assert s.run_url is None
+    assert s.ledger_id("populate-9") == "populate-9"
