@@ -21,9 +21,10 @@ from pathlib import Path
 from typing import Any
 
 from src.connector import INCOMPLETE, LayoutError, SongIdentity
-from src.db import DatasetError, load_dataset
 from src.fetch import FetchError
+from src.load import load_dataset
 from src.runlog import event
+from src.validate import DatasetError
 
 log = logging.getLogger("batches")
 MARKER = "batch"

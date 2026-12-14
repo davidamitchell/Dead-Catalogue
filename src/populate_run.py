@@ -27,15 +27,16 @@ from src.batches import (
     run_row,
 )
 from src.connector import SongIdentity
-from src.db import connect, counts, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
+from src.load import counts, load_dataset
 from src.pipeline import build_month
 from src.queries import per_decade
 from src.recheck import stored_state
 from src.registry import load_sources, make_connectors, song_identity
 from src.runlog import event
 from src.runplan import RunSettings, Selection
+from src.schema import connect
 from src.verify import reload_and_compare, restart_from_files
 
 log = logging.getLogger("populate")

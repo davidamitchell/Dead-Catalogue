@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from src.connector import no_song_identity
 from src.coverage import Reference, coverage, load_reference
-from src.db import connect, load_dataset
+from src.load import load_dataset
+from src.schema import connect
 
 
 def _db():

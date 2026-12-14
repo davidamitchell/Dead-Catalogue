@@ -5,8 +5,9 @@ from __future__ import annotations
 import pytest
 
 from src import config
-from src.db import connect, load_dataset
+from src.load import load_dataset
 from src.registry import SourceSpec, configured_song_identity, song_identity
+from src.schema import connect
 from src.songs import normalise, resolve_songs
 
 

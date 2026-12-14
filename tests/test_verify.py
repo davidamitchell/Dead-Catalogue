@@ -6,8 +6,9 @@ from pathlib import Path
 from typing import Any
 
 from src.connector import no_song_identity
-from src.db import connect, load_dataset
 from src.export import export_all
+from src.load import load_dataset
+from src.schema import connect
 from src.verify import digest, reload_and_compare, restart_from_files
 
 

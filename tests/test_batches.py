@@ -10,9 +10,9 @@ import pytest
 
 from src.batches import clear_markers, completed, run_batches, run_row
 from src.connector import LayoutError, no_song_identity
-from src.db import connect
 from src.export import export_all
 from src.fetch import FetchError
+from src.schema import connect
 
 
 def _data(day: str) -> dict[str, Any]:

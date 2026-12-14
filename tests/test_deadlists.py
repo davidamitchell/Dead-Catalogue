@@ -8,8 +8,9 @@ import httpx
 
 from src.connector import no_song_identity
 from src.dataset import merge_rows
-from src.db import connect, load_dataset
 from src.fetch import Fetcher
+from src.load import load_dataset
+from src.schema import connect
 from src.sources import deadlists, jerrybase
 
 FIX = Path(__file__).parent / "fixtures"

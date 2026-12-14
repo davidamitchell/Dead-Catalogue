@@ -6,9 +6,10 @@ import pytest
 
 from src.config import ConfigError
 from src.connector import no_song_identity
-from src.db import connect, load_dataset
 from src.export import table_rows
+from src.load import load_dataset
 from src.precedence import Precedence, load_precedence, resolve
+from src.schema import connect
 
 
 def _db(*facts: tuple[str, str, str]):

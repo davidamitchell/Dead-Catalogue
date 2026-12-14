@@ -11,9 +11,10 @@ import pytest
 
 from src.connector import Period, ReadContext, ShowRef, Stored, no_song_identity
 from src.dataset import merge_rows
-from src.db import connect, load_dataset
 from src.export import export_all, import_all
 from src.fetch import Fetcher
+from src.load import load_dataset
+from src.schema import connect
 from src.sources import jerrybase
 from src.sources.archive_org import ArchiveOrgConnector
 

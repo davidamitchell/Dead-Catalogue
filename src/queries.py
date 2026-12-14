@@ -2,8 +2,8 @@
 
 This is the end-to-end smoke of the stop conditions, not a verdict on the numbers.
 Until song identity exists (W-0032) a song is its normalised name, so spelling
-variants split a song (a resolved song is keyed `#<id>`). One setlist per event is used: the first source in
-`preference` that has one (the `setlist` rule in config/precedence.yaml, ADR-0020).
+variants split a song (a resolved song is keyed `#<id>`). One setlist per event is used, picked by
+`chosen_setlists` (the `setlist` rule in config/precedence.yaml, ADR-0020).
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from typing import Any
 
-from src.precedence import load_precedence
+from src.precedence import chosen_setlists, load_precedence
 
 NON_WORD = re.compile(r"[^a-z0-9]+")
 
@@ -31,17 +31,7 @@ def _shows_by_decade(
         "SELECT show_date, show_number, source_id, content_hash, position, song_raw, song_id, segue "
         "FROM performances ORDER BY show_date, show_number, source_id, content_hash, position"
     ).fetchall()
-    # One version per event: the best-ranked source, and within it the highest content
-    # hash, an arbitrary but repeatable pick until W-0022 records which version is current.
-    chosen: dict[tuple[str, int], tuple[str, str]] = {}
-    for date, number, source, version, *_ in rows:
-        if source not in preference:
-            continue
-        current = chosen.get((date, number))
-        better = current is None or preference.index(source) < preference.index(current[0])
-        newer = current is not None and source == current[0] and version > current[1]
-        if better or newer:
-            chosen[(date, number)] = (source, version)
+    chosen = chosen_setlists(conn, preference)
     songs: dict[tuple[str, int], list[tuple[str, bool]]] = defaultdict(list)
     for date, number, source, version, _pos, raw, song_id, segue in rows:
         if chosen.get((date, number)) == (source, version):

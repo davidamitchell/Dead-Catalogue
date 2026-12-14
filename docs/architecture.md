@@ -64,6 +64,7 @@ Runs on normalised records from all connectors, never on raw source data.
 
 ## Load and store
 
+- The store is four modules, each with one reason to change: `src/schema.py` (tables, DDL and the migration of older databases), `src/validate.py` (the shape of the dataset a connector hands over), `src/load.py` (the write rules) and `src/derive.py` (the derived tables). `derive` rebuilds every derived table, conflicts and song identity (`src/songs.py`); both the load and the import of exported files call it.
 - Load is an upsert keyed by the date, the show of the day and the fact's source. A stored value is never overwritten ([ADR-0005](../docs-adr/0005-never-overwrite-conflicts-table.md), [ADR-0009](../docs-adr/0009-append-only-facts-derived-conflicts.md)).
 - Conflicts are derived from the facts on every load, with both values and both sources kept.
 - Which source wins for a field is a precedence table in `config/precedence.yaml` (ADR-0020), applied when building the resolved view; losing values stay stored.

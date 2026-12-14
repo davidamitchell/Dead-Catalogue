@@ -13,9 +13,10 @@ from pathlib import Path
 from typing import Any
 
 from src.connector import SongIdentity
-from src.db import LoadResult, connect, load_dataset
 from src.export import export_all, import_all
+from src.load import LoadResult, load_dataset
 from src.queries import per_decade
+from src.schema import connect
 
 
 def digest(files: list[Path]) -> dict[str, str]:

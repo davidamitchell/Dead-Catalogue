@@ -10,9 +10,10 @@ from pathlib import Path
 
 import pytest
 
-from src.db import RETIRED_TABLES, connect, rebuild_conflicts
+from src.derive import rebuild_conflicts
 from src.export import import_all
 from src.registry import configured_song_identity, date_level_rules, load_sources
+from src.schema import RETIRED_TABLES, connect
 
 DATA = Path(__file__).parent.parent / "data"
 FIRST_DATE = "1965-01-01"

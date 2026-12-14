@@ -14,11 +14,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from src.db import connect, rebuild_conflicts
+from src.derive import derive
 from src.export import export_all, import_all
 from src.registry import load_sources, song_identity
+from src.schema import connect
 from src.show_numbers import number_shows_in_order
-from src.songs import resolve_songs
 
 
 def main(data_dir: Path) -> None:
@@ -27,8 +27,7 @@ def main(data_dir: Path) -> None:
         identity = song_identity(load_sources())
         import_all(conn, data_dir, identity)
         result = number_shows_in_order(conn)
-        rebuild_conflicts(conn)
-        resolve_songs(conn, identity)
+        derive(conn, identity)
         export_all(conn, data_dir)
         conn.close()
     print(f"{len(result.dates)} dates renumbered: {' '.join(result.dates)}")

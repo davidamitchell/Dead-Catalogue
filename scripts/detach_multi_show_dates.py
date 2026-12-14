@@ -13,11 +13,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from src.db import connect, rebuild_conflicts
+from src.derive import derive
 from src.detach import detach_from_multi_show_dates, fold_unattested_events
 from src.export import export_all, import_all
 from src.registry import date_level_rules, load_sources, song_identity
-from src.songs import resolve_songs
+from src.schema import connect
 
 
 def main(data_dir: Path) -> None:
@@ -29,8 +29,7 @@ def main(data_dir: Path) -> None:
         rules = date_level_rules(specs)
         folded = fold_unattested_events(conn, rules)
         removed = detach_from_multi_show_dates(conn, rules)
-        rebuild_conflicts(conn)
-        resolve_songs(conn, identity)
+        derive(conn, identity)
         export_all(conn, data_dir)
         conn.close()
     print(f"{len(folded)} events folded into the real show of their date")

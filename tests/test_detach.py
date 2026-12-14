@@ -8,9 +8,10 @@ from pathlib import Path
 import pytest
 
 from src.connector import DateLevelRule, no_song_identity
-from src.db import connect, load_dataset
 from src.detach import detach_from_multi_show_dates, fold_unattested_events
+from src.load import load_dataset
 from src.registry import date_level_rules, load_sources
+from src.schema import connect
 from src.sources import deadlyarchive, gdshowsdb
 
 RULE = DateLevelRule(reason="several shows", ref_for=lambda date: f"file {date}")

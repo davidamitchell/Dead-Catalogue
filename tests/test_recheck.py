@@ -37,8 +37,8 @@ def test_the_same_day_gives_the_same_answer_for_the_whole_week():
 
 
 def test_a_source_can_have_its_own_recheck_period():
-    from src.db import connect
     from src.recheck import stored_state
+    from src.schema import connect
 
     conn = connect(":memory:")
     conn.execute("PRAGMA foreign_keys = OFF")

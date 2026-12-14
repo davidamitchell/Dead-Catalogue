@@ -6,9 +6,10 @@ import json
 from pathlib import Path
 
 from src.connector import no_song_identity
-from src.db import connect, load_dataset
 from src.export import export_all, import_all
+from src.load import load_dataset
 from src.registry import configured_song_identity
+from src.schema import connect
 
 ROOT = Path(__file__).parent.parent
 DUMMY = Path(__file__).parent / "fixtures" / "dummy.json"

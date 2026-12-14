@@ -15,8 +15,8 @@ from pathlib import Path
 from typing import IO
 
 from src.connector import SongIdentity
-from src.db import RETIRED_COLUMNS, RETIRED_TABLES, TABLES, rebuild_conflicts
-from src.songs import resolve_songs
+from src.derive import derive
+from src.schema import RETIRED_COLUMNS, RETIRED_TABLES, TABLES
 
 
 def table_rows(conn: sqlite3.Connection, table: str) -> tuple[list[str], list[tuple[object, ...]]]:
@@ -62,7 +62,7 @@ def export_all(conn: sqlite3.Connection, out_dir: str | Path) -> list[Path]:
 def import_all(conn: sqlite3.Connection, data_dir: str | Path, identity: SongIdentity) -> int:
     """Load every table's CSV from ``data_dir`` into the database. Returns rows read.
 
-    The database should be empty. Conflicts are derived, so they are rebuilt from the facts,
+    The database should be empty. Derived tables are rebuilt from the stored rows (src/derive.py),
     not trusted. Columns an earlier schema had and this one retired are not read.
     """
     data = Path(data_dir)
@@ -81,8 +81,7 @@ def import_all(conn: sqlite3.Connection, data_dir: str | Path, identity: SongIde
                 rows,
             )
             total += len(rows)
-    rebuild_conflicts(conn)
-    resolve_songs(conn, identity)
+    derive(conn, identity)
     return total
 
 

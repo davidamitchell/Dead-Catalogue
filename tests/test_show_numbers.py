@@ -8,8 +8,9 @@ from pathlib import Path
 import pytest
 
 from src.connector import no_song_identity
-from src.db import connect, load_dataset
 from src.export import export_all, import_all, table_rows
+from src.load import load_dataset
+from src.schema import connect
 from src.show_numbers import KEYED_TABLES, number_shows_in_order, numbers_in_order
 
 SONGS = [{"set": "Set 1", "position": 1, "song": "Dark Star", "segue": False}]

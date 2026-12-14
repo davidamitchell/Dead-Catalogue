@@ -1,4 +1,5 @@
 import copy
+import csv
 import json
 import sqlite3
 from pathlib import Path
@@ -6,9 +7,11 @@ from pathlib import Path
 import pytest
 
 from src.connector import no_song_identity
-from src.db import TABLES, DatasetError, connect, load_dataset
-from src.export import export_all, table_rows
+from src.export import export_all, import_all, table_rows
+from src.load import load_dataset
 from src.main import check, main
+from src.schema import TABLES, connect
+from src.validate import DatasetError
 
 DUMMY = Path(__file__).parent / "fixtures" / "dummy.json"
 
@@ -237,3 +240,58 @@ def test_v1_database_is_migrated_with_rows_kept(tmp_path):
         ("1970-02-14", 2, "grateful_dead")
     ]
     assert conn.execute("PRAGMA user_version").fetchone()[0] == 4
+
+
+def _claims(source, ref):
+    return "thing" if (source, ref) == ("b", "r1") else None
+
+
+def _venue(source, value):
+    return {
+        "show_date": "1970-02-14",
+        "show_number": 1,
+        "field": "venue",
+        "value": value,
+        "source_id": source,
+        "source_ref": f"https://example.test/{source}",
+    }
+
+
+def _rewrite(path, keep, blank=()):
+    with path.open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        rows = list(reader)
+        columns = list(reader.fieldnames or [])
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, columns, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows({**r, **dict.fromkeys(blank, "")} for r in rows if keep(r))
+
+
+def test_import_derives_the_same_tables_as_load(tmp_path):
+    # Rule: load and import rebuild the derived tables through one step, so importing files
+    # with every derived value removed gives back the tables the load derived.
+    data = {
+        "sources": [{"source_id": "a", "name": "A"}, {"source_id": "b", "name": "B"}],
+        "facts": [_venue("a", "Fillmore"), _venue("b", "Winterland")],
+        "songs": [{"song_id": "wheel", "name": "The Wheel"}],
+        "setlists": [
+            _setlist([{"set": "Set 1", "position": 1, "song": "Wheel"}], source="a"),
+            _setlist(
+                [{"set": "Set 1", "position": 1, "song": "Thing", "source_song_ref": "r1"}],
+                source="b",
+            ),
+        ],
+    }
+    loaded = connect(":memory:")
+    load_dataset(loaded, data, _claims)
+    export_all(loaded, tmp_path)
+    _rewrite(tmp_path / "conflicts.csv", lambda r: False)
+    _rewrite(tmp_path / "song_aliases.csv", lambda r: False)
+    _rewrite(tmp_path / "songs.csv", lambda r: r["song_id"] == "wheel")
+    _rewrite(tmp_path / "performances.csv", lambda r: True, blank=("song_id",))
+    imported = connect(":memory:")
+    import_all(imported, tmp_path, _claims)
+    derived = ("conflicts", "songs", "song_aliases", "performances")
+    assert all(_rows(loaded, t) for t in derived)
+    assert {t: _rows(imported, t) for t in derived} == {t: _rows(loaded, t) for t in derived}

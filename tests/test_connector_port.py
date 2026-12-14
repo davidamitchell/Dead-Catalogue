@@ -436,5 +436,5 @@ def _imports(path):
 
 
 def test_the_store_does_not_import_the_composition_root():
-    for name in ("songs.py", "db.py"):
+    for name in ("schema.py", "validate.py", "load.py", "derive.py", "songs.py"):
         assert "src.registry" not in _imports(SRC / name), name

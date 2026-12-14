@@ -8,9 +8,11 @@ import sys
 from pathlib import Path
 
 from src.connector import SongIdentity
-from src.db import DatasetError, connect, counts, load_dataset
 from src.export import export_all
+from src.load import counts, load_dataset
 from src.registry import configured_song_identity
+from src.schema import connect
+from src.validate import DatasetError
 from src.verify import reload_and_compare
 
 
