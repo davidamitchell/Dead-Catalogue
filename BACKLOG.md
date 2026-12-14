@@ -1509,6 +1509,7 @@ One item, two parts, done together because the schema review depends on what is 
 - Audit 2026-12-13, for the schema review: conflicts are derived only for the fields in `SINGLE_VALUED_FIELDS` (hard-coded in `src/db.py`). No source supplies `city` and only jerrybase supplies `show_label`, so in practice only venue and location can conflict, and setlist disagreements between sources are never recorded. The "only event on the date" rule in `src/matching.py` depends on which shows were loaded when the recordings ran (order dependence); removing recordings removes it.
 - 2026-12-14: `event_lookup` was removed by W-0043 (derived event id, ADR-0026). This item stays open: the recording tables, recording connectors, matching rules and `recording_attachment` facts are still stored, and the schema review has not been written.
 - 2026-12-14: Refined and started on PR #10 at the owner's ask ("Is the removing of the recording tables next?", then on the same PR). Part 1 (removal) first; the schema review ADR (part 2) and the size check (part 3) follow on the same PR. Shows rebuilt without recordings must keep every event, fact (other than `recording_attachment`), setlist and performance.
+- 2026-12-14: Part 1 done on PR #10 (ADR-0027, schema v5). Recording tables, the archive_org connector, the matching rules, jerrybase's archive links and the 9,761 `recording_attachment` facts are gone; `scripts/drop_recordings.py` rebuilds `data/` from the earlier files in one pass. Events, setlists, performances and conflicts are byte-identical; no event was held only by recordings. Open: part 2 (schema review ADR) and part 3 (size check).
 
 ---
 
@@ -2025,6 +2026,10 @@ An archive.org metadata response without a `metadata` key is recorded as a skipp
 ### Context
 
 W-0078 investigation, 2026-12-14. `src/sources/archive_org.py` reads `json.loads(body)["metadata"]` unguarded, so such a response ends the run with a `KeyError`. archive_org is disabled in `config/sources.yaml`, so no run hits it today.
+
+### Notes
+
+- 2026-12-14: Moot once W-0058 part 1 removed the archive_org connector; archive when PR #10 merges.
 
 ---
 

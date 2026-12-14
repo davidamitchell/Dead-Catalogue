@@ -405,3 +405,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - `src/db.py` split by reason to change (W-0072, done).
 - Added W-0079 (archive.org metadata guard) and W-0080 (ledger row for a failed rerun check).
 
+## 2026-12-14 — Recordings removed (W-0058 part 1)
+
+- At the owner's ask, on PR #10. One agent removed recordings in a worktree; an independent review passed it with no blocking issue (its one should-fix, a stale README reference, was checked and is not there). `data/` loses only recording rows, recording-attachment facts, two archive_org unattached rows and two uncited source rows; every show row is byte-identical, and `scripts/drop_recordings.py` reproduces it in one pass. 325 tests pass.
+
