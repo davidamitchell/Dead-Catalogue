@@ -2279,14 +2279,14 @@ show_date,show_number,field,value,source_id,source_ref
 1967-07-16,1,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19670716-01
 1967-07-16,1,tag,no-torrents,jerrybase,https://jerrybase.com/events/19670716-01
 1967-07-16,1,venue,Golden Gardens Park,jerrybase,https://jerrybase.com/events/19670716-01
-1967-07-16,3,location,"Seattle, WA",jerrybase,https://jerrybase.com/events/19670716-03
-1967-07-16,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19670716-03
-1967-07-16,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19670716-03
-1967-07-16,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19670716-03
-1967-07-16,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19670716-03
-1967-07-16,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19670716-03
-1967-07-16,3,tag,no-torrents,jerrybase,https://jerrybase.com/events/19670716-03
-1967-07-16,3,venue,Eagles Auditorium,jerrybase,https://jerrybase.com/events/19670716-03
+1967-07-16,2,location,"Seattle, WA",jerrybase,https://jerrybase.com/events/19670716-03
+1967-07-16,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19670716-03
+1967-07-16,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19670716-03
+1967-07-16,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19670716-03
+1967-07-16,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19670716-03
+1967-07-16,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19670716-03
+1967-07-16,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19670716-03
+1967-07-16,2,venue,Eagles Auditorium,jerrybase,https://jerrybase.com/events/19670716-03
 1967-07-18,1,location,"Portland, OR",deadlyarchive,shows.csv 1967-07-18
 1967-07-18,1,location,"Portland, OR",gdshowsdb,2b405ee6-82f7-4444-9613-9d0c3a1fbfe7
 1967-07-18,1,location,"Portland, OR",jerrybase,https://jerrybase.com/events/19670718-01
@@ -3973,16 +3973,16 @@ show_date,show_number,field,value,source_id,source_ref
 1968-08-31,1,tag,no-torrents,jerrybase,https://jerrybase.com/events/19680831-01
 1968-08-31,1,venue,Fillmore West,deadlyarchive,shows.csv 1968-08-31
 1968-08-31,1,venue,Fillmore West,jerrybase,https://jerrybase.com/events/19680831-01
-1968-09-01,2,location,"San Francisco, CA",deadlyarchive,shows.csv 1968-09-01
-1968-09-01,2,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19680901-02
-1968-09-01,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19680901-02
-1968-09-01,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19680901-02
-1968-09-01,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19680901-02
-1968-09-01,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19680901-02
-1968-09-01,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19680901-02
-1968-09-01,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19680901-02
-1968-09-01,2,venue,Fillmore West,deadlyarchive,shows.csv 1968-09-01
-1968-09-01,2,venue,Fillmore West,jerrybase,https://jerrybase.com/events/19680901-02
+1968-09-01,1,location,"San Francisco, CA",deadlyarchive,shows.csv 1968-09-01
+1968-09-01,1,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19680901-02
+1968-09-01,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19680901-02
+1968-09-01,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19680901-02
+1968-09-01,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19680901-02
+1968-09-01,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19680901-02
+1968-09-01,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19680901-02
+1968-09-01,1,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19680901-02
+1968-09-01,1,venue,Fillmore West,deadlyarchive,shows.csv 1968-09-01
+1968-09-01,1,venue,Fillmore West,jerrybase,https://jerrybase.com/events/19680901-02
 1968-09-02,1,location,"Sultan, WA",deadlists,https://www.deadlists.com/index.php?show=432&embed=1
 1968-09-02,1,location,"Sultan, WA",deadlyarchive,shows.csv 1968-09-02
 1968-09-02,1,location,"Sultan, WA",gdshowsdb,cb74f7dd-a1b2-40b8-a3d1-3c72de920e67
@@ -5114,16 +5114,16 @@ show_date,show_number,field,value,source_id,source_ref
 1969-03-22,2,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690322-02
 1969-03-22,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19690322-02
 1969-03-22,2,venue,Thee Experience,jerrybase,https://jerrybase.com/events/19690322-02
-1969-03-23,3,location,"West Hollywood, CA",jerrybase,https://jerrybase.com/events/19690323-03
-1969-03-23,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690323-03
-1969-03-23,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690323-03
-1969-03-23,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690323-03
-1969-03-23,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690323-03
-1969-03-23,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690323-03
-1969-03-23,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690323-03
-1969-03-23,3,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690323-03
-1969-03-23,3,tag,no-torrents,jerrybase,https://jerrybase.com/events/19690323-03
-1969-03-23,3,venue,Thee Experience,jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,location,"West Hollywood, CA",jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19690323-03
+1969-03-23,2,venue,Thee Experience,jerrybase,https://jerrybase.com/events/19690323-03
 1969-03-28,1,location,"Modesto, CA",deadlists,https://www.deadlists.com/index.php?show=3108&embed=1
 1969-03-28,1,location,"Modesto, CA",deadlyarchive,shows.csv 1969-03-28
 1969-03-28,1,location,"Modesto, CA",gdshowsdb,bd9e6797-c4f6-4154-bbcd-80522759b116
@@ -5244,32 +5244,32 @@ show_date,show_number,field,value,source_id,source_ref
 1969-04-11,1,venue,"University Auditorium, University of Arizona",deadlists,https://www.deadlists.com/index.php?show=3113&embed=1
 1969-04-11,1,venue,"University Auditorium, University of Arizona",gdshowsdb,1d34f8cc-bcc3-4723-9d31-9cd431f91a67
 1969-04-11,1,venue,"University Auditorium, University of Arizona",jerrybase,https://jerrybase.com/events/19690411-01
-1969-04-12,2,location,"Salt Lake City, UT",jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,location,"Salt Lake City, UT",jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,recording_attachment,gd69-04-12.sbd.cotsman.14914.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd69-04-12.sbd.cotsman.14914.sbeok.shnf
+1969-04-12,1,show_label,Early,jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,tag,yellow-dog-story,jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,1,venue,"Student Union Ballroom, University of Utah",jerrybase,https://jerrybase.com/events/19690412-02
+1969-04-12,2,location,"Salt Lake City, UT",jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690412-03
 1969-04-12,2,recording_attachment,gd69-04-12.sbd.cotsman.14914.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd69-04-12.sbd.cotsman.14914.sbeok.shnf
-1969-04-12,2,show_label,Early,jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,tag,yellow-dog-story,jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,2,venue,"Student Union Ballroom, University of Utah",jerrybase,https://jerrybase.com/events/19690412-02
-1969-04-12,3,location,"Salt Lake City, UT",jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,recording_attachment,gd69-04-12.sbd.cotsman.14914.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd69-04-12.sbd.cotsman.14914.sbeok.shnf
-1969-04-12,3,show_label,Late,jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,tag,college-gig,jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,tag,yellow-dog-story,jerrybase,https://jerrybase.com/events/19690412-03
-1969-04-12,3,venue,"Student Union Ballroom, University of Utah",jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,show_label,Late,jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,tag,yellow-dog-story,jerrybase,https://jerrybase.com/events/19690412-03
+1969-04-12,2,venue,"Student Union Ballroom, University of Utah",jerrybase,https://jerrybase.com/events/19690412-03
 1969-04-13,1,location,"Boulder, CO",deadlists,https://www.deadlists.com/index.php?show=3115&embed=1
 1969-04-13,1,location,"Boulder, CO",deadlyarchive,shows.csv 1969-04-13
 1969-04-13,1,location,"Boulder, CO",gdshowsdb,1d23df19-9303-4085-8e73-7ece760153f2
@@ -6079,18 +6079,18 @@ show_date,show_number,field,value,source_id,source_ref
 1969-07-12,1,venue,"NY State Pavilion, Flushing Meadows Park",deadlyarchive,shows.csv 1969-07-12
 1969-07-12,1,venue,"NY State Pavilion, Flushing Meadows Park",gdshowsdb,0f1d0012-fe55-4d6c-be91-1cf5c91305d1
 1969-07-12,1,venue,"NY State Pavilion, Flushing Meadows Park",jerrybase,https://jerrybase.com/events/19690712-01
-1969-08-02,3,location,"San Francisco, CA",deadlists,https://www.deadlists.com/index.php?show=3163&embed=1
-1969-08-02,3,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19690802-03
-1969-08-02,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690802-03
-1969-08-02,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690802-03
-1969-08-02,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690802-03
-1969-08-02,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690802-03
-1969-08-02,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690802-03
-1969-08-02,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690802-03
-1969-08-02,3,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690802-03
-1969-08-02,3,recording_attachment,gd69-08-02.sbd.miller.30651.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd69-08-02.sbd.miller.30651.sbeok.flacf
-1969-08-02,3,venue,Family Dog On The Great Highway,jerrybase,https://jerrybase.com/events/19690802-03
-1969-08-02,3,venue,Family Dog at the Great Highway,deadlists,https://www.deadlists.com/index.php?show=3163&embed=1
+1969-08-02,2,location,"San Francisco, CA",deadlists,https://www.deadlists.com/index.php?show=3163&embed=1
+1969-08-02,2,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19690802-03
+1969-08-02,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690802-03
+1969-08-02,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690802-03
+1969-08-02,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690802-03
+1969-08-02,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690802-03
+1969-08-02,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690802-03
+1969-08-02,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690802-03
+1969-08-02,2,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690802-03
+1969-08-02,2,recording_attachment,gd69-08-02.sbd.miller.30651.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd69-08-02.sbd.miller.30651.sbeok.flacf
+1969-08-02,2,venue,Family Dog On The Great Highway,jerrybase,https://jerrybase.com/events/19690802-03
+1969-08-02,2,venue,Family Dog at the Great Highway,deadlists,https://www.deadlists.com/index.php?show=3163&embed=1
 1969-08-03,1,location,"San Francisco, CA",deadlists,https://www.deadlists.com/index.php?show=3164&embed=1
 1969-08-03,1,location,"San Francisco, CA",deadlyarchive,shows.csv 1969-08-03
 1969-08-03,1,location,"San Francisco, CA",gdshowsdb,097b6c61-438c-4218-9bc9-63642166fa09
@@ -6132,18 +6132,18 @@ show_date,show_number,field,value,source_id,source_ref
 1969-08-16,1,venue,Max Yasgur's Farm,gdshowsdb,a771fc3b-6beb-4232-a5a2-bd70bcd91fd4
 1969-08-16,1,venue,Max Yasgur's Farm,jerrybase,https://jerrybase.com/events/19690816-01
 1969-08-16,1,venue,Woodstock Music & Arts Fair - Max Yasgur's Farm,deadlists,https://www.deadlists.com/index.php?show=3165&embed=1
-1969-08-20,3,location,"Seattle, WA",deadlists,https://www.deadlists.com/index.php?show=3166&embed=1
-1969-08-20,3,location,"Seattle, WA",jerrybase,https://jerrybase.com/events/19690820-03
-1969-08-20,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690820-03
-1969-08-20,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690820-03
-1969-08-20,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690820-03
-1969-08-20,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690820-03
-1969-08-20,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690820-03
-1969-08-20,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690820-03
-1969-08-20,3,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690820-03
-1969-08-20,3,tag,no-torrents,jerrybase,https://jerrybase.com/events/19690820-03
-1969-08-20,3,venue,Aqua Theater,deadlists,https://www.deadlists.com/index.php?show=3166&embed=1
-1969-08-20,3,venue,El Roach Tavern,jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,location,"Seattle, WA",deadlists,https://www.deadlists.com/index.php?show=3166&embed=1
+1969-08-20,2,location,"Seattle, WA",jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19690820-03
+1969-08-20,2,venue,Aqua Theater,deadlists,https://www.deadlists.com/index.php?show=3166&embed=1
+1969-08-20,2,venue,El Roach Tavern,jerrybase,https://jerrybase.com/events/19690820-03
 1969-08-21,2,location,"Seattle, WA",jerrybase,https://jerrybase.com/events/19690821-02
 1969-08-21,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690821-02
 1969-08-21,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690821-02
@@ -6260,19 +6260,19 @@ show_date,show_number,field,value,source_id,source_ref
 1969-09-06,2,recording_attachment,gd69-09-06.sbd.samaritano.16608.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd69-09-06.sbd.samaritano.16608.sbeok.shnf
 1969-09-06,2,venue,Family Dog On The Great Highway,jerrybase,https://jerrybase.com/events/19690906-02
 1969-09-06,2,venue,Family Dog at the Great Highway,deadlists,https://www.deadlists.com/index.php?show=3173&embed=1
-1969-09-07,4,location,"San Francisco, CA",deadlists,https://www.deadlists.com/index.php?show=3174&embed=1
-1969-09-07,4,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,personnel,Bill Kreutzmann - drums,jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,personnel,"Bob Weir - electric guitar, vocals",jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,personnel,"Jerry Garcia - electric guitar, vocals",jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,personnel,Mickey Hart - drums,jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,recording_attachment,gd69-09-07.sbd.dfinney.5808.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd69-09-07.sbd.dfinney.5808.sbeok.shnf
-1969-09-07,4,tag,no-torrents,jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,venue,Family Dog On The Great Highway,jerrybase,https://jerrybase.com/events/19690907-04
-1969-09-07,4,venue,Family Dog at the Great Highway,deadlists,https://www.deadlists.com/index.php?show=3174&embed=1
+1969-09-07,2,location,"San Francisco, CA",deadlists,https://www.deadlists.com/index.php?show=3174&embed=1
+1969-09-07,2,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,personnel,Bill Kreutzmann - drums,jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,personnel,"Bob Weir - electric guitar, vocals",jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,personnel,"Jerry Garcia - electric guitar, vocals",jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,personnel,Mickey Hart - drums,jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,recording_attachment,gd69-09-07.sbd.dfinney.5808.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd69-09-07.sbd.dfinney.5808.sbeok.shnf
+1969-09-07,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,venue,Family Dog On The Great Highway,jerrybase,https://jerrybase.com/events/19690907-04
+1969-09-07,2,venue,Family Dog at the Great Highway,deadlists,https://www.deadlists.com/index.php?show=3174&embed=1
 1969-09-25,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19690925-01
 1969-09-25,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19690925-01
 1969-09-25,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19690925-01
@@ -6947,37 +6947,37 @@ show_date,show_number,field,value,source_id,source_ref
 1970-01-02,2,show_label,Late,jerrybase,https://jerrybase.com/events/19700102-02
 1970-01-02,2,tag,official-release,jerrybase,https://jerrybase.com/events/19700102-02
 1970-01-02,2,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700102-02
-1970-01-03,2,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,2,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,recording_attachment,gd1970-01-03.137559.sbd.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.137559.sbd.miller.flac1648
+1970-01-03,1,recording_attachment,gd1970-01-03.sbd.gmb.97743.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.sbd.gmb.97743.flac16
+1970-01-03,1,recording_attachment,gd1970-01-03.sbd.lai.6642.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.sbd.lai.6642.sbefail.shnf
+1970-01-03,1,recording_attachment,gd70-01-03.sbd.ret.19440.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-01-03.sbd.ret.19440.sbeok.shnf
+1970-01-03,1,show_label,Early,jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,tag,official-release,jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,1,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700103-02
+1970-01-03,2,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19700103-03
 1970-01-03,2,recording_attachment,gd1970-01-03.137559.sbd.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.137559.sbd.miller.flac1648
+1970-01-03,2,recording_attachment,gd1970-01-03.138811.late.sbd.gastwirt.miller.sirmick.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.138811.late.sbd.gastwirt.miller.sirmick.sbeok.flac16
 1970-01-03,2,recording_attachment,gd1970-01-03.sbd.gmb.97743.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.sbd.gmb.97743.flac16
 1970-01-03,2,recording_attachment,gd1970-01-03.sbd.lai.6642.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.sbd.lai.6642.sbefail.shnf
 1970-01-03,2,recording_attachment,gd70-01-03.sbd.ret.19440.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-01-03.sbd.ret.19440.sbeok.shnf
-1970-01-03,2,show_label,Early,jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,2,tag,official-release,jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,2,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700103-02
-1970-01-03,3,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,personnel,Tom Constanten - keyboards,jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,recording_attachment,gd1970-01-03.137559.sbd.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.137559.sbd.miller.flac1648
-1970-01-03,3,recording_attachment,gd1970-01-03.138811.late.sbd.gastwirt.miller.sirmick.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.138811.late.sbd.gastwirt.miller.sirmick.sbeok.flac16
-1970-01-03,3,recording_attachment,gd1970-01-03.sbd.gmb.97743.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.sbd.gmb.97743.flac16
-1970-01-03,3,recording_attachment,gd1970-01-03.sbd.lai.6642.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-01-03.sbd.lai.6642.sbefail.shnf
-1970-01-03,3,recording_attachment,gd70-01-03.sbd.ret.19440.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-01-03.sbd.ret.19440.sbeok.shnf
-1970-01-03,3,show_label,Late,jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,tag,official-release,jerrybase,https://jerrybase.com/events/19700103-03
-1970-01-03,3,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,show_label,Late,jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,tag,official-release,jerrybase,https://jerrybase.com/events/19700103-03
+1970-01-03,2,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700103-03
 1970-01-10,1,location,"San Diego, CA",deadlists,https://www.deadlists.com/index.php?show=2494&embed=1
 1970-01-10,1,location,"San Diego, CA",deadlyarchive,shows.csv 1970-01-10
 1970-01-10,1,location,"San Diego, CA",gdshowsdb,23c90e14-a7f8-46ee-a1bc-7402f3280392
@@ -7892,19 +7892,19 @@ show_date,show_number,field,value,source_id,source_ref
 1970-05-08,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19700508-02
 1970-05-08,2,venue,"Farrell Hall, SUCNY",deadlists,https://www.deadlists.com/index.php?show=2549&embed=1
 1970-05-08,2,venue,"Farrell Hall, SUNY",jerrybase,https://jerrybase.com/events/19700508-02
-1970-05-09,3,location,"Worcester, MA",deadlists,https://www.deadlists.com/index.php?show=2550&embed=1
-1970-05-09,3,location,"Worcester, MA",jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,recording_attachment,gd70-05-09.sbd.cotsman.9770.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd70-05-09.sbd.cotsman.9770.sbeok.shnf
-1970-05-09,3,tag,college-gig,jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,tag,no-torrents,jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,venue,"Harrington Auditorium, Worcester Polytechnic Institute",jerrybase,https://jerrybase.com/events/19700509-03
-1970-05-09,3,venue,Worcester Polytechnic Institute,deadlists,https://www.deadlists.com/index.php?show=2550&embed=1
+1970-05-09,2,location,"Worcester, MA",deadlists,https://www.deadlists.com/index.php?show=2550&embed=1
+1970-05-09,2,location,"Worcester, MA",jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,recording_attachment,gd70-05-09.sbd.cotsman.9770.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd70-05-09.sbd.cotsman.9770.sbeok.shnf
+1970-05-09,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,venue,"Harrington Auditorium, Worcester Polytechnic Institute",jerrybase,https://jerrybase.com/events/19700509-03
+1970-05-09,2,venue,Worcester Polytechnic Institute,deadlists,https://www.deadlists.com/index.php?show=2550&embed=1
 1970-05-10,1,location,"Atlanta, GA",deadlists,https://www.deadlists.com/index.php?show=2551&embed=1
 1970-05-10,1,location,"Atlanta, GA",deadlyarchive,shows.csv 1970-05-10
 1970-05-10,1,location,"Atlanta, GA",gdshowsdb,5c40b2c4-8400-4830-b21f-9c7755ffea63
@@ -7939,32 +7939,32 @@ show_date,show_number,field,value,source_id,source_ref
 1970-05-14,2,tag,official-release,jerrybase,https://jerrybase.com/events/19700514-02
 1970-05-14,2,venue,Meramec Community College,deadlists,https://www.deadlists.com/index.php?show=2553&embed=1
 1970-05-14,2,venue,Meramec Community College,jerrybase,https://jerrybase.com/events/19700514-02
-1970-05-15,2,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700515-02
-1970-05-15,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700515-02
-1970-05-15,2,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700515-02
-1970-05-15,2,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700515-02
-1970-05-15,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700515-02
-1970-05-15,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700515-02
-1970-05-15,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,recording_attachment,gd70-05-15.early-late.sbd.97.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-05-15.early-late.sbd.97.sbeok.shnf
+1970-05-15,1,recording_attachment,gd_nrps70-05-15.sbd.reynolds-kaplan.29473.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd_nrps70-05-15.sbd.reynolds-kaplan.29473.shnf
+1970-05-15,1,show_label,Early,jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,tag,official-release,jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,1,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700515-02
+1970-05-15,2,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,recording_attachment,gd1970-05-15.136574.late.aud.cooper.berger.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-05-15.136574.late.aud.cooper.berger.flac24
+1970-05-15,2,recording_attachment,gd1970-05-15.136575.late.aud.cooper.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-05-15.136575.late.aud.cooper.berger.flac16
 1970-05-15,2,recording_attachment,gd70-05-15.early-late.sbd.97.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-05-15.early-late.sbd.97.sbeok.shnf
 1970-05-15,2,recording_attachment,gd_nrps70-05-15.sbd.reynolds-kaplan.29473.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd_nrps70-05-15.sbd.reynolds-kaplan.29473.shnf
-1970-05-15,2,show_label,Early,jerrybase,https://jerrybase.com/events/19700515-02
-1970-05-15,2,tag,official-release,jerrybase,https://jerrybase.com/events/19700515-02
-1970-05-15,2,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700515-02
-1970-05-15,4,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700515-04
-1970-05-15,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700515-04
-1970-05-15,4,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700515-04
-1970-05-15,4,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700515-04
-1970-05-15,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700515-04
-1970-05-15,4,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700515-04
-1970-05-15,4,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700515-04
-1970-05-15,4,recording_attachment,gd1970-05-15.136574.late.aud.cooper.berger.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-05-15.136574.late.aud.cooper.berger.flac24
-1970-05-15,4,recording_attachment,gd1970-05-15.136575.late.aud.cooper.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-05-15.136575.late.aud.cooper.berger.flac16
-1970-05-15,4,recording_attachment,gd70-05-15.early-late.sbd.97.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-05-15.early-late.sbd.97.sbeok.shnf
-1970-05-15,4,recording_attachment,gd_nrps70-05-15.sbd.reynolds-kaplan.29473.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd_nrps70-05-15.sbd.reynolds-kaplan.29473.shnf
-1970-05-15,4,show_label,Late,jerrybase,https://jerrybase.com/events/19700515-04
-1970-05-15,4,tag,official-release,jerrybase,https://jerrybase.com/events/19700515-04
-1970-05-15,4,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,show_label,Late,jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,tag,official-release,jerrybase,https://jerrybase.com/events/19700515-04
+1970-05-15,2,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700515-04
 1970-05-16,1,location,"Philadelphia, PA",deadlists,https://www.deadlists.com/index.php?show=2556&embed=1
 1970-05-16,1,location,"Philadelphia, PA",deadlyarchive,shows.csv 1970-05-16
 1970-05-16,1,location,"Philadelphia, PA",gdshowsdb,bbdcc3e5-b5bb-47c7-8405-910929fc216a
@@ -8109,36 +8109,36 @@ show_date,show_number,field,value,source_id,source_ref
 1970-06-21,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19700621-02
 1970-06-21,2,venue,Pauley Ballroom - University of California,deadlists,https://www.deadlists.com/index.php?show=2569&embed=1
 1970-06-21,2,venue,"Pauley Ballroom, UC Berkeley",jerrybase,https://jerrybase.com/events/19700621-02
-1970-06-24,2,location,"Port Chester, NY",jerrybase,https://jerrybase.com/events/19700624-02
-1970-06-24,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700624-02
-1970-06-24,2,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700624-02
-1970-06-24,2,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700624-02
-1970-06-24,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700624-02
-1970-06-24,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700624-02
-1970-06-24,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,1,location,"Port Chester, NY",jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,1,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,1,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,1,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,1,recording_attachment,gd1970-06-24.124175.cooper.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.124175.cooper.berger.flac16
+1970-06-24,1,recording_attachment,gd1970-06-24.aud.cooper.coopernicus.32710.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.aud.cooper.coopernicus.32710.flac16
+1970-06-24,1,recording_attachment,gd_nrps70-06-24.aud.pcrp5.23062.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd_nrps70-06-24.aud.pcrp5.23062.sbeok.flacf
+1970-06-24,1,show_label,Early,jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,1,venue,Capitol Theatre,jerrybase,https://jerrybase.com/events/19700624-02
+1970-06-24,2,location,"Port Chester, NY",jerrybase,https://jerrybase.com/events/19700624-04
+1970-06-24,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700624-04
+1970-06-24,2,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700624-04
+1970-06-24,2,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700624-04
+1970-06-24,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700624-04
+1970-06-24,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700624-04
+1970-06-24,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700624-04
 1970-06-24,2,recording_attachment,gd1970-06-24.124175.cooper.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.124175.cooper.berger.flac16
+1970-06-24,2,recording_attachment,gd1970-06-24.145261.late.SonyF95.lee.hance.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.145261.late.SonyF95.lee.hance.sirmick.flac1644
 1970-06-24,2,recording_attachment,gd1970-06-24.aud.cooper.coopernicus.32710.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.aud.cooper.coopernicus.32710.flac16
+1970-06-24,2,recording_attachment,gd1970-06-24.aud.lai.7467.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.aud.lai.7467.sbefail.shnf
+1970-06-24,2,recording_attachment,gd1970-06-24.aud.lee.5339.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.aud.lee.5339.sbeok.shnf
+1970-06-24,2,recording_attachment,gd1970-06-24.aud.unknown.gadsden-reynolds.100223.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.aud.unknown.gadsden-reynolds.100223.flac16
+1970-06-24,2,recording_attachment,gd1970-06-24.late-partial.aud.moore.berger.98880.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.late-partial.aud.moore.berger.98880.flac16
+1970-06-24,2,recording_attachment,gd1970-06-24.late.aud.harlan.9330.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.late.aud.harlan.9330.sbefail.shnf
 1970-06-24,2,recording_attachment,gd_nrps70-06-24.aud.pcrp5.23062.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd_nrps70-06-24.aud.pcrp5.23062.sbeok.flacf
-1970-06-24,2,show_label,Early,jerrybase,https://jerrybase.com/events/19700624-02
-1970-06-24,2,venue,Capitol Theatre,jerrybase,https://jerrybase.com/events/19700624-02
-1970-06-24,4,location,"Port Chester, NY",jerrybase,https://jerrybase.com/events/19700624-04
-1970-06-24,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700624-04
-1970-06-24,4,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700624-04
-1970-06-24,4,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700624-04
-1970-06-24,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700624-04
-1970-06-24,4,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700624-04
-1970-06-24,4,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700624-04
-1970-06-24,4,recording_attachment,gd1970-06-24.124175.cooper.berger.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.124175.cooper.berger.flac16
-1970-06-24,4,recording_attachment,gd1970-06-24.145261.late.SonyF95.lee.hance.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.145261.late.SonyF95.lee.hance.sirmick.flac1644
-1970-06-24,4,recording_attachment,gd1970-06-24.aud.cooper.coopernicus.32710.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.aud.cooper.coopernicus.32710.flac16
-1970-06-24,4,recording_attachment,gd1970-06-24.aud.lai.7467.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.aud.lai.7467.sbefail.shnf
-1970-06-24,4,recording_attachment,gd1970-06-24.aud.lee.5339.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.aud.lee.5339.sbeok.shnf
-1970-06-24,4,recording_attachment,gd1970-06-24.aud.unknown.gadsden-reynolds.100223.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.aud.unknown.gadsden-reynolds.100223.flac16
-1970-06-24,4,recording_attachment,gd1970-06-24.late-partial.aud.moore.berger.98880.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.late-partial.aud.moore.berger.98880.flac16
-1970-06-24,4,recording_attachment,gd1970-06-24.late.aud.harlan.9330.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-06-24.late.aud.harlan.9330.sbefail.shnf
-1970-06-24,4,recording_attachment,gd_nrps70-06-24.aud.pcrp5.23062.sbeok.flacf: linked by jerrybase,catalogue,https://archive.org/metadata/gd_nrps70-06-24.aud.pcrp5.23062.sbeok.flacf
-1970-06-24,4,show_label,Late,jerrybase,https://jerrybase.com/events/19700624-04
-1970-06-24,4,venue,Capitol Theatre,jerrybase,https://jerrybase.com/events/19700624-04
+1970-06-24,2,show_label,Late,jerrybase,https://jerrybase.com/events/19700624-04
+1970-06-24,2,venue,Capitol Theatre,jerrybase,https://jerrybase.com/events/19700624-04
 1970-06-27,1,location,Toronto,jerrybase,https://jerrybase.com/events/19700627-01
 1970-06-27,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700627-01
 1970-06-27,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700627-01
@@ -8148,15 +8148,15 @@ show_date,show_number,field,value,source_id,source_ref
 1970-06-27,1,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700627-01
 1970-06-27,1,tag,no-torrents,jerrybase,https://jerrybase.com/events/19700627-01
 1970-06-27,1,venue,Coronation Park,jerrybase,https://jerrybase.com/events/19700627-01
-1970-06-27,3,location,Toronto,jerrybase,https://jerrybase.com/events/19700627-03
-1970-06-27,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700627-03
-1970-06-27,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700627-03
-1970-06-27,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700627-03
-1970-06-27,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700627-03
-1970-06-27,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700627-03
-1970-06-27,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700627-03
-1970-06-27,3,tag,no-torrents,jerrybase,https://jerrybase.com/events/19700627-03
-1970-06-27,3,venue,Canadian National Exhibition Stadium,jerrybase,https://jerrybase.com/events/19700627-03
+1970-06-27,2,location,Toronto,jerrybase,https://jerrybase.com/events/19700627-03
+1970-06-27,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700627-03
+1970-06-27,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700627-03
+1970-06-27,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700627-03
+1970-06-27,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700627-03
+1970-06-27,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700627-03
+1970-06-27,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700627-03
+1970-06-27,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19700627-03
+1970-06-27,2,venue,Canadian National Exhibition Stadium,jerrybase,https://jerrybase.com/events/19700627-03
 1970-06-28,2,location,Toronto,jerrybase,https://jerrybase.com/events/19700628-02
 1970-06-28,2,location,"Toronto, Ontario, ON, Canada",deadlists,https://www.deadlists.com/index.php?show=2574&embed=1
 1970-06-28,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700628-02
@@ -8228,32 +8228,32 @@ show_date,show_number,field,value,source_id,source_ref
 1970-07-10,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19700710-02
 1970-07-10,2,venue,Fillmore East,deadlists,https://www.deadlists.com/index.php?show=2580&embed=1
 1970-07-10,2,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700710-02
-1970-07-11,4,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2581&embed=1
-1970-07-11,4,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700711-04
-1970-07-11,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700711-04
-1970-07-11,4,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700711-04
-1970-07-11,4,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700711-04
-1970-07-11,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700711-04
-1970-07-11,4,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700711-04
-1970-07-11,4,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700711-04
-1970-07-11,4,recording_attachment,gd70-07-11.aud.cotsman.9379.sbefail.shnf: only event on the date,catalogue,https://archive.org/metadata/gd70-07-11.aud.cotsman.9379.sbefail.shnf
-1970-07-11,4,venue,Fillmore East,deadlists,https://www.deadlists.com/index.php?show=2581&embed=1
-1970-07-11,4,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700711-04
-1970-07-12,3,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2582&embed=1
-1970-07-12,3,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700712-03
-1970-07-12,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700712-03
-1970-07-12,3,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700712-03
-1970-07-12,3,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700712-03
-1970-07-12,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700712-03
-1970-07-12,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700712-03
-1970-07-12,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700712-03
-1970-07-12,3,recording_attachment,gd1970-07-12.Weinberg.MAR.108156.flac16: only event on the date,catalogue,https://archive.org/metadata/gd1970-07-12.Weinberg.MAR.108156.flac16
-1970-07-12,3,recording_attachment,gd1970-07-12.aud.composite.130938.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-07-12.aud.composite.130938.flac16
-1970-07-12,3,recording_attachment,gd1970-07-12.aud.cooper.122707.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-07-12.aud.cooper.122707.flac16
-1970-07-12,3,recording_attachment,gd1970-07-12.aud.mysteryreel.cloverman.smith.GEMS.108002.flac16: only event on the date,catalogue,https://archive.org/metadata/gd1970-07-12.aud.mysteryreel.cloverman.smith.GEMS.108002.flac16
-1970-07-12,3,recording_attachment,gd1970-07-12.aud.unknown.sirmick.24663.sbefail.shnf: only event on the date,catalogue,https://archive.org/metadata/gd1970-07-12.aud.unknown.sirmick.24663.sbefail.shnf
-1970-07-12,3,venue,Fillmore East,deadlists,https://www.deadlists.com/index.php?show=2582&embed=1
-1970-07-12,3,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700712-03
+1970-07-11,2,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2581&embed=1
+1970-07-11,2,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700711-04
+1970-07-11,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700711-04
+1970-07-11,2,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700711-04
+1970-07-11,2,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700711-04
+1970-07-11,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700711-04
+1970-07-11,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700711-04
+1970-07-11,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700711-04
+1970-07-11,2,recording_attachment,gd70-07-11.aud.cotsman.9379.sbefail.shnf: only event on the date,catalogue,https://archive.org/metadata/gd70-07-11.aud.cotsman.9379.sbefail.shnf
+1970-07-11,2,venue,Fillmore East,deadlists,https://www.deadlists.com/index.php?show=2581&embed=1
+1970-07-11,2,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700711-04
+1970-07-12,2,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2582&embed=1
+1970-07-12,2,location,"New York, NY",jerrybase,https://jerrybase.com/events/19700712-03
+1970-07-12,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700712-03
+1970-07-12,2,personnel,"Bob Weir - acoustic guitar, electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19700712-03
+1970-07-12,2,personnel,"Jerry Garcia - acoustic guitar, electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19700712-03
+1970-07-12,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19700712-03
+1970-07-12,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19700712-03
+1970-07-12,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19700712-03
+1970-07-12,2,recording_attachment,gd1970-07-12.Weinberg.MAR.108156.flac16: only event on the date,catalogue,https://archive.org/metadata/gd1970-07-12.Weinberg.MAR.108156.flac16
+1970-07-12,2,recording_attachment,gd1970-07-12.aud.composite.130938.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-07-12.aud.composite.130938.flac16
+1970-07-12,2,recording_attachment,gd1970-07-12.aud.cooper.122707.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-07-12.aud.cooper.122707.flac16
+1970-07-12,2,recording_attachment,gd1970-07-12.aud.mysteryreel.cloverman.smith.GEMS.108002.flac16: only event on the date,catalogue,https://archive.org/metadata/gd1970-07-12.aud.mysteryreel.cloverman.smith.GEMS.108002.flac16
+1970-07-12,2,recording_attachment,gd1970-07-12.aud.unknown.sirmick.24663.sbefail.shnf: only event on the date,catalogue,https://archive.org/metadata/gd1970-07-12.aud.unknown.sirmick.24663.sbefail.shnf
+1970-07-12,2,venue,Fillmore East,deadlists,https://www.deadlists.com/index.php?show=2582&embed=1
+1970-07-12,2,venue,Fillmore East,jerrybase,https://jerrybase.com/events/19700712-03
 1970-07-14,2,location,"San Rafael, CA",deadlists,https://www.deadlists.com/index.php?show=2583&embed=1
 1970-07-14,2,location,"San Rafael, CA",jerrybase,https://jerrybase.com/events/19700714-02
 1970-07-14,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19700714-02
@@ -8521,17 +8521,17 @@ show_date,show_number,field,value,source_id,source_ref
 1970-10-04,2,tag,tv-broadcast,jerrybase,https://jerrybase.com/events/19701004-02
 1970-10-04,2,venue,Winterland,jerrybase,https://jerrybase.com/events/19701004-02
 1970-10-04,2,venue,Winterland Arena,deadlists,https://www.deadlists.com/index.php?show=2600&embed=1
-1970-10-05,3,location,"San Francisco, CA",deadlists,https://www.deadlists.com/index.php?show=2601&embed=1
-1970-10-05,3,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19701005-03
-1970-10-05,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701005-03
-1970-10-05,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701005-03
-1970-10-05,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701005-03
-1970-10-05,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701005-03
-1970-10-05,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701005-03
-1970-10-05,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701005-03
-1970-10-05,3,tag,official-release,jerrybase,https://jerrybase.com/events/19701005-03
-1970-10-05,3,venue,Winterland,jerrybase,https://jerrybase.com/events/19701005-03
-1970-10-05,3,venue,Winterland Arena,deadlists,https://www.deadlists.com/index.php?show=2601&embed=1
+1970-10-05,2,location,"San Francisco, CA",deadlists,https://www.deadlists.com/index.php?show=2601&embed=1
+1970-10-05,2,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19701005-03
+1970-10-05,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701005-03
+1970-10-05,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701005-03
+1970-10-05,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701005-03
+1970-10-05,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701005-03
+1970-10-05,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701005-03
+1970-10-05,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701005-03
+1970-10-05,2,tag,official-release,jerrybase,https://jerrybase.com/events/19701005-03
+1970-10-05,2,venue,Winterland,jerrybase,https://jerrybase.com/events/19701005-03
+1970-10-05,2,venue,Winterland Arena,deadlists,https://www.deadlists.com/index.php?show=2601&embed=1
 1970-10-10,1,location,"Flushing, NY",deadlyarchive,shows.csv 1970-10-10
 1970-10-10,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=2602&embed=1
 1970-10-10,1,location,"Queens, NY",gdshowsdb,6d298817-60ea-4153-a6a3-5ff042892ea2
@@ -8654,77 +8654,77 @@ show_date,show_number,field,value,source_id,source_ref
 1970-10-24,2,tag,official-release,jerrybase,https://jerrybase.com/events/19701024-02
 1970-10-24,2,venue,Kiel Opera House,deadlists,https://www.deadlists.com/index.php?show=2609&embed=1
 1970-10-24,2,venue,Kiel Opera House,jerrybase,https://jerrybase.com/events/19701024-02
-1970-10-30,2,location,"Stony Brook, NY",jerrybase,https://jerrybase.com/events/19701030-02
-1970-10-30,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701030-02
-1970-10-30,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701030-02
-1970-10-30,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701030-02
-1970-10-30,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701030-02
-1970-10-30,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701030-02
-1970-10-30,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,location,"Stony Brook, NY",jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,recording_attachment,gd1970-10-30.121125.sbd.deluca.digitalrbb.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.121125.sbd.deluca.digitalrbb.miller.flac1648
+1970-10-30,1,recording_attachment,gd1970-10-30.121126.sbd.deluca.digitalrbb.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.121126.sbd.deluca.digitalrbb.miller.flac16
+1970-10-30,1,recording_attachment,gd1970-10-30.153005.sbd.warburton.smith.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153005.sbd.warburton.smith.sirmick.flac16
+1970-10-30,1,recording_attachment,gd1970-10-30.153006.sbd.warburton.smith.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153006.sbd.warburton.smith.sirmick.flac24
+1970-10-30,1,recording_attachment,gd1970-10-30.153205.sbd.warburton.smith.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153205.sbd.warburton.smith.sirmick.flac16
+1970-10-30,1,recording_attachment,gd1970-10-30.153206.sbd.warburton.smith.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153206.sbd.warburton.smith.sirmick.flac24
+1970-10-30,1,recording_attachment,gd1970-10-30.early.sbd.cousinit.17359.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.early.sbd.cousinit.17359.shnf
+1970-10-30,1,recording_attachment,gd1970-10-30.early.sbd.lai.7466.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.early.sbd.lai.7466.sbefail.shnf
+1970-10-30,1,recording_attachment,gd70-10-30.sbd.cotsman.20044.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-10-30.sbd.cotsman.20044.sbeok.shnf
+1970-10-30,1,show_label,Early,jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,1,venue,"Pritchard Gym, S.U.N.Y.",jerrybase,https://jerrybase.com/events/19701030-02
+1970-10-30,2,location,"Stony Brook, NY",jerrybase,https://jerrybase.com/events/19701030-04
+1970-10-30,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701030-04
+1970-10-30,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701030-04
+1970-10-30,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701030-04
+1970-10-30,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701030-04
+1970-10-30,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701030-04
+1970-10-30,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701030-04
 1970-10-30,2,recording_attachment,gd1970-10-30.121125.sbd.deluca.digitalrbb.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.121125.sbd.deluca.digitalrbb.miller.flac1648
 1970-10-30,2,recording_attachment,gd1970-10-30.121126.sbd.deluca.digitalrbb.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.121126.sbd.deluca.digitalrbb.miller.flac16
+1970-10-30,2,recording_attachment,gd1970-10-30.152644.aud.1-song.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.152644.aud.1-song.flac1644
 1970-10-30,2,recording_attachment,gd1970-10-30.153005.sbd.warburton.smith.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153005.sbd.warburton.smith.sirmick.flac16
 1970-10-30,2,recording_attachment,gd1970-10-30.153006.sbd.warburton.smith.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153006.sbd.warburton.smith.sirmick.flac24
 1970-10-30,2,recording_attachment,gd1970-10-30.153205.sbd.warburton.smith.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153205.sbd.warburton.smith.sirmick.flac16
 1970-10-30,2,recording_attachment,gd1970-10-30.153206.sbd.warburton.smith.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153206.sbd.warburton.smith.sirmick.flac24
-1970-10-30,2,recording_attachment,gd1970-10-30.early.sbd.cousinit.17359.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.early.sbd.cousinit.17359.shnf
-1970-10-30,2,recording_attachment,gd1970-10-30.early.sbd.lai.7466.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.early.sbd.lai.7466.sbefail.shnf
+1970-10-30,2,recording_attachment,gd1970-10-30.sbd-late.cousinit.29190.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.sbd-late.cousinit.29190.shnf
 1970-10-30,2,recording_attachment,gd70-10-30.sbd.cotsman.20044.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-10-30.sbd.cotsman.20044.sbeok.shnf
-1970-10-30,2,show_label,Early,jerrybase,https://jerrybase.com/events/19701030-02
-1970-10-30,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19701030-02
-1970-10-30,2,venue,"Pritchard Gym, S.U.N.Y.",jerrybase,https://jerrybase.com/events/19701030-02
-1970-10-30,4,location,"Stony Brook, NY",jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-30,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-30,4,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-30,4,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-30,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-30,4,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-30,4,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-30,4,recording_attachment,gd1970-10-30.121125.sbd.deluca.digitalrbb.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.121125.sbd.deluca.digitalrbb.miller.flac1648
-1970-10-30,4,recording_attachment,gd1970-10-30.121126.sbd.deluca.digitalrbb.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.121126.sbd.deluca.digitalrbb.miller.flac16
-1970-10-30,4,recording_attachment,gd1970-10-30.152644.aud.1-song.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.152644.aud.1-song.flac1644
-1970-10-30,4,recording_attachment,gd1970-10-30.153005.sbd.warburton.smith.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153005.sbd.warburton.smith.sirmick.flac16
-1970-10-30,4,recording_attachment,gd1970-10-30.153006.sbd.warburton.smith.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153006.sbd.warburton.smith.sirmick.flac24
-1970-10-30,4,recording_attachment,gd1970-10-30.153205.sbd.warburton.smith.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153205.sbd.warburton.smith.sirmick.flac16
-1970-10-30,4,recording_attachment,gd1970-10-30.153206.sbd.warburton.smith.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.153206.sbd.warburton.smith.sirmick.flac24
-1970-10-30,4,recording_attachment,gd1970-10-30.sbd-late.cousinit.29190.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-30.sbd-late.cousinit.29190.shnf
-1970-10-30,4,recording_attachment,gd70-10-30.sbd.cotsman.20044.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-10-30.sbd.cotsman.20044.sbeok.shnf
-1970-10-30,4,show_label,Late,jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-30,4,tag,college-gig,jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-30,4,venue,"Pritchard Gym, S.U.N.Y.",jerrybase,https://jerrybase.com/events/19701030-04
-1970-10-31,2,location,"Stony Brook, NY",jerrybase,https://jerrybase.com/events/19701031-02
-1970-10-31,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701031-02
-1970-10-31,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701031-02
-1970-10-31,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701031-02
-1970-10-31,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701031-02
-1970-10-31,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701031-02
-1970-10-31,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-30,2,show_label,Late,jerrybase,https://jerrybase.com/events/19701030-04
+1970-10-30,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19701030-04
+1970-10-30,2,venue,"Pritchard Gym, S.U.N.Y.",jerrybase,https://jerrybase.com/events/19701030-04
+1970-10-31,1,location,"Stony Brook, NY",jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,1,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,1,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,1,recording_attachment,gd1970-10-31.122042.sbd.deluca.Digitalrbb.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.122042.sbd.deluca.Digitalrbb.miller.flac1648
+1970-10-31,1,recording_attachment,gd1970-10-31.122043.sbd.deluca.Digitalrbb.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.122043.sbd.deluca.Digitalrbb.miller.flac16
+1970-10-31,1,recording_attachment,gd1970-10-31.153059.early.sbd.warburton.smith.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.153059.early.sbd.warburton.smith.sirmick.flac16
+1970-10-31,1,recording_attachment,gd1970-10-31.153060.early.sbd.warburton.smith.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.153060.early.sbd.warburton.smith.sirmick.flac24
+1970-10-31,1,recording_attachment,gd1970-10-31.early-late.sbd.serafin.33566.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.early-late.sbd.serafin.33566.flac16
+1970-10-31,1,recording_attachment,gd1970-10-31.sbd-early.cousinit.29192.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.sbd-early.cousinit.29192.shnf
+1970-10-31,1,recording_attachment,gd70-10-31.early.sbd.fischer.6517.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-10-31.early.sbd.fischer.6517.sbeok.shnf
+1970-10-31,1,show_label,Early,jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,1,venue,"Pritchard Gym, S.U.N.Y.",jerrybase,https://jerrybase.com/events/19701031-02
+1970-10-31,2,location,"Stony Brook, NY",jerrybase,https://jerrybase.com/events/19701031-04
+1970-10-31,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701031-04
+1970-10-31,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701031-04
+1970-10-31,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701031-04
+1970-10-31,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701031-04
+1970-10-31,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701031-04
+1970-10-31,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701031-04
 1970-10-31,2,recording_attachment,gd1970-10-31.122042.sbd.deluca.Digitalrbb.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.122042.sbd.deluca.Digitalrbb.miller.flac1648
 1970-10-31,2,recording_attachment,gd1970-10-31.122043.sbd.deluca.Digitalrbb.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.122043.sbd.deluca.Digitalrbb.miller.flac16
-1970-10-31,2,recording_attachment,gd1970-10-31.153059.early.sbd.warburton.smith.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.153059.early.sbd.warburton.smith.sirmick.flac16
-1970-10-31,2,recording_attachment,gd1970-10-31.153060.early.sbd.warburton.smith.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.153060.early.sbd.warburton.smith.sirmick.flac24
+1970-10-31,2,recording_attachment,gd1970-10-31.153145.late.sbd.mance.hance.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.153145.late.sbd.mance.hance.sirmick.flac16
+1970-10-31,2,recording_attachment,gd1970-10-31.153146.late.sbd.mance.hance.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.153146.late.sbd.mance.hance.sirmick.flac24
 1970-10-31,2,recording_attachment,gd1970-10-31.early-late.sbd.serafin.33566.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.early-late.sbd.serafin.33566.flac16
-1970-10-31,2,recording_attachment,gd1970-10-31.sbd-early.cousinit.29192.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.sbd-early.cousinit.29192.shnf
-1970-10-31,2,recording_attachment,gd70-10-31.early.sbd.fischer.6517.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-10-31.early.sbd.fischer.6517.sbeok.shnf
-1970-10-31,2,show_label,Early,jerrybase,https://jerrybase.com/events/19701031-02
-1970-10-31,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19701031-02
-1970-10-31,2,venue,"Pritchard Gym, S.U.N.Y.",jerrybase,https://jerrybase.com/events/19701031-02
-1970-10-31,4,location,"Stony Brook, NY",jerrybase,https://jerrybase.com/events/19701031-04
-1970-10-31,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701031-04
-1970-10-31,4,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701031-04
-1970-10-31,4,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701031-04
-1970-10-31,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701031-04
-1970-10-31,4,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701031-04
-1970-10-31,4,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701031-04
-1970-10-31,4,recording_attachment,gd1970-10-31.122042.sbd.deluca.Digitalrbb.miller.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.122042.sbd.deluca.Digitalrbb.miller.flac1648
-1970-10-31,4,recording_attachment,gd1970-10-31.122043.sbd.deluca.Digitalrbb.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.122043.sbd.deluca.Digitalrbb.miller.flac16
-1970-10-31,4,recording_attachment,gd1970-10-31.153145.late.sbd.mance.hance.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.153145.late.sbd.mance.hance.sirmick.flac16
-1970-10-31,4,recording_attachment,gd1970-10-31.153146.late.sbd.mance.hance.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.153146.late.sbd.mance.hance.sirmick.flac24
-1970-10-31,4,recording_attachment,gd1970-10-31.early-late.sbd.serafin.33566.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1970-10-31.early-late.sbd.serafin.33566.flac16
-1970-10-31,4,recording_attachment,gd70-10-31.late.sbd.cousinit.16902.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-10-31.late.sbd.cousinit.16902.sbeok.shnf
-1970-10-31,4,show_label,Late,jerrybase,https://jerrybase.com/events/19701031-04
-1970-10-31,4,tag,college-gig,jerrybase,https://jerrybase.com/events/19701031-04
-1970-10-31,4,venue,"Pritchard Gym, S.U.N.Y.",jerrybase,https://jerrybase.com/events/19701031-04
+1970-10-31,2,recording_attachment,gd70-10-31.late.sbd.cousinit.16902.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-10-31.late.sbd.cousinit.16902.sbeok.shnf
+1970-10-31,2,show_label,Late,jerrybase,https://jerrybase.com/events/19701031-04
+1970-10-31,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19701031-04
+1970-10-31,2,venue,"Pritchard Gym, S.U.N.Y.",jerrybase,https://jerrybase.com/events/19701031-04
 1970-11-05,2,location,"Port Chester, NY",deadlists,https://www.deadlists.com/index.php?show=2614&embed=1
 1970-11-05,2,location,"Port Chester, NY",jerrybase,https://jerrybase.com/events/19701105-02
 1970-11-05,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701105-02
@@ -8883,21 +8883,21 @@ show_date,show_number,field,value,source_id,source_ref
 1970-11-20,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19701120-02
 1970-11-20,2,venue,The Palestra - University of Rochester,deadlists,https://www.deadlists.com/index.php?show=2626&embed=1
 1970-11-20,2,venue,"The Palestra, University of Rochester",jerrybase,https://jerrybase.com/events/19701120-02
-1970-11-21,3,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2627&embed=1
-1970-11-21,3,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,recording_attachment,gd70-11-21.sbd.cotsman.17033.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd70-11-21.sbd.cotsman.17033.sbeok.shnf
-1970-11-21,3,recording_attachment,gd70-11-21.sbd.hanno.14858.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd70-11-21.sbd.hanno.14858.sbeok.shnf
-1970-11-21,3,tag,chimp-act,jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,tag,college-gig,jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,tag,no-torrents,jerrybase,https://jerrybase.com/events/19701121-03
-1970-11-21,3,venue,Sargent Gym - Boston University,deadlists,https://www.deadlists.com/index.php?show=2627&embed=1
-1970-11-21,3,venue,"Sargent Gym, Boston University",jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,location,"Boston, MA",deadlists,https://www.deadlists.com/index.php?show=2627&embed=1
+1970-11-21,2,location,"Boston, MA",jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,recording_attachment,gd70-11-21.sbd.cotsman.17033.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd70-11-21.sbd.cotsman.17033.sbeok.shnf
+1970-11-21,2,recording_attachment,gd70-11-21.sbd.hanno.14858.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd70-11-21.sbd.hanno.14858.sbeok.shnf
+1970-11-21,2,tag,chimp-act,jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19701121-03
+1970-11-21,2,venue,Sargent Gym - Boston University,deadlists,https://www.deadlists.com/index.php?show=2627&embed=1
+1970-11-21,2,venue,"Sargent Gym, Boston University",jerrybase,https://jerrybase.com/events/19701121-03
 1970-11-22,2,location,"Edison, NJ",jerrybase,https://jerrybase.com/events/19701122-02
 1970-11-22,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701122-02
 1970-11-22,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701122-02
@@ -8908,17 +8908,17 @@ show_date,show_number,field,value,source_id,source_ref
 1970-11-22,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19701122-02
 1970-11-22,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19701122-02
 1970-11-22,2,venue,Middlesex County Community College,jerrybase,https://jerrybase.com/events/19701122-02
-1970-11-23,4,location,"New York, NY",jerrybase,https://jerrybase.com/events/19701123-04
-1970-11-23,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701123-04
-1970-11-23,4,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701123-04
-1970-11-23,4,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701123-04
-1970-11-23,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701123-04
-1970-11-23,4,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701123-04
-1970-11-23,4,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701123-04
-1970-11-23,4,recording_attachment,gd1970-11-23.sbd.lai.4734.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd1970-11-23.sbd.lai.4734.sbeok.shnf
-1970-11-23,4,tag,benefit,jerrybase,https://jerrybase.com/events/19701123-04
-1970-11-23,4,tag,no-torrents,jerrybase,https://jerrybase.com/events/19701123-04
-1970-11-23,4,venue,Anderson Theatre,jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,location,"New York, NY",jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,recording_attachment,gd1970-11-23.sbd.lai.4734.sbeok.shnf: only event on the date,catalogue,https://archive.org/metadata/gd1970-11-23.sbd.lai.4734.sbeok.shnf
+1970-11-23,2,tag,benefit,jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,tag,no-torrents,jerrybase,https://jerrybase.com/events/19701123-04
+1970-11-23,2,venue,Anderson Theatre,jerrybase,https://jerrybase.com/events/19701123-04
 1970-11-27,2,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19701127-02
 1970-11-27,2,location,"Chicago, NY",deadlists,https://www.deadlists.com/index.php?show=2630&embed=1
 1970-11-27,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701127-02
@@ -8997,18 +8997,18 @@ show_date,show_number,field,value,source_id,source_ref
 1970-12-26,2,tag,official-release,jerrybase,https://jerrybase.com/events/19701226-02
 1970-12-26,2,venue,Legion Stadium,deadlists,https://www.deadlists.com/index.php?show=2639&embed=1
 1970-12-26,2,venue,Legion Stadium,jerrybase,https://jerrybase.com/events/19701226-02
-1970-12-27,3,location,"El Monte, CA",deadlists,https://www.deadlists.com/index.php?show=2640&embed=1
-1970-12-27,3,location,"El Monte, CA",jerrybase,https://jerrybase.com/events/19701227-03
-1970-12-27,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701227-03
-1970-12-27,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701227-03
-1970-12-27,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701227-03
-1970-12-27,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701227-03
-1970-12-27,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701227-03
-1970-12-27,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701227-03
-1970-12-27,3,recording_attachment,gd70-12-27.sbd.barbella.6016.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-12-27.sbd.barbella.6016.sbefail.shnf
-1970-12-27,3,recording_attachment,gd70-12-27.sbd.miller.23530.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-12-27.sbd.miller.23530.sbeok.shnf
-1970-12-27,3,venue,Legion Stadium,deadlists,https://www.deadlists.com/index.php?show=2640&embed=1
-1970-12-27,3,venue,Legion Stadium,jerrybase,https://jerrybase.com/events/19701227-03
+1970-12-27,2,location,"El Monte, CA",deadlists,https://www.deadlists.com/index.php?show=2640&embed=1
+1970-12-27,2,location,"El Monte, CA",jerrybase,https://jerrybase.com/events/19701227-03
+1970-12-27,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701227-03
+1970-12-27,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19701227-03
+1970-12-27,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19701227-03
+1970-12-27,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19701227-03
+1970-12-27,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19701227-03
+1970-12-27,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19701227-03
+1970-12-27,2,recording_attachment,gd70-12-27.sbd.barbella.6016.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-12-27.sbd.barbella.6016.sbefail.shnf
+1970-12-27,2,recording_attachment,gd70-12-27.sbd.miller.23530.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd70-12-27.sbd.miller.23530.sbeok.shnf
+1970-12-27,2,venue,Legion Stadium,deadlists,https://www.deadlists.com/index.php?show=2640&embed=1
+1970-12-27,2,venue,Legion Stadium,jerrybase,https://jerrybase.com/events/19701227-03
 1970-12-28,2,location,"El Monte, CA",deadlists,https://www.deadlists.com/index.php?show=2641&embed=1
 1970-12-28,2,location,"El Monte, CA",jerrybase,https://jerrybase.com/events/19701228-02
 1970-12-28,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19701228-02
@@ -9663,22 +9663,22 @@ show_date,show_number,field,value,source_id,source_ref
 1971-06-21,2,tag,tv-broadcast,jerrybase,https://jerrybase.com/events/19710621-02
 1971-06-21,2,venue,Chateau d'Herouville,deadlists,https://www.deadlists.com/index.php?show=802&embed=1
 1971-06-21,2,venue,Chateau d'Herouville,jerrybase,https://jerrybase.com/events/19710621-02
-1971-07-02,3,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19710702-03
-1971-07-02,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19710702-03
-1971-07-02,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19710702-03
-1971-07-02,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19710702-03
-1971-07-02,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19710702-03
-1971-07-02,3,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19710702-03
-1971-07-02,3,recording_attachment,gd1971-07-02.118485.pre-FMwithFMdedication.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.118485.pre-FMwithFMdedication.flac16
-1971-07-02,3,recording_attachment,gd1971-07-02.136638.pre-fm-GEMS.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.136638.pre-fm-GEMS.flac16
-1971-07-02,3,recording_attachment,gd1971-07-02.179416.sbd.vault.latvala.martin.smith.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.179416.sbd.vault.latvala.martin.smith.miller.flac1644
-1971-07-02,3,recording_attachment,gd1971-07-02.179433.sbd.vault.latvala.martin.smith.miller.fixed.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.179433.sbd.vault.latvala.martin.smith.miller.fixed.flac1644
-1971-07-02,3,recording_attachment,gd1971-07-02.prefm.cribbs.33659.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.prefm.cribbs.33659.flac16
-1971-07-02,3,recording_attachment,gd1971-07-02.sbd.clevenger.lai.fix-128.6193.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.sbd.clevenger.lai.fix-128.6193.sbefail.shnf
-1971-07-02,3,recording_attachment,gd1971-07-02.sbd.unknown.18289.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.sbd.unknown.18289.flac16
-1971-07-02,3,recording_attachment,gd71-07-02.sbd.backus.11798.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd71-07-02.sbd.backus.11798.sbeok.shnf
-1971-07-02,3,tag,official-release,jerrybase,https://jerrybase.com/events/19710702-03
-1971-07-02,3,venue,Fillmore West,jerrybase,https://jerrybase.com/events/19710702-03
+1971-07-02,2,location,"San Francisco, CA",jerrybase,https://jerrybase.com/events/19710702-03
+1971-07-02,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19710702-03
+1971-07-02,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19710702-03
+1971-07-02,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19710702-03
+1971-07-02,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19710702-03
+1971-07-02,2,personnel,"Ron McKernan - organ, vocals",jerrybase,https://jerrybase.com/events/19710702-03
+1971-07-02,2,recording_attachment,gd1971-07-02.118485.pre-FMwithFMdedication.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.118485.pre-FMwithFMdedication.flac16
+1971-07-02,2,recording_attachment,gd1971-07-02.136638.pre-fm-GEMS.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.136638.pre-fm-GEMS.flac16
+1971-07-02,2,recording_attachment,gd1971-07-02.179416.sbd.vault.latvala.martin.smith.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.179416.sbd.vault.latvala.martin.smith.miller.flac1644
+1971-07-02,2,recording_attachment,gd1971-07-02.179433.sbd.vault.latvala.martin.smith.miller.fixed.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.179433.sbd.vault.latvala.martin.smith.miller.fixed.flac1644
+1971-07-02,2,recording_attachment,gd1971-07-02.prefm.cribbs.33659.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.prefm.cribbs.33659.flac16
+1971-07-02,2,recording_attachment,gd1971-07-02.sbd.clevenger.lai.fix-128.6193.sbefail.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.sbd.clevenger.lai.fix-128.6193.sbefail.shnf
+1971-07-02,2,recording_attachment,gd1971-07-02.sbd.unknown.18289.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-07-02.sbd.unknown.18289.flac16
+1971-07-02,2,recording_attachment,gd71-07-02.sbd.backus.11798.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd71-07-02.sbd.backus.11798.sbeok.shnf
+1971-07-02,2,tag,official-release,jerrybase,https://jerrybase.com/events/19710702-03
+1971-07-02,2,venue,Fillmore West,jerrybase,https://jerrybase.com/events/19710702-03
 1971-07-31,1,location,"New Haven, CT",deadlists,https://www.deadlists.com/index.php?show=805&embed=1
 1971-07-31,1,location,"New Haven, CT",deadlyarchive,shows.csv 1971-07-31
 1971-07-31,1,location,"New Haven, CT",gdshowsdb,79860ca7-f3f7-40dd-9fe1-4abfd52e11ac
@@ -9859,18 +9859,18 @@ show_date,show_number,field,value,source_id,source_ref
 1971-08-26,1,venue,Gaelic Park,deadlyarchive,shows.csv 1971-08-26
 1971-08-26,1,venue,Gaelic Park,gdshowsdb,7ccce888-5f58-4aaf-963d-819f5897d38d
 1971-08-26,1,venue,Gaelic Park,jerrybase,https://jerrybase.com/events/19710826-01
-1971-10-19,3,location,"Minneapolis, MN",jerrybase,https://jerrybase.com/events/19711019-03
-1971-10-19,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19711019-03
-1971-10-19,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19711019-03
-1971-10-19,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19711019-03
-1971-10-19,3,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19711019-03
-1971-10-19,3,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19711019-03
-1971-10-19,3,recording_attachment,gd1971-10-19.sbd.miller.114351.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-10-19.sbd.miller.114351.flac16
-1971-10-19,3,recording_attachment,gd71-10-19.orefm.clugston.3301.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd71-10-19.orefm.clugston.3301.sbeok.shnf
-1971-10-19,3,tag,am-broadcast,jerrybase,https://jerrybase.com/events/19711019-03
-1971-10-19,3,tag,college-gig,jerrybase,https://jerrybase.com/events/19711019-03
-1971-10-19,3,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19711019-03
-1971-10-19,3,venue,"Northrop Auditorium, University of Minnesota",jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,location,"Minneapolis, MN",jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,personnel,"Phil Lesh - electric bass, vocals",jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,recording_attachment,gd1971-10-19.sbd.miller.114351.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1971-10-19.sbd.miller.114351.flac16
+1971-10-19,2,recording_attachment,gd71-10-19.orefm.clugston.3301.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd71-10-19.orefm.clugston.3301.sbeok.shnf
+1971-10-19,2,tag,am-broadcast,jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,tag,college-gig,jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,tag,fm-broadcast,jerrybase,https://jerrybase.com/events/19711019-03
+1971-10-19,2,venue,"Northrop Auditorium, University of Minnesota",jerrybase,https://jerrybase.com/events/19711019-03
 1971-10-21,2,location,"Chicago, IL",deadlists,https://www.deadlists.com/index.php?show=821&embed=1
 1971-10-21,2,location,"Chicago, IL",jerrybase,https://jerrybase.com/events/19711021-02
 1971-10-21,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19711021-02
@@ -15708,24 +15708,24 @@ show_date,show_number,field,value,source_id,source_ref
 1977-04-29,1,venue,The Palladium,deadlyarchive,shows.csv 1977-04-29
 1977-04-29,1,venue,The Palladium,gdshowsdb,00e860b4-5bbb-4a84-95f9-60e35d4cbd9d
 1977-04-29,1,venue,The Palladium,jerrybase,https://jerrybase.com/events/19770429-01
-1977-04-30,2,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1108&embed=1
-1977-04-30,2,location,"New York, NY",deadlyarchive,shows.csv 1977-04-30
-1977-04-30,2,location,"New York, NY",gdshowsdb,cf95cdcd-2573-4fe3-8705-034c26a84c37
-1977-04-30,2,location,"New York, NY",jerrybase,https://jerrybase.com/events/19770430-02
-1977-04-30,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19770430-02
-1977-04-30,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19770430-02
-1977-04-30,2,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19770430-02
-1977-04-30,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19770430-02
-1977-04-30,2,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19770430-02
-1977-04-30,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19770430-02
-1977-04-30,2,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19770430-02
-1977-04-30,2,recording_attachment,gd1977-04-30.sonyECM33p.moore.vernon.4949.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-04-30.sonyECM33p.moore.vernon.4949.sbeok.shnf
-1977-04-30,2,recording_attachment,gd77-04-30.moore.minches.17952.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-04-30.moore.minches.17952.sbeok.shnf
-1977-04-30,2,tag,official-release,jerrybase,https://jerrybase.com/events/19770430-02
-1977-04-30,2,venue,The Palladium,deadlists,https://www.deadlists.com/index.php?show=1108&embed=1
-1977-04-30,2,venue,The Palladium,deadlyarchive,shows.csv 1977-04-30
-1977-04-30,2,venue,The Palladium,gdshowsdb,cf95cdcd-2573-4fe3-8705-034c26a84c37
-1977-04-30,2,venue,The Palladium,jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1108&embed=1
+1977-04-30,1,location,"New York, NY",deadlyarchive,shows.csv 1977-04-30
+1977-04-30,1,location,"New York, NY",gdshowsdb,cf95cdcd-2573-4fe3-8705-034c26a84c37
+1977-04-30,1,location,"New York, NY",jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,recording_attachment,gd1977-04-30.sonyECM33p.moore.vernon.4949.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-04-30.sonyECM33p.moore.vernon.4949.sbeok.shnf
+1977-04-30,1,recording_attachment,gd77-04-30.moore.minches.17952.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-04-30.moore.minches.17952.sbeok.shnf
+1977-04-30,1,tag,official-release,jerrybase,https://jerrybase.com/events/19770430-02
+1977-04-30,1,venue,The Palladium,deadlists,https://www.deadlists.com/index.php?show=1108&embed=1
+1977-04-30,1,venue,The Palladium,deadlyarchive,shows.csv 1977-04-30
+1977-04-30,1,venue,The Palladium,gdshowsdb,cf95cdcd-2573-4fe3-8705-034c26a84c37
+1977-04-30,1,venue,The Palladium,jerrybase,https://jerrybase.com/events/19770430-02
 1977-05-01,1,location,"New York, NY",deadlists,https://www.deadlists.com/index.php?show=1109&embed=1
 1977-05-01,1,location,"New York, NY",deadlyarchive,shows.csv 1977-05-01
 1977-05-01,1,location,"New York, NY",gdshowsdb,a0dacd52-0d0b-4772-b2af-aa919ff4f21a
@@ -16578,54 +16578,54 @@ show_date,show_number,field,value,source_id,source_ref
 1977-10-28,1,venue,Soldiers & Sailors Memorial Hall,deadlyarchive,shows.csv 1977-10-28
 1977-10-28,1,venue,Soldiers & Sailors Memorial Hall,gdshowsdb,b8a20995-4798-4710-a94a-b993a27da6ac
 1977-10-28,1,venue,Soldiers & Sailors Memorial Hall,jerrybase,https://jerrybase.com/events/19771028-01
-1977-10-29,4,location,"DeKalb, IL",deadlists,https://www.deadlists.com/index.php?show=120&embed=1
-1977-10-29,4,location,"DeKalb, IL",deadlyarchive,shows.csv 1977-10-29
-1977-10-29,4,location,"Dekalb, IL",gdshowsdb,970142bb-56e1-4bbb-8406-40f1340c17ba
-1977-10-29,4,location,"Dekalb, IL",jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,recording_attachment,gd1977-10-29.137373.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.137373.mtx.dusborne.flac16
-1977-10-29,4,recording_attachment,gd1977-10-29.148908.betty-board.anon.noel.t-flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.148908.betty-board.anon.noel.t-flac16
-1977-10-29,4,recording_attachment,gd1977-10-29.ecm990.maizner.miller.108010.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.ecm990.maizner.miller.108010.flac16
-1977-10-29,4,recording_attachment,gd1977-10-29.mtx.hansokolow.98032.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.mtx.hansokolow.98032.flac16
-1977-10-29,4,recording_attachment,gd1977-10-29.sbd.cribbs.28613.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.sbd.cribbs.28613.sbeok.flac16
-1977-10-29,4,recording_attachment,gd1977-10-29.sbd.miller.92085.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.sbd.miller.92085.sbeok.flac16
-1977-10-29,4,recording_attachment,gd77-10-29.maizner.vernon.8035.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-10-29.maizner.vernon.8035.sbeok.shnf
-1977-10-29,4,recording_attachment,gd77-10-29.sbd.kempa.280.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-10-29.sbd.kempa.280.sbeok.shnf
-1977-10-29,4,tag,college-gig,jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,tag,official-release,jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-29,4,venue,Evans Field House - Northern Illinois University,deadlists,https://www.deadlists.com/index.php?show=120&embed=1
-1977-10-29,4,venue,"Evans Field House, Northern Illinois University",deadlyarchive,shows.csv 1977-10-29
-1977-10-29,4,venue,"Evans Field House, Northern Illinois University",gdshowsdb,970142bb-56e1-4bbb-8406-40f1340c17ba
-1977-10-29,4,venue,"Evans Field House, Northern Illinois University",jerrybase,https://jerrybase.com/events/19771029-04
-1977-10-30,4,location,"Bloomington, IN",deadlists,https://www.deadlists.com/index.php?show=121&embed=1
-1977-10-30,4,location,"Bloomington, IN",deadlyarchive,shows.csv 1977-10-30
-1977-10-30,4,location,"Bloomington, IN",gdshowsdb,7f743d4a-012e-463c-8edf-fe321b7a23bf
-1977-10-30,4,location,"Bloomington, IN",jerrybase,https://jerrybase.com/events/19771030-04
-1977-10-30,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771030-04
-1977-10-30,4,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771030-04
-1977-10-30,4,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771030-04
-1977-10-30,4,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771030-04
-1977-10-30,4,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771030-04
-1977-10-30,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771030-04
-1977-10-30,4,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771030-04
-1977-10-30,4,recording_attachment,gd1977-10-30.137374.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.137374.mtx.dusborne.flac16
-1977-10-30,4,recording_attachment,gd1977-10-30.aud.berger.99939.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.aud.berger.99939.flac16
-1977-10-30,4,recording_attachment,gd1977-10-30.sbd.allred.7564.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.sbd.allred.7564.sbeok.shnf
-1977-10-30,4,recording_attachment,gd1977-10-30.sbd.miller.99765.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.sbd.miller.99765.sbeok.flac16
-1977-10-30,4,recording_attachment,gd1977-10-30.sbd.miller.99838.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.sbd.miller.99838.sbeok.flac16
-1977-10-30,4,recording_attachment,gd1977-10-30.sonyecm990.maizner.minches.100165.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.sonyecm990.maizner.minches.100165.flac16
-1977-10-30,4,recording_attachment,gd77-10-30.sbd.nawrocki.14946.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-10-30.sbd.nawrocki.14946.sbeok.shnf
-1977-10-30,4,tag,college-gig,jerrybase,https://jerrybase.com/events/19771030-04
-1977-10-30,4,venue,Assembly Hall,deadlyarchive,shows.csv 1977-10-30
-1977-10-30,4,venue,Assembly Hall - Indiana University,deadlists,https://www.deadlists.com/index.php?show=121&embed=1
-1977-10-30,4,venue,"Assembly Hall, Indiana University",gdshowsdb,7f743d4a-012e-463c-8edf-fe321b7a23bf
-1977-10-30,4,venue,"Assembly Hall, Indiana University",jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-29,1,location,"DeKalb, IL",deadlists,https://www.deadlists.com/index.php?show=120&embed=1
+1977-10-29,1,location,"DeKalb, IL",deadlyarchive,shows.csv 1977-10-29
+1977-10-29,1,location,"Dekalb, IL",gdshowsdb,970142bb-56e1-4bbb-8406-40f1340c17ba
+1977-10-29,1,location,"Dekalb, IL",jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,recording_attachment,gd1977-10-29.137373.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.137373.mtx.dusborne.flac16
+1977-10-29,1,recording_attachment,gd1977-10-29.148908.betty-board.anon.noel.t-flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.148908.betty-board.anon.noel.t-flac16
+1977-10-29,1,recording_attachment,gd1977-10-29.ecm990.maizner.miller.108010.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.ecm990.maizner.miller.108010.flac16
+1977-10-29,1,recording_attachment,gd1977-10-29.mtx.hansokolow.98032.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.mtx.hansokolow.98032.flac16
+1977-10-29,1,recording_attachment,gd1977-10-29.sbd.cribbs.28613.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.sbd.cribbs.28613.sbeok.flac16
+1977-10-29,1,recording_attachment,gd1977-10-29.sbd.miller.92085.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-29.sbd.miller.92085.sbeok.flac16
+1977-10-29,1,recording_attachment,gd77-10-29.maizner.vernon.8035.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-10-29.maizner.vernon.8035.sbeok.shnf
+1977-10-29,1,recording_attachment,gd77-10-29.sbd.kempa.280.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-10-29.sbd.kempa.280.sbeok.shnf
+1977-10-29,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,tag,official-release,jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-29,1,venue,Evans Field House - Northern Illinois University,deadlists,https://www.deadlists.com/index.php?show=120&embed=1
+1977-10-29,1,venue,"Evans Field House, Northern Illinois University",deadlyarchive,shows.csv 1977-10-29
+1977-10-29,1,venue,"Evans Field House, Northern Illinois University",gdshowsdb,970142bb-56e1-4bbb-8406-40f1340c17ba
+1977-10-29,1,venue,"Evans Field House, Northern Illinois University",jerrybase,https://jerrybase.com/events/19771029-04
+1977-10-30,1,location,"Bloomington, IN",deadlists,https://www.deadlists.com/index.php?show=121&embed=1
+1977-10-30,1,location,"Bloomington, IN",deadlyarchive,shows.csv 1977-10-30
+1977-10-30,1,location,"Bloomington, IN",gdshowsdb,7f743d4a-012e-463c-8edf-fe321b7a23bf
+1977-10-30,1,location,"Bloomington, IN",jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-30,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-30,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-30,1,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-30,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-30,1,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-30,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-30,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-30,1,recording_attachment,gd1977-10-30.137374.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.137374.mtx.dusborne.flac16
+1977-10-30,1,recording_attachment,gd1977-10-30.aud.berger.99939.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.aud.berger.99939.flac16
+1977-10-30,1,recording_attachment,gd1977-10-30.sbd.allred.7564.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.sbd.allred.7564.sbeok.shnf
+1977-10-30,1,recording_attachment,gd1977-10-30.sbd.miller.99765.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.sbd.miller.99765.sbeok.flac16
+1977-10-30,1,recording_attachment,gd1977-10-30.sbd.miller.99838.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.sbd.miller.99838.sbeok.flac16
+1977-10-30,1,recording_attachment,gd1977-10-30.sonyecm990.maizner.minches.100165.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-10-30.sonyecm990.maizner.minches.100165.flac16
+1977-10-30,1,recording_attachment,gd77-10-30.sbd.nawrocki.14946.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-10-30.sbd.nawrocki.14946.sbeok.shnf
+1977-10-30,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19771030-04
+1977-10-30,1,venue,Assembly Hall,deadlyarchive,shows.csv 1977-10-30
+1977-10-30,1,venue,Assembly Hall - Indiana University,deadlists,https://www.deadlists.com/index.php?show=121&embed=1
+1977-10-30,1,venue,"Assembly Hall, Indiana University",gdshowsdb,7f743d4a-012e-463c-8edf-fe321b7a23bf
+1977-10-30,1,venue,"Assembly Hall, Indiana University",jerrybase,https://jerrybase.com/events/19771030-04
 1977-11-01,1,location,"Detroit, MI",deadlists,https://www.deadlists.com/index.php?show=1140&embed=1
 1977-11-01,1,location,"Detroit, MI",deadlyarchive,shows.csv 1977-11-01
 1977-11-01,1,location,"Detroit, MI",gdshowsdb,3389f3a4-3df2-45e1-8594-554cd3cc973f
@@ -16643,56 +16643,56 @@ show_date,show_number,field,value,source_id,source_ref
 1977-11-01,1,venue,Cobo Arena,deadlyarchive,shows.csv 1977-11-01
 1977-11-01,1,venue,Cobo Arena,gdshowsdb,3389f3a4-3df2-45e1-8594-554cd3cc973f
 1977-11-01,1,venue,Cobo Arena,jerrybase,https://jerrybase.com/events/19771101-01
-1977-11-02,4,location,Toronto,gdshowsdb,00b1088c-9078-44c4-b1dc-1c80eb4c794a
-1977-11-02,4,location,Toronto,jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,location,"Toronto, ON",deadlyarchive,shows.csv 1977-11-02
-1977-11-02,4,location,"Toronto, ON, Canada",deadlists,https://www.deadlists.com/index.php?show=1141&embed=1
-1977-11-02,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,recording_attachment,gd1977-11-02.167734.ShureSM57.Sublette.noel.goldey.t-flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-02.167734.ShureSM57.Sublette.noel.goldey.t-flac2496
-1977-11-02,4,recording_attachment,gd1977-11-02.aud.zimmerman.minches.81012.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-02.aud.zimmerman.minches.81012.sbeok.flac16
-1977-11-02,4,recording_attachment,gd1977-11-02.mtx.chappell.sb23.86233.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-02.mtx.chappell.sb23.86233.sbeok.flac16
-1977-11-02,4,recording_attachment,gd1977-11-02.mtx.sirmick.86546.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-02.mtx.sirmick.86546.sbeok.flac16
-1977-11-02,4,recording_attachment,gd77-11-02.sbd.samaritano.14743.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-02.sbd.samaritano.14743.sbeok.shnf
-1977-11-02,4,tag,college-gig,jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,tag,official-release,jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-02,4,venue,Field House - Seneca College,deadlists,https://www.deadlists.com/index.php?show=1141&embed=1
-1977-11-02,4,venue,"Field House, Seneca College",deadlyarchive,shows.csv 1977-11-02
-1977-11-02,4,venue,"Field House, Seneca College",gdshowsdb,00b1088c-9078-44c4-b1dc-1c80eb4c794a
-1977-11-02,4,venue,"Field House, Seneca College",jerrybase,https://jerrybase.com/events/19771102-04
-1977-11-04,5,location,"Hamilton, NY",deadlists,https://www.deadlists.com/index.php?show=1142&embed=1
-1977-11-04,5,location,"Hamilton, NY",deadlyarchive,shows.csv 1977-11-04
-1977-11-04,5,location,"Hamilton, NY",gdshowsdb,c83d03bf-2758-4c0b-88e5-1ef3e8f99e4d
-1977-11-04,5,location,"Hamilton, NY",jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,recording_attachment,gd1977-11-04.139656.sbd.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.139656.sbd.flac1644
-1977-11-04,5,recording_attachment,gd1977-11-04.141004.aud.boswell.smith.sirmick.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.141004.aud.boswell.smith.sirmick.flac2496
-1977-11-04,5,recording_attachment,gd1977-11-04.141005.aud.boswell.smith.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.141005.aud.boswell.smith.sirmick.flac1644
-1977-11-04,5,recording_attachment,gd1977-11-04.141833.sony.ecm33p.moore.dalton.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.141833.sony.ecm33p.moore.dalton.miller.clugston.flac1644
-1977-11-04,5,recording_attachment,gd1977-11-04.142304.sbd.eac.flac1644: only event on the date,catalogue,https://archive.org/metadata/gd1977-11-04.142304.sbd.eac.flac1644
-1977-11-04,5,recording_attachment,gd1977-11-04.aud.zimmerman.minches.81110.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.aud.zimmerman.minches.81110.sbeok.flac16
-1977-11-04,5,recording_attachment,gd1977-11-04.mtx.chappell.SB5.29091.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.mtx.chappell.SB5.29091.flac16
-1977-11-04,5,recording_attachment,gd1977-11-04.sbd.braverman.3739.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.sbd.braverman.3739.shnf
-1977-11-04,5,recording_attachment,gd1977-11-04.sbd.matera.130927.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.sbd.matera.130927.flac16
-1977-11-04,5,recording_attachment,gd77-11-04.moore.jupile-weiner.15208.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-04.moore.jupile-weiner.15208.sbeok.shnf
-1977-11-04,5,recording_attachment,gd77-11-04.sbd.unknown.2595.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-04.sbd.unknown.2595.sbeok.shnf
-1977-11-04,5,tag,college-gig,jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,tag,official-release,jerrybase,https://jerrybase.com/events/19771104-05
-1977-11-04,5,venue,Cotterell Gym - Colgate University,deadlists,https://www.deadlists.com/index.php?show=1142&embed=1
-1977-11-04,5,venue,"Cotterell Gym, Colgate University",deadlyarchive,shows.csv 1977-11-04
-1977-11-04,5,venue,"Cotterell Gym, Colgate University",gdshowsdb,c83d03bf-2758-4c0b-88e5-1ef3e8f99e4d
-1977-11-04,5,venue,"Cotterell Gym, Colgate University",jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-02,1,location,Toronto,gdshowsdb,00b1088c-9078-44c4-b1dc-1c80eb4c794a
+1977-11-02,1,location,Toronto,jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,location,"Toronto, ON",deadlyarchive,shows.csv 1977-11-02
+1977-11-02,1,location,"Toronto, ON, Canada",deadlists,https://www.deadlists.com/index.php?show=1141&embed=1
+1977-11-02,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,recording_attachment,gd1977-11-02.167734.ShureSM57.Sublette.noel.goldey.t-flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-02.167734.ShureSM57.Sublette.noel.goldey.t-flac2496
+1977-11-02,1,recording_attachment,gd1977-11-02.aud.zimmerman.minches.81012.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-02.aud.zimmerman.minches.81012.sbeok.flac16
+1977-11-02,1,recording_attachment,gd1977-11-02.mtx.chappell.sb23.86233.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-02.mtx.chappell.sb23.86233.sbeok.flac16
+1977-11-02,1,recording_attachment,gd1977-11-02.mtx.sirmick.86546.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-02.mtx.sirmick.86546.sbeok.flac16
+1977-11-02,1,recording_attachment,gd77-11-02.sbd.samaritano.14743.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-02.sbd.samaritano.14743.sbeok.shnf
+1977-11-02,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,tag,official-release,jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-02,1,venue,Field House - Seneca College,deadlists,https://www.deadlists.com/index.php?show=1141&embed=1
+1977-11-02,1,venue,"Field House, Seneca College",deadlyarchive,shows.csv 1977-11-02
+1977-11-02,1,venue,"Field House, Seneca College",gdshowsdb,00b1088c-9078-44c4-b1dc-1c80eb4c794a
+1977-11-02,1,venue,"Field House, Seneca College",jerrybase,https://jerrybase.com/events/19771102-04
+1977-11-04,1,location,"Hamilton, NY",deadlists,https://www.deadlists.com/index.php?show=1142&embed=1
+1977-11-04,1,location,"Hamilton, NY",deadlyarchive,shows.csv 1977-11-04
+1977-11-04,1,location,"Hamilton, NY",gdshowsdb,c83d03bf-2758-4c0b-88e5-1ef3e8f99e4d
+1977-11-04,1,location,"Hamilton, NY",jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,recording_attachment,gd1977-11-04.139656.sbd.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.139656.sbd.flac1644
+1977-11-04,1,recording_attachment,gd1977-11-04.141004.aud.boswell.smith.sirmick.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.141004.aud.boswell.smith.sirmick.flac2496
+1977-11-04,1,recording_attachment,gd1977-11-04.141005.aud.boswell.smith.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.141005.aud.boswell.smith.sirmick.flac1644
+1977-11-04,1,recording_attachment,gd1977-11-04.141833.sony.ecm33p.moore.dalton.miller.clugston.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.141833.sony.ecm33p.moore.dalton.miller.clugston.flac1644
+1977-11-04,1,recording_attachment,gd1977-11-04.142304.sbd.eac.flac1644: only event on the date,catalogue,https://archive.org/metadata/gd1977-11-04.142304.sbd.eac.flac1644
+1977-11-04,1,recording_attachment,gd1977-11-04.aud.zimmerman.minches.81110.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.aud.zimmerman.minches.81110.sbeok.flac16
+1977-11-04,1,recording_attachment,gd1977-11-04.mtx.chappell.SB5.29091.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.mtx.chappell.SB5.29091.flac16
+1977-11-04,1,recording_attachment,gd1977-11-04.sbd.braverman.3739.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.sbd.braverman.3739.shnf
+1977-11-04,1,recording_attachment,gd1977-11-04.sbd.matera.130927.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-04.sbd.matera.130927.flac16
+1977-11-04,1,recording_attachment,gd77-11-04.moore.jupile-weiner.15208.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-04.moore.jupile-weiner.15208.sbeok.shnf
+1977-11-04,1,recording_attachment,gd77-11-04.sbd.unknown.2595.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-04.sbd.unknown.2595.sbeok.shnf
+1977-11-04,1,tag,college-gig,jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,tag,official-release,jerrybase,https://jerrybase.com/events/19771104-05
+1977-11-04,1,venue,Cotterell Gym - Colgate University,deadlists,https://www.deadlists.com/index.php?show=1142&embed=1
+1977-11-04,1,venue,"Cotterell Gym, Colgate University",deadlyarchive,shows.csv 1977-11-04
+1977-11-04,1,venue,"Cotterell Gym, Colgate University",gdshowsdb,c83d03bf-2758-4c0b-88e5-1ef3e8f99e4d
+1977-11-04,1,venue,"Cotterell Gym, Colgate University",jerrybase,https://jerrybase.com/events/19771104-05
 1977-11-05,1,location,"Rochester, NY",deadlists,https://www.deadlists.com/index.php?show=1143&embed=1
 1977-11-05,1,location,"Rochester, NY",deadlyarchive,shows.csv 1977-11-05
 1977-11-05,1,location,"Rochester, NY",gdshowsdb,3194a45b-d96f-4760-8f78-ad459b75a2bd
@@ -16716,31 +16716,31 @@ show_date,show_number,field,value,source_id,source_ref
 1977-11-05,1,venue,Community War Memorial Auditorium,deadlyarchive,shows.csv 1977-11-05
 1977-11-05,1,venue,Rochester Community War Memorial,gdshowsdb,3194a45b-d96f-4760-8f78-ad459b75a2bd
 1977-11-05,1,venue,Rochester Community War Memorial,jerrybase,https://jerrybase.com/events/19771105-01
-1977-11-06,4,location,"Binghamton, NY",deadlists,https://www.deadlists.com/index.php?show=1144&embed=1
-1977-11-06,4,location,"Binghamton, NY",deadlyarchive,shows.csv 1977-11-06
-1977-11-06,4,location,"Binghamton, NY",gdshowsdb,d9ef9b34-e248-46f0-91ec-f8413f3fc3f4
-1977-11-06,4,location,"Binghamton, NY",jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,recording_attachment,gd1977-11-06.122296.sbd.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.122296.sbd.flac16
-1977-11-06,4,recording_attachment,gd1977-11-06.139055.SBD.Miller.Noel.t-flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.139055.SBD.Miller.Noel.t-flac16
-1977-11-06,4,recording_attachment,gd1977-11-06.148411.1st.set.fob.shure.sm57.sublette.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.148411.1st.set.fob.shure.sm57.sublette.miller.clugston.flac1648
-1977-11-06,4,recording_attachment,gd1977-11-06.148412.1st.set.fob.shure.sm57.sublette.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.148412.1st.set.fob.shure.sm57.sublette.miller.clugston.flac2496
-1977-11-06,4,recording_attachment,gd1977-11-06.171136.s1-s2p.aud.AndrewF.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.171136.s1-s2p.aud.AndrewF.flac2448
-1977-11-06,4,recording_attachment,gd1977-11-06.mtx.seamons.92273.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.mtx.seamons.92273.sbeok.flac16
-1977-11-06,4,recording_attachment,gd77-11-06.moore.cribbs.16758.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-06.moore.cribbs.16758.sbeok.shnf
-1977-11-06,4,recording_attachment,gd77-11-06.sbd.nawrocki.283.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-06.sbd.nawrocki.283.sbeok.shnf
-1977-11-06,4,tag,official-release,jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,tag,take-a-step-back,jerrybase,https://jerrybase.com/events/19771106-04
-1977-11-06,4,venue,Broome County Arena,deadlists,https://www.deadlists.com/index.php?show=1144&embed=1
-1977-11-06,4,venue,Broome County Arena,deadlyarchive,shows.csv 1977-11-06
-1977-11-06,4,venue,Broome County Arena,gdshowsdb,d9ef9b34-e248-46f0-91ec-f8413f3fc3f4
-1977-11-06,4,venue,Broome County Arena,jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,location,"Binghamton, NY",deadlists,https://www.deadlists.com/index.php?show=1144&embed=1
+1977-11-06,1,location,"Binghamton, NY",deadlyarchive,shows.csv 1977-11-06
+1977-11-06,1,location,"Binghamton, NY",gdshowsdb,d9ef9b34-e248-46f0-91ec-f8413f3fc3f4
+1977-11-06,1,location,"Binghamton, NY",jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,recording_attachment,gd1977-11-06.122296.sbd.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.122296.sbd.flac16
+1977-11-06,1,recording_attachment,gd1977-11-06.139055.SBD.Miller.Noel.t-flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.139055.SBD.Miller.Noel.t-flac16
+1977-11-06,1,recording_attachment,gd1977-11-06.148411.1st.set.fob.shure.sm57.sublette.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.148411.1st.set.fob.shure.sm57.sublette.miller.clugston.flac1648
+1977-11-06,1,recording_attachment,gd1977-11-06.148412.1st.set.fob.shure.sm57.sublette.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.148412.1st.set.fob.shure.sm57.sublette.miller.clugston.flac2496
+1977-11-06,1,recording_attachment,gd1977-11-06.171136.s1-s2p.aud.AndrewF.flac2448: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.171136.s1-s2p.aud.AndrewF.flac2448
+1977-11-06,1,recording_attachment,gd1977-11-06.mtx.seamons.92273.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1977-11-06.mtx.seamons.92273.sbeok.flac16
+1977-11-06,1,recording_attachment,gd77-11-06.moore.cribbs.16758.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-06.moore.cribbs.16758.sbeok.shnf
+1977-11-06,1,recording_attachment,gd77-11-06.sbd.nawrocki.283.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd77-11-06.sbd.nawrocki.283.sbeok.shnf
+1977-11-06,1,tag,official-release,jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,tag,take-a-step-back,jerrybase,https://jerrybase.com/events/19771106-04
+1977-11-06,1,venue,Broome County Arena,deadlists,https://www.deadlists.com/index.php?show=1144&embed=1
+1977-11-06,1,venue,Broome County Arena,deadlyarchive,shows.csv 1977-11-06
+1977-11-06,1,venue,Broome County Arena,gdshowsdb,d9ef9b34-e248-46f0-91ec-f8413f3fc3f4
+1977-11-06,1,venue,Broome County Arena,jerrybase,https://jerrybase.com/events/19771106-04
 1977-12-27,1,location,"San Francisco, CA",deadlists,https://www.deadlists.com/index.php?show=1145&embed=1
 1977-12-27,1,location,"San Francisco, CA",deadlyarchive,shows.csv 1977-12-27
 1977-12-27,1,location,"San Francisco, CA",gdshowsdb,fee7ba96-d171-4c1b-b881-294cc2cd839f
@@ -16839,42 +16839,42 @@ show_date,show_number,field,value,source_id,source_ref
 1977-12-31,1,venue,Winterland,jerrybase,https://jerrybase.com/events/19771231-01
 1977-12-31,1,venue,Winterland Arena,deadlists,https://www.deadlists.com/index.php?show=1148&embed=1
 1977-12-31,1,venue,Winterland Arena,deadlyarchive,shows.csv 1977-12-31
-1978-01-06,4,location,"San Bernardino, CA",deadlists,https://www.deadlists.com/index.php?show=1149&embed=1
-1978-01-06,4,location,"San Bernardino, CA",jerrybase,https://jerrybase.com/events/19780106-04
-1978-01-06,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19780106-04
-1978-01-06,4,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19780106-04
-1978-01-06,4,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19780106-04
-1978-01-06,4,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19780106-04
-1978-01-06,4,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19780106-04
-1978-01-06,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19780106-04
-1978-01-06,4,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19780106-04
-1978-01-06,4,recording_attachment,gd1978-01-06.152854.s2.aud.lamarre.vernon.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.152854.s2.aud.lamarre.vernon.sirmick.flac16
-1978-01-06,4,recording_attachment,gd1978-01-06.152855.s2.aud.lamarre.vernon.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.152855.s2.aud.lamarre.vernon.sirmick.flac24
-1978-01-06,4,recording_attachment,gd1978-01-06.153175.sbd.menke.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.153175.sbd.menke.sirmick.flac16
-1978-01-06,4,recording_attachment,gd1978-01-06.170500.akg.d224e.holwein.menke.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.170500.akg.d224e.holwein.menke.miller.clugston.flac1648
-1978-01-06,4,recording_attachment,gd1978-01-06.170501.akg.d224e.holwein.menke.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.170501.akg.d224e.holwein.menke.miller.clugston.flac2496
-1978-01-06,4,recording_attachment,gd1978-01-06.170739.sbd.menke.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.170739.sbd.menke.miller.clugston.flac1648
-1978-01-06,4,recording_attachment,gd1978-01-06.170740.sbd.menke.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.170740.sbd.menke.miller.clugston.flac2496
-1978-01-06,4,recording_attachment,gd1978-01-06.sbd.wizard.24629.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.sbd.wizard.24629.sbeok.shnf
-1978-01-06,4,recording_attachment,gd78-01-06.sbd.clugston.6953.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd78-01-06.sbd.clugston.6953.sbeok.shnf
-1978-01-06,4,venue,Swing Auditorium,deadlists,https://www.deadlists.com/index.php?show=1149&embed=1
-1978-01-06,4,venue,Swing Auditorium,jerrybase,https://jerrybase.com/events/19780106-04
-1978-01-07,3,location,"San Diego, CA",deadlists,https://www.deadlists.com/index.php?show=1150&embed=1
-1978-01-07,3,location,"San Diego, CA",jerrybase,https://jerrybase.com/events/19780107-03
-1978-01-07,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19780107-03
-1978-01-07,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19780107-03
-1978-01-07,3,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19780107-03
-1978-01-07,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19780107-03
-1978-01-07,3,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19780107-03
-1978-01-07,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19780107-03
-1978-01-07,3,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19780107-03
-1978-01-07,3,recording_attachment,gd1978-01-07.127345.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-07.127345.mtx.dusborne.flac16
-1978-01-07,3,recording_attachment,gd1978-01-07.152609.sbd.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-07.152609.sbd.miller.flac1644
-1978-01-07,3,recording_attachment,gd1978-01-07.aud.unknown.89474.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-07.aud.unknown.89474.sbeok.flac16
-1978-01-07,3,recording_attachment,gd1978-01-07.sbd.clugston.7204.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-07.sbd.clugston.7204.sbeok.shnf
-1978-01-07,3,recording_attachment,gd78-01-07.sbd.cotsman.17806.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd78-01-07.sbd.cotsman.17806.sbeok.shnf
-1978-01-07,3,venue,Community Concourse Golden Hall,jerrybase,https://jerrybase.com/events/19780107-03
-1978-01-07,3,venue,Golden Hall - San Diego Community Concourse,deadlists,https://www.deadlists.com/index.php?show=1150&embed=1
+1978-01-06,2,location,"San Bernardino, CA",deadlists,https://www.deadlists.com/index.php?show=1149&embed=1
+1978-01-06,2,location,"San Bernardino, CA",jerrybase,https://jerrybase.com/events/19780106-04
+1978-01-06,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19780106-04
+1978-01-06,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19780106-04
+1978-01-06,2,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19780106-04
+1978-01-06,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19780106-04
+1978-01-06,2,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19780106-04
+1978-01-06,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19780106-04
+1978-01-06,2,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19780106-04
+1978-01-06,2,recording_attachment,gd1978-01-06.152854.s2.aud.lamarre.vernon.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.152854.s2.aud.lamarre.vernon.sirmick.flac16
+1978-01-06,2,recording_attachment,gd1978-01-06.152855.s2.aud.lamarre.vernon.sirmick.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.152855.s2.aud.lamarre.vernon.sirmick.flac24
+1978-01-06,2,recording_attachment,gd1978-01-06.153175.sbd.menke.sirmick.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.153175.sbd.menke.sirmick.flac16
+1978-01-06,2,recording_attachment,gd1978-01-06.170500.akg.d224e.holwein.menke.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.170500.akg.d224e.holwein.menke.miller.clugston.flac1648
+1978-01-06,2,recording_attachment,gd1978-01-06.170501.akg.d224e.holwein.menke.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.170501.akg.d224e.holwein.menke.miller.clugston.flac2496
+1978-01-06,2,recording_attachment,gd1978-01-06.170739.sbd.menke.miller.clugston.flac1648: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.170739.sbd.menke.miller.clugston.flac1648
+1978-01-06,2,recording_attachment,gd1978-01-06.170740.sbd.menke.miller.clugston.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.170740.sbd.menke.miller.clugston.flac2496
+1978-01-06,2,recording_attachment,gd1978-01-06.sbd.wizard.24629.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-06.sbd.wizard.24629.sbeok.shnf
+1978-01-06,2,recording_attachment,gd78-01-06.sbd.clugston.6953.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd78-01-06.sbd.clugston.6953.sbeok.shnf
+1978-01-06,2,venue,Swing Auditorium,deadlists,https://www.deadlists.com/index.php?show=1149&embed=1
+1978-01-06,2,venue,Swing Auditorium,jerrybase,https://jerrybase.com/events/19780106-04
+1978-01-07,2,location,"San Diego, CA",deadlists,https://www.deadlists.com/index.php?show=1150&embed=1
+1978-01-07,2,location,"San Diego, CA",jerrybase,https://jerrybase.com/events/19780107-03
+1978-01-07,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19780107-03
+1978-01-07,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19780107-03
+1978-01-07,2,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19780107-03
+1978-01-07,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19780107-03
+1978-01-07,2,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19780107-03
+1978-01-07,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19780107-03
+1978-01-07,2,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19780107-03
+1978-01-07,2,recording_attachment,gd1978-01-07.127345.mtx.dusborne.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-07.127345.mtx.dusborne.flac16
+1978-01-07,2,recording_attachment,gd1978-01-07.152609.sbd.miller.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-07.152609.sbd.miller.flac1644
+1978-01-07,2,recording_attachment,gd1978-01-07.aud.unknown.89474.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-07.aud.unknown.89474.sbeok.flac16
+1978-01-07,2,recording_attachment,gd1978-01-07.sbd.clugston.7204.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-07.sbd.clugston.7204.sbeok.shnf
+1978-01-07,2,recording_attachment,gd78-01-07.sbd.cotsman.17806.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd78-01-07.sbd.cotsman.17806.sbeok.shnf
+1978-01-07,2,venue,Community Concourse Golden Hall,jerrybase,https://jerrybase.com/events/19780107-03
+1978-01-07,2,venue,Golden Hall - San Diego Community Concourse,deadlists,https://www.deadlists.com/index.php?show=1150&embed=1
 1978-01-08,2,location,"San Diego, CA",deadlists,https://www.deadlists.com/index.php?show=1151&embed=1
 1978-01-08,2,location,"San Diego, CA",jerrybase,https://jerrybase.com/events/19780108-02
 1978-01-08,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19780108-02
@@ -16956,40 +16956,40 @@ show_date,show_number,field,value,source_id,source_ref
 1978-01-13,1,venue,Arlington Theatre,deadlists,https://www.deadlists.com/index.php?show=1154&embed=1
 1978-01-13,1,venue,Arlington Theatre,gdshowsdb,f046975f-de88-4f73-bc62-28620866bafc
 1978-01-13,1,venue,Arlington Theatre,jerrybase,https://jerrybase.com/events/19780113-01
-1978-01-14,4,location,"Bakersfield, CA",deadlists,https://www.deadlists.com/index.php?show=1155&embed=1
-1978-01-14,4,location,"Bakersfield, CA",jerrybase,https://jerrybase.com/events/19780114-04
-1978-01-14,4,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19780114-04
-1978-01-14,4,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19780114-04
-1978-01-14,4,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19780114-04
-1978-01-14,4,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19780114-04
-1978-01-14,4,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19780114-04
-1978-01-14,4,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19780114-04
-1978-01-14,4,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19780114-04
-1978-01-14,4,recording_attachment,gd1978-01-14.135521.sbd.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.135521.sbd.miller.flac16
-1978-01-14,4,recording_attachment,gd1978-01-14.135522.sbd.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.135522.sbd.miller.flac24
-1978-01-14,4,recording_attachment,gd1978-01-14.aud.sirmick.88091.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.aud.sirmick.88091.sbeok.flac16
-1978-01-14,4,recording_attachment,gd1978-01-14.aud.unknown.lmpp.99092.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.aud.unknown.lmpp.99092.sbeok.flac16
-1978-01-14,4,recording_attachment,gd1978-01-14.fob.akgd224e.holwein.motb-0117.105758.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.fob.akgd224e.holwein.motb-0117.105758.flac16
-1978-01-14,4,recording_attachment,gd1978-01-14.mtx.holwein.motb-0121.105811.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.mtx.holwein.motb-0121.105811.flac16
-1978-01-14,4,recording_attachment,gd78-01-14.sbd.vernon.16114.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd78-01-14.sbd.vernon.16114.sbeok.shnf
-1978-01-14,4,venue,Bakersfield Civic Auditorium,deadlists,https://www.deadlists.com/index.php?show=1155&embed=1
-1978-01-14,4,venue,Bakersfield Civic Auditorium,jerrybase,https://jerrybase.com/events/19780114-04
-1978-01-15,3,location,"Fresno, CA",deadlists,https://www.deadlists.com/index.php?show=1156&embed=1
-1978-01-15,3,location,"Fresno, CA",jerrybase,https://jerrybase.com/events/19780115-03
-1978-01-15,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19780115-03
-1978-01-15,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19780115-03
-1978-01-15,3,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19780115-03
-1978-01-15,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19780115-03
-1978-01-15,3,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19780115-03
-1978-01-15,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19780115-03
-1978-01-15,3,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19780115-03
-1978-01-15,3,recording_attachment,gd1978-01-15.167748.sbd.lamarre.vernon.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-15.167748.sbd.lamarre.vernon.sirmick.flac1644
-1978-01-15,3,recording_attachment,gd1978-01-15.167749.sbd.lamarre.vernon.sirmick.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-15.167749.sbd.lamarre.vernon.sirmick.flac2496
-1978-01-15,3,recording_attachment,gd1978-01-15.aud.augments-citsman.80954.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-15.aud.augments-citsman.80954.sbeok.flac16
-1978-01-15,3,recording_attachment,gd1978-01-15.fob.holwein.motb-0132.106182.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-15.fob.holwein.motb-0132.106182.flac16
-1978-01-15,3,recording_attachment,gd78-01-15.sbd-aud.citsman.13252.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd78-01-15.sbd-aud.citsman.13252.sbeok.shnf
-1978-01-15,3,venue,Selland Arena,deadlists,https://www.deadlists.com/index.php?show=1156&embed=1
-1978-01-15,3,venue,Selland Arena,jerrybase,https://jerrybase.com/events/19780115-03
+1978-01-14,2,location,"Bakersfield, CA",deadlists,https://www.deadlists.com/index.php?show=1155&embed=1
+1978-01-14,2,location,"Bakersfield, CA",jerrybase,https://jerrybase.com/events/19780114-04
+1978-01-14,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19780114-04
+1978-01-14,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19780114-04
+1978-01-14,2,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19780114-04
+1978-01-14,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19780114-04
+1978-01-14,2,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19780114-04
+1978-01-14,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19780114-04
+1978-01-14,2,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19780114-04
+1978-01-14,2,recording_attachment,gd1978-01-14.135521.sbd.miller.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.135521.sbd.miller.flac16
+1978-01-14,2,recording_attachment,gd1978-01-14.135522.sbd.miller.flac24: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.135522.sbd.miller.flac24
+1978-01-14,2,recording_attachment,gd1978-01-14.aud.sirmick.88091.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.aud.sirmick.88091.sbeok.flac16
+1978-01-14,2,recording_attachment,gd1978-01-14.aud.unknown.lmpp.99092.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.aud.unknown.lmpp.99092.sbeok.flac16
+1978-01-14,2,recording_attachment,gd1978-01-14.fob.akgd224e.holwein.motb-0117.105758.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.fob.akgd224e.holwein.motb-0117.105758.flac16
+1978-01-14,2,recording_attachment,gd1978-01-14.mtx.holwein.motb-0121.105811.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-14.mtx.holwein.motb-0121.105811.flac16
+1978-01-14,2,recording_attachment,gd78-01-14.sbd.vernon.16114.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd78-01-14.sbd.vernon.16114.sbeok.shnf
+1978-01-14,2,venue,Bakersfield Civic Auditorium,deadlists,https://www.deadlists.com/index.php?show=1155&embed=1
+1978-01-14,2,venue,Bakersfield Civic Auditorium,jerrybase,https://jerrybase.com/events/19780114-04
+1978-01-15,2,location,"Fresno, CA",deadlists,https://www.deadlists.com/index.php?show=1156&embed=1
+1978-01-15,2,location,"Fresno, CA",jerrybase,https://jerrybase.com/events/19780115-03
+1978-01-15,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19780115-03
+1978-01-15,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19780115-03
+1978-01-15,2,personnel,Donna Jean Godchaux - vocals,jerrybase,https://jerrybase.com/events/19780115-03
+1978-01-15,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19780115-03
+1978-01-15,2,personnel,Keith Godchaux - keyboards,jerrybase,https://jerrybase.com/events/19780115-03
+1978-01-15,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19780115-03
+1978-01-15,2,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19780115-03
+1978-01-15,2,recording_attachment,gd1978-01-15.167748.sbd.lamarre.vernon.sirmick.flac1644: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-15.167748.sbd.lamarre.vernon.sirmick.flac1644
+1978-01-15,2,recording_attachment,gd1978-01-15.167749.sbd.lamarre.vernon.sirmick.flac2496: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-15.167749.sbd.lamarre.vernon.sirmick.flac2496
+1978-01-15,2,recording_attachment,gd1978-01-15.aud.augments-citsman.80954.sbeok.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-15.aud.augments-citsman.80954.sbeok.flac16
+1978-01-15,2,recording_attachment,gd1978-01-15.fob.holwein.motb-0132.106182.flac16: linked by jerrybase,catalogue,https://archive.org/metadata/gd1978-01-15.fob.holwein.motb-0132.106182.flac16
+1978-01-15,2,recording_attachment,gd78-01-15.sbd-aud.citsman.13252.sbeok.shnf: linked by jerrybase,catalogue,https://archive.org/metadata/gd78-01-15.sbd-aud.citsman.13252.sbeok.shnf
+1978-01-15,2,venue,Selland Arena,deadlists,https://www.deadlists.com/index.php?show=1156&embed=1
+1978-01-15,2,venue,Selland Arena,jerrybase,https://jerrybase.com/events/19780115-03
 1978-01-17,1,location,"Sacramento, CA",deadlists,https://www.deadlists.com/index.php?show=1157&embed=1
 1978-01-17,1,location,"Sacramento, CA",deadlyarchive,shows.csv 1978-01-17
 1978-01-17,1,location,"Sacramento, CA",gdshowsdb,d61fe43d-5246-471e-a0f2-c77f3e0b929c
@@ -40972,16 +40972,16 @@ show_date,show_number,field,value,source_id,source_ref
 1994-08-03,1,venue,Giants Stadium,deadlyarchive,shows.csv 1994-08-03
 1994-08-03,1,venue,Giants Stadium,gdshowsdb,e41776a9-b7eb-4a0f-a0b7-411cff6e8f2f
 1994-08-03,1,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19940803-01
-1994-08-04,3,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=2330&embed=1
-1994-08-04,3,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19940804-03
-1994-08-04,3,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940804-03
-1994-08-04,3,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940804-03
-1994-08-04,3,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940804-03
-1994-08-04,3,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940804-03
-1994-08-04,3,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940804-03
-1994-08-04,3,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940804-03
-1994-08-04,3,venue,Giants Stadium,deadlists,https://www.deadlists.com/index.php?show=2330&embed=1
-1994-08-04,3,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,2,location,"East Rutherford, NJ",deadlists,https://www.deadlists.com/index.php?show=2330&embed=1
+1994-08-04,2,location,"East Rutherford, NJ",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,2,personnel,"Bill Kreutzmann - drums, percussion",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,2,personnel,"Bob Weir - electric guitar (rhythm), vocals",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,2,personnel,"Jerry Garcia - electric guitar (lead), vocals",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,2,personnel,"Mickey Hart - drums, percussion",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,2,personnel,Phil Lesh - electric bass,jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,2,personnel,"Vince Welnick - keyboards, vocals",jerrybase,https://jerrybase.com/events/19940804-03
+1994-08-04,2,venue,Giants Stadium,deadlists,https://www.deadlists.com/index.php?show=2330&embed=1
+1994-08-04,2,venue,Giants Stadium,jerrybase,https://jerrybase.com/events/19940804-03
 1994-09-16,1,location,"Mountain View, CA",deadlists,https://www.deadlists.com/index.php?show=2331&embed=1
 1994-09-16,1,location,"Mountain View, CA",deadlyarchive,shows.csv 1994-09-16
 1994-09-16,1,location,"Mountain View, CA",gdshowsdb,668bfb1d-e1ce-4270-a0ae-98d616369997
