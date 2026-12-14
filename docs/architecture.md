@@ -86,7 +86,7 @@ A source's own settings are its `options` in `config/sources.yaml`, and a connec
 
 ## Runs
 
-A run is started by hand and loads one month at a time (ADR-0022, ADR-0023). Each finished month is recorded, so a stopped run resumes from the last one. When the run's time budget passes it starts the next run itself, which carries on from the previous run's artifact. After each run `scripts/publish.py` commits the exported `data/` files onto the branch the run was started from. Every run writes a JSON-lines log (ADR-0021). Run inputs are in the README.
+A run is started by hand and loads one month at a time (ADR-0022, ADR-0023). Each finished month is recorded, so a stopped run resumes from the last one. When the run's time budget passes it starts the next run itself, which carries on from the previous run's artifact. After each run `scripts/publish.py` commits the exported `data/` files onto the branch the run was started from. Every run writes a JSON-lines log (ADR-0021) and leaves one ledger row (`populate-<Actions run id>`, status `ok`, `failed`, `cancelled` or `continued`, and the run's page in the note), even when it fails, is interrupted or stops for time (ADR-0023 amendment). Run inputs are in the README.
 
 ## Status
 

@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from src.batches import clear_markers, completed, finished_row, run_batches
+from src.batches import clear_markers, completed, run_batches, run_row
 from src.connector import LayoutError, no_song_identity
 from src.db import connect
 from src.export import export_all
@@ -266,7 +266,7 @@ def test_a_programming_error_while_loading_is_not_swallowed():
 
 def test_clearing_markers_keeps_the_other_ledger_rows():
     conn = connect(":memory:")
-    data = {**_data("1967-01-01"), "runs": [finished_row("r1", "t0", "t1", "note")]}
+    data = {**_data("1967-01-01"), "runs": [run_row("r1", "t0", "t1", "ok", "note")]}
     run_batches(conn, "r1", ["1967-01"], lambda key: data, identity=no_song_identity)
     assert completed(conn, "r1") == {"1967-01"}
     clear_markers(conn)
