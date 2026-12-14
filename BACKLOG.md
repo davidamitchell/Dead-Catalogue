@@ -1141,13 +1141,13 @@ Done. W-0040, W-0021 and W-0028 can now be refined from the findings.
 
 ## W-0043
 
-status: ready
+status: active
 created: 2026-12-06
-updated: 2026-12-07
+updated: 2026-12-14
 
 ### Outcome
 
-Stored events have persistent source-independent ids, and each source's reference is linked through a lookup table that records the evidence. An ambiguous reference stays unmatched. A repeat load keeps ids and exports.
+An event's id is derived, not stored: the date plus which show of the day it was (1 for the first or only show, then 2, 3 in order). Each connector derives that id from its own markers or refuses the record with a reason; no random id and no lookup table. Stored show numbers run 1..n on every date, and a repeat load keeps rows and exports.
 
 ### Context
 
@@ -1160,6 +1160,7 @@ Needs discovery across all candidate datasets before design. Duplicate guard: th
 - First slice done 2026-12-07: every event has a stored UUID (`events.event_id`, kept through export, import and reload); `event_lookup` is committed in `data/` and filled with `own_event` / `date_match` rows, never remapped. Dependent tables are still keyed by date and show number. Open: the shared_reference, single_show_date and multi_show_date rules with evidence, unmatched ambiguous references, repeated-setlist flag.
 - Audit 2026-12-13 (ADR-0017 is accepted but not built; this item builds it). Found in the current lookup: `record_lookup` inserts with `INSERT OR IGNORE` on (source, reference), so a reference that sits on two events keeps one, chosen by sort order, and the other link is dropped silently; `evidence` is empty in every row; `match_rule` is mislabelled because `date_match` sorts before `own_event`, so jerrybase's own event pages are labelled `date_match`. W-0058 proposes removing `event_lookup`; decide which item wins before building either.
 - Refined 2026-12-07 (sub-agent review): ADR-0017 accepted 2026-12-07; the lookup table is committed under `data/`; id is a random UUID (agent default, owner can revisit). First slice after that: migrate stored events and dependents, keeping ids through export, import and rerun. Matching rules and repeated-setlist handling follow as separate slices.
+- 2026-12-14: refined by the owner's decision (2026-12-13): each source derives the core id instead of a lookup table mapping to random UUIDs. Supersedes ADR-0017's UUID and `event_lookup`; the earlier notes on the lookup table no longer apply.
 
 ---
 
@@ -1551,9 +1552,9 @@ Audit 2026-12-13 (SOLID, dependency inversion). The connector port keeps imports
 
 ## W-0072
 
-status: needing_refinement
+status: active
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 
 ### Outcome
 
@@ -1657,9 +1658,9 @@ Audit 2026-12-13. All tests passed while the committed data broke the "never for
 
 ## W-0077
 
-status: needing_refinement
+status: active
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 
 ### Outcome
 
@@ -1673,9 +1674,9 @@ W-0030 check, 2026-12-13. `data/runs.csv` holds one row whose id does not match 
 
 ## W-0078
 
-status: needing_refinement
+status: active
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 
 ### Outcome
 
