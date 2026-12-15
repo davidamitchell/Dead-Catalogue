@@ -9,6 +9,8 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- Setlist variants (ADR-0028, schema v6): `data/` gains `setlist_variants.csv`, `variant_songs.csv` and `variant_sources.csv`, derived from each source's setlist. A show has one variant per distinct list of songs in order; set labels and segues do not make a variant.
+- `scripts/publish.py` refuses to publish a file over 50 MiB, and CI checks the committed files against the same limit.
 - The catalogue holds shows only (ADR-0027, schema v5). `data/recordings.csv`, `data/recording_facts.csv`, the archive.org connector, the recording matching rules and the recording-attachment facts are removed; older databases and files load without them.
 - An event is identified by its date and its show of the day, 1..n in the order played (ADR-0026, supersedes ADR-0017). jerrybase derives the number; schema v4 drops `events.event_id` and `event_lookup`, and older files are still read. Stored numbers were renumbered (`scripts/number_shows_in_order.py`).
 - 185 events that no source with show numbers recorded are gone from `data/`: 184 sat beside the real show of their date and are folded into it, so deadlyarchive and gdshowsdb records on those dates stay attached; one held no record at all. `data/events.csv` has 2,362 events.

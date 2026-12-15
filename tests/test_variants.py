@@ -10,7 +10,6 @@ import csv
 from src.connector import no_song_identity
 from src.export import export_all, import_all, table_rows
 from src.load import load_dataset
-from src.precedence import shown_variants
 from src.schema import connect
 
 SONGS = [
@@ -120,14 +119,3 @@ def test_a_stale_variants_file_does_not_survive_import(tmp_path):
     assert {t: table_rows(imported, t)[1] for t in VARIANT_TABLES} == {
         t: table_rows(loaded, t)[1] for t in VARIANT_TABLES
     }
-
-
-def test_the_shown_variant_is_the_variant_of_the_highest_ranked_source():
-    # Rule (ADR-0020, `setlist`): precedence picks the shown variant; changing the order
-    # changes the pick without reloading.
-    conn = _db(_setlist("a", ["Dark Star"]), _setlist("b", ["The Wheel"]))
-    of = {
-        source: v for v, source in conn.execute("SELECT variant_id, source_id FROM variant_sources")
-    }
-    assert shown_variants(conn, ["a", "b"]) == {("1970-02-14", 1): of["a"]}
-    assert shown_variants(conn, ["b", "a"]) == {("1970-02-14", 1): of["b"]}

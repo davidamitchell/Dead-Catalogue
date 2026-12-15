@@ -409,3 +409,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - At the owner's ask, on PR #10. One agent removed recordings in a worktree; an independent review passed it with no blocking issue (its one should-fix, a stale README reference, was checked and is not there). `data/` loses only recording rows, recording-attachment facts, two archive_org unattached rows and two uncited source rows; every show row is byte-identical, and `scripts/drop_recordings.py` reproduces it in one pass. 325 tests pass.
 
+## 2026-12-15 — Setlist variants and schema review (W-0058 done)
+
+- Owner chose to keep the record of where setlists differ, as variants of the setlist; only songs and order are material. Built test first, derived after song resolution; existing `data/` files byte-identical and the variant files reproduced by a round trip. ADR-0028 records the schema review. An independent review passed it with two fixes (an unsupported sentence in the ADR, an unused function), both made. Size check added (part 3). 333 tests pass.
+

@@ -26,7 +26,7 @@ The owner's decision (2026-12-15): keep the record where setlists differ, modell
    - `variant_sources (variant_id, source_id, source_ref, content_hash)`: the source setlist versions that give the variant.
 2. A variant's identity is a hash of the show key and its ordered songs. The show is part of it, so equal setlists of two shows are two variants.
 3. A song is its resolved song id. A name that did not resolve is kept as its normalised form (`src/songs.py`) behind a leading `?`, a mark no song id may start with (load fails if one does). Two spellings that normalise alike agree; a name that never resolved can make a variant of its own until it is matched.
-4. The precedence rule's `setlist` entry picks the shown variant: the variant of the version it already picks (`precedence.shown_variants`). There is no second rule.
+4. The shown variant of a show is the variant of the version the precedence rule's `setlist` entry already picks (`precedence.chosen_setlists` joined to `variant_sources`). There is no second rule. Nothing reads it yet; the phase 2 views are its first consumer.
 5. Per-source setlists stay stored (`setlist_versions`, `performances`). They are each source's claim (ADR-0009), and with raw pages not kept they are the only copy from which variants, song resolution and precedence can be derived again. Set labels and segues stay there.
 
 ## Schema after the review
@@ -54,7 +54,7 @@ The owner's decision (2026-12-15): keep the record where setlists differ, modell
 
 ### Negative
 
-- **NEG-001**: As loaded on 2026-12-15, 2,104 shows have a setlist; 306 have one variant and 1,798 have two or more (772 with two, 968 with three, 58 with four). Most differences are of detail, a source listing fewer songs, rather than of fact. 1,624 of the multi-variant shows include a song name that did not resolve, so better song matching will merge variants.
+- **NEG-001**: As loaded on 2026-12-15, 2,104 shows have a setlist; 306 have one variant and 1,798 have two or more (772 with two, 968 with three, 58 with four). 1,624 of the multi-variant shows include a song name that did not resolve, so the count is inflated by song matching and better matching will merge variants. Among the 392 shows covered by two or more sources where every song resolved, 174 differ, 150 of them in length (one source lists more songs).
 - **NEG-002**: Variant ids change when song resolution changes (a name newly matched), since the song is part of the identity. They are derived values, not references to keep.
 - **NEG-003**: The variant tables add about 3.5 MB to `data/`.
 
@@ -73,4 +73,4 @@ The owner's decision (2026-12-15): keep the record where setlists differ, modell
 ## References
 
 - **REF-001**: [ADR-0009](0009-append-only-facts-derived-conflicts.md), [ADR-0020](0020-precedence-in-yaml-resolved-view.md), [ADR-0026](0026-derived-event-id-show-of-the-day.md), [ADR-0027](0027-shows-only-recordings-removed.md).
-- **REF-002**: `src/variants.py`, `src/precedence.py`, `tests/test_variants.py`.
+- **REF-002**: `src/variants.py`, `tests/test_variants.py`.

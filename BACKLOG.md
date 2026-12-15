@@ -1479,9 +1479,9 @@ Discovery only; each needs investigation before any build:
 
 ## W-0058
 
-status: active
+status: done
 created: 2026-12-12
-updated: 2026-12-14
+updated: 2026-12-15
 
 ### Outcome
 
@@ -1510,6 +1510,7 @@ One item, two parts, done together because the schema review depends on what is 
 - 2026-12-14: `event_lookup` was removed by W-0043 (derived event id, ADR-0026). This item stays open: the recording tables, recording connectors, matching rules and `recording_attachment` facts are still stored, and the schema review has not been written.
 - 2026-12-14: Refined and started on PR #10 at the owner's ask ("Is the removing of the recording tables next?", then on the same PR). Part 1 (removal) first; the schema review ADR (part 2) and the size check (part 3) follow on the same PR. Shows rebuilt without recordings must keep every event, fact (other than `recording_attachment`), setlist and performance.
 - 2026-12-14: Part 1 done on PR #10 (ADR-0027, schema v5). Recording tables, the archive_org connector, the matching rules, jerrybase's archive links and the 9,761 `recording_attachment` facts are gone; `scripts/drop_recordings.py` rebuilds `data/` from the earlier files in one pass. Events, setlists, performances and conflicts are byte-identical; no event was held only by recordings. Open: part 2 (schema review ADR) and part 3 (size check).
+- 2026-12-15: Done on PR #10. Part 2: setlist variants (ADR-0028) record where sources' setlists differ; only songs and their order make a variant. Schema review written in ADR-0028; per-source setlists stay because raw pages are not kept. Part 3: publish refuses a file over 50 MiB and CI checks the committed files against it; the largest file is 18 MB, so no split. 1,798 of 2,104 shows with setlists have two or more variants; 1,624 of those include an unresolved song name.
 
 ---
 
