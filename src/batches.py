@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from src.connector import INCOMPLETE, LayoutError, SongIdentity
+from src.connector import INCOMPLETE, LayoutError, NumberingChangedError, SongIdentity
 from src.fetch import FetchError
 from src.load import load_dataset
 from src.runlog import event
@@ -31,6 +31,7 @@ MARKER = "batch"
 SURVIVABLE = (
     FetchError,
     LayoutError,
+    NumberingChangedError,
     DatasetError,
 )  # a batch may fail like this and the run goes on
 

@@ -36,6 +36,15 @@ NO_ACT_NAMES: ActNames = MappingProxyType({})
 INCOMPLETE = "incomplete"
 
 
+class NumberingChangedError(Exception):
+    """A stored page's show of the day is no longer the one the source now gives.
+
+    It happens when a show played earlier the same day is found later (ADR-0026 NEG-001).
+    Loading on would file one show's data under another's number, so the connector stops
+    the month instead; the stored rows of that date must be renumbered first.
+    """
+
+
 class LayoutError(Exception):
     """Input no longer has the structure its source is documented to deliver.
 
@@ -69,12 +78,18 @@ class ShowRef:
 class Stored:
     """What the catalogue already holds, so a connector can skip requests."""
 
+    # pages not due for a recheck, by (date, show number)
     pages: Mapping[str, frozenset[tuple[str, int]] | set[tuple[str, int]]] = field(
         default_factory=dict
     )
+    # every stored page reference and the (date, show number) it is stored under
+    numbers: Mapping[str, Mapping[str, tuple[str, int]]] = field(default_factory=dict)
 
     def held(self, source_id: str) -> frozenset[tuple[str, int]] | set[tuple[str, int]]:
         return self.pages.get(source_id, frozenset())
+
+    def stored_as(self, source_id: str, ref: str) -> tuple[str, int] | None:
+        return self.numbers.get(source_id, {}).get(ref)
 
 
 @dataclass(frozen=True)

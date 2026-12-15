@@ -8,7 +8,7 @@ import httpx
 import pytest
 
 from src import config as cfg
-from src.connector import Period, ReadContext, Stored
+from src.connector import NumberingChangedError, Period, ReadContext, Stored
 from src.fetch import Fetcher
 from src.pipeline import build_month
 from src.sources import jerrybase
@@ -205,6 +205,20 @@ HELD = {("1970-02-14", 1), ("1970-02-14", 2)}
 
 def _event_pages(seen):
     return [u for u in seen if u.startswith("jerrybase.com/events/")]
+
+
+def test_a_stored_page_whose_show_number_changed_fails_the_month_instead_of_misfiling(tmp_path):
+    """Rule (ADR-0026 NEG-001): a show found later that was played earlier the same day
+    renumbers the stored shows. Fetching by the stored number would put one show's data on
+    another, so the connector refuses the month and names the date to renumber."""
+    page = "https://jerrybase.com/events/19700214-02"
+    stored = Stored(
+        pages={"jerrybase": {("1970-02-14", 1)}},
+        numbers={"jerrybase": {page: ("1970-02-14", 1)}},  # stored as show 1, now show 2
+    )
+    connector = JerrybaseConnector(_selection(GD), act_names=NAMES)
+    with pytest.raises(NumberingChangedError, match="1970-02-14"):
+        connector.read(Period(1970, 2), ReadContext(_month_fetcher(tmp_path, []), stored))
 
 
 def test_a_stored_event_page_is_not_fetched_again(tmp_path):

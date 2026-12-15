@@ -22,6 +22,7 @@ from src.connector import (
     Connector,
     DateLevelRule,
     LayoutError,
+    NumberingChangedError,
     Period,
     ReadContext,
     SongIdentity,
@@ -31,7 +32,7 @@ from src.fetch import FetchError
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "sources.yaml"
 READERS = ("remote", "local")
 # what on_error: skip steps over: the source could not be reached, or no longer looks right
-SOURCE_FAILURES = (FetchError, LayoutError)
+SOURCE_FAILURES = (FetchError, LayoutError, NumberingChangedError)
 
 
 @dataclass(frozen=True)

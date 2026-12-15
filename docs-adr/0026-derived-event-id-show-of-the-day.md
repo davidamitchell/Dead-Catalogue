@@ -41,14 +41,14 @@ The derived key is chosen because it can be computed again from the sources at a
 
 ### Positive
 
-- **POS-001**: `data/` is rebuilt from code and sources alone; no stored value exists that a rerun cannot produce.
+- **POS-001**: `data/` is rebuilt from code and sources alone; no stored value exists that a rerun cannot produce. (Amended 2026-12-15: except 8 events that only the local date-level datasets record, such as 1965-05-05; a live run attaches those datasets only to shows jerrybase reports.)
 - **POS-002**: Two connectors that derive the same date and show of the day meet on the same event without a mapping table.
 - **POS-003**: The `event_lookup` failure modes recorded in the 2026-12-13 audit (silently dropped links, mislabelled match rules, empty evidence) go with the table.
 - **POS-004**: A show number now means the same thing on every date, so a query for the second show of a day is correct.
 
 ### Negative
 
-- **NEG-001**: A show discovered later that was played before a stored show of the same day changes the stored show's number. The rows of that date must be renumbered, by the same rule, when that happens.
+- **NEG-001**: A show discovered later that was played before a stored show of the same day changes the stored show's number. The rows of that date must be renumbered, by the same rule, when that happens.  (Amended 2026-12-15: jerrybase now stops the month with `NumberingChangedError`, naming the pages, when a stored page's number changes, instead of filing one show under another's number.)
 - **NEG-002**: If jerrybase's selection for a date changes (an event recategorised from private to public, or a second act configured), its derived numbers for that date change.
 - **NEG-003**: Records from date-level sources on dates with several shows stay unattached; no marker exists to place them.
 - **NEG-004**: The early/late label and the suffix could disagree on a date; the label wins without a recorded conflict. They agree on every labelled date held when this was written.

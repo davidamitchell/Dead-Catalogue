@@ -12,7 +12,7 @@ the source reference.
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -24,6 +24,7 @@ from src.connector import (
     ActNames,
     Batch,
     LayoutError,
+    NumberingChangedError,
     Period,
     ReadContext,
     ShowRef,
@@ -317,6 +318,9 @@ class JerrybaseConnector(ShowsConnector):
         chosen, skipped = select_events(rows, self.selection, period.prefix)
         by_id = {row.event_id: row for row in rows}
         numbers = number_of_the_day([by_id[event_id] for event_id, _ in chosen])
+        changed = _changed_numbers(numbers, lambda ref: ctx.stored.stored_as(self.source_id, ref))
+        if changed:
+            raise NumberingChangedError(f"{self.source_id}: renumber before loading: {changed}")
         held = ctx.stored.held(self.source_id)
         wanted = {i: numbers[i] for i, _ in chosen if (_event_date(i), numbers[i]) not in held}
         events = collect(ctx.fetcher, wanted)
@@ -335,6 +339,16 @@ class JerrybaseConnector(ShowsConnector):
 
 def _event_date(event_id: str) -> str:
     return f"{event_id[:4]}-{event_id[4:6]}-{event_id[6:8]}"
+
+
+def _changed_numbers(
+    numbers: Mapping[str, int], stored_as: Callable[[str], tuple[str, int] | None]
+) -> list[str]:
+    return [
+        f"{event_url(i)} stored as show {was[1]}, now show {n} of {was[0]}"
+        for i, n in sorted(numbers.items())
+        if (was := stored_as(event_url(i))) is not None and was != (_event_date(i), n)
+    ]
 
 
 def create(

@@ -31,6 +31,12 @@ def stored_state(
 
     `per_source` overrides `weeks` for the sources it names."""
     pages: dict[str, set[tuple[str, int]]] = {}
+    numbers: dict[str, dict[str, tuple[str, int]]] = {}
+    for day, number, source, ref in conn.execute(
+        "SELECT show_date, show_number, source_id, source_ref FROM facts"
+        " UNION SELECT show_date, show_number, source_id, source_ref FROM setlist_versions"
+    ):
+        numbers.setdefault(source, {})[ref] = (day, number)
     for day, number, source in conn.execute(
         "SELECT DISTINCT show_date, show_number, source_id FROM setlist_versions"
     ):
@@ -38,4 +44,4 @@ def stored_state(
             f"{day.replace('-', '')}-{number:02d}", today, (per_source or {}).get(source, weeks)
         ):
             pages.setdefault(source, set()).add((day, number))
-    return Stored(pages=pages)
+    return Stored(pages=pages, numbers=numbers)
