@@ -11,12 +11,15 @@ import sqlite3
 from src.connector import SongIdentity
 from src.precedence import SINGLE_VALUED_FIELDS
 from src.songs import resolve_songs
+from src.variants import rebuild_variants
 
 
 def derive(conn: sqlite3.Connection, identity: SongIdentity) -> None:
-    """Rebuild every derived table from the stored rows: conflicts, then song identity."""
+    """Rebuild every derived table from the stored rows: conflicts, song identity, then the
+    setlist variants, which read the resolved songs."""
     rebuild_conflicts(conn)
     resolve_songs(conn, identity)
+    rebuild_variants(conn)
 
 
 def rebuild_conflicts(conn: sqlite3.Connection) -> None:

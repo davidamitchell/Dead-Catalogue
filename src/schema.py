@@ -7,6 +7,9 @@ Schema v4 (ADR-0026): an event is identified by its date and its show number of 
 day, and by nothing else. The stored random id and the lookup table of v3 are dropped.
 
 Schema v5 (ADR-0027): the catalogue holds shows only. The recording tables are dropped.
+
+Schema v6 (ADR-0028): setlist variants, derived from the per-source setlists. A variant is one
+distinct material setlist of a show: its songs in order. Set labels and segues are not material.
 """
 
 from __future__ import annotations
@@ -93,6 +96,28 @@ CREATE TABLE IF NOT EXISTS performances (
         REFERENCES setlist_versions (show_date, show_number, source_id, source_ref, content_hash)
 );
 
+CREATE TABLE IF NOT EXISTS setlist_variants (
+    show_date TEXT NOT NULL,
+    show_number INTEGER NOT NULL,
+    variant_id TEXT NOT NULL,
+    PRIMARY KEY (variant_id)
+);
+
+CREATE TABLE IF NOT EXISTS variant_songs (
+    variant_id TEXT NOT NULL,
+    position INTEGER NOT NULL CHECK (position >= 1),
+    song TEXT NOT NULL,
+    PRIMARY KEY (variant_id, position)
+);
+
+CREATE TABLE IF NOT EXISTS variant_sources (
+    variant_id TEXT NOT NULL,
+    source_id TEXT NOT NULL,
+    source_ref TEXT NOT NULL,
+    content_hash TEXT NOT NULL,
+    PRIMARY KEY (variant_id, source_id, source_ref, content_hash)
+);
+
 CREATE TABLE IF NOT EXISTS runs (
     run_id TEXT NOT NULL,
     started_at TEXT NOT NULL,
@@ -111,7 +136,7 @@ CREATE TABLE IF NOT EXISTS unattached (
 );
 """
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 DEFAULT_ACT = "grateful_dead"
 
 TABLES = (
@@ -124,6 +149,9 @@ TABLES = (
     "song_aliases",
     "setlist_versions",
     "performances",
+    "setlist_variants",
+    "variant_songs",
+    "variant_sources",
     "runs",
     "unattached",
 )

@@ -33,6 +33,9 @@ class LoadResult:
     song_aliases: int = 0
     setlist_versions: int = 0
     performances: int = 0
+    setlist_variants: int = 0
+    variant_songs: int = 0
+    variant_sources: int = 0
     runs: int = 0
     unattached: int = 0
 

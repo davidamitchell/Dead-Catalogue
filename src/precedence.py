@@ -88,7 +88,8 @@ def resolve(conn: sqlite3.Connection, rules: Precedence) -> list[Resolved]:
 def chosen_setlists(
     conn: sqlite3.Connection, preference: Sequence[str]
 ) -> dict[tuple[str, int], tuple[str, str]]:
-    """Per event, the setlist version used for it, as (source, content hash).
+    """Per event, the setlist version used for it, as (source, content hash); its variant is
+    given by `shown_variants`.
 
     The `setlist` rule: the first source in `preference` that has a setlist for the event.
     Within that source the highest content hash is taken, an arbitrary but repeatable pick
@@ -106,3 +107,19 @@ def chosen_setlists(
         if current is None or ranks[source] < current[0]:
             best[(date, number)] = (ranks[source], source, version)
     return {event: (source, version) for event, (_, source, version) in best.items()}
+
+
+def shown_variants(
+    conn: sqlite3.Connection, preference: Sequence[str]
+) -> dict[tuple[str, int], str]:
+    """Per event, the setlist variant shown for it: the variant of the version that the
+    `setlist` rule picks (`chosen_setlists`). There is no second rule for variants."""
+    chosen = chosen_setlists(conn, preference)
+    shown: dict[tuple[str, int], str] = {}
+    for date, number, source, version, variant in conn.execute(
+        "SELECT v.show_date, v.show_number, s.source_id, s.content_hash, s.variant_id"
+        " FROM variant_sources s JOIN setlist_variants v ON v.variant_id = s.variant_id"
+    ):
+        if chosen.get((date, number)) == (source, version):
+            shown[(date, number)] = variant
+    return shown

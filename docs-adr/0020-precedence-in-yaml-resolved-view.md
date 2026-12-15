@@ -10,7 +10,7 @@ superseded_by: ""
 
 ## Status
 
-Accepted. Implements the precedence rule in the Guiding Policy and assumption A6 (YAML).
+Accepted. (Amended 2026-12-15 by ADR-0028: the `setlist` entry also picks the shown setlist variant.) Implements the precedence rule in the Guiding Policy and assumption A6 (YAML).
 
 ## Context
 

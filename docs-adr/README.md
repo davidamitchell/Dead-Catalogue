@@ -31,3 +31,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0025](0025-per-source-settings-and-blocks-as-a-stop.md) | Per-source settings, and a refusal is a stop for that host | Accepted |
 | [0026](0026-derived-event-id-show-of-the-day.md) | An event's id is derived: its date and its show of the day | Accepted |
 | [0027](0027-shows-only-recordings-removed.md) | The catalogue holds shows only; recordings are removed | Accepted |
+| [0028](0028-setlist-variants-and-schema-review.md) | Setlist variants; schema review after recordings | Accepted |

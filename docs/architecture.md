@@ -49,7 +49,7 @@ A connector returns records of a fixed shape, whatever the source:
 - the source it came from and the source's own reference for the record (opaque to the common stage);
 - the date, and the show of the day: 1 for the first or only show, then 2, 3 in the order played. The connector derives it from its source's own markers, or refuses the record with a reason; it never passes on the source's own numbering ([ADR-0026](../docs-adr/0026-derived-event-id-show-of-the-day.md));
 - attributes (venue, city, personnel, tags) as facts with their source;
-- setlists, one version per source (as built, every version is kept in `setlist_versions` and `performances`, and no single resolved setlist per show is stored; W-0058 reviews this against the design).
+- setlists, one version per source (`setlist_versions`, `performances`), and the distinct material setlists of each show derived from them as setlist variants (`setlist_variants`, `variant_songs`, `variant_sources`; ADR-0028). The precedence rule picks the shown variant.
 
 The shape is enforced by the loader. A connector that cannot fill a field leaves it out; it does not guess.
 
