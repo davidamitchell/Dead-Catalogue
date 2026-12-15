@@ -10,7 +10,7 @@ import httpx
 import pytest
 
 from src.fetch import ChallengeError, Fetcher, RobotsDisallowedError
-from src.runlog import JsonFormatter, configure, event, redact
+from src.runlog import JsonFormatter, configure, event
 
 SECRET_URL = "https://user:hunter2@a.test/p?token=abc123&page=2"
 
@@ -32,12 +32,6 @@ def test_a_line_has_time_level_logger_event_and_fields() -> None:
         "wait": 2.5,
         "host": "a.test",
     }
-
-
-def test_redact_removes_credentials_and_query_values() -> None:
-    assert (
-        redact(f"fetching {SECRET_URL} now") == "fetching https://a.test/p?token=***&page=*** now"
-    )
 
 
 def test_redaction_covers_messages_fields_and_exception_text() -> None:

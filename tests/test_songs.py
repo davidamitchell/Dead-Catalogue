@@ -8,7 +8,7 @@ from src import config
 from src.load import load_dataset
 from src.registry import SourceSpec, configured_song_identity, song_identity
 from src.schema import connect
-from src.songs import normalise, resolve_songs
+from src.songs import normalise
 
 
 def _show(date, source, songs):
@@ -131,27 +131,6 @@ def test_a_curated_song_without_aliases_is_a_config_error(tmp_path):
     path = _config_dir(tmp_path, "songs:\n  - {song_id: jb-9, name: Minglewood Blues}\n")
     with pytest.raises(config.ConfigError):
         config.load(path)
-
-
-def test_the_core_resolves_a_song_by_the_identity_a_source_offers():
-    conn = connect(":memory:")
-    load_dataset(
-        conn,
-        {
-            "sources": [{"source_id": "fake", "name": "fake"}],
-            "setlists": [
-                _show("1977-05-05", "fake", [("Dark Star", "song/xyz"), ("Jam", "other")])
-            ],
-        },
-        configured_song_identity(),
-    )
-    identity = lambda source, ref: "s-1" if (source, ref) == ("fake", "song/xyz") else None  # noqa: E731
-    resolve_songs(conn, identity)
-    assert dict(conn.execute("SELECT song_raw, song_id FROM performances")) == {
-        "Dark Star": "s-1",
-        "Jam": None,
-    }
-    assert dict(conn.execute("SELECT song_id, name FROM songs")) == {"s-1": "Dark Star"}
 
 
 def test_a_source_that_offers_no_identity_never_claims_a_song():

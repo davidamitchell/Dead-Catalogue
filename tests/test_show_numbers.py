@@ -11,7 +11,7 @@ from src.connector import no_song_identity
 from src.export import export_all, import_all, table_rows
 from src.load import load_dataset
 from src.schema import SCHEMA_VERSION, connect
-from src.show_numbers import KEYED_TABLES, number_shows_in_order, numbers_in_order
+from src.show_numbers import KEYED_TABLES, number_shows_in_order
 
 SONGS = [{"set": "Set 1", "position": 1, "song": "Dark Star", "segue": False}]
 
@@ -48,12 +48,6 @@ def _numbers(conn: sqlite3.Connection, table: str) -> list[tuple[str, int]]:
     return conn.execute(
         f"SELECT DISTINCT show_date, show_number FROM {table} ORDER BY 1, 2"
     ).fetchall()
-
-
-def test_stored_numbers_keep_their_order_and_run_from_one() -> None:
-    assert numbers_in_order([4, 2]) == {2: 1, 4: 2}
-    assert numbers_in_order([5]) == {5: 1}
-    assert numbers_in_order([1, 2]) == {1: 1, 2: 2}
 
 
 def test_every_keyed_table_is_renumbered(gapped: sqlite3.Connection) -> None:

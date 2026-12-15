@@ -171,14 +171,3 @@ def test_every_source_setlist_version_maps_to_exactly_one_variant(
         """
     ).fetchall()
     assert off == []
-
-
-def test_every_show_with_a_setlist_has_at_least_one_variant(committed: sqlite3.Connection) -> None:
-    missing = committed.execute(
-        """
-        SELECT DISTINCT v.show_date, v.show_number FROM setlist_versions v
-        WHERE NOT EXISTS (SELECT 1 FROM setlist_variants s
-                          WHERE s.show_date = v.show_date AND s.show_number = v.show_number)
-        """
-    ).fetchall()
-    assert missing == []

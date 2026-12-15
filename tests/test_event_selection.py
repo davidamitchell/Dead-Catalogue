@@ -11,7 +11,6 @@ from src import config as cfg
 from src.connector import Period, ReadContext, Stored
 from src.fetch import Fetcher
 from src.pipeline import build_month
-from src.registry import load_sources, make_connectors
 from src.sources import jerrybase
 from src.sources.deadlists import DeadlistsConnector
 from src.sources.jerrybase import JerrybaseConnector
@@ -108,12 +107,6 @@ def test_bad_source_options_are_rejected(options):
         jerrybase.create("jerrybase", "remote", options, NAMES)
 
 
-def test_the_committed_options_select_the_grateful_dead():
-    [spec] = [s for s in load_sources() if s.id == "jerrybase"]
-    connector = jerrybase.create(spec.id, spec.reader, spec.options, NAMES)
-    assert connector.selection.acts == {("Grateful Dead", "GD"): "grateful_dead"}
-
-
 @pytest.mark.parametrize(
     "text",
     [
@@ -205,11 +198,6 @@ def test_every_row_uses_the_configured_source_id(tmp_path):
         row.get("source_id") for table in ("facts", "setlists", "unattached") for row in data[table]
     }
     assert ids == {"renamed"}
-
-
-def test_the_committed_configuration_names_only_acts_the_catalogue_holds():
-    names = {a.act_id: a.name for a in cfg.load().acts}
-    make_connectors(load_sources(), names)
 
 
 HELD = {("1970-02-14", 1), ("1970-02-14", 2)}

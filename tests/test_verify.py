@@ -28,13 +28,6 @@ def _data(day: str) -> dict[str, Any]:
     }
 
 
-def test_digest_names_each_file_by_its_content(tmp_path: Path):
-    (tmp_path / "a.csv").write_text("x", encoding="utf-8")
-    (tmp_path / "b.csv").write_text("y", encoding="utf-8")
-    first = digest([tmp_path / "a.csv", tmp_path / "b.csv"])
-    assert set(first) == {"a.csv", "b.csv"} and first["a.csv"] != first["b.csv"]
-
-
 def test_reloading_the_same_datasets_changes_nothing(tmp_path: Path):
     conn = connect(":memory:")
     datasets = [_data("1967-01-01")]

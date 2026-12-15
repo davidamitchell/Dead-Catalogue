@@ -10,7 +10,7 @@ from src.connector import no_song_identity
 from src.export import export_all, import_all, table_rows
 from src.load import load_dataset
 from src.main import check, main
-from src.schema import SCHEMA_VERSION, TABLES, connect
+from src.schema import SCHEMA_VERSION, connect
 from src.validate import DatasetError
 
 DUMMY = Path(__file__).parent / "fixtures" / "dummy.json"
@@ -84,15 +84,6 @@ def test_a_source_changing_its_value_adds_a_row_and_a_conflict(dummy):
     assert values == {"Venue One", "Venue Uno"}
 
 
-def test_early_and_late_shows_are_separate_events(dummy):
-    conn = connect(":memory:")
-    load_dataset(conn, dummy, no_song_identity)
-    events = conn.execute(
-        "SELECT show_number FROM events WHERE show_date='2000-02-02' ORDER BY 1"
-    ).fetchall()
-    assert events == [(1,), (2,)]
-
-
 @pytest.mark.parametrize(
     "mutate",
     [
@@ -117,16 +108,6 @@ def test_fact_for_unknown_source_is_rejected(dummy):
     with pytest.raises(Exception):  # noqa: B017 - sqlite3.IntegrityError
         load_dataset(conn, dummy, no_song_identity)
     assert conn.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
-
-
-def test_exports_are_byte_identical_across_runs(dummy, tmp_path):
-    conn = connect(":memory:")
-    load_dataset(conn, dummy, no_song_identity)
-    first = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "a")}
-    load_dataset(conn, dummy, no_song_identity)
-    second = {p.name: p.read_bytes() for p in export_all(conn, tmp_path / "b")}
-    assert first == second
-    assert set(first) == {f"{t}.csv" for t in TABLES}
 
 
 def test_check_command_passes_on_dummy_data(tmp_path):

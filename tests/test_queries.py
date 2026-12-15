@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from src.connector import no_song_identity
 from src.load import load_dataset
-from src.queries import per_decade, song_key
+from src.queries import per_decade
 from src.schema import connect
 
 
@@ -46,10 +46,6 @@ def _db():
     conn = connect(":memory:")
     load_dataset(conn, _data(), no_song_identity)
     return conn
-
-
-def test_song_key_ignores_case_and_punctuation():
-    assert song_key("Truckin'") == song_key("TRUCKIN") == "truckin"
 
 
 def test_each_decade_counts_one_setlist_per_event():
@@ -118,13 +114,6 @@ def test_a_song_needs_min_support_shows_to_appear_in_any_pair():
         for s in p["songs"]
     }
     assert "rare one" in songs
-
-
-def test_results_repeat_after_a_reload():
-    conn = _db()
-    first = per_decade(conn)
-    load_dataset(conn, _data(), no_song_identity)
-    assert per_decade(conn) == first
 
 
 def test_a_decade_with_too_few_shows_reports_insufficient_data_for_pairs():

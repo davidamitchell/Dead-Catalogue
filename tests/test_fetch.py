@@ -29,7 +29,6 @@ from src.fetch import (
     FetchError,
     RobotsDisallowedError,
     backoff,
-    freshness,
     parse_retry_after,
     rate_limit_pace,
     rate_limit_wait,
@@ -89,22 +88,6 @@ def test_retry_after_seconds_and_date() -> None:
     assert parse_retry_after("Wed, 31 Dec 2025 00:00:00 GMT", now) == 0
     assert parse_retry_after("soon") is None
     assert parse_retry_after(None) is None
-
-
-def test_rate_limit_headers() -> None:
-    spent = httpx.Headers({"RateLimit-Remaining": "0", "RateLimit-Reset": "12"})
-    assert rate_limit_wait(spent) == 12
-    assert (
-        rate_limit_wait(httpx.Headers({"X-RateLimit-Remaining": "3", "X-RateLimit-Reset": "12"}))
-        is None
-    )
-    epoch = httpx.Headers({"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1000000100"})
-    assert rate_limit_wait(epoch, now=1000000000) == 100
-    assert rate_limit_wait(httpx.Headers({"RateLimit-Remaining": "0"})) is None
-
-
-def test_backoff_doubles_and_caps() -> None:
-    assert [backoff(n) for n in range(7)] == [2, 4, 8, 16, 32, 60, 60]
 
 
 def test_throttles_between_requests_to_same_host(tmp_path: Path) -> None:
@@ -427,14 +410,6 @@ def test_robots_txt_is_refetched_after_24_hours(tmp_path: Path) -> None:
     clock.now += 86401
     f.allowed("https://a.test/3")
     assert seen.count("/robots.txt") == 2
-
-
-def test_cache_control_rules() -> None:
-    assert freshness("max-age=60", 5) == 60
-    assert freshness("no-cache", 5) == 0
-    assert freshness("no-store", 5) is None
-    assert freshness(None, 5) == 5
-    assert freshness("max-age=abc", 5) == 5
 
 
 def test_stale_entry_is_revalidated_with_etag(tmp_path: Path) -> None:

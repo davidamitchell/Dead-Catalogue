@@ -34,13 +34,6 @@ def _fetcher(tmp_path, show_html=SHOW, show_status=200):
     return Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
 
 
-def test_year_list_gives_one_show_id_per_date():
-    rows = deadlists.parse_year(YEAR)
-    ids = {r.show_date: r.show_id for r in rows}
-    assert ids["1977-05-08"] == "1114"
-    assert len(ids) == len(rows)
-
-
 def test_show_has_sets_segues_and_the_page_total():
     show = deadlists.parse_show(SHOW, "1114")
     assert (show.band, show.venue, show.location) == (

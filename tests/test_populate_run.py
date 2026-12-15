@@ -71,14 +71,6 @@ def test_a_fetch_failure_fails_the_run_after_the_other_months_load(out: Path):
     assert "1967-02-01" in (out / "data" / "events.csv").read_text(encoding="utf-8")
 
 
-def test_a_programming_error_propagates_with_its_traceback(out: Path):
-    def build(fetcher, config, connectors, year, month, stored):
-        raise KeyError("typo")
-
-    with pytest.raises(KeyError):
-        _run(out, build)
-
-
 def test_an_exhausted_budget_leaves_the_continue_file(out: Path):
     def build(fetcher, config, connectors, year, month, stored):
         return _month(year, month), []

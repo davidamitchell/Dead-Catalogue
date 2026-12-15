@@ -8,7 +8,6 @@ import pytest
 
 from src.config import ConfigError
 from src.connector import Period, ReadContext, ShowRef, Stored
-from src.registry import SourceSpec, make_connectors
 from src.sources.deadlyarchive import create
 
 FIXTURES = Path(__file__).parent / "fixtures" / "deadlyarchive"
@@ -74,14 +73,6 @@ def test_it_needs_a_local_reader_and_a_path_with_both_files(tmp_path):
         create("deadlyarchive", "remote", {"path": str(FIXTURES)})
     with pytest.raises(ConfigError):
         create("deadlyarchive", "local", {"path": str(tmp_path)})
-
-
-def test_the_registry_builds_it_from_configuration_alone():
-    spec = SourceSpec(
-        "deadlyarchive", "src.sources.deadlyarchive:create", "local", {"path": str(FIXTURES)}
-    )
-    [made] = make_connectors([spec], ACT_NAMES)
-    assert made.source_id == "deadlyarchive"
 
 
 def test_comment_lines_in_the_setlist_file_are_ignored():

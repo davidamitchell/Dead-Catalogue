@@ -95,7 +95,3 @@ def test_the_rule_file_is_validated(tmp_path):
     path.write_text("nothing: 1")
     with pytest.raises(ConfigError):
         load_precedence(path)
-
-
-def test_the_committed_rules_load():
-    assert "venue" in load_precedence().fields

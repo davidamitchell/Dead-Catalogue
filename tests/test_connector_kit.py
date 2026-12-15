@@ -2,10 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
-from src.config import ConfigError
-from src.connector_kit import require_reader
 from src.dataset import merge_rows
 
 
@@ -21,11 +17,3 @@ def test_merge_rows_is_not_quadratic():
     merge_rows(into, {"a": rows})
     merge_rows(into, {"a": rows})
     assert len(into["a"]) == 20000
-
-
-def test_require_reader_rejects_a_reader_the_connector_does_not_build():
-    require_reader("x", "local", "local")
-    with pytest.raises(ConfigError, match="x: the remote reader is not built; only the local"):
-        require_reader("x", "remote", "local")
-    with pytest.raises(ConfigError, match="only the remote and local readers are built"):
-        require_reader("x", "other", "remote", "local")

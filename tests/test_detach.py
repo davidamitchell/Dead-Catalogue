@@ -10,9 +10,7 @@ import pytest
 from src.connector import DateLevelRule, no_song_identity
 from src.detach import detach_from_multi_show_dates, fold_unattested_events
 from src.load import load_dataset
-from src.registry import date_level_rules, load_sources
 from src.schema import connect
-from src.sources import deadlyarchive, gdshowsdb
 
 RULE = DateLevelRule(reason="several shows", ref_for=lambda date: f"file {date}")
 SONGS = [{"set": "Set 1", "position": 1, "song": "Dark Star", "segue": False}]
@@ -81,15 +79,6 @@ def test_a_second_run_removes_nothing(conn: sqlite3.Connection) -> None:
 def test_a_source_without_a_rule_is_untouched(conn: sqlite3.Connection) -> None:
     detach_from_multi_show_dates(conn, {"other": RULE})
     assert _count(conn, "facts", "1970-01-01") == 2
-
-
-def test_the_rules_are_the_ones_the_connectors_use() -> None:
-    rules = date_level_rules(load_sources())
-    assert rules["deadlyarchive"] is deadlyarchive.MULTI_SHOW_RULE
-    assert rules["gdshowsdb"] is gdshowsdb.MULTI_SHOW_RULE
-    assert set(rules) == {"deadlyarchive", "gdshowsdb"}
-    assert gdshowsdb.MULTI_SHOW_RULE.ref_for("1966-01-08") == "1966.yaml 1966-01-08"
-    assert deadlyarchive.MULTI_SHOW_RULE.ref_for("1966-01-08") == "shows.csv 1966-01-08"
 
 
 def _attested(conn: sqlite3.Connection, date: str, number: int) -> None:

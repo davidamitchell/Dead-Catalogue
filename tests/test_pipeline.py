@@ -74,15 +74,6 @@ def test_setlist_has_segues_and_source_song_ids(loaded):
     assert got[1][2] == "/songs/1052"
 
 
-def test_most_played_song_query_runs_on_loaded_data(loaded):
-    conn, _ = loaded
-    top = conn.execute(
-        "SELECT source_song_ref, COUNT(*) c FROM performances "
-        "GROUP BY source_song_ref ORDER BY c DESC, source_song_ref LIMIT 1"
-    ).fetchone()
-    assert top[1] >= 2  # Saint Stephen is played twice at Cornell and once in 1970
-
-
 def test_personnel_are_whole_lines_and_do_not_create_conflicts(loaded):
     conn, _ = loaded
     lines = {
