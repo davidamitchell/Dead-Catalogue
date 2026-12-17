@@ -156,6 +156,11 @@ TABLES = (
     "unattached",
 )
 
+# Event fields that have one true value, so two values are a conflict. Other
+# fields (personnel, tags) are sets and never conflict. This list moves to the
+# YAML configuration with the precedence rules (W-0021).
+SINGLE_VALUED_FIELDS = ("venue", "city", "location", "show_label")
+
 # Tables and columns of earlier schemas that no longer exist (ADR-0026, ADR-0027). A database is
 # migrated by dropping them, and their values in exported files are not read back.
 RETIRED_TABLES = ("event_lookup", "recordings", "recording_facts")

@@ -9,7 +9,7 @@ from __future__ import annotations
 import sqlite3
 
 from src.connector import SongIdentity
-from src.precedence import SINGLE_VALUED_FIELDS
+from src.schema import SINGLE_VALUED_FIELDS
 from src.songs import resolve_songs
 from src.variants import rebuild_variants
 

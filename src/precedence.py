@@ -17,13 +17,9 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
+from src.schema import SINGLE_VALUED_FIELDS
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "precedence.yaml"
-
-# Event fields that have one true value, so two values are a conflict. Other
-# fields (personnel, tags) are sets and never conflict. This list moves to the
-# YAML configuration with the precedence rules (W-0021).
-SINGLE_VALUED_FIELDS = ("venue", "city", "location", "show_label")
 
 
 @dataclass(frozen=True)
