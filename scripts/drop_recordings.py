@@ -14,15 +14,12 @@ from __future__ import annotations
 
 import sqlite3
 import sys
-import tempfile
 from collections import Counter
 from pathlib import Path
 
 from src.config import CATALOGUE
-from src.derive import derive
-from src.export import export_all, import_all
-from src.registry import load_sources, song_identity
-from src.schema import SOURCE_RECORD_TABLES, connect
+from src.rebuild import rebuild_files
+from src.schema import SOURCE_RECORD_TABLES
 
 ATTACHMENT_FIELD = "recording_attachment"
 RECORDINGS_SOURCE = "archive_org"
@@ -47,14 +44,7 @@ def drop_recordings(conn: sqlite3.Connection) -> Counter[str]:
 
 
 def main(data_dir: Path) -> None:
-    with tempfile.TemporaryDirectory() as scratch:
-        conn = connect(Path(scratch) / "drop.db")
-        identity = song_identity(load_sources())
-        import_all(conn, data_dir, identity)
-        deleted = drop_recordings(conn)
-        derive(conn, identity)
-        export_all(conn, data_dir)
-        conn.close()
+    deleted = rebuild_files(data_dir, lambda conn, _specs: drop_recordings(conn))
     for table, rows in sorted(deleted.items()):
         print(f"{table}: {rows} rows deleted")
 

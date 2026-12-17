@@ -11,25 +11,14 @@ Running it twice changes nothing.
 from __future__ import annotations
 
 import sys
-import tempfile
 from pathlib import Path
 
-from src.derive import derive
-from src.export import export_all, import_all
-from src.registry import load_sources, song_identity
-from src.schema import connect
+from src.rebuild import rebuild_files
 from src.show_numbers import number_shows_in_order
 
 
 def main(data_dir: Path) -> None:
-    with tempfile.TemporaryDirectory() as scratch:
-        conn = connect(Path(scratch) / "renumber.db")
-        identity = song_identity(load_sources())
-        import_all(conn, data_dir, identity)
-        result = number_shows_in_order(conn)
-        derive(conn, identity)
-        export_all(conn, data_dir)
-        conn.close()
+    result = rebuild_files(data_dir, lambda conn, _specs: number_shows_in_order(conn))
     print(f"{len(result.dates)} dates renumbered: {' '.join(result.dates)}")
     for table, rows in sorted(result.rows.items()):
         print(f"{table}: {rows} rows renumbered")

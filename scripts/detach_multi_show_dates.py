@@ -10,29 +10,24 @@ export. Running it twice changes nothing.
 
 from __future__ import annotations
 
+import sqlite3
 import sys
-import tempfile
 from pathlib import Path
 
-from src.derive import derive
-from src.detach import detach_from_multi_show_dates, fold_unattested_events
-from src.export import export_all, import_all
-from src.registry import date_level_rules, load_sources, song_identity
-from src.schema import connect
+from src.detach import Removed, detach_from_multi_show_dates, fold_unattested_events
+from src.rebuild import rebuild_files
+from src.registry import SourceSpec, date_level_rules
+
+
+def fold_and_detach(
+    conn: sqlite3.Connection, specs: list[SourceSpec]
+) -> tuple[list[tuple[str, int]], Removed]:
+    rules = date_level_rules(specs)
+    return fold_unattested_events(conn, rules), detach_from_multi_show_dates(conn, rules)
 
 
 def main(data_dir: Path) -> None:
-    with tempfile.TemporaryDirectory() as scratch:
-        conn = connect(Path(scratch) / "detach.db")
-        specs = load_sources()
-        identity = song_identity(specs)
-        import_all(conn, data_dir, identity)
-        rules = date_level_rules(specs)
-        folded = fold_unattested_events(conn, rules)
-        removed = detach_from_multi_show_dates(conn, rules)
-        derive(conn, identity)
-        export_all(conn, data_dir)
-        conn.close()
+    folded, removed = rebuild_files(data_dir, fold_and_detach)
     print(f"{len(folded)} events folded into the real show of their date")
     for (source_id, table), rows in sorted(removed.items()):
         print(f"{source_id} {table}: {rows} rows removed")
