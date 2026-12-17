@@ -13,6 +13,7 @@ import sqlite3
 from collections import Counter
 from dataclasses import dataclass, field
 
+from src.rekey import events_by_date, keys_checked_at_commit
 from src.schema import SHOW_KEYED_TABLES
 
 # Every table keyed by (show_date, show_number) but the setlist variants. Conflicts are
@@ -37,27 +38,13 @@ def numbers_in_order(stored: list[int]) -> dict[int, int]:
 def number_shows_in_order(conn: sqlite3.Connection) -> Renumbered:
     """Renumber every date whose show numbers are not 1..n. A second call changes nothing."""
     result = Renumbered()
-    with conn:
-        # a key moves in parent and child tables one after the other, so check at commit;
-        # the setting lasts only for an open transaction, hence the explicit BEGIN
-        if not conn.in_transaction:
-            conn.execute("BEGIN")
-        conn.execute("PRAGMA defer_foreign_keys = ON")
-        for show_date, stored in _numbers_by_date(conn).items():
+    with keys_checked_at_commit(conn):
+        for show_date, stored in events_by_date(conn).items():
             changes = [(old, new) for old, new in numbers_in_order(stored).items() if old != new]
             if changes:
                 result.dates.append(show_date)
                 result.rows += _renumber_date(conn, show_date, changes)
     return result
-
-
-def _numbers_by_date(conn: sqlite3.Connection) -> dict[str, list[int]]:
-    by_date: dict[str, list[int]] = {}
-    for show_date, number in conn.execute(
-        "SELECT show_date, show_number FROM events ORDER BY 1, 2"
-    ):
-        by_date.setdefault(show_date, []).append(number)
-    return by_date
 
 
 def _renumber_date(

@@ -19,6 +19,7 @@ from collections import Counter
 from collections.abc import Mapping
 
 from src.connector import DateLevelRule
+from src.rekey import events_by_date, keys_checked_at_commit
 from src.schema import SHOW_RECORD_TABLES
 
 # The schema lists parents first; deletes run children first, so no row is left pointing
@@ -43,11 +44,8 @@ def fold_unattested_events(
     a second call removes nothing.
     """
     folded: list[tuple[str, int]] = []
-    with conn:
-        if not conn.in_transaction:
-            conn.execute("BEGIN")
-        conn.execute("PRAGMA defer_foreign_keys = ON")
-        for show_date, numbers in _events_by_date(conn).items():
+    with keys_checked_at_commit(conn):
+        for show_date, numbers in events_by_date(conn).items():
             attested = [n for n in numbers if _recorded(conn, show_date, n, exclude=rules)]
             if not attested:
                 # several events only date-level sources record may be several real shows:
@@ -59,15 +57,6 @@ def fold_unattested_events(
                     _fold(conn, show_date, number, target)
                     folded.append((show_date, number))
     return folded
-
-
-def _events_by_date(conn: sqlite3.Connection) -> dict[str, list[int]]:
-    by_date: dict[str, list[int]] = {}
-    for show_date, number in conn.execute(
-        "SELECT show_date, show_number FROM events ORDER BY 1, 2"
-    ):
-        by_date.setdefault(show_date, []).append(number)
-    return by_date
 
 
 def _recorded(
