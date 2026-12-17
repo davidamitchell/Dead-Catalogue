@@ -22,12 +22,10 @@ from src.config import CATALOGUE
 from src.derive import derive
 from src.export import export_all, import_all
 from src.registry import load_sources, song_identity
-from src.schema import connect
+from src.schema import SOURCE_RECORD_TABLES, connect
 
 ATTACHMENT_FIELD = "recording_attachment"
 RECORDINGS_SOURCE = "archive_org"
-# tables whose rows name a source in `source_id`; a source no row names is dropped
-CITING_TABLES = ("facts", "setlist_versions", "performances", "unattached")
 
 
 def drop_recordings(conn: sqlite3.Connection) -> Counter[str]:
@@ -40,7 +38,10 @@ def drop_recordings(conn: sqlite3.Connection) -> Counter[str]:
         deleted["unattached"] = conn.execute(
             "DELETE FROM unattached WHERE source_id = ?", (RECORDINGS_SOURCE,)
         ).rowcount
-        cited = " AND ".join(f"source_id NOT IN (SELECT source_id FROM {t})" for t in CITING_TABLES)
+        # a source none of its own records names any more is dropped
+        cited = " AND ".join(
+            f"source_id NOT IN (SELECT source_id FROM {t})" for t in SOURCE_RECORD_TABLES
+        )
         deleted["sources"] = conn.execute(f"DELETE FROM sources WHERE {cited}").rowcount
     return deleted
 

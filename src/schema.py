@@ -156,6 +156,19 @@ TABLES = (
     "unattached",
 )
 
+# Named groups of tables. Code that acts on every table of a kind uses the group, so a new
+# table is added to its group here and nowhere else.
+
+# A source's record of one show: keyed by (show_date, show_number) and naming the source in
+# `source_id`. Parents come before children (setlist_versions before performances).
+SHOW_RECORD_TABLES = ("facts", "setlist_versions", "performances")
+# A source's own records: of a show, or of one it could not attach to a show.
+SOURCE_RECORD_TABLES = (*SHOW_RECORD_TABLES, "unattached")
+# Derived from the records of a show and keyed by it; src/derive.py rebuilds them.
+DERIVED_SHOW_TABLES = ("conflicts", "setlist_variants")
+# Every table keyed by (show_date, show_number).
+SHOW_KEYED_TABLES = ("events", *SHOW_RECORD_TABLES, *DERIVED_SHOW_TABLES)
+
 # Event fields that have one true value, so two values are a conflict. Other
 # fields (personnel, tags) are sets and never conflict. This list moves to the
 # YAML configuration with the precedence rules (W-0021).

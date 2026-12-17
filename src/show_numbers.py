@@ -13,15 +13,14 @@ import sqlite3
 from collections import Counter
 from dataclasses import dataclass, field
 
-# Every table keyed by (show_date, show_number). Conflicts are derived again by the caller,
-# but are renumbered too so the store is consistent between the two steps.
-KEYED_TABLES = (
-    "events",
-    "facts",
-    "setlist_versions",
-    "performances",
-    "conflicts",
-)
+from src.schema import SHOW_KEYED_TABLES
+
+# Every table keyed by (show_date, show_number) but the setlist variants. Conflicts are
+# derived again by the caller, but are renumbered too so the store is consistent between the
+# two steps. A setlist variant's id is a digest of its show's date and number (ADR-0028), so
+# a number changed in place would leave the id of another show; the caller's derive rebuilds
+# the variant tables from the renumbered setlists instead.
+KEYED_TABLES = tuple(t for t in SHOW_KEYED_TABLES if t != "setlist_variants")
 
 
 @dataclass

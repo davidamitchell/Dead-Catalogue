@@ -19,17 +19,16 @@ from collections import Counter
 from collections.abc import Mapping
 
 from src.connector import DateLevelRule
+from src.schema import SHOW_RECORD_TABLES
 
-# Children first, so no row is left pointing at a deleted parent.
-DETACHED_TABLES = ("performances", "setlist_versions", "facts")
+# The schema lists parents first; deletes run children first, so no row is left pointing
+# at a deleted parent.
+DETACHED_TABLES = tuple(reversed(SHOW_RECORD_TABLES))
 ON_A_CROWDED_DATE = (
     "show_date IN (SELECT show_date FROM events GROUP BY show_date HAVING COUNT(*) > 1)"
 )
 
 Removed = Counter[tuple[str, str]]  # (source_id, table) -> rows removed
-
-# Every table keyed by (show_date, show_number) that holds a record of the show.
-RECORD_TABLES = ("facts", "setlist_versions", "performances")
 
 
 def fold_unattested_events(
@@ -82,7 +81,7 @@ def _recorded(
             f" AND source_id NOT IN ({marks}) LIMIT 1",
             (show_date, number, *exclude),
         ).fetchone()
-        for table in RECORD_TABLES
+        for table in SHOW_RECORD_TABLES
     )
 
 
@@ -90,7 +89,7 @@ def _fold(conn: sqlite3.Connection, show_date: str, number: int, target: int | N
     """Move the event's rows to `target`, if any (a row the target already holds is
     dropped), then delete what is left and the event itself. Keys are checked at commit."""
     key = (show_date, number)
-    for table in (*RECORD_TABLES, "conflicts"):
+    for table in (*SHOW_RECORD_TABLES, "conflicts"):
         if target is not None and table != "conflicts":  # conflicts are derived again
             conn.execute(
                 f"UPDATE OR IGNORE {table} SET show_number = ?"
@@ -127,7 +126,7 @@ def _drop_emptied_events(conn: sqlite3.Connection, dates: list[str]) -> None:
     held = " OR ".join(
         f"EXISTS (SELECT 1 FROM {t} r WHERE r.show_date = e.show_date"
         " AND r.show_number = e.show_number)"
-        for t in RECORD_TABLES
+        for t in SHOW_RECORD_TABLES
     )
     conn.executemany(
         f"DELETE FROM events AS e WHERE e.show_date = ? AND NOT ({held})",
