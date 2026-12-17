@@ -413,3 +413,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Owner chose to keep the record of where setlists differ, as variants of the setlist; only songs and order are material. Built test first, derived after song resolution; existing `data/` files byte-identical and the variant files reproduced by a round trip. ADR-0028 records the schema review. An independent review passed it with two fixes (an unsupported sentence in the ADR, an unused function), both made. Size check added (part 3). 333 tests pass.
 
+## 2026-12-17 — PR #10 review fixes
+
+- Owner asked for a review of all of PR #10. Two independent reviews (correctness and data; Clean Code and SOLID) passed it with fixes. Owner chose to fix the bug and the design items. jerrybase now stops a month with `NumberingChangedError` when a stored page's show number changed, instead of filing one show under another's number. Design: table groups owned by `schema`, one events-by-date query and transaction helper (`rekey`), one repair-script skeleton (`rebuild`), `populate_run` builds its fetch parts once and returns datasets, the connector module contract is declared in the port, the test-only song identity moved to tests. A re-check passed it; its should-fix (one pass over stored pages) is done. `data/` unchanged; 299 tests pass.
+

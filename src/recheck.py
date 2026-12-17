@@ -32,16 +32,14 @@ def stored_state(
     `per_source` overrides `weeks` for the sources it names."""
     pages: dict[str, set[tuple[str, int]]] = {}
     numbers: dict[str, dict[str, tuple[str, int]]] = {}
-    for day, number, source, ref in conn.execute(
-        "SELECT show_date, show_number, source_id, source_ref FROM facts"
-        " UNION SELECT show_date, show_number, source_id, source_ref FROM setlist_versions"
+    for day, number, source, ref, has_setlist in conn.execute(
+        "SELECT show_date, show_number, source_id, source_ref, MAX(setlist)"
+        " FROM (SELECT show_date, show_number, source_id, source_ref, 0 AS setlist FROM facts"
+        " UNION ALL SELECT show_date, show_number, source_id, source_ref, 1 FROM setlist_versions)"
+        " GROUP BY show_date, show_number, source_id, source_ref"
     ):
         numbers.setdefault(source, {})[ref] = (day, number)
-    for day, number, source in conn.execute(
-        "SELECT DISTINCT show_date, show_number, source_id FROM setlist_versions"
-    ):
-        if not due(
-            f"{day.replace('-', '')}-{number:02d}", today, (per_source or {}).get(source, weeks)
-        ):
+        weeks_for = (per_source or {}).get(source, weeks)
+        if has_setlist and not due(f"{day.replace('-', '')}-{number:02d}", today, weeks_for):
             pages.setdefault(source, set()).add((day, number))
     return Stored(pages=pages, numbers=numbers)
