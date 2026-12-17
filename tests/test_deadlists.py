@@ -6,12 +6,12 @@ from pathlib import Path
 
 import httpx
 
-from src.connector import no_song_identity
 from src.dataset import merge_rows
 from src.fetch import Fetcher
 from src.load import load_dataset
 from src.schema import connect
 from src.sources import deadlists, jerrybase
+from tests.helpers import no_song_identity
 
 FIX = Path(__file__).parent / "fixtures"
 SHOW = (FIX / "deadlists" / "show_1114_embed.html").read_text(encoding="utf-8")

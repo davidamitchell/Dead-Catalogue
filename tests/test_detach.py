@@ -7,10 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from src.connector import DateLevelRule, no_song_identity
+from src.connector import DateLevelRule
 from src.detach import detach_from_multi_show_dates, fold_unattested_events
 from src.load import load_dataset
 from src.schema import connect
+from tests.helpers import no_song_identity
 
 RULE = DateLevelRule(reason="several shows", ref_for=lambda date: f"file {date}")
 SONGS = [{"set": "Set 1", "position": 1, "song": "Dark Star", "segue": False}]

@@ -22,11 +22,6 @@ if TYPE_CHECKING:
 SongIdentity = Callable[[str, str], str | None]
 
 
-def no_song_identity(source_id: str, ref: str) -> str | None:
-    """A SongIdentity for a catalogue in which no source claims a song by its own reference."""
-    return None
-
-
 # catalogue act id -> the act's name; the composition root hands this to every connector factory
 # so a connector can name an act the way the catalogue does
 ActNames = Mapping[str, str]

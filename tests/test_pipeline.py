@@ -8,12 +8,12 @@ from pathlib import Path
 import httpx
 import pytest
 
-from src.connector import no_song_identity
 from src.export import export_all, import_all
 from src.fetch import Fetcher
 from src.load import load_dataset
 from src.schema import connect
 from src.sources import jerrybase
+from tests.helpers import no_song_identity
 
 FIX = Path(__file__).parent / "fixtures"
 EVENTS = {"19700214-01": 1, "19700214-02": 2, "19770508-01": 1}

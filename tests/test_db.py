@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from src.connector import no_song_identity
 from src.export import export_all, import_all, table_rows
 from src.load import load_dataset
 from src.main import check, main
 from src.schema import SCHEMA_VERSION, connect
 from src.validate import DatasetError
+from tests.helpers import no_song_identity
 
 DUMMY = Path(__file__).parent / "fixtures" / "dummy.json"
 

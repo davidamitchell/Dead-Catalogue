@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-from src.connector import no_song_identity
 from src.load import load_dataset
 from src.recheck import due, stored_state
 from src.schema import connect
+from tests.helpers import no_song_identity
 
 KEYS = [f"19770{m}{d:02d}-01" for m in range(1, 10) for d in range(1, 29)]
 

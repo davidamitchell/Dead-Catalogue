@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from src.connector import no_song_identity
 from src.export import export_all, import_all, table_rows
 from src.load import load_dataset
 from src.schema import SCHEMA_VERSION, connect
 from src.show_numbers import KEYED_TABLES, number_shows_in_order
+from tests.helpers import no_song_identity
 
 SONGS = [{"set": "Set 1", "position": 1, "song": "Dark Star", "segue": False}]
 

@@ -9,10 +9,11 @@ from typing import Any
 import pytest
 
 from src.batches import clear_markers, completed, run_batches, run_row
-from src.connector import LayoutError, no_song_identity
+from src.connector import LayoutError
 from src.export import export_all
 from src.fetch import FetchError
 from src.schema import connect
+from tests.helpers import no_song_identity
 
 
 def _data(day: str) -> dict[str, Any]:

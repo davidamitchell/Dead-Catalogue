@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from src.connector import no_song_identity
 from src.coverage import Reference, coverage
 from src.load import load_dataset
 from src.schema import connect
+from tests.helpers import no_song_identity
 
 
 def _db():

@@ -6,10 +6,10 @@ pairs left out, repeatability), not whether real catalogue numbers are right.
 
 from __future__ import annotations
 
-from src.connector import no_song_identity
 from src.load import load_dataset
 from src.queries import per_decade
 from src.schema import connect
+from tests.helpers import no_song_identity
 
 
 def _show(date, number, source, names, segues=()):

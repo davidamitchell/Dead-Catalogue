@@ -7,10 +7,10 @@ from __future__ import annotations
 
 import csv
 
-from src.connector import no_song_identity
 from src.export import export_all, import_all, table_rows
 from src.load import load_dataset
 from src.schema import connect
+from tests.helpers import no_song_identity
 
 SONGS = [
     {"song_id": "wheel", "name": "The Wheel"},

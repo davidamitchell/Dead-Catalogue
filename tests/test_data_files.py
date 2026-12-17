@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from src.connector import no_song_identity
 from src.export import export_all, import_all
 from src.load import load_dataset
 from src.registry import configured_song_identity
 from src.schema import connect
+from tests.helpers import no_song_identity
 
 ROOT = Path(__file__).parent.parent
 DUMMY = Path(__file__).parent / "fixtures" / "dummy.json"
