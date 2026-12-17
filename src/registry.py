@@ -17,6 +17,8 @@ import yaml
 from src.config import ConfigError
 from src.connector import (
     INCOMPLETE,
+    MULTI_SHOW_RULE_OFFER,
+    SONG_IDENTITY_OFFER,
     ActNames,
     Batch,
     Connector,
@@ -144,7 +146,7 @@ def _factory_module(spec: SourceSpec) -> Any:
 
 def date_level_rules(specs: list[SourceSpec]) -> dict[str, DateLevelRule]:
     """The rule of every configured source whose connector has no show number (enabled or not)."""
-    rules = {spec.id: getattr(_factory_module(spec), "MULTI_SHOW_RULE", None) for spec in specs}
+    rules = {spec.id: MULTI_SHOW_RULE_OFFER.read(_factory_module(spec)) for spec in specs}
     return {source_id: rule for source_id, rule in rules.items() if rule is not None}
 
 
@@ -157,10 +159,10 @@ def configured_song_identity() -> SongIdentity:
 def song_identity(specs: list[SourceSpec]) -> SongIdentity:
     """Resolve (source id, song reference) to a canonical song id, or None.
 
-    A connector module that names songs by a reference of its own offers `song_identity(ref)`;
-    sources that do not offer one never claim a song.
+    A connector module that names songs by a reference of its own offers `song_identity(ref)`
+    (SONG_IDENTITY_OFFER in src/connector.py); sources that do not offer one never claim a song.
     """
-    by_source = {s.id: getattr(_factory_module(s), "song_identity", None) for s in specs}
+    by_source = {s.id: SONG_IDENTITY_OFFER.read(_factory_module(s)) for s in specs}
 
     def identity(source_id: str, ref: str) -> str | None:
         resolve = by_source.get(source_id)

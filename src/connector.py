@@ -122,3 +122,29 @@ class Connector(Protocol):
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         """Fetch and parse one month into dataset rows. All source knowledge stays here."""
         ...
+
+
+# A connector module: besides the factory that config/sources.yaml names, a module may define
+# the names declared below. The registry reads a connector module through these declarations
+# and no other way.
+
+# A source's half of a SongIdentity: its own song reference -> the catalogue's song id, or None.
+SourceSongIdentity = Callable[[str], str | None]
+
+
+@dataclass(frozen=True)
+class ModuleOffer[T]:
+    """A name a connector module may define, and the type of what it holds there."""
+
+    name: str
+
+    def read(self, module: object) -> T | None:
+        """The module's value for this name, or None when the module does not define it."""
+        value: T | None = getattr(module, self.name, None)
+        return value
+
+
+# The source has no show number: how its records on a date with several shows are reported.
+MULTI_SHOW_RULE_OFFER: ModuleOffer[DateLevelRule] = ModuleOffer("MULTI_SHOW_RULE")
+# The source names songs by a reference of its own: `song_identity(ref)`.
+SONG_IDENTITY_OFFER: ModuleOffer[SourceSongIdentity] = ModuleOffer("song_identity")

@@ -83,7 +83,7 @@ CSV and JSON files in `data/` are the stored state between runs ([ADR-0011](../d
 
 `src/pipeline.py` and the store are not edited. `tests/test_connector_port.py` runs a fake connector through the pipeline to show this. It fails if a core module imports `src.sources`, and if a core module or core configuration (all of `config/` except the registry, `sources.yaml`, and the precedence table, `precedence.yaml`) contains the id, module name, web host or URL path prefix of any connector.
 
-A source's own settings are its `options` in `config/sources.yaml`, and a connector is built with them; it is not handed the core configuration. A connector module that names songs by a reference of its own offers `song_identity(ref)`, which gives the catalogue's song id for the reference; the registry passes these to the core as a `SongIdentity`.
+A source's own settings are its `options` in `config/sources.yaml`, and a connector is built with them; it is not handed the core configuration. A connector module that names songs by a reference of its own offers `song_identity(ref)`, which gives the catalogue's song id for the reference; the registry passes these to the core as a `SongIdentity`. The names a connector module may define beside its factory (`song_identity`, `MULTI_SHOW_RULE`) and their types are declared in `src/connector.py`, and the registry reads a module through those declarations only.
 
 ## Runs
 
