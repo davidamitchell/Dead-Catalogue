@@ -1,7 +1,8 @@
 """Orchestrate one populate run: restore, fetch and load batches, then verify (ADR-0011, ADR-0023).
 
 `scripts/populate.py` parses arguments and calls `populate`. Each step below does one
-thing; `populate` reads as the sequence.
+thing; `populate` reads as the sequence. The parts a step uses are built once, by
+`open_fetch_parts` and at the top of `populate`, and passed in.
 """
 
 from __future__ import annotations
@@ -11,6 +12,9 @@ import logging
 import sqlite3
 import time
 from collections import Counter
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -26,14 +30,14 @@ from src.batches import (
     run_batches,
     run_row,
 )
-from src.connector import SongIdentity
+from src.connector import Connector, SongIdentity
 from src.export import export_all, import_all
 from src.fetch import Fetcher
 from src.load import counts, load_dataset
 from src.pipeline import build_month
 from src.queries import per_decade
 from src.recheck import stored_state
-from src.registry import load_sources, make_connectors, song_identity
+from src.registry import SourceSpec, load_sources, make_connectors, song_identity
 from src.runlog import event
 from src.runplan import RunSettings, Selection
 from src.schema import connect
@@ -68,16 +72,21 @@ def restore(
         event(log, "restored", rows=import_all(conn, source, identity), source=str(source))
 
 
-def fetch_and_load(
-    conn: sqlite3.Connection,
-    out: Path,
-    run_id: str,
-    selection: Selection,
-    settings: RunSettings,
-    datasets: list[dict[str, Any]],
-    identity: SongIdentity,
-) -> BatchReport:
-    """Build and load each month. Exports are rewritten after every batch so a timeout keeps them."""
+@dataclass(frozen=True)
+class FetchParts:
+    """What building a month needs, made once per run."""
+
+    fetcher: Fetcher
+    catalogue: config.Config
+    connectors: list[Connector]
+    weeks_by_source: dict[str, int]
+    requests: Counter[str]  # responses per host, counted as they arrive
+
+
+@contextmanager
+def open_fetch_parts(out: Path, specs: list[SourceSpec]) -> Iterator[FetchParts]:
+    """The composition step for fetching: one HTTP client, one read of the configuration,
+    the connectors. The client is closed when the block ends."""
     requests: Counter[str] = Counter()
 
     def count(response: httpx.Response) -> None:
@@ -86,43 +95,59 @@ def fetch_and_load(
     with httpx.Client(
         headers={"user-agent": UA}, timeout=30, event_hooks={"response": [count]}
     ) as client:
-        fetcher = Fetcher(client, out / "_cache", reuse_for=3600.0)
-        specs = load_sources()
-        connectors = make_connectors(specs, {a.act_id: a.name for a in config.load().acts})
-        weeks_by_source = {x.id: x.recheck_weeks for x in specs if x.recheck_weeks}
-        weeks = config.load().recheck_weeks
-
-        def build(key: str) -> dict[str, Any]:
-            year, month = int(key[:4]), int(key[5:])
-            data, skipped = build_month(
-                fetcher,
-                config.load(),
-                connectors,
-                year,
-                month,
-                stored_state(conn, date.today(), weeks, weeks_by_source),
-            )
-            data = {**data, "runs": [*data.get("runs", []), *partial_rows(run_id, key, skipped)]}
-            datasets.append(data)
-            event(log, "month", year=year, month=month, skipped=skipped)
-            return data
-
-        report = run_batches(
-            conn,
-            run_id,
-            selection.batch_keys(),
-            build,
-            identity,
-            after_load=lambda key: _write_exports(conn, out),
-            deadline=settings.deadline(time.monotonic),
+        catalogue = config.load()
+        yield FetchParts(
+            fetcher=Fetcher(client, out / "_cache", reuse_for=3600.0),
+            catalogue=catalogue,
+            connectors=make_connectors(specs, {a.act_id: a.name for a in catalogue.acts}),
+            weeks_by_source={x.id: x.recheck_weeks for x in specs if x.recheck_weeks},
+            requests=requests,
         )
-        event(
-            log,
-            "signals",
-            signals={h: sorted(v) for h, v in fetcher.signals.items()},
-            requests=dict(requests),
+
+
+def fetch_and_load(
+    conn: sqlite3.Connection,
+    out: Path,
+    parts: FetchParts,
+    run_id: str,
+    selection: Selection,
+    settings: RunSettings,
+    identity: SongIdentity,
+) -> tuple[BatchReport, list[dict[str, Any]]]:
+    """Build and load each month. Exports are rewritten after every batch so a timeout keeps them.
+
+    Returns the report and the datasets built, in order."""
+    datasets: list[dict[str, Any]] = []
+
+    def build(key: str) -> dict[str, Any]:
+        year, month = int(key[:4]), int(key[5:])
+        stored = stored_state(
+            conn, date.today(), parts.catalogue.recheck_weeks, parts.weeks_by_source
         )
-    return report
+        data, skipped = build_month(
+            parts.fetcher, parts.catalogue, parts.connectors, year, month, stored
+        )
+        data = {**data, "runs": [*data.get("runs", []), *partial_rows(run_id, key, skipped)]}
+        datasets.append(data)
+        event(log, "month", year=year, month=month, skipped=skipped)
+        return data
+
+    report = run_batches(
+        conn,
+        run_id,
+        selection.batch_keys(),
+        build,
+        identity,
+        after_load=lambda key: _write_exports(conn, out),
+        deadline=settings.deadline(time.monotonic),
+    )
+    event(
+        log,
+        "signals",
+        signals={h: sorted(v) for h, v in parts.fetcher.signals.items()},
+        requests=dict(parts.requests),
+    )
+    return report, datasets
 
 
 def _write_exports(conn: sqlite3.Connection, out: Path) -> None:
@@ -130,14 +155,12 @@ def _write_exports(conn: sqlite3.Connection, out: Path) -> None:
 
 
 def record_run(
-    conn: sqlite3.Connection,
-    row: dict[str, str],
-    datasets: list[dict[str, Any]],
-    identity: SongIdentity,
-) -> None:
+    conn: sqlite3.Connection, row: dict[str, str], identity: SongIdentity
+) -> dict[str, Any]:
+    """Load the run's ledger row. Returns the dataset that holds it."""
     ledger = {"runs": [row]}
-    datasets.append(ledger)
     load_dataset(conn, ledger, identity)
+    return ledger
 
 
 def ledger_note(selection: Selection, chain_id: str, ledger_id: str, url: str | None) -> str:
@@ -156,19 +179,23 @@ def write_stats(out: Path, stats: Any) -> None:
     )
 
 
-def verify_repeatable(
+@dataclass(frozen=True)
+class Repeatability:
+    identical: bool  # a reload and a restart from files changed neither exports nor results
+    stats: Any  # the query results of the loaded store
+
+
+def check_repeatable(
     conn: sqlite3.Connection, out: Path, datasets: list[dict[str, Any]], identity: SongIdentity
-) -> bool:
+) -> Repeatability:
     """Reload and restart from files must change neither exports nor query results."""
     reload = reload_and_compare(conn, datasets, identity, out / "data", out / "data_rerun")
     stats = per_decade(conn)
-    write_stats(out, stats)
     restart = restart_from_files(
         out / "restart.db", out / "data", datasets, identity, out / "data_restart"
     )
-    event(log, "unattached", rows=conn.execute("SELECT * FROM unattached").fetchall())
-    event(log, "counts", counts=str(counts(conn)))
-    return reload.identical and reload.before == restart.digest and stats == restart.stats
+    identical = reload.identical and reload.before == restart.digest and stats == restart.stats
+    return Repeatability(identical, stats)
 
 
 def populate(selection: Selection, settings: RunSettings, out: Path, committed: Path) -> int:
@@ -181,22 +208,25 @@ def populate(selection: Selection, settings: RunSettings, out: Path, committed: 
     ledger_id = settings.ledger_id(chain_id)
     note = ledger_note(selection, chain_id, ledger_id, settings.run_url)
     conn = connect(prepare_workspace(out))
-    datasets: list[dict[str, Any]] = []
-    identity = song_identity(load_sources())
+    specs = load_sources()
+    identity = song_identity(specs)
 
     def row(status: str) -> dict[str, str]:
         return run_row(ledger_id, started, _now(), status, note)
 
     def leave_row(status: str) -> None:
         # a run that did not finish still publishes its months and says how it ended
-        record_run(conn, row(status), datasets, identity)
+        record_run(conn, row(status), identity)
         _write_exports(conn, out)
 
     try:
         # a failed restore has loaded nothing, and exports now would replace the committed files
         restore(conn, out, committed, settings.resume, identity)
         try:
-            report = fetch_and_load(conn, out, chain_id, selection, settings, datasets, identity)
+            with open_fetch_parts(out, specs) as parts:
+                report, datasets = fetch_and_load(
+                    conn, out, parts, chain_id, selection, settings, identity
+                )
             if report.failed:
                 leave_row("failed")
                 event(
@@ -214,8 +244,11 @@ def populate(selection: Selection, settings: RunSettings, out: Path, committed: 
                 event(log, "continue", reason="time budget used", done=len(report.loaded))
                 return 0
             clear_markers(conn)
-            record_run(conn, row("ok"), datasets, identity)
-            repeatable = verify_repeatable(conn, out, datasets, identity)
+            datasets.append(record_run(conn, row("ok"), identity))
+            check = check_repeatable(conn, out, datasets, identity)
+            write_stats(out, check.stats)
+            event(log, "unattached", rows=conn.execute("SELECT * FROM unattached").fetchall())
+            event(log, "counts", counts=str(counts(conn)))
         except KeyboardInterrupt:
             leave_row("cancelled")
             raise
@@ -224,7 +257,7 @@ def populate(selection: Selection, settings: RunSettings, out: Path, committed: 
             raise
     finally:
         conn.close()
-    if not repeatable:
+    if not check.identical:
         event(
             log,
             "failed",
