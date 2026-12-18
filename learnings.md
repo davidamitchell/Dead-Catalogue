@@ -317,3 +317,7 @@ The fixtures all had a Setlist heading, so a check that required one passed ever
 
 The first multi-show repair passed every test and reproduced `data/` from code, yet it was wrong: it treated events that only date-level sources recorded as real shows, and detached 368 records from dates that had one show. The tests compared the repair with itself. An invariant that compares stored numbers with what the connector would derive on a live run (each jerrybase page's place among the date's pages) caught it. For a data repair, test the result against the source's own rule, not only against a rerun of the repair.
 
+
+## 2026-12-18 — A "typical" baseline must be the expectation of the same score
+
+The first excess-surprise baseline was the entropy of the smoothed prior. A real show draws songs from the unsmoothed shares, so its expected score is the cross-entropy of those shares against the smoothed ones; the gap grows with smoothing mass, which is largest in thin early windows, so the "corrected" view still showed an era trend. Check a baseline by computing the median of the corrected value per period on real data: it should sit near zero in every period.

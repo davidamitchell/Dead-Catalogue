@@ -1,0 +1,17 @@
+# Settings for the exploration views on the site (W-0059). Change them here, not in code.
+#
+# Song ids that are segments of a show rather than songs (Drums, Space, Jam, Feedback).
+# Views leave them out of song counts and positions.
+non_song: [jb-26, jb-389, jb-7, jb-1047]
+
+# A setlist shorter than this is a fragment; views can hide fragments. Same length as the
+# "typical setlist" floor in W-0060.
+full_setlist_min_songs: 8
+
+surprise:
+  # A show is compared with the shows of this many whole calendar months before its month.
+  prior_months: 12
+  # Fewer shows than this in that window: no score.
+  min_prior_shows: 10
+  # Add-k smoothing over the song vocabulary, so a song unplayed in the window is finite.
+  smoothing: 0.5

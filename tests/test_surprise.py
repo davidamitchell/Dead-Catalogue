@@ -1,0 +1,59 @@
+"""Surprise and the site file it feeds: rules checked on small hand-made runs of shows."""
+
+from __future__ import annotations
+
+import math
+
+import pytest
+
+from src.showbook import Play, Show
+from src.site import SiteFileTooLargeError, SiteSettings, surprise_view, write_view
+from src.surprise import SurpriseRules, score_shows
+
+RULES = SurpriseRules(
+    prior_months=12, min_prior_shows=2, smoothing=0.5, non_song=frozenset({"drums"})
+)
+
+
+def _show(date: str, songs: list[str]) -> Show:
+    return Show(date, 1, "Venue", "Place", tuple(Play(s, s.title(), "Set 1", False) for s in songs))
+
+
+def test_score_and_baseline_match_a_hand_computed_case():
+    # Prior for March: a and b twice each (4 appearances); vocabulary known by March is a, b, c.
+    shows = [
+        _show("1970-01-01", ["a", "b", "drums"]),
+        _show("1970-02-01", ["a", "b"]),
+        _show("1970-03-01", ["a", "c"]),
+    ]
+    march = score_shows(shows, RULES)[2]
+    bits_a, bits_c = math.log2(5.5 / 2.5), math.log2(5.5 / 0.5)
+    assert march.score == pytest.approx((bits_a + bits_c) / 2, abs=1e-3)
+    assert march.baseline == pytest.approx(bits_a, abs=1e-3)
+    assert [(x.song, x.unheard, x.debut) for x in march.songs] == [
+        ("a", False, False),
+        ("c", True, True),
+    ]
+
+
+def test_the_window_is_the_whole_months_before_and_thin_windows_get_no_score():
+    shows = [
+        _show("1969-01-15", ["z"]),  # 13 months before February 1970: outside its window
+        _show("1969-02-15", ["a"]),
+        _show("1970-01-31", ["a"]),
+        _show("1970-02-01", ["a", "z"]),
+    ]
+    scored = score_shows(shows, RULES)
+    assert [s.score is None for s in scored] == [True, True, False, False]
+    z = scored[3].songs[1]
+    assert (z.song, z.unheard, z.debut) == ("z", True, False)
+
+
+def test_the_view_file_is_byte_identical_across_builds_and_capped(tmp_path, monkeypatch):
+    shows = [_show(f"1970-0{m}-01", ["a", "b"]) for m in range(1, 5)]
+    view = surprise_view(shows, SiteSettings(8, RULES))
+    first = write_view(tmp_path / "1", "surprise", view).read_bytes()
+    assert first == write_view(tmp_path / "2", "surprise", view).read_bytes()
+    monkeypatch.setattr("src.site.MAX_GZIPPED_BYTES", 10)
+    with pytest.raises(SiteFileTooLargeError):
+        write_view(tmp_path / "3", "surprise", view)

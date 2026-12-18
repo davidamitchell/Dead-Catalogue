@@ -1516,20 +1516,21 @@ One item, two parts, done together because the schema review depends on what is 
 
 ## W-0059
 
-status: needing_refinement
+status: active
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-18
 
 ### Outcome
 
-A tested command (`python -m src.main explore --out build/explore`) builds one JSON file per view from the stored data, and the existing Pages site in `docs/` gains a shell (navigation, window picker, data-notes panel) that loads them. Done when:
+Thin first slice (refined 2026-12-18, owner: "quick iterations", "thin slices", "not over testing"). Done when:
 
-1. The command builds additive counts per calendar month (shows, song show counts, song performance counts, pair co-occurrence counts, transition counts), plus per-show records (song set, positions, lineup, surprise inputs) and data notes, as defined below. Every derived statistic (deviation, "common", thresholds, clustering) is computed from the counts summed over the chosen window, in the browser or, for the year and decade presets, at build time.
-2. Two builds on unchanged data produce byte-identical files (tested by hash).
-3. Each aggregate has a test on a small hand-built dataset with known answers (the W-0027 pattern), offline.
-4. No single file exceeds 1 MB gzipped; the build fails above that. If a file would, it is split by decade.
-5. The Pages workflow builds the files at deploy time. Derived files are not committed (the stored exports remain the only stored state, ADR-0011).
-6. A smoke test loads the shell and each file with no console errors.
+1. `python -m src.main site` writes one compact JSON file per view into `docs/data/` from the stored exports, and two builds on unchanged data write identical bytes.
+2. A build fails when any file exceeds 1 MB gzipped.
+3. A Pages workflow builds the files at deploy time and deploys `docs/`; the files are never committed (ADR-0011).
+4. The site has a landing page listing each view with the one question it asks, shared styles in light and dark, and a data-notes line on every view.
+5. At least one view (the first slice of W-0064, surprise) loads on the deployed site with no console errors.
+
+The monthly additive counts, the window picker, and the remaining shared aggregates below are built by the first view item that needs them, not ahead of it.
 
 ### Context
 
@@ -1568,6 +1569,8 @@ Phase 2 base (owner, 2026-12-12). The stored data is too large for a browser, so
 Depends on W-0058 for the resolved setlist (see Owner decisions). The thresholds above (3 shows for stored pairs, 5% and 10 shows for "common", 1 MB) are stated defaults kept in one config file so the owner can change them.
 
 Owner decision (2026-12-13): wait for W-0058; W-0059 starts only once the resolved setlist exists.
+
+- 2026-12-18: Refined to the thin slice above and started (owner's go, 2026-12-18). The original six-point Outcome is in git history; its definitions stay below for the views that need them. The Pages workflow replaces ADR-0024's deploy-from-branch (ADR-0029).
 
 ---
 
@@ -1680,7 +1683,7 @@ Depends on W-0059.
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-18
 
 ### Outcome
 
@@ -1698,6 +1701,10 @@ Variants: the show map by classical MDS against a seeded UMAP; surprise as a tim
 Phase 2 (owner, 2026-12-12). Shows read as documents. Whether the pattern-breaking shows become the new normal a year later is a research question, not a view. It goes to the Research repository if wanted.
 
 Depends on W-0059.
+
+### Notes
+
+- 2026-12-18: Surprise (part 3) is built first, as the W-0059 slice's first view, "Oddities". Finding while building: raw surprise rises with the breadth of the rotation alone, so the view plots excess surprise, the score minus the score expected of a show that follows the prior window's own mix (cross-entropy). A first try used the prior's entropy as the baseline; review showed it left an era bias (smoothing weighs more on thin early windows), so it was replaced. Show map and eras are not started.
 
 ---
 

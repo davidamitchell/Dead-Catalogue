@@ -417,3 +417,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Owner asked for a review of all of PR #10. Two independent reviews (correctness and data; Clean Code and SOLID) passed it with fixes. Owner chose to fix the bug and the design items. jerrybase now stops a month with `NumberingChangedError` when a stored page's show number changed, instead of filing one show under another's number. Design: table groups owned by `schema`, one events-by-date query and transaction helper (`rekey`), one repair-script skeleton (`rebuild`), `populate_run` builds its fetch parts once and returns datasets, the connector module contract is declared in the port, the test-only song identity moved to tests. A re-check passed it; its should-fix (one pass over stored pages) is done. `data/` unchanged; 299 tests pass.
 
+
+## 2026-12-18 — Phase 2 starts: site data layer and the Oddities view (W-0059 slice)
+
+- Owner started phase 2: explore the stored data and grow the Pages site in quick, thin iterations. W-0059 refined to a thin slice and started. Built the `site` command, the `Pages` workflow (ADR-0029, proposed until the owner switches the Pages source to GitHub Actions) and the first view, surprise from W-0064, as "Oddities".
+- An independent review passed it with fixes. The one that mattered: the first baseline (the prior's entropy) left an era bias, so zero did not mean typical; it is now the cross-entropy of the prior's own mix, and the smoothing vocabulary no longer looks ahead. Page copy reads its settings from the data; CI builds the site data on every PR.

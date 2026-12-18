@@ -1,4 +1,4 @@
-"""Command line entry point: load a dataset, export it, and check idempotence."""
+"""Command line entry point: load a dataset, export it, check idempotence, build site data."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from src.export import export_all
 from src.load import counts, load_dataset
 from src.registry import configured_song_identity
 from src.schema import connect
+from src.site import build_site_data
 from src.validate import DatasetError
 from src.verify import reload_and_compare
 
@@ -68,7 +69,15 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("dataset", type=Path)
     p_check.add_argument("--out", type=Path, default=Path("build"))
 
+    p_site = sub.add_parser("site", help="build the data files the Pages site reads")
+    p_site.add_argument("--data", type=Path, default=Path("data"))
+    p_site.add_argument("--out", type=Path, default=Path("docs/data"))
+
     args = parser.parse_args(argv)
+    if args.command == "site":
+        for path in build_site_data(args.data, args.out):
+            print(path)
+        return 0
     identity = configured_song_identity()
     try:
         if args.command == "load":

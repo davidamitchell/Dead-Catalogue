@@ -33,3 +33,6 @@ jobs:
 
       - name: Run tests
         run: python -m pytest tests/ -q
+
+      - name: Build site data
+        run: python -m src.main site --out build/site

@@ -1,0 +1,62 @@
+"""The resolved shows: one setlist and one venue per show, as the site reads them (W-0059).
+
+Which setlist and which venue a show gets is decided by the precedence rules (ADR-0020);
+this module only reads that choice into plain values for the exploration views.
+"""
+
+from __future__ import annotations
+
+import sqlite3
+from dataclasses import dataclass
+
+from src.precedence import Precedence, chosen_setlists, resolve
+
+
+@dataclass(frozen=True)
+class Play:
+    """One row of a show's setlist. `song` is the canonical song id, or "" when unmatched."""
+
+    song: str
+    name: str
+    set_label: str
+    segue: bool
+
+
+@dataclass(frozen=True)
+class Show:
+    date: str
+    number: int
+    venue: str
+    location: str
+    plays: tuple[Play, ...]
+
+
+def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
+    """Every show that has a setlist, in date order, with its chosen setlist and venue."""
+    chosen = chosen_setlists(conn, rules.fields.get("setlist", []))
+    places: dict[tuple[str, int], dict[str, str]] = {}
+    for row in resolve(conn, rules):
+        if row.field in ("venue", "location"):
+            places.setdefault((row.show_date, row.show_number), {})[row.field] = row.value
+    names = dict(conn.execute("SELECT song_id, name FROM songs"))
+    plays: dict[tuple[str, int], list[Play]] = {}
+    for date, number, source, version, label, raw, song_id, segue in conn.execute(
+        "SELECT show_date, show_number, source_id, content_hash, set_label, song_raw, song_id,"
+        " segue FROM performances ORDER BY show_date, show_number, position"
+    ):
+        if chosen.get((date, number)) != (source, version):
+            continue
+        song = song_id or ""
+        plays.setdefault((date, number), []).append(
+            Play(song, names.get(song, raw), label or "", bool(segue))
+        )
+    return [
+        Show(
+            date,
+            number,
+            places.get((date, number), {}).get("venue", ""),
+            places.get((date, number), {}).get("location", ""),
+            tuple(rows),
+        )
+        for (date, number), rows in sorted(plays.items())
+    ]
