@@ -422,3 +422,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Owner started phase 2: explore the stored data and grow the Pages site in quick, thin iterations. W-0059 refined to a thin slice and started. Built the `site` command, the `Pages` workflow (ADR-0029, proposed until the owner switches the Pages source to GitHub Actions) and the first view, surprise from W-0064, as "Oddities".
 - An independent review passed it with fixes. The one that mattered: the first baseline (the prior's entropy) left an era bias, so zero did not mean typical; it is now the cross-entropy of the prior's own mix, and the smoothing vocabulary no longer looks ahead. Page copy reads its settings from the data; CI builds the site data on every PR.
+- Iteration 2: Repertoire view (W-0061 lifelines as a heatmap by year). Self-reviewed; one independent review will cover the iterations together before W-0059 is marked done.

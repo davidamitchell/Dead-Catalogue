@@ -57,3 +57,19 @@ def test_the_view_file_is_byte_identical_across_builds_and_capped(tmp_path, monk
     monkeypatch.setattr("src.site.MAX_GZIPPED_BYTES", 10)
     with pytest.raises(SiteFileTooLargeError):
         write_view(tmp_path / "3", "surprise", view)
+
+
+def test_song_lives_count_shows_per_year_and_find_the_longest_gap():
+    from src.repertoire import song_lives
+
+    shows = [
+        _show("1970-01-01", ["a", "a", "b"]),  # a reprise counts once
+        _show("1970-02-01", ["b"]),
+        _show("1970-03-01", ["b", "drums"]),
+        _show("1971-01-01", ["a"]),
+    ]
+    lives = {life.song: life for life in song_lives(shows, RULES.non_song)}
+    assert set(lives) == {"a", "b"}
+    assert lives["a"].per_year == {1970: 1, 1971: 1}
+    assert lives["a"].longest_gap is not None
+    assert (lives["a"].longest_gap.shows, lives["a"].longest_gap.after) == (2, "1971-01-01")

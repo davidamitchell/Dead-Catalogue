@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repertoire · Dead Catalogue</title>
+  <meta name="claude:search" content="Heatmap of every Grateful Dead song by year, coloured by the share of that year's shows that played it. Sort by first play, by shows played or by longest gap, search for a song, and tap a row for its first and last play and its longest absence.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html" aria-current="page">Repertoire</a>
+  </nav></header>
+  <main>
+    <h1>Repertoire</h1>
+    <p class="lede">One row per song, one column per year. Stronger colour means a larger share of that year's shows played it. Sorted by first play, the rows form a staircase of debuts; sorted by longest gap, the top rows are the songs that came back after the longest absence.</p>
+
+    <div class="controls" role="group" aria-label="View options">
+      <span class="seg" role="group" aria-label="Sort">
+        <button type="button" data-sort="first" aria-pressed="true">First played</button>
+        <button type="button" data-sort="shows" aria-pressed="false">Most played</button>
+        <button type="button" data-sort="gap" aria-pressed="false">Longest gap</button>
+      </span>
+      <label class="check">Find <input type="search" id="find" placeholder="song name" style="font:inherit;font-size:16px;padding:0.3rem 0.5rem;border:1px solid var(--rule);border-radius:6px;background:var(--surface-1);color:var(--text-primary)"></label>
+    </div>
+
+    <section class="chart" aria-label="Songs by year heatmap">
+      <canvas id="heat" role="img" aria-label="Heatmap of songs by year"></canvas>
+      <div class="tooltip" id="tip" role="status"></div>
+      <div class="legend muted" id="legend"></div>
+    </section>
+
+    <section id="detail" aria-live="polite"></section>
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/repertoire.js"></script>
+</body>
+</html>

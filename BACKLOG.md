@@ -1608,7 +1608,7 @@ Not in scope: a synthetic "most typical" setlist, and the travelling-salesman id
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-18
 
 ### Outcome
 
@@ -1627,6 +1627,10 @@ Variants: the river as a stream graph or as small-multiple area charts by song f
 Phase 2 (owner, 2026-12-12). Songs read as species, the repertoire as a population. The river's band widths use activity instead of a "played at least N times" threshold: each play adds 1, which decays with one half-life equal to the median gap (in days) between consecutive plays of the same song across the whole span, fixed per build. The footprint's repertoire size is the plain count of distinct songs played that year.
 
 Depends on W-0059.
+
+### Notes
+
+- 2026-12-18: Lifelines built first as a thin slice (W-0059 iteration 2, "Repertoire"): a song by year heatmap coloured by share of the year's shows, sorted by first play, shows played or longest gap, with search and a per-song detail (first, last, shows, longest gap). A heatmap per year replaces a tick per performance so all songs fit one screen. Bust-out marks, river, footprint and survival are not started.
 
 ---
 

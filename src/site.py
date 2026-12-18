@@ -22,6 +22,7 @@ from src.config import ConfigError
 from src.export import import_all
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
+from src.repertoire import song_lives
 from src.schema import connect
 from src.showbook import Show, resolved_shows
 from src.surprise import SurpriseRules, score_shows
@@ -106,8 +107,41 @@ def surprise_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def repertoire_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Per song: first and last play, shows played, shows per year, and the longest gap."""
+    years = sorted({int(s.date[:4]) for s in shows})
+    shows_per_year = dict.fromkeys(years, 0)
+    for s in shows:
+        shows_per_year[int(s.date[:4])] += 1
+    return {
+        "years": years,
+        "shows_per_year": [shows_per_year[y] for y in years],
+        "songs": [
+            {
+                "name": life.name,
+                "first": life.first,
+                "last": life.last,
+                "shows": life.shows,
+                "per_year": [life.per_year.get(y, 0) for y in years],
+                "gap": [life.longest_gap.shows, life.longest_gap.before, life.longest_gap.after]
+                if life.longest_gap
+                else None,
+            }
+            for life in song_lives(shows, settings.surprise.non_song)
+        ],
+        "notes": {
+            "shows_with_setlist": len(shows),
+            "unmatched_rows": sum(1 for s in shows for p in s.plays if not p.song),
+            "segments": sorted(
+                {p.name for s in shows for p in s.plays if p.song in settings.surprise.non_song}
+            ),
+        },
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
+    "repertoire": repertoire_view,
 }
 
 

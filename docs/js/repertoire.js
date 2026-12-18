@@ -1,0 +1,200 @@
+// Repertoire view: songs by year, coloured by the share of the year's shows that played each.
+// Reads data/repertoire.json, built by `python -m src.main site`.
+"use strict";
+
+const LABEL_W = 170;      // room for song names when rows are tall enough
+const MIN_LABEL_ROW = 13; // row height at which names are drawn
+const MAX_ROW = 18;
+const FIT_HEIGHT = 640;   // all rows fit this height when unfiltered
+
+const state = { data: null, sort: "first", find: "", rows: [], selected: null, layout: null };
+
+function html(tag, text, parent, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) node.textContent = text;
+  if (cls) node.className = cls;
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function dark() {
+  const t = document.documentElement.dataset.theme;
+  return t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+}
+
+// One-hue sequential ramp (reference palette blue), light to dark on light surfaces,
+// dark to light on dark surfaces. Share 0 draws nothing.
+function ramp(share) {
+  const [lo, hi] = dark() ? [[15, 74, 150], [182, 213, 248]] : [[204, 227, 253], [14, 61, 126]];
+  const t = Math.sqrt(share); // spreads the many low shares
+  const c = lo.map((v, i) => Math.round(v + (hi[i] - v) * t));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+function sorted() {
+  const songs = state.data.songs.filter((s) => s.name.toLowerCase().includes(state.find));
+  const by = {
+    first: (a, b) => a.first.localeCompare(b.first) || a.name.localeCompare(b.name),
+    shows: (a, b) => b.shows - a.shows || a.name.localeCompare(b.name),
+    gap: (a, b) => (b.gap ? b.gap[0] : -1) - (a.gap ? a.gap[0] : -1) || a.name.localeCompare(b.name),
+  };
+  return songs.sort(by[state.sort]);
+}
+
+function draw() {
+  const canvas = document.getElementById("heat");
+  const width = Math.max(320, canvas.parentElement.clientWidth);
+  const rows = state.rows;
+  const rowH = Math.min(MAX_ROW, Math.max(1, FIT_HEIGHT / Math.max(rows.length, 1)));
+  const labels = rowH >= MIN_LABEL_ROW;
+  const left = labels ? Math.min(LABEL_W, width * 0.4) : 0;
+  const top = 22;
+  const years = state.data.years;
+  const colW = (width - left) / years.length;
+  const height = top + rows.length * rowH + 4;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+  const g = canvas.getContext("2d");
+  g.scale(ratio, ratio);
+  g.font = "12px system-ui, sans-serif";
+  g.fillStyle = cssVar("--text-secondary");
+  g.textBaseline = "middle";
+  const step = [1, 2, 5, 10].find((k) => k * colW >= 34) || 10;
+  years.forEach((y, j) => {
+    if (y % step === 0 && left + j * colW + 30 <= width) g.fillText(String(y), left + j * colW, 10);
+  });
+  const gap = rowH >= 4 ? 1 : 0;
+  rows.forEach((song, i) => {
+    const y0 = top + i * rowH;
+    if (labels) {
+      g.fillStyle = song === state.selected ? cssVar("--text-primary") : cssVar("--text-secondary");
+      g.fillText(song.name.length > 24 ? song.name.slice(0, 23) + "…" : song.name, 0, y0 + rowH / 2);
+    }
+    song.per_year.forEach((n, j) => {
+      if (!n) return;
+      g.fillStyle = ramp(n / state.data.shows_per_year[j]);
+      g.fillRect(left + j * colW + 0.5, y0, Math.max(colW - 1, 0.5), Math.max(rowH - gap, 1));
+    });
+    if (song === state.selected) {
+      g.strokeStyle = cssVar("--series-2");
+      g.lineWidth = 2;
+      g.strokeRect(left + 1, y0, width - left - 2, Math.max(rowH, 2));
+    }
+  });
+  state.layout = { left, top, rowH, colW };
+}
+
+function hit(evt) {
+  const canvas = document.getElementById("heat");
+  const box = canvas.getBoundingClientRect();
+  const { left, top, rowH, colW } = state.layout;
+  const x = evt.clientX - box.left, y = evt.clientY - box.top;
+  const i = Math.floor((y - top) / rowH), j = Math.floor((x - left) / colW);
+  if (i < 0 || i >= state.rows.length) return null;
+  return { song: state.rows[i], j: x < left ? -1 : j, x, y };
+}
+
+function showTip(evt) {
+  const tip = document.getElementById("tip");
+  const h = hit(evt);
+  if (!h) { tip.style.display = "none"; return; }
+  tip.replaceChildren();
+  if (h.j >= 0 && h.j < state.data.years.length) {
+    const n = h.song.per_year[h.j], total = state.data.shows_per_year[h.j];
+    html("strong", `${n} of ${total} shows`, tip);
+    html("div", `${h.song.name}, ${state.data.years[h.j]}`, tip);
+  } else {
+    html("strong", h.song.name, tip);
+  }
+  html("div", `${h.song.shows} shows, ${h.song.first.slice(0, 4)} to ${h.song.last.slice(0, 4)}`, tip, "muted");
+  const box = document.getElementById("heat").getBoundingClientRect();
+  tip.style.left = `${Math.min(h.x + 12, box.width - 260)}px`;
+  tip.style.top = `${h.y + 12}px`;
+  tip.style.display = "block";
+}
+
+function drawDetail() {
+  const box = document.getElementById("detail");
+  box.replaceChildren();
+  const s = state.selected;
+  if (!s) return;
+  html("h2", s.name, box);
+  const facts = [
+    ["First played", s.first],
+    ["Last played", s.last],
+    ["Shows", String(s.shows)],
+    ["Longest gap", s.gap ? `${s.gap[0]} shows, ${s.gap[1]} to ${s.gap[2]}` : "played once"],
+  ];
+  const table = html("table", null, box);
+  const body = html("tbody", null, table);
+  for (const [k, v] of facts) {
+    const tr = html("tr", null, body);
+    html("th", k, tr);
+    html("td", v, tr);
+  }
+}
+
+function drawLegend() {
+  const box = document.getElementById("legend");
+  box.replaceChildren();
+  html("span", "Share of the year's shows: ", box);
+  for (const share of [0.05, 0.25, 0.5, 0.75, 1]) {
+    const sw = html("span", null, box);
+    sw.style.cssText = `display:inline-block;width:18px;height:10px;margin:0 2px 0 8px;border-radius:2px;background:${ramp(share)}`;
+    html("span", `${Math.round(share * 100)}%`, box);
+  }
+}
+
+function drawNotes() {
+  const n = state.data.notes;
+  document.getElementById("notes").textContent =
+    `${state.rows.length} of ${state.data.songs.length} songs shown, from ${n.shows_with_setlist} shows with a setlist. ` +
+    `A song played twice in one show counts once. ${n.segments.join(", ")} are segments, not songs, and are left out; ` +
+    `${n.unmatched_rows} setlist rows with an unmatched song name are not counted. A gap counts shows with a setlist, so a gap can also be a hole in the data, ` +
+    `and a song name the sources got wrong can make a false gap. Observed, not tested.`;
+}
+
+function render() {
+  state.rows = sorted();
+  for (const b of document.querySelectorAll("[data-sort]")) b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort));
+  draw();
+  drawLegend();
+  drawDetail();
+  drawNotes();
+}
+
+async function main() {
+  try {
+    const res = await fetch("data/repertoire.json");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    state.data = await res.json();
+  } catch (err) {
+    document.getElementById("notes").textContent =
+      `The data file did not load (${err.message}). Build it with: python -m src.main site`;
+    return;
+  }
+  for (const b of document.querySelectorAll("[data-sort]")) b.onclick = () => { state.sort = b.dataset.sort; render(); };
+  const find = document.getElementById("find");
+  find.oninput = () => { state.find = find.value.trim().toLowerCase(); render(); };
+  // Enter picks the first match, so the detail is reachable from the keyboard.
+  find.onkeydown = (e) => { if (e.key === "Enter" && state.rows.length) { state.selected = state.rows[0]; render(); } };
+  const canvas = document.getElementById("heat");
+  canvas.onpointermove = showTip;
+  canvas.onpointerleave = () => { document.getElementById("tip").style.display = "none"; };
+  canvas.onclick = (evt) => {
+    const h = hit(evt);
+    if (h) { state.selected = h.song; render(); document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  };
+  render();
+  let pending = null;
+  window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(draw, 150); });
+}
+
+main();
