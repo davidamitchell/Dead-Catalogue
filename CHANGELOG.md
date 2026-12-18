@@ -9,6 +9,23 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- Setlist variants (ADR-0028, schema v6): `data/` gains `setlist_variants.csv`, `variant_songs.csv` and `variant_sources.csv`, derived from each source's setlist. A show has one variant per distinct list of songs in order; set labels and segues do not make a variant.
+- `scripts/publish.py` refuses to publish a file over 50 MiB, and CI checks the committed files against the same limit.
+- The catalogue holds shows only (ADR-0027, schema v5). `data/recordings.csv`, `data/recording_facts.csv`, the archive.org connector, the recording matching rules and the recording-attachment facts are removed; older databases and files load without them.
+- An event is identified by its date and its show of the day, 1..n in the order played (ADR-0026, supersedes ADR-0017). jerrybase derives the number; schema v4 drops `events.event_id` and `event_lookup`, and older files are still read. Stored numbers were renumbered (`scripts/number_shows_in_order.py`).
+- 185 events that no source with show numbers recorded are gone from `data/`: 184 sat beside the real show of their date and are folded into it, so deadlyarchive and gdshowsdb records on those dates stay attached; one held no record at all. `data/events.csv` has 2,362 events.
+- Every populate leg records a ledger row `populate-<GITHUB_RUN_ID>` with status ok, failed, cancelled or continued and its run URL.
+- `scripts/publish.py` copies only finished `*.csv` files, so a leg killed mid-write cannot commit a `.tmp` file.
+- `src/db.py` is split into `schema`, `validate`, `load` and `derive`; load and import derive tables through one step, and queries and coverage pick a show's setlist through one rule. Output is unchanged.
+
+- The core no longer names any source. jerrybase's act selection (band, act type) and category filter moved from `config/acts.yaml` to its `options` in `config/sources.yaml`; connectors receive their own options and the catalogue act names, not the core configuration. Song ids come from each source's `song_identity`, passed in by the entry points. The committed `data/` is byte-identical.
+- An unknown `act_id` in a source's options is a configuration error.
+
+- `data/` no longer holds deadlyarchive or gdshowsdb facts, setlists or performances on dates with several shows; those dates are in `unattached` with the connector's reason, and conflicts and song aliases are derived again (`scripts/detach_multi_show_dates.py`).
+- Each connector checks that its input still has the structure the source delivers. A changed page or file raises `LayoutError` and loads nothing for that source's month, instead of recording every date as missing and reporting success. `on_error` and the batch runner treat it like a fetch failure.
+- A programming error in a batch now fails the run with its traceback logged. Only fetch, layout and dataset errors are recorded as batch failures and let the run continue.
+- Populate orchestration moved from `scripts/populate.py` into `src/populate_run.py`, `src/runplan.py` and `src/verify.py`; one idempotence check serves `src.main check` and the populate run. CLI and environment variables are unchanged.
+
 - `data/catalogue.json` is no longer written. It duplicated the CSV files and passed GitHub's 100 MB limit, which got a push rejected. The CSV files hold every table.
 - jerrybase and deadlists leave out a setlist entry that has no song name instead of failing the whole month.
 - A 401, a 403 or a verification challenge now stops requests to that host until the cool-off ends (ADR-0025). A source skipped by `on_error: skip` adds a `partial` row to `runs.csv` naming the source and month.
@@ -19,6 +36,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 - Documentation brought up to date: README (how to run a populate, where data lands, the site), architecture (runs and publishing), quality plan, sources (Last.fm candidate), ADR-0022 status note, and the repository instructions.
 
 ### Added
+- CI tests the committed data against its rules (`tests/test_data_invariants.py`) and runs `mypy src`.
 - The fetcher keeps credentials in URL query parameters (`api_key`, `token` and similar) out of logs, errors and the cache, and silences httpx's own URL logging.
 - A one-off Last.fm probe workflow (`lastfm-spike`) for the owner's listening (W-0056).
 - A minimal static site in `docs/index.html`, published by pointing GitHub Pages at a branch and `/docs` (ADR-0024).

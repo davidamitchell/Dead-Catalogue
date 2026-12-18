@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import sqlite3
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -16,7 +17,7 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
-from src.db import SINGLE_VALUED_FIELDS
+from src.schema import SINGLE_VALUED_FIELDS
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "precedence.yaml"
 
@@ -78,3 +79,27 @@ def resolve(conn: sqlite3.Connection, rules: Precedence) -> list[Resolved]:
             value, status = next(iter(by_source[source])), "resolved"
         out.append(Resolved(date, number, name, value, source, status))
     return out
+
+
+def chosen_setlists(
+    conn: sqlite3.Connection, preference: Sequence[str]
+) -> dict[tuple[str, int], tuple[str, str]]:
+    """Per event, the setlist version used for it, as (source, content hash). Its setlist
+    variant is the one `variant_sources` maps that version to (ADR-0028).
+
+    The `setlist` rule: the first source in `preference` that has a setlist for the event.
+    Within that source the highest content hash is taken, an arbitrary but repeatable pick
+    until W-0022 records which version is current. Sources not in `preference` are not used.
+    """
+    ranks = {source: rank for rank, source in reversed(list(enumerate(preference)))}
+    best: dict[tuple[str, int], tuple[int, str, str]] = {}
+    for date, number, source, version in conn.execute(
+        "SELECT show_date, show_number, source_id, MAX(content_hash) FROM performances"
+        " GROUP BY show_date, show_number, source_id"
+    ):
+        if source not in ranks:
+            continue
+        current = best.get((date, number))
+        if current is None or ranks[source] < current[0]:
+            best[(date, number)] = (ranks[source], source, version)
+    return {event: (source, version) for event, (_, source, version) in best.items()}

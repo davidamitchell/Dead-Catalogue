@@ -8,17 +8,33 @@ from __future__ import annotations
 
 import importlib
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 from typing import Any
 
 import yaml
 
 from src.config import ConfigError
-from src.connector import INCOMPLETE, Batch, Connector, Period, ReadContext
+from src.connector import (
+    INCOMPLETE,
+    MULTI_SHOW_RULE_OFFER,
+    SONG_IDENTITY_OFFER,
+    ActNames,
+    Batch,
+    Connector,
+    DateLevelRule,
+    LayoutError,
+    NumberingChangedError,
+    Period,
+    ReadContext,
+    SongIdentity,
+)
 from src.fetch import FetchError
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "sources.yaml"
 READERS = ("remote", "local")
+# what on_error: skip steps over: the source could not be reached, or no longer looks right
+SOURCE_FAILURES = (FetchError, LayoutError, NumberingChangedError)
 
 
 @dataclass(frozen=True)
@@ -100,7 +116,6 @@ class Guarded:
         self._inner = inner
         self._spec = spec
         self.source_id = inner.source_id
-        self.kind = inner.kind
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self._inner, name)
@@ -109,40 +124,69 @@ class Guarded:
         years = self._spec.years
         return years is not None and not years[0] <= period.year <= years[1]
 
-    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
-        if self._outside(period):
-            return set()
-        try:
-            return self._inner.new_dates(period, ctx)
-        except FetchError:
-            if self._spec.on_error == "skip":
-                return None
-            raise
-
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         if self._outside(period):
             return Batch(data={}, skipped=[(period.prefix, f"{self.source_id}: outside years")])
         try:
             return self._inner.read(period, ctx)
-        except FetchError as exc:
+        except SOURCE_FAILURES as exc:
             if self._spec.on_error != "skip":
                 raise
             reason = f"{INCOMPLETE}: {self.source_id} skipped after {exc}"
             return Batch(data={}, skipped=[(period.prefix, reason)])
 
 
-def make_connectors(specs: list[SourceSpec]) -> list[Connector]:
-    """Build each enabled connector, in the configured order."""
+def _factory_module(spec: SourceSpec) -> Any:
+    module_name, _, _ = spec.factory.partition(":")
+    try:
+        return importlib.import_module(module_name)
+    except ImportError as exc:
+        raise ConfigError(f"{spec.id}: cannot load {spec.factory}: {exc}") from exc
+
+
+def date_level_rules(specs: list[SourceSpec]) -> dict[str, DateLevelRule]:
+    """The rule of every configured source whose connector has no show number (enabled or not)."""
+    rules = {spec.id: MULTI_SHOW_RULE_OFFER.read(_factory_module(spec)) for spec in specs}
+    return {source_id: rule for source_id, rule in rules.items() if rule is not None}
+
+
+@cache
+def configured_song_identity() -> SongIdentity:
+    """The song identity of every configured source, enabled or not, from config/sources.yaml."""
+    return song_identity(load_sources())
+
+
+def song_identity(specs: list[SourceSpec]) -> SongIdentity:
+    """Resolve (source id, song reference) to a canonical song id, or None.
+
+    A connector module that names songs by a reference of its own offers `song_identity(ref)`
+    (SONG_IDENTITY_OFFER in src/connector.py); sources that do not offer one never claim a song.
+    """
+    by_source = {s.id: SONG_IDENTITY_OFFER.read(_factory_module(s)) for s in specs}
+
+    def identity(source_id: str, ref: str) -> str | None:
+        resolve = by_source.get(source_id)
+        return resolve(ref) if resolve is not None and ref else None
+
+    return identity
+
+
+def make_connectors(specs: list[SourceSpec], act_names: ActNames) -> list[Connector]:
+    """Build each enabled connector, in the configured order.
+
+    Each factory is called as `create(source_id, reader, options, act_names)`; a connector that
+    names acts in its options checks them against `act_names` (the acts the catalogue holds).
+    """
     made: list[Connector] = []
     for spec in specs:
         if not spec.enabled:
             continue
-        module_name, _, function = spec.factory.partition(":")
+        _, _, function = spec.factory.partition(":")
         try:
-            factory = getattr(importlib.import_module(module_name), function)
-        except (ImportError, AttributeError) as exc:
+            factory = getattr(_factory_module(spec), function)
+        except AttributeError as exc:
             raise ConfigError(f"{spec.id}: cannot load {spec.factory}: {exc}") from exc
-        connector = factory(spec.id, spec.reader, spec.options)
+        connector = factory(spec.id, spec.reader, spec.options, act_names)
         guarded = spec.years is not None or spec.on_error != "fail"
         made.append(Guarded(connector, spec) if guarded else connector)
     return made

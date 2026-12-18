@@ -1,6 +1,6 @@
 """Which stored pages need no request this run (W-0039).
 
-Neither jerrybase nor deadlists says when a page changed, so a stored page is
+No source says when a page changed, so a stored page is
 fetched again on a rolling schedule: each key falls due once every `weeks` weeks, at
 a week derived from a hash of the key. No state is kept, and a run on any day of a
 week gives the same answer.
@@ -27,18 +27,19 @@ def stored_state(
     weeks: int,
     per_source: Mapping[str, int] | None = None,
 ) -> Stored:
-    """Stored pages not due for a recheck, and stored recordings, each keyed by source.
+    """Stored pages not due for a recheck, keyed by source.
 
     `per_source` overrides `weeks` for the sources it names."""
     pages: dict[str, set[tuple[str, int]]] = {}
-    for day, number, source in conn.execute(
-        "SELECT DISTINCT show_date, show_number, source_id FROM setlist_versions"
+    numbers: dict[str, dict[str, tuple[str, int]]] = {}
+    for day, number, source, ref, has_setlist in conn.execute(
+        "SELECT show_date, show_number, source_id, source_ref, MAX(setlist)"
+        " FROM (SELECT show_date, show_number, source_id, source_ref, 0 AS setlist FROM facts"
+        " UNION ALL SELECT show_date, show_number, source_id, source_ref, 1 FROM setlist_versions)"
+        " GROUP BY show_date, show_number, source_id, source_ref"
     ):
-        if not due(
-            f"{day.replace('-', '')}-{number:02d}", today, (per_source or {}).get(source, weeks)
-        ):
+        numbers.setdefault(source, {})[ref] = (day, number)
+        weeks_for = (per_source or {}).get(source, weeks)
+        if has_setlist and not due(f"{day.replace('-', '')}-{number:02d}", today, weeks_for):
             pages.setdefault(source, set()).add((day, number))
-    recordings: dict[str, set[str]] = {}
-    for source, recording in conn.execute("SELECT source_id, recording_id FROM recordings"):
-        recordings.setdefault(source, set()).add(recording)
-    return Stored(pages=pages, recordings=recordings)
+    return Stored(pages=pages, numbers=numbers)

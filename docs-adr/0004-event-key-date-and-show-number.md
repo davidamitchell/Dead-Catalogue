@@ -12,6 +12,8 @@ superseded_by: ""
 
 Accepted
 
+Amended in part by [ADR-0027](0027-shows-only-recordings-removed.md) on 2026-12-14: recordings are no longer stored, so POS-003 and NEG-002 (attaching recordings by date) no longer apply.
+
 ## Context
 
 Every source describes the same performances, and each fact has to attach to one event. The sources disagree on venue: the same show can carry different venue names or spellings across sources. Some dates have two shows, such as the early and late shows on 1970-02-14, and these must be two events. A key that includes the venue would split one real show into several events, or merge nothing, whenever sources spell the venue differently.

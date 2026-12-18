@@ -12,6 +12,8 @@ superseded_by: ""
 
 Accepted. Implements W-0039.
 
+Amended in part by [ADR-0027](0027-shows-only-recordings-removed.md) on 2026-12-14: the archive.org rule and the refetch of a page whose date has a new recording are gone; a stored page is fetched again only when the rolling recheck makes it due.
+
 ## Context
 
 No source sends ETag or Last-Modified on the pages used, and jerrybase and deadlists have no sitemap (spike run 47606543532). A persisted HTTP cache would never get a 304, so it saves nothing.

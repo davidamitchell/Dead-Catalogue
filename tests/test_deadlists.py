@@ -6,10 +6,12 @@ from pathlib import Path
 
 import httpx
 
-from src.db import connect, load_dataset
+from src.dataset import merge_rows
 from src.fetch import Fetcher
-from src.pipeline import _merge
+from src.load import load_dataset
+from src.schema import connect
 from src.sources import deadlists, jerrybase
+from tests.helpers import no_song_identity
 
 FIX = Path(__file__).parent / "fixtures"
 SHOW = (FIX / "deadlists" / "show_1114_embed.html").read_text(encoding="utf-8")
@@ -30,13 +32,6 @@ def _fetcher(tmp_path, show_html=SHOW, show_status=200):
         transport=httpx.MockTransport(handler), headers={"user-agent": "t (+https://x.test)"}
     )
     return Fetcher(client, tmp_path / "cache", sleep=lambda _s: None)
-
-
-def test_year_list_gives_one_show_id_per_date():
-    rows = deadlists.parse_year(YEAR)
-    ids = {r.show_date: r.show_id for r in rows}
-    assert ids["1977-05-08"] == "1114"
-    assert len(ids) == len(rows)
 
 
 def test_show_has_sets_segues_and_the_page_total():
@@ -83,13 +78,13 @@ def test_truncated_page_is_not_loaded(tmp_path):
 
 def test_two_sources_give_two_setlist_versions_and_no_first_source_wins(tmp_path):
     event = jerrybase.parse_event(
-        (FIX / "jerrybase" / "event_19770508-01.html").read_text(encoding="utf-8"), "19770508-01"
+        (FIX / "jerrybase" / "event_19770508-01.html").read_text(encoding="utf-8"), "19770508-01", 1
     )
     data = jerrybase.to_dataset([event])
     part, _ = deadlists.collect(_fetcher(tmp_path), 1977, [("1977-05-08", 1, "Grateful Dead")])
-    _merge(data, part)
+    merge_rows(data, part)
     conn = connect(tmp_path / "x.db")
-    load_dataset(conn, data)
+    load_dataset(conn, data, no_song_identity)
     sources = {
         r[0]
         for r in conn.execute(

@@ -1,12 +1,7 @@
-# Acts to collect. Add a band here to collect it; no code change is needed.
-# `sources` holds each connector's own options for this act (how it names the act).
-include_categories: [Public]
+# Acts the catalogue holds. How each source finds an act is that source's own option
+# in config/sources.yaml, so this file names no source.
 # A stored page is fetched again once every this many weeks; the sites do not say when a page changes.
 recheck_weeks: 8
 acts:
   - act_id: grateful_dead
     name: Grateful Dead
-    sources:
-      jerrybase:
-        band: Grateful Dead
-        act_type: GD

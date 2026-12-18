@@ -3,28 +3,28 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
 
-from src.db import DatasetError, connect, counts, load_dataset
+from src.connector import SongIdentity
 from src.export import export_all
+from src.load import counts, load_dataset
+from src.registry import configured_song_identity
+from src.schema import connect
+from src.validate import DatasetError
+from src.verify import reload_and_compare
 
 
-def _digest(files: list[Path]) -> dict[str, str]:
-    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
-
-
-def load_file(db: Path, dataset: Path) -> None:
+def load_file(db: Path, dataset: Path, identity: SongIdentity) -> None:
     conn = connect(db)
     try:
-        load_dataset(conn, json.loads(dataset.read_text(encoding="utf-8")))
+        load_dataset(conn, json.loads(dataset.read_text(encoding="utf-8")), identity)
     finally:
         conn.close()
 
 
-def check(dataset: Path, out_dir: Path) -> int:
+def check(dataset: Path, out_dir: Path, identity: SongIdentity) -> int:
     """Load the dataset twice into a fresh database and compare the exports.
 
     Exit status 0 means the second run changed no rows and no export bytes.
@@ -36,17 +36,16 @@ def check(dataset: Path, out_dir: Path) -> int:
 
     conn = connect(db)
     try:
-        first_counts = load_dataset(conn, data)
-        first = _digest(export_all(conn, out_dir / "run1"))
-        second_counts = load_dataset(conn, data)
-        second = _digest(export_all(conn, out_dir / "run2"))
+        first_counts = load_dataset(conn, data, identity)
+        reload = reload_and_compare(conn, [data], identity, out_dir / "run1", out_dir / "run2")
+        second_counts = reload.loads[0]
         final = counts(conn)
     finally:
         conn.close()
 
     print(f"run 1 rows: {first_counts}")
     print(f"run 2 rows: {second_counts}")
-    if first_counts != second_counts or first != second or final != second_counts:
+    if first_counts != second_counts or not reload.identical or final != second_counts:
         print("FAIL: second run changed rows or exports", file=sys.stderr)
         return 1
     print("OK: second run gave identical rows and identical exports")
@@ -70,9 +69,10 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--out", type=Path, default=Path("build"))
 
     args = parser.parse_args(argv)
+    identity = configured_song_identity()
     try:
         if args.command == "load":
-            load_file(args.db, args.dataset)
+            load_file(args.db, args.dataset, identity)
             return 0
         if args.command == "export":
             conn = connect(args.db)
@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
             finally:
                 conn.close()
             return 0
-        return check(args.dataset, args.out)
+        return check(args.dataset, args.out, identity)
     except DatasetError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

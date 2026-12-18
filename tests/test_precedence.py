@@ -5,9 +5,11 @@ from __future__ import annotations
 import pytest
 
 from src.config import ConfigError
-from src.db import connect, load_dataset
 from src.export import table_rows
+from src.load import load_dataset
 from src.precedence import Precedence, load_precedence, resolve
+from src.schema import connect
+from tests.helpers import no_song_identity
 
 
 def _db(*facts: tuple[str, str, str]):
@@ -31,6 +33,7 @@ def _db(*facts: tuple[str, str, str]):
                 for f, v, s in facts
             ],
         },
+        no_song_identity,
     )
     return conn
 
@@ -92,7 +95,3 @@ def test_the_rule_file_is_validated(tmp_path):
     path.write_text("nothing: 1")
     with pytest.raises(ConfigError):
         load_precedence(path)
-
-
-def test_the_committed_rules_load():
-    assert "venue" in load_precedence().fields

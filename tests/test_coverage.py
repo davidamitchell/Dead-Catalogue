@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from src.coverage import Reference, coverage, load_reference
-from src.db import connect, load_dataset
+from src.coverage import Reference, coverage
+from src.load import load_dataset
+from src.schema import connect
+from tests.helpers import no_song_identity
 
 
 def _db():
@@ -38,6 +40,7 @@ def _db():
                 },
             ],
         },
+        no_song_identity,
     )
     return conn
 
@@ -56,8 +59,3 @@ def test_ratios_against_the_published_totals_are_reported():
     got = coverage(_db(), Reference(shows=6, songs=10), ["a", "b"])
     assert (got["shows_vs_published"], got["entries_vs_published"]) == (0.5, 0.5)
     assert got["events_without_setlist"] == 1
-
-
-def test_the_committed_reference_names_its_sources():
-    ref = load_reference()
-    assert ref.shows > 0 and ref.songs > 0 and ref.shows_source and ref.songs_source

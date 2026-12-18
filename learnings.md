@@ -304,3 +304,16 @@ I described a table's size from its row count without reading its columns, and w
 ## 2026-12-12 — A design is only a design until the build is checked against it
 
 The design says setlists are one version per source and that precedence resolves them. The build stored every version and resolved only inside queries, and nobody compared the stored tables with the design. After each slice, read the stored tables beside the design page. Do not start fixes the owner has not asked for.
+
+## 2026-12-13 — Data the code cannot rebuild
+
+The seed rows for date-level sources on multi-show dates came from a script that was not committed, and the committed connectors would not produce them. Passing tests and a byte-identical export round trip did not catch it, because both start from the committed data. Check that stored rows can be produced by the code, not only reloaded.
+
+## 2026-12-13 — A layout check must come from the live site, not the fixtures
+
+The fixtures all had a Setlist heading, so a check that required one passed every test, while live jerrybase pages for events with no known setlist have none. Check a structural marker against a few live pages of different kinds before making it mandatory. Separately, `record_lookup` only adds rows, so deleting facts leaves stale `event_lookup` rows unless the delete removes them.
+
+## 2026-12-14 — Check a repair against what a live run would produce
+
+The first multi-show repair passed every test and reproduced `data/` from code, yet it was wrong: it treated events that only date-level sources recorded as real shows, and detached 368 records from dates that had one show. The tests compared the repair with itself. An invariant that compares stored numbers with what the connector would derive on a live run (each jerrybase page's place among the date's pages) caught it. For a data repair, test the result against the source's own rule, not only against a rerun of the repair.
+

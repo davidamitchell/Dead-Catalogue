@@ -1,8 +1,8 @@
 """Coverage: the catalogue against published totals (W-0027).
 
-One setlist per event is counted, taken from the first source in `preference` that
-has one, so two sources describing one show are not counted twice. The published
-totals come from `config/coverage_reference.yaml` and are only compared, never loaded.
+One setlist per event is counted, picked by `chosen_setlists` (src/precedence.py), so
+two sources describing one show are not counted twice. The published totals come from
+`config/coverage_reference.yaml` and are only compared, never loaded.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
+from src.precedence import chosen_setlists
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "coverage_reference.yaml"
 
@@ -39,28 +40,19 @@ def load_reference(path: Path = DEFAULT_PATH) -> Reference:
 
 
 def coverage(conn: sqlite3.Connection, ref: Reference, preference: list[str]) -> dict[str, Any]:
-    ranks = {s: i for i, s in enumerate(preference)}
-    best: dict[tuple[str, int], tuple[int, str]] = {}
-    for date, number, source in conn.execute(
-        "SELECT DISTINCT show_date, show_number, source_id FROM performances"
-    ):
-        if source in ranks and (
-            (date, number) not in best or ranks[source] < best[(date, number)][0]
-        ):
-            best[(date, number)] = (ranks[source], source)
+    chosen = chosen_setlists(conn, preference)
     entries = 0
-    for (date, number), (_, source) in best.items():
-        entries += conn.execute(
-            "SELECT COUNT(*) FROM performances WHERE show_date=? AND show_number=? AND source_id=?"
-            " AND content_hash=(SELECT MAX(content_hash) FROM performances"
-            " WHERE show_date=? AND show_number=? AND source_id=?)",
-            (date, number, source, date, number, source),
-        ).fetchone()[0]
+    for date, number, source, version, songs in conn.execute(
+        "SELECT show_date, show_number, source_id, content_hash, COUNT(*) FROM performances"
+        " GROUP BY show_date, show_number, source_id, content_hash"
+    ):
+        if chosen.get((date, number)) == (source, version):
+            entries += songs
     events = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
     return {
         "events": events,
-        "events_with_setlist": len(best),
-        "events_without_setlist": events - len(best),
+        "events_with_setlist": len(chosen),
+        "events_without_setlist": events - len(chosen),
         "setlist_entries": entries,
         "published_shows": ref.shows,
         "published_entries": ref.songs,

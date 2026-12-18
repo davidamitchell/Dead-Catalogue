@@ -19,12 +19,17 @@ on:
   pull_request:
     paths:
       - scripts/populate.py
+      - src/populate_run.py
+      - src/runplan.py
+      - src/verify.py
+      - src/batches.py
+      - src/registry.py
+      - src/connector.py
       - src/pipeline.py
       - src/fetch.py
       - src/sources/**
       - src/config.py
       - config/**
-      - src/matching.py
       - .github/workflows/populate.yml
 
 permissions:

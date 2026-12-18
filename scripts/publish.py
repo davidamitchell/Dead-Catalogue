@@ -16,6 +16,9 @@ import time
 from pathlib import Path
 
 PUSH_ATTEMPTS = 4
+# GitHub warns about a file over 50 MiB and rejects one over 100 MiB. Refusing at the
+# warning line leaves room to split a table before a push is ever rejected.
+MAX_FILE_BYTES = 50 * 1024 * 1024
 
 
 def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -29,6 +32,9 @@ def publish(repo: Path, src: Path, message: str) -> bool:
         raise ValueError("no branch is checked out")
     if not src.is_dir() or not any(src.iterdir()):
         return False
+    too_big = [p.name for p in src.glob("*.csv") if p.stat().st_size > MAX_FILE_BYTES]
+    if too_big:
+        raise ValueError(f"over {MAX_FILE_BYTES} bytes, split before publishing: {too_big}")
     unpushed = False
     for attempt in range(PUSH_ATTEMPTS):
         # Start from the branch as it is now and lay this leg's exports on top. The exports
@@ -39,7 +45,8 @@ def publish(repo: Path, src: Path, message: str) -> bool:
         data = repo / "data"
         data.mkdir(exist_ok=True)
         for path in src.iterdir():
-            if path.is_file():
+            # only finished table files: a leg killed mid-write can leave a *.csv.tmp behind
+            if path.is_file() and path.suffix == ".csv":
                 shutil.copy2(path, data / path.name)
         _git(repo, "add", "data")
         if _git(repo, "diff", "--cached", "--quiet", check=False).returncode == 0:

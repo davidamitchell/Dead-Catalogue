@@ -1,14 +1,16 @@
 ---
 title: "ADR-0017: One universal event id, with a lookup table from each source's own reference"
-status: "Accepted"
+status: "Superseded"
 date: "2026-12-06"
 authors: "David Mitchell"
 tags: ["architecture", "decision", "schema"]
 supersedes: ""
-superseded_by: ""
+superseded_by: "0026"
 ---
 
 ## Status
+
+Superseded by [ADR-0026](0026-derived-event-id-show-of-the-day.md) on 2026-12-14: the event id is derived from the date and the show of the day; the random id and the lookup table are removed.
 
 Accepted 2026-12-07 by the project owner. It replaces the show-number rule in ADR-0004 (the rule that venue is never part of the key stays).
 

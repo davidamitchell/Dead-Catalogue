@@ -33,8 +33,7 @@ def ours(year: str) -> dict[str, Any]:
     events = [e for e in rows("events.csv") if e["show_date"].startswith(year)]
     facts = [f for f in rows("facts.csv") if f["show_date"].startswith(year)]
     perf = [p for p in rows("performances.csv") if p["show_date"].startswith(year)]
-    recs = [r for r in rows("recordings.csv") if (r["show_date"] or "").startswith(year)]
-    return {"events": events, "facts": facts, "perf": perf, "recs": recs}
+    return {"events": events, "facts": facts, "perf": perf}
 
 
 def gdshowsdb(year: str) -> dict[str, dict[str, Any]]:
@@ -156,20 +155,6 @@ def main() -> None:
             for st in v.get(":sets") or []
             for s in st[":songs"]
         ),
-    }
-
-    # Recordings: archive identifiers named by deadlyarchive against ours
-    ours_ids = {r["recording_id"] for r in mine["recs"]}
-    named: set[str] = set()
-    for r in da_shows:
-        for url in json.loads(r["ia_sources"] or "[]"):
-            named.add(url.rsplit("/", 1)[-1])
-    report["recordings"] = {
-        "ours": len(ours_ids),
-        "deadlyarchive_named": len(named),
-        "named_and_ours": len(named & ours_ids),
-        "named_not_ours": len(named - ours_ids),
-        "ours_not_named": len(ours_ids - named),
     }
     print(json.dumps(report, indent=1, default=str))
 

@@ -14,10 +14,11 @@ from collections.abc import Container
 from dataclasses import dataclass
 from typing import Any
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
-from src.config import ConfigError
-from src.connector import Batch, Kind, Period, ReadContext
+from src.connector import NO_ACT_NAMES, ActNames, Batch, LayoutError, Period, ReadContext
+from src.connector_kit import ShowsConnector, require_reader
+from src.dataset import Skips, labelled, new_dataset, setlist_row, show_facts
 from src.fetch import Fetcher, FetchError
 
 SOURCE_ID = "deadlists"
@@ -53,21 +54,23 @@ def show_url(show_id: str) -> str:
     return f"{BASE}/index.php?show={show_id}&embed=1"
 
 
+def _year_row(card: Tag) -> YearRow:
+    date = card.find("strong")
+    holder = card.select_one("[data-url]")
+    match = DATE.match(date.get_text(strip=True)) if date else None
+    ref = SHOW_ID.search(str(holder["data-url"])) if holder else None
+    if match is None or ref is None:
+        raise LayoutError("deadlists year page: a show card has no date or show link")
+    month, day, year = (int(g) for g in match.groups())
+    return YearRow(ref.group(1), f"{year:04d}-{month:02d}-{day:02d}")
+
+
 def parse_year(html: str) -> list[YearRow]:
-    rows = []
-    soup = BeautifulSoup(html, "html.parser")
-    for card in soup.select("article.show-card"):
-        date = card.find("strong")
-        holder = card.select_one("[data-url]")
-        if date is None or holder is None:
-            continue
-        match = DATE.match(date.get_text(strip=True))
-        ref = SHOW_ID.search(str(holder["data-url"]))
-        if match is None or ref is None:
-            continue
-        month, day, year = (int(g) for g in match.groups())
-        rows.append(YearRow(ref.group(1), f"{year:04d}-{month:02d}-{day:02d}"))
-    return rows
+    """Read a year page. Raises LayoutError when it has no show cards or a card is unreadable."""
+    cards = BeautifulSoup(html, "html.parser").select("article.show-card")
+    if not cards:
+        raise LayoutError("deadlists year page: no article.show-card found")
+    return [_year_row(card) for card in cards]
 
 
 def _set_label(heading: str) -> str:
@@ -88,11 +91,15 @@ def parse_show(html: str, show_id: str) -> Show:
         found = soup.select_one(selector)
         return found.get_text(strip=True) if found else ""
 
+    band = text_of("p.band-label")
+    total = TOTAL.match(text_of("p.show-total"))
+    panels = soup.select("section.set")
+    if not band or total is None or not panels:
+        raise LayoutError(f"deadlists show page {show_id}: band, song total or sets not found")
     city = text_of('a[href*="type=city"]')
     state = text_of('a[href*="type=state"]')
-    total = TOTAL.match(text_of("p.show-total"))
     songs: list[dict[str, Any]] = []
-    for panel in soup.select("section.set"):
+    for panel in panels:
         heading = panel.find("h2")
         if heading is None:
             continue
@@ -107,10 +114,10 @@ def parse_show(html: str, show_id: str) -> Show:
             songs.append({"set": label, "position": len(songs) + 1, "song": name, "segue": segue})
     return Show(
         show_id=show_id,
-        band=text_of("p.band-label"),
+        band=band,
         venue=text_of('a[href*="type=venue"]'),
         location=", ".join(part for part in (city, state) if part),
-        declared_total=int(total.group(1)) if total else -1,
+        declared_total=int(total.group(1)),
         songs=songs,
     )
 
@@ -120,6 +127,7 @@ def collect(
     year: int,
     wanted: list[tuple[str, int, str]],
     held: Container[tuple[str, int]] = (),
+    source_id: str = SOURCE_ID,
 ) -> tuple[dict[str, Any], list[tuple[str, str]]]:
     """Setlists and venue facts for the wanted (date, show number, band name) shows.
 
@@ -127,26 +135,15 @@ def collect(
 
     Returns (dataset part, skipped [(date, reason)]).
     """
-    data: dict[str, Any] = {
-        "sources": [{"source_id": SOURCE_ID, "name": SOURCE_NAME}],
-        "facts": [],
-        "setlists": [],
-        "unattached": [],
-    }
-    skipped: list[tuple[str, str]] = []
-
-    def skip(date: str, reason: str, ref: str) -> None:
-        skipped.append((date, reason))
-        data["unattached"].append(
-            {"source_id": SOURCE_ID, "source_ref": ref, "show_date": date, "reason": reason}
-        )
-
+    data = new_dataset(source_id, SOURCE_NAME)
+    skips = Skips(source_id, data)
+    skip = skips.record
     try:
         rows = parse_year(fetcher.get(year_url(year)).text)
     except FetchError as exc:
         for date, _number, _band in wanted:
             skip(date, f"year list fetch failed: {exc}", year_url(year))
-        return data, skipped
+        return data, skips.skipped
     by_date: dict[str, list[YearRow]] = {}
     for row in rows:
         by_date.setdefault(row.show_date, []).append(row)
@@ -176,43 +173,31 @@ def collect(
         if not show.songs or show.declared_total != len(show.songs):
             skip(date, f"parsed {len(show.songs)} songs, page says {show.declared_total}", ref)
             continue
-        key = {"show_date": date, "show_number": number}
-        data["setlists"].append(
-            {**key, "source_id": SOURCE_ID, "source_ref": ref, "songs": show.songs}
-        )
-        for name, value in (("venue", show.venue), ("location", show.location)):
-            if value:
-                data["facts"].append(
-                    {
-                        **key,
-                        "field": name,
-                        "value": value,
-                        "source_id": SOURCE_ID,
-                        "source_ref": ref,
-                    }
-                )
-    return data, skipped
+        data["setlists"].append(setlist_row(source_id, date, number, ref, show.songs))
+        fields = {"venue": show.venue, "location": show.location}
+        data["facts"] += show_facts(source_id, date, number, ref, fields)
+    return data, skips.skipped
 
 
-class DeadlistsConnector:
+class DeadlistsConnector(ShowsConnector):
     """Shows connector that follows: setlists and venue facts for shows other connectors found."""
 
-    kind: Kind = "shows"
-
     def __init__(self, source_id: str = SOURCE_ID) -> None:
-        self.source_id = source_id
-
-    def new_dates(self, period: Period, ctx: ReadContext) -> set[str] | None:
-        return set()
+        super().__init__(source_id)
 
     def read(self, period: Period, ctx: ReadContext) -> Batch:
         wanted = [(s.show_date, s.show_number, s.act_name) for s in ctx.shows]
-        data, not_added = collect(ctx.fetcher, period.year, wanted, ctx.stored.held(self.source_id))
-        skipped = [(date, f"deadlists: {reason}") for date, reason in not_added]
-        return Batch(data=data, skipped=skipped)
+        data, not_added = collect(
+            ctx.fetcher, period.year, wanted, ctx.stored.held(self.source_id), self.source_id
+        )
+        return Batch(data=data, skipped=labelled(self.source_id, not_added))
 
 
-def create(source_id: str, reader: str, options: dict[str, Any]) -> DeadlistsConnector:
-    if reader != "remote":
-        raise ConfigError(f"{source_id}: the {reader} reader is not built yet")
+def create(
+    source_id: str,
+    reader: str,
+    options: dict[str, Any],
+    act_names: ActNames = NO_ACT_NAMES,
+) -> DeadlistsConnector:
+    require_reader(source_id, reader, "remote")
     return DeadlistsConnector(source_id)

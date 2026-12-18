@@ -6,8 +6,10 @@ pairs left out, repeatability), not whether real catalogue numbers are right.
 
 from __future__ import annotations
 
-from src.db import connect, load_dataset
-from src.queries import per_decade, song_key
+from src.load import load_dataset
+from src.queries import per_decade
+from src.schema import connect
+from tests.helpers import no_song_identity
 
 
 def _show(date, number, source, names, segues=()):
@@ -42,12 +44,8 @@ def _data():
 
 def _db():
     conn = connect(":memory:")
-    load_dataset(conn, _data())
+    load_dataset(conn, _data(), no_song_identity)
     return conn
-
-
-def test_song_key_ignores_case_and_punctuation():
-    assert song_key("Truckin'") == song_key("TRUCKIN") == "truckin"
 
 
 def test_each_decade_counts_one_setlist_per_event():
@@ -68,7 +66,7 @@ def test_a_source_that_republished_a_setlist_counts_one_version_only():
     data["setlists"].append(_show("1980-01-01", 1, "jerrybase", ["Alpha", "Beta"]))
     data["setlists"].append(_show("1980-01-01", 1, "jerrybase", ["Alpha", "Gamma"]))
     conn = connect(":memory:")
-    load_dataset(conn, data)
+    load_dataset(conn, data, no_song_identity)
     songs = {r["song"] for r in per_decade(conn, top=50)["1980s"]["most_played"]}
     assert not {"beta", "gamma"} <= songs  # both versions never merge into one show
 
@@ -78,7 +76,7 @@ def test_deadlists_fills_an_event_only_when_the_preferred_source_has_none():
     data["setlists"].append(_show("1990-01-01", 1, "deadlists", ["Only Here"]))
     data["setlists"].append(_show("1970-01-02", 1, "deadlists", ["Never Counted"]))
     conn = connect(":memory:")
-    load_dataset(conn, data)
+    load_dataset(conn, data, no_song_identity)
     out = per_decade(conn, top=50)
     assert {r["song"] for r in out["1990s"]["most_played"]} == {"only here"}
     assert "never counted" not in {r["song"] for r in out["1970s"]["most_played"]}
@@ -103,7 +101,7 @@ def test_a_song_needs_min_support_shows_to_appear_in_any_pair():
     data = _data()
     data["setlists"].append(_show("1970-01-05", 1, "jerrybase", ["Truckin'", "Rare One"]))
     conn = connect(":memory:")
-    load_dataset(conn, data)
+    load_dataset(conn, data, no_song_identity)
     songs = {
         s
         for p in per_decade(conn, top=99, min_support=2, min_shows=1)["1970s"]["anti_affinity"]
@@ -116,13 +114,6 @@ def test_a_song_needs_min_support_shows_to_appear_in_any_pair():
         for s in p["songs"]
     }
     assert "rare one" in songs
-
-
-def test_results_repeat_after_a_reload():
-    conn = _db()
-    first = per_decade(conn)
-    load_dataset(conn, _data())
-    assert per_decade(conn) == first
 
 
 def test_a_decade_with_too_few_shows_reports_insufficient_data_for_pairs():
@@ -145,7 +136,11 @@ def test_the_decade_query_runs_at_full_scale_within_the_budget():
         day = f"{year}-{rest // 28 % 12 + 1:02d}-{rest % 28 + 1:02d}"
         names = [f"song {(i * 7 + k * 13) % 600}" for k in range(25)]
         shows.append(_show(day, 1 + i // 868, "jerrybase", names))
-    load_dataset(conn, {"sources": [{"source_id": "jerrybase", "name": "j"}], "setlists": shows})
+    load_dataset(
+        conn,
+        {"sources": [{"source_id": "jerrybase", "name": "j"}], "setlists": shows},
+        no_song_identity,
+    )
     start = time.perf_counter()
     per_decade(conn)
     assert time.perf_counter() - start < 30
@@ -158,7 +153,11 @@ def test_a_pair_is_excluded_only_when_segued_in_enough_of_its_shows():
         for d in range(1, 11)
     ]
     conn = connect(":memory:")
-    load_dataset(conn, {"sources": [{"source_id": "jerrybase", "name": "j"}], "setlists": shows})
+    load_dataset(
+        conn,
+        {"sources": [{"source_id": "jerrybase", "name": "j"}], "setlists": shows},
+        no_song_identity,
+    )
     pairs = {
         tuple(p["songs"]) for p in per_decade(conn, top=99, min_shows=1)["1970s"]["anti_affinity"]
     }

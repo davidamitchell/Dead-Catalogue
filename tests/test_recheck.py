@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-from src.recheck import due
+from src.load import load_dataset
+from src.recheck import due, stored_state
+from src.schema import connect
+from tests.helpers import no_song_identity
 
 KEYS = [f"19770{m}{d:02d}-01" for m in range(1, 10) for d in range(1, 29)]
 
@@ -37,8 +40,8 @@ def test_the_same_day_gives_the_same_answer_for_the_whole_week():
 
 
 def test_a_source_can_have_its_own_recheck_period():
-    from src.db import connect
     from src.recheck import stored_state
+    from src.schema import connect
 
     conn = connect(":memory:")
     conn.execute("PRAGMA foreign_keys = OFF")
@@ -50,3 +53,28 @@ def test_a_source_can_have_its_own_recheck_period():
     state = stored_state(conn, _week(0), 8, {"a": 1})
     assert state.held("a") == frozenset()
     assert len(state.held("b")) > 20
+
+
+def test_every_stored_page_is_known_by_its_reference_even_without_a_setlist(tmp_path):
+    """A page with facts and no setlist still has a stored number to check (ADR-0026)."""
+    conn = connect(tmp_path / "r.db")
+    load_dataset(
+        conn,
+        {
+            "sources": [{"source_id": "a", "name": "a"}],
+            "events": [{"show_date": "1970-01-01", "show_number": 1}],
+            "facts": [
+                {
+                    "show_date": "1970-01-01",
+                    "show_number": 1,
+                    "field": "venue",
+                    "value": "Hall",
+                    "source_id": "a",
+                    "source_ref": "page-1",
+                }
+            ],
+        },
+        no_song_identity,
+    )
+    state = stored_state(conn, date(2026, 1, 1), 4)
+    assert state.stored_as("a", "page-1") == ("1970-01-01", 1)

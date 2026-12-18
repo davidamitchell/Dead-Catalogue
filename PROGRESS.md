@@ -379,3 +379,41 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - W-0059 waits for W-0058. In W-0068 the agent reviews uncertain venue matches and the owner spot-checks. W-0069 may take durations from recording track lists as an exception, storing durations only.
 - W-0067: the build fetches the owner's scrobbles and the site publishes derived views. The Last.fm API terms, read in full, require an active Pro account, temporary refreshed caching (nothing committed), a 50 MB cap, rate limits and attribution. They are recorded in W-0067 and W-0056.
+
+## 2026-12-13 — Clean Code and SOLID audit; findings to the backlog
+
+- Owner asked for a code and logic audit against Clean Code and SOLID (Robert C. Martin). Three independent reviewers ran in parallel (design, code, logic), read-only, on main at 8c14680. Tests, lint and the export round trip passed.
+- Findings are backlog items W-0070 to W-0074 and notes on W-0030, W-0043 and W-0058. IDs start at W-0070 because open PR #9 adds W-0059 to W-0069.
+- No code or data changed.
+- Pipeline-stage review (same day): checked the documented stages against the code. Added W-0075 (connector check step missing; parsers skip unreadable pages) and a note on W-0070 (raw pages are not kept, so remote sources cannot be rebuilt offline).
+- Gap review (same day): added W-0076 (CI checks committed data against its rules, and runs mypy). Checked and found no new item needed for workflow permissions (least privilege, read-only except populate), repository size (packed size is modest) or run observability (ADR-0021 log and ledger; the silent-skip gap is W-0075).
+
+## 2026-12-13 — Audit follow-ups, wave 1
+
+- Four agents worked in parallel on separate worktrees, merged onto this branch: data invariant tests and mypy in CI (W-0076, done); the multi-show data repair (W-0070, multi-show part done, raw-page retention open); a layout check in every connector (W-0075, done); populate orchestration moved into `src/` (W-0074, done). A fifth ran the W-0030 completion check, read-only; it added W-0077 and W-0078.
+- An independent reviewer failed the first merge: the new jerrybase check rejected live event pages that have no setlist (1965-12-04 is one), which would have dropped whole months; a layout error stopped the run where it should fail one month; the repair script left song aliases stale on a single pass; the populate PR trigger missed the moved files. All four fixed with tests; one pass of the repair from the earlier data now reproduces `data/`.
+- ADR-0023 decision 2 amended to say which batch errors the run survives.
+
+## 2026-12-13 — Audit follow-ups, wave 2
+
+- Two agents in parallel: the core stops naming any source (W-0071, done) and shared connector building blocks (W-0073, done). An independent reviewer passed it with fixes; eight were made (store no longer reaches the composition root for song ids, one configured source id in every row, catalogue act names restored in `ShowRef`, act ids validated, URL paths added to the source scan, ADR-0014 and ADR-0019 amended, dataset helpers split from connector helpers, clearer reader errors). A re-check passed them; leftovers are notes on W-0071. 336 tests pass; `data/` unchanged.
+
+## 2026-12-14 — Audit follow-ups, wave 3
+
+- Derived event id (W-0043, done): jerrybase derives the show of the day; schema v4 drops the random id and `event_lookup`; ADR-0026 supersedes ADR-0017. Run ledger (W-0077, ledger part done; log retention is an owner decision). W-0078 causes written down; a full-range run is still owed. Merged main (PR #9 backlog items).
+- An independent review failed the derived id on one blocking issue: 184 events only date-level sources recorded sat beside the real show of their date, and the earlier repair had detached 368 records from those single-show dates. Fixed: such events are folded into the real show before the multi-show rule runs, and `data/` is rebuilt from main's data by the two repair scripts in one pass. Two new invariants guard it. Should-fix items done: publish copies only `*.csv`; ADR-0026 says import does not renumber.
+- `src/db.py` split by reason to change (W-0072, done).
+- Added W-0079 (archive.org metadata guard) and W-0080 (ledger row for a failed rerun check).
+
+## 2026-12-14 — Recordings removed (W-0058 part 1)
+
+- At the owner's ask, on PR #10. One agent removed recordings in a worktree; an independent review passed it with no blocking issue (its one should-fix, a stale README reference, was checked and is not there). `data/` loses only recording rows, recording-attachment facts, two archive_org unattached rows and two uncited source rows; every show row is byte-identical, and `scripts/drop_recordings.py` reproduces it in one pass. 325 tests pass.
+
+## 2026-12-15 — Setlist variants and schema review (W-0058 done)
+
+- Owner chose to keep the record of where setlists differ, as variants of the setlist; only songs and order are material. Built test first, derived after song resolution; existing `data/` files byte-identical and the variant files reproduced by a round trip. ADR-0028 records the schema review. An independent review passed it with two fixes (an unsupported sentence in the ADR, an unused function), both made. Size check added (part 3). 333 tests pass.
+
+## 2026-12-17 — PR #10 review fixes
+
+- Owner asked for a review of all of PR #10. Two independent reviews (correctness and data; Clean Code and SOLID) passed it with fixes. Owner chose to fix the bug and the design items. jerrybase now stops a month with `NumberingChangedError` when a stored page's show number changed, instead of filing one show under another's number. Design: table groups owned by `schema`, one events-by-date query and transaction helper (`rekey`), one repair-script skeleton (`rebuild`), `populate_run` builds its fetch parts once and returns datasets, the connector module contract is declared in the port, the test-only song identity moved to tests. A re-check passed it; its should-fix (one pass over stored pages) is done. `data/` unchanged; 299 tests pass.
+

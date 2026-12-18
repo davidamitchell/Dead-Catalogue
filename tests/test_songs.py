@@ -1,11 +1,13 @@
-"""Song identity: one canonical song per jerrybase song id, other spellings resolved by rule."""
+"""Song identity: a source says which canonical song a reference means; other spellings resolve by rule."""
 
 from __future__ import annotations
 
 import pytest
 
 from src import config
-from src.db import connect, load_dataset
+from src.load import load_dataset
+from src.registry import SourceSpec, configured_song_identity, song_identity
+from src.schema import connect
 from src.songs import normalise
 
 
@@ -36,7 +38,7 @@ def _db(extra=None):
         ],
     }
     data.update(extra or {})
-    load_dataset(conn, data)
+    load_dataset(conn, data, configured_song_identity())
     return conn
 
 
@@ -87,6 +89,7 @@ def test_two_songs_with_one_normalised_name_are_ambiguous_and_never_merged():
                 _show("1977-05-06", "deadlists", [("JAM", "")]),
             ],
         },
+        configured_song_identity(),
     )
     assert _ids(conn, "deadlists")["JAM"] is None
 
@@ -102,6 +105,7 @@ def test_a_curated_alias_resolves_a_spelling_that_normalisation_cannot():
             "sources": [],
             "setlists": [_show("1977-05-06", "deadlists", [("New Minglewood", "")])],
         },
+        configured_song_identity(),
     )
     assert _ids(conn, "deadlists")["New Minglewood"] == "jb-9"
 
@@ -127,3 +131,17 @@ def test_a_curated_song_without_aliases_is_a_config_error(tmp_path):
     path = _config_dir(tmp_path, "songs:\n  - {song_id: jb-9, name: Minglewood Blues}\n")
     with pytest.raises(config.ConfigError):
         config.load(path)
+
+
+def test_a_source_that_offers_no_identity_never_claims_a_song():
+    specs = [SourceSpec("plain", "src.sources.deadlists:create")]
+    assert song_identity(specs)("plain", "/songs/7") is None
+    assert song_identity(specs)("unlisted", "/songs/7") is None
+
+
+def test_the_jerrybase_song_scheme_is_unchanged():
+    identity = configured_song_identity()
+    assert identity("jerrybase", "/songs/353") == "jb-353"
+    assert identity("jerrybase", "/songs/353/x") is None
+    assert identity("jerrybase", "") is None
+    assert identity("deadlists", "/songs/353") is None

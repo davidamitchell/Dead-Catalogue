@@ -20,7 +20,7 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0014](0014-yaml-configuration-for-acts.md) | YAML configuration for acts, with PyYAML | Accepted |
 | [0015](0015-fetch-side-dedupe-by-stored-data.md) | Fetch-side dedupe decided from stored data, with a rolling recheck | Accepted |
 | [0016](0016-local-seed-then-source-by-configuration.md) | Seed from local data, then pull from the source; switch by configuration | Proposed |
-| [0017](0017-universal-event-id-and-lookup-table.md) | One universal event id, with a lookup table from each source's own reference | Accepted |
+| [0017](0017-universal-event-id-and-lookup-table.md) | One universal event id, with a lookup table from each source's own reference | Superseded by 0026 |
 | [0018](0018-connector-per-source-common-stage.md) | Connector per source, then a common stage and upsert load | Accepted |
 | [0019](0019-connector-port-and-registry.md) | Connector port owned by the core, with a configured registry | Accepted |
 | [0020](0020-precedence-in-yaml-resolved-view.md) | Precedence as YAML configuration and a resolved view | Accepted |
@@ -29,3 +29,6 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0023](0023-resumable-batches.md) | Resumable batches | Accepted |
 | [0024](0024-static-site-on-github-pages.md) | A static site on GitHub Pages | Accepted |
 | [0025](0025-per-source-settings-and-blocks-as-a-stop.md) | Per-source settings, and a refusal is a stop for that host | Accepted |
+| [0026](0026-derived-event-id-show-of-the-day.md) | An event's id is derived: its date and its show of the day | Accepted |
+| [0027](0027-shows-only-recordings-removed.md) | The catalogue holds shows only; recordings are removed | Accepted |
+| [0028](0028-setlist-variants-and-schema-review.md) | Setlist variants; schema review after recordings | Accepted |

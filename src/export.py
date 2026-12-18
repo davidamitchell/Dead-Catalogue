@@ -14,8 +14,9 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import IO
 
-from src.db import TABLES, assign_event_ids, rebuild_conflicts, record_lookup
-from src.songs import resolve_songs
+from src.connector import SongIdentity
+from src.derive import derive
+from src.schema import RETIRED_COLUMNS, RETIRED_TABLES, TABLES
 
 
 def table_rows(conn: sqlite3.Connection, table: str) -> tuple[list[str], list[tuple[object, ...]]]:
@@ -41,9 +42,11 @@ def _atomic(path: Path, newline: str | None = None) -> Iterator[IO[str]]:
 
 
 def export_all(conn: sqlite3.Connection, out_dir: str | Path) -> list[Path]:
-    """Write one CSV per table. Returns the files written."""
+    """Write one CSV per table and remove the files of retired tables. Returns the files written."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    for table in RETIRED_TABLES:
+        (out / f"{table}.csv").unlink(missing_ok=True)
     written: list[Path] = []
     for table in TABLES:
         columns, rows = table_rows(conn, table)
@@ -56,11 +59,11 @@ def export_all(conn: sqlite3.Connection, out_dir: str | Path) -> list[Path]:
     return written
 
 
-def import_all(conn: sqlite3.Connection, data_dir: str | Path) -> int:
+def import_all(conn: sqlite3.Connection, data_dir: str | Path, identity: SongIdentity) -> int:
     """Load every table's CSV from ``data_dir`` into the database. Returns rows read.
 
-    Empty cells become NULL, except in NOT NULL columns, where they stay empty text. The database should be
-    empty. Conflicts are derived, so they are rebuilt from the facts, not trusted.
+    The database should be empty. Derived tables are rebuilt from the stored rows (src/derive.py),
+    not trusted. Columns an earlier schema had and this one retired are not read.
     """
     data = Path(data_dir)
     total = 0
@@ -69,32 +72,43 @@ def import_all(conn: sqlite3.Connection, data_dir: str | Path) -> int:
             path = data / f"{table}.csv"
             if not path.exists():
                 continue
-            with path.open(newline="", encoding="utf-8") as fh:
-                reader = csv.reader(fh)
-                columns = next(reader, None)
-                if columns is None:
-                    continue
-                required = {
-                    r[1]
-                    for r in conn.execute(f"PRAGMA table_info({table})")
-                    if r[3] and r[4] is None
-                }
-                rows = [
-                    [
-                        "" if cell == "" and col in required else (None if cell == "" else cell)
-                        for col, cell in zip(columns, row, strict=True)
-                    ]
-                    for row in reader
-                ]
+            columns, rows = _read_table(conn, table, path)
+            if not columns:
+                continue
             marks = ", ".join("?" for _ in columns)
             conn.executemany(
                 f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({marks})",
                 rows,
             )
             total += len(rows)
-    with conn:
-        assign_event_ids(conn)
-        record_lookup(conn)
-    rebuild_conflicts(conn)
-    resolve_songs(conn)
+    derive(conn, identity)
     return total
+
+
+def _read_table(
+    conn: sqlite3.Connection, table: str, path: Path
+) -> tuple[list[str], list[list[str | None]]]:
+    """One exported table's columns and rows, ready to insert; retired columns left out."""
+    with path.open(newline="", encoding="utf-8") as fh:
+        reader = csv.reader(fh)
+        header = next(reader, None)
+        if header is None:
+            return [], []
+        required = {
+            r[1] for r in conn.execute(f"PRAGMA table_info({table})") if r[3] and r[4] is None
+        }
+        retired = RETIRED_COLUMNS.get(table, ())
+        kept = [i for i, col in enumerate(header) if col not in retired]
+        rows = []
+        for row in reader:
+            if len(row) != len(header):
+                raise ValueError(f"{path.name}: a row has {len(row)} cells, not {len(header)}")
+            rows.append([_cell(header[i], row[i], required) for i in kept])
+    return [header[i] for i in kept], rows
+
+
+def _cell(column: str, cell: str, required: set[str]) -> str | None:
+    """Empty cells become NULL, except in NOT NULL columns, where they stay empty text."""
+    if cell == "" and column not in required:
+        return None
+    return cell
