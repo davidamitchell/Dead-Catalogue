@@ -3,7 +3,8 @@ name: Pages
 # Builds the site's data files from the stored exports and deploys docs/ (ADR-0029).
 on:
   push:
-    branches: [main]
+    # The phase 2 work branch deploys too, so the owner can review the live site before merging.
+    branches: [main, claude/project-thread-i2uds1]
   workflow_dispatch:
 
 permissions:
