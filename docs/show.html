@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One show · Dead Catalogue</title>
+  <meta name="claude:search" content="Any Grateful Dead show from 1965 to 1995 as an arc diagram: its songs in order by set, with arcs for segues and for songs the band came back to later in the show.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html" aria-current="page">One show</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+  </nav></header>
+  <main>
+    <div class="controls">
+      <button type="button" class="step" id="prev" aria-label="Previous show">‹</button>
+      <label class="check">Show <input type="date" id="pick" min="1965-01-01" max="1995-12-31"></label>
+      <button type="button" class="step" id="next" aria-label="Next show">›</button>
+    </div>
+    <h1 id="title">One show</h1>
+    <p class="muted" id="sub"></p>
+    <div class="key" id="key"></div>
+    <section class="chart" aria-label="Arc diagram of the show"><svg id="arcs" role="img"></svg></section>
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/show.js"></script>
+</body>
+</html>

@@ -2218,7 +2218,7 @@ Owner idea list, 2026-12-19. Tag `official-release` from jerrybase facts (648 sh
 
 ## W-0086
 
-status: ready
+status: done
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2234,6 +2234,8 @@ Owner idea list, 2026-12-19.
 
 
 ---
+- 2026-12-19: built as `docs/show.html` (`shows_view`), drawn top to bottom so it reads on a phone; links from Year in review open a show by date (`show.html#YYYY-MM-DD`).
+
 
 ## W-0087
 

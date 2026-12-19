@@ -122,10 +122,19 @@ function draw() {
 
   const picks = document.getElementById("picks");
   picks.replaceChildren();
+  const link = (parent, date, venue) => {
+    const a = html("a", `${date}, ${venue}`, parent);
+    a.href = `show.html#${date}`;
+  };
   if (y.oddest) {
-    html("div", `The oddest for its time: ${y.oddest[0]}, ${y.oddest[1]} (odder than ${Math.round(y.oddest[2])}% of the shows around it). `, picks);
+    const d = html("div", "The oddest for its time: ", picks);
+    link(d, y.oddest[0], y.oddest[1]);
+    d.append(` (odder than ${Math.round(y.oddest[2])}% of the shows around it).`);
   }
-  if (y.typical) html("div", `The most typical: ${y.typical[0]}, ${y.typical[1]}.`, picks);
+  if (y.typical) {
+    const d = html("div", "The most typical: ", picks);
+    link(d, y.typical[0], y.typical[1]);
+  }
   if (!y.oddest && !y.typical) picks.textContent = "Too few shows this year to pick either.";
   history.replaceState(null, "", `#${year}`);
 }

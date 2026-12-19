@@ -438,6 +438,41 @@ def years_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     return {"years": out, "notes": {"shows_with_setlist": len(shows)}}
 
 
+def shows_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Every show's setlist for the show page: per set its label and rows of [song index,
+    segued into the next row, is a segment]. Unmatched rows keep their raw name."""
+    non_song = settings.surprise.non_song
+    index: dict[str, int] = {}
+    names: list[str] = []
+
+    def at(song: str, name: str) -> int:
+        key = song or f"?{name}"
+        if key not in index:
+            index[key] = len(names)
+            names.append(name if song else f"{name} (unmatched)")
+        return index[key]
+
+    rows = []
+    for show in shows:
+        sets = [
+            [label, [[at(p.song, p.name), int(p.segue), int(p.song in non_song)] for p in group]]
+            for label, group in (
+                (k, list(g)) for k, g in groupby(show.plays, key=lambda p: p.set_label)
+            )
+        ]
+        rows.append(
+            [
+                show.date,
+                show.number,
+                show.venue,
+                show.location,
+                int("official-release" in show.tags),
+                sets,
+            ]
+        )
+    return {"songs": names, "shows": rows, "notes": {"shows_with_setlist": len(shows)}}
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
@@ -448,6 +483,7 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "affinity": affinity_view,
     "showmap": showmap_view,
     "years": years_view,
+    "shows": shows_view,
 }
 
 

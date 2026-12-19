@@ -434,3 +434,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Independent review of iterations 4 to 10: no blocking defect; fixed the slot positions (segments, soundchecks), returns across segments, phone taps, and smaller issues. Open items noted on W-0064.
 - Owner: "All and more" on the new idea list; W-0081 to W-0089 added. Iteration 11: Year in review (W-0081).
 - Iteration 12: Across the years (W-0082, W-0084, W-0085; W-0083 returned: the bump chart tangled, small multiples built instead).
+- Iteration 13: One show as an arc diagram (W-0086).
