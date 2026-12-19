@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slots · Dead Catalogue</title>
+  <meta name="claude:search" content="Where in a Grateful Dead show each song was played: show opener, set opener, mid-set, set closer or encore, by year, with the commonest songs in each slot and where in the show a song sat.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="slots.html" aria-current="page">Slots</a>
+  </nav></header>
+  <main>
+    <h1>Slots</h1>
+    <p class="lede">Where in the show a song was played: did it open the show, open or close a set, sit in the middle, or come back as the encore? And did its place change over the years?</p>
+
+    <h2>Commonest in each slot</h2>
+    <div class="pair" id="leaders"></div>
+
+    <h2 id="song-head">One song</h2>
+    <div class="controls">
+      <label class="check">Find <input type="search" id="find" class="find" placeholder="song name" list="song-names"></label>
+      <datalist id="song-names"></datalist>
+    </div>
+    <p id="song-summary" class="muted"></p>
+    <div class="key" id="key"></div>
+    <table>
+      <thead><tr><th>Year</th><th>Where it was played</th><th class="num">Plays</th></tr></thead>
+      <tbody id="year-rows"></tbody>
+    </table>
+    <h2>Where in the show</h2>
+    <div class="hist" id="hist" role="img"></div>
+    <div class="hist-axis"><span>first song</span><span>last song</span></div>
+    <details><summary>Table view</summary>
+      <table>
+        <thead id="table-head"></thead>
+        <tbody id="table-rows"></tbody>
+      </table>
+    </details>
+
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/slots.js"></script>
+</body>
+</html>

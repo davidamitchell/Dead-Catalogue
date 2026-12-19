@@ -99,3 +99,23 @@ def test_suites_keep_only_maximal_runs_and_returns_need_songs_between():
     assert [s.songs for s in suites] == [("a", "b", "c", "d")]
     returns = find_returns(shows, RULES.non_song, 3)
     assert [(r.song, r.shows, r.between) for r in returns] == [("b", 1, ((("c", "y"), 1),))]
+
+
+def test_slots_follow_the_show_order_and_a_song_after_a_segment_is_mid_set():
+    from src.slots import song_slots
+
+    rows = [("a", "Set 1"), ("b", "Set 1"), ("c", "Set 2"), ("drums", "Set 2"), ("d", "Set 2")]
+    rows += [("e", "Set 2"), ("f", "Encore")]
+    plays = tuple(Play(s, s, label, False) for s, label in rows)
+    found = song_slots([Show("1970-01-01", 1, "V", "P", plays)], RULES.non_song)
+    slot = {song: next(iter(s.by_year["1970"])) for song, s in found.items()}
+    assert slot == {
+        "a": "show_opener",
+        "b": "set_closer",
+        "c": "set_opener",
+        "d": "mid_set",
+        "e": "set_closer",
+        "f": "encore",
+    }
+    assert "drums" not in found
+    assert found["a"].position[0] == 1 and found["f"].position[-1] == 1

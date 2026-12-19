@@ -1686,7 +1686,7 @@ Depends on W-0059; W-0051 first, so song names show.
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1705,6 +1705,11 @@ Phase 2 (owner, 2026-12-12). Some songs move between slots over their life. Unla
 Depends on W-0059.
 
 ---
+
+### Notes
+
+- 2026-12-19: built as the Slots page (`docs/slots.html`, `src/slots.py`). Every set in the data carries a label, so no play is unlabelled. Also lists the commonest songs in each slot, by count, as the way in.
+
 
 ## W-0064
 

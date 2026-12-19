@@ -28,3 +28,7 @@ suites:
   min_shows: 5
   # How many of the commonest "songs between" to list for each return.
   returns_between: 3
+
+# Slot fingerprint (W-0063): a year, or a song, with fewer plays than this is left blank.
+slots:
+  min_plays: 5

@@ -24,6 +24,7 @@ from src.registry import configured_song_identity
 from src.repertoire import song_lives
 from src.schema import connect
 from src.showbook import Show, resolved_shows
+from src.slots import SLOTS, song_slots
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, score_shows
 from src.transitions import END, START, count_transitions
@@ -41,6 +42,7 @@ class SiteSettings:
     suite_min_length: int = 3
     suite_min_shows: int = 5
     returns_between: int = 3
+    slot_min_plays: int = 5
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -59,6 +61,7 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             suite_min_length=int(raw["suites"]["min_length"]),
             suite_min_shows=int(raw["suites"]["min_shows"]),
             returns_between=int(raw["suites"]["returns_between"]),
+            slot_min_plays=int(raw["slots"]["min_plays"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -227,11 +230,41 @@ def suites_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def slots_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Per song: slot counts per year (in `SLOTS` order) and plays per tenth of the show."""
+    non_song = settings.surprise.non_song
+    names: dict[str, str] = {}
+    for show in shows:
+        for play in show.plays:
+            if play.song:
+                names.setdefault(play.song, play.name)
+    found = song_slots(shows, non_song)
+    order = sorted(found, key=lambda s: (-found[s].plays, names[s], s))
+    return {
+        "slots": list(SLOTS),
+        "songs": [
+            {
+                "name": names[s],
+                "plays": found[s].plays,
+                "years": {y: [c[k] for k in SLOTS] for y, c in sorted(found[s].by_year.items())},
+                "position": found[s].position,
+            }
+            for s in order
+        ],
+        "notes": {
+            "shows_with_setlist": len(shows),
+            "min_plays": settings.slot_min_plays,
+            "segments": sorted({p.name for s in shows for p in s.plays if p.song in non_song}),
+        },
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
     "transitions": transitions_view,
     "suites": suites_view,
+    "slots": slots_view,
 }
 
 
