@@ -24,6 +24,7 @@ from src.registry import configured_song_identity
 from src.repertoire import song_lives
 from src.schema import connect
 from src.showbook import Show, resolved_shows
+from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, score_shows
 from src.transitions import END, START, count_transitions
 
@@ -37,6 +38,9 @@ class SiteSettings:
     full_setlist_min_songs: int
     surprise: SurpriseRules
     min_expected_avoided: float = 3.0
+    suite_min_length: int = 3
+    suite_min_shows: int = 5
+    returns_between: int = 3
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -52,6 +56,9 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
                 non_song=frozenset(str(x) for x in raw["non_song"]),
             ),
             min_expected_avoided=float(raw["transitions"]["min_expected_avoided"]),
+            suite_min_length=int(raw["suites"]["min_length"]),
+            suite_min_shows=int(raw["suites"]["min_shows"]),
+            returns_between=int(raw["suites"]["returns_between"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -180,10 +187,51 @@ def transitions_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any
     }
 
 
+def suites_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Suites (fixed runs of songs) and returns (a song played again later in the same show)."""
+    non_song = settings.surprise.non_song
+    names: dict[str, str] = {}
+    for show in shows:
+        for play in show.plays:
+            if play.song:
+                names.setdefault(play.song, play.name)
+    suites = find_suites(shows, non_song, settings.suite_min_length, settings.suite_min_shows)
+    returns = find_returns(shows, non_song, settings.returns_between)
+    return {
+        "suites": [
+            {
+                "songs": [names[x] for x in s.songs],
+                "shows": s.shows,
+                "first": s.first,
+                "last": s.last,
+                "segue_links": list(s.segue_links),
+            }
+            for s in suites
+        ],
+        "returns": [
+            {
+                "song": names[r.song],
+                "shows": r.shows,
+                "first": r.first,
+                "last": r.last,
+                "between": [[[names[x] for x in run], n] for run, n in r.between],
+            }
+            for r in returns
+        ],
+        "notes": {
+            "shows_with_setlist": len(shows),
+            "min_length": settings.suite_min_length,
+            "min_shows": settings.suite_min_shows,
+            "segments": sorted({p.name for s in shows for p in s.plays if p.song in non_song}),
+        },
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
     "transitions": transitions_view,
+    "suites": suites_view,
 }
 
 

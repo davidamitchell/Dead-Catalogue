@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suites and returns · Dead Catalogue</title>
+  <meta name="claude:search" content="Lists of Grateful Dead suites, runs of three or more songs played in the same order in many shows, and returns, songs played again later in the same show with the songs in between. Search by song and sort by shows or length.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html" aria-current="page">Suites</a>
+  </nav></header>
+  <main>
+    <h1>Suites and returns</h1>
+    <p class="lede" id="lede">A suite is a run of songs played back to back, in the same order, in many shows. A return is a song the band came back to later in the same show. Both say which songs the band treated as one piece of music.</p>
+
+    <div class="controls" role="group" aria-label="View options">
+      <span class="seg" role="group" aria-label="Show">
+        <button type="button" data-tab="suites" aria-pressed="true">Suites</button>
+        <button type="button" data-tab="returns" aria-pressed="false">Returns</button>
+      </span>
+      <span class="seg" role="group" aria-label="Sort" id="sorts">
+        <button type="button" data-sort="shows" aria-pressed="true">Most shows</button>
+        <button type="button" data-sort="length" aria-pressed="false">Longest</button>
+      </span>
+      <label class="check">Find <input type="search" id="find" class="find" placeholder="song name"></label>
+    </div>
+
+    <section id="suites">
+      <h2 id="suites-head"></h2>
+      <table>
+        <thead><tr><th>Suite</th><th class="num">Shows</th><th></th><th>Years</th></tr></thead>
+        <tbody id="suite-rows"></tbody>
+      </table>
+    </section>
+
+    <section id="returns" hidden>
+      <h2 id="returns-head"></h2>
+      <table>
+        <thead><tr><th>Song</th><th class="num">Shows</th><th>Years</th><th>Commonest songs between</th></tr></thead>
+        <tbody id="return-rows"></tbody>
+      </table>
+    </section>
+
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/suites.js"></script>
+</body>
+</html>

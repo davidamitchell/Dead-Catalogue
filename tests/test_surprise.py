@@ -87,3 +87,15 @@ def test_transitions_skip_segments_stop_at_set_breaks_and_mark_openers_and_close
     assert set(found.edges) == {(START, "a"), ("a", "b"), ("b", END), (START, "c"), ("c", END)}
     a_b = found.edges[("a", "b")]
     assert (a_b.count, a_b.segues, a_b.via_segment) == (1, 1, 1)
+
+
+def test_suites_keep_only_maximal_runs_and_returns_need_songs_between():
+    from src.suites import find_returns, find_suites
+
+    shows = [_show(f"1970-0{m}-01", ["a", "b", "c", "d"]) for m in range(1, 4)] + [
+        _show("1970-04-01", ["x", "b", "c", "y", "b"]),
+    ]
+    suites = find_suites(shows, RULES.non_song, 3, 3)
+    assert [s.songs for s in suites] == [("a", "b", "c", "d")]
+    returns = find_returns(shows, RULES.non_song, 3)
+    assert [(r.song, r.shows, r.between) for r in returns] == [("b", 1, ((("c", "y"), 1),))]

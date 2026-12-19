@@ -20,3 +20,11 @@ transitions:
   # A pair never seen in order counts as avoided when the null model expects at least
   # this many transitions between them (W-0060), so a zero means avoidance, not rarity.
   min_expected_avoided: 3
+
+suites:
+  # A suite is a run of at least this many songs, adjacent and in the same order within a
+  # set, in at least `min_shows` shows (W-0062).
+  min_length: 3
+  min_shows: 5
+  # How many of the commonest "songs between" to list for each return.
+  returns_between: 3

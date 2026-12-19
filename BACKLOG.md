@@ -1657,7 +1657,7 @@ Depends on W-0059.
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1675,6 +1675,10 @@ Variants: the reordered matrix against a node-link view coloured by community; s
 Phase 2 (owner, 2026-12-12). W-0027 computes lift per decade as a verification query, and W-0051 fixes its naming and support. This item reuses the W-0027 code and parameters and adds the view, any window, and deviation against the shared null model.
 
 Depends on W-0059; W-0051 first, so song names show.
+
+### Notes
+
+- 2026-12-19: points 2 and 3 built as the Suites and returns page (`docs/suites.html`, `src/suites.py`; settings `suites` in `config/explore.yaml`), over the whole catalogue rather than a window. Only maximal runs are listed; a direct repeat is not a return. Point 1, the affinity matrix, is not built.
 
 ---
 

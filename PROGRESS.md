@@ -424,3 +424,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - An independent review passed it with fixes. The one that mattered: the first baseline (the prior's entropy) left an era bias, so zero did not mean typical; it is now the cross-entropy of the prior's own mix, and the smoothing vocabulary no longer looks ahead. Page copy reads its settings from the data; CI builds the site data on every PR.
 - Iteration 2: Repertoire view (W-0061 lifelines as a heatmap by year). Self-reviewed; one independent review will cover the iterations together before W-0059 is marked done.
 - Iteration 3: Song walker (W-0060 parts 1 and 2). Repertoire gains a rarest-first sort (owner: rare and one-off songs are interesting in their own right).
+- Iteration 4: Suites and returns (W-0062 points 2 and 3). 596 suites and 57 returns over the whole catalogue.
