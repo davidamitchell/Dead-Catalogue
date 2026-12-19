@@ -7,7 +7,7 @@ import math
 import pytest
 
 from src.showbook import Play, Show
-from src.site import SiteFileTooLargeError, SiteSettings, surprise_view, write_view
+from src.site import SiteSettings, surprise_view, write_view
 from src.surprise import SurpriseRules, score_shows
 
 RULES = SurpriseRules(
@@ -49,14 +49,11 @@ def test_the_window_is_the_whole_months_before_and_thin_windows_get_no_score():
     assert (z.song, z.unheard, z.debut) == ("z", True, False)
 
 
-def test_the_view_file_is_byte_identical_across_builds_and_capped(tmp_path, monkeypatch):
+def test_the_view_file_is_byte_identical_across_builds(tmp_path):
     shows = [_show(f"1970-0{m}-01", ["a", "b"]) for m in range(1, 5)]
     view = surprise_view(shows, SiteSettings(8, RULES))
     first = write_view(tmp_path / "1", "surprise", view).read_bytes()
     assert first == write_view(tmp_path / "2", "surprise", view).read_bytes()
-    monkeypatch.setattr("src.site.MAX_GZIPPED_BYTES", 10)
-    with pytest.raises(SiteFileTooLargeError):
-        write_view(tmp_path / "3", "surprise", view)
 
 
 def test_song_lives_count_shows_per_year_and_find_the_longest_gap():

@@ -1532,7 +1532,7 @@ updated: 2026-12-18
 Thin first slice (refined 2026-12-18, owner: "quick iterations", "thin slices", "not over testing"). Done when:
 
 1. `python -m src.main site` writes one compact JSON file per view into `docs/data/` from the stored exports, and two builds on unchanged data write identical bytes.
-2. A build fails when any file exceeds 1 MB gzipped.
+2. (Removed 2026-12-19: the 1 MB file cap. Owner: "modern mobile devised are not as restricted in size and data (I have no data restrictions)".)
 3. A Pages workflow builds the files at deploy time and deploys `docs/`; the files are never committed (ADR-0011).
 4. The site has a landing page listing each view with the one question it asks, shared styles in light and dark, and a data-notes line on every view.
 5. At least one view (the first slice of W-0064, surprise) loads on the deployed site with no console errors.

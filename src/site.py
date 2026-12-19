@@ -7,7 +7,6 @@ Two builds of unchanged data write identical bytes. A new view adds one entry to
 
 from __future__ import annotations
 
-import gzip
 import json
 import tempfile
 from collections.abc import Callable
@@ -29,13 +28,8 @@ from src.surprise import SurpriseRules, score_shows
 from src.transitions import END, START, count_transitions
 
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "explore.yaml"
-MAX_GZIPPED_BYTES = 1_000_000
 UNHEARD, DEBUT = 1, 2
 """Song flags in the surprise file; docs/js/oddities.js reads the same values."""
-
-
-class SiteFileTooLargeError(Exception):
-    pass
 
 
 @dataclass(frozen=True)
@@ -195,9 +189,6 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
 
 def write_view(out_dir: Path, name: str, view: dict[str, Any]) -> Path:
     body = json.dumps(view, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
-    size = len(gzip.compress(body, mtime=0))
-    if size > MAX_GZIPPED_BYTES:
-        raise SiteFileTooLargeError(f"{name}: {size} bytes gzipped, over {MAX_GZIPPED_BYTES}")
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{name}.json"
     path.write_bytes(body)
