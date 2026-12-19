@@ -19,6 +19,7 @@ from typing import Any
 
 import yaml
 
+from src.affinity import affinity
 from src.config import ConfigError
 from src.export import import_all
 from src.lineup import lineup_changes
@@ -48,6 +49,8 @@ class SiteSettings:
     returns_between: int = 3
     slot_min_plays: int = 5
     river_songs: int = 40
+    affinity_songs: int = 100
+    segue_share: float = 0.5
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -68,6 +71,8 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             returns_between=int(raw["suites"]["returns_between"]),
             slot_min_plays=int(raw["slots"]["min_plays"]),
             river_songs=int(raw["turnover"]["river_songs"]),
+            affinity_songs=int(raw["affinity"]["songs"]),
+            segue_share=float(raw["affinity"]["segue_share"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -317,6 +322,35 @@ def turnover_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def affinity_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Per window (the whole span, then each decade): the most played songs in cluster order,
+    their show counts, co-occurring shows for every pair (upper triangle, row by row), and
+    the pairs that are mostly segue-linked."""
+    names = {p.song: p.name for s in shows for p in s.plays if p.song}
+    windows: dict[str, list[Show]] = {"All years": list(shows)}
+    for show in shows:
+        windows.setdefault(f"{show.date[:3]}0s", []).append(show)
+    out = {}
+    for label, group in windows.items():
+        found = affinity(
+            group, settings.surprise.non_song, settings.affinity_songs, settings.segue_share
+        )
+        size = len(found.songs)
+        out[label] = {
+            "songs": [names[s] for s in found.songs],
+            "shows": found.shows,
+            "counts": list(found.counts),
+            "together": [
+                found.together.get((i, j), 0) for i in range(size) for j in range(i + 1, size)
+            ],
+            "segue_linked": sorted([i, j] for i, j in found.segue_linked),
+        }
+    return {
+        "windows": out,
+        "notes": {"segue_share": settings.segue_share, "songs": settings.affinity_songs},
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
@@ -324,6 +358,7 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "suites": suites_view,
     "slots": slots_view,
     "turnover": turnover_view,
+    "affinity": affinity_view,
 }
 
 

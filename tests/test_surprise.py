@@ -163,3 +163,20 @@ def test_footprint_and_survival_on_a_small_repertoire():
     assert rows[1972].turnover == 0.0
     # b ends on its debut day; a and c reach the last year, so they are censored.
     assert survival(lives) == [(0.0, 1.0, 3), (0.0, 0.6667, 3)]
+
+
+def test_affinity_clusters_a_planted_pair_and_flags_a_segue_pair():
+    from src.affinity import affinity, deviation
+
+    def show(day: int, songs: list[str], segue: bool = False) -> Show:
+        plays = tuple(Play(s, s, "Set 1", segue) for s in songs)
+        return Show(f"1970-01-{day:02d}", 1, "V", "P", plays)
+
+    shows = [show(d, ["a", "b"], segue=True) for d in range(1, 5)]
+    shows += [show(d, ["c", "d"]) for d in range(5, 9)]
+    found = affinity(shows, RULES.non_song, 4, 0.5)
+    at = {s: i for i, s in enumerate(found.songs)}
+    assert abs(at["a"] - at["b"]) == 1 and abs(at["c"] - at["d"]) == 1
+    ab = tuple(sorted((at["a"], at["b"])))
+    assert found.together[ab] == 4 and ab in found.segue_linked
+    assert deviation(4, 4, 4, 8) > 0 and deviation(0, 4, 4, 8) < 0

@@ -1685,6 +1685,8 @@ Depends on W-0059; W-0051 first, so song names show.
 - 2026-12-19: points 2 and 3 built as the Suites and returns page (`docs/suites.html`, `src/suites.py`; settings `suites` in `config/explore.yaml`), over the whole catalogue rather than a window. Only maximal runs are listed; a direct repeat is not a return. Point 1, the affinity matrix, is not built.
 
 ---
+- 2026-12-19: point 1 built as the Affinity page (`docs/affinity.html`, `src/affinity.py`); windows are the whole span and each decade. Colour saturates at the window's 98th percentile of |deviation|. Within a decade, songs from its early and late years show as apart because the repertoire changed; the page says so. Lists of the most together and most apart pairs are the way in on a phone.
+
 
 ## W-0063
 

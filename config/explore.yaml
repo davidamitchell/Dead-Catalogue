@@ -36,3 +36,9 @@ slots:
 # Turnover (W-0061): the river draws this many most-played songs as bands; the rest are "other".
 turnover:
   river_songs: 40
+
+# Affinity (W-0062): the matrix compares this many most played songs per window. A pair counts
+# as segue-linked when one ran into the other in at least `segue_share` of its shows (W-0027).
+affinity:
+  songs: 100
+  segue_share: 0.5

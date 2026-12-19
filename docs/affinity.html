@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Affinity · Dead Catalogue</title>
+  <meta name="claude:search" content="Which Grateful Dead songs turned up in the same shows more or less often than chance, as a clustered matrix of the 100 most played songs by decade, with the strongest pairs listed.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html" aria-current="page">Affinity</a>
+    <a href="slots.html">Slots</a>
+  </nav></header>
+  <main>
+    <h1>Affinity</h1>
+    <p class="lede">Which songs turned up in the same shows more often than chance, and which kept apart. Each cell is a pair of the most played songs: blue means together more than chance would give, orange less. Songs that travel together are placed next to each other, so families show as blocks.</p>
+
+    <div class="controls" role="group" aria-label="View options">
+      <span class="seg" role="group" aria-label="Years" id="windows"></span>
+      <label class="check"><input type="checkbox" id="no-segues"> <span id="segue-label">Leave out pairs that segue</span></label>
+    </div>
+
+    <section class="chart" aria-label="Song pair matrix">
+      <canvas id="matrix"></canvas>
+      <div class="tooltip" id="tip" role="status"></div>
+    </section>
+    <div class="key" id="key"></div>
+
+    <div class="pair">
+      <section><h2>Most together</h2><table><tbody id="together"></tbody></table></section>
+      <section><h2>Most apart</h2><table><tbody id="apart"></tbody></table></section>
+    </div>
+
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/affinity.js"></script>
+</body>
+</html>
