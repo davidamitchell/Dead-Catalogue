@@ -52,7 +52,9 @@ const showHref = (s) => `show.html#${s[0]}${s[1] > 1 ? `-${s[1]}` : ""}`;
 function drawCalendar(year, shows) {
   const svg = document.getElementById("calendar");
   const W = Math.max(260, Math.round(svg.parentElement.clientWidth));
-  const label = 44, rowH = 24, H = 12 * rowH;
+  // Rule 6: labels and rows grow with the reader's text size.
+  const fs = Math.max(16, parseFloat(getComputedStyle(document.documentElement).fontSize));
+  const label = Math.round(fs * 2.75), rowH = Math.round(fs * 1.5), H = 12 * rowH;
   const cell = (W - label) / 31;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("width", W);
@@ -61,7 +63,7 @@ function drawCalendar(year, shows) {
   const byDate = new Map();
   for (const s of shows) { if (!byDate.has(s[0])) byDate.set(s[0], []); byDate.get(s[0]).push(s); }
   for (let m = 0; m < 12; m++) {
-    el("text", { x: 0, y: m * rowH + rowH / 2 + 6, fill: "var(--text-secondary)", "font-size": 16 }, svg).textContent = MONTHS[m];
+    el("text", { x: 0, y: m * rowH + rowH / 2 + fs * 0.35, fill: "var(--text-secondary)", "font-size": fs }, svg).textContent = MONTHS[m];
     const days = new Date(Date.UTC(+year, m + 1, 0)).getUTCDate();
     for (let d = 1; d <= days; d++) {
       const date = `${year}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -103,7 +105,7 @@ function drawCalendar(year, shows) {
     const hit = at(evt);
     const note = document.getElementById("cal-note");
     note.replaceChildren();
-    if (!hit) return;
+    if (!hit) { note.textContent = "Lift your finger on a blue day to keep its show here."; return; }
     if (!hit.shows.length) { note.textContent = text(hit); return; }
     for (const s of hit.shows) {
       const a = html("a", describe(s), note, "block");
@@ -185,13 +187,14 @@ function draw() {
 
   const picks = document.getElementById("picks");
   picks.replaceChildren();
-  const link = (label, date, venue, number) => {
-    const a = html("a", `${label}: ${date}, ${venue}`, picks, "block");
+  const link = (label, date, venue, number, after = "") => {
+    const a = html("a", `${label}: ${date}, ${venue}${after}`, picks, "block");
     a.href = `show.html#${date}${number > 1 ? `-${number}` : ""}`;
   };
   if (y.oddest) {
     const pct = Math.round(y.oddest[2]);
-    link(pct >= 100 ? "The oddest of the shows around it" : `Odder than ${pct}% of the shows around it`, y.oddest[0], y.oddest[1], y.oddest[3]);
+    link("The oddest for its time", y.oddest[0], y.oddest[1], y.oddest[3],
+      pct >= 100 ? " (the oddest of the shows around it)" : ` (odder than ${pct}% of the shows around it)`);
   }
   if (y.typical) link("The most typical", y.typical[0], y.typical[1], y.typical[2]);
   if (!y.oddest && !y.typical) picks.textContent = "Too few shows this year to pick either.";
@@ -217,7 +220,13 @@ async function main() {
   document.getElementById("prev").onclick = () => { state.year = years[years.indexOf(state.year) - 1]; draw(); };
   document.getElementById("next").onclick = () => { state.year = years[years.indexOf(state.year) + 1]; draw(); };
   draw();
-  window.addEventListener("resize", () => drawCalendar(state.year, state.data.years[state.year].shows));
+  // Redraw only when the width changes: a phone's address bar resizing the height must not end a drag.
+  let width = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    drawCalendar(state.year, state.data.years[state.year].shows);
+  });
   document.getElementById("notes").textContent =
     "Version B follows every rule in the interface-design skill: targets at least 60 pixels (78 at the screen's edge), text at 16 pixels or your phone's text size, " +
     "no value only on hover, the calendar read by touch and drag, and nothing wider than the screen. The content is the same as the original. " +

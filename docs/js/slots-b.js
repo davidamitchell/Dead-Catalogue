@@ -52,7 +52,7 @@ function drawLeaders() {
       .sort((a, b) => b.n - a.n || a.song.name.localeCompare(b.song.name))
       .slice(0, LEADERS);
     for (const { song, n } of ranked) {
-      const b = html("button", `${song.name}: ${n} times, ${pct(n, song.plays)} of its plays`, details, "block");
+      const b = html("button", `${song.name}: ${n} ${n === 1 ? "time" : "times"}, ${pct(n, song.plays)} of its plays`, details, "block");
       b.type = "button";
       b.onclick = () => pick(song, true);
     }

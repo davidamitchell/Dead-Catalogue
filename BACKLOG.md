@@ -2369,6 +2369,7 @@ Owner, 2026-12-19: "for one or two of the pages which are the worst offenders cr
 
 ### Notes
 - 2026-12-19: Started. Year in review B built (years-b.html), measured at 320px: no target under the rule, no text under 16px, no page overflow, drag-lift readout in 7ms. Slots B in progress.
+- 2026-12-19: Slots B built (slots-b.html). Independent review at 320px and wide, light and dark, found three blocking faults, now fixed and re-measured: link text was 4.13:1 on white (now 5.49:1); slot colours were under 3:1 on white (series 2 to 5 darkened in light, passing the data-visualization validator); the pages scrolled sideways at 200% text size (now none). Also fixed: Year in review B keeps the original's wording for its picks, the original carries the chosen year to B, a height-only resize no longer ends a drag, "1 time". Open: Rule 3's ten-tap test on a real phone; the 288px calendar takes vertical swipes for reading, so the page cannot scroll by a swipe that starts on it.
 
 ---
 

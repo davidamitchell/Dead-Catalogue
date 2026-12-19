@@ -140,6 +140,8 @@ function draw() {
   }
   if (!y.oddest && !y.typical) picks.textContent = "Too few shows this year to pick either.";
   history.replaceState(null, "", `#${year}`);
+  const other = document.getElementById("other-b");
+  if (other) other.href = `years-b.html#${year}`;
 }
 
 async function main() {
