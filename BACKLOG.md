@@ -2429,3 +2429,23 @@ Found by the 320px audit of all pages against the interface-design skill, 2026-1
 ### Notes
 
 - 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. Done on PR 11 (7b6ffc0).
+
+---
+
+## W-0096
+
+status: active
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A pull request check fails when any commit in the pull request, from the commit that adds the check onward, does not name a backlog item (W-NNNN) that exists in BACKLOG.md at that commit; and fails when a commit that changes anything besides BACKLOG.md names no item whose status at that commit is active or done. The failure message lists each failing commit and why.
+
+### Context
+
+Owner, 2026-12-19, after work was done without backlog items: "All of this and all work MUST go onto the backlog, some level of refinement (if applicable), then worked following and using the appropriate skills", and "How do we ensure that is failure doesn't happen again". He chose "Instructions plus PR check": the rule goes in the project instructions, and a Dead-Catalogue PR check fails any commit that doesn't name a backlog item. Requiring active or done for work commits makes "start it before the first change" checkable; a commit that only edits BACKLOG.md (adding or refining an item) needs only an existing item.
+
+### Notes
+
+- 2026-12-19: Added, refined and started on PR 11. Commits before the check existed are not checked: the rule starts when it is made. Bot pull requests (the Monday skills bump) will need an item named in their commit messages too.
