@@ -12,6 +12,7 @@ import tempfile
 from collections.abc import Callable
 from contextlib import closing
 from dataclasses import dataclass
+from itertools import groupby
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +28,7 @@ from src.showbook import Show, resolved_shows
 from src.slots import SLOTS, song_slots
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
-from src.transitions import END, START, count_transitions
+from src.transitions import END, START, count_transitions, typical_shows
 
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "explore.yaml"
 UNHEARD, DEBUT = 1, 2
@@ -171,7 +172,26 @@ def transitions_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any
             names.setdefault(node, f"{node[1:]} (unmatched)")
     order = [START, END] + sorted(n for n in names if n not in (START, END))
     index = {n: i for i, n in enumerate(order)}
+    non_song = settings.surprise.non_song
+    typical = typical_shows(
+        shows, non_song, settings.full_setlist_min_songs, settings.surprise.smoothing
+    )
     return {
+        "typical": {
+            year: {
+                "date": show.date,
+                "n": show.number,
+                "venue": show.venue,
+                "place": show.location,
+                "bits": score,
+                "shows_that_year": sum(1 for s in shows if s.date[:4] == year),
+                "sets": [
+                    [label, [p.name for p in rows if p.song not in non_song]]
+                    for label, rows in groupby(show.plays, key=lambda p: p.set_label)
+                ],
+            }
+            for year, (show, score) in typical.items()
+        },
         "songs": [names[n] for n in order],
         "shows_with": [found.shows_with.get(n, 0) for n in order],
         "edges": sorted(
@@ -185,6 +205,8 @@ def transitions_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any
         "notes": {
             "shows_with_setlist": found.shows,
             "min_expected_avoided": settings.min_expected_avoided,
+            "typical_min_songs": settings.full_setlist_min_songs,
+            "smoothing": settings.surprise.smoothing,
             "segments": sorted(
                 {p.name for s in shows for p in s.plays if p.song in settings.surprise.non_song}
             ),

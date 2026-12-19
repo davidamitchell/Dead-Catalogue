@@ -4,7 +4,7 @@
 
 const START = 0, END = 1;
 const LIST = 15;
-const state = { data: null, song: null, order: "count", trail: [], into: null, from: null };
+const state = { data: null, song: null, to: null, order: "count", trail: [], into: null, from: null };
 
 function html(tag, text, parent, cls) {
   const node = document.createElement(tag);
@@ -95,6 +95,7 @@ function draw() {
     `${n.shows_with_setlist} shows with a setlist. A set break is not a transition; ${n.segments.join(", ")} are skipped and marked "via segment". ` +
     `Segue share comes from sources that record segues; a few shows come from sources that do not, so shares are slightly low. ` +
     `"× chance" is observed against the null; patterns here are observed, not tested.`;
+  drawChain();
 }
 
 function walk(song) {
@@ -102,6 +103,73 @@ function walk(song) {
   state.trail = [...state.trail, song].slice(-8);
   document.getElementById("pick").value = state.data.songs[song];
   draw();
+}
+
+// The likeliest chain from one song to another: the path that maximises the product of
+// P(next given current), using transitions seen at least twice, at most MAX_STEPS long.
+const MAX_STEPS = 10, MIN_SEEN = 2;
+function chain(from, to) {
+  const out = new Map();
+  for (const [a, edges] of state.from) out.set(a, edges.reduce((n, e) => n + e.count, 0));
+  let best = new Map([[from, { cost: 0, path: [from] }]]);
+  let found = null;
+  for (let step = 0; step < MAX_STEPS; step++) {
+    const next = new Map();
+    for (const [a, here] of best) {
+      if (a === to) continue;
+      for (const e of state.from.get(a) || []) {
+        if (e.count < MIN_SEEN || e.b <= END || here.path.includes(e.b)) continue;
+        const cost = here.cost - Math.log2(e.count / out.get(a));
+        const had = next.get(e.b);
+        if (!had || cost < had.cost) next.set(e.b, { cost, path: [...here.path, e.b] });
+      }
+    }
+    const reached = next.get(to);
+    if (reached && (!found || reached.cost < found.cost)) found = reached;
+    best = next;
+  }
+  return found;
+}
+
+function drawChain() {
+  const box = document.getElementById("chain");
+  const to = state.to;
+  if (to === null || to === state.song) return;
+  box.replaceChildren();
+  const found = chain(state.song, to);
+  if (!found) {
+    box.textContent = `No chain of up to ${MAX_STEPS} steps, each seen at least ${MIN_SEEN} times, leads from ${state.data.songs[state.song]} to ${state.data.songs[to]}.`;
+    return;
+  }
+  found.path.forEach((i, k) => {
+    const b = html("button", state.data.songs[i], box, "link");
+    b.type = "button";
+    b.onclick = () => walk(i);
+    if (k < found.path.length - 1) box.append(" → ");
+  });
+  box.append(` (${found.path.length - 1} ${found.path.length === 2 ? "step" : "steps"}; about 1 in ${Math.round(2 ** found.cost).toLocaleString()} for a random walk from the first song to take exactly this route)`);
+}
+
+function drawTypical() {
+  const t = state.data.typical;
+  const n = state.data.notes;
+  document.getElementById("typical-note").textContent =
+    `For each year, the show of at least ${n.typical_min_songs} songs whose song-to-song steps were likeliest given that year's other shows. Tap a year for its setlist. A year with few shows has a weak model.`;
+  const body = document.getElementById("typical");
+  body.replaceChildren();
+  for (const [year, s] of Object.entries(t)) {
+    const tr = html("tr", null, body, "pick");
+    tr.tabIndex = 0;
+    html("td", year, tr);
+    const cell = html("td", `${s.date} · ${s.venue}${s.place ? ", " + s.place : ""}`, tr);
+    html("td", String(s.shows_that_year), tr, "num");
+    const detail = html("div", null, cell, "muted");
+    detail.hidden = true;
+    for (const [label, songs] of s.sets) html("div", `${label}: ${songs.join(", ")}`, detail);
+    const toggle = () => { detail.hidden = !detail.hidden; };
+    tr.onclick = toggle;
+    tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+  }
 }
 
 async function main() {
@@ -130,6 +198,12 @@ async function main() {
     if (i !== undefined) { state.trail = []; walk(i); }
   };
   for (const b of document.querySelectorAll("[data-order]")) b.onclick = () => { state.order = b.dataset.order; draw(); };
+  const to = document.getElementById("to");
+  to.onchange = () => {
+    const i = byName.get(to.value.trim().toLowerCase());
+    if (i !== undefined) { state.to = i; drawChain(); }
+  };
+  drawTypical();
   // Start on the most played song.
   const busiest = state.data.shows_with.reduce((best, n, i) => (i > END && n > state.data.shows_with[best] ? i : best), END + 1);
   walk(busiest);

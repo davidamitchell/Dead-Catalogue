@@ -135,3 +135,13 @@ def test_era_rank_compares_a_show_only_with_shows_near_it_in_time():
     assert ranks[3] == 100.0 and ranks[7] == 100.0
     assert ranks[0] == 0.0 and ranks[4] == 0.0
     assert ranks[8] is None
+
+
+def test_the_typical_show_is_judged_by_the_years_other_shows():
+    from src.transitions import typical_shows
+
+    usual = ["a", "b", "c", "d"]
+    shows = [_show(f"1980-0{m}-01", usual) for m in range(1, 4)]
+    shows.append(_show("1980-04-01", ["d", "c", "b", "a"]))
+    found = typical_shows(shows, RULES.non_song, 4, 0.5)
+    assert found["1980"][0].date == "1980-01-01"

@@ -13,6 +13,7 @@ out(A) times in(B) divided by the stratum's transitions, summed over strata.
 
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter
 from collections.abc import Sequence
@@ -60,6 +61,75 @@ def _sets(show: Show) -> list[tuple[str, list[Play]]]:
     return [(label, list(rows)) for label, rows in groupby(show.plays, key=lambda p: p.set_label)]
 
 
+Step = tuple[str, str, bool, bool]
+"""From, to, whether it was a segue, whether segments sat between."""
+
+
+def show_transitions(show: Show, non_song: frozenset[str]) -> list[tuple[str, list[Step]]]:
+    """Per set of a show, its label and transitions from START to END, segments skipped."""
+    out = []
+    for label, rows in _sets(show):
+        steps: list[Step] = []
+        previous, segue, via = START, False, False
+        for play in rows:
+            if play.song in non_song:
+                via = via or previous != START
+                segue = segue and play.segue
+                continue
+            current = play.song or f"?{play.name}"
+            steps.append((previous, current, segue, via))
+            previous, segue, via = current, play.segue, False
+        steps.append((previous, END, False, False))
+        out.append((label, steps))
+    return out
+
+
+def typical_shows(
+    shows: Sequence[Show], non_song: frozenset[str], min_songs: int, smoothing: float
+) -> dict[str, tuple[Show, float]]:
+    """Per year, the show whose transitions were likeliest under that year's own transitions.
+
+    The score is the mean log2-probability per transition, with P(B given A) taken from the
+    year's other shows and smoothed by adding `smoothing` over every node seen that year. Shows under `min_songs` songs are
+    not candidates (they still count towards the year's model).
+    """
+    by_year: dict[str, list[Show]] = {}
+    for show in shows:
+        by_year.setdefault(show.date[:4], []).append(show)
+    out: dict[str, tuple[Show, float]] = {}
+    for year, group in sorted(by_year.items()):
+        steps = {id(s): [x for _, st in show_transitions(s, non_song) for x in st] for s in group}
+        pairs: Counter[tuple[str, str]] = Counter(
+            (a, b) for st in steps.values() for a, b, _, _ in st
+        )
+        leaving: Counter[str] = Counter()
+        for (a, _), n in pairs.items():
+            leaving[a] += n
+        nodes = len({x for pair in pairs for x in pair})
+        best: tuple[float, Show] | None = None
+        for show in group:
+            songs = sum(1 for p in show.plays if p.song and p.song not in non_song)
+            if songs < min_songs:
+                continue
+            st = steps[id(show)]
+            # Leave the show's own transitions out, so a show cannot vouch for itself; in
+            # a thin year it would otherwise be its own model.
+            own: Counter[tuple[str, str]] = Counter((a, b) for a, b, _, _ in st)
+            own_leaving: Counter[str] = Counter(a for a, _, _, _ in st)
+            score = sum(
+                math.log2(
+                    (pairs[(a, b)] - own[(a, b)] + smoothing)
+                    / (leaving[a] - own_leaving[a] + smoothing * nodes)
+                )
+                for a, b, _, _ in st
+            ) / len(st)
+            if best is None or score > best[0]:
+                best = (score, show)
+        if best:
+            out[year] = (best[1], round(best[0], 3))
+    return out
+
+
 def count_transitions(
     shows: Sequence[Show], non_song: frozenset[str], min_expected: float
 ) -> Transitions:
@@ -68,24 +138,15 @@ def count_transitions(
     for show in shows:
         for song in {p.song for p in show.plays if p.song and p.song not in non_song}:
             out.shows_with[song] = out.shows_with.get(song, 0) + 1
-        for label, rows in _sets(show):
+        for label, steps in show_transitions(show, non_song):
             stratum = (show.date[:3], set_kind(label))
             counts = by_stratum.setdefault(stratum, Counter())
-            previous, segue, via = START, False, False
-            for play in rows:
-                if play.song in non_song:
-                    via = via or previous != START
-                    segue = segue and play.segue
-                    continue
-                current = play.song or f"?{play.name}"
-                edge = out.edges.setdefault((previous, current), Edge())
+            for a, b, segue, via in steps:
+                edge = out.edges.setdefault((a, b), Edge())
                 edge.count += 1
                 edge.segues += int(segue)
                 edge.via_segment += int(via)
-                counts[(previous, current)] += 1
-                previous, segue, via = current, play.segue, False
-            out.edges.setdefault((previous, END), Edge()).count += 1
-            counts[(previous, END)] += 1
+                counts[(a, b)] += 1
     expected: dict[tuple[str, str], float] = {}
     for counts in by_stratum.values():
         total = sum(counts.values())

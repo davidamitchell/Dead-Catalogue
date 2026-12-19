@@ -1611,6 +1611,8 @@ Not in scope: a synthetic "most typical" setlist, and the travelling-salesman id
 - 2026-12-19: Parts 1 and 2 built as W-0059 iteration 3, "Song walker": for a song, what comes before and after it within a set (count, ratio to chance, segue share, via segment), walk by tapping a neighbour, and the songs it never goes to although chance expects at least the configured count. The null keeps each song's traffic within its decade and kind of set (first, second, encore, other), so set place and era do not make false avoidances; slot within the set is not in it yet, so two closers count as avoiding each other. One form only (paired bars); the word-tree and ego-network variants, the chain between two songs and the most typical show are not started.
 
 ---
+- 2026-12-19: points 3 and 4 built on the walker page over the whole catalogue: the likeliest chain is found in the browser from the transitions file; the most typical show of each year is scored against the year's other shows (its own transitions left out, so a thin year such as 1975 cannot let a show vouch for itself) and lists the year's show count.
+
 
 ## W-0061
 

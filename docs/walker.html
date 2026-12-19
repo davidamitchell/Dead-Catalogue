@@ -41,6 +41,23 @@
       <table><tbody id="never"></tbody></table>
     </section>
 
+    <section aria-labelledby="chain-h">
+      <h2 id="chain-h">From one song to another</h2>
+      <div class="controls">
+        <label class="check">To <input type="search" id="to" class="find" list="song-list" autocomplete="off" placeholder="song name"></label>
+      </div>
+      <p id="chain" class="muted">Pick a song above and a song here to see the likeliest way the band got from one to the other.</p>
+    </section>
+
+    <section aria-labelledby="typical-h">
+      <h2 id="typical-h">The most typical show of each year</h2>
+      <p class="muted" id="typical-note"></p>
+      <table>
+        <thead><tr><th>Year</th><th>Show</th><th class="num">Shows that year</th></tr></thead>
+        <tbody id="typical"></tbody>
+      </table>
+    </section>
+
     <div class="notes" id="notes"></div>
   </main>
   <script src="js/walker.js"></script>
