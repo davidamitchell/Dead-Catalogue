@@ -225,3 +225,24 @@ def test_a_run_is_consecutive_nights_at_one_venue_and_counts_repeats():
     assert [len(r.shows) for r in runs] == [2]
     assert runs[0].repeated == ("a",)
     assert runs[0].expected > 0
+
+
+def test_second_set_flow_reads_the_steps_around_drums_and_space():
+    from src.settwo import second_set_flow
+
+    rows = [("x", "Set 1"), ("a", "Set 2"), ("b", "Set 2"), ("drums", "Set 2")]
+    rows += [("space", "Set 2"), ("c", "Set 2"), ("d", "Set 2"), ("e", "Encore")]
+    plays = tuple(Play(s, s, label, False) for s, label in rows)
+    found = second_set_flow(
+        [Show("1980-01-01", 1, "V", "P", plays)],
+        frozenset({"drums", "space"}),
+        frozenset({"drums", "space"}),
+    )
+    flow = found["1980s"]
+    assert (flow.sets, flow.with_drums, flow.before, flow.after) == (1, 1, [2], [2])
+    assert {k: list(v) for k, v in flow.stages.items()} == {
+        "opener": ["a"],
+        "into": ["b"],
+        "out": ["c"],
+        "closer": ["d"],
+    }

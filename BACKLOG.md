@@ -2260,7 +2260,7 @@ Owner idea list, 2026-12-19. A run is consecutive dates (gap of at most 2 days) 
 
 ## W-0088
 
-status: ready
+status: done
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2276,6 +2276,8 @@ Owner idea list, 2026-12-19.
 
 
 ---
+- 2026-12-19: built as `docs/settwo.html` (`src/settwo.py`) as four ranked steps per decade rather than a Sankey: opener, into Drums or Space, out of them, closer. 1960s and 1970s setlists record Drums and Space less often, so fewer sets show them.
+
 
 ## W-0089
 

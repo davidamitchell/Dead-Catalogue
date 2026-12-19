@@ -30,6 +30,7 @@ from src.registry import configured_song_identity
 from src.repertoire import song_lives
 from src.runs import find_runs
 from src.schema import connect
+from src.settwo import STAGES, second_set_flow
 from src.showbook import Show, resolved_shows
 from src.showmap import show_map
 from src.slots import SLOTS, song_slots
@@ -60,6 +61,7 @@ class SiteSettings:
     era_min_segment: int = 6
     run_max_gap: int = 2
     run_months: int = 6
+    drums_space: frozenset[str] = frozenset()
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -87,6 +89,7 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             era_min_segment=int(raw["eras"]["min_segment"]),
             run_max_gap=int(raw["runs"]["max_gap_days"]),
             run_months=int(raw["runs"]["months_around"]),
+            drums_space=frozenset(str(x) for x in raw["drums_space"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -498,6 +501,32 @@ def runs_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def settwo_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Second-set flow per decade: sets, sets with Drums or Space, songs before and after
+    them, and the commonest songs at each stage with their counts."""
+    names = {p.song: p.name for s in shows for p in s.plays if p.song}
+    found = second_set_flow(shows, settings.surprise.non_song, settings.drums_space)
+    return {
+        "stages": list(STAGES),
+        "decades": {
+            decade: {
+                "sets": f.sets,
+                "with_drums": f.with_drums,
+                "before": sorted(f.before),
+                "after": sorted(f.after),
+                "top": {
+                    stage: [
+                        [names[s], n]
+                        for s, n in sorted(c.items(), key=lambda x: (-x[1], names[x[0]]))[:8]
+                    ]
+                    for stage, c in f.stages.items()
+                },
+            }
+            for decade, f in sorted(found.items())
+        },
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
@@ -510,6 +539,7 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "years": years_view,
     "shows": shows_view,
     "runs": runs_view,
+    "settwo": settwo_view,
 }
 
 

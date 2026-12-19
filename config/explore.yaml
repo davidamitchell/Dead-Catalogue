@@ -3,6 +3,8 @@
 # Song ids that are segments of a show rather than songs (Drums, Space, Jam, Feedback).
 # Views leave them out of song counts and positions.
 non_song: [jb-26, jb-389, jb-7, jb-1047]
+# Drums and Space: the segments that mark the middle of a second set (W-0088).
+drums_space: [jb-26, jb-389]
 
 # A setlist shorter than this is a fragment; views can hide fragments. Same length as the
 # "typical setlist" floor in W-0060.
