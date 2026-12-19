@@ -15,3 +15,8 @@ surprise:
   min_prior_shows: 10
   # Add-k smoothing over the song vocabulary, so a song unplayed in the window is finite.
   smoothing: 0.5
+
+transitions:
+  # A pair never seen in order counts as avoided when the null model expects at least
+  # this many transitions between them (W-0060), so a zero means avoidance, not rarity.
+  min_expected_avoided: 3

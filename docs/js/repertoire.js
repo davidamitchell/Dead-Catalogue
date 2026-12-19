@@ -41,6 +41,7 @@ function sorted() {
   const by = {
     first: (a, b) => a.first.localeCompare(b.first) || a.name.localeCompare(b.name),
     shows: (a, b) => b.shows - a.shows || a.name.localeCompare(b.name),
+    rare: (a, b) => a.shows - b.shows || a.first.localeCompare(b.first) || a.name.localeCompare(b.name),
     // Most unlikely gap first: the chance of a gap this long if plays fell at random.
     gap: (a, b) => (a.gap ? a.gap[3] : 2) - (b.gap ? b.gap[3] : 2) || a.name.localeCompare(b.name),
   };
@@ -166,19 +167,23 @@ function drawDetail() {
 
 // The top of the current order as text: the table view, and the touch and keyboard path.
 const LIST_SIZE = 25;
+const RARE_LIST_SIZE = 150;
 function drawList() {
   const body = document.getElementById("list-rows");
   body.replaceChildren();
   const head = document.getElementById("list-head");
+  const once = state.rows.filter((r) => r.shows === 1).length;
   head.textContent = state.rows.length
-    ? `Top ${Math.min(LIST_SIZE, state.rows.length)} in this order`
+    ? state.sort === "rare"
+      ? `Rarest first: ${once} songs played at exactly one show; first ${Math.min(RARE_LIST_SIZE, state.rows.length)} shown`
+      : `Top ${Math.min(LIST_SIZE, state.rows.length)} in this order`
     : `No song matches "${state.find}"`;
-  for (const s of state.rows.slice(0, LIST_SIZE)) {
+  for (const s of state.rows.slice(0, state.sort === "rare" ? RARE_LIST_SIZE : LIST_SIZE)) {
     const tr = html("tr", null, body, "pick");
     tr.tabIndex = 0;
     if (s === state.selected) tr.className = "pick picked";
     html("td", s.name, tr);
-    html("td", `${s.first.slice(0, 4)} to ${s.last.slice(0, 4)}`, tr);
+    html("td", s.shows === 1 ? s.first : `${s.first.slice(0, 4)} to ${s.last.slice(0, 4)}`, tr);
     html("td", String(s.shows), tr, "num");
     html("td", s.gap ? `${s.gap[1]} to ${s.gap[2]}` : "played once", tr);
     html("td", s.gap ? chance(s.gap[3]) : "", tr);

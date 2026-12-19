@@ -1585,7 +1585,7 @@ Owner decision (2026-12-13): wait for W-0058; W-0059 starts only once the resolv
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1608,6 +1608,7 @@ Depends on W-0059.
 ### Notes
 
 Not in scope: a synthetic "most typical" setlist, and the travelling-salesman idea (shortest plausible show through a chosen set of songs). Each can become its own item if wanted.
+- 2026-12-19: Parts 1 and 2 built as W-0059 iteration 3, "Song walker": for a song, what comes before and after it within a set (count, ratio to chance, segue share, via segment), walk by tapping a neighbour, and the songs it never goes to although chance expects at least the configured count. The null keeps each song's traffic within its decade and kind of set (first, second, encore, other), so set place and era do not make false avoidances; slot within the set is not in it yet, so two closers count as avoiding each other. One form only (paired bars); the word-tree and ego-network variants, the chain between two songs and the most typical show are not started.
 
 ---
 

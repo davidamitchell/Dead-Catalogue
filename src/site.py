@@ -26,6 +26,7 @@ from src.repertoire import song_lives
 from src.schema import connect
 from src.showbook import Show, resolved_shows
 from src.surprise import SurpriseRules, score_shows
+from src.transitions import END, START, count_transitions
 
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "explore.yaml"
 MAX_GZIPPED_BYTES = 1_000_000
@@ -41,6 +42,7 @@ class SiteFileTooLargeError(Exception):
 class SiteSettings:
     full_setlist_min_songs: int
     surprise: SurpriseRules
+    min_expected_avoided: float = 3.0
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -55,6 +57,7 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
                 smoothing=float(s["smoothing"]),
                 non_song=frozenset(str(x) for x in raw["non_song"]),
             ),
+            min_expected_avoided=float(raw["transitions"]["min_expected_avoided"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -144,9 +147,49 @@ def repertoire_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]
     }
 
 
+def transitions_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Every transition with its count, segues and via-segment count, plus show counts per song.
+
+    Node 0 is START and node 1 is END. Each edge carries its expected count under the
+    stratified null model (src/transitions.py); `avoided` lists, per song, the songs never seen
+    after it although the null expects at least `min_expected_avoided`.
+    """
+    found = count_transitions(shows, settings.surprise.non_song, settings.min_expected_avoided)
+    names = {START: "Set start", END: "Set end"}
+    for show in shows:
+        for play in show.plays:
+            if play.song and play.song not in settings.surprise.non_song:
+                names.setdefault(play.song, play.name)
+    for a, b in found.edges:
+        for node in (a, b):
+            names.setdefault(node, f"{node[1:]} (unmatched)")
+    order = [START, END] + sorted(n for n in names if n not in (START, END))
+    index = {n: i for i, n in enumerate(order)}
+    return {
+        "songs": [names[n] for n in order],
+        "shows_with": [found.shows_with.get(n, 0) for n in order],
+        "edges": sorted(
+            [index[a], index[b], e.count, e.segues, e.via_segment, round(e.expected, 2)]
+            for (a, b), e in found.edges.items()
+        ),
+        "avoided": {
+            str(index[a]): [[index[b], round(e, 2)] for b, e in songs]
+            for a, songs in sorted(found.avoided.items(), key=lambda kv: index[kv[0]])
+        },
+        "notes": {
+            "shows_with_setlist": found.shows,
+            "min_expected_avoided": settings.min_expected_avoided,
+            "segments": sorted(
+                {p.name for s in shows for p in s.plays if p.song in settings.surprise.non_song}
+            ),
+        },
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
+    "transitions": transitions_view,
 }
 
 

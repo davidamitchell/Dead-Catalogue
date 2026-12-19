@@ -87,3 +87,6 @@ tr.pick:hover, tr.pick[aria-selected="true"] { background: var(--surface-2); }
 .notes { color: var(--text-secondary); font-size: 13px; border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 0.5rem; }
 .bar { display: inline-block; height: 8px; border-radius: 0 4px 4px 0; background: var(--series-1); vertical-align: middle; }
 .tag { font-size: 12px; border: 1px solid var(--rule); border-radius: 4px; padding: 0 0.3rem; margin-left: 0.3rem; color: var(--text-secondary); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; }
+td.barcell { width: 30%; }
+button.link { font: inherit; color: var(--series-1); background: none; border: 0; padding: 0.25rem 0; cursor: pointer; text-align: left; min-height: 1.75rem; }

@@ -75,3 +75,18 @@ def test_song_lives_count_shows_per_year_and_find_the_longest_gap():
     assert (lives["a"].longest_gap.shows, lives["a"].longest_gap.after) == (2, "1971-01-01")
     # Two plays among four shows: a gap of 2 is the most a random pair can have; chance 1 - 2/4.
     assert lives["a"].longest_gap.chance == pytest.approx(0.5)
+
+
+def test_transitions_skip_segments_stop_at_set_breaks_and_mark_openers_and_closers():
+    from src.transitions import END, START, count_transitions
+
+    plays = (
+        Play("a", "A", "Set 1", True),
+        Play("drums", "Drums", "Set 1", True),
+        Play("b", "B", "Set 1", False),
+        Play("c", "C", "Set 2", False),
+    )
+    found = count_transitions([Show("1970-01-01", 1, "V", "P", plays)], RULES.non_song, 3)
+    assert set(found.edges) == {(START, "a"), ("a", "b"), ("b", END), (START, "c"), ("c", END)}
+    a_b = found.edges[("a", "b")]
+    assert (a_b.count, a_b.segues, a_b.via_segment) == (1, 1, 1)
