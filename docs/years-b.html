@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Year in review (version B) · Dead Catalogue</title>
+  <meta name="claude:search" content="A Grateful Dead year in review, version B: the same content as Year in review, laid out to pass every rule of the interface-design skill on a phone.">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site-b.css">
+</head>
+<body class="b">
+  <nav class="pages" aria-label="Pages">
+    <details>
+      <summary>Dead Catalogue: all pages</summary>
+        <a href="index.html">Dead Catalogue</a>
+        <a href="years.html">Year in review</a>
+        <a href="across.html">Across the years</a>
+        <a href="show.html">One show</a>
+        <a href="runs.html">Runs</a>
+        <a href="settwo.html">Set two</a>
+        <a href="oddities.html">Oddities</a>
+        <a href="repertoire.html">Repertoire</a>
+        <a href="turnover.html">Turnover</a>
+        <a href="walker.html">Song walker</a>
+        <a href="suites.html">Suites</a>
+        <a href="affinity.html">Affinity</a>
+        <a href="slots.html">Slots</a>
+        <a href="showmap.html">Show map</a>
+        <a href="lineup.html">Lineup</a>
+        <a href="lengths.html">Song length</a>
+    </details>
+  </nav>
+  <main>
+    <a class="block" id="other" href="years.html">Version B. Open the original version</a>
+    <div class="stepper">
+      <button type="button" class="b-step" id="prev" aria-label="Previous year">‹</button>
+      <h1 id="year">Year</h1>
+      <button type="button" class="b-step" id="next" aria-label="Next year">›</button>
+    </div>
+    <label for="pick" class="sr-label">Go to a year</label>
+    <select id="pick" class="b-pick"></select>
+    <div class="tiles" id="tiles"></div>
+
+    <h2>The year's shows</h2>
+    <p>Each row is a month and each square a day. Touch and drag across the squares to read each show; lift to keep it.</p>
+    <div class="scroll"><svg id="calendar" class="drag" role="img"></svg></div>
+    <p class="committed" id="cal-note" aria-live="polite"></p>
+    <details class="list" id="show-list">
+      <summary>Every show this year, as a list</summary>
+      <div id="shows"></div>
+    </details>
+
+    <h2>Shows by month</h2>
+    <div class="months b-months" id="months"></div>
+
+    <h2>Top songs</h2>
+    <div class="scroll"><table><tbody id="top"></tbody></table></div>
+
+    <h2>Most visited</h2>
+    <div class="scroll"><table><tbody id="venues"></tbody></table></div>
+
+    <h2 id="debuts-h">Debuts</h2><p id="debuts"></p>
+    <h2 id="lasts-h">Last played</h2><p id="lasts"></p>
+
+    <h2>Two shows to hear</h2>
+    <div id="picks"></div>
+
+    <div class="notes" id="notes"></div>
+  </main>
+  <div class="readout" id="readout" role="status"></div>
+  <script src="js/years-b.js"></script>
+</body>
+</html>
