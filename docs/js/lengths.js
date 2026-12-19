@@ -86,24 +86,38 @@ function draw() {
       hits.push({ px: q.px, py: q.py, p: q.p, text: `${q.p[0]}: ${mins(q.p[1])}${q.p[2] ? ", segued into the next song" : ""}.` });
     }
   }
-  svg.onclick = (evt) => {
+  // Touch-drag-lift (interface-design Rule 3): the finger moves the selection, the readout
+  // below the chart shows it, and lifting commits it. A mouse click works the same way.
+  const nearest = (evt) => {
     const box = svg.getBoundingClientRect();
     const sx = ((evt.clientX - box.left) / box.width) * W, sy = ((evt.clientY - box.top) / box.height) * H;
     let best = null, bd = Infinity;
     for (const h of hits) { const d = (h.px - sx) ** 2 + (h.py - sy) ** 2; if (d < bd) { bd = d; best = h; } }
-    if (!best || bd > (22 * (W / box.width)) ** 2) return;
-    state.picked = best.p || null;
-    if (best.p) draw();
+    return best && bd <= (40 * (W / box.width)) ** 2 ? best : null;
+  };
+  const show = (h) => {
     const box2 = document.getElementById("picked");
-    box2.replaceChildren(best.text);
-    if (best.p) { box2.append(" "); const a = html("a", "Open the show", box2); a.href = showHref(best.p); }
+    box2.replaceChildren(h.text);
+    if (h.p) { box2.append(" "); const a = html("a", "Open the show", box2); a.href = showHref(h.p); }
+    ring.setAttribute("cx", h.px); ring.setAttribute("cy", h.py); ring.setAttribute("visibility", "visible");
+  };
+  const ring = el("circle", { r: 7, fill: "none", stroke: "var(--text-primary)", "stroke-width": 2, visibility: "hidden" }, svg);
+  let dragging = false;
+  svg.onpointerdown = (evt) => { dragging = true; svg.setPointerCapture(evt.pointerId); const h = nearest(evt); if (h) show(h); };
+  svg.onpointermove = (evt) => { if (!dragging) return; const h = nearest(evt); if (h) show(h); };
+  svg.onpointerup = (evt) => {
+    dragging = false;
+    const h = nearest(evt);
+    if (!h) return;
+    state.picked = h.p || null;
+    show(h);
   };
   svg.setAttribute("aria-label", `${song.name}: length per year, ${pts.length} timed performances`);
   const key = document.getElementById("picked");
   if (!state.picked) {
     key.textContent = state.mode === "band"
-      ? `${song.name}: ${pts.length} timed performances. The line is each year's median, the band the 10th to 90th percentile; tap a point for its year.`
-      : `${song.name}: ${pts.length} timed performances. Orange ones segued into the next song, so their track usually includes the transition; open rings ran longer than the axis. Tap one for its show.`;
+      ? `${song.name}: ${pts.length} timed performances. The line is each year's median, the band the 10th to 90th percentile; touch and drag along the line to read each year.`
+      : `${song.name}: ${pts.length} timed performances. Orange ones segued into the next song, so their track usually includes the transition; open rings ran longer than the axis. Touch and drag across the chart to read each one; lift to keep it.`;
   }
 }
 

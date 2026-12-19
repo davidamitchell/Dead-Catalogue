@@ -175,7 +175,7 @@ function drawDetail() {
   html("h2", `${label(s)} · ${s.venue}${s.place ? ", " + s.place : ""}`, box);
   if (s.era !== null) html("p", `Odder than ${Math.round(s.era)}% of the full shows within ${state.data.notes.prior_months} months either side of it.`, box);
   html("p", `${signed(s.excess)} bits per song above what the ${state.data.notes.prior_months} months before would predict (this show ${s.score.toFixed(2)}, expected ${s.baseline.toFixed(2)}, over ${s.songs.length} songs). Bars show each song's surprise; longer means the band had rarely or never played it in those months.`, box, "muted");
-  const table = html("table", null, box);
+  const table = html("table", null, html("div", null, box, "scroll"));
   const head = html("tr", null, html("thead", null, table));
   html("th", "Song", head);
   html("th", "Surprise", head, "num");

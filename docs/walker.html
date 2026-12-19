@@ -41,14 +41,14 @@
     <p id="trail" class="muted"></p>
 
     <div class="pair">
-      <section aria-labelledby="before-h"><h2 id="before-h">Comes after</h2><table><tbody id="before"></tbody></table></section>
-      <section aria-labelledby="after-h"><h2 id="after-h">Goes to</h2><table><tbody id="after"></tbody></table></section>
+      <section aria-labelledby="before-h"><h2 id="before-h">Comes after</h2><div class="scroll"><table><tbody id="before"></tbody></table></div></section>
+      <section aria-labelledby="after-h"><h2 id="after-h">Goes to</h2><div class="scroll"><table><tbody id="after"></tbody></table></div></section>
     </div>
 
     <section aria-labelledby="never-h">
       <h2 id="never-h">Never goes to</h2>
       <p class="muted" id="never-note"></p>
-      <table><tbody id="never"></tbody></table>
+      <div class="scroll"><table><tbody id="never"></tbody></table></div>
     </section>
 
     <section aria-labelledby="chain-h">
@@ -62,10 +62,10 @@
     <section aria-labelledby="typical-h">
       <h2 id="typical-h">The most typical show of each year</h2>
       <p class="muted" id="typical-note"></p>
-      <table>
+      <div class="scroll"><table>
         <thead><tr><th>Year</th><th>Show</th><th class="num">Shows that year</th></tr></thead>
         <tbody id="typical"></tbody>
-      </table>
+      </table></div>
     </section>
 
     <div class="notes" id="notes"></div>

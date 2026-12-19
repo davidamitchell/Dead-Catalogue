@@ -52,7 +52,7 @@ function drawLeaders() {
       .filter((x) => x.n > 0)
       .sort((a, b) => b.n - a.n || a.song.name.localeCompare(b.song.name))
       .slice(0, LEADERS);
-    const table = html("table", null, section);
+    const table = html("table", null, html("div", null, section, "scroll"));
     const body = html("tbody", null, table);
     for (const { song, n } of ranked) {
       const tr = html("tr", null, body);

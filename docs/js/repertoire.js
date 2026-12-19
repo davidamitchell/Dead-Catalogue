@@ -50,7 +50,7 @@ function sorted() {
 
 function draw() {
   const canvas = document.getElementById("heat");
-  const width = Math.max(320, canvas.parentElement.clientWidth);
+  const width = Math.max(260, canvas.parentElement.clientWidth);
   const rows = state.rows;
   const rowH = Math.min(MAX_ROW, Math.max(1, FIT_HEIGHT / Math.max(rows.length, 1)));
   const labels = rowH >= MIN_LABEL_ROW;
@@ -156,7 +156,7 @@ function drawDetail() {
     ["Longest gap", s.gap ? `${s.gap[0]} shows, ${s.gap[1]} to ${s.gap[2]}` : "played once"],
     ["Chance of any gap that long if its plays were spread evenly at random", s.gap ? chance(s.gap[3]) : "not applicable"],
   ];
-  const table = html("table", null, box);
+  const table = html("table", null, html("div", null, box, "scroll"));
   const body = html("tbody", null, table);
   for (const [k, v] of facts) {
     const tr = html("tr", null, body);

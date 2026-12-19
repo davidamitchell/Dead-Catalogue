@@ -39,7 +39,7 @@ function draw() {
     const base = stage === "into" || stage === "out" ? d.with_drums : d.sets;
     const rows = d.top[stage];
     if (!rows.length) html("p", "None in this decade.", col, "muted");
-    const table = html("table", null, col);
+    const table = html("table", null, html("div", null, col, "scroll"));
     const body = html("tbody", null, table);
     const max = Math.max(1, ...rows.map((r) => r[1]));
     for (const [name, n] of rows) {

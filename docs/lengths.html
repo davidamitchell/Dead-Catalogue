@@ -38,14 +38,14 @@
         <button type="button" data-mode="points" aria-pressed="false">Every performance</button>
       </div>
     </div>
-    <section class="chart"><svg id="plot" role="img"></svg></section>
+    <section class="chart"><svg id="plot" class="drag" role="img"></svg></section>
     <p id="picked" class="muted"></p>
 
     <h2>Longest and shortest</h2>
-    <table>
+    <div class="scroll"><table>
       <thead><tr><th>Show</th><th class="num">Minutes</th><th></th></tr></thead>
       <tbody id="extremes"></tbody>
-    </table>
+    </table></div>
 
     <h2>How much is timed</h2>
     <p class="muted">Share of each year's song performances that have a time.</p>

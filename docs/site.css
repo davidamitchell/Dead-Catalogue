@@ -137,3 +137,8 @@ button.step:disabled { opacity: 0.3; cursor: default; }
 td.nowrap { white-space: nowrap; }
 details { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
 details summary { cursor: pointer; font-weight: 600; min-height: 1.75rem; }
+#plot.drag { touch-action: none; }
+/* Wide tables scroll inside their own frame, never the page (interface-design Rule 5). */
+.scroll { overflow-x: auto; max-width: 100%; }
+input.find { max-width: 100%; min-width: 0; box-sizing: border-box; }
+label.check { max-width: 100%; flex-wrap: wrap; }
