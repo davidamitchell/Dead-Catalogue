@@ -50,3 +50,9 @@ eras:
   min_shows: 3
   components: 10
   min_segment: 6
+
+# Runs (W-0087): shows at one venue, each within `max_gap_days` of the one before, form a run;
+# chance comes from the shows within `months_around` either side of it.
+runs:
+  max_gap_days: 2
+  months_around: 6

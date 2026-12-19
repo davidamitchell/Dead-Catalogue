@@ -28,6 +28,7 @@ from src.lineup import lineup_changes
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
 from src.repertoire import song_lives
+from src.runs import find_runs
 from src.schema import connect
 from src.showbook import Show, resolved_shows
 from src.showmap import show_map
@@ -57,6 +58,8 @@ class SiteSettings:
     era_min_shows: int = 3
     era_components: int = 10
     era_min_segment: int = 6
+    run_max_gap: int = 2
+    run_months: int = 6
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -82,6 +85,8 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             era_min_shows=int(raw["eras"]["min_shows"]),
             era_components=int(raw["eras"]["components"]),
             era_min_segment=int(raw["eras"]["min_segment"]),
+            run_max_gap=int(raw["runs"]["max_gap_days"]),
+            run_months=int(raw["runs"]["months_around"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -473,6 +478,26 @@ def shows_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     return {"songs": names, "shows": rows, "notes": {"shows_with_setlist": len(shows)}}
 
 
+def runs_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Multi-night runs: per run its shows, venue, songs, the songs repeated, and chance."""
+    names = {p.song: p.name for s in shows for p in s.plays if p.song}
+    found = find_runs(shows, settings.surprise.non_song, settings.run_max_gap, settings.run_months)
+    return {
+        "runs": [
+            {
+                "venue": r.shows[0].venue,
+                "place": r.shows[0].location,
+                "dates": [s.date for s in r.shows],
+                "songs": r.songs,
+                "repeated": sorted(names[x] for x in r.repeated),
+                "expected": r.expected,
+            }
+            for r in found
+        ],
+        "notes": {"max_gap": settings.run_max_gap, "months": settings.run_months},
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
@@ -484,6 +509,7 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "showmap": showmap_view,
     "years": years_view,
     "shows": shows_view,
+    "runs": runs_view,
 }
 
 

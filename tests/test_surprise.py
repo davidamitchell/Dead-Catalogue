@@ -210,3 +210,18 @@ def test_a_song_played_again_after_drums_is_a_return():
     plays = tuple(Play(s, s, "Set 2", False) for s in ["a", "drums", "a", "b", "b"])
     found = find_returns([Show("1970-01-01", 1, "V", "P", plays)], RULES.non_song, 3)
     assert [(r.song, r.between) for r in found] == [("a", ((("drums",), 1),))]
+
+
+def test_a_run_is_consecutive_nights_at_one_venue_and_counts_repeats():
+    from src.runs import find_runs
+
+    def at(day: str, venue: str, songs: list[str]) -> Show:
+        return Show(day, 1, venue, "P", tuple(Play(s, s, "Set 1", False) for s in songs))
+
+    shows = [at("1980-01-01", "Other", ["a", "b"]), at("1980-01-20", "Other", ["a", "c"])]
+    shows += [at("1980-02-01", "Hall", ["a", "b"]), at("1980-02-02", "Hall", ["a", "c"])]
+    shows += [at("1980-02-10", "Hall", ["a"])]  # eight days later: not the same run
+    runs = find_runs(shows, RULES.non_song, 2, 6)
+    assert [len(r.shows) for r in runs] == [2]
+    assert runs[0].repeated == ("a",)
+    assert runs[0].expected > 0

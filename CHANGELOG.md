@@ -9,6 +9,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- Runs (`docs/runs.html`, `docs/data/runs.json`): multi-night runs at one venue, with the songs repeated within each run against what the shows around it would give by chance, by decade and run by run.
 - One show (`docs/show.html`, `docs/data/shows.json`): any show as an arc diagram, with arcs for segues and for songs that came back later; step show by show or pick a date. Year in review links its two picks there.
 - Across the years (`docs/across.html`): every week of 1965 to 1995 as a grid, all shows or released only; the 12 most played songs as small multiples; songs per show by year; and officially released shows by year.
 - Year in review (`docs/years.html`, `docs/data/years.json`): any year's shows, songs, debuts and typical show length against the year before, a calendar of the year, top songs, shows by month, most visited venues, debuts, last plays, and the oddest and most typical show. The site's menu scrolls sideways on a phone.

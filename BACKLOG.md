@@ -2239,7 +2239,7 @@ Owner idea list, 2026-12-19.
 
 ## W-0087
 
-status: ready
+status: done
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2255,6 +2255,8 @@ Owner idea list, 2026-12-19. A run is consecutive dates (gap of at most 2 days) 
 
 
 ---
+- 2026-12-19: built as `docs/runs.html` (`src/runs.py`). Observed against the null: runs repeated songs at 135% of chance in the 1960s, 93% in the 1970s, 27% in the 1980s and 13% in the 1990s. The null ignores that a long run must repeat; venue names that differ split runs.
+
 
 ## W-0088
 
