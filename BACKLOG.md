@@ -1615,7 +1615,7 @@ Not in scope: a synthetic "most typical" setlist, and the travelling-salesman id
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1638,6 +1638,16 @@ Depends on W-0059.
 ### Notes
 
 - 2026-12-18: Lifelines built first as a thin slice (W-0059 iteration 2, "Repertoire"): a song by year heatmap coloured by share of the year's shows, sorted by first play, shows played or longest gap, with search and a per-song detail (first, last, shows, longest gap). A heatmap per year replaces a tick per performance so all songs fit one screen. Bust-out marks, river, footprint and survival are not started.
+- 2026-12-19: Design record for lifelines ("Repertoire"), written after the build for the same reason as the W-0064 record.
+  1. Question: which songs were in rotation when, and which came back after the longest absence (trend, look up, find outliers). Changes what the reader does: which eras of a song to look into.
+  2. Mode: explore.
+  3. Reading and unit: population (songs appear, persist, disappear); unit is the song by year. Rejected: event sequence (no order needed here).
+  4. Form and encodings: song by year heatmap, rows by position, years by position, share of the year's shows as one-hue colour (square-root scaled to spread low shares; legend states five steps). Heatmap chosen over a tick per performance so every song fits one screen; trade-off: within-year timing is lost.
+  5. Null model: share of the year's shows normalises by exposure. The longest-gap sort has no null yet: a rarely played song has long gaps by chance, so the top of that sort mixes real returns with rare songs. Fix: rank by the gap against the gap expected from the song's play rate.
+  6. Interaction: sort (first played, most played, longest gap); search, with Enter selecting the first match; tap a row for first, last, shows and longest gap.
+  7. Checks: encoding on a fixture (per-year counts and gap test): passed. Rendering light, dark, phone: passed. Data reconciliation of row totals: pending. Reader check: pending.
+  8. Gaps: no durations; a gap counts shows with a setlist, so missing setlists can lengthen a gap.
+  9. Disclosure: not personal data.
 
 ---
 
@@ -1694,7 +1704,7 @@ Depends on W-0059.
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1716,6 +1726,16 @@ Depends on W-0059.
 ### Notes
 
 - 2026-12-18: Surprise (part 3) is built first, as the W-0059 slice's first view, "Oddities". Finding while building: raw surprise rises with the breadth of the rotation alone, so the view plots excess surprise, the score minus the score expected of a show that follows the prior window's own mix (cross-entropy). A first try used the prior's entropy as the baseline; review showed it left an era bias (smoothing weighs more on thin early windows), so it was replaced. Show map and eras are not started.
+- 2026-12-19: Design record for surprise ("Oddities"), written after the build because the data-visualization skill was not in the pinned skills until 2026-12-19.
+  1. Question: which shows broke the pattern of the months before them, and with which songs (find outliers over time). Changes what the reader does: which shows to look into or listen to.
+  2. Mode: explore; the reader brings their own follow-up questions.
+  3. Reading and unit: information source (surprisal of each show against its period); unit is the show. Rejected for this question: network and population (they answer other questions, kept for W-0062 and W-0061).
+  4. Form and encodings: strip over time, x date (position), y excess surprise in bits per song (position, zero line marked); ranked list as the second form for the same question and as the table view. One hue; the selected show in a second hue plus a detail panel, so selection is not colour alone.
+  5. Null model: a show whose songs follow the prior window's own mix scores the cross-entropy baseline; the plot shows observed minus that. No permutation test yet, so findings are conjectures.
+  6. Interaction: hover or tap a show for its unexpected songs; tap for the setlist with each song's surprise; fragments toggle (setlists under the configured length).
+  7. Checks: data (scored and shown counts on the page reconcile with the build notes): passed. Encoding on a fixture (hand-computed score and baseline test): passed. Rendering light, dark, phone: passed. Algebra (relabelling or row order leaves marks unchanged): pending. Access by keyboard: partial, the ranked list only; timeline dots are not keyboard reachable. Reader check: pending.
+  8. Gaps: no durations or guests, so a high score cannot be split into guest-driven and band-driven. Some songs are unidentified placeholders in the source.
+  9. Disclosure: not personal data.
 
 ---
 
