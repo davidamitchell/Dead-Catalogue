@@ -32,8 +32,11 @@ def problem(message: str, changed: list[str], items: dict[str, str]) -> str | No
     named = [f"W-{n}" for n in ITEM.findall(message)]
     known = [w for w in named if w in items]
     if not known:
-        return "names no backlog item that exists in BACKLOG.md" if not named else (
-            f"names {', '.join(named)}, which BACKLOG.md does not hold")
+        return (
+            "names no backlog item that exists in BACKLOG.md"
+            if not named
+            else (f"names {', '.join(named)}, which BACKLOG.md does not hold")
+        )
     if all(path == BACKLOG for path in changed):
         return None
     if not any(items[w] in STARTED for w in known):
@@ -45,9 +48,11 @@ def problem(message: str, changed: list[str], items: dict[str, str]) -> str | No
 def commits(base: str, head: str) -> list[str]:
     """Commits in base..head, oldest first, from the one that added this check."""
     shas = _git("rev-list", "--reverse", f"{base}..{head}").split()
-    added = _git("log", "--diff-filter=A", "--format=%H", f"{base}..{head}", "--", THIS_FILE).split()
+    added = _git(
+        "log", "--diff-filter=A", "--format=%H", f"{base}..{head}", "--", THIS_FILE
+    ).split()
     if added:
-        shas = shas[shas.index(added[-1]):]
+        shas = shas[shas.index(added[-1]) :]
     return shas
 
 
@@ -71,8 +76,10 @@ def main(argv: list[str]) -> int:
     for line in failures:
         print(line)
     if failures:
-        print(f"\n{len(failures)} commit(s) break the backlog-first rule (W-0096). "
-              "Name a backlog item in each commit message, and start it before working it.")
+        print(
+            f"\n{len(failures)} commit(s) break the backlog-first rule (W-0096). "
+            "Name a backlog item in each commit message, and start it before working it."
+        )
         return 1
     print("Every commit names a backlog item, and work is under a started one.")
     return 0
