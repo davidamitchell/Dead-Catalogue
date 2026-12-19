@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository collects historical Grateful Dead live performance data from several public sources, keeps it in SQLite, and exports it as CSV and JSON. Phase 1 is storage only. Analysis is a later phase; its exploration and visualization items are recorded in the backlog from W-0059 but not started. The Guiding Policy in `BACKLOG.md` is the authority on scope.
+This repository collects historical Grateful Dead live performance data from several public sources, keeps it in SQLite, and exports it as CSV and JSON. Phase 1 is storage. Phase 2, exploration and visualization (W-0059 onward), started 2026-12-18. The Guiding Policy in `BACKLOG.md` is the authority on scope, including the phase 2 outcome and its rules.
 
 ---
 

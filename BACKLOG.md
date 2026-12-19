@@ -52,6 +52,13 @@
 - No paid sources until the free ones work (grateful_stats is deferred).
 - No hosted database or service. SQLite, CSV, and JSON only.
 
+**Phase 2: exploration** (started 2026-12-18 by the owner; it does not change the phase 1 completion conditions).
+- **Outcome**: learn new things from the data the catalogue already holds, shown as views on the Pages site. Each iteration reports what its view showed, labelled observed, tested or conjecture, with a link to view it.
+- **Refocus**: before starting the next iteration, check the last one against this outcome. Work that does not move it waits.
+- **Thin slices**: an iteration is one view, or one part of a view, end to end (build, page, deploy), small enough to show the same day. Shared aggregates are built by the first view that needs them, not ahead of it.
+- **Tests**: test required behaviour at a public boundary; each test names the rule or failure it guards. Helpers are covered by their callers.
+- **Not yet**: the Last.fm join, mapping official releases to shows, and surfacing things to listen to (owner, 2026-12-18).
+
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
 | Source | Hypothesis |
@@ -102,7 +109,7 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
 
-**Phase 2: exploration and visualization (recorded 2026-12-12, not started)**. The owner asked for the exploration ideas to be kept as items: W-0059 (data layer and site, after W-0058), then views W-0060 song walker, W-0061 repertoire ecosystem, W-0062 affinity and suites, W-0063 slot fingerprint, W-0064 show map, eras and surprise, W-0065 place and calendar (after W-0068 venue coordinates), W-0066 song length (after W-0069 duration source), W-0067 Last.fm overlay (after W-0056). Shared definitions and the way of working live in W-0059, and every view uses them. Every view follows the `data-visualization` skill. Each view item is decomposed by `backlog-worker` when started; its Outcome lists its parts. They do not change the phase 1 completion conditions.
+**Phase 2: exploration and visualization (recorded 2026-12-12, started 2026-12-18; outcome and rules in the Guiding Policy)**. The owner asked for the exploration ideas to be kept as items: W-0059 (data layer and site, after W-0058), then views W-0060 song walker, W-0061 repertoire ecosystem, W-0062 affinity and suites, W-0063 slot fingerprint, W-0064 show map, eras and surprise, W-0065 place and calendar (after W-0068 venue coordinates), W-0066 song length (after W-0069 duration source), W-0067 Last.fm overlay (after W-0056). Shared definitions and the way of working live in W-0059, and every view uses them. Every view follows the `data-visualization` skill. Each view item is decomposed by `backlog-worker` when started; its Outcome lists its parts. They do not change the phase 1 completion conditions.
 
 ---
 
