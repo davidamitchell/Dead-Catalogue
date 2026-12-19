@@ -2321,3 +2321,59 @@ W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, an
 ### Notes
 - 2026-12-19: Done. `python -m src.main durations` wrote extracts/durations.csv and extracts/duration_shows.csv: 2,099 shows checked, 1,912 timed, 35,730 of 39,787 setlist rows timed; from 1971 on 88 to 96% of each year's rows, before 1970 33 to 73%. Review fixes before the full run: one MP3 copy per track, early and late shows only from recordings named for them, failed requests not marked checked, ordered pairing that keeps a set-only recording on its set, match ratio 0.85 (siblings such as The Eleven and The Seven score 0.82 to 0.83). About 3.5% of times are over 3 times or under a third of the song's median, mostly tracks cut at segues.
 
+
+---
+
+## W-0091
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Venues on the site: one or more views built from the resolved venue names and cities (which venues the band returned to, when, how often, and what was played there), without a map.
+
+### Context
+
+Owner ask, 2026-12-19: "a view about venues (or maybe a couple of visuals for venues)". A map needs coordinates, which W-0068 provides and W-0065 uses; this item does not wait for them. Venue strings vary across sources (1,051 strings), so a view states how it groups them.
+
+### Notes
+
+---
+
+## W-0092
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+The two pages that fail the most interface-design rules (Year in review and Slots) each have a second version that passes every rule in the skill, at its own address, with each version linking to the other, so the owner can compare them on his phone.
+
+### Context
+
+Owner, 2026-12-19: "for one or two of the pages which are the worst offenders create a new version of them which follows the ui rules explicitly and perfectly while retaining the ability for me to still view the original so as I can compare the two". Chosen from the 320px audit: Year in review (12px calendar days, 44px steppers, 377 hover-only values) and Slots (hover-only segment counts, tables wider than the page).
+
+### Notes
+
+---
+
+## W-0093
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Views that compare years or groups of different size use a measure independent of size, with the count beside it: Turnover by different songs in 20 shows (rarefaction), the keyboard chair per 100 shows, the repertoire heatmap at a readable row height, and years with fewer than 20 shows faded.
+
+### Context
+
+Owner chose "Data changes only (5 to 7)" from the review against the merged data-visualization skill, 2026-12-19.
+
+### Notes
+
+- 2026-12-19: Done on PR 11 (commit c94c9bd). The heatmap shows 60 songs at a time at 16px rows instead of 416 at 1.5px.
