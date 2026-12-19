@@ -20,6 +20,8 @@ function html(tag, text, parent, cls) {
   return node;
 }
 
+const nightsOf = (r) => new Set(r.dates).size;
+
 function label(r) {
   return `${r.dates[0]} to ${r.dates[r.dates.length - 1]}, ${r.venue}`;
 }
@@ -28,7 +30,7 @@ function describe(r) {
   const box = document.getElementById("picked");
   box.replaceChildren();
   html("strong", label(r), box);
-  box.append(`: ${r.dates.length} nights, ${r.songs} different songs, ${r.repeated.length} repeated where chance gives ${r.expected.toFixed(1)}. `);
+  box.append(`: ${nightsOf(r)} nights${nightsOf(r) < r.dates.length ? ` (${r.dates.length} shows)` : ""}, ${r.songs} different songs, ${r.repeated.length} repeated where chance gives ${r.expected.toFixed(1)}. `);
   if (r.repeated.length) box.append(`Repeated: ${r.repeated.join(", ")}.`);
   const nights = html("div", null, box, "muted");
   r.dates.forEach((d, i) => {
@@ -79,7 +81,7 @@ function drawPlot() {
   el("line", { x1: M.left, x2: W - M.right, y1: y(1), y2: y(1), stroke: "var(--text-secondary)", "stroke-dasharray": "4 3" }, svg);
   const points = runs.map((r) => {
     const px = x(r.dates[0]), py = y(ratio(r)), on = r === state.picked;
-    el("circle", { cx: px, cy: py, r: on ? 6 : 3 + Math.min(3, r.dates.length / 3), fill: on ? "var(--series-2)" : "var(--series-1)", "fill-opacity": on ? 1 : 0.6, stroke: "var(--surface-1)", "stroke-width": 1 }, svg);
+    el("circle", { cx: px, cy: py, r: on ? 6 : 3 + Math.min(3, nightsOf(r) / 3), fill: on ? "var(--series-2)" : "var(--series-1)", "fill-opacity": on ? 1 : 0.6, stroke: "var(--surface-1)", "stroke-width": 1 }, svg);
     return { r, px, py };
   });
   svg.onclick = (evt) => {
@@ -95,12 +97,12 @@ function drawPlot() {
 function drawLongest() {
   const body = document.getElementById("longest");
   body.replaceChildren();
-  const rows = [...state.data.runs].sort((a, b) => b.dates.length - a.dates.length || a.dates[0].localeCompare(b.dates[0])).slice(0, 20);
+  const rows = [...state.data.runs].sort((a, b) => nightsOf(b) - nightsOf(a) || a.dates[0].localeCompare(b.dates[0])).slice(0, 20);
   for (const r of rows) {
     const tr = html("tr", null, body, "pick");
     tr.tabIndex = 0;
     html("td", label(r), tr);
-    html("td", r.dates.length, tr, "num");
+    html("td", nightsOf(r), tr, "num");
     html("td", r.repeated.length, tr, "num");
     html("td", r.expected.toFixed(1), tr, "num");
     const pick = () => { state.picked = r; drawPlot(); describe(r); document.getElementById("picked").scrollIntoView({ behavior: "smooth", block: "nearest" }); };
@@ -126,7 +128,7 @@ async function main() {
   const n = state.data.notes;
   document.getElementById("notes").textContent =
     `${state.data.runs.length} runs: two or more shows in a row at the same venue name, each within ${n.max_gap} days of the one before. ` +
-    `A song is repeated when it is played on two or more nights of the run. Chance takes each song's share of the shows within ${n.months} months either side (not the run itself) and treats the nights as independent; ` +
+    `A run needs two or more dates; an early and a late show on one date are two shows of one night. A song is repeated when it is played in two or more shows of the run. Chance takes each song's share of the shows within ${n.months} months either side (not the run itself) and treats the shows as independent; ` +
     `it ignores that a long run must repeat some songs, and venue names that differ for one venue split a run. Observed against this null, not a significance test.`;
 }
 

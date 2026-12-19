@@ -50,8 +50,8 @@ def find_runs(
     reach = months * 30.44
     out = []
     for group in groups:
-        if len(group) < 2:
-            continue
+        if len({days[i] for i in group}) < 2:
+            continue  # early and late shows on one date are not a run of nights
         first, last = days[group[0]], days[group[-1]]
         inside = set(group)
         around = [

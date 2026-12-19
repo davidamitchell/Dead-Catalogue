@@ -127,14 +127,14 @@ function drawRiver() {
   };
   const list = document.getElementById("lineup");
   list.replaceChildren();
-  let lastLabel = -Infinity;
+  // Close labels drop to the next free row so every change keeps its number.
+  const rows = [];
   state.data.lineup.forEach(([date, joined, left], k) => {
     const lx = yearX(date);
     el("line", { x1: lx, x2: lx, y1: M.top + 14, y2: H - M.bottom, stroke: "var(--text-secondary)", "stroke-dasharray": "3 3" }, svg);
-    if (lx - lastLabel >= 18) {
-      el("text", { x: lx, y: M.top + 10, "text-anchor": "middle", class: "band-label" }, svg).textContent = k + 1;
-      lastLabel = lx;
-    }
+    let row = rows.findIndex((last) => lx - last >= 16);
+    if (row < 0) { row = rows.length; rows.push(lx); } else rows[row] = lx;
+    el("text", { x: lx, y: M.top + 10 + row * 12, "text-anchor": "middle", class: "band-label" }, svg).textContent = k + 1;
     const parts = [...joined.map((m) => `${m} joins`), ...left.map((m) => `${m} leaves`)];
     html("li", `${date}: ${parts.join("; ")}`, list);
   });

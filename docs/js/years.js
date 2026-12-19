@@ -15,7 +15,9 @@ function html(tag, text, parent, cls) {
 
 function median(xs) {
   const s = [...xs].sort((a, b) => a - b);
-  return s.length ? s[Math.floor((s.length - 1) / 2)] : 0;
+  if (!s.length) return 0;
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
 function figures(y) {
@@ -122,18 +124,19 @@ function draw() {
 
   const picks = document.getElementById("picks");
   picks.replaceChildren();
-  const link = (parent, date, venue) => {
+  const link = (parent, date, venue, number) => {
     const a = html("a", `${date}, ${venue}`, parent);
-    a.href = `show.html#${date}`;
+    a.href = `show.html#${date}${number > 1 ? `-${number}` : ""}`;
   };
   if (y.oddest) {
     const d = html("div", "The oddest for its time: ", picks);
-    link(d, y.oddest[0], y.oddest[1]);
-    d.append(` (odder than ${Math.round(y.oddest[2])}% of the shows around it).`);
+    link(d, y.oddest[0], y.oddest[1], y.oddest[3]);
+    const pct = Math.round(y.oddest[2]);
+    d.append(pct >= 100 ? " (the oddest of the shows around it)." : ` (odder than ${pct}% of the shows around it).`);
   }
   if (y.typical) {
     const d = html("div", "The most typical: ", picks);
-    link(d, y.typical[0], y.typical[1]);
+    link(d, y.typical[0], y.typical[1], y.typical[2]);
   }
   if (!y.oddest && !y.typical) picks.textContent = "Too few shows this year to pick either.";
   history.replaceState(null, "", `#${year}`);

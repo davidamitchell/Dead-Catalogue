@@ -13,7 +13,7 @@ import tempfile
 from collections import Counter
 from collections.abc import Callable
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import groupby
 from pathlib import Path
 from typing import Any
@@ -67,6 +67,7 @@ class SiteSettings:
     lineup_still_months: int = 12
     keyboards: tuple[str, ...] = ()
     compare_musician: str = ""
+    skip_sets: tuple[str, ...] = ()
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -100,6 +101,7 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             lineup_still_months=int(raw["lineup"]["still_months"]),
             keyboards=tuple(str(x) for x in raw["lineup"]["keyboards"]),
             compare_musician=str(raw["lineup"]["compare"]),
+            skip_sets=tuple(str(x).lower() for x in raw["skip_sets"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -455,8 +457,12 @@ def years_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
             "lasts": [] if year == final else sorted(x.name for x in lives if x.last[:4] == year),
             "venues": [[v, n] for v, n in sorted(venues.items(), key=lambda x: (-x[1], x[0]))[:5]],
             "months": [months.get(m, 0) for m in range(1, 13)],
-            "oddest": [oddest[2].date, oddest[2].venue, oddest[0]] if oddest else None,
-            "typical": [typical[year][0].date, typical[year][0].venue] if year in typical else None,
+            "oddest": [oddest[2].date, oddest[2].venue, oddest[0], oddest[2].number]
+            if oddest
+            else None,
+            "typical": [typical[year][0].date, typical[year][0].venue, typical[year][0].number]
+            if year in typical
+            else None,
         }
     return {"years": out, "notes": {"shows_with_setlist": len(shows)}}
 
@@ -567,6 +573,7 @@ def lineup_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
                 "left": [[n, plays[n]] for n in e.left],
             }
             for e in eras
+            if e.players
         ],
         "compare": {
             "musician": who,
@@ -604,6 +611,17 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
 }
 
 
+def performed(shows: list[Show], skip_sets: tuple[str, ...]) -> list[Show]:
+    """Drop the sets that are not the Grateful Dead's show (a set label containing any of
+    `skip_sets`, such as a soundcheck or an opening act), and shows left with none."""
+
+    def kept(label: str) -> bool:
+        return not any(word in label.lower() for word in skip_sets)
+
+    out = [replace(s, plays=tuple(p for p in s.plays if kept(p.set_label))) for s in shows]
+    return [s for s in out if s.plays]
+
+
 def write_view(out_dir: Path, name: str, view: dict[str, Any]) -> Path:
     body = json.dumps(view, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -620,5 +638,5 @@ def build_site_data(data_dir: Path, out_dir: Path) -> list[Path]:
         closing(connect(Path(scratch) / "site.db")) as conn,
     ):
         import_all(conn, data_dir, configured_song_identity())
-        shows = resolved_shows(conn, load_precedence())
+        shows = performed(resolved_shows(conn, load_precedence()), settings.skip_sets)
     return [write_view(out_dir, name, build(shows, settings)) for name, build in VIEWS.items()]

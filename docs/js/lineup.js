@@ -165,7 +165,7 @@ async function main() {
     `Presence comes from each show's personnel facts, which name the band members and no guests other than Bruce Hornsby. ` +
     `A stint survives an absence of up to ${n.max_absence} shows; a stint under ${n.min_stint} shows is treated as a guest spot. ` +
     `A change is dated at the first show of a stint (joined) or the first show after one ends (left). ` +
-    `A keyboard chair is the set of keyboard players inside a stint at a show; a song arrived in the chair of its first show and left in the chair of its last, ` +
+    `A keyboard chair is the set of keyboard players inside a stint at a show, so one chair's dates can enclose another's (Pigpen alone around Pigpen with Tom Constanten); shows with no personnel facts belong to no chair; a song arrived in the chair of its first show and left in the chair of its last, ` +
     `and a song still played in the band's last ${n.still_months} months has not left. Songs arriving or leaving at the same time as a player is observed, not a claim that the player caused it. ` +
     `Chance is a two-sided hypergeometric test per song, with no correction for testing many songs; the count against chance above is the check.`;
 }

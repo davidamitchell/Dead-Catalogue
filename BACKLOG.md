@@ -2297,7 +2297,9 @@ Owner idea list, 2026-12-19. Personnel facts name the core band per show, no gue
 
 ### Notes
 
-- 2026-12-19: Done. `src/lineup.py` reads stints show by show (an absence of up to 5 shows does not end one; under 3 shows is a guest spot) and dates each change at the show; Turnover and Show map now use it (18 changes, 7 of them Hornsby in and out). Keyboard chair groups shows by the keyboard players in a stint then; a song played in the band's last 12 months has not left. Hornsby: 102 shows against 17 others in the same months, 16.7 against 17.1 songs per show; 1 of 143 songs below 5% by chance where chance gives about 7, so nothing separates his shows on songs (observed with a per-song hypergeometric test). Page: docs/lineup.html.
+- 2026-12-19: Done. `src/lineup.py` reads stints show by show (an absence of up to 5 shows does not end one; under 3 shows is a guest spot) and dates each change at the show; Turnover and Show map now use it (19 changes, 6 of them Hornsby in and out). Keyboard chair groups shows by the keyboard players in a stint then; a song played in the band's last 12 months has not left. Hornsby: 102 shows against 17 others in the same months, 16.7 against 17.1 songs per show; 1 of 143 songs below 5% by chance where chance gives about 7, so nothing separates his shows on songs (observed with a per-song hypergeometric test). Page: docs/lineup.html.
+
+- 2026-12-19: Batch review of W-0081 to W-0089 (independent reviewer). Fixed: soundcheck, session and New Riders sets are now left out of every view (`skip_sets` in config/explore.yaml; the most songs in one show is 33 on 1973-04-02, not 37); a run needs two or more dates and counts nights, not shows; the released list scrolls into view on a phone; year-in-review links keep the show number; even-count medians; Set two and Lineup notes; Turnover labels every lineup change. Left as is: 6px week cells, one clipped arc label, first plays before 1967 read as debuts.
 
 ---
 

@@ -76,7 +76,7 @@ function drawWeeks() {
   canvas.onclick = (evt) => {
     const box = canvas.getBoundingClientRect();
     const w = Math.floor((evt.clientX - box.left - left) / cell), r = Math.floor((evt.clientY - box.top) / cell);
-    if (w < 0 || r < 0 || r >= years.length) return;
+    if (w < 0 || w >= 53 || r < 0 || r >= years.length) return;
     const shows = counts.get(`${years[r]},${w}`) || [];
     document.getElementById("week-note").textContent = shows.length
       ? shows.map((s) => `${s[0]} ${s[2]}${s[5] ? " (released)" : ""}`).join("; ")
@@ -169,6 +169,7 @@ function drawReleases() {
       document.getElementById("release-list").textContent = released.length
         ? `${yr}: ` + released.map((s) => `${s[0]} ${s[2]}`).join("; ")
         : `No ${yr} show is tagged as released.`;
+      document.getElementById("release-list").scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
     tr.onclick = show;
     tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } };

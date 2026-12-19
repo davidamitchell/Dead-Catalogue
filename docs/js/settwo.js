@@ -66,7 +66,7 @@ async function main() {
   draw();
   document.getElementById("notes").textContent =
     "A second set is a set labelled as the second (Set 2, Electric Set 2 and the like), not a partial one. Shares for opener and closer are of all second sets; " +
-    "for the songs around Drums and Space, of the sets that had them. In 1960s and 1970s setlists, Drums and Space were less often written down as segments, so fewer sets show them.";
+    "for the songs around Drums and Space, of the sets that had them. Before 1980 fewer second sets list Drums or Space; the data cannot tell a segment that was not written down from one that was not played. A set that opens with Drums has no song into it, so the into column can count fewer sets than had Drums or Space.";
 }
 
 main();
