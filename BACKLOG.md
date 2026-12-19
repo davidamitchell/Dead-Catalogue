@@ -1749,6 +1749,8 @@ Depends on W-0059.
   9. Disclosure: not personal data.
 
 ---
+- 2026-12-19: owner saw the early years dominate Oddities (45 of the top 50 shows from 1966 to 1971) and chose to rank each show within its era. Oddities now defaults to "For its time": the percentile of a show's excess among full shows within `prior_months` either side (`era_ranks`), shown as the ranked list; the raw bits stay as the other measure.
+
 
 ## W-0065
 

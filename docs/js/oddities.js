@@ -8,7 +8,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const M = { top: 20, right: 12, bottom: 32, left: 36 };
 let W = 960, H = 420;
 
-const state = { data: null, maxBits: 1, form: "timeline", hideFragments: true, selected: null };
+const state = { data: null, maxBits: 1, measure: "era", form: "ranked", hideFragments: true, selected: null };
 
 function el(name, attrs = {}, parent = null) {
   const node = document.createElementNS(SVG_NS, name);
@@ -36,7 +36,7 @@ function label(show) {
 function visibleShows() {
   const min = state.data.notes.full_setlist_min_songs;
   return state.data.shows.filter(
-    (s) => s.excess !== null && (!state.hideFragments || s.songs.length >= min)
+    (s) => value(s) !== null && (!state.hideFragments || s.songs.length >= min)
   );
 }
 
@@ -48,6 +48,16 @@ function signed(v) {
   return (v > 0 ? "+" : "") + v.toFixed(2);
 }
 
+// The measure plotted and ranked: the show's percentile among shows near it in time
+// ("era"), or its raw bits above expected ("bits").
+function value(s) {
+  return state.measure === "era" ? s.era : s.excess;
+}
+
+function shown(s) {
+  return state.measure === "era" ? `odder than ${Math.round(s.era)}% of nearby shows` : `${signed(s.excess)} bits`;
+}
+
 function drawTimeline() {
   const svg = document.getElementById("plot");
   // Draw at the container's own width so text stays 12px on a phone.
@@ -56,23 +66,27 @@ function drawTimeline() {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.replaceChildren();
   const shows = visibleShows();
-  const all = state.data.shows.filter((s) => s.excess !== null);
+  const all = state.data.shows.filter((s) => value(s) !== null);
+  const era = state.measure === "era";
   const x0 = dayNumber(all[0].date.slice(0, 4) + "-01-01");
   const x1 = dayNumber(String(+all[all.length - 1].date.slice(0, 4) + 1) + "-01-01");
-  const yMax = Math.ceil(Math.max(...all.map((s) => s.excess)));
-  const yMin = Math.floor(Math.min(...all.map((s) => s.excess)));
+  const yMax = era ? 100 : Math.ceil(Math.max(...all.map((s) => s.excess)));
+  const yMin = era ? 0 : Math.floor(Math.min(...all.map((s) => s.excess)));
+  const tick = era ? 25 : 1;
   const x = (d) => M.left + ((dayNumber(d) - x0) / (x1 - x0)) * (W - M.left - M.right);
   const y = (v) => H - M.bottom - ((v - yMin) / (yMax - yMin)) * (H - M.top - M.bottom);
 
   const grid = el("g", { class: "grid" }, svg);
   const axis = el("g", { class: "axis" }, svg);
-  for (let v = yMin; v <= yMax; v++) {
+  for (let v = yMin; v <= yMax; v += tick) {
     el("line", { x1: M.left, x2: W - M.right, y1: y(v), y2: y(v) }, grid);
     const t = el("text", { x: M.left - 8, y: y(v) + 4, "text-anchor": "end" }, axis);
-    t.textContent = v > 0 ? `+${v}` : v;
+    t.textContent = era ? v : v > 0 ? `+${v}` : v;
   }
   const yTitle = el("text", { x: M.left + 4, y: 12 }, axis);
-  yTitle.textContent = "Surprise above the months before, bits per song";
+  yTitle.textContent = era
+    ? `Odder than this % of shows within ${state.data.notes.prior_months} months either side`
+    : "Surprise above the months before, bits per song";
   const firstYear = +all[0].date.slice(0, 4);
   const lastYear = +all[all.length - 1].date.slice(0, 4);
   const step = W < 600 ? 10 : 5;
@@ -83,12 +97,14 @@ function drawTimeline() {
   }
   el("line", { x1: M.left, x2: W - M.right, y1: H - M.bottom, y2: H - M.bottom }, axis);
 
-  // Zero: a show as predictable as the months before it.
-  el("line", { x1: M.left, x2: W - M.right, y1: y(0), y2: y(0), stroke: "var(--text-secondary)", "stroke-width": 1, "stroke-dasharray": "4 3" }, svg);
+  // Reference: zero bits is a show as predictable as the months before it; 50% is a
+  // show in the middle of its own time.
+  const ref = era ? 50 : 0;
+  el("line", { x1: M.left, x2: W - M.right, y1: y(ref), y2: y(ref), stroke: "var(--text-secondary)", "stroke-width": 1, "stroke-dasharray": "4 3" }, svg);
 
   const dots = el("g", {}, svg);
   const points = shows.map((s) => {
-    const px = x(s.date), py = y(s.excess);
+    const px = x(s.date), py = y(value(s));
     const selected = state.selected === s;
     el("circle", {
       cx: px, cy: py, r: selected ? 6 : 4,
@@ -116,7 +132,7 @@ function drawTimeline() {
     const p = nearest(evt);
     if (!p) { tip.style.display = "none"; return; }
     tip.replaceChildren();
-    html("strong", signed(p.s.excess), tip);
+    html("strong", shown(p.s), tip);
     html("div", `${label(p.s)} · ${p.s.venue}`, tip);
     const odd = unheardNames(p.s);
     html("div", odd.length ? `Not in the months before: ${odd.slice(0, 4).join(", ")}${odd.length > 4 ? "…" : ""}`   : "Every song was played in the months before", tip, "muted");
@@ -136,7 +152,7 @@ function drawTimeline() {
 function drawRanked() {
   const body = document.getElementById("ranked-rows");
   body.replaceChildren();
-  const top = [...visibleShows()].sort((a, b) => b.excess - a.excess || a.date.localeCompare(b.date) || a.n - b.n).slice(0, 100);
+  const top = [...visibleShows()].sort((a, b) => value(b) - value(a) || b.excess - a.excess || a.date.localeCompare(b.date) || a.n - b.n).slice(0, 100);
   for (const s of top) {
     const tr = html("tr", null, body, "pick");
     tr.tabIndex = 0;
@@ -144,7 +160,7 @@ function drawRanked() {
     html("td", label(s), tr);
     html("td", [s.venue, s.place].filter(Boolean).join(", "), tr);
     html("td", s.songs.length, tr, "num");
-    html("td", signed(s.excess), tr, "num");
+    html("td", state.measure === "era" ? `${Math.round(s.era)}%` : signed(s.excess), tr, "num");
     html("td", unheardNames(s).join(", "), tr);
     tr.onclick = () => select(s);
     tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(s); } };
@@ -157,6 +173,7 @@ function drawDetail() {
   const s = state.selected;
   if (!s) return;
   html("h2", `${label(s)} · ${s.venue}${s.place ? ", " + s.place : ""}`, box);
+  if (s.era !== null) html("p", `Odder than ${Math.round(s.era)}% of the full shows within ${state.data.notes.prior_months} months either side of it.`, box);
   html("p", `${signed(s.excess)} bits per song above what the ${state.data.notes.prior_months} months before would predict (this show ${s.score.toFixed(2)}, expected ${s.baseline.toFixed(2)}, over ${s.songs.length} songs). Bars show each song's surprise; longer means the band had rarely or never played it in those months.`, box, "muted");
   const table = html("table", null, box);
   const head = html("tr", null, html("thead", null, table));
@@ -197,6 +214,8 @@ function select(show) {
 function render() {
   document.getElementById("timeline").hidden = state.form !== "timeline";
   document.getElementById("ranked").hidden = state.form !== "ranked";
+  for (const b of document.querySelectorAll("[data-measure]")) b.setAttribute("aria-pressed", String(b.dataset.measure === state.measure));
+  document.getElementById("rank-head").textContent = state.measure === "era" ? "Odder than nearby shows" : "Surprise above expected";
   for (const b of document.querySelectorAll("[data-form]")) b.setAttribute("aria-pressed", String(b.dataset.form === state.form));
   if (state.form === "timeline") drawTimeline(); else drawRanked();
   drawDetail();
@@ -215,6 +234,12 @@ async function main() {
   }
   state.maxBits = state.data.shows.reduce((m, x) => x.songs.reduce((k, y) => Math.max(k, y[1]), m), 1);
   document.getElementById("lede").textContent = document.getElementById("lede").textContent.replace("the months before it", `the ${state.data.notes.prior_months} months before it`);
+  for (const b of document.querySelectorAll("[data-measure]")) b.onclick = () => {
+    // A percentile is flat over time by construction, so its natural form is the list.
+    state.measure = b.dataset.measure;
+    state.form = state.measure === "era" ? "ranked" : "timeline";
+    render();
+  };
   for (const b of document.querySelectorAll("[data-form]")) b.onclick = () => { state.form = b.dataset.form; render(); };
   document.getElementById("hide-fragments").onchange = (e) => { state.hideFragments = e.target.checked; render(); };
   render();

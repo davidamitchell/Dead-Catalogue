@@ -119,3 +119,19 @@ def test_slots_follow_the_show_order_and_a_song_after_a_segment_is_mid_set():
     }
     assert "drums" not in found
     assert found["a"].position[0] == 1 and found["f"].position[-1] == 1
+
+
+def test_era_rank_compares_a_show_only_with_shows_near_it_in_time():
+    from src.surprise import ShowSurprise, era_ranks
+
+    def scored(date: str, excess: float) -> ShowSurprise:
+        return ShowSurprise(_show(date, ["a"]), excess, 0.0, ())
+
+    # An early run with high excess and a late run with low excess: the oddest of each is top.
+    items = [scored(f"1969-0{m}-01", 2.0 + m / 10) for m in range(1, 5)]
+    items += [scored(f"1985-0{m}-01", 0.1 * m) for m in range(1, 5)]
+    items.append(ShowSurprise(_show("1985-05-01", ["a"]), None, None, ()))
+    ranks = era_ranks(items, 12, 0)
+    assert ranks[3] == 100.0 and ranks[7] == 100.0
+    assert ranks[0] == 0.0 and ranks[4] == 0.0
+    assert ranks[8] is None

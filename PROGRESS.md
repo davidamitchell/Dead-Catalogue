@@ -426,3 +426,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Iteration 3: Song walker (W-0060 parts 1 and 2). Repertoire gains a rarest-first sort (owner: rare and one-off songs are interesting in their own right).
 - Iteration 4: Suites and returns (W-0062 points 2 and 3). 596 suites and 57 returns over the whole catalogue.
 - Iteration 5: Slots (W-0063). Owner chose to rank Oddities within its era and asked for the rest of the views.
+- Iteration 6: Oddities ranked within its era (owner's choice). The top 50 now spread across 27 years instead of 45 coming from 1966 to 1971.

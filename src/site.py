@@ -26,7 +26,7 @@ from src.schema import connect
 from src.showbook import Show, resolved_shows
 from src.slots import SLOTS, song_slots
 from src.suites import find_returns, find_suites
-from src.surprise import SurpriseRules, score_shows
+from src.surprise import SurpriseRules, era_ranks, score_shows
 from src.transitions import END, START, count_transitions
 
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "explore.yaml"
@@ -75,6 +75,7 @@ def surprise_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     """
     rules = settings.surprise
     scored = score_shows(shows, rules)
+    eras = era_ranks(scored, rules.prior_months, settings.full_setlist_min_songs)
     index: dict[str, int] = {}
     names: list[str] = []
     for show in shows:
@@ -92,12 +93,13 @@ def surprise_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
             "score": item.score,
             "baseline": item.baseline,
             "excess": item.excess,
+            "era": era,
             "songs": [
                 [index[x.song], x.bits, (UNHEARD if x.unheard else 0) | (DEBUT if x.debut else 0)]
                 for x in item.songs
             ],
         }
-        for item in scored
+        for item, era in zip(scored, eras, strict=True)
     ]
     return {
         "songs": names,
