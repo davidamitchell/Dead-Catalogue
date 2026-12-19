@@ -430,3 +430,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Iteration 7: Song walker chain and typical show per year (W-0060 points 3 and 4).
 - Iteration 8: Turnover page (W-0061 points 2 to 4), with lineup changes from personnel facts.
 - Iteration 9: Affinity matrix (W-0062 point 1).
+- Iteration 10: Show map and eras (W-0064 points 1 and 2); numpy added (ADR-0030, proposed).

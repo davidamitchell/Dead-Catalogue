@@ -180,3 +180,25 @@ def test_affinity_clusters_a_planted_pair_and_flags_a_segue_pair():
     ab = tuple(sorted((at["a"], at["b"])))
     assert found.together[ab] == 4 and ab in found.segue_linked
     assert deviation(4, 4, 4, 8) > 0 and deviation(0, 4, 4, 8) < 0
+
+
+def test_eras_find_a_planted_change_in_the_song_mix_within_two_months():
+    from src.eras import find_eras
+
+    shows = []
+    for month in range(1, 25):
+        year, m = 1970 + (month - 1) // 12, (month - 1) % 12 + 1
+        songs = ["a", "b", "c"] if month <= 12 else ["x", "y", "z"]
+        shows += [_show(f"{year}-{m:02d}-{d:02d}", songs) for d in (1, 10, 20)]
+    eras = find_eras(shows, RULES.non_song, 3, 10, 6)
+    assert [e.start for e in eras] == ["1970-01", "1971-01"]
+
+
+def test_the_show_map_puts_alike_shows_together():
+    from src.showmap import show_map
+
+    shows = [_show(f"1970-01-{d:02d}", ["a", "b", "c", "d"]) for d in range(1, 4)]
+    shows += [_show(f"1980-01-{d:02d}", ["w", "x", "y", "z"]) for d in range(1, 4)]
+    placed = show_map(shows, RULES.non_song, 4)
+    xs = [x for _, x, _ in placed]
+    assert max(xs[:3]) < min(xs[3:])

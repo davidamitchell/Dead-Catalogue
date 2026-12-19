@@ -42,3 +42,11 @@ turnover:
 affinity:
   songs: 100
   segue_share: 0.5
+
+# Eras (W-0064): a month with fewer shows than `min_shows` is merged into the next; song-share
+# vectors are reduced to `components` principal components; an era lasts at least
+# `min_segment` (merged) months.
+eras:
+  min_shows: 3
+  components: 10
+  min_segment: 6

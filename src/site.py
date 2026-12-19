@@ -21,6 +21,7 @@ import yaml
 
 from src.affinity import affinity
 from src.config import ConfigError
+from src.eras import find_eras
 from src.export import import_all
 from src.lineup import lineup_changes
 from src.precedence import load_precedence
@@ -28,6 +29,7 @@ from src.registry import configured_song_identity
 from src.repertoire import song_lives
 from src.schema import connect
 from src.showbook import Show, resolved_shows
+from src.showmap import show_map
 from src.slots import SLOTS, song_slots
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
@@ -51,6 +53,9 @@ class SiteSettings:
     river_songs: int = 40
     affinity_songs: int = 100
     segue_share: float = 0.5
+    era_min_shows: int = 3
+    era_components: int = 10
+    era_min_segment: int = 6
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -73,6 +78,9 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             river_songs=int(raw["turnover"]["river_songs"]),
             affinity_songs=int(raw["affinity"]["songs"]),
             segue_share=float(raw["affinity"]["segue_share"]),
+            era_min_shows=int(raw["eras"]["min_shows"]),
+            era_components=int(raw["eras"]["components"]),
+            era_min_segment=int(raw["eras"]["min_segment"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -351,6 +359,27 @@ def affinity_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def showmap_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """The show map (each full show's two coordinates), the eras, and the lineup changes."""
+    non_song = settings.surprise.non_song
+    placed = show_map(shows, non_song, settings.full_setlist_min_songs)
+    eras = find_eras(
+        shows, non_song, settings.era_min_shows, settings.era_components, settings.era_min_segment
+    )
+    return {
+        "shows": [[s.date, s.number, s.venue, s.location, x, y] for s, x, y in placed],
+        "eras": [[e.start, e.end, e.shows] for e in eras],
+        "lineup": [[c.date, list(c.joined), list(c.left)] for c in lineup_changes(shows)],
+        "notes": {
+            "shows_with_setlist": len(shows),
+            "min_songs": settings.full_setlist_min_songs,
+            "min_shows": settings.era_min_shows,
+            "components": settings.era_components,
+            "min_segment": settings.era_min_segment,
+        },
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
@@ -359,6 +388,7 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "slots": slots_view,
     "turnover": turnover_view,
     "affinity": affinity_view,
+    "showmap": showmap_view,
 }
 
 
