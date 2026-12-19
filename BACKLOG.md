@@ -2108,3 +2108,176 @@ A populate run whose reload or restart check fails has a ledger row that says so
 ### Context
 
 W-0077 work, 2026-12-14. `populate_run.populate` records the `ok` row before `verify_repeatable` runs, so a run that fails the check exits 1 but leaves `ok` in `runs.csv`.
+
+---
+
+## W-0081
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A year-in-review page on the site: for a chosen year, tiles for shows, songs played, debuts and last plays, the top songs, the busiest month and venue, the oddest and the most typical show, the year's calendar, and each figure set against the year before.
+
+### Context
+
+Owner, 2026-12-19: "investigate different 'year in review' visualisations... they always have interesting visualisations", then "All and more". Forms from Wrapped-style recaps (stat tiles, top-n lists, calendar heatmaps, comparisons with last year).
+
+### Notes
+
+
+---
+- 2026-12-19: built as `docs/years.html` (`years_view`). Found: Estimated Prophet's first play shows as 1974-02-22 because the chosen gdshowsdb setlist labels a soundcheck (jerrybase: "Soundcheck") as Set 1; debuts and last plays inherit whatever the chosen setlist says.
+
+
+## W-0082
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A calendar on the site with one cell per day for every year, marking the days with shows, so tours, runs, breaks and seasons are visible; tapping a day names the show.
+
+### Context
+
+Owner idea list, 2026-12-19 ("All and more"). Calendar heatmaps are a common year-in-review form.
+
+### Notes
+
+
+---
+
+## W-0083
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A bump chart on the site of each year's top songs by rank, so rises, falls and arrivals read as lines across years.
+
+### Context
+
+Owner idea list, 2026-12-19.
+
+### Notes
+
+
+---
+
+## W-0084
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Show length on the site: songs per show for every year as a distribution, with the median and the longest and shortest shows named.
+
+### Context
+
+Owner idea list, 2026-12-19. Counts songs, since durations are not in the data (W-0069).
+
+### Notes
+
+
+---
+
+## W-0085
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Official releases on the site: the shows tagged as officially released, by year, as a share of that year's shows, with the list of released shows.
+
+### Context
+
+Owner idea list, 2026-12-19. Tag `official-release` from jerrybase facts (648 shows). Ties to finding things to listen to.
+
+### Notes
+
+
+---
+
+## W-0086
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+One show as an arc diagram on the site: its songs in order on a line, segues and returns drawn as arcs, sets marked.
+
+### Context
+
+Owner idea list, 2026-12-19.
+
+### Notes
+
+
+---
+
+## W-0087
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Multi-night runs on the site: for each run of consecutive shows at one venue, how many songs repeated within the run, against what chance would give from the shows around it.
+
+### Context
+
+Owner idea list, 2026-12-19. A run is consecutive dates (gap of at most 2 days) at the same venue string.
+
+### Notes
+
+
+---
+
+## W-0088
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Second-set flow on the site: for each era, the common paths through a second set (opener, songs before Drums, Drums and Space, songs after, closer) and how often each step was taken.
+
+### Context
+
+Owner idea list, 2026-12-19.
+
+### Notes
+
+
+---
+
+## W-0089
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Lineup on the site: lineup changes dated at the exact show where the core changed, what songs arrived and left with each keyboard player (Pigpen, Keith, Brent, Vince), and Bruce Hornsby's shows compared with the other shows of the same months.
+
+### Context
+
+Owner idea list, 2026-12-19. Personnel facts name the core band per show, no guests. Replaces the year-granular lineup rule of W-0059 for these views.
+
+### Notes
+

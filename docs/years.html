@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Year in review · Dead Catalogue</title>
+  <meta name="claude:search" content="A Grateful Dead year in review: for any year from 1965 to 1995, the shows, songs, debuts and last plays, top songs, busiest months and venues, the oddest and most typical show, and a calendar of the year, each compared with the year before.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="years.html" aria-current="page">Year in review</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+  </nav></header>
+  <main>
+    <div class="controls">
+      <button type="button" class="step" id="prev" aria-label="Previous year">‹</button>
+      <h1 id="year" style="margin:0">Year</h1>
+      <button type="button" class="step" id="next" aria-label="Next year">›</button>
+      <label class="check">Go to <select id="pick"></select></label>
+    </div>
+    <div class="tiles" id="tiles"></div>
+
+    <h2>The year's shows</h2>
+    <div id="calendar" class="cal" role="img"></div>
+    <p class="muted" id="cal-note"></p>
+
+    <div class="pair">
+      <section><h2>Top songs</h2><table><tbody id="top"></tbody></table></section>
+      <section><h2>Shows by month</h2><div class="months" id="months"></div>
+        <h2>Most visited</h2><table><tbody id="venues"></tbody></table></section>
+    </div>
+
+    <div class="pair">
+      <section><h2 id="debuts-h">Debuts</h2><p id="debuts"></p></section>
+      <section><h2 id="lasts-h">Last played</h2><p id="lasts"></p></section>
+    </div>
+
+    <h2>Two shows to hear</h2>
+    <p id="picks"></p>
+
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/years.js"></script>
+</body>
+</html>

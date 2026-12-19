@@ -432,3 +432,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Iteration 9: Affinity matrix (W-0062 point 1).
 - Iteration 10: Show map and eras (W-0064 points 1 and 2); numpy added (ADR-0030, proposed).
 - Independent review of iterations 4 to 10: no blocking defect; fixed the slot positions (segments, soundchecks), returns across segments, phone taps, and smaller issues. Open items noted on W-0064.
+- Owner: "All and more" on the new idea list; W-0081 to W-0089 added. Iteration 11: Year in review (W-0081).

@@ -9,6 +9,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- Year in review (`docs/years.html`, `docs/data/years.json`): any year's shows, songs, debuts and typical show length against the year before, a calendar of the year, top songs, shows by month, most visited venues, debuts, last plays, and the oddest and most typical show. The site's menu scrolls sideways on a phone.
 - Review fixes: Slots leaves out Drums and Space and skips soundchecks; returns count songs played again after only Drums or Space; tapping the river and the affinity matrix on a phone shows the name; Oddities' era rank needs enough nearby shows; the show map keeps its proportions.
 - `python -m src.main site` builds the data files the Pages site reads into `docs/data/` (gitignored). A `Pages` workflow builds them and deploys `docs/` on every push to `main` (ADR-0029). First view: Oddities (`docs/oddities.html`), each show scored by how unexpected its songs were against the months before it. Settings in `config/explore.yaml`.
 - Repertoire view (`docs/repertoire.html`, `docs/data/repertoire.json`): every song by year, coloured by the share of the year's shows that played it, sortable by first play, shows played or most unlikely gap (the chance of a gap that long if the song's plays fell at random), or rarest first.

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import math
 import tempfile
+from collections import Counter
 from collections.abc import Callable
 from contextlib import closing
 from dataclasses import dataclass
@@ -382,6 +383,60 @@ def showmap_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def years_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Year in review: per year, its shows, top songs, debuts, last plays, venues, the oddest
+    and the most typical show. Comparisons with the year before are made in the page."""
+    non_song = settings.surprise.non_song
+    rules = settings.surprise
+    lives = song_lives(shows, non_song)
+    scored = score_shows(shows, rules)
+    eras = era_ranks(
+        scored, rules.prior_months, settings.full_setlist_min_songs, rules.min_prior_shows
+    )
+    typical = typical_shows(shows, non_song, settings.full_setlist_min_songs, rules.smoothing)
+    out: dict[str, Any] = {}
+    final = max(s.date for s in shows)[:4]
+    for year in sorted({s.date[:4] for s in shows}):
+        group = [s for s in shows if s.date[:4] == year]
+        y = int(year)
+        plays = sorted(
+            ((life.per_year[y], life.name) for life in lives if y in life.per_year),
+            key=lambda x: (-x[0], x[1]),
+        )
+        odd = [
+            (era, item.excess, item.show)
+            for item, era in zip(scored, eras, strict=True)
+            if era is not None
+            and item.excess is not None
+            and item.show.date[:4] == year
+            and len(item.songs) >= settings.full_setlist_min_songs
+        ]
+        oddest = max(odd, key=lambda x: (x[0], x[1]), default=None)
+        venues = Counter(s.venue for s in group if s.venue)
+        months = Counter(int(s.date[5:7]) for s in group)
+        out[year] = {
+            "shows": [
+                [
+                    s.date,
+                    s.number,
+                    s.venue,
+                    s.location,
+                    sum(1 for p in s.plays if p.song and p.song not in non_song),
+                ]
+                for s in group
+            ],
+            "top": [[name, n] for n, name in plays[:10]],
+            "songs": len(plays),
+            "debuts": sorted(life.name for life in lives if life.first[:4] == year),
+            "lasts": [] if year == final else sorted(x.name for x in lives if x.last[:4] == year),
+            "venues": [[v, n] for v, n in sorted(venues.items(), key=lambda x: (-x[1], x[0]))[:5]],
+            "months": [months.get(m, 0) for m in range(1, 13)],
+            "oddest": [oddest[2].date, oddest[2].venue, oddest[0]] if oddest else None,
+            "typical": [typical[year][0].date, typical[year][0].venue] if year in typical else None,
+        }
+    return {"years": out, "notes": {"shows_with_setlist": len(shows)}}
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
@@ -391,6 +446,7 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "turnover": turnover_view,
     "affinity": affinity_view,
     "showmap": showmap_view,
+    "years": years_view,
 }
 
 
