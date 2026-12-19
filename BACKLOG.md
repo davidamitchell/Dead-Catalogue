@@ -2134,7 +2134,7 @@ Owner, 2026-12-19: "investigate different 'year in review' visualisations... the
 
 ## W-0082
 
-status: ready
+status: done
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2150,10 +2150,12 @@ Owner idea list, 2026-12-19 ("All and more"). Calendar heatmaps are a common yea
 
 
 ---
+- 2026-12-19: built on `docs/across.html` as a weekly grid (one row per year, one cell per week), with a released-only colouring.
+
 
 ## W-0083
 
-status: ready
+status: needing_refinement
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2169,10 +2171,12 @@ Owner idea list, 2026-12-19.
 
 
 ---
+- 2026-12-19: returned. A bump chart of yearly ranks was built and was a tangle: ranks churn from year to year because many songs tie on a few plays. Built small multiples instead on `docs/across.html` (share of each year's shows for the 12 most played songs). Owner to say whether that meets the intent or a smoothed bump chart is wanted.
+
 
 ## W-0084
 
-status: ready
+status: done
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2188,10 +2192,12 @@ Owner idea list, 2026-12-19. Counts songs, since durations are not in the data (
 
 
 ---
+- 2026-12-19: built on `docs/across.html` as a box per year (middle half, median, range) and the longest show named.
+
 
 ## W-0085
 
-status: ready
+status: done
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2207,6 +2213,8 @@ Owner idea list, 2026-12-19. Tag `official-release` from jerrybase facts (648 sh
 
 
 ---
+- 2026-12-19: built on `docs/across.html`: released share per year with the list on tap. Shows now carry their tags (`Show.tags`).
+
 
 ## W-0086
 

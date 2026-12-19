@@ -123,3 +123,7 @@ button.step:disabled { opacity: 0.3; cursor: default; }
 .month { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
 .month span { width: 100%; background: var(--series-1); border-radius: 4px 4px 0 0; min-height: 1px; }
 .month small { color: var(--text-secondary); font-size: 11px; }
+.multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.multiple svg { display: block; width: 100%; height: auto; }
+.multiple-name { font-weight: 600; font-size: 14px; }
+.multiple-foot { font-size: 12px; }

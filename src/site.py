@@ -422,6 +422,7 @@ def years_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
                     s.venue,
                     s.location,
                     sum(1 for p in s.plays if p.song and p.song not in non_song),
+                    int("official-release" in s.tags),
                 ]
                 for s in group
             ],
