@@ -87,11 +87,13 @@ function drawChanges() {
   }
 }
 
-function songList(title, songs, parent) {
+const per100 = (n, shows) => `${((n / shows) * 100).toFixed(1)} per 100 shows`;
+
+function songList(title, songs, parent, shows) {
   const once = document.getElementById("once").checked;
   const shown = songs.filter(([, n]) => once || n > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const p = html("p", null, parent);
-  html("strong", `${title} (${shown.length}${once ? "" : ` played more than once, of ${songs.length}`})`, p);
+  html("strong", `${title}: ${shown.length}${once ? "" : ` played more than once (of ${songs.length})`}, ${per100(shown.length, shows)}`, p);
   p.append(": ");
   p.append(shown.length ? shown.map(([s, n]) => `${s} ${n}`).join(", ") : "none");
 }
@@ -104,14 +106,14 @@ function drawKeyboards() {
     const det = html("details", null, box);
     const once = document.getElementById("once").checked;
     const count = (list) => list.filter(([, n]) => once || n > 1).length;
-    html("summary", `${name}: ${count(k.arrived)} arrived, ${count(k.left)} left`, det);
+    html("summary", `${name}: ${per100(count(k.arrived), k.shows)} arrived, ${per100(count(k.left), k.shows)} left (${k.shows} shows)`, det);
     const meta = html("p", null, det, "muted");
     meta.append(`${k.shows} shows, `);
     showLink(k.first, meta);
     meta.append(" to ");
     showLink(k.last, meta);
-    songList("Arrived", k.arrived, det);
-    songList("Left", k.left, det);
+    songList("Arrived", k.arrived, det, k.shows);
+    songList("Left", k.left, det, k.shows);
   }
 }
 

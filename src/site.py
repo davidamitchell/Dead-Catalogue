@@ -70,6 +70,7 @@ class SiteSettings:
     compare_musician: str = ""
     skip_sets: tuple[str, ...] = ()
     length_min_song: int = 20
+    small_year: int = 20
     length_min_year: int = 5
 
 
@@ -106,6 +107,7 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             compare_musician=str(raw["lineup"]["compare"]),
             skip_sets=tuple(str(x).lower() for x in raw["skip_sets"]),
             length_min_song=int(raw["lengths"]["min_song"]),
+            small_year=int(raw["small_year"]),
             length_min_year=int(raw["lengths"]["min_year"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
@@ -193,6 +195,7 @@ def repertoire_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]
         "notes": {
             "shows_with_setlist": len(shows),
             "unmatched_rows": sum(1 for s in shows for p in s.plays if not p.song),
+            "small_year": settings.small_year,
             "segments": sorted(
                 {p.name for s in shows for p in s.plays if p.song in settings.surprise.non_song}
             ),
@@ -334,6 +337,10 @@ def _changes(shows: list[Show], settings: SiteSettings) -> list[list[Any]]:
     return [[c.date, list(c.joined), list(c.left)] for c in found]
 
 
+def _shows_per_year(shows: list[Show]) -> dict[int, int]:
+    return dict(Counter(int(s.date[:4]) for s in shows))
+
+
 def turnover_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     """The repertoire as a whole: footprint per year, the river, survival and play gaps."""
     lives = song_lives(shows, settings.surprise.non_song)
@@ -344,7 +351,10 @@ def turnover_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     edges = [0, 1, 2, 5, 10, 25, 50, 100, 250, 500]
     return {
         "years": years,
-        "footprint": [[f.year, f.size, f.effective, f.turnover] for f in footprints(lives)],
+        "footprint": [
+            [f.year, f.size, f.effective, f.turnover, f.shows, f.in_sample]
+            for f in footprints(lives, _shows_per_year(shows), settings.small_year)
+        ],
         "river": {
             "songs": [life.name for life in biggest],
             "per_year": [[life.per_year.get(y, 0) for y in years] for life in biggest],
@@ -359,7 +369,11 @@ def turnover_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
                 for lo, hi in zip(edges, [*edges[1:], math.inf], strict=True)
             ],
         },
-        "notes": {"shows_with_setlist": len(shows), "songs": len(lives)},
+        "notes": {
+            "shows_with_setlist": len(shows),
+            "songs": len(lives),
+            "small_year": settings.small_year,
+        },
     }
 
 

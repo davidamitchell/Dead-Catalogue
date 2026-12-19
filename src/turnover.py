@@ -23,10 +23,26 @@ class Footprint:
     size: int
     effective: float
     turnover: float | None
+    shows: int = 0
+    in_sample: float | None = None
+    """Expected different songs in `sample` of the year's shows drawn at random (rarefaction),
+    so years with many and few shows compare; None when the year has fewer shows."""
 
 
-def footprints(lives: Sequence[SongLife]) -> list[Footprint]:
+def in_sample(per_song_shows: Sequence[int], shows: int, sample: int) -> float | None:
+    """Expected different songs in `sample` shows drawn without replacement from `shows`,
+    where each song was played in the given number of them (Hurlbert's rarefaction)."""
+    if shows < sample or sample <= 0:
+        return None
+    total = math.comb(shows, sample)
+    return sum(1 - math.comb(shows - n, sample) / total for n in per_song_shows)
+
+
+def footprints(
+    lives: Sequence[SongLife], shows_per_year: dict[int, int] | None = None, sample: int = 20
+) -> list[Footprint]:
     years = sorted({y for life in lives for y in life.per_year})
+    shows_per_year = shows_per_year or {}
     out: list[Footprint] = []
     previous: set[str] | None = None
     for year in years:
@@ -35,7 +51,18 @@ def footprints(lives: Sequence[SongLife]) -> list[Footprint]:
         entropy = -sum(n / total * math.log(n / total) for n in counts.values())
         songs = set(counts)
         turnover = None if previous is None else 1 - len(songs & previous) / len(songs | previous)
-        out.append(Footprint(year, len(songs), round(math.exp(entropy), 1), _r(turnover)))
+        shows = shows_per_year.get(year, 0)
+        sampled = in_sample(list(counts.values()), shows, sample)
+        out.append(
+            Footprint(
+                year,
+                len(songs),
+                round(math.exp(entropy), 1),
+                _r(turnover),
+                shows,
+                None if sampled is None else round(sampled, 1),
+            )
+        )
         previous = songs
     return out
 

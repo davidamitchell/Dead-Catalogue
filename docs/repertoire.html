@@ -40,6 +40,11 @@
       <label class="check">Find <input type="search" id="find" placeholder="song name" class="find"></label>
     </div>
 
+    <div class="controls">
+      <button type="button" class="step" id="page-prev" aria-label="Previous songs">‹</button>
+      <span id="page-label" class="muted"></span>
+      <button type="button" class="step" id="page-next" aria-label="Next songs">›</button>
+    </div>
     <section class="chart" aria-label="Songs by year heatmap">
       <canvas id="heat" role="img" aria-label="Heatmap of songs by year"></canvas>
       <div class="tooltip" id="tip" role="status"></div>

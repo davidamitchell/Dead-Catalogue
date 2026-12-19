@@ -5,9 +5,16 @@
 const LABEL_W = 170;      // room for song names when rows are tall enough
 const MIN_LABEL_ROW = 13; // row height at which names are drawn
 const MAX_ROW = 18;
-const FIT_HEIGHT = 640;   // all rows fit this height when unfiltered
+const PAGE = 60;          // rows drawn at once, each tall enough for its name
+const ROW_H = 16;
 
-const state = { data: null, sort: "first", find: "", rows: [], selected: null, layout: null };
+const state = { data: null, sort: "first", find: "", rows: [], page: 0, selected: null, layout: null };
+
+// The rows on the current page. All 440 rows at once would be under 2 pixels each, below the
+// data-visualization skill's resolution check, so the heatmap pages through them instead.
+function pageRows() {
+  return state.rows.slice(state.page * PAGE, (state.page + 1) * PAGE);
+}
 
 function html(tag, text, parent, cls) {
   const node = document.createElement(tag);
@@ -51,8 +58,8 @@ function sorted() {
 function draw() {
   const canvas = document.getElementById("heat");
   const width = Math.max(260, canvas.parentElement.clientWidth);
-  const rows = state.rows;
-  const rowH = Math.min(MAX_ROW, Math.max(1, FIT_HEIGHT / Math.max(rows.length, 1)));
+  const rows = pageRows();
+  const rowH = Math.min(MAX_ROW, ROW_H);
   const labels = rowH >= MIN_LABEL_ROW;
   const left = labels ? Math.min(LABEL_W, width * 0.4) : 0;
   const top = 22;
@@ -87,9 +94,12 @@ function draw() {
     }
     song.per_year.forEach((n, j) => {
       if (!n) return;
+      // A year with too few shows for its share to compare is drawn faint (small_year).
+      g.globalAlpha = state.data.shows_per_year[j] < state.data.notes.small_year ? 0.35 : 1;
       g.fillStyle = ramp(n / state.data.shows_per_year[j]);
       g.fillRect(left + j * colW + 0.5, y0, Math.max(colW - 1, 0.5), Math.max(rowH - gap, 1));
     });
+    g.globalAlpha = 1;
     // The longest absence, drawn where rows are tall enough to read it, and always on the selected row.
     if (song.gap && (rowH >= 4 || song === state.selected)) {
       g.strokeStyle = cssVar("--series-2");
@@ -114,8 +124,9 @@ function hit(evt) {
   const { left, top, rowH, colW } = state.layout;
   const x = evt.clientX - box.left, y = evt.clientY - box.top;
   const i = Math.floor((y - top) / rowH), j = Math.floor((x - left) / colW);
-  if (i < 0 || i >= state.rows.length) return null;
-  return { song: state.rows[i], j: x < left ? -1 : j, x, y };
+  const rows = pageRows();
+  if (i < 0 || i >= rows.length) return null;
+  return { song: rows[i], j: x < left ? -1 : j, x, y };
 }
 
 function showTip(evt) {
@@ -211,13 +222,23 @@ function drawNotes() {
   const n = state.data.notes;
   document.getElementById("notes").textContent =
     `${state.rows.length} of ${state.data.songs.length} songs shown, from ${n.shows_with_setlist} shows with a setlist. ` +
-    `A song played twice in one show counts once. ${n.segments.join(", ")} are segments, not songs, and are left out; ` +
+    `A song played twice in one show counts once; years with fewer than ${n.small_year} shows are drawn faint, since a share of so few shows does not compare. ${n.segments.join(", ")} are segments, not songs, and are left out; ` +
     `${n.unmatched_rows} setlist rows with an unmatched song name are not counted. A gap counts shows with a setlist, so a gap can also be a hole in the data, ` +
     `and a song name the sources got wrong can make a false gap. The absence ranking assumes plays spread evenly, which real eras are not, so a high rank is a conjecture to check, not a finding.`;
 }
 
+function drawPager() {
+  const pages = Math.max(1, Math.ceil(state.rows.length / PAGE));
+  state.page = Math.min(state.page, pages - 1);
+  const first = state.rows.length ? state.page * PAGE + 1 : 0, last = Math.min(state.rows.length, (state.page + 1) * PAGE);
+  document.getElementById("page-label").textContent = `Songs ${first} to ${last} of ${state.rows.length}`;
+  document.getElementById("page-prev").disabled = state.page === 0;
+  document.getElementById("page-next").disabled = state.page >= pages - 1;
+}
+
 function render() {
   state.rows = sorted();
+  drawPager();
   if (!state.rows.includes(state.selected)) state.selected = null;
   for (const b of document.querySelectorAll("[data-sort]")) b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort));
   draw();
@@ -237,9 +258,11 @@ async function main() {
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;
     return;
   }
-  for (const b of document.querySelectorAll("[data-sort]")) b.onclick = () => { state.sort = b.dataset.sort; render(); };
+  for (const b of document.querySelectorAll("[data-sort]")) b.onclick = () => { state.sort = b.dataset.sort; state.page = 0; render(); };
+  document.getElementById("page-prev").onclick = () => { state.page -= 1; render(); };
+  document.getElementById("page-next").onclick = () => { state.page += 1; render(); };
   const find = document.getElementById("find");
-  find.oninput = () => { state.find = find.value.trim().toLowerCase(); render(); };
+  find.oninput = () => { state.find = find.value.trim().toLowerCase(); state.page = 0; render(); };
   // Enter picks the first match, so the detail is reachable from the keyboard.
   find.onkeydown = (e) => { if (e.key === "Enter" && state.find && state.rows.length) { state.selected = state.rows[0]; render(); } };
   const canvas = document.getElementById("heat");

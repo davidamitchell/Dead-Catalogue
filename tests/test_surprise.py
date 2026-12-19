@@ -161,6 +161,12 @@ def test_footprint_and_survival_on_a_small_repertoire():
     assert (rows[1970].size, rows[1970].effective, rows[1970].turnover) == (2, 2.0, None)
     assert rows[1971].turnover == pytest.approx(2 / 3, abs=1e-3)
     assert rows[1972].turnover == 0.0
+    # Rarefaction: a song in every show is always drawn; one in 1 of 4 shows is drawn in 2
+    # random shows with chance 1/2. A year with fewer shows than the sample gets none.
+    from src.turnover import in_sample
+
+    assert in_sample([4, 1], shows=4, sample=2) == pytest.approx(1.5)
+    assert in_sample([1], shows=1, sample=2) is None
     # b ends on its debut day; a and c reach the last year, so they are censored.
     assert survival(lives) == [(0.0, 1.0, 3), (0.0, 0.6667, 3)]
 

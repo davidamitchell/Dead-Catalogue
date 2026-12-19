@@ -7,6 +7,11 @@ non_song: [jb-26, jb-389, jb-7, jb-1047]
 # Sets that are not the band's show: a set whose label contains any of these words is left out
 # of every view (soundchecks, studio sessions, New Riders opening sets).
 skip_sets: [soundcheck, session, new riders]
+
+# A year with fewer shows than this is too thin for a share or a count to compare with other
+# years: views fade it and show its number of shows. Turnover compares years by the songs
+# expected in this many shows drawn at random (rarefaction).
+small_year: 20
 # Drums and Space: the segments that mark the middle of a second set (W-0088).
 drums_space: [jb-26, jb-389]
 

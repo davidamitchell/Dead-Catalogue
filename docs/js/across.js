@@ -105,13 +105,22 @@ function drawBump() {
     el("line", { x1: 0, x2: W, y1: y(0), y2: y(0), stroke: "var(--rule)" }, svg);
     el("line", { x1: 0, x2: W, y1: y(0.5), y2: y(0.5), stroke: "var(--grid)" }, svg);
     const share = s.per_year.map((n, i) => (perYear[i] ? n / perYear[i] : 0));
-    el("path", { d: share.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(""), fill: "none", stroke: "var(--series-1)", "stroke-width": 2 }, svg);
-    const peak = share.indexOf(Math.max(...share));
+    // A year with too few shows breaks the line and shows as a hollow dot.
+    const thin = (i) => perYear[i] < state.rep.notes.small_year;
+    let d = "", pen = false;
+    share.forEach((v, i) => {
+      if (thin(i)) { pen = false; return; }
+      d += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+      pen = true;
+    });
+    el("path", { d, fill: "none", stroke: "var(--series-1)", "stroke-width": 2 }, svg);
+    share.forEach((v, i) => { if (thin(i)) el("circle", { cx: x(i), cy: y(v), r: 2.5, fill: "none", stroke: "var(--series-1)", "stroke-width": 1 }, svg); });
+    const peak = share.reduce((best, v, i) => (!thin(i) && v > share[best] ? i : best), share.findIndex((_, i) => !thin(i)));
     svg.setAttribute("aria-label", `${s.name}: played in ${Math.round(share[peak] * 100)}% of ${years[peak]}'s shows at its peak`);
     html("div", `peak ${Math.round(share[peak] * 100)}% in ${years[peak]}; ${total(s)} shows`, cell, "muted multiple-foot");
   }
   document.getElementById("bump-note").textContent =
-    `The ${SONGS} most played songs. Each line is the share of that year's shows that played the song, ${years[0]} to ${years[years.length - 1]}; the faint line is 50%. Every line dips in 1975, when the band played only 4 shows.`;
+    `The ${SONGS} most played songs. Each line is the share of that year's shows that played the song, ${years[0]} to ${years[years.length - 1]}; the faint line is 50%. Years with fewer than ${state.rep.notes.small_year} shows (1965 with 3, 1975 with 4) break the line and show as hollow dots, since a share of so few shows does not compare.`;
 }
 
 function drawLength() {

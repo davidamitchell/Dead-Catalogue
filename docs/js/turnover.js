@@ -40,7 +40,8 @@ function lineChart(box, title, points, format) {
     el("text", { x: x(yr), y: H - 6, "text-anchor": "middle" }, axis).textContent = yr;
   }
   el("path", {
-    d: points.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(""),
+    // A missing year (left out for too few shows) breaks the line rather than bridging it.
+    d: points.map((p, i) => `${i && p[0] === points[i - 1][0] + 1 ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(""),
     fill: "none", stroke: "var(--series-1)", "stroke-width": 2,
   }, svg);
   for (const p of points) {
@@ -53,17 +54,22 @@ function drawFootprint() {
   const box = document.getElementById("footprint");
   box.replaceChildren();
   const f = state.data.footprint;
+  const small = state.data.notes.small_year;
+  // Years with too few shows to compare are left out of the charts and marked in the table.
+  const big = f.filter((r) => r[4] >= small);
   // Lay out all three boxes before measuring, so each is drawn at its own width.
   const boxes = [0, 1, 2].map(() => html("section", null, box, "chart"));
-  lineChart(boxes[0], "Songs played", f.map((r) => [r[0], r[1]]), (v) => Math.round(v));
-  lineChart(boxes[1], "Effective number of songs", f.map((r) => [r[0], r[2]]), (v) => Math.round(v));
-  lineChart(boxes[2], "Changed from the year before", f.filter((r) => r[3] !== null).map((r) => [r[0], r[3]]), (v) => `${Math.round(v * 100)}%`);
+  lineChart(boxes[0], `Different songs in ${small} shows`, big.map((r) => [r[0], r[5]]), (v) => Math.round(v));
+  lineChart(boxes[1], "Effective number of songs", big.map((r) => [r[0], r[2]]), (v) => Math.round(v));
+  lineChart(boxes[2], "Changed from the year before", big.filter((r) => r[3] !== null).map((r) => [r[0], r[3]]), (v) => `${Math.round(v * 100)}%`);
   const body = document.getElementById("footprint-rows");
   body.replaceChildren();
-  for (const [year, size, eff, turn] of f) {
-    const tr = html("tr", null, body);
-    html("td", year, tr);
+  for (const [year, size, eff, turn, shows, sampled] of f) {
+    const tr = html("tr", null, body, shows < small ? "muted" : "");
+    html("td", shows < small ? `${year} (only ${shows} shows)` : year, tr);
+    html("td", shows, tr, "num");
     html("td", size, tr, "num");
+    html("td", sampled === null ? "" : Math.round(sampled), tr, "num");
     html("td", eff, tr, "num");
     html("td", turn === null ? "" : `${Math.round(turn * 100)}%`, tr, "num");
   }
@@ -200,7 +206,8 @@ function render() {
   document.getElementById("notes").textContent =
     `From ${n.shows_with_setlist} shows with a setlist and ${n.songs} songs; a song played twice in one show counts once. ` +
     `The effective number of songs is exp of the entropy of the year's song shares: if every song had been played equally often, it would equal the songs played. ` +
-    `"Changed" is 1 minus the overlap (Jaccard) of the year's songs with the previous year's. Years with few shows, such as 1965 and 1975, swing for that reason alone. Counts are observed.`;
+    `A year with more shows plays more different songs for that reason alone, so the first chart counts the different songs expected in ${n.small_year} of the year's shows drawn at random (rarefaction); the table keeps the plain count beside it. ` +
+    `"Changed" is 1 minus the overlap (Jaccard) of the year's songs with the previous year's. Years with fewer than ${n.small_year} shows are left out of the charts and greyed in the table. Counts are observed.`;
 }
 
 async function main() {
