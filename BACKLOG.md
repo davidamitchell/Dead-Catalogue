@@ -1523,9 +1523,9 @@ One item, two parts, done together because the schema review depends on what is 
 
 ## W-0059
 
-status: active
+status: done
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1578,12 +1578,13 @@ Depends on W-0058 for the resolved setlist (see Owner decisions). The thresholds
 Owner decision (2026-12-13): wait for W-0058; W-0059 starts only once the resolved setlist exists.
 
 - 2026-12-18: Refined to the thin slice above and started (owner's go, 2026-12-18). The original six-point Outcome is in git history; its definitions stay below for the views that need them. The Pages workflow replaces ADR-0024's deploy-from-branch (ADR-0029).
+- 2026-12-19: Slice outcome met on PR 11: the site build writes one file per view and two builds match byte for byte (test_the_view_file_is_byte_identical_across_builds); the Pages workflow builds and deploys them, deploying from the PR 11 branch too; the landing page lists each view; Oddities and every later view load on the deployed site.
 
 ---
 
 ## W-0060
 
-status: needing_refinement
+status: active
 created: 2026-12-12
 updated: 2026-12-19
 
@@ -1612,11 +1613,13 @@ Not in scope: a synthetic "most typical" setlist, and the travelling-salesman id
 
 ---
 - 2026-12-19: points 3 and 4 built on the walker page over the whole catalogue: the likeliest chain is found in the browser from the transitions file; the most typical show of each year is scored against the year's other shows (its own transitions left out, so a thin year such as 1975 cannot let a show vouch for itself) and lists the year's show count.
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: points 1 to 4, over the whole catalogue rather than a chosen window. Not met: no test for the never-follows list or the chain (point 5; neighbours and the typical show are tested); one form only, so the variants are not built.
 
+---
 
 ## W-0061
 
-status: needing_refinement
+status: active
 created: 2026-12-12
 updated: 2026-12-19
 
@@ -1655,11 +1658,13 @@ Depends on W-0059.
 
 ---
 - 2026-12-19: points 2 to 4 built as the Turnover page (`docs/turnover.html`, `src/turnover.py`, `src/lineup.py`). The river draws its 40 bands in one hue, two tones alternating, rather than 40 categorical hues, which the data-visualization skill caps at eight; names show on tap and where a band is thick enough. Lineup changes follow the W-0059 definition (shows now carry the musicians from personnel facts). Survival counts a song still played in 1995 as censored; 21% of songs were played only once.
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: lifelines as a heatmap, river, footprint and survival. Not met: bust-out marks (point 1); no test for the river (point 5); the river uses yearly share, not decayed activity; variants not built.
 
+---
 
 ## W-0062
 
-status: needing_refinement
+status: active
 created: 2026-12-12
 updated: 2026-12-19
 
@@ -1687,11 +1692,13 @@ Depends on W-0059; W-0051 first, so song names show.
 ---
 - 2026-12-19: point 1 built as the Affinity page (`docs/affinity.html`, `src/affinity.py`); windows are the whole span and each decade. Colour saturates at the window's 98th percentile of |deviation|. Within a decade, songs from its early and late years show as apart because the repertoire changed; the page says so. Lists of the most together and most apart pairs are the way in on a phone.
 - 2026-12-19 (batch review): returns now count a song played again after only Drums or Space (Good Lovin', Lovelight, Alligator sandwiches were dropped as direct repeats); 62 returns.
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: points 1 to 3, over the whole span and each decade. Not met: no test for a planted avoidance (point 4); variants not built.
 
+---
 
 ## W-0063
 
-status: needing_refinement
+status: active
 created: 2026-12-12
 updated: 2026-12-19
 
@@ -1717,11 +1724,13 @@ Depends on W-0059.
 
 - 2026-12-19: built as the Slots page (`docs/slots.html`, `src/slots.py`). Every set in the data carries a label, so no play is unlabelled. Also lists the commonest songs in each slot, by count, as the way in.
 - 2026-12-19 (batch review): positions now leave segments out (W-0059), so a song before Drums closes its set; soundcheck sets are skipped; sets labelled as a partial show count as unlabelled.
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: points 1 and 2. Not met: the set-label map has no test of its own (point 3); one form only (stacked bars), so the variants are not built. A version laid out to the phone rules is W-0092.
 
+---
 
 ## W-0064
 
-status: needing_refinement
+status: active
 created: 2026-12-12
 updated: 2026-12-19
 
@@ -1760,7 +1769,9 @@ Depends on W-0059.
 - 2026-12-19: owner saw the early years dominate Oddities (45 of the top 50 shows from 1966 to 1971) and chose to rank each show within its era. Oddities now defaults to "For its time": the percentile of a show's excess among full shows within `prior_months` either side (`era_ranks`), shown as the ranked list; the raw bits stay as the other measure.
 - 2026-12-19: points 1 and 2 built as the Show map page (`docs/showmap.html`, `src/showmap.py`, `src/eras.py`), adding numpy (ADR-0030, proposed). 1,908 shows placed; 24 eras found. Lineup changes follow the year-core definition, so a mid-year change dates from the next year where the newcomer is core (Vince Welnick shows as 1991-02-19, not September 1990); a per-show definition would fix it. Whether eras line up with lineup changes more than chance is not tested.
 - 2026-12-19 (batch review): era rank needs at least `min_prior_shows` neighbours; show map drawn with one scale for both axes. Open: lineup changes are year-granular (a per-show rule would date Vince Welnick to September 1990); untested whether eras line up with lineup changes more than chance; the river uses plain yearly share rather than decayed activity (W-0061 Context).
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: points 1 to 3. Not met: no test that a planted odd show scores highest (point 4); the show map has no UMAP variant.
 
+---
 
 ## W-0065
 
@@ -2344,7 +2355,7 @@ Owner ask, 2026-12-19: "a view about venues (or maybe a couple of visuals for ve
 
 ## W-0092
 
-status: ready
+status: active
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2357,6 +2368,7 @@ The two pages that fail the most interface-design rules (Year in review and Slot
 Owner, 2026-12-19: "for one or two of the pages which are the worst offenders create a new version of them which follows the ui rules explicitly and perfectly while retaining the ability for me to still view the original so as I can compare the two". Chosen from the 320px audit: Year in review (12px calendar days, 44px steppers, 377 hover-only values) and Slots (hover-only segment counts, tables wider than the page).
 
 ### Notes
+- 2026-12-19: Started. Year in review B built (years-b.html), measured at 320px: no target under the rule, no text under 16px, no page overflow, drag-lift readout in 7ms. Slots B in progress.
 
 ---
 
@@ -2377,3 +2389,43 @@ Owner chose "Data changes only (5 to 7)" from the review against the merged data
 ### Notes
 
 - 2026-12-19: Done on PR 11 (commit c94c9bd). The heatmap shows 60 songs at a time at 16px rows instead of 416 at 1.5px.
+
+---
+
+## W-0094
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+The skills submodule in `.github/skills` is pinned to the Skills commit that holds the merged skills the phase 2 work uses (data-visualization, interface-design, backlog phase outcome).
+
+### Context
+
+Owner asks: the Skills PR #46 changes (phase outcome, thin slices), then "Skills PR merged / Bump the version" for Skills PR #47 (interface-design).
+
+### Notes
+
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. Done on PR 11: 11cebf5 pinned Skills 7d2e150 (Skills PR #46); bab65ed pinned f1c8c45 (Skills PR #47).
+
+---
+
+## W-0095
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+No page on the site scrolls sideways at 320px wide: wide tables scroll in their own frame, and the song length chart reads by touch-drag-lift (interface-design Rules 3 and 5).
+
+### Context
+
+Found by the 320px audit of all pages against the interface-design skill, 2026-12-19: six pages scrolled sideways.
+
+### Notes
+
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. Done on PR 11 (7b6ffc0).
