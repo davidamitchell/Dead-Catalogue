@@ -29,7 +29,8 @@ function dark() {
 // One-hue sequential ramp (reference palette blue), light to dark on light surfaces,
 // dark to light on dark surfaces. Share 0 draws nothing.
 function ramp(share) {
-  const [lo, hi] = dark() ? [[15, 74, 150], [182, 213, 248]] : [[204, 227, 253], [14, 61, 126]];
+  // Low end starts at a step that stays visible on the surface (palette ordinal floor).
+  const [lo, hi] = dark() ? [[23, 87, 172], [182, 213, 248]] : [[132, 185, 243], [14, 61, 126]];
   const t = Math.sqrt(share); // spreads the many low shares
   const c = lo.map((v, i) => Math.round(v + (hi[i] - v) * t));
   return `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -69,8 +70,13 @@ function draw() {
   g.textBaseline = "middle";
   const step = [1, 2, 5, 10].find((k) => k * colW >= 34) || 10;
   years.forEach((y, j) => {
-    if (y % step === 0 && left + j * colW + 30 <= width) g.fillText(String(y), left + j * colW, 10);
+    if ((y - years[0]) % step === 0 && left + j * colW + 30 <= width) g.fillText(String(y), left + j * colW, 10);
   });
+  const xOf = (date) => {
+    const j = years.indexOf(+date.slice(0, 4));
+    const day = (Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10)) - Date.UTC(+date.slice(0, 4), 0, 1)) / 864e5;
+    return left + (j + day / 366) * colW;
+  };
   const gap = rowH >= 4 ? 1 : 0;
   rows.forEach((song, i) => {
     const y0 = top + i * rowH;
@@ -83,10 +89,19 @@ function draw() {
       g.fillStyle = ramp(n / state.data.shows_per_year[j]);
       g.fillRect(left + j * colW + 0.5, y0, Math.max(colW - 1, 0.5), Math.max(rowH - gap, 1));
     });
-    if (song === state.selected) {
+    // The longest absence, drawn where rows are tall enough to read it, and always on the selected row.
+    if (song.gap && (rowH >= 4 || song === state.selected)) {
       g.strokeStyle = cssVar("--series-2");
       g.lineWidth = 2;
-      g.strokeRect(left + 1, y0, width - left - 2, Math.max(rowH, 2));
+      g.beginPath();
+      g.moveTo(xOf(song.gap[1]), y0 + rowH / 2);
+      g.lineTo(xOf(song.gap[2]), y0 + rowH / 2);
+      g.stroke();
+    }
+    if (song === state.selected) {
+      g.strokeStyle = cssVar("--text-primary");
+      g.lineWidth = 1;
+      g.strokeRect(left + 0.5, y0 - 0.5, width - left - 1, Math.max(rowH, 2) + 1);
     }
   });
   state.layout = { left, top, rowH, colW };
@@ -107,7 +122,7 @@ function showTip(evt) {
   const h = hit(evt);
   if (!h) { tip.style.display = "none"; return; }
   tip.replaceChildren();
-  if (h.j >= 0 && h.j < state.data.years.length) {
+  if (h.j >= 0 && h.j < state.data.years.length && h.song.per_year[h.j]) {
     const n = h.song.per_year[h.j], total = state.data.shows_per_year[h.j];
     html("strong", `${n} of ${total} shows`, tip);
     html("div", `${h.song.name}, ${state.data.years[h.j]}`, tip);
@@ -116,7 +131,7 @@ function showTip(evt) {
   }
   html("div", `${h.song.shows} shows, ${h.song.first.slice(0, 4)} to ${h.song.last.slice(0, 4)}`, tip, "muted");
   const box = document.getElementById("heat").getBoundingClientRect();
-  tip.style.left = `${Math.min(h.x + 12, box.width - 260)}px`;
+  tip.style.left = `${Math.max(0, Math.min(h.x + 12, box.width - 260))}px`;
   tip.style.top = `${h.y + 12}px`;
   tip.style.display = "block";
 }
@@ -138,7 +153,7 @@ function drawDetail() {
     ["Last played", s.last],
     ["Shows", String(s.shows)],
     ["Longest gap", s.gap ? `${s.gap[0]} shows, ${s.gap[1]} to ${s.gap[2]}` : "played once"],
-    ["Chance of a gap that long if its plays fell at random", s.gap ? chance(s.gap[3]) : "not applicable"],
+    ["Chance of any gap that long if its plays were spread evenly at random", s.gap ? chance(s.gap[3]) : "not applicable"],
   ];
   const table = html("table", null, box);
   const body = html("tbody", null, table);
@@ -146,6 +161,30 @@ function drawDetail() {
     const tr = html("tr", null, body);
     html("th", k, tr);
     html("td", v, tr);
+  }
+}
+
+// The top of the current order as text: the table view, and the touch and keyboard path.
+const LIST_SIZE = 25;
+function drawList() {
+  const body = document.getElementById("list-rows");
+  body.replaceChildren();
+  const head = document.getElementById("list-head");
+  head.textContent = state.rows.length
+    ? `Top ${Math.min(LIST_SIZE, state.rows.length)} in this order`
+    : `No song matches "${state.find}"`;
+  for (const s of state.rows.slice(0, LIST_SIZE)) {
+    const tr = html("tr", null, body, "pick");
+    tr.tabIndex = 0;
+    if (s === state.selected) tr.className = "pick picked";
+    html("td", s.name, tr);
+    html("td", `${s.first.slice(0, 4)} to ${s.last.slice(0, 4)}`, tr);
+    html("td", String(s.shows), tr, "num");
+    html("td", s.gap ? `${s.gap[1]} to ${s.gap[2]}` : "played once", tr);
+    html("td", s.gap ? chance(s.gap[3]) : "", tr);
+    const pick = () => { state.selected = s; render(); };
+    tr.onclick = pick;
+    tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
   }
 }
 
@@ -158,6 +197,9 @@ function drawLegend() {
     sw.style.cssText = `display:inline-block;width:18px;height:10px;margin:0 2px 0 8px;border-radius:2px;background:${ramp(share)}`;
     html("span", `${Math.round(share * 100)}%`, box);
   }
+  const key = html("span", null, box);
+  key.style.cssText = "display:inline-block;width:18px;height:2px;margin:0 4px 3px 16px;background:var(--series-2)";
+  html("span", "longest absence", box);
 }
 
 function drawNotes() {
@@ -166,15 +208,17 @@ function drawNotes() {
     `${state.rows.length} of ${state.data.songs.length} songs shown, from ${n.shows_with_setlist} shows with a setlist. ` +
     `A song played twice in one show counts once. ${n.segments.join(", ")} are segments, not songs, and are left out; ` +
     `${n.unmatched_rows} setlist rows with an unmatched song name are not counted. A gap counts shows with a setlist, so a gap can also be a hole in the data, ` +
-    `and a song name the sources got wrong can make a false gap. Gaps are ranked against random placement of each song's plays; the rest is observed, not tested.`;
+    `and a song name the sources got wrong can make a false gap. The absence ranking assumes plays spread evenly, which real eras are not, so a high rank is a conjecture to check, not a finding.`;
 }
 
 function render() {
   state.rows = sorted();
+  if (!state.rows.includes(state.selected)) state.selected = null;
   for (const b of document.querySelectorAll("[data-sort]")) b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort));
   draw();
   drawLegend();
   drawDetail();
+  drawList();
   drawNotes();
 }
 
@@ -192,7 +236,7 @@ async function main() {
   const find = document.getElementById("find");
   find.oninput = () => { state.find = find.value.trim().toLowerCase(); render(); };
   // Enter picks the first match, so the detail is reachable from the keyboard.
-  find.onkeydown = (e) => { if (e.key === "Enter" && state.rows.length) { state.selected = state.rows[0]; render(); } };
+  find.onkeydown = (e) => { if (e.key === "Enter" && state.find && state.rows.length) { state.selected = state.rows[0]; render(); } };
   const canvas = document.getElementById("heat");
   canvas.onpointermove = showTip;
   canvas.onpointerleave = () => { document.getElementById("tip").style.display = "none"; };
@@ -203,6 +247,9 @@ async function main() {
   render();
   let pending = null;
   window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(draw, 150); });
+  // The canvas bakes colours in, so redraw when the theme changes.
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 }
 
 main();

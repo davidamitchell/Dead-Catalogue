@@ -65,6 +65,9 @@ label.check { display: inline-flex; gap: 0.4rem; align-items: center; min-height
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.chart canvas { display: block; touch-action: manipulation; }
+input.find { font: inherit; font-size: 16px; padding: 0.3rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+tr.picked { background: var(--surface-2); }
 .axis text { fill: var(--text-secondary); font-size: 12px; }
 .axis line, .axis path { stroke: var(--rule); }
 .grid line { stroke: var(--grid); }
