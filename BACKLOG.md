@@ -2434,7 +2434,7 @@ Found by the 320px audit of all pages against the interface-design skill, 2026-1
 
 ## W-0096
 
-status: active
+status: done
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2449,3 +2449,4 @@ Owner, 2026-12-19, after work was done without backlog items: "All of this and a
 ### Notes
 
 - 2026-12-19: Added, refined and started on PR 11. Commits before the check existed are not checked: the rule starts when it is made. Bot pull requests (the Monday skills bump) will need an item named in their commit messages too.
+- 2026-12-19: Done on PR 11. The "Backlog first" check passed on PR 11; run by hand on two throwaway commits it failed both, one naming no item and one working under W-0083 while it is needing_refinement. The Monday skills bump now names W-0094. It blocks a merge only once it is a required check in the branch rules.
