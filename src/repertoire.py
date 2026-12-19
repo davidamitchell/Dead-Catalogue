@@ -34,6 +34,8 @@ class SongLife:
     shows: int
     per_year: dict[int, int]
     longest_gap: Gap | None
+    gaps: tuple[int, ...] = ()
+    """Shows with a setlist between each pair of consecutive plays."""
 
 
 def _gap_chance(gap: int, plays: int, span: int) -> float:
@@ -80,6 +82,7 @@ def song_lives(shows: Sequence[Show], non_song: frozenset[str]) -> list[SongLife
                 )
                 if widest
                 else None,
+                tuple(g[0] for g in gaps),
             )
         )
     return sorted(lives, key=lambda life: (life.first, life.name))

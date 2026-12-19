@@ -8,6 +8,7 @@ Two builds of unchanged data write identical bytes. A new view adds one entry to
 from __future__ import annotations
 
 import json
+import math
 import tempfile
 from collections.abc import Callable
 from contextlib import closing
@@ -20,6 +21,7 @@ import yaml
 
 from src.config import ConfigError
 from src.export import import_all
+from src.lineup import lineup_changes
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
 from src.repertoire import song_lives
@@ -29,6 +31,7 @@ from src.slots import SLOTS, song_slots
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
 from src.transitions import END, START, count_transitions, typical_shows
+from src.turnover import footprints, survival
 
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "explore.yaml"
 UNHEARD, DEBUT = 1, 2
@@ -44,6 +47,7 @@ class SiteSettings:
     suite_min_shows: int = 5
     returns_between: int = 3
     slot_min_plays: int = 5
+    river_songs: int = 40
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -63,6 +67,7 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             suite_min_shows=int(raw["suites"]["min_shows"]),
             returns_between=int(raw["suites"]["returns_between"]),
             slot_min_plays=int(raw["slots"]["min_plays"]),
+            river_songs=int(raw["turnover"]["river_songs"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -283,12 +288,42 @@ def slots_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def turnover_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """The repertoire as a whole: footprint per year, the river, survival and play gaps."""
+    lives = song_lives(shows, settings.surprise.non_song)
+    years = sorted({y for life in lives for y in life.per_year})
+    biggest = sorted(lives, key=lambda life: (-life.shows, life.name))[: settings.river_songs]
+    biggest.sort(key=lambda life: (life.first, life.name))
+    gaps = [g for life in lives for g in life.gaps]
+    edges = [0, 1, 2, 5, 10, 25, 50, 100, 250, 500]
+    return {
+        "years": years,
+        "footprint": [[f.year, f.size, f.effective, f.turnover] for f in footprints(lives)],
+        "river": {
+            "songs": [life.name for life in biggest],
+            "per_year": [[life.per_year.get(y, 0) for y in years] for life in biggest],
+            "all_per_year": [sum(life.per_year.get(y, 0) for life in lives) for y in years],
+        },
+        "survival": [list(step) for step in survival(lives)],
+        "lineup": [[c.date, list(c.joined), list(c.left)] for c in lineup_changes(shows)],
+        "gaps": {
+            "edges": edges,
+            "counts": [
+                sum(1 for g in gaps if lo <= g < hi)
+                for lo, hi in zip(edges, [*edges[1:], math.inf], strict=True)
+            ],
+        },
+        "notes": {"shows_with_setlist": len(shows), "songs": len(lives)},
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
     "transitions": transitions_view,
     "suites": suites_view,
     "slots": slots_view,
+    "turnover": turnover_view,
 }
 
 

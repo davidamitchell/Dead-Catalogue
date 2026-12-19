@@ -1654,6 +1654,8 @@ Depends on W-0059.
 - 2026-12-19: Independent critique (data-visualization skill) passed it with fixes. Done: the longest absence is drawn on each row; a ranked list of the current order is the table view and the touch and keyboard path; the sort and copy say "longest absence for its rate" and state that the even-spread null ignores eras, so a high rank is a conjecture; low-share colours raised to a visible floor; empty search message; redraw on theme change. Open: an era-aware null for absences, low-sample years (1965, 1975) not marked, view state not in the URL.
 
 ---
+- 2026-12-19: points 2 to 4 built as the Turnover page (`docs/turnover.html`, `src/turnover.py`, `src/lineup.py`). The river draws its 40 bands in one hue, two tones alternating, rather than 40 categorical hues, which the data-visualization skill caps at eight; names show on tap and where a band is thick enough. Lineup changes follow the W-0059 definition (shows now carry the musicians from personnel facts). Survival counts a song still played in 1995 as censored; 21% of songs were played only once.
+
 
 ## W-0062
 

@@ -29,6 +29,8 @@ class Show:
     venue: str
     location: str
     plays: tuple[Play, ...]
+    musicians: frozenset[str] = frozenset()
+    """Musicians named in the show's personnel facts (any source); empty when none."""
 
 
 def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
@@ -39,6 +41,11 @@ def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
         if row.field in ("venue", "location"):
             places.setdefault((row.show_date, row.show_number), {})[row.field] = row.value
     names = dict(conn.execute("SELECT song_id, name FROM songs"))
+    musicians: dict[tuple[str, int], set[str]] = {}
+    for date, number, value in conn.execute(
+        "SELECT show_date, show_number, value FROM facts WHERE field = 'personnel'"
+    ):
+        musicians.setdefault((date, number), set()).add(value.split(" - ")[0].strip())
     plays: dict[tuple[str, int], list[Play]] = {}
     for date, number, source, version, label, raw, song_id, segue in conn.execute(
         "SELECT show_date, show_number, source_id, content_hash, set_label, song_raw, song_id,"
@@ -57,6 +64,7 @@ def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
             places.get((date, number), {}).get("venue", ""),
             places.get((date, number), {}).get("location", ""),
             tuple(rows),
+            frozenset(musicians.get((date, number), ())),
         )
         for (date, number), rows in sorted(plays.items())
     ]

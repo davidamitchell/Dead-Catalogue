@@ -145,3 +145,21 @@ def test_the_typical_show_is_judged_by_the_years_other_shows():
     shows.append(_show("1980-04-01", ["d", "c", "b", "a"]))
     found = typical_shows(shows, RULES.non_song, 4, 0.5)
     assert found["1980"][0].date == "1980-01-01"
+
+
+def test_footprint_and_survival_on_a_small_repertoire():
+    from src.repertoire import song_lives
+    from src.turnover import footprints, survival
+
+    shows = [
+        _show("1970-01-01", ["a", "b"]),
+        _show("1971-01-01", ["a", "c"]),
+        _show("1972-01-01", ["a", "c"]),
+    ]
+    lives = song_lives(shows, RULES.non_song)
+    rows = {f.year: f for f in footprints(lives)}
+    assert (rows[1970].size, rows[1970].effective, rows[1970].turnover) == (2, 2.0, None)
+    assert rows[1971].turnover == pytest.approx(2 / 3, abs=1e-3)
+    assert rows[1972].turnover == 0.0
+    # b ends on its debut day; a and c reach the last year, so they are censored.
+    assert survival(lives) == [(0.0, 1.0, 3), (0.0, 0.6667, 3)]

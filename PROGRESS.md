@@ -428,3 +428,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Iteration 5: Slots (W-0063). Owner chose to rank Oddities within its era and asked for the rest of the views.
 - Iteration 6: Oddities ranked within its era (owner's choice). The top 50 now spread across 27 years instead of 45 coming from 1966 to 1971.
 - Iteration 7: Song walker chain and typical show per year (W-0060 points 3 and 4).
+- Iteration 8: Turnover page (W-0061 points 2 to 4), with lineup changes from personnel facts.
