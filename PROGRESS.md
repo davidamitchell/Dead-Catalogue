@@ -438,3 +438,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Iteration 14: Runs (W-0087).
 - Iteration 15: Set two flow (W-0088).
 - Iteration 16: Lineup (W-0089): changes dated at the exact show, keyboard chair, Hornsby with and without.
+- W-0069 durations spike done: archive.org track lengths cover about 51 of 52 sampled shows from 1970 on; connector item W-0090 added.

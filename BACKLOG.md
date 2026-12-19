@@ -1864,9 +1864,9 @@ Owner decision (2026-12-13): the agent resolves each match in the review band wi
 
 ## W-0069
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1879,6 +1879,8 @@ Needed by W-0066. Recordings are out of scope (owner, 2026-12-11), but they hold
 ### Notes
 
 Owner decision (2026-12-13): durations may come from recording track listings as an exception to the recordings scope: one recording per show, soundboard first, storing only a duration per performance, never the recordings. The spike measures coverage by year from that source and checks how track boundaries map to performances (segues, medleys).
+
+- 2026-12-19: Spike done. Sample: 2 random shows a year, 62 shows, archive.org advanced search by date in the GratefulDead collection, the first soundboard recording (else the first recording), track `length` and `title` from its metadata files. Coverage: 51 of 52 sampled shows from 1970 on have a recording; before 1970, 5 of 10. Each timed track has a title; a naive name match tied 88% of setlist songs in matched shows to one track. Misses: numbered titles ("01 Tuning", "gd84-04-30 02 Iko Iko"), set-only recordings (pick the recording with the most tracks instead), and 1960s tracks that hold several songs. Segued songs are mostly one track each, marked "->" or ">" in the title. Decision: build the connector (W-0090); W-0066 waits on it.
 
 ---
 
@@ -2297,3 +2299,20 @@ Owner idea list, 2026-12-19. Personnel facts name the core band per show, no gue
 
 - 2026-12-19: Done. `src/lineup.py` reads stints show by show (an absence of up to 5 shows does not end one; under 3 shows is a guest spot) and dates each change at the show; Turnover and Show map now use it (18 changes, 7 of them Hornsby in and out). Keyboard chair groups shows by the keyboard players in a stint then; a song played in the band's last 12 months has not left. Hornsby: 102 shows against 17 others in the same months, 16.7 against 17.1 songs per show; 1 of 143 songs below 5% by chance where chance gives about 7, so nothing separates his shows on songs (observed with a per-song hypergeometric test). Page: docs/lineup.html.
 
+---
+
+## W-0090
+
+status: ready
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A connector stores one duration per performance from archive.org track listings: for each show, one recording (soundboard first, then the one with the most timed tracks), each track's length matched to a setlist song, with the share of each year's performances timed reported. No recordings or track files are stored, only the durations (owner decision on W-0069, 2026-12-13).
+
+### Context
+
+W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, and a naive match timed 88% of songs. It unblocks W-0066 (song length). About 2 requests per show to archive.org (search, then metadata), so a full run is about 4,200 requests: run it paced, through the connector conventions in docs/connectors.
+
+### Notes
