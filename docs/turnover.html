@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turnover · Dead Catalogue</title>
+  <meta name="claude:search" content="How the Grateful Dead repertoire as a whole changed by year: how many songs, how evenly spread, how much changed from the year before; the biggest songs as a river over time; how long songs stayed in rotation; and how long the gaps between plays were.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html" aria-current="page">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="lengths.html">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Turnover</h1>
+    <p class="lede">The repertoire as a whole: how big it was each year, how much it changed, which songs carried it, and how long a song stayed in rotation once it arrived.</p>
+
+    <h2>Each year</h2>
+    <div class="pair" id="footprint"></div>
+    <details><summary>Table view</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Year</th><th class="num">Songs played</th><th class="num">Effective number</th><th class="num">Changed from year before</th></tr></thead>
+        <tbody id="footprint-rows"></tbody>
+      </table></div>
+    </details>
+
+    <h2>The river</h2>
+    <p class="muted" id="river-note"></p>
+    <section class="chart"><svg id="river" role="img"></svg><div class="tooltip" id="tip" role="status"></div></section>
+    <ol class="muted" id="lineup"></ol>
+
+    <h2>How long a song stayed</h2>
+    <p class="muted" id="survival-note"></p>
+    <section class="chart"><svg id="survival" role="img"></svg></section>
+
+    <h2>Gaps between plays</h2>
+    <p class="muted">How many shows with a setlist fell between one play of a song and its next.</p>
+    <div class="scroll"><table><tbody id="gaps"></tbody></table></div>
+
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/turnover.js"></script>
+</body>
+</html>

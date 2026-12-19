@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Song length · Dead Catalogue</title>
+  <meta name="claude:search" content="How long the Grateful Dead played each song, year by year, from archive.org recording track lengths: median and spread per year, or every timed performance.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="lengths.html" aria-current="page">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Song length</h1>
+    <p class="lede">How long each song ran, year by year. Times come from the track lengths of one archive.org recording per show, soundboards first.</p>
+
+    <div class="controls">
+      <label class="check">Song <input type="search" id="pick" class="find" list="song-list" autocomplete="off"></label>
+      <datalist id="song-list"></datalist>
+      <div class="seg" role="group" aria-label="Chart">
+        <button type="button" data-mode="band" aria-pressed="true">Median and spread</button>
+        <button type="button" data-mode="points" aria-pressed="false">Every performance</button>
+      </div>
+    </div>
+    <section class="chart"><svg id="plot" class="drag" role="img"></svg></section>
+    <p id="picked" class="muted"></p>
+
+    <h2>Longest and shortest</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Show</th><th class="num">Minutes</th><th></th></tr></thead>
+      <tbody id="extremes"></tbody>
+    </table></div>
+
+    <h2>How much is timed</h2>
+    <p class="muted">Share of each year's song performances that have a time.</p>
+    <div class="hist" id="coverage"></div>
+    <div class="hist-axis"><span id="cov-first"></span><span id="cov-last"></span></div>
+
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/lengths.js"></script>
+</body>
+</html>

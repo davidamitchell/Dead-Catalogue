@@ -1,0 +1,81 @@
+# Settings for the exploration views on the site (W-0059). Change them here, not in code.
+#
+# Song ids that are segments of a show rather than songs (Drums, Space, Jam, Feedback).
+# Views leave them out of song counts and positions.
+non_song: [jb-26, jb-389, jb-7, jb-1047]
+
+# Sets that are not the band's show: a set whose label contains any of these words is left out
+# of every view (soundchecks, studio sessions, New Riders opening sets).
+skip_sets: [soundcheck, session, new riders]
+# Drums and Space: the segments that mark the middle of a second set (W-0088).
+drums_space: [jb-26, jb-389]
+
+# A setlist shorter than this is a fragment; views can hide fragments. Same length as the
+# "typical setlist" floor in W-0060.
+full_setlist_min_songs: 8
+
+surprise:
+  # A show is compared with the shows of this many whole calendar months before its month.
+  prior_months: 12
+  # Fewer shows than this in that window: no score.
+  min_prior_shows: 10
+  # Add-k smoothing over the song vocabulary, so a song unplayed in the window is finite.
+  smoothing: 0.5
+
+transitions:
+  # A pair never seen in order counts as avoided when the null model expects at least
+  # this many transitions between them (W-0060), so a zero means avoidance, not rarity.
+  min_expected_avoided: 3
+
+suites:
+  # A suite is a run of at least this many songs, adjacent and in the same order within a
+  # set, in at least `min_shows` shows (W-0062).
+  min_length: 3
+  min_shows: 5
+  # How many of the commonest "songs between" to list for each return.
+  returns_between: 3
+
+# Slot fingerprint (W-0063): a year, or a song, with fewer plays than this is left blank.
+slots:
+  min_plays: 5
+
+# Turnover (W-0061): the river draws this many most-played songs as bands; the rest are "other".
+turnover:
+  river_songs: 40
+
+# Affinity (W-0062): the matrix compares this many most played songs per window. A pair counts
+# as segue-linked when one ran into the other in at least `segue_share` of its shows (W-0027).
+affinity:
+  songs: 100
+  segue_share: 0.5
+
+# Eras (W-0064): a month with fewer shows than `min_shows` is merged into the next; song-share
+# vectors are reduced to `components` principal components; an era lasts at least
+# `min_segment` (merged) months.
+eras:
+  min_shows: 3
+  components: 10
+  min_segment: 6
+
+# Runs (W-0087): shows at one venue, each within `max_gap_days` of the one before, form a run;
+# chance comes from the shows within `months_around` either side of it.
+runs:
+  max_gap_days: 2
+  months_around: 6
+
+# Lineup (W-0089): an absence of at most `max_absence` shows does not end a musician's stint;
+# a stint shorter than `min_stint` shows is a guest spot. A song played within `still_months`
+# of the band's last show has not left. `keyboards` are the keyboard chair; `compare` is the
+# musician whose shows are set against the other shows of the same months.
+lineup:
+  max_absence: 5
+  min_stint: 3
+  still_months: 12
+  keyboards: [Ron McKernan, Tom Constanten, Keith Godchaux, Brent Mydland, Vince Welnick, Bruce Hornsby]
+  compare: Bruce Hornsby
+
+# Song length (W-0066): a song needs `min_song` timed performances to be listed, and a year
+# needs `min_year` of them to get its percentiles.
+lengths:
+  min_song: 20
+  min_year: 5

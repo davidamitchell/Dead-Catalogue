@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Across the years · Dead Catalogue</title>
+  <meta name="claude:search" content="Grateful Dead shows across 1965 to 1995: a calendar of every week, the top songs of each year as a bump chart, show length by year, and which years' shows are officially released.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html" aria-current="page">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="lengths.html">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Across the years</h1>
+    <p class="lede">Thirty years of shows at a glance: when the band played, which songs led each year, how long the shows ran, and how much of each year is officially released.</p>
+
+    <h2>Every week</h2>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="Colour">
+        <button type="button" data-cal="all" aria-pressed="true">All shows</button>
+        <button type="button" data-cal="released" aria-pressed="false">Officially released</button>
+      </span>
+    </div>
+    <section class="chart"><canvas id="weeks"></canvas></section>
+    <p class="muted" id="week-note">One row per year, one cell per week; darker means more shows that week. Tap a cell for its shows.</p>
+
+    <h2>The biggest songs, year by year</h2>
+    <p class="muted" id="bump-note"></p>
+    <div class="multiples" id="bump-box"></div>
+
+    <h2>Songs per show</h2>
+    <p class="muted" id="length-note"></p>
+    <section class="chart"><svg id="length" role="img"></svg></section>
+
+    <h2>Officially released</h2>
+    <p class="muted" id="release-note"></p>
+    <div class="scroll"><table><tbody id="releases"></tbody></table></div>
+    <p id="release-list" class="muted"></p>
+
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/across.js"></script>
+</body>
+</html>

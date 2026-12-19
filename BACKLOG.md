@@ -52,6 +52,13 @@
 - No paid sources until the free ones work (grateful_stats is deferred).
 - No hosted database or service. SQLite, CSV, and JSON only.
 
+**Phase 2: exploration** (started 2026-12-18 by the owner; it does not change the phase 1 completion conditions).
+- **Outcome**: learn new things from the data the catalogue already holds, shown as views on the Pages site. Each iteration reports what its view showed, labelled observed, tested or conjecture, with a link to view it.
+- **Refocus**: before starting the next iteration, check the last one against this outcome. Work that does not move it waits.
+- **Thin slices**: an iteration is one view, or one part of a view, end to end (build, page, deploy), small enough to show the same day. Shared aggregates are built by the first view that needs them, not ahead of it.
+- **Tests**: test required behaviour at a public boundary; each test names the rule or failure it guards. Helpers are covered by their callers.
+- **Not yet**: the Last.fm join, mapping official releases to shows, and surfacing things to listen to (owner, 2026-12-18).
+
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
 | Source | Hypothesis |
@@ -102,7 +109,7 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
 
-**Phase 2: exploration and visualization (recorded 2026-12-12, not started)**. The owner asked for the exploration ideas to be kept as items: W-0059 (data layer and site, after W-0058), then views W-0060 song walker, W-0061 repertoire ecosystem, W-0062 affinity and suites, W-0063 slot fingerprint, W-0064 show map, eras and surprise, W-0065 place and calendar (after W-0068 venue coordinates), W-0066 song length (after W-0069 duration source), W-0067 Last.fm overlay (after W-0056). Shared definitions and the way of working live in W-0059, and every view uses them. Every view follows the `data-visualization` skill. Each view item is decomposed by `backlog-worker` when started; its Outcome lists its parts. They do not change the phase 1 completion conditions.
+**Phase 2: exploration and visualization (recorded 2026-12-12, started 2026-12-18; outcome and rules in the Guiding Policy)**. The owner asked for the exploration ideas to be kept as items: W-0059 (data layer and site, after W-0058), then views W-0060 song walker, W-0061 repertoire ecosystem, W-0062 affinity and suites, W-0063 slot fingerprint, W-0064 show map, eras and surprise, W-0065 place and calendar (after W-0068 venue coordinates), W-0066 song length (after W-0069 duration source), W-0067 Last.fm overlay (after W-0056). Shared definitions and the way of working live in W-0059, and every view uses them. Every view follows the `data-visualization` skill. Each view item is decomposed by `backlog-worker` when started; its Outcome lists its parts. They do not change the phase 1 completion conditions.
 
 ---
 
@@ -1516,20 +1523,21 @@ One item, two parts, done together because the schema review depends on what is 
 
 ## W-0059
 
-status: needing_refinement
+status: active
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-18
 
 ### Outcome
 
-A tested command (`python -m src.main explore --out build/explore`) builds one JSON file per view from the stored data, and the existing Pages site in `docs/` gains a shell (navigation, window picker, data-notes panel) that loads them. Done when:
+Thin first slice (refined 2026-12-18, owner: "quick iterations", "thin slices", "not over testing"). Done when:
 
-1. The command builds additive counts per calendar month (shows, song show counts, song performance counts, pair co-occurrence counts, transition counts), plus per-show records (song set, positions, lineup, surprise inputs) and data notes, as defined below. Every derived statistic (deviation, "common", thresholds, clustering) is computed from the counts summed over the chosen window, in the browser or, for the year and decade presets, at build time.
-2. Two builds on unchanged data produce byte-identical files (tested by hash).
-3. Each aggregate has a test on a small hand-built dataset with known answers (the W-0027 pattern), offline.
-4. No single file exceeds 1 MB gzipped; the build fails above that. If a file would, it is split by decade.
-5. The Pages workflow builds the files at deploy time. Derived files are not committed (the stored exports remain the only stored state, ADR-0011).
-6. A smoke test loads the shell and each file with no console errors.
+1. `python -m src.main site` writes one compact JSON file per view into `docs/data/` from the stored exports, and two builds on unchanged data write identical bytes.
+2. (Removed 2026-12-19: the 1 MB file cap. Owner: "modern mobile devised are not as restricted in size and data (I have no data restrictions)".)
+3. A Pages workflow builds the files at deploy time and deploys `docs/`; the files are never committed (ADR-0011).
+4. The site has a landing page listing each view with the one question it asks, shared styles in light and dark, and a data-notes line on every view.
+5. At least one view (the first slice of W-0064, surprise) loads on the deployed site with no console errors.
+
+The monthly additive counts, the window picker, and the remaining shared aggregates below are built by the first view item that needs them, not ahead of it.
 
 ### Context
 
@@ -1569,13 +1577,15 @@ Depends on W-0058 for the resolved setlist (see Owner decisions). The thresholds
 
 Owner decision (2026-12-13): wait for W-0058; W-0059 starts only once the resolved setlist exists.
 
+- 2026-12-18: Refined to the thin slice above and started (owner's go, 2026-12-18). The original six-point Outcome is in git history; its definitions stay below for the views that need them. The Pages workflow replaces ADR-0024's deploy-from-branch (ADR-0029).
+
 ---
 
 ## W-0060
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1598,14 +1608,17 @@ Depends on W-0059.
 ### Notes
 
 Not in scope: a synthetic "most typical" setlist, and the travelling-salesman idea (shortest plausible show through a chosen set of songs). Each can become its own item if wanted.
+- 2026-12-19: Parts 1 and 2 built as W-0059 iteration 3, "Song walker": for a song, what comes before and after it within a set (count, ratio to chance, segue share, via segment), walk by tapping a neighbour, and the songs it never goes to although chance expects at least the configured count. The null keeps each song's traffic within its decade and kind of set (first, second, encore, other), so set place and era do not make false avoidances; slot within the set is not in it yet, so two closers count as avoiding each other. One form only (paired bars); the word-tree and ego-network variants, the chain between two songs and the most typical show are not started.
 
 ---
+- 2026-12-19: points 3 and 4 built on the walker page over the whole catalogue: the likeliest chain is found in the browser from the transitions file; the most typical show of each year is scored against the year's other shows (its own transitions left out, so a thin year such as 1975 cannot let a show vouch for itself) and lists the year's show count.
+
 
 ## W-0061
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1625,13 +1638,30 @@ Phase 2 (owner, 2026-12-12). Songs read as species, the repertoire as a populati
 
 Depends on W-0059.
 
+### Notes
+
+- 2026-12-18: Lifelines built first as a thin slice (W-0059 iteration 2, "Repertoire"): a song by year heatmap coloured by share of the year's shows, sorted by first play, shows played or longest gap, with search and a per-song detail (first, last, shows, longest gap). A heatmap per year replaces a tick per performance so all songs fit one screen. Bust-out marks, river, footprint and survival are not started.
+- 2026-12-19: Design record for lifelines ("Repertoire"), written after the build for the same reason as the W-0064 record.
+  1. Question: which songs were in rotation when, and which came back after the longest absence (trend, look up, find outliers). Changes what the reader does: which eras of a song to look into.
+  2. Mode: explore.
+  3. Reading and unit: population (songs appear, persist, disappear); unit is the song by year. Rejected: event sequence (no order needed here).
+  4. Form and encodings: song by year heatmap, rows by position, years by position, share of the year's shows as one-hue colour (square-root scaled to spread low shares; legend states five steps). Heatmap chosen over a tick per performance so every song fits one screen; trade-off: within-year timing is lost.
+  5. Null model: share of the year's shows normalises by exposure. The longest-gap sort has no null yet: a rarely played song has long gaps by chance, so the top of that sort mixed real returns with rare songs. Fixed 2026-12-19: the sort ranks by the chance of a gap that long if the song's plays fell at random among the shows from its debut on (union bound), shown in the detail.
+  6. Interaction: sort (first played, most played, longest gap); search, with Enter selecting the first match; tap a row for first, last, shows and longest gap.
+  7. Checks: encoding on a fixture (per-year counts and gap test): passed. Rendering light, dark, phone: passed. Data reconciliation of row totals: pending. Reader check: pending.
+  8. Gaps: no durations; a gap counts shows with a setlist, so missing setlists can lengthen a gap.
+  9. Disclosure: not personal data.
+- 2026-12-19: Independent critique (data-visualization skill) passed it with fixes. Done: the longest absence is drawn on each row; a ranked list of the current order is the table view and the touch and keyboard path; the sort and copy say "longest absence for its rate" and state that the even-spread null ignores eras, so a high rank is a conjecture; low-share colours raised to a visible floor; empty search message; redraw on theme change. Open: an era-aware null for absences, low-sample years (1965, 1975) not marked, view state not in the URL.
+
 ---
+- 2026-12-19: points 2 to 4 built as the Turnover page (`docs/turnover.html`, `src/turnover.py`, `src/lineup.py`). The river draws its 40 bands in one hue, two tones alternating, rather than 40 categorical hues, which the data-visualization skill caps at eight; names show on tap and where a band is thick enough. Lineup changes follow the W-0059 definition (shows now carry the musicians from personnel facts). Survival counts a song still played in 1995 as censored; 21% of songs were played only once.
+
 
 ## W-0062
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1650,13 +1680,20 @@ Phase 2 (owner, 2026-12-12). W-0027 computes lift per decade as a verification q
 
 Depends on W-0059; W-0051 first, so song names show.
 
+### Notes
+
+- 2026-12-19: points 2 and 3 built as the Suites and returns page (`docs/suites.html`, `src/suites.py`; settings `suites` in `config/explore.yaml`), over the whole catalogue rather than a window. Only maximal runs are listed; a direct repeat is not a return. Point 1, the affinity matrix, is not built.
+
 ---
+- 2026-12-19: point 1 built as the Affinity page (`docs/affinity.html`, `src/affinity.py`); windows are the whole span and each decade. Colour saturates at the window's 98th percentile of |deviation|. Within a decade, songs from its early and late years show as apart because the repertoire changed; the page says so. Lists of the most together and most apart pairs are the way in on a phone.
+- 2026-12-19 (batch review): returns now count a song played again after only Drums or Space (Good Lovin', Lovelight, Alligator sandwiches were dropped as direct repeats); 62 returns.
+
 
 ## W-0063
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1676,11 +1713,17 @@ Depends on W-0059.
 
 ---
 
+### Notes
+
+- 2026-12-19: built as the Slots page (`docs/slots.html`, `src/slots.py`). Every set in the data carries a label, so no play is unlabelled. Also lists the commonest songs in each slot, by count, as the way in.
+- 2026-12-19 (batch review): positions now leave segments out (W-0059), so a song before Drums closes its set; soundcheck sets are skipped; sets labelled as a partial show count as unlabelled.
+
+
 ## W-0064
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1699,7 +1742,25 @@ Phase 2 (owner, 2026-12-12). Shows read as documents. Whether the pattern-breaki
 
 Depends on W-0059.
 
+### Notes
+
+- 2026-12-18: Surprise (part 3) is built first, as the W-0059 slice's first view, "Oddities". Finding while building: raw surprise rises with the breadth of the rotation alone, so the view plots excess surprise, the score minus the score expected of a show that follows the prior window's own mix (cross-entropy). A first try used the prior's entropy as the baseline; review showed it left an era bias (smoothing weighs more on thin early windows), so it was replaced. Show map and eras are not started.
+- 2026-12-19: Design record for surprise ("Oddities"), written after the build because the data-visualization skill was not in the pinned skills until 2026-12-19.
+  1. Question: which shows broke the pattern of the months before them, and with which songs (find outliers over time). Changes what the reader does: which shows to look into or listen to.
+  2. Mode: explore; the reader brings their own follow-up questions.
+  3. Reading and unit: information source (surprisal of each show against its period); unit is the show. Rejected for this question: network and population (they answer other questions, kept for W-0062 and W-0061).
+  4. Form and encodings: strip over time, x date (position), y excess surprise in bits per song (position, zero line marked); ranked list as the second form for the same question and as the table view. One hue; the selected show in a second hue plus a detail panel, so selection is not colour alone.
+  5. Null model: a show whose songs follow the prior window's own mix scores the cross-entropy baseline; the plot shows observed minus that. No permutation test yet, so findings are conjectures.
+  6. Interaction: hover or tap a show for its unexpected songs; tap for the setlist with each song's surprise; fragments toggle (setlists under the configured length).
+  7. Checks: data (scored and shown counts on the page reconcile with the build notes): passed. Encoding on a fixture (hand-computed score and baseline test): passed. Rendering light, dark, phone: passed. Algebra (relabelling or row order leaves marks unchanged): pending. Access by keyboard: partial, the ranked list only; timeline dots are not keyboard reachable. Reader check: pending.
+  8. Gaps: no durations or guests, so a high score cannot be split into guest-driven and band-driven. Some songs are unidentified placeholders in the source.
+  9. Disclosure: not personal data.
+
 ---
+- 2026-12-19: owner saw the early years dominate Oddities (45 of the top 50 shows from 1966 to 1971) and chose to rank each show within its era. Oddities now defaults to "For its time": the percentile of a show's excess among full shows within `prior_months` either side (`era_ranks`), shown as the ranked list; the raw bits stay as the other measure.
+- 2026-12-19: points 1 and 2 built as the Show map page (`docs/showmap.html`, `src/showmap.py`, `src/eras.py`), adding numpy (ADR-0030, proposed). 1,908 shows placed; 24 eras found. Lineup changes follow the year-core definition, so a mid-year change dates from the next year where the newcomer is core (Vince Welnick shows as 1991-02-19, not September 1990); a per-show definition would fix it. Whether eras line up with lineup changes more than chance is not tested.
+- 2026-12-19 (batch review): era rank needs at least `min_prior_shows` neighbours; show map drawn with one scale for both axes. Open: lineup changes are year-granular (a per-show rule would date Vince Welnick to September 1990); untested whether eras line up with lineup changes more than chance; the river uses plain yearly share rather than decayed activity (W-0061 Context).
+
 
 ## W-0065
 
@@ -1727,9 +1788,9 @@ Phase 2 (owner, 2026-12-12). Depends on W-0059 and W-0068 (coordinates).
 
 ## W-0066
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1740,6 +1801,7 @@ Song length over time on the site: for a song, the median duration per year with
 Phase 2 (owner, 2026-12-12). Blocked on W-0069: the catalogue holds no durations.
 
 Depends on W-0059 and W-0069.
+- 2026-12-19: Done on PR 11 (docs/lengths.html): median with the 10th to 90th percentile band per year, or a beeswarm of every timed performance, for 185 songs with 20 or more times. Segued performances are flagged from the setlist or the track title. Not done: marking performances whose segue flag is unknown, because the setlist model holds no unknown state (deadlyarchive's missing segues read as not segued); the page notes it.
 
 ---
 
@@ -1803,9 +1865,9 @@ Owner decision (2026-12-13): the agent resolves each match in the review band wi
 
 ## W-0069
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1818,6 +1880,8 @@ Needed by W-0066. Recordings are out of scope (owner, 2026-12-11), but they hold
 ### Notes
 
 Owner decision (2026-12-13): durations may come from recording track listings as an exception to the recordings scope: one recording per show, soundboard first, storing only a duration per performance, never the recordings. The spike measures coverage by year from that source and checks how track boundaries map to performances (segues, medleys).
+
+- 2026-12-19: Spike done. Sample: 2 random shows a year, 62 shows, archive.org advanced search by date in the GratefulDead collection, the first soundboard recording (else the first recording), track `length` and `title` from its metadata files. Coverage: 51 of 52 sampled shows from 1970 on have a recording; before 1970, 5 of 10. Each timed track has a title; a naive name match tied 88% of setlist songs in matched shows to one track. Misses: numbered titles ("01 Tuning", "gd84-04-30 02 Iko Iko"), set-only recordings (pick the recording with the most tracks instead), and 1960s tracks that hold several songs. Segued songs are mostly one track each, marked "->" or ">" in the title. Decision: build the connector (W-0090); W-0066 waits on it.
 
 ---
 
@@ -2047,3 +2111,213 @@ A populate run whose reload or restart check fails has a ledger row that says so
 ### Context
 
 W-0077 work, 2026-12-14. `populate_run.populate` records the `ok` row before `verify_repeatable` runs, so a run that fails the check exits 1 but leaves `ok` in `runs.csv`.
+
+---
+
+## W-0081
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A year-in-review page on the site: for a chosen year, tiles for shows, songs played, debuts and last plays, the top songs, the busiest month and venue, the oddest and the most typical show, the year's calendar, and each figure set against the year before.
+
+### Context
+
+Owner, 2026-12-19: "investigate different 'year in review' visualisations... they always have interesting visualisations", then "All and more". Forms from Wrapped-style recaps (stat tiles, top-n lists, calendar heatmaps, comparisons with last year).
+
+### Notes
+
+
+---
+- 2026-12-19: built as `docs/years.html` (`years_view`). Found: Estimated Prophet's first play shows as 1974-02-22 because the chosen gdshowsdb setlist labels a soundcheck (jerrybase: "Soundcheck") as Set 1; debuts and last plays inherit whatever the chosen setlist says.
+
+
+## W-0082
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A calendar on the site with one cell per day for every year, marking the days with shows, so tours, runs, breaks and seasons are visible; tapping a day names the show.
+
+### Context
+
+Owner idea list, 2026-12-19 ("All and more"). Calendar heatmaps are a common year-in-review form.
+
+### Notes
+
+
+---
+- 2026-12-19: built on `docs/across.html` as a weekly grid (one row per year, one cell per week), with a released-only colouring.
+
+
+## W-0083
+
+status: needing_refinement
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A bump chart on the site of each year's top songs by rank, so rises, falls and arrivals read as lines across years.
+
+### Context
+
+Owner idea list, 2026-12-19.
+
+### Notes
+
+
+---
+- 2026-12-19: returned. A bump chart of yearly ranks was built and was a tangle: ranks churn from year to year because many songs tie on a few plays. Built small multiples instead on `docs/across.html` (share of each year's shows for the 12 most played songs). Owner to say whether that meets the intent or a smoothed bump chart is wanted.
+
+
+## W-0084
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Show length on the site: songs per show for every year as a distribution, with the median and the longest and shortest shows named.
+
+### Context
+
+Owner idea list, 2026-12-19. Counts songs, since durations are not in the data (W-0069).
+
+### Notes
+
+
+---
+- 2026-12-19: built on `docs/across.html` as a box per year (middle half, median, range) and the longest show named.
+
+
+## W-0085
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Official releases on the site: the shows tagged as officially released, by year, as a share of that year's shows, with the list of released shows.
+
+### Context
+
+Owner idea list, 2026-12-19. Tag `official-release` from jerrybase facts (648 shows). Ties to finding things to listen to.
+
+### Notes
+
+
+---
+- 2026-12-19: built on `docs/across.html`: released share per year with the list on tap. Shows now carry their tags (`Show.tags`).
+
+
+## W-0086
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+One show as an arc diagram on the site: its songs in order on a line, segues and returns drawn as arcs, sets marked.
+
+### Context
+
+Owner idea list, 2026-12-19.
+
+### Notes
+
+
+---
+- 2026-12-19: built as `docs/show.html` (`shows_view`), drawn top to bottom so it reads on a phone; links from Year in review open a show by date (`show.html#YYYY-MM-DD`).
+
+
+## W-0087
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Multi-night runs on the site: for each run of consecutive shows at one venue, how many songs repeated within the run, against what chance would give from the shows around it.
+
+### Context
+
+Owner idea list, 2026-12-19. A run is consecutive dates (gap of at most 2 days) at the same venue string.
+
+### Notes
+
+
+---
+- 2026-12-19: built as `docs/runs.html` (`src/runs.py`). Observed against the null: runs repeated songs at 135% of chance in the 1960s, 93% in the 1970s, 27% in the 1980s and 13% in the 1990s. The null ignores that a long run must repeat; venue names that differ split runs.
+
+
+## W-0088
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Second-set flow on the site: for each era, the common paths through a second set (opener, songs before Drums, Drums and Space, songs after, closer) and how often each step was taken.
+
+### Context
+
+Owner idea list, 2026-12-19.
+
+### Notes
+
+
+---
+- 2026-12-19: built as `docs/settwo.html` (`src/settwo.py`) as four ranked steps per decade rather than a Sankey: opener, into Drums or Space, out of them, closer. 1960s and 1970s setlists record Drums and Space less often, so fewer sets show them.
+
+
+## W-0089
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Lineup on the site: lineup changes dated at the exact show where the core changed, what songs arrived and left with each keyboard player (Pigpen, Keith, Brent, Vince), and Bruce Hornsby's shows compared with the other shows of the same months.
+
+### Context
+
+Owner idea list, 2026-12-19. Personnel facts name the core band per show, no guests. Replaces the year-granular lineup rule of W-0059 for these views.
+
+### Notes
+
+- 2026-12-19: Done. `src/lineup.py` reads stints show by show (an absence of up to 5 shows does not end one; under 3 shows is a guest spot) and dates each change at the show; Turnover and Show map now use it (19 changes, 6 of them Hornsby in and out). Keyboard chair groups shows by the keyboard players in a stint then; a song played in the band's last 12 months has not left. Hornsby: 102 shows against 17 others in the same months, 16.7 against 17.1 songs per show; 1 of 143 songs below 5% by chance where chance gives about 7, so nothing separates his shows on songs (observed with a per-song hypergeometric test). Page: docs/lineup.html.
+
+- 2026-12-19: Batch review of W-0081 to W-0089 (independent reviewer). Fixed: soundcheck, session and New Riders sets are now left out of every view (`skip_sets` in config/explore.yaml; the most songs in one show is 33 on 1973-04-02, not 37); a run needs two or more dates and counts nights, not shows; the released list scrolls into view on a phone; year-in-review links keep the show number; even-count medians; Set two and Lineup notes; Turnover labels every lineup change. Left as is: 6px week cells, one clipped arc label, first plays before 1967 read as debuts.
+
+---
+
+## W-0090
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A connector stores one duration per performance from archive.org track listings: for each show, one recording (soundboard first, then the one with the most timed tracks), each track's length matched to a setlist song, with the share of each year's performances timed reported. No recordings or track files are stored, only the durations (owner decision on W-0069, 2026-12-13).
+
+### Context
+
+W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, and a naive match timed 88% of songs. It unblocks W-0066 (song length). About 2 requests per show to archive.org (search, then metadata), so a full run is about 4,200 requests: run it paced, through the connector conventions in docs/connectors.
+
+### Notes
+- 2026-12-19: Done. `python -m src.main durations` wrote extracts/durations.csv and extracts/duration_shows.csv: 2,099 shows checked, 1,912 timed, 35,730 of 39,787 setlist rows timed; from 1971 on 88 to 96% of each year's rows, before 1970 33 to 73%. Review fixes before the full run: one MP3 copy per track, early and late shows only from recordings named for them, failed requests not marked checked, ordered pairing that keeps a set-only recording on its set, match ratio 0.85 (siblings such as The Eleven and The Seven score 0.82 to 0.83). About 3.5% of times are over 3 times or under a third of the song's median, mostly tracks cut at segues.
+

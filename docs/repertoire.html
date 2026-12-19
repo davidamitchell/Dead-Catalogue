@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repertoire · Dead Catalogue</title>
+  <meta name="claude:search" content="Heatmap of every Grateful Dead song by year, coloured by the share of that year's shows that played it. Sort by first play, by shows played or by longest absence for its play rate, search for a song, and pick a song from the list for its first and last play and its longest absence.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html" aria-current="page">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="lengths.html">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Repertoire</h1>
+    <p class="lede">One row per song, one column per year. Stronger colour means a larger share of that year's shows played it. Sorted by first play, the rows form a staircase of debuts; sorted by longest absence for its rate, the top rows are songs whose longest gap would be very unlikely if their plays were spread evenly: a sign of a retirement and a return, or of a hole in the data. Sorted by rarest, the one-off songs come first, with the date they were played.</p>
+
+    <div class="controls" role="group" aria-label="View options">
+      <span class="seg" role="group" aria-label="Sort">
+        <button type="button" data-sort="first" aria-pressed="true">First played</button>
+        <button type="button" data-sort="shows" aria-pressed="false">Most played</button>
+        <button type="button" data-sort="gap" aria-pressed="false">Longest absence for its rate</button>
+        <button type="button" data-sort="rare" aria-pressed="false">Rarest</button>
+      </span>
+      <label class="check">Find <input type="search" id="find" placeholder="song name" class="find"></label>
+    </div>
+
+    <section class="chart" aria-label="Songs by year heatmap">
+      <canvas id="heat" role="img" aria-label="Heatmap of songs by year"></canvas>
+      <div class="tooltip" id="tip" role="status"></div>
+      <div class="legend muted" id="legend"></div>
+    </section>
+
+    <section aria-label="Songs in this order as a list">
+      <h2 id="list-head"></h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Song</th><th>Years</th><th class="num">Shows</th><th>Longest absence</th><th>Chance if spread evenly</th></tr></thead>
+        <tbody id="list-rows"></tbody>
+      </table></div>
+    </section>
+
+    <section id="detail" aria-live="polite"></section>
+    <div class="notes" id="notes"></div>
+  </main>
+  <script src="js/repertoire.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Command line entry point: load a dataset, export it, and check idempotence."""
+"""Command line entry point: load a dataset, export it, check idempotence, build site data."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from src.export import export_all
 from src.load import counts, load_dataset
 from src.registry import configured_song_identity
 from src.schema import connect
+from src.site import build_site_data
 from src.validate import DatasetError
 from src.verify import reload_and_compare
 
@@ -52,6 +53,22 @@ def check(dataset: Path, out_dir: Path, identity: SongIdentity) -> int:
     return 0
 
 
+def run_durations(data_dir: Path, out: Path, cache: Path) -> int:
+    import httpx
+
+    from src.durations_run import collect
+    from src.fetch import Fetcher
+    from src.populate_run import UA
+    from src.site import load_settings, site_shows
+
+    shows = site_shows(data_dir, load_settings())
+    with httpx.Client(headers={"user-agent": UA}, timeout=60, follow_redirects=False) as client:
+        out.mkdir(parents=True, exist_ok=True)
+        asked, timed = collect(shows, Fetcher(client, cache), out)
+    print(f"{asked} shows checked, {timed} timed")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="dead-catalogue")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -68,7 +85,22 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("dataset", type=Path)
     p_check.add_argument("--out", type=Path, default=Path("build"))
 
+    p_site = sub.add_parser("site", help="build the data files the Pages site reads")
+    p_site.add_argument("--data", type=Path, default=Path("data"))
+    p_site.add_argument("--out", type=Path, default=Path("docs/data"))
+
+    p_dur = sub.add_parser("durations", help="collect song durations from archive.org (W-0090)")
+    p_dur.add_argument("--data", type=Path, default=Path("data"))
+    p_dur.add_argument("--out", type=Path, default=Path("extracts"))
+    p_dur.add_argument("--cache", type=Path, default=Path("build/_durations_cache"))
+
     args = parser.parse_args(argv)
+    if args.command == "durations":
+        return run_durations(args.data, args.out, args.cache)
+    if args.command == "site":
+        for path in build_site_data(args.data, args.out):
+            print(path)
+        return 0
     identity = configured_song_identity()
     try:
         if args.command == "load":

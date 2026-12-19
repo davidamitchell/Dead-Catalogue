@@ -10,6 +10,8 @@ superseded_by: ""
 
 ## Status
 
+Decision 2 is changed by ADR-0029 (proposed 2026-12-18): a workflow builds and deploys the site.
+
 Accepted 2026-12-11 by the project owner, who asked for a user interface published on GitHub Pages, starting with the simplest thing that works.
 
 ## Context
