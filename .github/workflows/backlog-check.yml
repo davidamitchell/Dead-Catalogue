@@ -1,0 +1,22 @@
+name: Backlog first
+
+# W-0096: every commit in a pull request names a backlog item, and work is done under a
+# started one (active or done). See src/backlog_check.py.
+on:
+  pull_request:
+
+jobs:
+  backlog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every commit names a started backlog item
+        run: python -m src.backlog_check ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }}
