@@ -2,6 +2,11 @@
 
 Counts appearances (a song played twice in one show counts once). Non-song segments are
 left out. The longest gap is the most shows with a setlist between two plays of the song.
+
+A rarely played song has long gaps by chance. `chance` is the null model for the longest
+gap: the probability that, if the song's plays fell at random among the shows from its
+debut to the end of the data, some gap would be at least this long. It uses the union
+bound (gaps times the chance of one gap that long), capped at 1.
 """
 
 from __future__ import annotations
@@ -17,6 +22,7 @@ class Gap:
     shows: int
     before: str
     after: str
+    chance: float
 
 
 @dataclass(frozen=True)
@@ -28,6 +34,12 @@ class SongLife:
     shows: int
     per_year: dict[int, int]
     longest_gap: Gap | None
+
+
+def _gap_chance(gap: int, plays: int, span: int) -> float:
+    """Union bound on P(some gap >= `gap`) for `plays` random plays among `span` shows."""
+    one = (1 - gap / span) ** (plays - 1)
+    return min(1.0, (plays - 1) * one)
 
 
 def song_lives(shows: Sequence[Show], non_song: frozenset[str]) -> list[SongLife]:
@@ -51,6 +63,7 @@ def song_lives(shows: Sequence[Show], non_song: frozenset[str]) -> list[SongLife
             per_year[year] = per_year.get(year, 0) + 1
         gaps = [(b - a - 1, a, b) for a, b in zip(at, at[1:], strict=False)]
         widest = max(gaps, key=lambda g: (g[0], -g[1]), default=None)
+        span = len(ordered) - at[0]
         lives.append(
             SongLife(
                 song,
@@ -59,7 +72,12 @@ def song_lives(shows: Sequence[Show], non_song: frozenset[str]) -> list[SongLife
                 ordered[at[-1]].date,
                 len(at),
                 per_year,
-                Gap(widest[0], ordered[widest[1]].date, ordered[widest[2]].date)
+                Gap(
+                    widest[0],
+                    ordered[widest[1]].date,
+                    ordered[widest[2]].date,
+                    _gap_chance(widest[0], len(at), span),
+                )
                 if widest
                 else None,
             )

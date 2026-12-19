@@ -1643,7 +1643,7 @@ Depends on W-0059.
   2. Mode: explore.
   3. Reading and unit: population (songs appear, persist, disappear); unit is the song by year. Rejected: event sequence (no order needed here).
   4. Form and encodings: song by year heatmap, rows by position, years by position, share of the year's shows as one-hue colour (square-root scaled to spread low shares; legend states five steps). Heatmap chosen over a tick per performance so every song fits one screen; trade-off: within-year timing is lost.
-  5. Null model: share of the year's shows normalises by exposure. The longest-gap sort has no null yet: a rarely played song has long gaps by chance, so the top of that sort mixes real returns with rare songs. Fix: rank by the gap against the gap expected from the song's play rate.
+  5. Null model: share of the year's shows normalises by exposure. The longest-gap sort has no null yet: a rarely played song has long gaps by chance, so the top of that sort mixed real returns with rare songs. Fixed 2026-12-19: the sort ranks by the chance of a gap that long if the song's plays fell at random among the shows from its debut on (union bound), shown in the detail.
   6. Interaction: sort (first played, most played, longest gap); search, with Enter selecting the first match; tap a row for first, last, shows and longest gap.
   7. Checks: encoding on a fixture (per-year counts and gap test): passed. Rendering light, dark, phone: passed. Data reconciliation of row totals: pending. Reader check: pending.
   8. Gaps: no durations; a gap counts shows with a setlist, so missing setlists can lengthen a gap.

@@ -10,7 +10,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 - `python -m src.main site` builds the data files the Pages site reads into `docs/data/` (gitignored). A `Pages` workflow builds them and deploys `docs/` on every push to `main` (ADR-0029). First view: Oddities (`docs/oddities.html`), each show scored by how unexpected its songs were against the months before it. Settings in `config/explore.yaml`.
-- Repertoire view (`docs/repertoire.html`, `docs/data/repertoire.json`): every song by year, coloured by the share of the year's shows that played it, sortable by first play, shows played or longest gap.
+- Repertoire view (`docs/repertoire.html`, `docs/data/repertoire.json`): every song by year, coloured by the share of the year's shows that played it, sortable by first play, shows played or most unlikely gap (the chance of a gap that long if the song's plays fell at random).
 - Setlist variants (ADR-0028, schema v6): `data/` gains `setlist_variants.csv`, `variant_songs.csv` and `variant_sources.csv`, derived from each source's setlist. A show has one variant per distinct list of songs in order; set labels and segues do not make a variant.
 - `scripts/publish.py` refuses to publish a file over 50 MiB, and CI checks the committed files against the same limit.
 - The catalogue holds shows only (ADR-0027, schema v5). `data/recordings.csv`, `data/recording_facts.csv`, the archive.org connector, the recording matching rules and the recording-attachment facts are removed; older databases and files load without them.

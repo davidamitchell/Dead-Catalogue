@@ -40,7 +40,8 @@ function sorted() {
   const by = {
     first: (a, b) => a.first.localeCompare(b.first) || a.name.localeCompare(b.name),
     shows: (a, b) => b.shows - a.shows || a.name.localeCompare(b.name),
-    gap: (a, b) => (b.gap ? b.gap[0] : -1) - (a.gap ? a.gap[0] : -1) || a.name.localeCompare(b.name),
+    // Most unlikely gap first: the chance of a gap this long if plays fell at random.
+    gap: (a, b) => (a.gap ? a.gap[3] : 2) - (b.gap ? b.gap[3] : 2) || a.name.localeCompare(b.name),
   };
   return songs.sort(by[state.sort]);
 }
@@ -120,6 +121,12 @@ function showTip(evt) {
   tip.style.display = "block";
 }
 
+function chance(p) {
+  if (p >= 0.5) return "likely: this gap is what a song played this rarely would show";
+  if (p < 1e-6) return "under 1 in a million";
+  return `about 1 in ${Math.round(1 / p).toLocaleString()}`;
+}
+
 function drawDetail() {
   const box = document.getElementById("detail");
   box.replaceChildren();
@@ -131,6 +138,7 @@ function drawDetail() {
     ["Last played", s.last],
     ["Shows", String(s.shows)],
     ["Longest gap", s.gap ? `${s.gap[0]} shows, ${s.gap[1]} to ${s.gap[2]}` : "played once"],
+    ["Chance of a gap that long if its plays fell at random", s.gap ? chance(s.gap[3]) : "not applicable"],
   ];
   const table = html("table", null, box);
   const body = html("tbody", null, table);
@@ -158,7 +166,7 @@ function drawNotes() {
     `${state.rows.length} of ${state.data.songs.length} songs shown, from ${n.shows_with_setlist} shows with a setlist. ` +
     `A song played twice in one show counts once. ${n.segments.join(", ")} are segments, not songs, and are left out; ` +
     `${n.unmatched_rows} setlist rows with an unmatched song name are not counted. A gap counts shows with a setlist, so a gap can also be a hole in the data, ` +
-    `and a song name the sources got wrong can make a false gap. Observed, not tested.`;
+    `and a song name the sources got wrong can make a false gap. Gaps are ranked against random placement of each song's plays; the rest is observed, not tested.`;
 }
 
 function render() {

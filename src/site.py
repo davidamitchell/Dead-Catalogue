@@ -123,7 +123,12 @@ def repertoire_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]
                 "last": life.last,
                 "shows": life.shows,
                 "per_year": [life.per_year.get(y, 0) for y in years],
-                "gap": [life.longest_gap.shows, life.longest_gap.before, life.longest_gap.after]
+                "gap": [
+                    life.longest_gap.shows,
+                    life.longest_gap.before,
+                    life.longest_gap.after,
+                    float(f"{life.longest_gap.chance:.3g}"),
+                ]
                 if life.longest_gap
                 else None,
             }

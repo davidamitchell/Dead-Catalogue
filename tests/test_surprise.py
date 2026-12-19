@@ -73,3 +73,5 @@ def test_song_lives_count_shows_per_year_and_find_the_longest_gap():
     assert lives["a"].per_year == {1970: 1, 1971: 1}
     assert lives["a"].longest_gap is not None
     assert (lives["a"].longest_gap.shows, lives["a"].longest_gap.after) == (2, "1971-01-01")
+    # Two plays among four shows: a gap of 2 is the most a random pair can have; chance 1 - 2/4.
+    assert lives["a"].longest_gap.chance == pytest.approx(0.5)
