@@ -128,12 +128,15 @@ def score_shows(shows: Sequence[Show], rules: SurpriseRules) -> list[ShowSurpris
     return out
 
 
-def era_ranks(scored: Sequence[ShowSurprise], months: int, min_songs: int) -> list[float | None]:
+def era_ranks(
+    scored: Sequence[ShowSurprise], months: int, min_songs: int, min_near: int = 1
+) -> list[float | None]:
     """Each scored show's percentile of excess among full shows within `months` either side.
 
     The early years churned their repertoire faster, so raw excess runs high there for
     every show; the rank says how odd a show was for its own time. Neighbours are scored
-    shows of at least `min_songs` songs, the show itself left out; ties count half.
+    shows of at least `min_songs` songs, the show itself left out; ties count half. A show with
+    fewer than `min_near` neighbours gets no rank.
     """
     full = [
         (_month(x.show.date), x.excess, x)
@@ -147,7 +150,7 @@ def era_ranks(scored: Sequence[ShowSurprise], months: int, min_songs: int) -> li
             continue
         month = _month(item.show.date)
         near = [e for m, e, x in full if x is not item and abs(m - month) <= months]
-        if not near:
+        if len(near) < max(1, min_near):
             out.append(None)
             continue
         lower = sum(1 for e in near if e < item.excess) + 0.5 * sum(

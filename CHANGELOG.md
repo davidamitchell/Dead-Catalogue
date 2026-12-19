@@ -9,6 +9,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- Review fixes: Slots leaves out Drums and Space and skips soundchecks; returns count songs played again after only Drums or Space; tapping the river and the affinity matrix on a phone shows the name; Oddities' era rank needs enough nearby shows; the show map keeps its proportions.
 - `python -m src.main site` builds the data files the Pages site reads into `docs/data/` (gitignored). A `Pages` workflow builds them and deploys `docs/` on every push to `main` (ADR-0029). First view: Oddities (`docs/oddities.html`), each show scored by how unexpected its songs were against the months before it. Settings in `config/explore.yaml`.
 - Repertoire view (`docs/repertoire.html`, `docs/data/repertoire.json`): every song by year, coloured by the share of the year's shows that played it, sortable by first play, shows played or most unlikely gap (the chance of a gap that long if the song's plays fell at random), or rarest first.
 - Show map and eras (`docs/showmap.html`, `docs/data/showmap.json`): every show with a full setlist placed by setlist similarity (classical scaling of Jaccard distance), coloured by year; and the eras where the song mix shifted (PELT on monthly song shares) against lineup changes. Adds numpy (ADR-0030).

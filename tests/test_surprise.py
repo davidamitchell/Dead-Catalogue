@@ -101,11 +101,11 @@ def test_suites_keep_only_maximal_runs_and_returns_need_songs_between():
     assert [(r.song, r.shows, r.between) for r in returns] == [("b", 1, ((("c", "y"), 1),))]
 
 
-def test_slots_follow_the_show_order_and_a_song_after_a_segment_is_mid_set():
+def test_slots_skip_segments_and_soundchecks():
     from src.slots import song_slots
 
-    rows = [("a", "Set 1"), ("b", "Set 1"), ("c", "Set 2"), ("drums", "Set 2"), ("d", "Set 2")]
-    rows += [("e", "Set 2"), ("f", "Encore")]
+    rows = [("s", "Soundcheck"), ("a", "Set 1"), ("b", "Set 1"), ("drums", "Set 1")]
+    rows += [("c", "Set 2"), ("d", "Set 2"), ("e", "Set 2"), ("f", "Encore")]
     plays = tuple(Play(s, s, label, False) for s, label in rows)
     found = song_slots([Show("1970-01-01", 1, "V", "P", plays)], RULES.non_song)
     slot = {song: next(iter(s.by_year["1970"])) for song, s in found.items()}
@@ -117,7 +117,7 @@ def test_slots_follow_the_show_order_and_a_song_after_a_segment_is_mid_set():
         "e": "set_closer",
         "f": "encore",
     }
-    assert "drums" not in found
+    assert "drums" not in found and "s" not in found
     assert found["a"].position[0] == 1 and found["f"].position[-1] == 1
 
 
@@ -202,3 +202,11 @@ def test_the_show_map_puts_alike_shows_together():
     placed = show_map(shows, RULES.non_song, 4)
     xs = [x for _, x, _ in placed]
     assert max(xs[:3]) < min(xs[3:])
+
+
+def test_a_song_played_again_after_drums_is_a_return():
+    from src.suites import find_returns
+
+    plays = tuple(Play(s, s, "Set 2", False) for s in ["a", "drums", "a", "b", "b"])
+    found = find_returns([Show("1970-01-01", 1, "V", "P", plays)], RULES.non_song, 3)
+    assert [(r.song, r.between) for r in found] == [("a", ((("drums",), 1),))]

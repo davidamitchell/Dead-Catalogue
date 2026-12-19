@@ -108,6 +108,7 @@ function drawRiver() {
       tip.style.display = "block";
     };
     const mid = (base[peak] + top[peak]) / 2;
+    path.onclick = path.onpointermove; // a tap on a phone shows the name too
     // Label a band where it is thickest, only if the label fits and clears those placed.
     const half = band.name.length * 3.2;
     const lx = Math.min(Math.max(x(peak), half + 4), W - half - 4), ly = y(mid) + 4;
@@ -118,7 +119,7 @@ function drawRiver() {
     }
     top.forEach((v, i) => { base[i] = v; });
   });
-  svg.onpointerleave = () => { tip.style.display = "none"; };
+  svg.onpointerleave = (e) => { if (e.pointerType === "mouse") tip.style.display = "none"; };
   // Lineup changes: a dashed line at each, numbered to match the list under the chart.
   const yearX = (date) => {
     const yr = +date.slice(0, 4), frac = (+date.slice(5, 7) - 1) / 12;
@@ -140,7 +141,7 @@ function drawRiver() {
   });
   svg.setAttribute("aria-label", `Share of each year's song plays taken by the ${river.songs.length} most played songs`);
   document.getElementById("river-note").textContent =
-    `The ${river.songs.length} most played songs, each a band as thick as its share of that year's song plays, oldest at the bottom; the grey band on top is every other song. Tap a band for its name. Dashed lines mark lineup changes: a musician named in at least half of a year's shows with personnel, against the year before.`;
+    `The ${river.songs.length} most played songs, each a band as thick as its share of that year's song plays, oldest at the bottom; the grey band on top is every other song. Thickness is the plain share of that year's plays. Tap a band for its name. Dashed lines mark lineup changes: a musician named in at least half of a year's shows with personnel, against the year before, so a mid-year change can show up to a year late.`;
 }
 
 function drawSurvival() {

@@ -94,7 +94,9 @@ def surprise_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     """
     rules = settings.surprise
     scored = score_shows(shows, rules)
-    eras = era_ranks(scored, rules.prior_months, settings.full_setlist_min_songs)
+    eras = era_ranks(
+        scored, rules.prior_months, settings.full_setlist_min_songs, rules.min_prior_shows
+    )
     index: dict[str, int] = {}
     names: list[str] = []
     for show in shows:

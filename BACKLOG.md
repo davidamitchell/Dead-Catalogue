@@ -1686,6 +1686,7 @@ Depends on W-0059; W-0051 first, so song names show.
 
 ---
 - 2026-12-19: point 1 built as the Affinity page (`docs/affinity.html`, `src/affinity.py`); windows are the whole span and each decade. Colour saturates at the window's 98th percentile of |deviation|. Within a decade, songs from its early and late years show as apart because the repertoire changed; the page says so. Lists of the most together and most apart pairs are the way in on a phone.
+- 2026-12-19 (batch review): returns now count a song played again after only Drums or Space (Good Lovin', Lovelight, Alligator sandwiches were dropped as direct repeats); 62 returns.
 
 
 ## W-0063
@@ -1715,6 +1716,7 @@ Depends on W-0059.
 ### Notes
 
 - 2026-12-19: built as the Slots page (`docs/slots.html`, `src/slots.py`). Every set in the data carries a label, so no play is unlabelled. Also lists the commonest songs in each slot, by count, as the way in.
+- 2026-12-19 (batch review): positions now leave segments out (W-0059), so a song before Drums closes its set; soundcheck sets are skipped; sets labelled as a partial show count as unlabelled.
 
 
 ## W-0064
@@ -1757,6 +1759,7 @@ Depends on W-0059.
 ---
 - 2026-12-19: owner saw the early years dominate Oddities (45 of the top 50 shows from 1966 to 1971) and chose to rank each show within its era. Oddities now defaults to "For its time": the percentile of a show's excess among full shows within `prior_months` either side (`era_ranks`), shown as the ranked list; the raw bits stay as the other measure.
 - 2026-12-19: points 1 and 2 built as the Show map page (`docs/showmap.html`, `src/showmap.py`, `src/eras.py`), adding numpy (ADR-0030, proposed). 1,908 shows placed; 24 eras found. Lineup changes follow the year-core definition, so a mid-year change dates from the next year where the newcomer is core (Vince Welnick shows as 1991-02-19, not September 1990); a per-show definition would fix it. Whether eras line up with lineup changes more than chance is not tested.
+- 2026-12-19 (batch review): era rank needs at least `min_prior_shows` neighbours; show map drawn with one scale for both axes. Open: lineup changes are year-granular (a per-show rule would date Vince Welnick to September 1990); untested whether eras line up with lineup changes more than chance; the river uses plain yearly share rather than decayed activity (W-0061 Context).
 
 
 ## W-0065

@@ -79,7 +79,7 @@ function render() {
     `From ${n.shows_with_setlist} shows with a setlist. A suite is at least ${n.min_length} songs in the same order within a set, in at least ${n.min_shows} shows; ` +
     `${n.segments.join(", ")} are skipped, and a run inside a longer run seen in as many shows is listed only as the longer run. ` +
     `">" marks a step that was a segue in at least half of the suite's shows, "," one that mostly was not. ` +
-    `A return needs at least one song between the two plays. Counts are observed; how often common songs would line up by chance is not yet tested.`;
+    `A return is a song played again later in the same show, not straight after itself; when only segments such as Drums and Space came between, those are listed. Counts are observed; how often common songs would line up by chance is not yet tested.`;
 }
 
 async function main() {

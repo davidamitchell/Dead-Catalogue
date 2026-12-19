@@ -3,7 +3,8 @@
 A suite is a run of songs played adjacent and in the same order within a set, in at least
 `min_shows` shows. Non-song segments are skipped, as in transitions. Only maximal runs are
 kept: a run inside a longer run seen in as many shows is the longer run, not a suite of
-its own. A return is a song played twice or more in one show, with the songs between.
+its own. A return is a song played again later in the same show, not straight after itself;
+the songs between are listed, or the segments when only segments came between.
 """
 
 from __future__ import annotations
@@ -98,12 +99,17 @@ def find_returns(shows: Sequence[Show], non_song: frozenset[str], top: int) -> l
     found: dict[str, list[tuple[str, str, tuple[str, ...]]]] = {}
     for show in shows:
         key = f"{show.date}#{show.number}"
-        songs = [p.song for p in show.plays if p.song and p.song not in non_song]
+        rows = [p.song for p in show.plays]
         last_at: dict[str, int] = {}
-        for i, song in enumerate(songs):
+        for i, song in enumerate(rows):
+            if not song or song in non_song:
+                continue
             if song in last_at and i - last_at[song] > 1:  # a direct repeat is not a return
+                gap = rows[last_at[song] + 1 : i]
+                songs_between = tuple(s for s in gap if s and s not in non_song)
+                # A sandwich around Drums and Space has only segments between: list those.
                 found.setdefault(song, []).append(
-                    (key, show.date, tuple(songs[last_at[song] + 1 : i]))
+                    (key, show.date, songs_between or tuple(s for s in gap if s))
                 )
             last_at[song] = i
     out = []

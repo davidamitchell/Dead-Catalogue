@@ -147,7 +147,7 @@ function render() {
   document.getElementById("notes").textContent =
     `${w.shows} shows in this window; the ${w.songs.length} songs with most shows. A pair counts once per show. Chance keeps each song's number of shows and places them at random: ` +
     `expected = shows of one times shows of the other divided by all shows. Colour is (observed minus expected) over the square root of expected. ` +
-    `Within a decade the repertoire changed, so songs from its early and late years look apart for that reason alone. ` +
+    `The repertoire changed over time, so songs from different years look apart for that reason alone; this is strongest in "All years", where most of the "most apart" pairs belong to different eras. Pick a decade to see pairs that kept apart while both were in rotation. ` +
     `A pair segues when one ran straight into the other in at least ${Math.round(n.segue_share * 100)}% of its shows together. Counts are observed, not tested.`;
 }
 
@@ -172,7 +172,8 @@ async function main() {
     tip.style.top = `${evt.clientY - box.top + 12}px`;
     tip.style.display = "block";
   };
-  canvas.onpointerleave = () => { tip.style.display = "none"; };
+  canvas.onclick = canvas.onpointermove; // a tap on a phone shows the pair too
+  canvas.onpointerleave = (e) => { if (e.pointerType === "mouse") tip.style.display = "none"; };
   document.getElementById("no-segues").onchange = (e) => { state.noSegues = e.target.checked; render(); };
   render();
   let pending = null;

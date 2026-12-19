@@ -32,6 +32,11 @@ function used() {
   return state.data.slots.map((s, i) => i).filter((i) => state.data.songs.some((song) => totals(song)[i] > 0));
 }
 
+// Categorical slots 1 to 5 in show order; a play with no set label is neutral grey.
+function colour(i, k) {
+  return state.data.slots[i] === "unlabelled" ? "var(--text-secondary)" : `var(--series-${k + 1})`;
+}
+
 function pct(n, d) { return `${Math.round((n / d) * 100)}%`; }
 
 function drawLeaders() {
@@ -74,7 +79,7 @@ function drawSong() {
   key.replaceChildren();
   slots.forEach((i, k) => {
     const item = html("span", null, key);
-    html("i", null, item).style.background = `var(--series-${k + 1})`;
+    html("i", null, item).style.background = colour(i, k);
     item.append(LABELS[state.data.slots[i]]);
   });
 
@@ -93,7 +98,7 @@ function drawSong() {
         if (!counts[i]) return;
         const seg = html("span", null, stack);
         seg.style.flex = String(counts[i]);
-        seg.style.background = `var(--series-${k + 1})`;
+        seg.style.background = colour(i, k);
         seg.title = `${LABELS[state.data.slots[i]]}: ${counts[i]} of ${n}`;
       });
     }
@@ -157,7 +162,7 @@ async function main() {
   const n = state.data.notes;
   document.getElementById("notes").textContent =
     `From ${n.shows_with_setlist} shows with a setlist. The first song of a show is its opener whatever its set; any song in an encore set is an encore; ` +
-    `otherwise the first and last songs of a set open and close it. ${n.segments.join(", ")} count as rows (a song after Space is not a set opener) but are not listed. ` +
+    `otherwise the first and last songs of a set open and close it. ${n.segments.join(", ")} are left out, so a song just before Drums closes its set; soundcheck sets are skipped, and sets marked as a partial show have no slots ("no set label"). ` +
     `Years with fewer than ${n.min_plays} plays are left blank. Counts are observed.`;
 }
 

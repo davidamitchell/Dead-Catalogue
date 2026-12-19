@@ -134,8 +134,9 @@ function chain(from, to) {
 function drawChain() {
   const box = document.getElementById("chain");
   const to = state.to;
-  if (to === null || to === state.song) return;
+  if (to === null) return;
   box.replaceChildren();
+  if (to === state.song) { box.textContent = "Pick a different song to see a chain."; return; }
   const found = chain(state.song, to);
   if (!found) {
     box.textContent = `No chain of up to ${MAX_STEPS} steps, each seen at least ${MIN_SEEN} times, leads from ${state.data.songs[state.song]} to ${state.data.songs[to]}.`;

@@ -48,8 +48,11 @@ function drawMap() {
   svg.replaceChildren();
   const xs = shows.map((s) => s[4]), ys = shows.map((s) => s[5]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const x = (v) => M + ((v - x0) / (x1 - x0)) * (W - 2 * M);
-  const y = (v) => H - M - ((v - y0) / (y1 - y0)) * (H - 2 * M);
+  // One scale for both axes, so distance on screen is true to the map.
+  const k = Math.min((W - 2 * M) / (x1 - x0), (H - 2 * M) / (y1 - y0));
+  const ox = (W - k * (x1 - x0)) / 2, oy = (H - k * (y1 - y0)) / 2;
+  const x = (v) => ox + (v - x0) * k;
+  const y = (v) => H - oy - (v - y0) * k;
   const first = +shows[0][0].slice(0, 4), last = +shows[shows.length - 1][0].slice(0, 4);
   const points = shows.map((s) => {
     const px = x(s[4]), py = y(s[5]);
@@ -149,7 +152,7 @@ function render() {
   document.getElementById("notes").textContent =
     `${state.data.shows.length} of ${n.shows_with_setlist} shows have at least ${n.min_songs} songs and are placed. Distance is 1 minus the share of songs two shows have in common; the map keeps as much of it as two dimensions allow (classical scaling), so nearby means similar but far does not always mean very different. ` +
     `Eras: each month's song shares (months with under ${n.min_shows} shows merged into the next), reduced to ${n.components} components and split where the mean shifts most (PELT), each era at least ${n.min_segment} months. ` +
-    `Lineup changes are the musicians named in at least half of a year's shows. Whether the eras line up with lineup changes more than chance is not yet tested.`;
+    `Lineup changes are the musicians named in at least half of a year's shows, so a change made mid-year shows up at the next year's first show with the newcomer, up to a year late; gaps are measured from the first of the era's month. Whether the eras line up with lineup changes more than chance is not yet tested.`;
 }
 
 async function main() {

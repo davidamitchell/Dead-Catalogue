@@ -64,7 +64,7 @@ h2 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
 p.lede { color: var(--text-secondary); margin: 0 0 1rem; max-width: 46rem; }
 a { color: var(--series-1); }
 .controls { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0 1rem; }
-.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
 .seg button {
   font: inherit; border: 0; background: transparent; color: var(--text-primary);
   padding: 0.35rem 0.8rem; cursor: pointer; min-height: 2.25rem;
