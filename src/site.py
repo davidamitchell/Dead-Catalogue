@@ -7,6 +7,7 @@ Two builds of unchanged data write identical bytes. A new view adds one entry to
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 import tempfile
@@ -31,7 +32,7 @@ from src.repertoire import song_lives
 from src.runs import find_runs
 from src.schema import connect
 from src.settwo import STAGES, second_set_flow
-from src.showbook import Show, resolved_shows
+from src.showbook import Play, Show, resolved_shows
 from src.showmap import show_map
 from src.slots import SLOTS, song_slots
 from src.suites import find_returns, find_suites
@@ -68,6 +69,8 @@ class SiteSettings:
     keyboards: tuple[str, ...] = ()
     compare_musician: str = ""
     skip_sets: tuple[str, ...] = ()
+    length_min_song: int = 20
+    length_min_year: int = 5
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -102,6 +105,8 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             keyboards=tuple(str(x) for x in raw["lineup"]["keyboards"]),
             compare_musician=str(raw["lineup"]["compare"]),
             skip_sets=tuple(str(x).lower() for x in raw["skip_sets"]),
+            length_min_song=int(raw["lengths"]["min_song"]),
+            length_min_year=int(raw["lengths"]["min_year"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -594,6 +599,71 @@ def lineup_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def lengths_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Song length (W-0066): per song with enough timed performances, every timed
+    performance and, per year with at least `length_min_year` of them, the 10th, 50th and
+    90th percentiles. A performance that segued into the next song is flagged: its track
+    usually runs into the transition."""
+    non_song = settings.surprise.non_song
+    by_song: dict[str, list[tuple[str, float, bool, int]]] = {}
+    names: dict[str, str] = {}
+    timed_plays = song_plays = 0
+    for show in shows:
+        for p in show.plays:
+            if not p.song or p.song in non_song:
+                continue
+            song_plays += 1
+            if p.seconds is None:
+                continue
+            timed_plays += 1
+            names.setdefault(p.song, p.name)
+            by_song.setdefault(p.song, []).append(
+                (show.date, p.seconds, p.segue or p.track_segue, show.number)
+            )
+
+    def pct(xs: list[float], q: float) -> float:
+        k = (len(xs) - 1) * q
+        lo = int(k)
+        hi = min(lo + 1, len(xs) - 1)
+        return round(xs[lo] + (xs[hi] - xs[lo]) * (k - lo), 1)
+
+    songs = []
+    for song, rows in by_song.items():
+        if len(rows) < settings.length_min_song:
+            continue
+        rows.sort()
+        years = []
+        for year, group in groupby(rows, key=lambda r: r[0][:4]):
+            xs = sorted(r[1] for r in group)
+            if len(xs) >= settings.length_min_year:
+                years.append([int(year), len(xs), pct(xs, 0.1), pct(xs, 0.5), pct(xs, 0.9)])
+        songs.append(
+            {
+                "name": names[song],
+                "points": [[d, round(sec), int(seg), n] for d, sec, seg, n in rows],
+                "years": years,
+            }
+        )
+    songs.sort(key=lambda x: (-len(x["points"]), x["name"]))
+    per_year: dict[str, list[int]] = {}
+    for show in shows:
+        tally = per_year.setdefault(show.date[:4], [0, 0])
+        for p in show.plays:
+            if p.song and p.song not in non_song:
+                tally[0] += 1
+                tally[1] += p.seconds is not None
+    return {
+        "songs": songs,
+        "coverage": [[int(y), n, t] for y, (n, t) in sorted(per_year.items())],
+        "notes": {
+            "timed": timed_plays,
+            "plays": song_plays,
+            "min_song": settings.length_min_song,
+            "min_year": settings.length_min_year,
+        },
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
@@ -608,6 +678,7 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "runs": runs_view,
     "settwo": settwo_view,
     "lineup": lineup_view,
+    "lengths": lengths_view,
 }
 
 
@@ -630,13 +701,53 @@ def write_view(out_dir: Path, name: str, view: dict[str, Any]) -> Path:
     return path
 
 
-def build_site_data(data_dir: Path, out_dir: Path) -> list[Path]:
-    """Write every view's file from the stored exports in `data_dir`."""
-    settings = load_settings()
+EXTRACTS = Path("extracts")
+
+
+def site_shows(data_dir: Path, settings: SiteSettings, extracts: Path = EXTRACTS) -> list[Show]:
+    """The resolved shows from the stored exports, without the sets that are not the show."""
     with (
         tempfile.TemporaryDirectory() as scratch,
         closing(connect(Path(scratch) / "site.db")) as conn,
     ):
         import_all(conn, data_dir, configured_song_identity())
         shows = performed(resolved_shows(conn, load_precedence()), settings.skip_sets)
+    return timed(shows, extracts / "durations.csv")
+
+
+def _with_time(play: Play, time: tuple[float, bool] | None) -> Play:
+    if time is None:
+        return play
+    return replace(play, seconds=time[0], track_segue=time[1])
+
+
+def timed(shows: list[Show], path: Path) -> list[Show]:
+    """Add each matched duration (ADR-0031) to its play, joined on show, setlist position and
+    song id, so a duration stored against a setlist since changed is left out."""
+    if not path.exists():
+        return shows
+    with path.open(newline="", encoding="utf-8") as f:
+        found = {
+            (r["show_date"], int(r["show_number"]), int(r["position"]), r["song_id"]): (
+                float(r["seconds"]),
+                r["segue"] == "1",
+            )
+            for r in csv.DictReader(f)
+        }
+    return [
+        replace(
+            s,
+            plays=tuple(
+                _with_time(p, found.get((s.date, s.number, i, p.song)))
+                for i, p in enumerate(s.plays, 1)
+            ),
+        )
+        for s in shows
+    ]
+
+
+def build_site_data(data_dir: Path, out_dir: Path) -> list[Path]:
+    """Write every view's file from the stored exports in `data_dir`."""
+    settings = load_settings()
+    shows = site_shows(data_dir, settings)
     return [write_view(out_dir, name, build(shows, settings)) for name, build in VIEWS.items()]

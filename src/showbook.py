@@ -20,6 +20,10 @@ class Play:
     name: str
     set_label: str
     segue: bool
+    seconds: float | None = None
+    """The performance's duration from a recording's track (ADR-0031), when one was matched."""
+    track_segue: bool = False
+    """The timing track's title ends in a segue mark, so its time runs into the next song."""
 
 
 @dataclass(frozen=True)

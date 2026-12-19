@@ -53,6 +53,22 @@ def check(dataset: Path, out_dir: Path, identity: SongIdentity) -> int:
     return 0
 
 
+def run_durations(data_dir: Path, out: Path, cache: Path) -> int:
+    import httpx
+
+    from src.durations_run import collect
+    from src.fetch import Fetcher
+    from src.populate_run import UA
+    from src.site import load_settings, site_shows
+
+    shows = site_shows(data_dir, load_settings())
+    with httpx.Client(headers={"user-agent": UA}, timeout=60, follow_redirects=False) as client:
+        out.mkdir(parents=True, exist_ok=True)
+        asked, timed = collect(shows, Fetcher(client, cache), out)
+    print(f"{asked} shows checked, {timed} timed")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="dead-catalogue")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -73,7 +89,14 @@ def main(argv: list[str] | None = None) -> int:
     p_site.add_argument("--data", type=Path, default=Path("data"))
     p_site.add_argument("--out", type=Path, default=Path("docs/data"))
 
+    p_dur = sub.add_parser("durations", help="collect song durations from archive.org (W-0090)")
+    p_dur.add_argument("--data", type=Path, default=Path("data"))
+    p_dur.add_argument("--out", type=Path, default=Path("extracts"))
+    p_dur.add_argument("--cache", type=Path, default=Path("build/_durations_cache"))
+
     args = parser.parse_args(argv)
+    if args.command == "durations":
+        return run_durations(args.data, args.out, args.cache)
     if args.command == "site":
         for path in build_site_data(args.data, args.out):
             print(path)

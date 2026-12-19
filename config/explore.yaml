@@ -73,3 +73,9 @@ lineup:
   still_months: 12
   keyboards: [Ron McKernan, Tom Constanten, Keith Godchaux, Brent Mydland, Vince Welnick, Bruce Hornsby]
   compare: Bruce Hornsby
+
+# Song length (W-0066): a song needs `min_song` timed performances to be listed, and a year
+# needs `min_year` of them to get its percentiles.
+lengths:
+  min_song: 20
+  min_year: 5

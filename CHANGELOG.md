@@ -10,6 +10,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 - Set two (`docs/settwo.html`, `docs/data/settwo.json`): by decade, the commonest second-set openers, songs into Drums and Space, songs out of them, and closers.
+- Song length (`docs/lengths.html`, `docs/data/lengths.json`): per song, the median and 10th to 90th percentile length per year, or every timed performance as a beeswarm, from archive.org track lengths (`python -m src.main durations`, ADR-0031, W-0090).
 - Lineup (`docs/lineup.html`, `docs/data/lineup.json`): each musician's stints, lineup changes dated at the exact show (Turnover and Show map now use them), the songs that arrived and left in each keyboard chair, and Bruce Hornsby's shows against the other shows of the same months.
 - Runs (`docs/runs.html`, `docs/data/runs.json`): multi-night runs at one venue, with the songs repeated within each run against what the shows around it would give by chance, by decade and run by run.
 - One show (`docs/show.html`, `docs/data/shows.json`): any show as an arc diagram, with arcs for segues and for songs that came back later; step show by show or pick a date. Year in review links its two picks there.

@@ -27,6 +27,7 @@ Each connector page covers: what the source describes, how to look it up, identi
 | deadlyarchive | Shows (local dataset) | [deadlyarchive.md](deadlyarchive.md) |
 | jerrygarcia | Shows | [jerrygarcia.md](jerrygarcia.md) |
 | etree | Recordings (out of scope) | [etree.md](etree.md) |
+| archive.org | Song durations only (ADR-0031) | [archive_durations.md](archive_durations.md) |
 
 Only jerrybase, deadlists, gdshowsdb and deadlyarchive are built as connectors; the others are documented from investigation. An archive_org connector for recordings was built and removed with the recording tables ([ADR-0027](../../docs-adr/0027-shows-only-recordings-removed.md)).
 
