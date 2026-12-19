@@ -1788,9 +1788,9 @@ Phase 2 (owner, 2026-12-12). Depends on W-0059 and W-0068 (coordinates).
 
 ## W-0066
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1801,6 +1801,7 @@ Song length over time on the site: for a song, the median duration per year with
 Phase 2 (owner, 2026-12-12). Blocked on W-0069: the catalogue holds no durations.
 
 Depends on W-0059 and W-0069.
+- 2026-12-19: Done on PR 11 (docs/lengths.html): median with the 10th to 90th percentile band per year, or a beeswarm of every timed performance, for 185 songs with 20 or more times. Segued performances are flagged from the setlist or the track title. Not done: marking performances whose segue flag is unknown, because the setlist model holds no unknown state (deadlyarchive's missing segues read as not segued); the page notes it.
 
 ---
 
@@ -2305,7 +2306,7 @@ Owner idea list, 2026-12-19. Personnel facts name the core band per show, no gue
 
 ## W-0090
 
-status: ready
+status: done
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2318,3 +2319,5 @@ A connector stores one duration per performance from archive.org track listings:
 W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, and a naive match timed 88% of songs. It unblocks W-0066 (song length). About 2 requests per show to archive.org (search, then metadata), so a full run is about 4,200 requests: run it paced, through the connector conventions in docs/connectors.
 
 ### Notes
+- 2026-12-19: Done. `python -m src.main durations` wrote extracts/durations.csv and extracts/duration_shows.csv: 2,099 shows checked, 1,912 timed, 35,730 of 39,787 setlist rows timed; from 1971 on 88 to 96% of each year's rows, before 1970 33 to 73%. Review fixes before the full run: one MP3 copy per track, early and late shows only from recordings named for them, failed requests not marked checked, ordered pairing that keeps a set-only recording on its set, match ratio 0.85 (siblings such as The Eleven and The Seven score 0.82 to 0.83). About 3.5% of times are over 3 times or under a third of the song's median, mostly tracks cut at segues.
+
