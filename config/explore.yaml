@@ -58,3 +58,14 @@ eras:
 runs:
   max_gap_days: 2
   months_around: 6
+
+# Lineup (W-0089): an absence of at most `max_absence` shows does not end a musician's stint;
+# a stint shorter than `min_stint` shows is a guest spot. A song played within `still_months`
+# of the band's last show has not left. `keyboards` are the keyboard chair; `compare` is the
+# musician whose shows are set against the other shows of the same months.
+lineup:
+  max_absence: 5
+  min_stint: 3
+  still_months: 12
+  keyboards: [Ron McKernan, Tom Constanten, Keith Godchaux, Brent Mydland, Vince Welnick, Bruce Hornsby]
+  compare: Bruce Hornsby

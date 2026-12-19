@@ -24,7 +24,7 @@ from src.affinity import affinity
 from src.config import ConfigError
 from src.eras import find_eras
 from src.export import import_all
-from src.lineup import lineup_changes
+from src.lineup import keyboard_eras, lineup_changes, split_chance, stints, with_and_without
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
 from src.repertoire import song_lives
@@ -62,6 +62,11 @@ class SiteSettings:
     run_max_gap: int = 2
     run_months: int = 6
     drums_space: frozenset[str] = frozenset()
+    lineup_max_absence: int = 5
+    lineup_min_stint: int = 3
+    lineup_still_months: int = 12
+    keyboards: tuple[str, ...] = ()
+    compare_musician: str = ""
 
 
 def load_settings(path: Path = CONFIG) -> SiteSettings:
@@ -90,6 +95,11 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             run_max_gap=int(raw["runs"]["max_gap_days"]),
             run_months=int(raw["runs"]["months_around"]),
             drums_space=frozenset(str(x) for x in raw["drums_space"]),
+            lineup_max_absence=int(raw["lineup"]["max_absence"]),
+            lineup_min_stint=int(raw["lineup"]["min_stint"]),
+            lineup_still_months=int(raw["lineup"]["still_months"]),
+            keyboards=tuple(str(x) for x in raw["lineup"]["keyboards"]),
+            compare_musician=str(raw["lineup"]["compare"]),
         )
     except (yaml.YAMLError, KeyError, TypeError, ValueError) as exc:
         raise ConfigError(f"{path}: {exc}") from exc
@@ -312,6 +322,11 @@ def slots_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def _changes(shows: list[Show], settings: SiteSettings) -> list[list[Any]]:
+    found = lineup_changes(shows, settings.lineup_max_absence, settings.lineup_min_stint)
+    return [[c.date, list(c.joined), list(c.left)] for c in found]
+
+
 def turnover_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     """The repertoire as a whole: footprint per year, the river, survival and play gaps."""
     lives = song_lives(shows, settings.surprise.non_song)
@@ -329,7 +344,7 @@ def turnover_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
             "all_per_year": [sum(life.per_year.get(y, 0) for life in lives) for y in years],
         },
         "survival": [list(step) for step in survival(lives)],
-        "lineup": [[c.date, list(c.joined), list(c.left)] for c in lineup_changes(shows)],
+        "lineup": _changes(shows, settings),
         "gaps": {
             "edges": edges,
             "counts": [
@@ -380,7 +395,7 @@ def showmap_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     return {
         "shows": [[s.date, s.number, s.venue, s.location, x, y] for s, x, y in placed],
         "eras": [[e.start, e.end, e.shows] for e in eras],
-        "lineup": [[c.date, list(c.joined), list(c.left)] for c in lineup_changes(shows)],
+        "lineup": _changes(shows, settings),
         "notes": {
             "shows_with_setlist": len(shows),
             "min_songs": settings.full_setlist_min_songs,
@@ -527,6 +542,51 @@ def settwo_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     }
 
 
+def lineup_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
+    """Lineup: each musician's stints, the changes at the exact show, the keyboard eras with
+    the songs that arrived and left in each, and one musician's shows against the other shows
+    of the same months."""
+    non_song = settings.surprise.non_song
+    absence, stint = settings.lineup_max_absence, settings.lineup_min_stint
+    plays = {life.name: life.shows for life in song_lives(shows, non_song)}
+    eras = keyboard_eras(
+        shows, settings.keyboards, non_song, absence, stint, settings.lineup_still_months
+    )
+    who = settings.compare_musician
+    c = with_and_without(shows, who, non_song)
+    return {
+        "stints": [[s.musician, s.first, s.last, s.shows] for s in stints(shows, absence, stint)],
+        "changes": _changes(shows, settings),
+        "keyboards": [
+            {
+                "players": list(e.players),
+                "first": e.first,
+                "last": e.last,
+                "shows": e.shows,
+                "arrived": [[n, plays[n]] for n in e.arrived],
+                "left": [[n, plays[n]] for n in e.left],
+            }
+            for e in eras
+        ],
+        "compare": {
+            "musician": who,
+            "with_shows": c.with_shows,
+            "without_shows": c.without_shows,
+            "with_songs": round(c.with_songs, 2),
+            "without_songs": round(c.without_songs, 2),
+            "songs": [
+                [n, a, b, round(split_chance(a, b, c.with_shows, c.without_shows), 4)]
+                for n, a, b in c.songs
+            ],
+        },
+        "notes": {
+            "max_absence": absence,
+            "min_stint": stint,
+            "still_months": settings.lineup_still_months,
+        },
+    }
+
+
 VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "surprise": surprise_view,
     "repertoire": repertoire_view,
@@ -540,6 +600,7 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
     "shows": shows_view,
     "runs": runs_view,
     "settwo": settwo_view,
+    "lineup": lineup_view,
 }
 
 

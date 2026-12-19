@@ -2281,7 +2281,7 @@ Owner idea list, 2026-12-19.
 
 ## W-0089
 
-status: ready
+status: done
 created: 2026-12-19
 updated: 2026-12-19
 
@@ -2294,4 +2294,6 @@ Lineup on the site: lineup changes dated at the exact show where the core change
 Owner idea list, 2026-12-19. Personnel facts name the core band per show, no guests. Replaces the year-granular lineup rule of W-0059 for these views.
 
 ### Notes
+
+- 2026-12-19: Done. `src/lineup.py` reads stints show by show (an absence of up to 5 shows does not end one; under 3 shows is a guest spot) and dates each change at the show; Turnover and Show map now use it (18 changes, 7 of them Hornsby in and out). Keyboard chair groups shows by the keyboard players in a stint then; a song played in the band's last 12 months has not left. Hornsby: 102 shows against 17 others in the same months, 16.7 against 17.1 songs per show; 1 of 143 songs below 5% by chance where chance gives about 7, so nothing separates his shows on songs (observed with a per-song hypergeometric test). Page: docs/lineup.html.
 

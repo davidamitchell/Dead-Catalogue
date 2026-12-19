@@ -127,10 +127,14 @@ function drawRiver() {
   };
   const list = document.getElementById("lineup");
   list.replaceChildren();
+  let lastLabel = -Infinity;
   state.data.lineup.forEach(([date, joined, left], k) => {
     const lx = yearX(date);
     el("line", { x1: lx, x2: lx, y1: M.top + 14, y2: H - M.bottom, stroke: "var(--text-secondary)", "stroke-dasharray": "3 3" }, svg);
-    el("text", { x: lx, y: M.top + 10, "text-anchor": "middle", class: "band-label" }, svg).textContent = k + 1;
+    if (lx - lastLabel >= 18) {
+      el("text", { x: lx, y: M.top + 10, "text-anchor": "middle", class: "band-label" }, svg).textContent = k + 1;
+      lastLabel = lx;
+    }
     const parts = [...joined.map((m) => `${m} joins`), ...left.map((m) => `${m} leaves`)];
     html("li", `${date}: ${parts.join("; ")}`, list);
   });
@@ -141,7 +145,7 @@ function drawRiver() {
   });
   svg.setAttribute("aria-label", `Share of each year's song plays taken by the ${river.songs.length} most played songs`);
   document.getElementById("river-note").textContent =
-    `The ${river.songs.length} most played songs, each a band as thick as its share of that year's song plays, oldest at the bottom; the grey band on top is every other song. Thickness is the plain share of that year's plays. Tap a band for its name. Dashed lines mark lineup changes: a musician named in at least half of a year's shows with personnel, against the year before, so a mid-year change can show up to a year late.`;
+    `The ${river.songs.length} most played songs, each a band as thick as its share of that year's song plays, oldest at the bottom; the grey band on top is every other song. Thickness is the plain share of that year's plays. Tap a band for its name. Dashed lines mark lineup changes, dated at the show where they happened (see Lineup).`;
 }
 
 function drawSurvival() {

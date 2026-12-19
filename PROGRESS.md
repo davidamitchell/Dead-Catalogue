@@ -437,3 +437,4 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Iteration 13: One show as an arc diagram (W-0086).
 - Iteration 14: Runs (W-0087).
 - Iteration 15: Set two flow (W-0088).
+- Iteration 16: Lineup (W-0089): changes dated at the exact show, keyboard chair, Hornsby with and without.

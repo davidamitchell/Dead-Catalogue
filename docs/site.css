@@ -134,3 +134,6 @@ button.step:disabled { opacity: 0.3; cursor: default; }
   .flow-arrow { transform: none; padding-top: 2.5rem; }
 }
 .flow-step h2 { font-size: 1rem; }
+td.nowrap { white-space: nowrap; }
+details { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
+details summary { cursor: pointer; font-weight: 600; min-height: 1.75rem; }

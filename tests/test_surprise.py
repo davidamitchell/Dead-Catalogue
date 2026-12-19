@@ -246,3 +246,27 @@ def test_second_set_flow_reads_the_steps_around_drums_and_space():
         "out": ["c"],
         "closer": ["d"],
     }
+
+
+def test_lineup_changes_are_dated_at_the_show_and_short_absences_and_guests_are_ignored():
+    from dataclasses import replace
+
+    from src.lineup import keyboard_eras, lineup_changes
+
+    def at(day: int, who: set[str], songs: list[str]) -> Show:
+        return replace(_show(f"1970-01-{day:02d}", songs), musicians=frozenset(who))
+
+    band, keys = {"g", "w"}, {"g", "w", "k"}
+    shows = [at(1, band, ["a"]), at(2, band, ["a"])]
+    shows += [at(3, keys | {"guest"}, ["a", "b"]), at(4, keys, ["b"]), at(5, band, ["b"])]
+    shows += [at(d, keys, ["b"]) for d in range(6, 9)] + [at(9, band, ["c"])]
+    # k misses day 5 (an absence, not a change); the guest's one show is not a stint.
+    assert [(c.date, c.joined, c.left) for c in lineup_changes(shows, 1, 3)] == [
+        ("1970-01-03", ("k",), ()),
+        ("1970-01-09", (), ("k",)),
+    ]
+    eras = keyboard_eras(shows, ["k"], frozenset(), 1, 3, still_months=0)
+    assert [(e.players, e.arrived, e.left) for e in eras] == [
+        ((), ("A", "C"), ()),
+        (("k",), ("B",), ("A", "B")),
+    ]

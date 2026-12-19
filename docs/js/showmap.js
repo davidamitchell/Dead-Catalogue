@@ -152,7 +152,7 @@ function render() {
   document.getElementById("notes").textContent =
     `${state.data.shows.length} of ${n.shows_with_setlist} shows have at least ${n.min_songs} songs and are placed. Distance is 1 minus the share of songs two shows have in common; the map keeps as much of it as two dimensions allow (classical scaling), so nearby means similar but far does not always mean very different. ` +
     `Eras: each month's song shares (months with under ${n.min_shows} shows merged into the next), reduced to ${n.components} components and split where the mean shifts most (PELT), each era at least ${n.min_segment} months. ` +
-    `Lineup changes are the musicians named in at least half of a year's shows, so a change made mid-year shows up at the next year's first show with the newcomer, up to a year late; gaps are measured from the first of the era's month. Whether the eras line up with lineup changes more than chance is not yet tested.`;
+    `Lineup changes are dated at the show where they happened (see Lineup); gaps are measured from the first of the era's month. Whether the eras line up with lineup changes more than chance is not yet tested.`;
 }
 
 async function main() {
