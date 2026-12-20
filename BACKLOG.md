@@ -2704,3 +2704,23 @@ Owner, 2026-12-20, after W-0106 dropped six guidance pages as examples: "Leverag
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names its sources, fields and end state.
 - 2026-12-20: Done. Digest in `research/W-0107-design-guidance-digest.md`: 23 entries (9 Lead, 6 Place, 6 Native, 2 further); 3 fully covered by the two design skills, 12 partly, 8 not. One entry measures a user effect (Nielsen Norman Group eyetracking, desktop). Two W3C items bear on Native and neither skill has them (2.5.7 Dragging Movements when content suppresses browser scrolling; the meta viewport zoom rule). Three conflicts recorded: explore-mode chart titles, Apple's full-plot scrub, and interface-design Rule 3 against 2.5.7. Skills W-0050 unchanged. Independent review failed once (no Shneiderman entry, wrong totals, loose checks), fixed.
+
+---
+
+## W-0108
+
+status: active
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up in the repository describes how phish.net structures its data for exploration: the resource kinds it has pages for, how each kind's page links to the others, the ways it slices the data (lists, charts, statistics, filters), and the address pattern of each. For each, it says what this site could use, naming the backlog item it bears on (W-0099 resource pages first), or that it does not fit our data and why. Visual design is out of scope: phish.net stays a poor example for that (W-0106). No site page changes.
+
+### Context
+
+Owner, 2026-12-20: "Phish net where as not great design I think we could learn about data structuring and the using links to all the resources and other types of information that are slicing and dicing, seems to be doing similar things to us".
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what is described, what each finding must say, and what is out of scope.
