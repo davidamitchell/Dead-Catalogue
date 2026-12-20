@@ -2731,7 +2731,7 @@ Owner, 2026-12-20: "Phish net where as not great design I think we could learn a
 
 ## W-0109
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-20
 
@@ -2746,12 +2746,13 @@ Owner, 2026-12-20: "Baseball savant not just that page but it's overall approach
 ### Notes
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0109-baseball-savant-approach.md: one search over the atomic rows, every value linked to its context, percentiles beside raw values, leaderboards with settings in the address, a glossary. Batch review failed on missing sources; sources added and re-checked.
 
 ---
 
 ## W-0110
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-20
 
@@ -2766,12 +2767,13 @@ Owner, 2026-12-20: "The us facts the explanation of the insights (is interesting
 ### Notes
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0110-insight-text.md: six USAFacts phrasing patterns, five ways to produce text (none, templates, LLM at build with a number check, LLM at reading time, by hand), and what is reusable with no sentences. Batch review fix: pattern 1 holds in one article only.
 
 ---
 
 ## W-0111
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-20
 
@@ -2786,12 +2788,13 @@ Owner, 2026-12-20: "there are different personas which we might not have conside
 ### Notes
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0111-kinds-of-use.md: the owner's four kinds placed in Brehmer and Munzner (2013) and Marchionini (2006), five added kinds with example questions, five methods for one user with sources. Batch review fixes: example questions, published sources, the backlog quote count (32 of 63), produce added.
 
 ---
 
 ## W-0112
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-20
 
@@ -2806,12 +2809,13 @@ Owner, 2026-12-20: "our world in data (at least the configurable nature of the c
 ### Notes
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0112-owid-chart-settings.md: Grapher's settings, who changes each and its address parameter (from GrapherQueryParams), and which fit our views. Batch review fixes: address column filled from source; relative and facet controls are off by default.
 
 ---
 
 ## W-0113
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-20
 
@@ -2826,6 +2830,7 @@ Owner, 2026-12-20: "Then out pages which discuss methods, methods his is useful 
 ### Notes
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0113-method-text-audit.md: five kinds of problem, 7 claims the code does not support, a table judging all 54 paragraphs, and a proposal for a closed "How this is worked out" panel with "?" per measure. Batch review fixes: section 1 recounted, section 4 rebuilt from the scripts, Show map limit corrected, per-paragraph table added; re-checked.
 
 ---
 
