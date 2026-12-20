@@ -2659,3 +2659,25 @@ Owner, 2026-12-20: "And what about relationships and multiple dimensions".
 What exists: song-to-song relationships (Song walker transitions, Affinity co-occurrence, Suites), show-to-show similarity (Show map), lineup against songs (Lineup with and without), and song by year (Repertoire). Nothing yet relates venues, places or people to songs, and no view combines more than two dimensions beyond colour on a scatter. Resource pages (W-0099) will carry each resource's relationships; this item covers views across them.
 
 ### Notes
+
+---
+
+## W-0106
+
+status: active
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A spike write-up in the repository describes published data exploration sites and apps: at least eight strong examples and at least four poor ones, each with a link, what it does well or badly, and what this site can reuse or must avoid, stated as a change a phone user would notice. Each lesson is tied to one of the owner's three principles (don't bury the lead, don't let the user lose their place, don't break native behaviour) or named as a further principle, and each says what backs it: a measured study, a standard, a published practitioner account, or my own observation. It ends with the candidate principles for the Skills `interface-design` skill and the candidate backlog items, none applied. No site page changes.
+
+### Context
+
+Owner, 2026-12-20: "Cool now I'd like to start some investigation into design add a spike to reseach different ways and styles and methods finding examples and what they do well what we can learn and leverage and also poor examples of what to avoid".
+
+The site is used mainly on an iPhone. The Skills `interface-design` skill admits only measured rules; the owner said it misses core principles (owner, 2026-12-19: don't bury the lead, don't let the user lose their place, don't break the native experience). Skills backlog W-0050 (Skills PR #48) holds that gap and asks the owner whether canon-backed principles may sit beside the evidence rules; this spike supplies examples and sources for that question and does not answer it. W-0100 (scroll and zoom) and W-0102 (selection in the address) are the site items already open on the third and second principles.
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names its counts, fields and end state, so it is observable as written.
