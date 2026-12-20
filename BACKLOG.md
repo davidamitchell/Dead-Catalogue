@@ -2725,6 +2725,7 @@ Owner, 2026-12-20: "Phish net where as not great design I think we could learn a
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names what is described, what each finding must say, and what is out of scope.
 - 2026-12-20: Done. Write-up in `research/W-0108-phishnet-data-structure.md`: 8 resource kinds with addresses and links, and 17 features mapped to our data. Fits and would add to W-0099: lead sentences on the song page (share of shows, last played, average interval), gap counted in shows on every performance and on the song list, a performance list with set and songs before and after, links into a show with the song marked, readable song addresses. Candidate new items: random and on-this-date on the show page, weekday as a slice, average debut year per show, a bustouts list of shows. Does not fit: ratings, reviews, jam charts, teases, albums, tours, listen links. Independent review passed with minor fixes. Nothing added to W-0099 or new items without the owner's go.
+- 2026-12-20: Owner's answer: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". Added as W-0115 to W-0121 without the song-page sentences; where the write-up proposed one measure in place of another, the items offer both by a setting.
 
 ---
 
