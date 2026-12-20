@@ -1856,11 +1856,11 @@ Owner decision (2026-12-14): the build fetches the owner's scrobbles with the ke
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-20
 
 ### Outcome
 
-Every venue in the data has a canonical name, city, state or country, latitude and longitude, the precision (venue or city), and the source of the coordinates. At least 95% of shows resolve, and the rest are listed with one reason: no venue string, ambiguous, rejected match, or pending review.
+Every show is assigned one canonical venue id, through the pipeline. A canonical venue has an id, name, city, state or province code, country, latitude and longitude, the precision of the location as its source states it (building, site, address, approximate, city, county) and the source of each value. At least 95% of shows have a venue id; each other show is listed with one reason: no venue string, or no source names its venue. When two sources put one show at different venue ids, a conflict is derived as for any other field (ADR-0005, ADR-0009), and precedence picks the shown venue (ADR-0020). The state of a show is its venue's state or province code. An ADR, amending ADR-0019 for a venue identity hook like `song_identity`, records where canonical venues and their aliases are stored.
 
 ### Context
 
@@ -1868,9 +1868,16 @@ Needed by W-0065. Venues are free-text facts with variant spellings, and sources
 
 Overlaps W-0007 (venue normalisation) and W-0058 (schema review): an ADR decides whether the venue table is stored state or a phase 2 derived file. Neither that ADR nor this item blocks the phase 1 close-out (W-0030).
 
+Spike (2026-12-20), read from the pinned datasets in `Claude-investigation/data/`:
+- The grateful-dead-touring-map dataset (`data/shows-clean.csv`, pinned 59e157d2e7) already canonicalises venues (595 venue ids over 2,357 shows) and geocodes them with precision and source per show: building 1,552, site 566, city 162, approximate 55, address 21. It carries each show's date and its number on the day, so its connector numbers shows the way every connector does (ADR-0026): a review found about 2,355 of our 2,362 shows join that way (2,235 on single-show dates, about 120 more by order on multi-show dates). Joining by the gdshowsdb id it also carries would break ADR-0026 (a source's own reference is not evidence across sources) and reached only 2,011.
+- Its venue points come mostly from OpenStreetMap through Nominatim, so the file is offered under the ODbL (share-alike, attribution; about 313 of its venues are from OpenStreetMap and 187 from Wikidata, which is CC0). Geocoding ourselves through Nominatim, as this item first planned, gives the same obligation, so the dataset costs no more in licence terms and saves the geocoding run and the review band (the 0.92 and 0.80 thresholds above are dropped).
+- Two other datasets have venue coordinates but cover less and do not fit: deadbot (176 of 595 venues, no licence file) and maximinus (85 of 535, GPL).
+- Fit with the pipeline: a local-reader connector for the dataset (ADR-0016, ADR-0018, ADR-0019) supplies each show's venue id as a stored fact with its source (the dataset's venue attributes are per venue, so the ADR decides whether they are stored once per venue rather than repeated on every show's facts); venue identity then follows the song identity pattern (`src/songs.py`): a derived canonical table plus an alias table mapping each source's venue string to a venue id, with curated aliases under the catalogue source and no similarity merging (the rule `src/songs.py` follows). The few shows the dataset does not hold are resolved through the alias table from the other sources' venue strings.
+
 ### Notes
 
 Owner decision (2026-12-13): the agent resolves each match in the review band with stated evidence, and the owner spot-checks a sample. Geocoder: OpenStreetMap Nominatim by default (free with caching and attribution), changeable by the owner.
+- 2026-12-20: Refined, then reviewed. Not ready until the owner decides: using this dataset replaces his 2026-12-13 choice of geocoding through Nominatim ourselves with an agent-resolved review band (the thresholds in Context are from that plan), and either route makes the published venue data ODbL (OpenStreetMap notice, share-alike). The first Context paragraph describes the earlier plan and stands only if he keeps it.
 
 ---
 
@@ -2337,9 +2344,9 @@ W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, an
 
 ## W-0091
 
-status: ready
+status: needing_refinement
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 
 ### Outcome
 
@@ -2350,6 +2357,8 @@ Venues on the site: one or more views built from the resolved venue names and ci
 Owner ask, 2026-12-19: "a view about venues (or maybe a couple of visuals for venues)". A map needs coordinates, which W-0068 provides and W-0065 uses; this item does not wait for them. Venue strings vary across sources (1,051 strings), so a view states how it groups them.
 
 ### Notes
+- 2026-12-20: Overlaps W-0099: the venue views become the venue landing page and the page per venue in that frame. Grouping venue strings needs W-0068; start after it.
+- 2026-12-20: Returned to needing_refinement: grouping venue strings needs canonical venues (W-0068), and its result is the venue kind of the resource pages (W-0099), so the two are refined together once W-0068 is decided.
 
 ---
 
@@ -2456,13 +2465,13 @@ Owner, 2026-12-19, after work was done without backlog items: "All of this and a
 
 ## W-0097
 
-status: needing_refinement
+status: ready
 created: 2026-12-20
 updated: 2026-12-20
 
 ### Outcome
 
-Each page on the site states why it exists: its purpose and what it is trying to say, agreed with the owner before any change to the page.
+Every page in the site's navigation (the version B pages are an experiment under W-0092 and are left out) has a written purpose agreed with the owner: why it exists, the one thing it is trying to say, and the lead (the finding or answer a reader sees first, before any control). A page register in `docs/` lists each page with those three lines and the owner's verdict (keep, change or drop). Each kept page opens with its lead above its controls on a 320 by 568 screen; each page marked change has a backlog item naming the change; each dropped page is removed from the navigation.
 
 ### Context
 
@@ -2470,18 +2479,20 @@ Owner, 2026-12-19: "I don't know, we'd have to think of first what are the pages
 
 ### Notes
 - 2026-12-20: It answers the first of three ideas the owner said the pages miss (2026-12-19): "Don't bury the lead". His reply to a reading that the B pages open with controls rather than the finding was this item's quote: purpose comes before deciding what the lead is.
+- 2026-12-20: Refined to ready. Drafts come from each view's design record question where one exists (W-0059 way of working); the owner agrees or rejects each, since purpose is his call. Done is checkable page by page: the register line exists, carries his verdict, and the page's first screen at 320px shows the lead before any control.
+- 2026-12-20: Review: completion waits on the owner's verdict for each page.
 
 ---
 
 ## W-0098
 
-status: needing_refinement
+status: ready
 created: 2026-12-20
 updated: 2026-12-20
 
 ### Outcome
 
-When a show is selected, the chart marks it, so the reader can see which show is selected without reading the text.
+On every page where one item can be selected (as of 2026-12-20: a show on Oddities and Show map, a run on Runs, a performance on Song length, a stint on Lineup), the selected item is marked in the chart: drawn after every other mark so nothing covers it, with a ring at least 3:1 against the marks and background around it and a text label naming it, so it is found without telling colours apart. On Oddities and Runs, where the selection can be made from a list, selecting scrolls the chart into view with the mark showing.
 
 ### Context
 
@@ -2490,18 +2501,19 @@ Owner, 2026-12-19: "when a show is selected there's nothing in the chart that te
 ### Notes
 
 - 2026-12-20: It answers the second idea (2026-12-19): "Don't let the user lose their place". The chart in question is the one where a show is selected, read with the owner's reply to that idea; which pages that covers is checked at refinement.
+- 2026-12-20: Refined to ready. Spike, read from the scripts and corrected by review: Oddities and Runs enlarge the selected dot and change its colour, Show map enlarges, recolours and outlines it, Song length rings it while touched; none labels it. Year in review B has no selection. Keeping a selection in the address and what back does is W-0102.
 
 ---
 
 ## W-0099
 
-status: needing_refinement
+status: ready
 created: 2026-12-20
 updated: 2026-12-20
 
 ### Outcome
 
-Every kind of resource in the data has a landing page, and each resource has its own page showing it in context: its stats, its relationships to other resources, and charts, linked to and from the other pages in plain HTML.
+The site has resource pages as real HTML files written by the site build from one template, each at its own address, readable without a script, linking to related resources, and the first resource kind on them: songs. A songs landing page lists every song with a resolved id with its shows played and first and last year, sortable by name, shows played and first year. Each song has its own page with its stats (shows played, first and last show, longest absence in shows, the slot it most often fills, median length where timed, each as its existing view defines it), its relationships (the five songs that most often come before it and after it, and the five it most often shares a show with, each with its count), and charts, each linking to the existing view that holds more. An ADR, amending ADR-0029, records how the build writes these pages and that they are not committed (ADR-0011). Every page passes the interface-design checks.
 
 ### Context
 
@@ -2516,14 +2528,15 @@ Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 - Years: one page exists (years.html); eras are computed by the show map (W-0064).
 - Runs: computed (runs.html), not stored.
 - Tags: 27 tags on shows, for example official-release (648 shows), college-gig, benefit, fm-broadcast.
-- Sources: 5 data sources, with conflicts between them stored per show.
-- States: 2,279 of 2,362 shows have a location ending in a single two-letter code (51 codes; CA 870, NY 315, PA 101), 9 have conflicting codes across sources, and 74 have none (shows abroad: London 20, Toronto 8, Paris 7). A few codes may be Canadian provinces. Added by the owner, 2026-12-20.
+- Sources: 4 data sources, with conflicts between them stored per show.
+- States: 2,279 of 2,362 shows have a location ending in a single two-letter code (50 codes, Canadian provinces among them; CA 870, NY 315, PA 101), 9 have conflicting codes across sources, and 74 have none (shows abroad: London 20, Toronto 8, Paris 7). A few codes may be Canadian provinces. Added by the owner, 2026-12-20.
 - Months: every show has a date, so every show falls in a month. Added by the owner, 2026-12-20.
 - Seasons: the season of the year (owner, 2026-12-20: "Season, as in of the year"), derived from the date. Northern-hemisphere seasons fit nearly every show; the few shows abroad south of the equator, if any, need a rule.
 - Indoor or outdoor (owner, 2026-12-20: "Oh and indoor vs outdoor"): not in the data. No source records it. Venue names hint (55 stadium, 21 amphitheatre, 14 bowl, 33 fairground strings among 1,051) but do not decide it: a "Field House" is indoor and a "Park" can be either. It needs canonical venues (W-0068) and a source or a hand-checked list per venue, each with where it came from.
 - Not in the data: releases as their own records (only the official-release tag), recordings (removed by W-0058), coordinates (W-0068).
 
 ### Notes
+- 2026-12-20: Refined to ready as a thin first slice, my choice: the frame plus songs, the kind with the most data and views to link to. The other kinds each become an item once the owner has seen this frame and chosen the next: shows (a page exists), venues and states (after W-0068; venues absorb W-0091), years, months, seasons, people (needs person identity: one musician appears under several instrument strings, so people are left off the song page for now), tags, runs, sources. Months and seasons come from the show date at site build. Indoor or outdoor is W-0101. Review corrections: 4 sources, not 5; 50 state or province codes among single-code shows, including Canadian provinces.
 
 ---
 
@@ -2535,10 +2548,52 @@ updated: 2026-12-20
 
 ### Outcome
 
-No page takes over the phone's native behaviour: a vertical swipe anywhere, the Year in review version B calendar included, scrolls the page, and the back button returns to the previous view.
+No chart takes over the phone's scrolling or zoom. On an iPhone in Safari at 320px wide, a vertical swipe of a third of the screen that starts on any chart scrolls the page by about that much, and a pinch on any chart zooms the page. Reading a dense chart by drag (interface-design Rule 3) still works, started by a gesture the owner picks, with one line of text above the chart saying how.
 
 ### Context
 
 Owner, 2026-12-19, third idea the pages miss: "Don't break the native experience (new version of the do t break the back button) scroll for example". He confirmed ("Very good") the reading that the years-b calendar's swipe takes over page scroll (W-0092 notes this). The interface-design skill's touch-drag-lift rule produced it, so the fix may need the skill changed too (Skills backlog item on UI design principles).
 
 ### Notes
+- 2026-12-20: Refined to ready. Spike: the Year in review B calendar and the Song length chart set touch-action none (site-b.css .drag, site.css #plot.drag), so a swipe starting on them reads instead of scrolling, and a pinch on them does not zoom (review). Every other chart allows both (touch-action manipulation). Which gesture starts reading is the owner's choice. The back button is W-0102. The principle goes back to the interface-design skill as Skills repository backlog W-0050 (Skills PR #48).
+- 2026-12-20: Not ready until the owner picks the gesture.
+
+---
+
+## W-0101
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+Each canonical venue (W-0068) records whether shows there were indoors or outdoors, with the source of each answer, so pages can compare indoor and outdoor shows.
+
+### Context
+
+Owner, 2026-12-20: "Oh and indoor vs outdoor". Spike (2026-12-20): no source with a licence we can use records it. deadbot's venue file has a setting column (124 of 595 venues: 91 indoor, 33 outdoor) but no licence file. Venue names hint (stadium, amphitheatre, bowl, fairgrounds) but do not decide: a Field House is indoors, a Coliseum can be an arena or a stadium. A curated list under the catalogue source, one cited reference per venue, fits the curated-alias pattern of song identity.
+
+### Notes
+
+- 2026-12-20: Not ready: whether to curate 595 venues by hand with a citation each, or stop at the venues a name settles, is the owner's choice. Depends on W-0068.
+
+---
+
+## W-0102
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A selection on any page (a year, a song, a show, a run) is kept in the page address, so reloading or sharing the link shows the same selection, and the back button behaves the way the owner chooses: either it steps back through selections, or it leaves the page in one press.
+
+### Context
+
+Owner, 2026-12-19: "Don't let the user lose their place" and "Don't break the native experience (new version of the do t break the back button)". Review (2026-12-20): every page that keeps a selection in the address uses replaceState (years, years-b, show, lengths), so back always leaves the page in one press; Oddities, Show map, Runs and Lineup keep nothing, so a reload loses the selection. No page is known to break back today.
+
+### Notes
+
+- 2026-12-20: Not ready until the owner picks how back behaves after a selection.
