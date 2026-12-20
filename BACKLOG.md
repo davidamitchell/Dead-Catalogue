@@ -2597,3 +2597,65 @@ Owner, 2026-12-19: "Don't let the user lose their place" and "Don't break the na
 ### Notes
 
 - 2026-12-20: Not ready until the owner picks how back behaves after a selection.
+
+---
+
+## W-0103
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+One view shows, for every year and every decade, how many songs debuted, how many were played for the last time, and how many were in circulation, each as a count and as a share, so the flow of songs into and out of the repertoire reads across the whole span at once.
+
+### Context
+
+Owner, 2026-12-20: "How many songs debuted per year or decade relative and absolute / And how many where played for the last time / And how many in circulation".
+
+What exists: Year in review (W-0081) lists one year's debuts and last plays, with the change on the year before, one year at a time. Turnover (W-0061) charts each year's repertoire size (songs played that year), the songs in a sample of 20 shows, and turnover against the year before. Nothing shows debuts and last plays across all years or decades, or as shares.
+
+Refinement must define: "in circulation" (played that year, or between its debut and last play, which counts a song resting for a year); the base of each share (songs in circulation, or all songs); and how the data's edges read (1965 makes every song a debut, 1995 makes every song a last play).
+
+### Notes
+
+---
+
+## W-0104
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+The chart types the site has not tried are explored on the existing data: for each one, the question it would answer here, a working example on the site or a stated reason it does not fit, so the owner can see which forms add something.
+
+### Context
+
+Owner, 2026-12-20: "And we haven't even stated to explore the diffent chart types, seems there's many more to investigate". Earlier he asked "What are other chart types not explored" (2026-12-19); the answer was a reply in this thread, never a backlog item.
+
+What exists: strips, heatmaps, line and area charts, stacked bars, small multiples, a stream graph (Turnover river), a node-and-link arc (One show), a reordered matrix (Affinity), a scatter from multidimensional scaling (Show map), survival curves, a beeswarm (Song length), and a calendar. Each view item asked for at least two variants (W-0059 way of working); most built one.
+
+### Notes
+
+---
+
+## W-0105
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+The site shows relationships between resources (songs, shows, venues, people, years) and views that combine more than two dimensions at once, each answering a question the owner agrees is worth asking.
+
+### Context
+
+Owner, 2026-12-20: "And what about relationships and multiple dimensions".
+
+What exists: song-to-song relationships (Song walker transitions, Affinity co-occurrence, Suites), show-to-show similarity (Show map), lineup against songs (Lineup with and without), and song by year (Repertoire). Nothing yet relates venues, places or people to songs, and no view combines more than two dimensions beyond colour on a scatter. Resource pages (W-0099) will carry each resource's relationships; this item covers views across them.
+
+### Notes
