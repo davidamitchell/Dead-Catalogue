@@ -2505,7 +2505,7 @@ Every kind of resource in the data has a landing page, and each resource has its
 
 ### Context
 
-Owner, 2026-12-20: "And leverage HTML / All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons".
+Owner, 2026-12-20: "And leverage HTML / All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons", then "Season, as in of the year / Oh and indoor vs outdoor".
 
 Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 - Shows: 2,362 events; a one-show page exists (show.html).
@@ -2519,7 +2519,8 @@ Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 - Sources: 5 data sources, with conflicts between them stored per show.
 - States: 2,279 of 2,362 shows have a location ending in a single two-letter code (51 codes; CA 870, NY 315, PA 101), 9 have conflicting codes across sources, and 74 have none (shows abroad: London 20, Toronto 8, Paris 7). A few codes may be Canadian provinces. Added by the owner, 2026-12-20.
 - Months: every show has a date, so every show falls in a month. Added by the owner, 2026-12-20.
-- Seasons: derivable from the date. Refinement must define a season (calendar quarters, or the band's spring, summer and fall tours, which are not stored as such). Added by the owner, 2026-12-20.
+- Seasons: the season of the year (owner, 2026-12-20: "Season, as in of the year"), derived from the date. Northern-hemisphere seasons fit nearly every show; the few shows abroad south of the equator, if any, need a rule.
+- Indoor or outdoor (owner, 2026-12-20: "Oh and indoor vs outdoor"): not in the data. No source records it. Venue names hint (55 stadium, 21 amphitheatre, 14 bowl, 33 fairground strings among 1,051) but do not decide it: a "Field House" is indoor and a "Park" can be either. It needs canonical venues (W-0068) and a source or a hand-checked list per venue, each with where it came from.
 - Not in the data: releases as their own records (only the official-release tag), recordings (removed by W-0058), coordinates (W-0068).
 
 ### Notes
