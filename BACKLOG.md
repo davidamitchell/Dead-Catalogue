@@ -2825,3 +2825,23 @@ Owner, 2026-12-20: "Then out pages which discuss methods, methods his is useful 
 ### Notes
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+
+---
+
+## W-0114
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+An MCP server over the catalogue's data and insights lets Claude query and use them.
+
+### Context
+
+Owner, 2026-12-20: "Another thought for a future consideration is MCP how can I use this data and these insights to wire up an MCP for you to interact with".
+
+### Notes
+
+- 2026-12-20: Recorded as a future consideration, in the owner's words. Not refined or researched.
