@@ -2683,3 +2683,23 @@ The site is used mainly on an iPhone. The Skills `interface-design` skill admits
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names its counts, fields and end state, so it is observable as written.
 - 2026-12-20: Spike done. Findings in `research/W-0106-design-of-data-exploration-sites.md`: 8 strong and 7 poor examples, each linked, measured on an emulated iPhone 13 or read from its source, with the principle and basis of each lesson; the owner's Tidal Rewind and Last.fm report kept as starting references outside the counts (Last.fm blocks automated browsers, so it was not read). Main result: the strong sites state their answer before controls, keep the selection in the address, and leave scroll and zoom alone; our view pages open with method, not a finding. Candidate principles go to Skills W-0050; three candidate site items wait on the owner and are not added. Two independent reviews: the first failed (too few observed strong examples, misattributed NYT figures), fixed; the re-check passed.
 - 2026-12-20: Reopened (Start) on the owner's correction: "Some of those just look like wtire up and advise and guidance not actually examples". Six entries were guidance or write-ups (Apple HIG, The Pudding's process note, Datawrapper's blog, the ONS manual, two Nielsen Norman Group articles). Replaced with live pages opened on an emulated iPhone: BBC Weather, The Pudding's Dear Santa, USAFacts, Phish.in (strong); Tableau Public, The Pudding's Kevin Bacon, plus kworb and Wikimedia Pageviews (poor). Guidance stays only as backing for lessons. Completed again.
+
+---
+
+## W-0107
+
+status: active
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A guidance digest in the repository lists the standards, principles and guidance stated in the design write-ups found by W-0106 (Apple's Human Interface Guidelines on charts, Nielsen Norman Group, Baymard, Datawrapper, ONS, The Pudding's process notes, Segel and Heer, Shneiderman, W3C). Each entry quotes or closely paraphrases its source with a link, names its basis (measured, standard, practitioner or researcher canon), ties it to one of the owner's three principles or names a further one, gives a check two reviewers would score the same, and says whether the Skills `interface-design` or `data-visualization` skill already covers it. Nothing in either skill, and no site page, changes.
+
+### Context
+
+Owner, 2026-12-20, after W-0106 dropped six guidance pages as examples: "Leverage the writeups to get help standards principles guidance etc". Skills backlog W-0050 (Skills PR #48) holds the open question to the owner on whether canon-backed principles may sit in `interface-design` beside its measured rules; this digest supplies the material and leaves that question to him.
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names its sources, fields and end state.
