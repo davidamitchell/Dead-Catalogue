@@ -2688,7 +2688,7 @@ The site is used mainly on an iPhone. The Skills `interface-design` skill admits
 
 ## W-0107
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-20
 
@@ -2703,3 +2703,4 @@ Owner, 2026-12-20, after W-0106 dropped six guidance pages as examples: "Leverag
 ### Notes
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names its sources, fields and end state.
+- 2026-12-20: Done. Digest in `research/W-0107-design-guidance-digest.md`: 23 entries (9 Lead, 6 Place, 6 Native, 2 further); 3 fully covered by the two design skills, 12 partly, 8 not. One entry measures a user effect (Nielsen Norman Group eyetracking, desktop). Two W3C items bear on Native and neither skill has them (2.5.7 Dragging Movements when content suppresses browser scrolling; the meta viewport zoom rule). Three conflicts recorded: explore-mode chart titles, Apple's full-plot scrub, and interface-design Rule 3 against 2.5.7. Skills W-0050 unchanged. Independent review failed once (no Shneiderman entry, wrong totals, loose checks), fixed.
