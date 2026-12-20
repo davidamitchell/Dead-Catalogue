@@ -2505,7 +2505,7 @@ Every kind of resource in the data has a landing page, and each resource has its
 
 ### Context
 
-Owner, 2026-12-20: "And leverage HTML / All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc".
+Owner, 2026-12-20: "And leverage HTML / All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons".
 
 Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 - Shows: 2,362 events; a one-show page exists (show.html).
@@ -2517,6 +2517,9 @@ Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 - Runs: computed (runs.html), not stored.
 - Tags: 27 tags on shows, for example official-release (648 shows), college-gig, benefit, fm-broadcast.
 - Sources: 5 data sources, with conflicts between them stored per show.
+- States: 2,279 of 2,362 shows have a location ending in a single two-letter code (51 codes; CA 870, NY 315, PA 101), 9 have conflicting codes across sources, and 74 have none (shows abroad: London 20, Toronto 8, Paris 7). A few codes may be Canadian provinces. Added by the owner, 2026-12-20.
+- Months: every show has a date, so every show falls in a month. Added by the owner, 2026-12-20.
+- Seasons: derivable from the date. Refinement must define a season (calendar quarters, or the band's spring, summer and fall tours, which are not stored as such). Added by the owner, 2026-12-20.
 - Not in the data: releases as their own records (only the official-release tag), recordings (removed by W-0058), coordinates (W-0068).
 
 ### Notes
