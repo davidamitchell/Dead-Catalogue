@@ -2664,7 +2664,7 @@ What exists: song-to-song relationships (Song walker transitions, Affinity co-oc
 
 ## W-0106
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-20
 
@@ -2681,3 +2681,4 @@ The site is used mainly on an iPhone. The Skills `interface-design` skill admits
 ### Notes
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names its counts, fields and end state, so it is observable as written.
+- 2026-12-20: Spike done. Findings in `research/W-0106-design-of-data-exploration-sites.md`: 8 strong and 7 poor examples, each linked, measured on an emulated iPhone 13 or read from its source, with the principle and basis of each lesson; the owner's Tidal Rewind and Last.fm report kept as starting references outside the counts (Last.fm blocks automated browsers, so it was not read). Main result: the strong sites state their answer before controls, keep the selection in the address, and leave scroll and zoom alone; our view pages open with method, not a finding. Candidate principles go to Skills W-0050; three candidate site items wait on the owner and are not added. Two independent reviews: the first failed (too few observed strong examples, misattributed NYT figures), fixed; the re-check passed.
