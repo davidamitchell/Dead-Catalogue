@@ -2469,6 +2469,7 @@ Each page on the site states why it exists: its purpose and what it is trying to
 Owner, 2026-12-19: "I don't know, we'd have to think of first what are the pages for, WHY does it exist, what's it's purpose, what's it trying to say". Each view already has a design record question (W-0059 way of working); this item asks the prior question for every page, including whether the page should exist.
 
 ### Notes
+- 2026-12-20: It answers the first of three ideas the owner said the pages miss (2026-12-19): "Don't bury the lead". His reply to a reading that the B pages open with controls rather than the finding was this item's quote: purpose comes before deciding what the lead is.
 
 ---
 
@@ -2488,7 +2489,7 @@ Owner, 2026-12-19: "when a show is selected there's nothing in the chart that te
 
 ### Notes
 
-- 2026-12-20: Which page or pages he meant is not yet checked against the post he was answering.
+- 2026-12-20: It answers the second idea (2026-12-19): "Don't let the user lose their place". The chart in question is the one where a show is selected, read with the owner's reply to that idea; which pages that covers is checked at refinement.
 
 ---
 
@@ -2517,5 +2518,23 @@ Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 - Tags: 27 tags on shows, for example official-release (648 shows), college-gig, benefit, fm-broadcast.
 - Sources: 5 data sources, with conflicts between them stored per show.
 - Not in the data: releases as their own records (only the official-release tag), recordings (removed by W-0058), coordinates (W-0068).
+
+### Notes
+
+---
+
+## W-0100
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+No page takes over the phone's native behaviour: a vertical swipe anywhere, the Year in review version B calendar included, scrolls the page, and the back button returns to the previous view.
+
+### Context
+
+Owner, 2026-12-19, third idea the pages miss: "Don't break the native experience (new version of the do t break the back button) scroll for example". He confirmed ("Very good") the reading that the years-b calendar's swipe takes over page scroll (W-0092 notes this). The interface-design skill's touch-drag-lift rule produced it, so the fix may need the skill changed too (Skills backlog item on UI design principles).
 
 ### Notes
