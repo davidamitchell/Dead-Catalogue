@@ -2845,3 +2845,157 @@ Owner, 2026-12-20: "Another thought for a future consideration is MCP how can I 
 ### Notes
 
 - 2026-12-20: Recorded as a future consideration, in the owner's words. Not refined or researched.
+
+---
+
+## W-0115
+
+status: ready
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+Each song page lists every performance of the song: date, venue, set, the song before and the song after (with the segue mark where there was one), and the gap since the song's previous performance, counted in shows or in days by a setting on the page whose choice is kept in the address. Each row links to that show's page with the song marked in it.
+
+### Context
+
+From W-0108 (phish.net song pages). Depends on W-0099 (song pages) and on W-0102 for how the marked song sits in the show page's address.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+
+---
+
+## W-0116
+
+status: ready
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+The songs landing page shows, for every song, its gap at the end of the data (from its last performance to the band's last show), in shows or in days by the same setting as W-0115, and has a find box and an option to list all songs on one page.
+
+### Context
+
+From W-0108 (phish.net song list: times played, current gap, search, page sizes). Depends on W-0099 (songs landing page).
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+
+---
+
+## W-0117
+
+status: ready
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+The One show page has a random-show control and lists the shows played on the same day and month in other years, each linked.
+
+### Context
+
+From W-0108 (phish.net show page: previous, next and random show, "on this date"). One show already has previous and next.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+
+---
+
+## W-0118
+
+status: ready
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+Shows can be sliced by weekday: a reader can list the shows played on any one weekday and see how the counts, and the songs most played, differ between weekdays.
+
+### Context
+
+From W-0108 (phish.net show browser filters by year, month, day and weekday). W-0099 already lists months as a resource kind; weekday is not there. Whether weekday becomes its own resource page or a filter on the show list is decided at refinement of the shows resource.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+
+---
+
+## W-0119
+
+status: ready
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+Each show page gives the average debut year of the show's songs, and where that average sits against all shows (a percentile), so a show built from old or new songs stands out.
+
+### Context
+
+From W-0108 (phish.net "debut years (average)") and W-0109 (Baseball Savant percentiles against everyone).
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+
+---
+
+## W-0120
+
+status: ready
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A list ranks shows by the songs they brought back after the longest gaps, with the gap counted in shows or in days by a setting kept in the address; each show links to its page and each song to its song page.
+
+### Context
+
+From W-0108 (phish.net largest-gaps chart). Repertoire ranks songs by longest absence; this ranks shows.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+
+---
+
+## W-0121
+
+status: ready
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+Song pages can be reached at an address made from the song's name, and the address made from the song's id reaches the same page.
+
+### Context
+
+From W-0108 (phish.net `/song/<slug>`). A slug of each of the 440 song names has no collisions (W-0108 review). Both forms work, so no link breaks. Depends on W-0099.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
