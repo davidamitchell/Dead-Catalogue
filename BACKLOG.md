@@ -2725,3 +2725,103 @@ Owner, 2026-12-20: "Phish net where as not great design I think we could learn a
 
 - 2026-12-20: Added, refined to ready and started in one step: the Outcome names what is described, what each finding must say, and what is out of scope.
 - 2026-12-20: Done. Write-up in `research/W-0108-phishnet-data-structure.md`: 8 resource kinds with addresses and links, and 17 features mapped to our data. Fits and would add to W-0099: lead sentences on the song page (share of shows, last played, average interval), gap counted in shows on every performance and on the song list, a performance list with set and songs before and after, links into a show with the song marked, readable song addresses. Candidate new items: random and on-this-date on the show page, weekday as a slice, average debut year per show, a bustouts list of shows. Does not fit: ratings, reviews, jam charts, teases, albums, tours, listen links. Independent review passed with minor fixes. Nothing added to W-0099 or new items without the owner's go.
+
+---
+
+## W-0109
+
+status: active
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up describes Baseball Savant's whole-site approach: the resource kinds it has pages for (players, teams, leaderboards, games, pitches and others found), how each links to the others, how it ranks and compares (percentiles, leaderboards, comparisons), and the address pattern of each. For each it says what this site could use, naming the backlog item it bears on, or that it does not fit our data and why.
+
+### Context
+
+Owner, 2026-12-20: "Baseball savant not just that page but it's overall approach and how it handles resources". W-0106 looked at one player page only.
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+
+---
+
+## W-0110
+
+status: active
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up describes how USAFacts states its insights in words (chart headings, summary sentences, how numbers and comparisons are phrased) and sets out the ways this site could produce such text: templates filled from the data at build time, a language model run at build or processing time with its output checked, or text written by hand, with what each costs and how each would be kept true to the data. Nothing is built.
+
+### Context
+
+Owner, 2026-12-20: "The us facts the explanation of the insights (is interesting and would need LLM at generation time or other time of data processing so something to think about". The phase 1 rule bans LLMs in extraction only; phase 2 has no rule on generated text.
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+
+---
+
+## W-0111
+
+status: active
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up lists the kinds of use (personas or jobs) a data exploration site like this one serves, starting from the owner's four (seeking insight, exploring, needing an answer, finding things to listen to), each with the questions it brings and what a page must do for it, and sets out methods for finding and checking these when the owner is the only user (for example a diary of his visits, a log of what he asked for, or tasks tried against each page), with sources for each method.
+
+### Context
+
+Owner, 2026-12-20: "there are different personas which we might not have considered (insight sealing, exploration, needing an answer, finding recommendations, what else and how do we figure those out being it's all just me anyway???)".
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+
+---
+
+## W-0112
+
+status: active
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up lists what a reader can configure on an Our World in Data chart (the data shown, entities, time range, chart type, scale, relative or absolute values, and others found), how each choice is kept, and which of them fit this site's views, naming the view or item each bears on. Its interface design is out of scope.
+
+### Context
+
+Owner, 2026-12-20: "our world in data (at least the configurable nature of the charts (not the ui how but that)".
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+
+---
+
+## W-0113
+
+status: active
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up audits the method text on each view page against what that page is for: for each paragraph, whether it helps the owner read the page, what it claims, and whether the page does what the text says. It lists each problem found with its location, and proposes how method text sits behind a "more info", "?" or "about". No page changes.
+
+### Context
+
+Owner, 2026-12-20: "Then out pages which discuss methods, methods his is useful and needed but should be behind a 'more info' or '?' Or 'about' and right now do not really do what you think they do, as it's really just AI trying to sound like it know what it's doing , it's behavioural rigour, it's fake and it's not really helpful for me, needs to improve (I don't want to give you the problems because then you'll just focus on those specifically)".
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
