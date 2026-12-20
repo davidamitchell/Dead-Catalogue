@@ -2451,3 +2451,71 @@ Owner, 2026-12-19, after work was done without backlog items: "All of this and a
 
 - 2026-12-19: Added, refined and started on PR 11. Commits before the check existed are not checked: the rule starts when it is made. Bot pull requests (the Monday skills bump) will need an item named in their commit messages too.
 - 2026-12-19: Done on PR 11. The "Backlog first" check passed on PR 11; run by hand on two throwaway commits it failed both, one naming no item and one working under W-0083 while it is needing_refinement. The Monday skills bump now names W-0094. It blocks a merge only once it is a required check in the branch rules.
+
+---
+
+## W-0097
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+Each page on the site states why it exists: its purpose and what it is trying to say, agreed with the owner before any change to the page.
+
+### Context
+
+Owner, 2026-12-19: "I don't know, we'd have to think of first what are the pages for, WHY does it exist, what's it's purpose, what's it trying to say". Each view already has a design record question (W-0059 way of working); this item asks the prior question for every page, including whether the page should exist.
+
+### Notes
+
+---
+
+## W-0098
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+When a show is selected, the chart marks it, so the reader can see which show is selected without reading the text.
+
+### Context
+
+Owner, 2026-12-19: "when a show is selected there's nothing in the chart that tells you it's selected".
+
+### Notes
+
+- 2026-12-20: Which page or pages he meant is not yet checked against the post he was answering.
+
+---
+
+## W-0099
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+Every kind of resource in the data has a landing page, and each resource has its own page showing it in context: its stats, its relationships to other resources, and charts, linked to and from the other pages in plain HTML.
+
+### Context
+
+Owner, 2026-12-20: "And leverage HTML / All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc".
+
+Resource kinds the stored data supports (read from `data/` on 2026-12-20):
+- Shows: 2,362 events; a one-show page exists (show.html).
+- Songs: 440 in songs.csv, with aliases.
+- Venues: venue facts on most shows, 1,051 distinct strings across sources; grouping them needs canonical venues (W-0068). Overlaps W-0091 (venue views).
+- Places: 391 distinct location strings (city and state or country), also uncanonicalised.
+- People: personnel facts on 2,354 shows, 39 distinct musician-and-instrument strings (one musician can appear under several instrument strings).
+- Years: one page exists (years.html); eras are computed by the show map (W-0064).
+- Runs: computed (runs.html), not stored.
+- Tags: 27 tags on shows, for example official-release (648 shows), college-gig, benefit, fm-broadcast.
+- Sources: 5 data sources, with conflicts between them stored per show.
+- Not in the data: releases as their own records (only the official-release tag), recordings (removed by W-0058), coordinates (W-0068).
+
+### Notes
