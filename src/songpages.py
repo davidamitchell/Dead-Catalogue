@@ -471,13 +471,74 @@ def song_pages(
 {sorts}
     </nav>
     <div class="controls" hidden><label class="check">Find <input type="search" id="find" class="find" placeholder="song name"></label> <span id="shown" aria-live="polite"></span></div>
+{more("bustouts.html", "Bustouts: shows that brought a song back after the longest gap")}
 {GAP_UNITS}    <ul class="links" id="songs" data-gap="shows">
 {items}
     </ul>"""
         pages[name] = page(
             "Songs", body, "songs/index.html", script=FIND_SCRIPT + "\n" + GAP_SCRIPT
         )
+    pages["bustouts.html"] = bustouts(lives, played, song_href)
     return pages
+
+
+BUSTOUT_ROWS = 100
+
+
+def bustouts(
+    lives: dict[str, SongLife],
+    played: dict[str, list[tuple[Show, Play, Play | None, Play | None]]],
+    song_href: Callable[[str], str],
+) -> str:
+    """Shows ranked by the songs they brought back after the longest gaps (W-0120). Both rankings,
+    by shows and by days, are in the page; the gap setting picks which one is seen."""
+    back: dict[int, tuple[Show, list[tuple[str, int, int]]]] = {}
+    for song, rows in played.items():
+        seq: list[Show] = []
+        for show, *_ in rows:
+            if not seq or seq[-1] is not show:
+                seq.append(show)
+        for (a, b), gap in zip(zip(seq, seq[1:], strict=False), lives[song].gaps, strict=True):
+            days = (date.fromisoformat(b.date) - date.fromisoformat(a.date)).days
+            back.setdefault(id(b), (b, []))[1].append((song, gap, days))
+
+    def table(unit: str) -> str:
+        def size(x: tuple[str, int, int]) -> int:
+            return x[1] if unit == "shows" else x[2]
+
+        ranked = sorted(
+            back.values(), key=lambda sb: (-max(map(size, sb[1])), sb[0].date, sb[0].number)
+        )[:BUSTOUT_ROWS]
+        # A row names each song whose gap would itself put the show on the list.
+        floor = max(map(size, ranked[-1][1])) if ranked else 0
+        out = []
+        for show, found in ranked:
+            found = sorted((x for x in found if size(x) >= floor), key=lambda x: -size(x))
+            names = ", ".join(
+                f'<a href="{song_href(x[0])}">{escape(lives[x[0]].name)}</a> ({size(x)})'
+                for x in found
+            )
+            out.append(
+                f'      <tr><td><a href="{show_href(show, lives[found[0][0]].name)}">{show.date}</a></td>'
+                f"<td>{escape(show.venue)}</td><td>{names}</td></tr>"
+            )
+        return f"""    <div class="scroll g-{unit}"><table class="perf">
+      <thead><tr><th>Date</th><th>Venue</th><th>Brought back (gap in {unit})</th></tr></thead>
+      <tbody>
+{chr(10).join(out)}
+      </tbody>
+    </table></div>"""
+
+    body = f"""    <p class="crumb"><a href="index.html">Songs</a></p>
+    <h1>Bustouts</h1>
+    <p class="chart-sub">The {BUSTOUT_ROWS} shows that brought a song back after the longest gap, longest first; each song's gap since it was last played</p>
+{GAP_UNITS}    <div data-gap="shows">
+{table("shows")}
+{table("days")}
+    </div>
+{more("../repertoire.html", "Songs ranked by their longest absence in Repertoire")}
+{more("../glossary.html", "What each measure means")}"""
+    return page("Bustouts", body, "songs/index.html", script=GAP_SCRIPT)
 
 
 def write_song_pages(out_dir: Path, pages: dict[str, str]) -> list[Path]:

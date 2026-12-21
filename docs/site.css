@@ -183,4 +183,4 @@ svg.mini { width: 100%; height: auto; display: block; }
 [data-gap="shows"] .g-days, [data-gap="days"] .g-shows { display: none; }
 .gap-units button { min-height: 78px; min-width: 78px; padding: 0 1rem; font-size: 1rem; }
 details.perf-box summary { padding: 1.4rem 0; font-weight: 600; cursor: pointer; }
-table.perf td a { display: inline-block; min-height: 44px; padding-top: 0.6rem; }
+table.perf td a { display: inline-block; min-height: 60px; padding-top: 1rem; }

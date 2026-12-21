@@ -3000,7 +3000,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0120
 
-status: ready
+status: active
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -3018,6 +3018,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
+- 2026-12-21: Built as songs/bustouts.html, linked from the songs landing pages: the 100 shows that brought a song back after the longest gap. Both rankings (gap in shows, gap in days) are in the page; the gap setting picks one and is kept in the address. A row names each song whose gap would itself put the show on the list (at least the 100th row's gap), so short returns do not crowd it. Dates link to the show with the top song marked; songs link to their pages. Table links are now 60px high (interface-design rule 1). First by shows: 1990-03-22 Hey Jude (1,501 shows); by days: 1993-12-08 I'm A King Bee (8,029 days). Awaits the batch review.
 
 ---
 

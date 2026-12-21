@@ -78,3 +78,13 @@ def test_the_landing_page_gives_each_songs_gap_at_the_end_of_the_data():
     # B last played 1971-01-01: one show after it, 1,461 days to the last show on 1975-01-01.
     b = index[index.index(">B</span>") :]
     assert '<span class="g-shows">1 show</span><span class="g-days">1461 days</span>' in b
+
+
+def test_bustouts_rank_shows_by_the_gap_of_the_song_they_brought_back():
+    page = song_pages(SHOWS, SEGMENTS, length_min_song=3, min_expected=3)["bustouts.html"]
+    by_shows = page[page.index('class="scroll g-shows"') : page.index('class="scroll g-days"')]
+    # 1975-01-01 brought back C after one show and B never returned: it ranks first.
+    assert by_shows.index("1975-01-01") < by_shows.index("1971-01-01")
+    assert '<a href="c.html">C</a> (1)' in by_shows
+    by_days = page[page.index('class="scroll g-days"') :]
+    assert '<a href="c.html">C</a> (1826)' in by_days
