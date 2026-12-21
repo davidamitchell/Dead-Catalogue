@@ -177,11 +177,38 @@ def show_href(show: Show, name: str) -> str:
     return f"../show.html?song={quote(name)}#{where}"
 
 
+GAP_UNITS = """    <div class="gap-units seg" role="group" aria-label="Gap counted in" hidden>
+      <button type="button" data-unit="shows" aria-pressed="true">Gap in shows</button>
+      <button type="button" data-unit="days" aria-pressed="false">Gap in days</button>
+    </div>
+"""
+
+FIND_SCRIPT = """  <script>
+  // The find box (W-0116): hides the songs whose name does not hold the text. Without a script
+  // every song stays listed.
+  (() => {
+    const find = document.getElementById("find");
+    const count = document.getElementById("shown");
+    const rows = [...document.querySelectorAll("#songs li")];
+    find.closest(".controls").hidden = false;
+    find.oninput = () => {
+      const q = find.value.trim().toLowerCase();
+      let n = 0;
+      for (const li of rows) {
+        const hit = !q || li.dataset.name.includes(q);
+        li.hidden = !hit;
+        n += hit;
+      }
+      count.textContent = n === rows.length ? "" : `${n} of ${rows.length} songs`;
+    };
+  })();
+  </script>"""
+
 GAP_SCRIPT = """  <script>
-  // The gap setting (W-0115): shows or days, kept in the address with replaceState, so the
+  // The gap setting (W-0115, W-0116): shows or days, kept in the address with replaceState, so the
   // back button still leaves the page in one press. Without a script the gap is in shows.
   (() => {
-    const box = document.getElementById("perf");
+    const box = document.querySelector("[data-gap]");
     const set = (unit) => {
       box.dataset.gap = unit;
       for (const b of document.querySelectorAll("[data-unit]")) b.setAttribute("aria-pressed", String(b.dataset.unit === unit));
@@ -236,11 +263,7 @@ def performances(
     return f"""    <h2>Every performance</h2>
     <p class="chart-sub">{len(rows)} performances in {life.shows} shows, {life.first[:4]} to {life.last[:4]}; gap since the previous one</p>
     <details class="perf-box"><summary>Every performance ({len(rows)})</summary>
-    <div class="gap-units seg" role="group" aria-label="Gap counted in" hidden>
-      <button type="button" data-unit="shows" aria-pressed="true">Gap in shows</button>
-      <button type="button" data-unit="days" aria-pressed="false">Gap in days</button>
-    </div>
-    <div class="scroll" id="perf" data-gap="shows"><table class="perf">
+{GAP_UNITS}    <div class="scroll" id="perf" data-gap="shows"><table class="perf">
       <thead><tr><th>Date</th><th>Venue</th><th>Set</th><th>Before</th><th>After</th><th class="num">Gap</th></tr></thead>
       <tbody>
 {chr(10).join(out)}
@@ -410,6 +433,21 @@ def song_pages(
         pages[song_href(song)] = html_text
         pages[f"{song}.html"] = html_text
 
+    # The gap at the end of the data (W-0116): shows after the song's last performance, and days
+    # from it to the band's last show.
+    in_order = sorted(shows, key=lambda s: (s.date, s.number))
+    last_show = in_order[-1]
+    position = {id(show): i for i, show in enumerate(in_order)}
+
+    def end_gap(song: str) -> tuple[str, str]:
+        final = played[song][-1][0]
+        after = len(in_order) - position[id(final)] - 1
+        days = (date.fromisoformat(last_show.date) - date.fromisoformat(final.date)).days
+        return (
+            f"{after} shows" if after != 1 else "1 show",
+            f"{days} days" if days != 1 else "1 day",
+        )
+
     ordered = {
         "index.html": sorted(lives.values(), key=lambda x: (x.name.lower(), x.song)),
         "by-shows.html": sorted(lives.values(), key=lambda x: (-x.shows, x.name.lower())),
@@ -421,19 +459,24 @@ def song_pages(
             for href, label in SORTS
         )
         items = "\n".join(
-            f'      <li><a href="{song_href(x.song)}"><span>{escape(x.name)}</span>'
-            f'<span class="count">{x.shows} shows, {x.first[:4]} to {x.last[:4]}</span></a></li>'
+            f'      <li data-name="{escape(x.name.lower())}"><a href="{song_href(x.song)}"><span>{escape(x.name)}</span>'
+            f'<span class="count">{x.shows} shows, {x.first[:4]} to {x.last[:4]}; gap '
+            f'<span class="g-shows">{end_gap(x.song)[0]}</span><span class="g-days">{end_gap(x.song)[1]}</span>'
+            "</span></a></li>"
             for x in listed
         )
         body = f"""    <h1>Songs</h1>
-    <p class="chart-sub">{len(listed)} songs: shows played, first and last year</p>
+    <p class="chart-sub">{len(listed)} songs: shows played, first and last year, gap from the last performance to {last_show.date}</p>
     <nav class="sorts" aria-label="Sort by">
 {sorts}
     </nav>
-    <ul class="links">
+    <div class="controls" hidden><label class="check">Find <input type="search" id="find" class="find" placeholder="song name"></label> <span id="shown" aria-live="polite"></span></div>
+{GAP_UNITS}    <ul class="links" id="songs" data-gap="shows">
 {items}
     </ul>"""
-        pages[name] = page("Songs", body, "songs/index.html")
+        pages[name] = page(
+            "Songs", body, "songs/index.html", script=FIND_SCRIPT + "\n" + GAP_SCRIPT
+        )
     return pages
 
 

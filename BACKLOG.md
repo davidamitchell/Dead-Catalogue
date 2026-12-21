@@ -2907,7 +2907,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0116
 
-status: ready
+status: active
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2925,6 +2925,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
+- 2026-12-21: Built: each song on the landing pages gives its gap from its last performance to the last show in the data, in shows or days by the same setting as the song pages (kept in the address). A find box filters by name and says how many songs match. All 416 songs were already listed on one page in each order, so no page-size option was needed. Every find box is now at least 60px high (interface-design rule 1). Checked on an emulated iPhone 13, page width 390. Awaits the batch review.
 
 ---
 

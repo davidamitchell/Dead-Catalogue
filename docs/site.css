@@ -146,7 +146,7 @@ details summary { cursor: pointer; font-weight: 600; min-height: 1.75rem; }
 #plot.drag { touch-action: none; }
 /* Wide tables scroll inside their own frame, never the page (interface-design Rule 5). */
 .scroll { overflow-x: auto; max-width: 100%; }
-input.find { max-width: 100%; min-width: 0; box-sizing: border-box; }
+input.find { min-height: 60px; max-width: 100%; min-width: 0; box-sizing: border-box; }
 label.check { max-width: 100%; flex-wrap: wrap; }
 
 /* Glossary (W-0124). */
@@ -179,7 +179,7 @@ dl.stats dt { color: var(--text-secondary); }
 dl.stats dd { margin: 0; overflow-wrap: anywhere; }
 svg.mini { width: 100%; height: auto; display: block; }
 /* Every performance on a song page (W-0115): both gaps are in the page; the setting picks one. */
-#perf[data-gap="shows"] .g-days, #perf[data-gap="days"] .g-shows { display: none; }
+[data-gap="shows"] .g-days, [data-gap="days"] .g-shows { display: none; }
 .gap-units button { min-height: 78px; min-width: 78px; padding: 0 1rem; font-size: 1rem; }
 details.perf-box summary { padding: 1.4rem 0; font-weight: 600; cursor: pointer; }
 table.perf td a { display: inline-block; min-height: 44px; padding-top: 0.6rem; }

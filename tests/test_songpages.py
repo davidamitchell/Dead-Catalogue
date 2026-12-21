@@ -47,11 +47,11 @@ def test_a_song_page_states_the_figures_its_views_define():
     assert "Not given: 0 timed performances, under 3" in pages["b.html"]
 
 
-def test_the_landing_pages_sort_without_a_script():
+def test_the_landing_pages_list_every_song_in_each_order():
     pages = song_pages(SHOWS, SEGMENTS, length_min_song=3, min_expected=3)
     assert {"index.html", "by-shows.html", "by-first.html"} <= set(pages)
     for name in ("index.html", "by-shows.html", "by-first.html"):
-        assert "<script" not in pages[name]
+        assert all(f">{s}</span>" in pages[name] for s in ("A", "B", "C"))
     by_shows = pages["by-shows.html"]
     assert by_shows.index(">A<") < by_shows.index(">B<")  # 3 shows before 2
 
@@ -71,3 +71,10 @@ def test_every_performance_gives_its_gap_in_shows_and_in_days():
     assert '<span class="g-shows">1</span><span class="g-days">1826 days</span>' in table
     # The date links to the show with the song marked.
     assert 'href="../show.html?song=C#1975-01-01"' in table
+
+
+def test_the_landing_page_gives_each_songs_gap_at_the_end_of_the_data():
+    index = song_pages(SHOWS, SEGMENTS, length_min_song=3, min_expected=3)["index.html"]
+    # B last played 1971-01-01: one show after it, 1,461 days to the last show on 1975-01-01.
+    b = index[index.index(">B</span>") :]
+    assert '<span class="g-shows">1 show</span><span class="g-days">1461 days</span>' in b
