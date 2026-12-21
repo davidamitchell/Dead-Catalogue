@@ -197,3 +197,11 @@ form.search { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(
 form.search .field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
 form.search select.find, form.search input.find { width: 100%; min-height: 60px; font: inherit; font-size: 16px; }
 ul.links span.row { display: flex; justify-content: space-between; gap: 1rem; min-height: 60px; align-items: center; }
+/* Review of W-0118 and W-0126: these pages hold body text at 16px, give full-width controls the
+   78px edge size (Rule 2), and outline controls at 3:1 or more (Rule 7). The rest of the site
+   is W-0128. */
+main.r16, main.r16 .notes { font-size: 16px; }
+main.r16 form.search select.find, main.r16 form.search input.find { min-height: 78px; }
+main.r16 details.perf-box summary { min-height: 78px; box-sizing: border-box; }
+main.r16 .find, main.r16 .seg { border-color: var(--text-secondary); }
+main.r16 .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }

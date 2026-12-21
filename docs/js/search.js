@@ -86,7 +86,10 @@ function main(data) {
       (!set || r.set === set) &&
       (!segue || (segue === "out" ? r.out : segue === "in" ? r.into : !r.out && !r.into)));
     const showsHit = new Set(hit.map((r) => r.at));
-    total.textContent = `${hit.length} performances in ${showsHit.size} shows`;
+    const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    total.textContent = from > to
+      ? `The years run backwards: from ${from} to ${to}`
+      : `${plural(hit.length, "performance")} in ${plural(showsHit.size, "show")}`;
 
     const group = field("group").value;
     const groups = new Map();

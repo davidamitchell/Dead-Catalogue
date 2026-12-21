@@ -67,9 +67,10 @@
   5. W-0125 method text behind a closed panel, first on Show map
   6. W-0099 song resource pages, then W-0121 song name addresses, W-0115 every performance on a song page, W-0116 songs landing gaps and find box, W-0119 average debut year per show, W-0117 random show and on this date, W-0120 bustouts list, W-0118 shows by weekday
   7. W-0126 setlist search
-  8. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
-  9. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types, W-0105 relationships; the gaps noted on W-0060 to W-0064
-  10. Deferred to later phases: W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
+  8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21)
+  9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
+  10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types, W-0105 relationships; the gaps noted on W-0060 to W-0064
+  11. Deferred to later phases: W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
@@ -2957,7 +2958,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0118
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2976,6 +2977,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: W-0126's setlist search could take weekday as a later filter.
 - 2026-12-21: Built as its own page, weekdays.html, from data/shows.json (no data change), linked from the home list and One show. It gives shows per weekday (count, share, bar), seven weekday buttons (kept in the address with replaceState), the 10 songs in the most shows on that weekday with their share there and across all shows, and every show on that weekday in a closed list, each linked to One show. Cross-checked in Python: Monday to Sunday 205, 220, 242, 243, 376, 424, 389; Tuesday top three Sugar Magnolia 37%, Me And My Uncle 35%, Not Fade Away 31%, as the page shows. No target under 60px and no page-level scroll at 390px or 320px. Awaits review.
+- 2026-12-21: Independent review passed the Outcome; every recomputed figure matched. Its findings were fixed on this page: body text 16px, control outlines at the secondary text colour (5.7:1 light, 6.4:1 dark), the "Every ... show" summary is 78px at the screen edge. The site-wide 15px text and 1.3:1 control outlines are W-0128. Done.
 
 ---
 
@@ -3150,7 +3152,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 ## W-0126
 
-status: active
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -3168,6 +3170,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. Left out of this slice: grouping by venue (1,051 uncanonicalised venue strings until W-0068), keeping the search in the address (W-0102), and Savant's full filter set.
 - 2026-12-21: Built as search.html from data/shows.json (no data change), linked from the home list. Filters: song, song before, song after (same set; segments can be neighbours but are not rows), set, segue (into the next, in from the last, neither), year range; group by song, show or year; "N performances in M shows"; 100 groups then "Show more". Show rows link to One show with the song marked. Filters kept in the address with replaceState (Back leaves in one press; a filtered address opens the same search). An unknown song name says so. Cross-checked in Python: Scarlet Begonias segueing into Fire On The Mountain is 238 performances in 238 shows; Dark Star 1972 to 1974 is 65 in 56. No control under 60px, no page-level scroll at 390px or 320px. Awaits review.
+- 2026-12-21: Independent review passed the Outcome; every recomputed figure matched. Its findings were fixed on this page: body text 16px, control outlines at the secondary text colour (5.7:1 light, 6.4:1 dark), the full-width fields are 78px at the screen edge; a reversed year range says so; counts of 1 read "1 performance in 1 show". The site-wide 15px text and 1.3:1 control outlines are W-0128. Done.
 
 ---
 
@@ -3192,3 +3195,22 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 - 2026-12-21: Added. Independent review 2026-12-21 judged it valid. Not a UI story, so it waits until the owner lifts the UI-only limit. A comparison view (two shows, years or versions side by side) depends on its result; see the note on W-0099.
 
 ---
+
+## W-0128
+
+status: needing_refinement
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+Every page of the site sets body text at 16px or more and outlines its controls at 3:1 contrast or more against the page, in light and dark themes (interface-design Rules 6 and 7).
+
+### Context
+
+Found by the independent review of W-0118 and W-0126, 2026-12-21: site.css sets body text at 15px and notes at 13px, and controls are outlined in the rule colour (#e2e2e2 on white, 1.29:1; #383838 on #191919, 1.49:1); the pressed state of a button group is marked by a fill at 1.08:1. Weekdays and Setlist search already meet both rules through a page class; the rest of the site does not.
+
+### Notes
+
+- 2026-12-21: Added from the review. Needs refinement: whether the change is one site-wide token change or page by page, and how it is checked on every page.
+
