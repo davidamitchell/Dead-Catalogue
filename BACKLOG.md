@@ -2976,9 +2976,9 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0119
 
-status: ready
+status: active
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -2993,6 +2993,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 ### Notes
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Built in the One show page script from data/shows.json (no data change): a stats row "Average debut year of its songs", the mean and "newer than N% of shows" (share of shows with a lower mean, rounded down). Segments left out, a repeated song counted once; debut year is the first year in the data. Glossary entry added. Cross-checked in Python: 1977-05-08 is 1971.3 and 36%, 1995-07-09 is 1982.8 and 99%, as the page shows. Awaits the batch review.
 
 ---
 

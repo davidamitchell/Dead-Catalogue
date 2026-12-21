@@ -7,7 +7,25 @@ const marked = new URLSearchParams(location.search).get("song");
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ROW = 24;
-const state = { data: null, at: 0 };
+const state = { data: null, at: 0, ages: null };
+
+// Debut years (W-0119): each song's first year in the data, each show's mean over its songs
+// (segments left out, each song once), and every show's mean sorted for the percentile.
+function debuts(data) {
+  const first = new Map();
+  const means = data.shows.map(([date, , , , , sets]) => {
+    const songs = new Set(sets.flatMap(([, rows]) => rows).filter((r) => !r[2]).map((r) => r[0]));
+    for (const s of songs) if (!first.has(s)) first.set(s, +date.slice(0, 4));
+    return songs;
+  }).map((songs) => songs.size ? [...songs].reduce((a, s) => a + first.get(s), 0) / songs.size : null);
+  return { means, sorted: means.filter((m) => m !== null).sort((a, b) => a - b) };
+}
+
+function percentile(sorted, x) {
+  let lo = 0, hi = sorted.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (sorted[mid] < x) lo = mid + 1; else hi = mid; }
+  return Math.floor(100 * lo / sorted.length);
+}
 
 function el(name, attrs = {}, parent = null) {
   const node = document.createElementNS(SVG_NS, name);
@@ -30,6 +48,13 @@ function draw() {
   document.getElementById("title").textContent = `${date}${n > 1 ? ` (show ${n})` : ""} · ${venue}`;
   const songs = sets.flatMap(([, rows]) => rows).filter((r) => !r[2]).length;
   document.getElementById("sub").textContent = `${place}${place ? " · " : ""}${songs} songs${released ? " · officially released (all or part)" : ""}`;
+  const stats = document.getElementById("stats");
+  stats.replaceChildren();
+  const mean = state.ages.means[state.at];
+  if (mean !== null) {
+    html("dt", "Average debut year of its songs", stats);
+    html("dd", `${mean.toFixed(1)}, newer than ${percentile(state.ages.sorted, mean)}% of shows`, stats);
+  }
   document.getElementById("arcs-sub").textContent = `Songs of ${date} in the order played; arcs join segues and returns`;
   document.getElementById("pick").value = date;
   document.getElementById("prev").disabled = state.at === 0;
@@ -101,6 +126,7 @@ async function main() {
     const res = await fetch("data/shows.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    state.ages = debuts(state.data);
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;

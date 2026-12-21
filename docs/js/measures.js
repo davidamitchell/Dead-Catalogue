@@ -222,6 +222,13 @@ const MEASURES = [
     low: "Short gaps: songs played show after show.",
     pages: ["turnover"],
   },
+  {
+    id: "debut-year", name: "Average debut year",
+    counts: "For each song in a show (segments left out, a song played twice counted once), the year it was first played in the data; the show's figure is the mean. The percentile is the share of all shows with a setlist whose mean is lower.",
+    high: "The show leaned on songs that were new at the time.",
+    low: "The show leaned on songs from the band's early years.",
+    pages: ["show"],
+  },
 ];
 
 const PAGE_NAMES = {
