@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setlist search · Dead Catalogue</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="songs/index.html">Songs</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="lengths.html">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Setlist search</h1>
+    <form class="search" id="form" autocomplete="off">
+      <div class="field"><label for="song">Song</label><input type="search" id="song" class="find" list="names" placeholder="any song"></div>
+      <div class="field"><label for="before">Song before it</label><input type="search" id="before" class="find" list="names" placeholder="any"></div>
+      <div class="field"><label for="after">Song after it</label><input type="search" id="after" class="find" list="names" placeholder="any"></div>
+      <div class="field"><label for="set">Set</label><select id="set" class="find"><option value="">Any set</option></select></div>
+      <div class="field"><label for="segue">Segue</label><select id="segue" class="find">
+        <option value="">Any</option>
+        <option value="out">Segues into the next song</option>
+        <option value="in">Comes in from a segue</option>
+        <option value="none">No segue either side</option>
+      </select></div>
+      <div class="field"><label for="from">From year</label><input type="number" id="from" class="find" inputmode="numeric"></div>
+      <div class="field"><label for="to">To year</label><input type="number" id="to" class="find" inputmode="numeric"></div>
+      <div class="field"><label for="group">Group by</label><select id="group" class="find">
+        <option value="song">Song</option><option value="show">Show</option><option value="year">Year</option>
+      </select></div>
+      <datalist id="names"></datalist>
+    </form>
+    <p class="chart-sub" id="total" aria-live="polite"></p>
+    <ul class="links" id="results"></ul>
+    <button type="button" class="step text" id="more" hidden>Show more</button>
+    <div class="notes" id="notes"></div>
+    <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
+  </main>
+  <script src="js/search.js"></script>
+</body>
+</html>

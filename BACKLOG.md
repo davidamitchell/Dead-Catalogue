@@ -3150,7 +3150,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 ## W-0126
 
-status: ready
+status: active
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -3167,6 +3167,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 ### Notes
 
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. Left out of this slice: grouping by venue (1,051 uncanonicalised venue strings until W-0068), keeping the search in the address (W-0102), and Savant's full filter set.
+- 2026-12-21: Built as search.html from data/shows.json (no data change), linked from the home list. Filters: song, song before, song after (same set; segments can be neighbours but are not rows), set, segue (into the next, in from the last, neither), year range; group by song, show or year; "N performances in M shows"; 100 groups then "Show more". Show rows link to One show with the song marked. Filters kept in the address with replaceState (Back leaves in one press; a filtered address opens the same search). An unknown song name says so. Cross-checked in Python: Scarlet Begonias segueing into Fire On The Mountain is 238 performances in 238 shows; Dark Star 1972 to 1974 is 65 in 56. No control under 60px, no page-level scroll at 390px or 320px. Awaits review.
 
 ---
 

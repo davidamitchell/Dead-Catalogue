@@ -192,3 +192,8 @@ button.step { min-width: 78px; min-height: 78px; }
 /* Weekdays (W-0118): tables at body size; seven weekday buttons wrap at 320px. */
 table.wk { font-size: 16px; }
 .seg.days button { min-height: 78px; min-width: 78px; font-size: 1rem; }
+/* Setlist search (W-0126): one field per line on a phone, every control 60px. */
+form.search { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem 1rem; margin: 1rem 0; }
+form.search .field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+form.search select.find, form.search input.find { width: 100%; min-height: 60px; font: inherit; font-size: 16px; }
+ul.links span.row { display: flex; justify-content: space-between; gap: 1rem; min-height: 60px; align-items: center; }
