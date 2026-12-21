@@ -189,3 +189,6 @@ table.perf td a { display: inline-block; min-height: 60px; padding-top: 1rem; }
 table.perf td a { min-width: 60px; }
 table.perf td:first-child a { white-space: nowrap; min-width: 78px; min-height: 78px; padding-top: 1.6rem; box-sizing: border-box; }
 button.step { min-width: 78px; min-height: 78px; }
+/* Weekdays (W-0118): tables at body size; seven weekday buttons wrap at 320px. */
+table.wk { font-size: 16px; }
+.seg.days button { min-height: 78px; min-width: 78px; font-size: 1rem; }

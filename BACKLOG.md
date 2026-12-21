@@ -2957,7 +2957,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0118
 
-status: ready
+status: active
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2975,6 +2975,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: W-0126's setlist search could take weekday as a later filter.
+- 2026-12-21: Built as its own page, weekdays.html, from data/shows.json (no data change), linked from the home list and One show. It gives shows per weekday (count, share, bar), seven weekday buttons (kept in the address with replaceState), the 10 songs in the most shows on that weekday with their share there and across all shows, and every show on that weekday in a closed list, each linked to One show. Cross-checked in Python: Monday to Sunday 205, 220, 242, 243, 376, 424, 389; Tuesday top three Sugar Magnolia 37%, Me And My Uncle 35%, Not Fade Away 31%, as the page shows. No target under 60px and no page-level scroll at 390px or 320px. Awaits review.
 
 ---
 
