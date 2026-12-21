@@ -33,6 +33,9 @@ function draw() {
   svg.replaceChildren();
   const pts = song.points;
   const y0 = pts[0][0].slice(0, 4), y1 = pts[pts.length - 1][0].slice(0, 4);
+  document.getElementById("plot-sub").textContent = state.mode === "band"
+    ? `Length of ${song.name} (minutes): median and 10th to 90th percentile by year, ${y0} to ${y1}`
+    : `Length of each performance of ${song.name} (minutes), ${y0} to ${y1}`;
   const t0 = Math.min(+y0, +y1 - 4), t1 = +y1 + 1;
   // The axis tops out a little above the 99th percentile; longer times sit on the top edge as open rings.
   const sorted = pts.map((p) => p[1]).sort((a, b) => a - b);
@@ -147,6 +150,7 @@ function drawCoverage() {
   }
   document.getElementById("cov-first").textContent = cov[0][0];
   document.getElementById("cov-last").textContent = cov[cov.length - 1][0];
+  document.getElementById("cov-sub").textContent = `Share of each year's song performances that have a time (%), ${cov[0][0]} to ${cov[cov.length - 1][0]}`;
 }
 
 function pick(name) {

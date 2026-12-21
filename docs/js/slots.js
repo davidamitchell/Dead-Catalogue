@@ -113,6 +113,7 @@ function drawSong() {
     bar.style.height = `${(n / max) * 100}%`;
     bar.title = `${i * 10} to ${(i + 1) * 10}% of the way through the show: ${n} plays`;
   });
+  document.getElementById("hist-sub").textContent = `Plays of ${song.name} by tenth of the show (count), first song to last, all years`;
   hist.setAttribute("aria-label", `Plays of ${song.name} by tenth of the show, first to last: ${song.position.join(", ")}`);
 
   const head = document.getElementById("table-head");

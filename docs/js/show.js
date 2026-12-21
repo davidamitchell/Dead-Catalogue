@@ -28,6 +28,7 @@ function draw() {
   document.getElementById("title").textContent = `${date}${n > 1 ? ` (show ${n})` : ""} · ${venue}`;
   const songs = sets.flatMap(([, rows]) => rows).filter((r) => !r[2]).length;
   document.getElementById("sub").textContent = `${place}${place ? " · " : ""}${songs} songs${released ? " · officially released (all or part)" : ""}`;
+  document.getElementById("arcs-sub").textContent = `Songs of ${date} in the order played; arcs join segues and returns`;
   document.getElementById("pick").value = date;
   document.getElementById("prev").disabled = state.at === 0;
   document.getElementById("next").disabled = state.at === state.data.shows.length - 1;

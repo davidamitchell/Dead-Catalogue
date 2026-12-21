@@ -37,19 +37,23 @@
         <button type="button" data-cal="released" aria-pressed="false">Officially released</button>
       </span>
     </div>
+    <p class="chart-sub" id="weeks-sub"></p>
     <section class="chart"><canvas id="weeks"></canvas></section>
     <p class="muted" id="week-note">One row per year, one cell per week; darker means more shows that week. Tap a cell for its shows.</p>
 
     <h2>The biggest songs, year by year</h2>
     <p class="muted" id="bump-note"></p>
+    <p class="chart-sub" id="bump-sub">Share of each year's shows that played the song (%), 1965 to 1995</p>
     <div class="multiples" id="bump-box"></div>
 
     <h2>Songs per show</h2>
     <p class="muted" id="length-note"></p>
+    <p class="chart-sub" id="length-sub">Songs per show (count): median, middle half and range, by year, 1965 to 1995</p>
     <section class="chart"><svg id="length" role="img"></svg></section>
 
     <h2>Officially released</h2>
     <p class="muted" id="release-note"></p>
+    <p class="chart-sub" id="release-sub">Share of each year's shows tagged as officially released (%), 1965 to 1995</p>
     <div class="scroll"><table><tbody id="releases"></tbody></table></div>
     <p id="release-list" class="muted"></p>
 

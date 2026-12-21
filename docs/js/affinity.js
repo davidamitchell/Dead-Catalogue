@@ -48,6 +48,7 @@ function visible(p) {
 function draw() {
   const w = state.data.windows[state.window];
   const n = w.songs.length;
+  document.getElementById("matrix-sub").textContent = `Shows together against chance (standardised difference), pairs of the ${n} most played songs, ${state.window}`;
   const canvas = document.getElementById("matrix");
   const width = Math.round(canvas.parentElement.clientWidth);
   const labels = width >= 700;

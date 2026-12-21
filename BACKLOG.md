@@ -3056,7 +3056,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 ## W-0123
 
-status: ready
+status: active
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -3073,6 +3073,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 ### Notes
 
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. It comes before the method panel, whose first screen assumes a subtitle.
+- 2026-12-21: Started and built: 22 subtitles on 13 pages (class `chart-sub`, 16px), each naming measure, unit and period; those whose measure or period changes (Across weekly calendar, Affinity window, Song length song and mode, Oddities measure, One show date, Slots song, Set two decade, Turnover's years, Year in review year) are set by the script on each draw. Tables without a chart (Slots leaders, Walker, Suites) get none. The version B pages are left out (W-0092 experiment).
 
 ---
 

@@ -68,6 +68,8 @@ function drawCalendar(year, shows) {
 function draw() {
   const years = Object.keys(state.data.years);
   const year = state.year;
+  document.getElementById("cal-sub").textContent = `Show days in ${year}, by week`;
+  document.getElementById("months-sub").textContent = `Shows per month (count), ${year}`;
   const y = state.data.years[year];
   const prev = state.data.years[String(+year - 1)];
   document.getElementById("year").textContent = year;

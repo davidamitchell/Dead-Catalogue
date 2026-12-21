@@ -83,6 +83,7 @@ function drawTimeline() {
     const t = el("text", { x: M.left - 8, y: y(v) + 4, "text-anchor": "end" }, axis);
     t.textContent = era ? v : v > 0 ? `+${v}` : v;
   }
+  document.getElementById("plot-sub").textContent = `${era ? `Odder than this share of shows within ${state.data.notes.prior_months} months either side (%)` : `Surprise above the ${state.data.notes.prior_months} months before (bits per song)`}, by show date, ${all[0].date.slice(0, 4)} to ${all[all.length - 1].date.slice(0, 4)}`;
   const yTitle = el("text", { x: M.left + 4, y: 12 }, axis);
   yTitle.textContent = era
     ? `Odder than this % of shows within ${state.data.notes.prior_months} months either side`

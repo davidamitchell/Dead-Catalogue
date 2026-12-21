@@ -31,6 +31,7 @@ function draw() {
   document.getElementById("summary").textContent =
     `${d.sets} second sets; ${d.with_drums} (${share}%) had Drums or Space. ` +
     (d.with_drums ? `Typically ${median(d.before)} songs before them and ${median(d.after)} after.` : "");
+  document.getElementById("flow-sub").textContent = `Share of second sets with each song at each step (%; around Drums and Space, of the sets that had them), ${state.decade}`;
   const flow = document.getElementById("flow");
   flow.replaceChildren();
   state.data.stages.forEach((stage, i) => {

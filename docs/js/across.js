@@ -82,6 +82,7 @@ function drawWeeks() {
       ? shows.map((s) => `${s[0]} ${s[2]}${s[5] ? " (released)" : ""}`).join("; ")
       : `No ${state.cal === "released" ? "released " : ""}shows in week ${w + 1} of ${years[r]}.`;
   };
+  document.getElementById("weeks-sub").textContent = `${state.cal === "released" ? "Officially released shows" : "Shows"} per week (count), ${years[0]} to ${years[years.length - 1]}`;
   for (const b of document.querySelectorAll("[data-cal]")) b.setAttribute("aria-pressed", String(b.dataset.cal === state.cal));
 }
 

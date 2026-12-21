@@ -58,6 +58,7 @@ function drawFootprint() {
   // Years with too few shows to compare are left out of the charts and marked in the table.
   const big = f.filter((r) => r[4] >= small);
   // Lay out all three boxes before measuring, so each is drawn at its own width.
+  document.getElementById("footprint-sub").textContent = `By year, ${big[0][0]} to ${big[big.length - 1][0]}; years with fewer than ${small} shows left out`;
   const boxes = [0, 1, 2].map(() => html("section", null, box, "chart"));
   lineChart(boxes[0], `Different songs in ${small} shows`, big.map((r) => [r[0], r[5]]), (v) => Math.round(v));
   lineChart(boxes[1], "Effective number of songs", big.map((r) => [r[0], r[2]]), (v) => Math.round(v));
