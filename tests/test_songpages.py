@@ -61,3 +61,13 @@ def test_a_song_is_reached_at_its_name_and_at_its_id():
     pages = song_pages(shows, SEGMENTS, length_min_song=3, min_expected=3)
     assert pages["uncle-john-s-band.html"] == pages["jb-1.html"]
     assert '<a href="uncle-john-s-band.html">' in pages["index.html"]
+
+
+def test_every_performance_gives_its_gap_in_shows_and_in_days():
+    c = song_pages(SHOWS, SEGMENTS, length_min_song=3, min_expected=3)["c.html"]
+    table = c[c.index('<table class="perf">') :]
+    assert '<span class="g-shows">debut</span>' in table
+    # C at 1970-01-01 then 1975-01-01: one show between, 1,826 days.
+    assert '<span class="g-shows">1</span><span class="g-days">1826 days</span>' in table
+    # The date links to the show with the song marked.
+    assert 'href="../show.html?song=C#1975-01-01"' in table

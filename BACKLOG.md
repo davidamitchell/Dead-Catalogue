@@ -2883,7 +2883,7 @@ Owner, 2026-12-20: "Another thought for a future consideration is MCP how can I 
 
 ## W-0115
 
-status: ready
+status: active
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2901,6 +2901,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
+- 2026-12-21: Built: each song page has a closed "Every performance" box (date linked to the show with the song marked, venue, set, before and after with segue marks, gap since the previous performance). The gap setting (shows or days) sits inside the box and is kept in the address now (replaceState, ahead of the shared module), so back leaves the page in one press. Checked on an emulated iPhone 13: no history entry added, page width 390. Awaits the batch review.
 
 ---
 

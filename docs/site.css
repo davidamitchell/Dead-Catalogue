@@ -178,3 +178,8 @@ dl.stats { display: grid; grid-template-columns: minmax(0, max-content) minmax(0
 dl.stats dt { color: var(--text-secondary); }
 dl.stats dd { margin: 0; overflow-wrap: anywhere; }
 svg.mini { width: 100%; height: auto; display: block; }
+/* Every performance on a song page (W-0115): both gaps are in the page; the setting picks one. */
+#perf[data-gap="shows"] .g-days, #perf[data-gap="days"] .g-shows { display: none; }
+.gap-units button { min-height: 78px; min-width: 78px; padding: 0 1rem; font-size: 1rem; }
+details.perf-box summary { padding: 1.4rem 0; font-weight: 600; cursor: pointer; }
+table.perf td a { display: inline-block; min-height: 44px; padding-top: 0.6rem; }

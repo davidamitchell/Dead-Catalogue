@@ -14,11 +14,15 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from collections.abc import Callable
+from datetime import date
 from html import escape
+from itertools import groupby
 from pathlib import Path
+from urllib.parse import quote
 
 from src.repertoire import SongLife, song_lives
-from src.showbook import Show
+from src.showbook import Play, Show
 from src.slots import SLOTS, song_slots
 from src.transitions import count_transitions
 
@@ -57,7 +61,7 @@ SORTS = (
 )
 
 
-def page(title: str, body: str, current: str = "", canonical: str = "") -> str:
+def page(title: str, body: str, current: str = "", canonical: str = "", script: str = "") -> str:
     """The one template: head, the site's navigation (paths relative to the pages folder, one level below the site), body."""
     links = "\n    ".join(
         f'<a href="../{href}"{' aria-current="page"' if href == current else ""}>{escape(name)}</a>'
@@ -78,6 +82,7 @@ def page(title: str, body: str, current: str = "", canonical: str = "") -> str:
   <main class="res">
 {body}
   </main>
+{script}
 </body>
 </html>
 """
@@ -166,6 +171,84 @@ def _year_chart(life: SongLife, shows_per_year: dict[int, int]) -> str:
     )
 
 
+def show_href(show: Show, name: str) -> str:
+    """The show's page with this song marked in it (show.js reads `song`)."""
+    where = show.date if show.number == 1 else f"{show.date}-{show.number}"
+    return f"../show.html?song={quote(name)}#{where}"
+
+
+GAP_SCRIPT = """  <script>
+  // The gap setting (W-0115): shows or days, kept in the address with replaceState, so the
+  // back button still leaves the page in one press. Without a script the gap is in shows.
+  (() => {
+    const box = document.getElementById("perf");
+    const set = (unit) => {
+      box.dataset.gap = unit;
+      for (const b of document.querySelectorAll("[data-unit]")) b.setAttribute("aria-pressed", String(b.dataset.unit === unit));
+      const url = new URL(location.href);
+      if (unit === "days") url.searchParams.set("gap", "days"); else url.searchParams.delete("gap");
+      history.replaceState(null, "", url);
+    };
+    for (const b of document.querySelectorAll("[data-unit]")) b.onclick = () => set(b.dataset.unit);
+    document.querySelector(".gap-units").hidden = false;
+    set(new URL(location.href).searchParams.get("gap") === "days" ? "days" : "shows");
+  })();
+  </script>"""
+
+
+def performances(
+    life: SongLife,
+    rows: list[tuple[Show, Play, Play | None, Play | None]],
+    lives: dict[str, SongLife],
+    song_href: Callable[[str], str],
+) -> str:
+    """Every performance of a song (W-0115): date, venue, set, the rows before and after it in
+    the set with segue marks, and the gap since the previous performance in shows (Repertoire's
+    count of shows with a setlist between plays) and in days."""
+
+    def neighbour(p: Play | None, edge: str) -> str:
+        if p is None:
+            return f'<span class="muted">{edge}</span>'
+        name = escape(p.name)
+        return f'<a href="{song_href(p.song)}">{name}</a>' if p.song in lives else name
+
+    out = []
+    previous: Show | None = None
+    gaps = iter(life.gaps)
+    for show, p, prev, nxt in rows:
+        if previous is None:
+            shows_gap = days_gap = "debut"
+        elif previous is show:
+            shows_gap = days_gap = "same show"
+        else:
+            shows_gap = str(next(gaps))
+            days = (date.fromisoformat(show.date) - date.fromisoformat(previous.date)).days
+            days_gap = f"{days} days" if days != 1 else "1 day"
+        into = " &gt;" if prev is not None and prev.segue else ""
+        out_mark = " &gt;" if p.segue else ""
+        out.append(
+            f'      <tr><td><a href="{show_href(show, life.name)}">{show.date}</a></td>'
+            f"<td>{escape(show.venue)}</td><td>{escape(p.set_label or 'No set label')}</td>"
+            f"<td>{neighbour(prev, 'set start')}{into}</td><td>{out_mark.strip()} {neighbour(nxt, 'set end')}</td>"
+            f'<td class="num"><span class="g-shows">{shows_gap}</span><span class="g-days">{days_gap}</span></td></tr>'
+        )
+        previous = show
+    return f"""    <h2>Every performance</h2>
+    <p class="chart-sub">{len(rows)} performances in {life.shows} shows, {life.first[:4]} to {life.last[:4]}; gap since the previous one</p>
+    <details class="perf-box"><summary>Every performance ({len(rows)})</summary>
+    <div class="gap-units seg" role="group" aria-label="Gap counted in" hidden>
+      <button type="button" data-unit="shows" aria-pressed="true">Gap in shows</button>
+      <button type="button" data-unit="days" aria-pressed="false">Gap in days</button>
+    </div>
+    <div class="scroll" id="perf" data-gap="shows"><table class="perf">
+      <thead><tr><th>Date</th><th>Venue</th><th>Set</th><th>Before</th><th>After</th><th class="num">Gap</th></tr></thead>
+      <tbody>
+{chr(10).join(out)}
+      </tbody>
+    </table></div>
+    </details>"""
+
+
 def song_pages(
     shows: list[Show],
     non_song: frozenset[str],
@@ -194,6 +277,16 @@ def song_pages(
             for b in present:
                 if a != b:
                     together[a][b] += 1
+    # Every performance, in show order: the show, the play's set, and its neighbours in the set.
+    played: dict[str, list[tuple[Show, Play, Play | None, Play | None]]] = {s: [] for s in lives}
+    for show in sorted(shows, key=lambda s: (s.date, s.number)):
+        for _, set_plays in groupby(show.plays, key=lambda p: p.set_label):
+            in_set = list(set_plays)
+            for i, p in enumerate(in_set):
+                if p.song in lives:
+                    prev = in_set[i - 1] if i else None
+                    nxt = in_set[i + 1] if i + 1 < len(in_set) else None
+                    played[p.song].append((show, p, prev, nxt))
     before: dict[str, Counter[str]] = {song: Counter() for song in lives}
     after: dict[str, Counter[str]] = {song: Counter() for song in lives}
     for (a, b), edge in found.edges.items():
@@ -310,9 +403,10 @@ def song_pages(
     <p class="chart-sub">The songs most often in the same show (shows)</p>
 {linked(top(together[song]), "It never shared a show with another song.")}
 {chr(10).join(charts)}
+{performances(life, played[song], lives, song_href)}
 {more("../glossary.html", "What each measure means")}"""
         # The page lives at its name address; its id address serves the same page (W-0121).
-        html_text = page(life.name, body, canonical=song_href(song))
+        html_text = page(life.name, body, canonical=song_href(song), script=GAP_SCRIPT)
         pages[song_href(song)] = html_text
         pages[f"{song}.html"] = html_text
 

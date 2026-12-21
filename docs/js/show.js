@@ -3,6 +3,8 @@
 // Reads data/shows.json, built by `python -m src.main site`.
 "use strict";
 
+const marked = new URLSearchParams(location.search).get("song");
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ROW = 24;
 const state = { data: null, at: 0 };
@@ -78,6 +80,12 @@ function draw() {
     el("circle", { cx: x0, cy: r.y, r: 4, fill: r.segment ? "var(--text-secondary)" : "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
     const t = el("text", { x: x0 + 12, y: r.y + 4, fill: r.segment ? "var(--text-secondary)" : "var(--text-primary)" }, svg);
     t.textContent = names[r.song] + (r.segue ? " >" : "");
+    // A song named in the address (?song=, from a song page) is marked: a ring and bold text.
+    if (marked && names[r.song] === marked) {
+      t.setAttribute("font-weight", 700);
+      el("circle", { cx: x0, cy: r.y, r: 9, fill: "none", stroke: "var(--surface-1)", "stroke-width": 5 }, svg);
+      el("circle", { cx: x0, cy: r.y, r: 9, fill: "none", stroke: "var(--text-primary)", "stroke-width": 2.5 }, svg);
+    }
   }
   svg.setAttribute("aria-label", `Setlist of ${date} with segue and return arcs`);
 }
