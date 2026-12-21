@@ -12,6 +12,7 @@ needs `length_min_song` timed performances), neighbours as Song walker does
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from html import escape
 from pathlib import Path
@@ -56,7 +57,7 @@ SORTS = (
 )
 
 
-def page(title: str, body: str, current: str = "") -> str:
+def page(title: str, body: str, current: str = "", canonical: str = "") -> str:
     """The one template: head, the site's navigation (paths relative to the pages folder, one level below the site), body."""
     links = "\n    ".join(
         f'<a href="../{href}"{' aria-current="page"' if href == current else ""}>{escape(name)}</a>'
@@ -68,7 +69,7 @@ def page(title: str, body: str, current: str = "") -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)} · Dead Catalogue</title>
-  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../site.css">{f'{chr(10)}  <link rel="canonical" href="{canonical}">' if canonical else ""}
 </head>
 <body>
   <header class="site"><nav>
@@ -87,8 +88,19 @@ def more(href: str, text: str) -> str:
     return f'    <ul class="links"><li><a href="{href}"><span>{escape(text)}</span></a></li></ul>'
 
 
-def song_href(song: str) -> str:
-    return f"{song}.html"
+def slug(name: str) -> str:
+    """An address made from a song's name (W-0121): lower case, runs of other characters as one
+    hyphen, so "Ain't It Crazy (The Rub)" is "ain-t-it-crazy-the-rub"."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def addresses(lives: dict[str, SongLife]) -> dict[str, str]:
+    """Each song's name address; a name whose address another song already has keeps its id."""
+    taken: Counter[str] = Counter(slug(life.name) for life in lives.values())
+    return {
+        song: (slug(life.name) if taken[slug(life.name)] == 1 and slug(life.name) else song)
+        for song, life in lives.items()
+    }
 
 
 def _minutes(seconds: float) -> str:
@@ -163,6 +175,11 @@ def song_pages(
 ) -> dict[str, str]:
     """Every song page and the landing pages, as file name to HTML."""
     lives = {life.song: life for life in song_lives(shows, non_song)}
+    named = addresses(lives)
+
+    def song_href(song: str) -> str:
+        return f"{named[song]}.html"
+
     slots = song_slots(shows, non_song)
     found = count_transitions(shows, non_song, min_expected)
     shows_per_year = Counter(int(s.date[:4]) for s in shows)
@@ -294,7 +311,10 @@ def song_pages(
 {linked(top(together[song]), "It never shared a show with another song.")}
 {chr(10).join(charts)}
 {more("../glossary.html", "What each measure means")}"""
-        pages[song_href(song)] = page(life.name, body)
+        # The page lives at its name address; its id address serves the same page (W-0121).
+        html_text = page(life.name, body, canonical=song_href(song))
+        pages[song_href(song)] = html_text
+        pages[f"{song}.html"] = html_text
 
     ordered = {
         "index.html": sorted(lives.values(), key=lambda x: (x.name.lower(), x.song)),

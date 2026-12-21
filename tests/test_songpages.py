@@ -54,3 +54,10 @@ def test_the_landing_pages_sort_without_a_script():
         assert "<script" not in pages[name]
     by_shows = pages["by-shows.html"]
     assert by_shows.index(">A<") < by_shows.index(">B<")  # 3 shows before 2
+
+
+def test_a_song_is_reached_at_its_name_and_at_its_id():
+    shows = [Show("1970-01-01", 1, "V", "P", (Play("jb-1", "Uncle John's Band", "Set 1", False),))]
+    pages = song_pages(shows, SEGMENTS, length_min_song=3, min_expected=3)
+    assert pages["uncle-john-s-band.html"] == pages["jb-1.html"]
+    assert '<a href="uncle-john-s-band.html">' in pages["index.html"]

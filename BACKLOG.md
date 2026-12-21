@@ -3019,9 +3019,9 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0121
 
-status: ready
+status: active
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -3036,6 +3036,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 ### Notes
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Started and built: each song page is written at `songs/<name address>.html` (lower case, other characters as one hyphen; a clash keeps the id) and the same page at `songs/<id>.html`, with a canonical link to the name address. Every link on the site's song pages uses the name address. No clashes among the 416 songs. Test added.
 
 ---
 
