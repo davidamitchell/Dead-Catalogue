@@ -3085,7 +3085,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 ## W-0124
 
-status: active
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -3103,12 +3103,13 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. The glossary entries and the "?" lines of the method panel come from one source so they cannot drift apart.
 - 2026-12-21: Started and built: `docs/glossary.html` renders 22 measures from `docs/js/measures.js`, the one source the method panel's "?" will also read; each entry has what it counts, high, low and the pages using it; `glossary.html#<id>` opens at a measure, and a find box filters. Every view page links to it under its notes; the home page lists it.
+- 2026-12-21: Batch review failed on coverage: 9 measures shown on pages were missing (not in the months before, never goes to, With and without chance, per 100 shows, Set two step share, how much is timed, officially released, songs per show, gaps between plays); added, 31 entries now. Segue share now gives each page's own definition. Done.
 
 ---
 
 ## W-0125
 
-status: active
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -3127,6 +3128,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. The other 14 pages are one follow-up item after the owner has seen this one; that item also brings one wording across the site for tested, not yet tested, and a reading of the picture (W-0113 proposal point 4). The purpose line is a draft until W-0097 has the owner's verdict.
 - 2026-12-21: Refined after the owner's 2026-12-21 answer on W-0097 ("I don't want the page to sit there and overly verbosely tell me why it exists"): the first screen loses its purpose line; the lead as data comes with W-0097. Prose stays available behind the panel, since he said not everything needs showing at once.
 - 2026-12-21: Started and built: Show map's opening paragraph and its notes moved into a closed `<details>` "How this is worked out" panel (counted, compared with, settings with values from the build, limits, measures from `docs/js/measures.js`). A 44px "?" beside each chart's subtitle (distance on the map, era) opens the panel at that measure without adding history. At 320 by 568 the map starts at 220px.
+- 2026-12-21: Batch review passed (first screen, closed panel, 44px "?", no history entries, text true to the code). Done. The other 14 pages are one follow-up item once the owner has seen this one.
 
 ---
 
