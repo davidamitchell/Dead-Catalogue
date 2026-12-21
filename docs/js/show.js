@@ -14,7 +14,8 @@ const state = { data: null, at: 0, ages: null };
 function debuts(data) {
   const first = new Map();
   const means = data.shows.map(([date, , , , , sets]) => {
-    const songs = new Set(sets.flatMap(([, rows]) => rows).filter((r) => !r[2]).map((r) => r[0]));
+    // A row whose name matched no song ("(unmatched)") has no debut and is left out.
+    const songs = new Set(sets.flatMap(([, rows]) => rows).filter((r) => !r[2] && !data.songs[r[0]].endsWith("(unmatched)")).map((r) => r[0]));
     for (const s of songs) if (!first.has(s)) first.set(s, +date.slice(0, 4));
     return songs;
   }).map((songs) => songs.size ? [...songs].reduce((a, s) => a + first.get(s), 0) / songs.size : null);
@@ -113,14 +114,14 @@ function draw() {
     }
   }
   svg.setAttribute("aria-label", `Setlist of ${date} with segue and return arcs`);
-  onThisDate(date, n);
+  onThisDate(date);
 }
 
 // On this date (W-0117): the shows on the same day and month in other years, each a link.
-function onThisDate(date, n) {
+function onThisDate(date) {
   const list = document.getElementById("otd");
   list.replaceChildren();
-  const same = state.data.shows.filter(([d, k]) => d.slice(5) === date.slice(5) && !(d === date && k === n));
+  const same = state.data.shows.filter(([d, k]) => d.slice(5) === date.slice(5) && d.slice(0, 4) !== date.slice(0, 4));
   document.getElementById("otd-head").hidden = same.length === 0;
   for (const [d, k, venue] of same) {
     const a = html("a", null, html("li", null, list));

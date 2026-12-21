@@ -212,6 +212,12 @@ GAP_SCRIPT = """  <script>
     const set = (unit) => {
       box.dataset.gap = unit;
       for (const b of document.querySelectorAll("[data-unit]")) b.setAttribute("aria-pressed", String(b.dataset.unit === unit));
+      // The sort links carry the setting, so changing the order keeps the gap unit.
+      for (const a of document.querySelectorAll("nav.sorts a")) {
+        const to = new URL(a.href);
+        if (unit === "days") to.searchParams.set("gap", "days"); else to.searchParams.delete("gap");
+        a.href = to;
+      }
       const url = new URL(location.href);
       if (unit === "days") url.searchParams.set("gap", "days"); else url.searchParams.delete("gap");
       history.replaceState(null, "", url);

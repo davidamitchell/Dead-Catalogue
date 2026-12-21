@@ -184,3 +184,8 @@ svg.mini { width: 100%; height: auto; display: block; }
 .gap-units button { min-height: 78px; min-width: 78px; padding: 0 1rem; font-size: 1rem; }
 details.perf-box summary { padding: 1.4rem 0; font-weight: 600; cursor: pointer; }
 table.perf td a { display: inline-block; min-height: 60px; padding-top: 1rem; }
+/* Batch review of W-0115..W-0120: links in tables and the show stepper sit near the screen
+   edge, so they get the 78px edge size (interface-design Rule 2); other table links 60px wide. */
+table.perf td a { min-width: 60px; }
+table.perf td:first-child a { white-space: nowrap; min-width: 78px; min-height: 78px; padding-top: 1.6rem; box-sizing: border-box; }
+button.step { min-width: 78px; min-height: 78px; }

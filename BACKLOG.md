@@ -2883,7 +2883,7 @@ Owner, 2026-12-20: "Another thought for a future consideration is MCP how can I 
 
 ## W-0115
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2902,12 +2902,13 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
 - 2026-12-21: Built: each song page has a closed "Every performance" box (date linked to the show with the song marked, venue, set, before and after with segue marks, gap since the previous performance). The gap setting (shows or days) sits inside the box and is kept in the address now (replaceState, ahead of the shared module), so back leaves the page in one press. Checked on an emulated iPhone 13: no history entry added, page width 390. Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
 
 ---
 
 ## W-0116
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2926,12 +2927,13 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
 - 2026-12-21: Built: each song on the landing pages gives its gap from its last performance to the last show in the data, in shows or days by the same setting as the song pages (kept in the address). A find box filters by name and says how many songs match. All 416 songs were already listed on one page in each order, so no page-size option was needed. Every find box is now at least 60px high (interface-design rule 1). Checked on an emulated iPhone 13, page width 390. Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
 
 ---
 
 ## W-0117
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2949,6 +2951,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: Built: a "Random show" button beside previous and next, and an "On this date" list under the chart (shows on the same day and month in other years, each a 78px link row). Following one of those links adds a history entry and Back returns to the show before; previous, next and random replace the address as before. The step buttons on every page are now 60px (interface-design rule 1); One show, Repertoire and Year in review still fit 320px. Checked on an emulated iPhone 13. Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
 
 ---
 
@@ -2977,7 +2980,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0119
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2995,12 +2998,13 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: Built in the One show page script from data/shows.json (no data change): a stats row "Average debut year of its songs", the mean and "newer than N% of shows" (share of shows with a lower mean, rounded down). Segments left out, a repeated song counted once; debut year is the first year in the data. Glossary entry added. Cross-checked in Python: 1977-05-08 is 1971.3 and 36%, 1995-07-09 is 1982.8 and 99%, as the page shows. Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
 
 ---
 
 ## W-0120
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -3019,12 +3023,13 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
 - 2026-12-21: Built as songs/bustouts.html, linked from the songs landing pages: the 100 shows that brought a song back after the longest gap. Both rankings (gap in shows, gap in days) are in the page; the gap setting picks one and is kept in the address. A row names each song whose gap would itself put the show on the list (at least the 100th row's gap), so short returns do not crowd it. Dates link to the show with the top song marked; songs link to their pages. Table links are now 60px high (interface-design rule 1). First by shows: 1990-03-22 Hey Jude (1,501 shows); by days: 1993-12-08 I'm A King Bee (8,029 days). Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
 
 ---
 
 ## W-0121
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -3042,6 +3047,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
 - 2026-12-21: Started and built: each song page is written at `songs/<name address>.html` (lower case, other characters as one hyphen; a clash keeps the id) and the same page at `songs/<id>.html`, with a canonical link to the name address. Every link on the site's song pages uses the name address. No clashes among the 416 songs. Test added.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
 
 ---
 
