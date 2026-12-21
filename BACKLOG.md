@@ -2506,7 +2506,7 @@ Owner, 2026-12-21 (voice, as transcribed), answering whether a lead can be a fin
 
 ## W-0098
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2523,6 +2523,7 @@ Owner, 2026-12-19: "when a show is selected there's nothing in the chart that te
 - 2026-12-20: It answers the second idea (2026-12-19): "Don't let the user lose their place". The chart in question is the one where a show is selected, read with the owner's reply to that idea; which pages that covers is checked at refinement.
 - 2026-12-20: Refined to ready. Spike, read from the scripts and corrected by review: Oddities and Runs enlarge the selected dot and change its colour, Show map enlarges, recolours and outlines it, Song length rings it while touched; none labels it. Year in review B has no selection. Keeping a selection in the address and what back does is W-0102.
 - 2026-12-21: Started and built: a shared `docs/js/mark.js` redraws the selected item last, with a ring on a page-coloured halo and a date or name label, on Oddities, Show map, Runs, Song length and Lineup. Two readings of the Outcome: on Oddities the list and the timeline are two forms of one view, never shown together, so the show's detail gets a "Show on the timeline" button that switches form and scrolls to the marked show; on Lineup a floating label would cover the next row, so the selected row's name is bolded instead. Runs now scrolls to the chart when a run is picked from the list.
+- 2026-12-21: Batch review passed on all five pages in light and dark mode (mark last in the svg, labelled, survives resize and toggles, no new history entries). Done.
 
 ---
 
@@ -3037,13 +3038,13 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0122
 
-status: active
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
 ### Outcome
 
-The 8 paragraphs that research/W-0113-method-text-audit.md section 3 found unsupported say what the code does: Repertoire describes plays falling at random among the shows from the debut on and calls the value an upper limit, not a likelihood (page text and both notes lines); Show map drops "from the data alone" and states that far points are not always very different; Oddities names the geometric mean of song shares against the period's baseline; Set two gives its four steps as the page's definition, not as a finding; Suites says songs were played next to each other, not "one piece of music"; Song length gives a count behind "usually" or drops the word (two places). Where the text quotes a setting (Show map's components, minimum era and minimum songs; Suites' minimum length and shows), a test fails if the number differs from `config/explore.yaml`.
+The 8 paragraphs that research/W-0113-method-text-audit.md section 3 found unsupported say what the code does: Repertoire describes plays falling at random among the shows from the debut on and calls the value an upper limit, not a likelihood (page text and both notes lines); Show map drops "from the data alone" and states that closeness on the map is only rough, so shows side by side may share few songs; Oddities names the geometric mean of song shares against the period's baseline; Set two gives its four steps as the page's definition, not as a finding; Suites says songs were played next to each other, not "one piece of music"; Song length gives a count behind "usually" or drops the word (two places). Where the text quotes a setting (Show map's components, minimum era and minimum songs; Suites' minimum length and shows), a test fails if the number differs from `config/explore.yaml`.
 
 ### Context
 
@@ -3054,12 +3055,13 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 ### Notes
 
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. Fix the opening text mainly by removing the unsupported clause; any detail goes in the notes paragraph the script already writes, so the later method panel moves sentences without rewriting them. Tests search the page or script for the number, not a fixed place, so moving text does not break them. Only the two pages that quote settings get a test (phase 2: no over-testing).
+- 2026-12-21: Refined from the batch review, which measured the built map: a show's nearest neighbour on it shares a median 13% of songs, so "close means similar" was the wrong reading; the Outcome's Show map clause now says closeness is only rough. Review fixes: Suites lede no longer says returns are played next to each other; the home page's Suites line drops "as one piece". No test added: `docs/data` is not committed and the Pages workflow rebuilds it from `config/explore.yaml` on every deploy, and the texts take the numbers from that build, so a quoted number cannot differ from its setting (phase 2: no over-testing). Done.
 
 ---
 
 ## W-0123
 
-status: active
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -3077,6 +3079,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. It comes before the method panel, whose first screen assumes a subtitle.
 - 2026-12-21: Started and built: 22 subtitles on 13 pages (class `chart-sub`, 16px), each naming measure, unit and period; those whose measure or period changes (Across weekly calendar, Affinity window, Song length song and mode, Oddities measure, One show date, Slots song, Set two decade, Turnover's years, Year in review year) are set by the script on each draw. Tables without a chart (Slots leaders, Walker, Suites) get none. The version B pages are left out (W-0092 experiment).
+- 2026-12-21: Batch review fixes: Turnover's three small charts each get their own subtitle with unit and period; survival names the debut years; Show map's period comes from the data (1966 to 1995); Affinity says "all years" in lower case. 21 subtitles, not 22 as noted above. Done.
 
 ---
 

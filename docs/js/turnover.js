@@ -21,8 +21,9 @@ function html(tag, text, parent, cls) {
 }
 
 // One small line chart with its own axis: x is the year, y runs from 0 to the max.
-function lineChart(box, title, points, format) {
+function lineChart(box, title, points, format, sub) {
   html("h3", title, box);
+  if (sub) html("p", sub, box, "chart-sub");
   const W = Math.max(300, Math.round(box.clientWidth || 300)), H = 180;
   const M = { top: 10, right: 12, bottom: 24, left: 40 };
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title }, box);
@@ -58,11 +59,12 @@ function drawFootprint() {
   // Years with too few shows to compare are left out of the charts and marked in the table.
   const big = f.filter((r) => r[4] >= small);
   // Lay out all three boxes before measuring, so each is drawn at its own width.
-  document.getElementById("footprint-sub").textContent = `By year, ${big[0][0]} to ${big[big.length - 1][0]}; years with fewer than ${small} shows left out`;
+  const span = `${big[0][0]} to ${big[big.length - 1][0]}`;
+  document.getElementById("footprint-sub").textContent = `Years with fewer than ${small} shows are left out`;
   const boxes = [0, 1, 2].map(() => html("section", null, box, "chart"));
-  lineChart(boxes[0], `Different songs in ${small} shows`, big.map((r) => [r[0], r[5]]), (v) => Math.round(v));
-  lineChart(boxes[1], "Effective number of songs", big.map((r) => [r[0], r[2]]), (v) => Math.round(v));
-  lineChart(boxes[2], "Changed from the year before", big.filter((r) => r[3] !== null).map((r) => [r[0], r[3]]), (v) => `${Math.round(v * 100)}%`);
+  lineChart(boxes[0], `Different songs in ${small} shows`, big.map((r) => [r[0], r[5]]), (v) => Math.round(v), `Different songs expected in ${small} shows (count), by year, ${span}`);
+  lineChart(boxes[1], "Effective number of songs", big.map((r) => [r[0], r[2]]), (v) => Math.round(v), `Effective number of songs (count), by year, ${span}`);
+  lineChart(boxes[2], "Changed from the year before", big.filter((r) => r[3] !== null).map((r) => [r[0], r[3]]), (v) => `${Math.round(v * 100)}%`, `Songs changed from the year before (%), by year, ${span}`);
   const body = document.getElementById("footprint-rows");
   body.replaceChildren();
   for (const [year, size, eff, turn, shows, sampled] of f) {
@@ -176,6 +178,8 @@ function drawSurvival() {
   el("path", { d, fill: "none", stroke: "var(--series-1)", "stroke-width": 2 }, svg);
   const at = (t) => steps.filter((s) => s[0] <= t).pop()[1];
   svg.setAttribute("aria-label", "Share of songs still in rotation by years since debut");
+  const ys = state.data.years;
+  document.getElementById("survival-sub").textContent = `Share of songs still played (%), by years since debut, songs that debuted ${ys[0]} to ${ys[ys.length - 1]}`;
   const n = state.data.notes;
   document.getElementById("survival-note").textContent =
     `Of ${n.songs} songs, the share still being played a given number of years after its debut. ` +

@@ -66,6 +66,7 @@ function drawMap() {
   });
   const sel = points.find((p) => p.s === state.picked);
   if (sel) markSelected(svg, { cx: sel.px, cy: sel.py, r: 6, fill: "var(--series-2)" }, sel.s[0], W, H);
+  document.getElementById("map-sub").textContent = `Shows with a full setlist, placed by songs in common, coloured by year, ${first} to ${last}`;
   svg.setAttribute("aria-label", `${shows.length} shows placed by setlist similarity, coloured by year from ${first} to ${last}`);
   const tip = document.getElementById("tip");
   const nearest = (evt) => {
@@ -152,7 +153,7 @@ function render() {
   drawEras();
   const n = state.data.notes;
   document.getElementById("notes").textContent =
-    `${state.data.shows.length} of ${n.shows_with_setlist} shows have at least ${n.min_songs} songs and are placed. Distance is 1 minus the share of songs two shows have in common; the map keeps as much of it as two dimensions allow (classical scaling), so nearby means similar but far does not always mean very different. ` +
+    `${state.data.shows.length} of ${n.shows_with_setlist} shows have at least ${n.min_songs} songs and are placed. Distance is 1 minus the share of songs two shows have in common; the map keeps as much of it as two dimensions allow (classical scaling), only roughly, so two shows side by side may share few songs. ` +
     `Eras: each month's song shares (months with under ${n.min_shows} shows merged into the next), reduced to ${n.components} components and split where the mean shifts most (PELT), each era at least ${n.min_segment} months. ` +
     `Lineup changes are dated at the show where they happened (see Lineup); gaps are measured from the first of the era's month. Whether the eras line up with lineup changes more than chance is not yet tested.`;
 }
