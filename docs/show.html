@@ -32,6 +32,7 @@
       <button type="button" class="step" id="prev" aria-label="Previous show">‹</button>
       <label class="check">Show <input type="date" id="pick" min="1965-01-01" max="1995-12-31"></label>
       <button type="button" class="step" id="next" aria-label="Next show">›</button>
+      <button type="button" class="step text" id="random">Random show</button>
     </div>
     <h1 id="title">One show</h1>
     <p class="muted" id="sub"></p>
@@ -39,6 +40,8 @@
     <div class="key" id="key"></div>
     <p class="chart-sub" id="arcs-sub"></p>
     <section class="chart" aria-label="Arc diagram of the show"><svg id="arcs" role="img"></svg></section>
+    <h2 id="otd-head" hidden>On this date</h2>
+    <ul class="links" id="otd"></ul>
     <div class="notes" id="notes"></div>
     <p class="muted"><a href="glossary.html">What each measure means</a></p>
   </main>

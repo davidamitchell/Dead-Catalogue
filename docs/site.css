@@ -119,8 +119,9 @@ header.site nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scro
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin: 1rem 0; }
 .tile { border: 1px solid var(--rule); border-radius: 8px; padding: 0.75rem; }
 .tile .big { font-size: 2rem; font-weight: 600; line-height: 1.1; }
-button.step { font: inherit; font-size: 1.5rem; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+button.step { font: inherit; font-size: 1.5rem; min-width: 60px; min-height: 60px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
 button.step:disabled { opacity: 0.3; cursor: default; }
+button.step.text { font-size: 1rem; padding: 0 1rem; }
 .cal { display: grid; grid-auto-flow: column; gap: 2px; overflow-x: auto; padding-bottom: 4px; }
 .cal-day, .cal-pad { width: 12px; height: 12px; border-radius: 2px; display: block; }
 .cal-day { background: var(--grid); border: 0; padding: 0; }

@@ -2931,9 +2931,9 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0117
 
-status: ready
+status: active
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -2948,6 +2948,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 ### Notes
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Built: a "Random show" button beside previous and next, and an "On this date" list under the chart (shows on the same day and month in other years, each a 78px link row). Following one of those links adds a history entry and Back returns to the show before; previous, next and random replace the address as before. The step buttons on every page are now 60px (interface-design rule 1); One show, Repertoire and Year in review still fit 320px. Checked on an emulated iPhone 13. Awaits the batch review.
 
 ---
 

@@ -113,6 +113,21 @@ function draw() {
     }
   }
   svg.setAttribute("aria-label", `Setlist of ${date} with segue and return arcs`);
+  onThisDate(date, n);
+}
+
+// On this date (W-0117): the shows on the same day and month in other years, each a link.
+function onThisDate(date, n) {
+  const list = document.getElementById("otd");
+  list.replaceChildren();
+  const same = state.data.shows.filter(([d, k]) => d.slice(5) === date.slice(5) && !(d === date && k === n));
+  document.getElementById("otd-head").hidden = same.length === 0;
+  for (const [d, k, venue] of same) {
+    const a = html("a", null, html("li", null, list));
+    a.href = `#${d}${k > 1 ? `-${k}` : ""}`;
+    html("span", `${d}${k > 1 ? ` (show ${k})` : ""}`, a);
+    html("span", venue, a, "count");
+  }
 }
 
 function goTo(date, n) {
@@ -141,8 +156,14 @@ async function main() {
   document.getElementById("pick").onchange = (e) => { if (e.target.value) goTo(e.target.value); };
   document.getElementById("prev").onclick = () => { state.at -= 1; draw(); };
   document.getElementById("next").onclick = () => { state.at += 1; draw(); };
-  const [date, n] = location.hash.slice(1).split(/-(?=\d$)/);
-  goTo(/^\d{4}-\d{2}-\d{2}$/.test(date || "") ? date : "1977-05-08", n ? +n : undefined);
+  document.getElementById("random").onclick = () => { state.at = Math.floor(Math.random() * state.data.shows.length); draw(); };
+  const fromHash = () => {
+    const [date, n] = location.hash.slice(1).split(/-(?=\d$)/);
+    goTo(/^\d{4}-\d{2}-\d{2}$/.test(date || "") ? date : "1977-05-08", n ? +n : undefined);
+  };
+  fromHash();
+  // A link to another show on this page (On this date) moves the address; Back returns to the last show.
+  window.addEventListener("hashchange", () => { fromHash(); window.scrollTo(0, 0); });
   window.addEventListener("resize", () => draw());
   document.getElementById("notes").textContent =
     `${state.data.notes.shows_with_setlist} shows have a setlist; this is the setlist the catalogue chose for each show among its sources. ` +
