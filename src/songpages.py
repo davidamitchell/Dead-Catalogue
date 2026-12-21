@@ -301,7 +301,7 @@ def song_pages(
         "by-shows.html": sorted(lives.values(), key=lambda x: (-x.shows, x.name.lower())),
         "by-first.html": sorted(lives.values(), key=lambda x: (x.first, x.name.lower())),
     }
-    for name, rows in ordered.items():
+    for name, listed in ordered.items():
         sorts = "\n".join(
             f'      <a href="{href}"{' aria-current="true"' if href == name else ""}>{label}</a>'
             for href, label in SORTS
@@ -309,10 +309,10 @@ def song_pages(
         items = "\n".join(
             f'      <li><a href="{song_href(x.song)}"><span>{escape(x.name)}</span>'
             f'<span class="count">{x.shows} shows, {x.first[:4]} to {x.last[:4]}</span></a></li>'
-            for x in rows
+            for x in listed
         )
         body = f"""    <h1>Songs</h1>
-    <p class="chart-sub">{len(rows)} songs: shows played, first and last year</p>
+    <p class="chart-sub">{len(listed)} songs: shows played, first and last year</p>
     <nav class="sorts" aria-label="Sort by">
 {sorts}
     </nav>
