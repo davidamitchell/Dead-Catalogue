@@ -82,6 +82,11 @@ def page(title: str, body: str, current: str = "") -> str:
 """
 
 
+def more(href: str, text: str) -> str:
+    """A link that stands alone, drawn as a list row so its tap target is 78px high."""
+    return f'    <ul class="links"><li><a href="{href}"><span>{escape(text)}</span></a></li></ul>'
+
+
 def song_href(song: str) -> str:
     return f"{song}.html"
 
@@ -150,7 +155,11 @@ def _year_chart(life: SongLife, shows_per_year: dict[int, int]) -> str:
 
 
 def song_pages(
-    shows: list[Show], non_song: frozenset[str], length_min_song: int, min_expected: float
+    shows: list[Show],
+    non_song: frozenset[str],
+    length_min_song: int,
+    min_expected: float,
+    length_min_year: int = 1,
 ) -> dict[str, str]:
     """Every song page and the landing pages, as file name to HTML."""
     lives = {life.song: life for life in song_lives(shows, non_song)}
@@ -200,8 +209,8 @@ def song_pages(
         gap = life.longest_gap
         stats = [
             ("Shows played", str(life.shows)),
-            ("First show", f'<a href="../show.html#{life.first}">{life.first}</a>'),
-            ("Last show", f'<a href="../show.html#{life.last}">{life.last}</a>'),
+            ("First show", life.first),
+            ("Last show", life.last),
             (
                 "Longest absence",
                 f'{gap.shows} shows, <a href="../show.html#{gap.before}">{gap.before}</a> to '
@@ -228,7 +237,7 @@ def song_pages(
             "    <h2>By year</h2>",
             f'    <p class="chart-sub">Share of each year\'s shows that played the song (%), {span}</p>',
             _year_chart(life, shows_per_year),
-            '    <p><a href="../repertoire.html">Every song by year in Repertoire</a></p>',
+            more("../repertoire.html", "Every song by year in Repertoire"),
         ]
         if slot_counts:
             charts += [
@@ -242,40 +251,49 @@ def song_pages(
                     ],
                     ("Slot", "Plays"),
                 ),
-                '    <p><a href="../slots.html">Every song\'s slots in Slots</a></p>',
+                more("../slots.html", "Every song's slots in Slots"),
             ]
+        rows: list[tuple[str, int, str]] = []
         if median is not None:
             by_year: dict[str, list[float]] = {}
             for show in shows:
                 for p in show.plays:
                     if p.song == song and p.seconds is not None:
                         by_year.setdefault(show.date[:4], []).append(p.seconds)
+            # A year needs `length_min_year` timed performances, as in Song length.
             rows = [
-                (y, round(_median(xs)), _minutes(_median(xs))) for y, xs in sorted(by_year.items())
+                (y, round(_median(xs)), _minutes(_median(xs)))
+                for y, xs in sorted(by_year.items())
+                if len(xs) >= length_min_year
             ]
+        if median is not None and rows:
             charts += [
                 "    <h2>Length</h2>",
                 f'    <p class="chart-sub">Median length by year (minutes), {rows[0][0]} to {rows[-1][0]}</p>',
                 _bar_rows(rows, ("Year", "Median")),
-                f'    <p><a href="../lengths.html#{escape(life.name)}">Every timed performance in Song length</a></p>',
+                more(
+                    f"../lengths.html#{escape(life.name)}", "Every timed performance in Song length"
+                ),
             ]
         body = f"""    <p class="crumb"><a href="index.html">Songs</a></p>
     <h1>{escape(life.name)}</h1>
     <dl class="stats">
 {dl}
     </dl>
+{more(f"../show.html#{life.first}", f"First show, {life.first}")}
+{more(f"../show.html#{life.last}", f"Last show, {life.last}")}
     <h2>Comes after</h2>
     <p class="chart-sub">The songs most often played just before it in a set (count)</p>
 {linked(top(before[song]), "No song came before it in a set.")}
     <h2>Goes to</h2>
     <p class="chart-sub">The songs most often played just after it in a set (count)</p>
 {linked(top(after[song]), "No song followed it in a set.")}
-    <p><a href="../walker.html">Walk from song to song in Song walker</a></p>
+{more("../walker.html", "Walk from song to song in Song walker")}
     <h2>Shares shows with</h2>
     <p class="chart-sub">The songs most often in the same show (shows)</p>
 {linked(top(together[song]), "It never shared a show with another song.")}
 {chr(10).join(charts)}
-    <p class="muted"><a href="../glossary.html">What each measure means</a></p>"""
+{more("../glossary.html", "What each measure means")}"""
         pages[song_href(song)] = page(life.name, body)
 
     ordered = {
