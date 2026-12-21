@@ -88,6 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     p_site = sub.add_parser("site", help="build the data files the Pages site reads")
     p_site.add_argument("--data", type=Path, default=Path("data"))
     p_site.add_argument("--out", type=Path, default=Path("docs/data"))
+    p_site.add_argument("--pages", type=Path, default=Path("docs/songs"))
 
     p_dur = sub.add_parser("durations", help="collect song durations from archive.org (W-0090)")
     p_dur.add_argument("--data", type=Path, default=Path("data"))
@@ -98,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "durations":
         return run_durations(args.data, args.out, args.cache)
     if args.command == "site":
-        for path in build_site_data(args.data, args.out):
+        for path in build_site_data(args.data, args.out, args.pages):
             print(path)
         return 0
     identity = configured_song_identity()

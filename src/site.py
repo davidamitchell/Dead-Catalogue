@@ -35,6 +35,7 @@ from src.settwo import STAGES, second_set_flow
 from src.showbook import Play, Show, resolved_shows
 from src.showmap import show_map
 from src.slots import SLOTS, song_slots
+from src.songpages import song_pages, write_song_pages
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
 from src.transitions import END, START, count_transitions, typical_shows
@@ -760,8 +761,15 @@ def timed(shows: list[Show], path: Path) -> list[Show]:
     ]
 
 
-def build_site_data(data_dir: Path, out_dir: Path) -> list[Path]:
-    """Write every view's file from the stored exports in `data_dir`."""
+def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None) -> list[Path]:
+    """Write every view's file from the stored exports in `data_dir`, and the song pages
+    into `pages_dir` when given (W-0099, ADR-0032)."""
     settings = load_settings()
     shows = site_shows(data_dir, settings)
-    return [write_view(out_dir, name, build(shows, settings)) for name, build in VIEWS.items()]
+    written = [write_view(out_dir, name, build(shows, settings)) for name, build in VIEWS.items()]
+    if pages_dir is not None:
+        pages = song_pages(
+            shows, settings.surprise.non_song, settings.length_min_song, settings.min_expected_avoided
+        )
+        written += write_song_pages(pages_dir, pages)
+    return written

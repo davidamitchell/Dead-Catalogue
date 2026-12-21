@@ -1,0 +1,315 @@
+"""Song resource pages (W-0099, ADR-0032): real HTML files written by the site build.
+
+One template for every page. The songs landing page lists every matched song with its shows
+played and first and last year, in three orders, each its own file so sorting needs no
+script. Each song's page gives its stats, its neighbours and the songs it shares shows with,
+and small charts that link to the views holding more. Every figure is computed the way its
+view computes it: shows, first and last play and the longest absence as Repertoire does
+(`song_lives`), the slot as Slots does (`song_slots`), length as Song length does (a song
+needs `length_min_song` timed performances), neighbours as Song walker does
+(`count_transitions`). Pages are build output in the site build's pages folder, never committed (ADR-0011).
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from html import escape
+from pathlib import Path
+
+from src.repertoire import SongLife, song_lives
+from src.showbook import Show
+from src.slots import SLOTS, song_slots
+from src.transitions import count_transitions
+
+SLOT_LABELS = {
+    "show_opener": "Show opener",
+    "set_opener": "Set opener",
+    "mid_set": "Mid-set",
+    "set_closer": "Set closer",
+    "encore": "Encore",
+    "unlabelled": "No set label",
+}
+NAV = (
+    ("index.html", "Dead Catalogue"),
+    ("songs/index.html", "Songs"),
+    ("years.html", "Year in review"),
+    ("across.html", "Across the years"),
+    ("show.html", "One show"),
+    ("runs.html", "Runs"),
+    ("settwo.html", "Set two"),
+    ("oddities.html", "Oddities"),
+    ("repertoire.html", "Repertoire"),
+    ("turnover.html", "Turnover"),
+    ("walker.html", "Song walker"),
+    ("suites.html", "Suites"),
+    ("affinity.html", "Affinity"),
+    ("slots.html", "Slots"),
+    ("showmap.html", "Show map"),
+    ("lineup.html", "Lineup"),
+    ("lengths.html", "Song length"),
+)
+TOP = 5
+SORTS = (
+    ("index.html", "Name"),
+    ("by-shows.html", "Shows played"),
+    ("by-first.html", "First year"),
+)
+
+
+def page(title: str, body: str, current: str = "") -> str:
+    """The one template: head, the site's navigation (paths relative to the pages folder, one level below the site), body."""
+    links = "\n    ".join(
+        f'<a href="../{href}"{' aria-current="page"' if href == current else ""}>{escape(name)}</a>'
+        for href, name in NAV
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(title)} · Dead Catalogue</title>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    {links}
+  </nav></header>
+  <main class="res">
+{body}
+  </main>
+</body>
+</html>
+"""
+
+
+def song_href(song: str) -> str:
+    return f"{song}.html"
+
+
+def _minutes(seconds: float) -> str:
+    t = round(seconds)
+    return f"{t // 60}:{t % 60:02d}"
+
+
+def _median(xs: list[float]) -> float:
+    s = sorted(xs)
+    mid = len(s) // 2
+    return s[mid] if len(s) % 2 else (s[mid - 1] + s[mid]) / 2
+
+
+def _bar_rows(rows: list[tuple[str, int, str]], head: tuple[str, str]) -> str:
+    """A table whose last column draws each value as a bar: values stay visible as numbers."""
+    top = max((n for _, n, _ in rows), default=0) or 1
+    body = "\n".join(
+        f'      <tr><td>{escape(label)}</td><td class="num">{escape(shown)}</td>'
+        f'<td class="barcell"><span class="bar" style="width:{round(100 * n / top)}%"></span></td></tr>'
+        for label, n, shown in rows
+    )
+    return (
+        f'    <div class="scroll"><table class="bars">\n'
+        f'      <thead><tr><th>{escape(head[0])}</th><th class="num">{escape(head[1])}</th><th></th></tr></thead>\n'
+        f"      <tbody>\n{body}\n      </tbody>\n    </table></div>"
+    )
+
+
+def _year_chart(life: SongLife, shows_per_year: dict[int, int]) -> str:
+    """Share of each year's shows that played the song, as bars, 1965 to 1995 (Repertoire's measure)."""
+    years = sorted(shows_per_year)
+    w, h, left, bottom = 320, 120, 4, 18
+    step = (w - 2 * left) / len(years)
+    bars = []
+    for i, y in enumerate(years):
+        share = life.per_year.get(y, 0) / shows_per_year[y] if shows_per_year[y] else 0
+        bh = share * (h - bottom - 18)
+        if bh:
+            bars.append(
+                f'<rect x="{left + i * step + 1:.1f}" y="{h - bottom - bh:.1f}" width="{step - 2:.1f}" '
+                f'height="{bh:.1f}" fill="var(--series-1)"></rect>'
+            )
+    ticks = "".join(
+        f'<text x="{left + i * step + step / 2:.1f}" y="{h - 4}" text-anchor="middle">{y}</text>'
+        for i, y in enumerate(years)
+        if y % 10 == 0
+    )
+    peak = max(
+        (life.per_year.get(y, 0) / shows_per_year[y] for y in years if shows_per_year[y]), default=0
+    )
+    ticks += f'<text x="{left}" y="12">highest {peak:.0%}</text>'
+    played = [y for y in years if life.per_year.get(y)]
+    label = (
+        f"{life.name}: share of shows played per year, highest "
+        f"{max(life.per_year.get(y, 0) / shows_per_year[y] for y in played):.0%}"
+        if played
+        else f"{life.name}: not played"
+    )
+    return (
+        f'    <svg class="mini" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">'
+        f'<line x1="{left}" x2="{w - left}" y1="{h - bottom}" y2="{h - bottom}" stroke="var(--rule)"></line>'
+        f'{"".join(bars)}<g class="axis">{ticks}</g></svg>'
+    )
+
+
+def song_pages(
+    shows: list[Show], non_song: frozenset[str], length_min_song: int, min_expected: float
+) -> dict[str, str]:
+    """Every song page and the landing pages, as file name to HTML."""
+    lives = {life.song: life for life in song_lives(shows, non_song)}
+    slots = song_slots(shows, non_song)
+    found = count_transitions(shows, non_song, min_expected)
+    shows_per_year = Counter(int(s.date[:4]) for s in shows)
+    seconds: dict[str, list[float]] = {}
+    together: dict[str, Counter[str]] = {song: Counter() for song in lives}
+    for show in shows:
+        present = sorted({p.song for p in show.plays if p.song in lives})
+        for p in show.plays:
+            if p.song in lives and p.seconds is not None:
+                seconds.setdefault(p.song, []).append(p.seconds)
+        for a in present:
+            for b in present:
+                if a != b:
+                    together[a][b] += 1
+    before: dict[str, Counter[str]] = {song: Counter() for song in lives}
+    after: dict[str, Counter[str]] = {song: Counter() for song in lives}
+    for (a, b), edge in found.edges.items():
+        if a in lives and b in lives:
+            after[a][b] += edge.count
+            before[b][a] += edge.count
+
+    def top(counter: Counter[str]) -> list[tuple[str, int]]:
+        return sorted(counter.items(), key=lambda kv: (-kv[1], lives[kv[0]].name))[:TOP]
+
+    def linked(rows: list[tuple[str, int]], empty: str) -> str:
+        if not rows:
+            return f'    <p class="muted">{escape(empty)}</p>'
+        items = "\n".join(
+            f'      <li><a href="{song_href(s)}"><span>{escape(lives[s].name)}</span>'
+            f'<span class="count">{n}</span></a></li>'
+            for s, n in rows
+        )
+        return f'    <ul class="links">\n{items}\n    </ul>'
+
+    pages: dict[str, str] = {}
+    for song, life in lives.items():
+        slot_counts: Counter[str] = Counter()
+        if song in slots:
+            for c in slots[song].by_year.values():
+                slot_counts.update(c)
+        slot = max(SLOTS, key=lambda k: (slot_counts[k], -SLOTS.index(k))) if slot_counts else None
+        timed = seconds.get(song, [])
+        median = _median(timed) if len(timed) >= length_min_song else None
+        gap = life.longest_gap
+        stats = [
+            ("Shows played", str(life.shows)),
+            ("First show", f'<a href="../show.html#{life.first}">{life.first}</a>'),
+            ("Last show", f'<a href="../show.html#{life.last}">{life.last}</a>'),
+            (
+                "Longest absence",
+                f'{gap.shows} shows, <a href="../show.html#{gap.before}">{gap.before}</a> to '
+                f'<a href="../show.html#{gap.after}">{gap.after}</a>'
+                if gap
+                else "None: played once",
+            ),
+            (
+                "Slot most often filled",
+                f"{SLOT_LABELS[slot]} ({slot_counts[slot]} of {sum(slot_counts.values())} plays)"
+                if slot
+                else "None",
+            ),
+            (
+                "Median length",
+                f"{_minutes(median)} over {len(timed)} timed performances"
+                if median is not None
+                else f"Not given: {len(timed)} timed performances, under {length_min_song}",
+            ),
+        ]
+        dl = "\n".join(f"      <dt>{k}</dt><dd>{v}</dd>" for k, v in stats)
+        span = f"{min(shows_per_year)} to {max(shows_per_year)}"
+        charts = [
+            "    <h2>By year</h2>",
+            f'    <p class="chart-sub">Share of each year\'s shows that played the song (%), {span}</p>',
+            _year_chart(life, shows_per_year),
+            '    <p><a href="../repertoire.html">Every song by year in Repertoire</a></p>',
+        ]
+        if slot_counts:
+            charts += [
+                "    <h2>Where in the show</h2>",
+                '    <p class="chart-sub">Plays in each slot (count), all years</p>',
+                _bar_rows(
+                    [
+                        (SLOT_LABELS[k], slot_counts[k], str(slot_counts[k]))
+                        for k in SLOTS
+                        if slot_counts[k]
+                    ],
+                    ("Slot", "Plays"),
+                ),
+                '    <p><a href="../slots.html">Every song\'s slots in Slots</a></p>',
+            ]
+        if median is not None:
+            by_year: dict[str, list[float]] = {}
+            for show in shows:
+                for p in show.plays:
+                    if p.song == song and p.seconds is not None:
+                        by_year.setdefault(show.date[:4], []).append(p.seconds)
+            rows = [
+                (y, round(_median(xs)), _minutes(_median(xs))) for y, xs in sorted(by_year.items())
+            ]
+            charts += [
+                "    <h2>Length</h2>",
+                f'    <p class="chart-sub">Median length by year (minutes), {rows[0][0]} to {rows[-1][0]}</p>',
+                _bar_rows(rows, ("Year", "Median")),
+                f'    <p><a href="../lengths.html#{escape(life.name)}">Every timed performance in Song length</a></p>',
+            ]
+        body = f"""    <p class="crumb"><a href="index.html">Songs</a></p>
+    <h1>{escape(life.name)}</h1>
+    <dl class="stats">
+{dl}
+    </dl>
+    <h2>Comes after</h2>
+    <p class="chart-sub">The songs most often played just before it in a set (count)</p>
+{linked(top(before[song]), "No song came before it in a set.")}
+    <h2>Goes to</h2>
+    <p class="chart-sub">The songs most often played just after it in a set (count)</p>
+{linked(top(after[song]), "No song followed it in a set.")}
+    <p><a href="../walker.html">Walk from song to song in Song walker</a></p>
+    <h2>Shares shows with</h2>
+    <p class="chart-sub">The songs most often in the same show (shows)</p>
+{linked(top(together[song]), "It never shared a show with another song.")}
+{chr(10).join(charts)}
+    <p class="muted"><a href="../glossary.html">What each measure means</a></p>"""
+        pages[song_href(song)] = page(life.name, body)
+
+    ordered = {
+        "index.html": sorted(lives.values(), key=lambda x: (x.name.lower(), x.song)),
+        "by-shows.html": sorted(lives.values(), key=lambda x: (-x.shows, x.name.lower())),
+        "by-first.html": sorted(lives.values(), key=lambda x: (x.first, x.name.lower())),
+    }
+    for name, rows in ordered.items():
+        sorts = "\n".join(
+            f'      <a href="{href}"{' aria-current="true"' if href == name else ""}>{label}</a>'
+            for href, label in SORTS
+        )
+        items = "\n".join(
+            f'      <li><a href="{song_href(x.song)}"><span>{escape(x.name)}</span>'
+            f'<span class="count">{x.shows} shows, {x.first[:4]} to {x.last[:4]}</span></a></li>'
+            for x in rows
+        )
+        body = f"""    <h1>Songs</h1>
+    <p class="chart-sub">{len(rows)} songs: shows played, first and last year</p>
+    <nav class="sorts" aria-label="Sort by">
+{sorts}
+    </nav>
+    <ul class="links">
+{items}
+    </ul>"""
+        pages[name] = page("Songs", body, "songs/index.html")
+    return pages
+
+
+def write_song_pages(out_dir: Path, pages: dict[str, str]) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for name, text in sorted(pages.items()):
+        path = out_dir / name
+        path.write_text(text, encoding="utf-8")
+        written.append(path)
+    return written

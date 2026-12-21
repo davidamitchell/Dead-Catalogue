@@ -154,3 +154,22 @@ button.q { min-width: 44px; min-height: 44px; border: 1px solid var(--rule); bor
 details.how { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: 0.5rem; }
 details.how summary { font-weight: 600; padding: 0.7rem 0; cursor: pointer; }
 details.how h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
+/* Resource pages (W-0099): written by the build into docs/songs/. Lists are tap targets of
+   78px (interface-design Rules 1 and 2: 60px, plus 18px where they reach the screen edge);
+   text is 16px (Rule 6). */
+main.res { font-size: 1rem; }
+main.res table { font-size: 1rem; }
+.crumb { margin: 0.5rem 0 0; }
+.crumb a { display: inline-flex; align-items: center; min-height: 60px; min-width: 60px; }
+ul.links { list-style: none; padding: 0; margin: 0.25rem 0 1rem; }
+ul.links li { border-bottom: 1px solid var(--rule); }
+ul.links a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 78px; color: var(--text-primary); text-decoration: none; }
+ul.links a span:first-child { color: var(--series-1); }
+ul.links .count { color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; }
+nav.sorts { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
+nav.sorts a { display: inline-flex; align-items: center; justify-content: center; min-height: 78px; padding: 0 1rem; border: 1px solid var(--rule); border-radius: 8px; color: var(--text-primary); text-decoration: none; }
+nav.sorts a[aria-current] { border-color: var(--text-primary); font-weight: 600; }
+dl.stats { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1rem; margin: 1rem 0; }
+dl.stats dt { color: var(--text-secondary); }
+dl.stats dd { margin: 0; }
+svg.mini { width: 100%; height: auto; display: block; }

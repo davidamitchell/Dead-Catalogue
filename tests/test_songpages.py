@@ -1,0 +1,56 @@
+"""Song resource pages (W-0099): the figures each page states, and pages that need no script."""
+
+from __future__ import annotations
+
+from src.showbook import Play, Show
+from src.songpages import song_pages
+
+SEGMENTS = frozenset({"drums"})
+
+
+def _show(date: str, rows: list[tuple[str, str, float | None]]) -> Show:
+    return Show(
+        date,
+        1,
+        "Venue",
+        "Place",
+        tuple(Play(s, s.title(), label, False, sec) for s, label, sec in rows),
+    )
+
+
+SHOWS = [
+    _show(
+        "1970-01-01",
+        [
+            ("a", "Set 1", 300.0),
+            ("b", "Set 1", None),
+            ("drums", "Set 1", None),
+            ("c", "Set 1", None),
+        ],
+    ),
+    _show("1971-01-01", [("a", "Set 1", 420.0), ("b", "Set 1", None)]),
+    _show("1975-01-01", [("c", "Set 1", None), ("a", "Set 1", 360.0)]),
+]
+
+
+def test_a_song_page_states_the_figures_its_views_define():
+    pages = song_pages(SHOWS, SEGMENTS, length_min_song=3, min_expected=3)
+    a = pages["a.html"]
+    assert "<dt>Shows played</dt><dd>3</dd>" in a
+    assert '<a href="../show.html#1970-01-01">1970-01-01</a>' in a  # first show links to it
+    assert "Show opener (2 of 3 plays)" in a  # the slot it most often fills
+    assert "6:00 over 3 timed performances" in a  # median of 300, 360, 420 seconds
+    # Neighbours skip segments (A > B, and C before A), and link to the song's own page.
+    assert '<a href="b.html"><span>B</span><span class="count">2</span></a>' in a
+    assert '<a href="c.html"><span>C</span><span class="count">1</span></a>' in a
+    # A song under the timed minimum gets no median, and says why.
+    assert "Not given: 0 timed performances, under 3" in pages["b.html"]
+
+
+def test_the_landing_pages_sort_without_a_script():
+    pages = song_pages(SHOWS, SEGMENTS, length_min_song=3, min_expected=3)
+    assert {"index.html", "by-shows.html", "by-first.html"} <= set(pages)
+    for name in ("index.html", "by-shows.html", "by-first.html"):
+        assert "<script" not in pages[name]
+    by_shows = pages["by-shows.html"]
+    assert by_shows.index(">A<") < by_shows.index(">B<")  # 3 shows before 2
