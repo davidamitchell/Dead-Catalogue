@@ -117,7 +117,7 @@ function draw() {
   if (!state.picked) {
     key.textContent = state.mode === "band"
       ? `${song.name}: ${pts.length} timed performances. The line is each year's median, the band the 10th to 90th percentile; touch and drag along the line to read each year.`
-      : `${song.name}: ${pts.length} timed performances. Orange ones segued into the next song, so their track usually includes the transition; open rings ran longer than the axis. Touch and drag across the chart to read each one; lift to keep it.`;
+      : `${song.name}: ${pts.length} timed performances. Orange ones segued into the next song, so their track may include the transition; open rings ran longer than the axis. Touch and drag across the chart to read each one; lift to keep it.`;
   }
 }
 
@@ -195,7 +195,7 @@ async function main() {
   const n = state.data.notes;
   document.getElementById("notes").textContent =
     `${n.timed} of ${n.plays} song performances (${Math.round((n.timed / n.plays) * 100)}%) have a time. ` +
-    `A time is the length of the track that a recording's file names give for the song, so it includes any applause or tuning the taper left at its edges, and for a song that segued it usually includes the transition. ` +
+    `A time is the length of the track that a recording's file names give for the song, so it includes any applause or tuning the taper left at its edges, and for a song that segued it may include the transition. ` +
     `A track that holds two songs times neither. Songs with fewer than ${n.min_song} timed performances are not listed; a year needs ${n.min_year} for its median and spread. ` +
     `A performance counts as segued when the chosen setlist or the track title marks it; one setlist source (deadlyarchive) records no segues, so where neither marks it, a segued performance is not flagged.`;
 }

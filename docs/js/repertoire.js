@@ -165,7 +165,7 @@ function drawDetail() {
     ["Last played", s.last],
     ["Shows", String(s.shows)],
     ["Longest gap", s.gap ? `${s.gap[0]} shows, ${s.gap[1]} to ${s.gap[2]}` : "played once"],
-    ["Chance of any gap that long if its plays were spread evenly at random", s.gap ? chance(s.gap[3]) : "not applicable"],
+    ["Chance of any gap that long if its plays fell at random (an upper limit)", s.gap ? chance(s.gap[3]) : "not applicable"],
   ];
   const table = html("table", null, html("div", null, box, "scroll"));
   const body = html("tbody", null, table);
@@ -224,7 +224,7 @@ function drawNotes() {
     `${state.rows.length} of ${state.data.songs.length} songs shown, from ${n.shows_with_setlist} shows with a setlist. ` +
     `A song played twice in one show counts once; years with fewer than ${n.small_year} shows are drawn faint, since a share of so few shows does not compare. ${n.segments.join(", ")} are segments, not songs, and are left out; ` +
     `${n.unmatched_rows} setlist rows with an unmatched song name are not counted. A gap counts shows with a setlist, so a gap can also be a hole in the data, ` +
-    `and a song name the sources got wrong can make a false gap. The absence ranking assumes plays spread evenly, which real eras are not, so a high rank is a conjecture to check, not a finding.`;
+    `and a song name the sources got wrong can make a false gap. The absence ranking compares each gap with plays falling at random among the shows since the song's debut; real eras are not random, and the chance shown is an upper limit (a union bound), so a high rank is a conjecture to check, not a finding.`;
 }
 
 function drawPager() {

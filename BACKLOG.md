@@ -3033,7 +3033,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 ## W-0122
 
-status: ready
+status: active
 created: 2026-12-21
 updated: 2026-12-21
 
