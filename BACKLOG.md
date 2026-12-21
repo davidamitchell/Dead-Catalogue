@@ -1,7 +1,7 @@
 # Backlog
 
 > Managed with the `backlog-manager` skill; executed with `backlog-worker`.
-> Items appear in creation order, which is priority order. IDs are sequential and never reused. Items are never deleted.
+> Items appear in creation order. IDs are sequential and never reused. Items are never deleted. The working order for the current phase is the Order list in its section below (the owner asked for the backlog to be reordered, 2026-12-21).
 
 ---
 
@@ -58,6 +58,18 @@
 - **Thin slices**: an iteration is one view, or one part of a view, end to end (build, page, deploy), small enough to show the same day. Shared aggregates are built by the first view that needs them, not ahead of it.
 - **Tests**: test required behaviour at a public boundary; each test names the rule or failure it guards. Helpers are covered by their callers.
 - **Not yet**: the Last.fm join, mapping official releases to shows, and surfacing things to listen to (owner, 2026-12-18).
+- **UI only for now** (owner, 2026-12-21): "Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases". A UI story changes what the site shows or how it is used, from data already held.
+- **Order** (groomed 2026-12-21; work top down, skipping an item that waits on the owner):
+  1. W-0122 correct the unsupported claims in page text
+  2. W-0098 mark the selected item in its chart
+  3. W-0123 chart subtitles naming measure, unit and period
+  4. W-0124 glossary of measures
+  5. W-0125 method text behind a closed panel, first on Show map
+  6. W-0099 song resource pages, then W-0121 song name addresses, W-0115 every performance on a song page, W-0116 songs landing gaps and find box, W-0119 average debut year per show, W-0117 random show and on this date, W-0120 bustouts list, W-0118 shows by weekday
+  7. W-0126 setlist search
+  8. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
+  9. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types, W-0105 relationships; the gaps noted on W-0060 to W-0064
+  10. Deferred to later phases: W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
@@ -1359,9 +1371,9 @@ Update 2026-12-12: the last leg of the 1965–1995 chain succeeded (run 48924458
 
 ## W-0053
 
-status: needing_refinement
+status: done
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-21
 
 ### Outcome
 
@@ -1372,14 +1384,15 @@ The static site in `docs/` is live on GitHub Pages at the repository's Pages add
 The owner wants a user interface published to GitHub Pages, starting with the simplest page (ADR-0024). Discovery: Pages from a branch serves only `/` or `/docs`; the page is in `docs/` with `.nojekyll`. Free for a public repository. The site is plain files, so any data it shows must be a file in the repository and small enough to load in a browser (see W-0054). A custom domain is not needed. Open: whether to allow Pages on the slice branch now or wait for the merge. A placeholder page is in `docs/index.html`. The owner sets Settings, Pages, Source to Deploy from a branch, the chosen branch, folder `/docs`, once (the workflow token cannot). Any branch works, so it does not wait for the merge.
 
 ### Notes
+- 2026-12-21: Complete: the site is live at https://davidamitchell.github.io/Dead-Catalogue/ (HTTP 200, checked 2026-12-21), and .github/workflows/pages.yml deploys on every push to main and the phase 2 branch (ADR-0029). Groomed under the owner's 2026-12-21 ask.
 
 ---
 
 ## W-0054
 
-status: needing_refinement
+status: done
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-21
 
 ### Outcome
 
@@ -1392,14 +1405,15 @@ First step beyond the placeholder. The full exports are large, so the site needs
 ### Notes
 
 Discovery: the committed `data/` is tens of megabytes, which is too much for a page to load, so the site needs derived files (for example shows per year, top songs per decade, the per-decade queries already in `src/queries.py`). The existing queries run in under a second on the full data, so an extract step is cheap. Open: where extracts live (a `docs/data/` folder written by the pipeline), how to keep them deterministic (same rule as the exports), and which charting approach (plain SVG, or a small library loaded from a CDN; a library needs an ADR as a new dependency). Doc rule: the docs hold no counts or data values, so the extracts must not be quoted in prose.
+- 2026-12-21: Complete: the live site has 15 view pages built from extracts written by `python -m src.main site` (ADR-0029). Groomed under the owner's 2026-12-21 ask.
 
 ---
 
 ## W-0055
 
-status: needing_refinement
+status: archived
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-21
 
 ### Outcome
 
@@ -1423,6 +1437,7 @@ Candidate explorations from what the data already holds (to be chosen with the o
 - Last.fm popularity against how often the band played a song (needs W-0056).
 
 Known weak spot before charting: songs show as `#jb-<n>` ids and rare pairs dominate lift rankings (W-0051), so naming songs comes first.
+- 2026-12-21: Archived: replaced by the phase 2 views (W-0059 onward), the chart-type study W-0104 and the design studies W-0106 to W-0113. Groomed under the owner's 2026-12-21 ask.
 
 ---
 
@@ -1621,7 +1636,7 @@ Not in scope: a synthetic "most typical" setlist, and the travelling-salesman id
 
 status: active
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-21
 
 ### Outcome
 
@@ -1655,6 +1670,7 @@ Depends on W-0059.
   8. Gaps: no durations; a gap counts shows with a setlist, so missing setlists can lengthen a gap.
   9. Disclosure: not personal data.
 - 2026-12-19: Independent critique (data-visualization skill) passed it with fixes. Done: the longest absence is drawn on each row; a ranked list of the current order is the table view and the touch and keyboard path; the sort and copy say "longest absence for its rate" and state that the even-spread null ignores eras, so a high rank is a conjecture; low-share colours raised to a visible floor; empty search message; redraw on theme change. Open: an era-aware null for absences, low-sample years (1965, 1975) not marked, view state not in the URL.
+- 2026-12-21: W-0122 corrects the "spread evenly" wording this item's 2026-12-19 critique fix brought in.
 
 ---
 - 2026-12-19: points 2 to 4 built as the Turnover page (`docs/turnover.html`, `src/turnover.py`, `src/lineup.py`). The river draws its 40 bands in one hue, two tones alternating, rather than 40 categorical hues, which the data-visualization skill caps at eight; names show on tap and where a band is thick enough. Lineup changes follow the W-0059 definition (shows now carry the musicians from personnel facts). Survival counts a song still played in 1995 as censored; 21% of songs were played only once.
@@ -2467,7 +2483,7 @@ Owner, 2026-12-19, after work was done without backlog items: "All of this and a
 
 status: ready
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -2481,6 +2497,7 @@ Owner, 2026-12-19: "I don't know, we'd have to think of first what are the pages
 - 2026-12-20: It answers the first of three ideas the owner said the pages miss (2026-12-19): "Don't bury the lead". His reply to a reading that the B pages open with controls rather than the finding was this item's quote: purpose comes before deciding what the lead is.
 - 2026-12-20: Refined to ready. Drafts come from each view's design record question where one exists (W-0059 way of working); the owner agrees or rejects each, since purpose is his call. Done is checkable page by page: the register line exists, carries his verdict, and the page's first screen at 320px shows the lead before any control.
 - 2026-12-20: Review: completion waits on the owner's verdict for each page.
+- 2026-12-21: W-0125's purpose line on Show map is a draft that this item's register replaces. To check with the owner: this Outcome defines the lead as "the finding or answer a reader sees first", and on 2026-12-20 he said he does not like generated sentences (song pages). Whether a lead can be a finding is his call.
 
 ---
 
@@ -2509,7 +2526,7 @@ Owner, 2026-12-19: "when a show is selected there's nothing in the chart that te
 
 status: ready
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -2537,6 +2554,7 @@ Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 
 ### Notes
 - 2026-12-20: Refined to ready as a thin first slice, my choice: the frame plus songs, the kind with the most data and views to link to. The other kinds each become an item once the owner has seen this frame and chosen the next: shows (a page exists), venues and states (after W-0068; venues absorb W-0091), years, months, seasons, people (needs person identity: one musician appears under several instrument strings, so people are left off the song page for now), tags, runs, sources. Months and seasons come from the show date at site build. Indoor or outdoor is W-0101. Review corrections: 4 sources, not 5; 50 state or province codes among single-code shows, including Canadian provinces.
+- 2026-12-21: A comparison view (two shows, two years or two versions of a song side by side; research/W-0111-kinds-of-use.md, research/W-0109-baseball-savant-approach.md) was proposed and judged not ready by review: its scope is undefined and its own study makes it wait on W-0127. Recorded here because Savant places comparison tools after resource pages.
 
 ---
 
@@ -2584,11 +2602,11 @@ Owner, 2026-12-20: "Oh and indoor vs outdoor". Spike (2026-12-20): no source wit
 
 status: needing_refinement
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
-A selection on any page (a year, a song, a show, a run) is kept in the page address, so reloading or sharing the link shows the same selection, and the back button behaves the way the owner chooses: either it steps back through selections, or it leaves the page in one press.
+A selection and the page's settings (sort, measure, form, window) on any page are kept in the page address by one shared module, so reloading or sharing the link shows the same view, and the back button behaves the way the owner chooses: either it steps back through selections, or it leaves the page in one press.
 
 ### Context
 
@@ -2597,6 +2615,7 @@ Owner, 2026-12-19: "Don't let the user lose their place" and "Don't break the na
 ### Notes
 
 - 2026-12-20: Not ready until the owner picks how back behaves after a selection.
+- 2026-12-21: Refined. Item 6 of the proposals after W-0109 to W-0113 (settings kept in the address, from research/W-0112-owid-chart-settings.md) is folded in here rather than added: page settings (sort, measure, form, window) join the selection, read and written by one shared module. W-0115, W-0116 and W-0120 use that module for their gap setting. First slice: Oddities. Still waits on the owner's choice of back behaviour.
 
 ---
 
@@ -2858,7 +2877,7 @@ Owner, 2026-12-20: "Another thought for a future consideration is MCP how can I 
 
 status: ready
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -2873,6 +2892,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 ### Notes
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
 
 ---
 
@@ -2880,7 +2900,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 status: ready
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -2895,6 +2915,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 ### Notes
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
 
 ---
 
@@ -2924,7 +2945,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 status: ready
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -2939,6 +2960,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 ### Notes
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: W-0126's setlist search could take weekday as a later filter.
 
 ---
 
@@ -2968,7 +2990,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 
 status: ready
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -2983,6 +3005,7 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 ### Notes
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
 
 ---
 
@@ -3005,3 +3028,137 @@ Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't
 ### Notes
 
 - 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+
+---
+
+## W-0122
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+The 8 paragraphs that research/W-0113-method-text-audit.md section 3 found unsupported say what the code does: Repertoire describes plays falling at random among the shows from the debut on and calls the value an upper limit, not a likelihood (page text and both notes lines); Show map drops "from the data alone" and states that far points are not always very different; Oddities names the geometric mean of song shares against the period's baseline; Set two gives its four steps as the page's definition, not as a finding; Suites says songs were played next to each other, not "one piece of music"; Song length gives a count behind "usually" or drops the word (two places). Where the text quotes a setting (Show map's components, minimum era and minimum songs; Suites' minimum length and shows), a test fails if the number differs from `config/explore.yaml`.
+
+### Context
+
+research/W-0113-method-text-audit.md section 3: 7 claims in 8 paragraphs, 5 of them in the opening text above the chart.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. Fix the opening text mainly by removing the unsupported clause; any detail goes in the notes paragraph the script already writes, so the later method panel moves sentences without rewriting them. Tests search the page or script for the number, not a fixed place, so moving text does not break them. Only the two pages that quote settings get a test (phase 2: no over-testing).
+
+---
+
+## W-0123
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+Every chart on the view pages has a subtitle naming its measure, unit and period, such as "Share of the year's shows that played the song, 1965 to 1995". When the reader changes the measure or the period, the subtitle changes with it. No subtitle states a finding.
+
+### Context
+
+research/W-0110-insight-text.md (USAFacts: the line under a chart heading names the measure) and research/W-0107-design-guidance-digest.md L4. A subtitle is fixed text about the measure, not a sentence about the data.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. It comes before the method panel, whose first screen assumes a subtitle.
+
+---
+
+## W-0124
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+A glossary page lists every measure named on the view pages (such as × chance, deviation, bits above expected, for its time, longest absence and its chance, effective number of songs, different songs in 20 shows, changed, era, segue share, suite, return). Each entry has one plain line on what it counts, what a high and a low value mean for shows or songs, and links to the pages that use it. Each view's notes link to the glossary.
+
+### Context
+
+research/W-0109-baseball-savant-approach.md (Savant's glossary page) and research/W-0113-method-text-audit.md section 2 (five measures explained without saying what a high or low value means) and proposal point 3.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. The glossary entries and the "?" lines of the method panel come from one source so they cannot drift apart.
+
+---
+
+## W-0125
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+On Show map, the first screen at 320 by 568 holds the page name, one line saying what the page is for, the controls and the chart, with no formula. All method text sits in one closed `<details>` panel, "How this is worked out", in four parts: what is counted, what it is compared with, the settings with their values, and the limits. Each measure label has a "?" that opens the panel at that measure's line. Scrolling and the back button behave as before.
+
+### Context
+
+research/W-0113-method-text-audit.md proposal points 1 to 3. Owner, 2026-12-20: method text "should be behind a 'more info' or '?' Or 'about'". Show map is the first slice: it has 2 of the 7 unsupported claims in its opening text and a method paragraph judged no help.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. The other 14 pages are one follow-up item after the owner has seen this one; that item also brings one wording across the site for tested, not yet tested, and a reading of the picture (W-0113 proposal point 4). The purpose line is a draft until W-0097 has the owner's verdict.
+
+---
+
+## W-0126
+
+status: ready
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+A setlist search page filters every performance in the resolved setlists by year range, song, set, the song before or after, and segue; groups the matches by song, show or year; shows how many performances and shows matched; and links each show to the One show page.
+
+### Context
+
+research/W-0109-baseball-savant-approach.md (Statcast Search: filters and group-by over the atomic rows) and the "needing an answer" kind in research/W-0111-kinds-of-use.md. It needs no new data: the One show page already loads every resolved setlist.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. Left out of this slice: grouping by venue (1,051 uncanonicalised venue strings until W-0068), keeping the search in the address (W-0102), and Savant's full filter set.
+
+---
+
+## W-0127
+
+status: needing_refinement
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+A table tags every owner quote in the Context of W-0059 onward (32 of 63 items as of 2026-12-20) by kind of use, and lists the kinds no page serves.
+
+### Context
+
+research/W-0111-kinds-of-use.md, "Methods for one user": the cheapest of the methods it lists.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added. Independent review 2026-12-21 judged it valid. Not a UI story, so it waits until the owner lifts the UI-only limit. A comparison view (two shows, years or versions side by side) depends on its result; see the note on W-0099.
+
+---
