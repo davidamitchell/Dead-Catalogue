@@ -3198,13 +3198,13 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 ## W-0128
 
-status: needing_refinement
+status: active
 created: 2026-12-21
 updated: 2026-12-21
 
 ### Outcome
 
-Every page of the site sets body text at 16px or more and outlines its controls at 3:1 contrast or more against the page, in light and dark themes (interface-design Rules 6 and 7).
+On every page of the site, HTML text (body, tables, notes, keys, tags, tooltips) is 16px or more, no page scrolls sideways at 320px or at 200% text, and every control's outline (buttons, button groups, find boxes, selects, sort links) and pressed state is at 3:1 contrast or more against the page, in light and dark themes (interface-design Rules 5, 6 and 7).
 
 ### Context
 
@@ -3213,4 +3213,6 @@ Found by the independent review of W-0118 and W-0126, 2026-12-21: site.css sets 
 ### Notes
 
 - 2026-12-21: Added from the review. Needs refinement: whether the change is one site-wide token change or page by page, and how it is checked on every page.
+- 2026-12-21: Refined to ready and started. One site-wide change in site.css: body 16px, the smaller HTML text classes raised to 16px, a control outline colour taken from the secondary text colour, and the pressed state of a button group filled in the primary text colour. Chart labels drawn in SVG (axes, band labels, calendar day numbers) are chart text, not body text under Rule 6, and stay as they are. Checked on every page at 320px and 200% text in both themes.
+- 2026-12-21: Built in site.css. Audit script over all 20 pages plus a song page, the songs list and Bustouts, at 320px in light and dark: every control outline is at 3:1 or more (#666 on white 5.7:1, #9c9c9c on #191919 6.4:1), no page scrolls sideways at 320px or with every text size doubled (Set two flow steps and the song stats list were made to wrap), and all HTML text is 16px except the chart axis labels left out above (Song length and Slots axis ends, Year in review calendar month letters). Seen but outside this item: the Year in review "Go to" select and the button groups on Repertoire are under 60px (Rule 1).
 
