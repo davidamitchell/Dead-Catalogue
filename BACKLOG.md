@@ -2529,7 +2529,7 @@ Owner, 2026-12-19: "when a show is selected there's nothing in the chart that te
 
 ## W-0099
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-21
 
@@ -2561,6 +2561,7 @@ Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 - 2026-12-20: Refined to ready as a thin first slice, my choice: the frame plus songs, the kind with the most data and views to link to. The other kinds each become an item once the owner has seen this frame and chosen the next: shows (a page exists), venues and states (after W-0068; venues absorb W-0091), years, months, seasons, people (needs person identity: one musician appears under several instrument strings, so people are left off the song page for now), tags, runs, sources. Months and seasons come from the show date at site build. Indoor or outdoor is W-0101. Review corrections: 4 sources, not 5; 50 state or province codes among single-code shows, including Canadian provinces.
 - 2026-12-21: A comparison view (two shows, two years or two versions of a song side by side; research/W-0111-kinds-of-use.md, research/W-0109-baseball-savant-approach.md) was proposed and judged not ready by review: its scope is undefined and its own study makes it wait on W-0127. Recorded here because Savant places comparison tools after resource pages.
 - 2026-12-21: Started and built: `src/songpages.py` writes `docs/songs/` (gitignored) from one template: a landing page in three orders as three files (name, shows played, first year), and 416 song pages with stats, the 5 songs before and after and the 5 most shared shows (each linked, with counts), and charts (share of shows by year, plays per slot, median length by year) each linking to its view. ADR-0032 (proposed) amends ADR-0029. Lists are 78px tap targets, text 16px, no page scrolls sideways at 320px, pages read with scripts off. Songs added to the navigation. Two tests on the figures and the script-free sorting.
+- 2026-12-21: Review checked all 416 pages against the view data (stats, slots, medians, neighbours match). It failed four things, now fixed: length by year keeps only years with `length_min_year` timed performances, as Song length does; link text gets its own colour token (`--link`, 5.2:1 on white; `--series-1` was 4.1:1), site-wide; standalone links (back to Songs, first and last show, links to views, glossary) are 78px rows; at 200% text and 320px nothing scrolls sideways. ADR-0032 decision 3 restated to say which function each figure comes from. Not fixed, noted: the shared header nav's links are under 60px on every page; a date with two shows links to the first. Done.
 
 ---
 
