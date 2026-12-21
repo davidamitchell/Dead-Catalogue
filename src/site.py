@@ -769,7 +769,10 @@ def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None
     written = [write_view(out_dir, name, build(shows, settings)) for name, build in VIEWS.items()]
     if pages_dir is not None:
         pages = song_pages(
-            shows, settings.surprise.non_song, settings.length_min_song, settings.min_expected_avoided
+            shows,
+            settings.surprise.non_song,
+            settings.length_min_song,
+            settings.min_expected_avoided,
         )
         written += write_song_pages(pages_dir, pages)
     return written
