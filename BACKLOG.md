@@ -2503,9 +2503,9 @@ Owner, 2026-12-19: "I don't know, we'd have to think of first what are the pages
 
 ## W-0098
 
-status: ready
+status: active
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 
 ### Outcome
 
@@ -2519,6 +2519,7 @@ Owner, 2026-12-19: "when a show is selected there's nothing in the chart that te
 
 - 2026-12-20: It answers the second idea (2026-12-19): "Don't let the user lose their place". The chart in question is the one where a show is selected, read with the owner's reply to that idea; which pages that covers is checked at refinement.
 - 2026-12-20: Refined to ready. Spike, read from the scripts and corrected by review: Oddities and Runs enlarge the selected dot and change its colour, Show map enlarges, recolours and outlines it, Song length rings it while touched; none labels it. Year in review B has no selection. Keeping a selection in the address and what back does is W-0102.
+- 2026-12-21: Started and built: a shared `docs/js/mark.js` redraws the selected item last, with a ring on a page-coloured halo and a date or name label, on Oddities, Show map, Runs, Song length and Lineup. Two readings of the Outcome: on Oddities the list and the timeline are two forms of one view, never shown together, so the show's detail gets a "Show on the timeline" button that switches form and scrolls to the marked show; on Lineup a floating label would cover the next row, so the selected row's name is bolded instead. Runs now scrolls to the chart when a run is picked from the list.
 
 ---
 

@@ -84,6 +84,11 @@ function drawPlot() {
     el("circle", { cx: px, cy: py, r: on ? 6 : 3 + Math.min(3, nightsOf(r) / 3), fill: on ? "var(--series-2)" : "var(--series-1)", "fill-opacity": on ? 1 : 0.6, stroke: "var(--surface-1)", "stroke-width": 1 }, svg);
     return { r, px, py };
   });
+  const sel = points.find((p) => p.r === state.picked);
+  if (sel) {
+    const name = `${sel.r.dates[0]}, ${sel.r.venue}`;
+    markSelected(svg, { cx: sel.px, cy: sel.py, r: 6, fill: "var(--series-2)" }, name.length > 32 ? `${name.slice(0, 31)}…` : name, W, H);
+  }
   svg.onclick = (evt) => {
     const box = svg.getBoundingClientRect();
     const sx = ((evt.clientX - box.left) / box.width) * W, sy = ((evt.clientY - box.top) / box.height) * H;
@@ -105,7 +110,8 @@ function drawLongest() {
     html("td", nightsOf(r), tr, "num");
     html("td", r.repeated.length, tr, "num");
     html("td", r.expected.toFixed(1), tr, "num");
-    const pick = () => { state.picked = r; drawPlot(); describe(r); document.getElementById("picked").scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+    const pick = () => { state.picked = r; drawPlot(); describe(r); // The chart comes into view with the run marked; its description sits just below it.
+      document.getElementById("plot").scrollIntoView({ behavior: "smooth", block: "start" }); };
     tr.onclick = pick;
     tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
   }

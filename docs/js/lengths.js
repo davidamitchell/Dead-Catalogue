@@ -83,7 +83,7 @@ function draw() {
       const on = state.picked === q.p;
       const over = q.p[1] > top, colour = q.p[2] ? "var(--series-2)" : "var(--series-1)";
       el("circle", over ? { cx: q.px, cy: q.py, r: on ? 5 : 3, fill: "none", stroke: colour, "stroke-width": 1.5 } : { cx: q.px, cy: q.py, r: on ? 5 : 2.5, fill: colour, "fill-opacity": on ? 1 : 0.7 }, svg);
-      hits.push({ px: q.px, py: q.py, p: q.p, text: `${q.p[0]}: ${mins(q.p[1])}${q.p[2] ? ", segued into the next song" : ""}.` });
+      hits.push({ px: q.px, py: q.py, p: q.p, fill: over ? "none" : colour, text: `${q.p[0]}: ${mins(q.p[1])}${q.p[2] ? ", segued into the next song" : ""}.` });
     }
   }
   // Touch-drag-lift (interface-design Rule 3): the finger moves the selection, the readout
@@ -99,9 +99,10 @@ function draw() {
     const box2 = document.getElementById("picked");
     box2.replaceChildren(h.text);
     if (h.p) { box2.append(" "); const a = html("a", "Open the show", box2); a.href = showHref(h.p); }
-    ring.setAttribute("cx", h.px); ring.setAttribute("cy", h.py); ring.setAttribute("visibility", "visible");
+    markSelected(svg, { cx: h.px, cy: h.py, r: 5, fill: h.fill || "var(--series-1)" }, h.p ? h.p[0] : h.text.split(":")[0], W, H);
   };
-  const ring = el("circle", { r: 7, fill: "none", stroke: "var(--text-primary)", "stroke-width": 2, visibility: "hidden" }, svg);
+  const kept = hits.find((h) => h.p && h.p === state.picked);
+  if (kept) markSelected(svg, { cx: kept.px, cy: kept.py, r: 5, fill: kept.fill }, kept.p[0], W, H);
   let dragging = false;
   svg.onpointerdown = (evt) => { dragging = true; svg.setPointerCapture(evt.pointerId); const h = nearest(evt); if (h) show(h); };
   svg.onpointermove = (evt) => { if (!dragging) return; const h = nearest(evt); if (h) show(h); };

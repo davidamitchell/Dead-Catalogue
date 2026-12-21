@@ -49,7 +49,10 @@ function drawStints() {
   const bars = [];
   people.forEach((m, i) => {
     const cy = M.top + i * row + row / 2;
-    el("text", { x: M.left - 6, y: cy + 4, "text-anchor": "end" }, axis).textContent = m;
+    const chosen = state.picked && state.picked[0] === m;
+    const name = el("text", { x: M.left - 6, y: cy + 4, "text-anchor": "end" }, axis);
+    name.textContent = m;
+    if (chosen) { name.style.fill = "var(--text-primary)"; name.style.fontWeight = "700"; }
     for (const s of stints.filter((t) => t[0] === m)) {
       const x0 = x(s[1]), x1 = Math.max(x0 + 3, x(s[2]) + 2);
       const on = state.picked === s;
@@ -57,6 +60,8 @@ function drawStints() {
       bars.push({ s, x0, x1, cy });
     }
   });
+  const sel = bars.find((b) => b.s === state.picked);
+  if (sel) markSelected(svg, { x: sel.x0, y: sel.cy - 5, width: sel.x1 - sel.x0, height: 10, fill: "var(--series-2)" }, null, W, H);
   svg.onclick = (evt) => {
     const box = svg.getBoundingClientRect();
     const sx = ((evt.clientX - box.left) / box.width) * W, sy = ((evt.clientY - box.top) / box.height) * H;

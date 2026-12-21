@@ -64,6 +64,8 @@ function drawMap() {
     }, svg);
     return { s, px, py };
   });
+  const sel = points.find((p) => p.s === state.picked);
+  if (sel) markSelected(svg, { cx: sel.px, cy: sel.py, r: 6, fill: "var(--series-2)" }, sel.s[0], W, H);
   svg.setAttribute("aria-label", `${shows.length} shows placed by setlist similarity, coloured by year from ${first} to ${last}`);
   const tip = document.getElementById("tip");
   const nearest = (evt) => {

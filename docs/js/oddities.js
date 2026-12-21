@@ -113,6 +113,8 @@ function drawTimeline() {
     }, dots);
     return { s, px, py };
   });
+  const sel = points.find((p) => p.s === state.selected);
+  if (sel) markSelected(svg, { cx: sel.px, cy: sel.py, r: 6, fill: "var(--series-2)" }, label(sel.s), W, H);
 
   const tip = document.getElementById("tip");
   const nearest = (evt) => {
@@ -173,6 +175,16 @@ function drawDetail() {
   const s = state.selected;
   if (!s) return;
   html("h2", `${label(s)} · ${s.venue}${s.place ? ", " + s.place : ""}`, box);
+  if (state.form === "ranked") {
+    // The list and the timeline are two forms of one view: one tap shows this show on the timeline.
+    const go = html("button", "Show on the timeline", box);
+    go.type = "button";
+    go.onclick = () => {
+      state.form = "timeline";
+      render();
+      document.getElementById("timeline").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  }
   if (s.era !== null) html("p", `Odder than ${Math.round(s.era)}% of the full shows within ${state.data.notes.prior_months} months either side of it.`, box);
   html("p", `${signed(s.excess)} bits per song above what the ${state.data.notes.prior_months} months before would predict (this show ${s.score.toFixed(2)}, expected ${s.baseline.toFixed(2)}, over ${s.songs.length} songs). Bars show each song's surprise; longer means the band had rarely or never played it in those months.`, box, "muted");
   const table = html("table", null, html("div", null, box, "scroll"));
