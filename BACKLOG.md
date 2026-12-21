@@ -3108,7 +3108,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 ## W-0125
 
-status: ready
+status: active
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -3126,6 +3126,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. The other 14 pages are one follow-up item after the owner has seen this one; that item also brings one wording across the site for tested, not yet tested, and a reading of the picture (W-0113 proposal point 4). The purpose line is a draft until W-0097 has the owner's verdict.
 - 2026-12-21: Refined after the owner's 2026-12-21 answer on W-0097 ("I don't want the page to sit there and overly verbosely tell me why it exists"): the first screen loses its purpose line; the lead as data comes with W-0097. Prose stays available behind the panel, since he said not everything needs showing at once.
+- 2026-12-21: Started and built: Show map's opening paragraph and its notes moved into a closed `<details>` "How this is worked out" panel (counted, compared with, settings with values from the build, limits, measures from `docs/js/measures.js`). A 44px "?" beside each chart's subtitle (distance on the map, era) opens the panel at that measure without adding history. At 320 by 568 the map starts at 220px.
 
 ---
 

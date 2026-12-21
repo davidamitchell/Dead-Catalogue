@@ -149,3 +149,8 @@ label.check { max-width: 100%; flex-wrap: wrap; }
 .glossary dt { font-weight: 600; font-size: 1.05rem; margin-top: 1.25rem; scroll-margin-top: 1rem; }
 .glossary dd { margin: 0.25rem 0 0; }
 .glossary dd p { margin: 0.25rem 0; }
+/* Method panel and "?" (W-0125): the "?" is a 44px target; the panel is the browser's own disclosure. */
+button.q { min-width: 44px; min-height: 44px; border: 1px solid var(--rule); border-radius: 22px; font-weight: 600; color: var(--text-primary); vertical-align: middle; }
+details.how { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: 0.5rem; }
+details.how summary { font-weight: 600; padding: 0.7rem 0; cursor: pointer; }
+details.how h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }

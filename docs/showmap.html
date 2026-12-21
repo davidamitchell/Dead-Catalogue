@@ -28,9 +28,7 @@
   </nav></header>
   <main>
     <h1>Show map and eras</h1>
-    <p class="lede">Every show with a full setlist, placed so that shows with similar songs sit close together. Colour is the year, light to dark. Shows with more songs in common tend to sit closer, but the flat map keeps distances only roughly, so two shows side by side may share few songs. Below, the eras: the months where the mix of songs shifted, found with the settings in the notes, set against the lineup changes.</p>
-
-    <p class="chart-sub" id="map-sub"></p>
+    <p class="chart-sub"><span id="map-sub"></span> <button type="button" class="q" data-measure="map-distance" aria-label="What distance on the map means">?</button></p>
     <section class="chart" aria-label="Map of shows by setlist similarity">
       <svg id="map" role="img"></svg>
       <div class="tooltip" id="tip" role="status"></div>
@@ -39,17 +37,33 @@
     <p id="picked" class="muted"></p>
 
     <h2>Eras</h2>
-    <p class="chart-sub" id="eras-sub">Eras of the song mix (blue) and lineup changes (orange), by month, 1965 to 1995</p>
+    <p class="chart-sub"><span id="eras-sub">Eras of the song mix (blue) and lineup changes (orange), by month, 1965 to 1995</span> <button type="button" class="q" data-measure="era" aria-label="What an era means">?</button></p>
     <section class="chart" aria-label="Eras timeline"><svg id="eras" role="img"></svg></section>
     <div class="scroll"><table>
       <thead><tr><th>Era</th><th class="num">Shows</th><th>Nearest lineup change</th></tr></thead>
       <tbody id="era-rows"></tbody>
     </table></div>
 
+    <!-- Method sits behind one closed panel (W-0125); "?" beside a measure opens it at that measure. -->
+    <details class="how" id="how">
+      <summary>How this is worked out</summary>
+      <p>Every show with a full setlist is placed so that shows with similar songs sit close together, coloured by year, light to dark. Below it, the eras: the months where the mix of songs shifted, set against the lineup changes.</p>
+      <h3>What is counted</h3>
+      <p id="how-counted"></p>
+      <h3>What it is compared with</h3>
+      <p id="how-compared"></p>
+      <h3>Settings</h3>
+      <ul id="how-settings"></ul>
+      <h3>Limits</h3>
+      <p id="how-limits"></p>
+      <h3>Measures</h3>
+      <dl class="glossary" id="how-measures"></dl>
+      <p class="muted"><a href="glossary.html">All measures</a></p>
+    </details>
     <div class="notes" id="notes"></div>
-    <p class="muted"><a href="glossary.html">What each measure means</a></p>
   </main>
   <script src="js/mark.js"></script>
+  <script src="js/measures.js"></script>
   <script src="js/showmap.js"></script>
 </body>
 </html>

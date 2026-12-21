@@ -151,11 +151,50 @@ function drawEras() {
 function render() {
   drawMap();
   drawEras();
+  drawHow();
+}
+
+// The method panel: what is counted, what it is compared with, the settings with their values,
+// and the limits. The values come from the built data, which takes them from config/explore.yaml.
+function drawHow() {
   const n = state.data.notes;
-  document.getElementById("notes").textContent =
-    `${state.data.shows.length} of ${n.shows_with_setlist} shows have at least ${n.min_songs} songs and are placed. Distance is 1 minus the share of songs two shows have in common; the map keeps as much of it as two dimensions allow (classical scaling), only roughly, so two shows side by side may share few songs. ` +
-    `Eras: each month's song shares (months with under ${n.min_shows} shows merged into the next), reduced to ${n.components} components and split where the mean shifts most (PELT), each era at least ${n.min_segment} months. ` +
-    `Lineup changes are dated at the show where they happened (see Lineup); gaps are measured from the first of the era's month. Whether the eras line up with lineup changes more than chance is not yet tested.`;
+  document.getElementById("how-counted").textContent =
+    `${state.data.shows.length} of the ${n.shows_with_setlist} shows with a setlist have at least ${n.min_songs} songs and are placed. ` +
+    `For the eras, each month's share of shows that played each song.`;
+  document.getElementById("how-compared").textContent =
+    `Each pair of shows: distance is 1 minus the share of songs they have in common, flattened to two dimensions (classical scaling). ` +
+    `Each month against the months around it: an era ends where the mix shifts most (PELT on the months' principal components). ` +
+    `Lineup changes are dated at the show where they happened (see Lineup); gaps are measured from the first of the era's month.`;
+  const settings = document.getElementById("how-settings");
+  settings.replaceChildren();
+  for (const line of [
+    `Shows placed: at least ${n.min_songs} songs`,
+    `Months with fewer than ${n.min_shows} shows merged into the next`,
+    `Principal components: ${n.components}`,
+    `Shortest era: ${n.min_segment} months`,
+    "Penalty per change: components times the log of the number of months",
+  ]) html("li", line, settings);
+  document.getElementById("how-limits").textContent =
+    `The flat map keeps distances only roughly, so two shows side by side may share few songs. ` +
+    `The number of eras depends on the settings above. Whether the eras line up with lineup changes more than chance is not yet tested.`;
+  const list = document.getElementById("how-measures");
+  list.replaceChildren();
+  for (const id of ["map-distance", "era"]) {
+    const m = MEASURES.find((x) => x.id === id);
+    const dt = html("dt", m.name, list);
+    dt.id = `how-${id}`;
+    html("dd", `${m.counts} High: ${m.high} Low: ${m.low}`, list);
+  }
+}
+
+// "?" opens the closed panel at that measure's line; nothing is added to the history.
+function wireQuestions() {
+  for (const b of document.querySelectorAll("button.q")) {
+    b.onclick = () => {
+      document.getElementById("how").open = true;
+      document.getElementById(`how-${b.dataset.measure}`).scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+  }
 }
 
 async function main() {
@@ -169,6 +208,7 @@ async function main() {
     return;
   }
   render();
+  wireQuestions();
   let pending = null;
   window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(render, 150); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
