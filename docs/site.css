@@ -224,7 +224,10 @@ details[open] > summary::before { content: "▾"; }
 button.link { color: var(--link); min-height: 78px; display: inline-flex; align-items: center; }
 button.q { min-width: 60px; min-height: 60px; border-radius: 30px; }
 tr.pick td { height: 78px; }
-main > ul:not(.links) > li > a:first-child { display: inline-flex; align-items: center; min-height: 60px; min-width: 60px; }
+ul.pages { list-style: none; padding: 0; }
+ul.pages li { margin-bottom: 0.75rem; color: var(--text-secondary); }
+ul.pages li > a:first-child { display: flex; align-items: flex-end; min-height: 78px; padding-bottom: 0.25rem; box-sizing: border-box; font-weight: 600; }
+main button:not(.cal-day) { min-height: 78px; min-width: 78px; }
 td:first-child > a { display: inline-block; white-space: nowrap; min-width: 78px; min-height: 78px; padding-top: 1.6rem; box-sizing: border-box; }
 td a, td button.link { display: inline-flex; align-items: center; min-height: 78px; min-width: 78px; box-sizing: border-box; }
 td:first-child > a { display: inline-block; }

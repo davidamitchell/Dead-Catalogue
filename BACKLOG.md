@@ -2584,6 +2584,7 @@ Owner, 2026-12-19, third idea the pages miss: "Don't break the native experience
 ### Notes
 - 2026-12-20: Refined to ready. Spike: the Year in review B calendar and the Song length chart set touch-action none (site-b.css .drag, site.css #plot.drag), so a swipe starting on them reads instead of scrolling, and a pinch on them does not zoom (review). Every other chart allows both (touch-action manipulation). Which gesture starts reading is the owner's choice. The back button is W-0102. The principle goes back to the interface-design skill as Skills repository backlog W-0050 (Skills PR #48).
 - 2026-12-20: Not ready until the owner picks the gesture.
+- 2026-12-21: W-0129 left chart marks out of its touch-target Outcome: the calendar squares on Year in review and the tap-to-select marks on Lineup, Runs, Oddities, Show map, Turnover, Affinity, Across the years and Repertoire have no drag-and-lift path (Rule 3). The gesture picked here decides how they pass.
 
 ---
 
@@ -3221,13 +3222,13 @@ Found by the independent review of W-0118 and W-0126, 2026-12-21: site.css sets 
 
 ## W-0129
 
-status: active
+status: done
 created: 2026-12-21
 updated: 2026-12-21
 
 ### Outcome
 
-On every page, every touch target outside running text has a hit area of at least 60 by 60 CSS pixels, and 78 by 78 where it overlaps the outer tenth of the screen width at 320px and 390px (interface-design Rules 1 and 2); link-styled buttons meet 4.5:1 text contrast (Rule 7).
+On every page, every touch target outside running text and outside chart marks has a hit area of at least 60 by 60 CSS pixels, and 78 by 78 where it overlaps the outer tenth of the screen width at 320px and 390px (interface-design Rules 1 and 2); link-styled buttons meet 4.5:1 text contrast (Rule 7).
 
 ### Context
 
@@ -3237,4 +3238,4 @@ Found while building W-0128 and in its review, 2026-12-21: the shared header lin
 
 - 2026-12-21: Added and started: the Outcome is one observable result, checked by an audit script over every page.
 - 2026-12-21: Built in site.css. Header links, button groups, check labels, selects, summaries, table links, link-styled buttons (now in the link colour) and the "?" buttons take 78px; the home list links 60px (they sit inside the edge band). The Year in review calendar squares are dense items under Rule 3 and are left to W-0092 and W-0100. Audit script over 22 pages at 320px and 390px with every details box open: no other target under its size; the text and reflow audit still passes.
-
+- 2026-12-21: Independent review failed it: standalone links in their own paragraph ("What each measure means", the GitHub link, version B links), the Oddities "Show on the timeline" button (shown after a pick) were under size, and the calendar exclusion did not hold under Rule 3 because Year in review has no drag-and-lift path. Fixed: standalone links are now link rows, every button in a page body is 78px, and the home list puts each link on its own 78px row with its description below. Refined: chart marks a reader taps to select (calendar squares and the marks on Lineup, Runs, Oddities, Show map, Turnover, Affinity, Across the years and Repertoire) are left out of this Outcome; making them pass Rule 3 needs the gesture the owner picks in W-0100. Re-audit at 320px and 390px, including after a pick on Oddities and Song walker: no target under its size. Done.
