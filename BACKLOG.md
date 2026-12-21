@@ -2487,17 +2487,20 @@ updated: 2026-12-21
 
 ### Outcome
 
-Every page in the site's navigation (the version B pages are an experiment under W-0092 and are left out) has a written purpose agreed with the owner: why it exists, the one thing it is trying to say, and the lead (the finding or answer a reader sees first, before any control). A page register in `docs/` lists each page with those three lines and the owner's verdict (keep, change or drop). Each kept page opens with its lead above its controls on a 320 by 568 screen; each page marked change has a backlog item naming the change; each dropped page is removed from the navigation.
+Every page in the site's navigation (the version B pages are an experiment under W-0092 and are left out) has two separate entries in a page register in `docs/`, each agreed with the owner: its purpose (why it exists and what it is trying to say), a design input for building the page that is never shown as text on it; and its lead (what a reader sees first), drawn from the purpose and shown as data (numbers, such as a song played 20 times this year and none this decade), not as narrative sentences. The register carries the owner's verdict for each page (keep, change or drop). Each kept page shows its lead above its controls on a 320 by 568 screen and has no text explaining why the page exists; each page marked change has a backlog item naming the change; each dropped page is removed from the navigation.
 
 ### Context
 
 Owner, 2026-12-19: "I don't know, we'd have to think of first what are the pages for, WHY does it exist, what's it's purpose, what's it trying to say". Each view already has a design record question (W-0059 way of working); this item asks the prior question for every page, including whether the page should exist.
+
+Owner, 2026-12-21 (voice, as transcribed), answering whether a lead can be a finding: "I meant if we're going to choose between, just some numbers versus, like, for example, if we're looking at a song and it's like this song has been played 20 times in this year and no times in this decade or something like that. Then I prefer it just be presented as data as opposed to a narrative." Then: "What a page four is for and what our reader sees first, those are two different things." And: "When you go into building things, like I don't want the page to sit there and overly verbosely tell me why it exists. As opposed to just getting to it." On the call he also said data and prose can both exist, and not everything needs showing at once: some can sit behind expand controls or overlays.
 
 ### Notes
 - 2026-12-20: It answers the first of three ideas the owner said the pages miss (2026-12-19): "Don't bury the lead". His reply to a reading that the B pages open with controls rather than the finding was this item's quote: purpose comes before deciding what the lead is.
 - 2026-12-20: Refined to ready. Drafts come from each view's design record question where one exists (W-0059 way of working); the owner agrees or rejects each, since purpose is his call. Done is checkable page by page: the register line exists, carries his verdict, and the page's first screen at 320px shows the lead before any control.
 - 2026-12-20: Review: completion waits on the owner's verdict for each page.
 - 2026-12-21: W-0125's purpose line on Show map is a draft that this item's register replaces. To check with the owner: this Outcome defines the lead as "the finding or answer a reader sees first", and on 2026-12-20 he said he does not like generated sentences (song pages). Whether a lead can be a finding is his call.
+- 2026-12-21: Refined from the owner's answer (Context): purpose and lead are separate fields; purpose is a build input, not page text; the lead is data, not narrative. Still waits on his verdict per page.
 
 ---
 
@@ -3107,7 +3110,7 @@ updated: 2026-12-21
 
 ### Outcome
 
-On Show map, the first screen at 320 by 568 holds the page name, one line saying what the page is for, the controls and the chart, with no formula. All method text sits in one closed `<details>` panel, "How this is worked out", in four parts: what is counted, what it is compared with, the settings with their values, and the limits. Each measure label has a "?" that opens the panel at that measure's line. Scrolling and the back button behave as before.
+On Show map, the first screen at 320 by 568 holds the page name, the controls and the chart, with no formula and no text explaining why the page exists. All method text, and the page's current opening paragraph, sit in one closed `<details>` panel, "How this is worked out", in four parts: what is counted, what it is compared with, the settings with their values, and the limits. Each measure label has a "?" that opens the panel at that measure's line. Scrolling and the back button behave as before.
 
 ### Context
 
@@ -3118,6 +3121,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 ### Notes
 
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. The other 14 pages are one follow-up item after the owner has seen this one; that item also brings one wording across the site for tested, not yet tested, and a reading of the picture (W-0113 proposal point 4). The purpose line is a draft until W-0097 has the owner's verdict.
+- 2026-12-21: Refined after the owner's 2026-12-21 answer on W-0097 ("I don't want the page to sit there and overly verbosely tell me why it exists"): the first screen loses its purpose line; the lead as data comes with W-0097. Prose stays available behind the panel, since he said not everything needs showing at once.
 
 ---
 
