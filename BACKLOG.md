@@ -3085,7 +3085,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 
 ## W-0124
 
-status: ready
+status: active
 created: 2026-12-21
 updated: 2026-12-21
 
@@ -3102,6 +3102,7 @@ Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them
 ### Notes
 
 - 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. The glossary entries and the "?" lines of the method panel come from one source so they cannot drift apart.
+- 2026-12-21: Started and built: `docs/glossary.html` renders 22 measures from `docs/js/measures.js`, the one source the method panel's "?" will also read; each entry has what it counts, high, low and the pages using it; `glossary.html#<id>` opens at a measure, and a find box filters. Every view page links to it under its notes; the home page lists it.
 
 ---
 

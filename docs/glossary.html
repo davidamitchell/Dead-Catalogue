@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measures · Dead Catalogue</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="lengths.html">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Measures</h1>
+    <div class="controls"><label class="check">Find <input type="search" id="find" class="find" placeholder="measure name"></label></div>
+    <dl class="glossary" id="list"></dl>
+    <noscript><p>This list needs JavaScript; each page's notes give its measures in brief.</p></noscript>
+  </main>
+  <script src="js/measures.js"></script>
+  <script>
+  "use strict";
+  // One entry per measure: what it counts, what high and low mean, and the pages that use it.
+  // An address such as glossary.html#x-chance opens at that measure.
+  const list = document.getElementById("list");
+  function draw(q) {
+    list.replaceChildren();
+    const want = (q || "").trim().toLowerCase();
+    for (const m of MEASURES) {
+      if (want && !m.name.toLowerCase().includes(want)) continue;
+      const dt = document.createElement("dt");
+      dt.id = m.id;
+      dt.textContent = m.name;
+      const dd = document.createElement("dd");
+      for (const [label, text] of [["Counts", m.counts], ["High", m.high], ["Low", m.low]]) {
+        const p = document.createElement("p");
+        const b = document.createElement("strong");
+        b.textContent = `${label}: `;
+        p.append(b, text);
+        dd.append(p);
+      }
+      const p = document.createElement("p");
+      p.className = "muted";
+      p.append("Used on ");
+      m.pages.forEach((pg, i) => {
+        const a = document.createElement("a");
+        a.href = `${pg}.html`;
+        a.textContent = PAGE_NAMES[pg];
+        p.append(a, i < m.pages.length - 1 ? ", " : ".");
+      });
+      dd.append(p);
+      list.append(dt, dd);
+    }
+  }
+  draw("");
+  document.getElementById("find").oninput = (e) => draw(e.target.value);
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  </script>
+</body>
+</html>

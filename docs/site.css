@@ -144,3 +144,8 @@ details summary { cursor: pointer; font-weight: 600; min-height: 1.75rem; }
 .scroll { overflow-x: auto; max-width: 100%; }
 input.find { max-width: 100%; min-width: 0; box-sizing: border-box; }
 label.check { max-width: 100%; flex-wrap: wrap; }
+
+/* Glossary (W-0124). */
+.glossary dt { font-weight: 600; font-size: 1.05rem; margin-top: 1.25rem; scroll-margin-top: 1rem; }
+.glossary dd { margin: 0.25rem 0 0; }
+.glossary dd p { margin: 0.25rem 0; }
