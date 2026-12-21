@@ -185,10 +185,10 @@ svg.mini { width: 100%; height: auto; display: block; }
 [data-gap="shows"] .g-days, [data-gap="days"] .g-shows { display: none; }
 .gap-units button { min-height: 78px; min-width: 78px; padding: 0 1rem; font-size: 1rem; }
 details.perf-box summary { padding: 1.4rem 0; font-weight: 600; cursor: pointer; }
-table.perf td a { display: inline-block; min-height: 60px; padding-top: 1rem; }
+table.perf td a { display: inline-block; min-height: 78px; padding-top: 1.6rem; }
 /* Batch review of W-0115..W-0120: links in tables and the show stepper sit near the screen
    edge, so they get the 78px edge size (interface-design Rule 2); other table links 60px wide. */
-table.perf td a { min-width: 60px; }
+table.perf td a { min-width: 78px; box-sizing: border-box; }
 table.perf td:first-child a { white-space: nowrap; min-width: 78px; min-height: 78px; padding-top: 1.6rem; box-sizing: border-box; }
 button.step { min-width: 78px; min-height: 78px; }
 /* Weekdays (W-0118): tables at body size; seven weekday buttons wrap at 320px. */
@@ -208,3 +208,26 @@ main.r16 form.search select.find, main.r16 form.search input.find { min-height: 
 main.r16 details.perf-box summary { min-height: 78px; box-sizing: border-box; }
 main.r16 .find, main.r16 .seg { border-color: var(--text-secondary); }
 main.r16 .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+/* Touch targets on every page (W-0129, interface-design Rules 1 and 2). Most controls can sit
+   in the outer tenth of a phone screen, so they take the 78px edge size; the header links scroll
+   sideways through that band. The calendar's day squares are dense items read by touch-drag-lift
+   (Rule 3) and are left to W-0092 and W-0100. */
+header.site { padding: 0 1rem; }
+header.site a { display: inline-flex; align-items: center; justify-content: center; min-height: 78px; min-width: 78px; }
+header.site nav { gap: 0.5rem; }
+.seg button { min-height: 78px; min-width: 78px; }
+label.check { min-height: 78px; }
+select { font: inherit; font-size: 16px; min-height: 78px; min-width: 78px; }
+details > summary { min-height: 78px; display: flex; align-items: center; box-sizing: border-box; }
+details > summary::before { content: "▸"; margin-right: 0.5rem; }
+details[open] > summary::before { content: "▾"; }
+button.link { color: var(--link); min-height: 78px; display: inline-flex; align-items: center; }
+button.q { min-width: 60px; min-height: 60px; border-radius: 30px; }
+tr.pick td { height: 78px; }
+main > ul:not(.links) > li > a:first-child { display: inline-flex; align-items: center; min-height: 60px; min-width: 60px; }
+td:first-child > a { display: inline-block; white-space: nowrap; min-width: 78px; min-height: 78px; padding-top: 1.6rem; box-sizing: border-box; }
+td a, td button.link { display: inline-flex; align-items: center; min-height: 78px; min-width: 78px; box-sizing: border-box; }
+td:first-child > a { display: inline-block; }
+button.q { min-width: 78px; min-height: 78px; border-radius: 39px; }
+header.site a { flex: none; }
+td a, table.perf td a, td:first-child > a { display: inline-flex; align-items: center; padding-top: 0; white-space: nowrap; }

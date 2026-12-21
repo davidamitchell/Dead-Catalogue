@@ -67,7 +67,7 @@
   5. W-0125 method text behind a closed panel, first on Show map
   6. W-0099 song resource pages, then W-0121 song name addresses, W-0115 every performance on a song page, W-0116 songs landing gaps and find box, W-0119 average debut year per show, W-0117 random show and on this date, W-0120 bustouts list, W-0118 shows by weekday
   7. W-0126 setlist search
-  8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21)
+  8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
   9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
   10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types, W-0105 relationships; the gaps noted on W-0060 to W-0064
   11. Deferred to later phases: W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
@@ -3216,3 +3216,25 @@ Found by the independent review of W-0118 and W-0126, 2026-12-21: site.css sets 
 - 2026-12-21: Refined to ready and started. One site-wide change in site.css: body 16px, the smaller HTML text classes raised to 16px, a control outline colour taken from the secondary text colour, and the pressed state of a button group filled in the primary text colour. Chart labels drawn in SVG (axes, band labels, calendar day numbers) are chart text, not body text under Rule 6, and stay as they are. Checked on every page at 320px and 200% text in both themes.
 - 2026-12-21: Built in site.css. Audit script over all 20 pages plus a song page, the songs list and Bustouts, at 320px in light and dark: every control outline is at 3:1 or more (#666 on white 5.7:1, #9c9c9c on #191919 6.4:1), no page scrolls sideways at 320px or with every text size doubled (Set two flow steps and the song stats list were made to wrap), and all HTML text is 16px except the chart axis labels left out above (Song length and Slots axis ends, Year in review calendar month letters). Seen but outside this item: the Year in review "Go to" select and the button groups on Repertoire are under 60px (Rule 1).
 - 2026-12-21: Independent review failed it on two points, both fixed: the axis end labels (Song length, Slots) and the calendar month letters (Year in review) are HTML, not SVG, so the exclusion above was wrong; they are now 16px, and the month bars scroll in their own frame when the text is doubled. Setlist search result rows overflowed at 200% text; they now wrap. Re-audit: every page passes at 320px and at 200% text in both themes. Done.
+
+---
+
+## W-0129
+
+status: active
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+On every page, every touch target outside running text has a hit area of at least 60 by 60 CSS pixels, and 78 by 78 where it overlaps the outer tenth of the screen width at 320px and 390px (interface-design Rules 1 and 2); link-styled buttons meet 4.5:1 text contrast (Rule 7).
+
+### Context
+
+Found while building W-0128 and in its review, 2026-12-21: the shared header links, button-group buttons (Repertoire sorts, 36px), the Year in review "Go to" select (19px), "?" buttons (44px), checkbox labels and link-styled buttons (button.link, #257de0 on white, 4.1:1) fall short. Earlier noted as an open mobile item (touch targets under 60px).
+
+### Notes
+
+- 2026-12-21: Added and started: the Outcome is one observable result, checked by an audit script over every page.
+- 2026-12-21: Built in site.css. Header links, button groups, check labels, selects, summaries, table links, link-styled buttons (now in the link colour) and the "?" buttons take 78px; the home list links 60px (they sit inside the edge band). The Year in review calendar squares are dense items under Rule 3 and are left to W-0092 and W-0100. Audit script over 22 pages at 320px and 390px with every details box open: no other target under its size; the text and reflow audit still passes.
+
