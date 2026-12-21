@@ -46,8 +46,12 @@ def problem(message: str, changed: list[str], items: dict[str, str]) -> str | No
 
 
 def commits(base: str, head: str) -> list[str]:
-    """Commits in base..head, oldest first, from the one that added this check."""
-    shas = _git("rev-list", "--reverse", f"{base}..{head}").split()
+    """Commits in base..head, oldest first, from the one that added this check.
+
+    Merge commits are left out: each side of a merge is checked as its own commits, and a
+    merge made by `git pull` brings in that work rather than adding its own.
+    """
+    shas = _git("rev-list", "--reverse", "--no-merges", f"{base}..{head}").split()
     added = _git(
         "log", "--diff-filter=A", "--format=%H", f"{base}..{head}", "--", THIS_FILE
     ).split()
