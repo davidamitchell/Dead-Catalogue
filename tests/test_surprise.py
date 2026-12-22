@@ -276,3 +276,24 @@ def test_lineup_changes_are_dated_at_the_show_and_short_absences_and_guests_are_
         ((), ("A", "C"), ()),
         (("k",), ("B",), ("A", "B")),
     ]
+
+
+def test_survival_censors_a_song_still_played_at_the_last_show_in_the_data():
+    """W-0061 part 4 (W-0132): a run still going in the last year is censored at the data's
+    last show, so it stays at risk past its own last play."""
+    from src.repertoire import song_lives
+    from src.turnover import survival
+
+    shows = [
+        _show("1970-01-01", ["a", "d"]),
+        _show("1970-06-01", ["c"]),
+        _show("1971-09-01", ["d"]),
+        _show("1972-01-01", ["c"]),
+        _show("1972-07-01", ["a"]),
+    ]
+    steps = survival(song_lives(shows, RULES.non_song))
+    # d ends 1.66 years after its debut. c last played 1.59 years after its debut, but it was
+    # still played in the last year, so it is censored at 1972-07-01 (2.08 years) and is still
+    # at risk when d ends: 3 at risk, not 2.
+    assert steps[-1][0] == pytest.approx(1.66, abs=0.01)
+    assert steps[-1][2] == 3

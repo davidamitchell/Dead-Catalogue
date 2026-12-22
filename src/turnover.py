@@ -78,11 +78,17 @@ def _years(first: str, last: str) -> float:
 def survival(lives: Sequence[SongLife]) -> list[tuple[float, float, int]]:
     """Kaplan-Meier steps: (years since debut, share of songs still in play, songs at risk).
 
-    A song's run ends at its last play. Runs that reach the data's last year are censored.
+    A song's run ends at its last play. A song still played in the data's last year has not
+    been seen to end: it is censored at the last show in the data (W-0061 part 4, W-0132), so
+    its time is measured from its debut to that show, not to its own last play.
     """
-    final = max(life.last for life in lives)[:4]
+    end = max(life.last for life in lives)
     runs = sorted(
-        (round(_years(life.first, life.last), 2), life.last[:4] != final) for life in lives
+        (
+            round(_years(life.first, life.last if life.last[:4] != end[:4] else end), 2),
+            life.last[:4] != end[:4],
+        )
+        for life in lives
     )
     at_risk = len(runs)
     alive = 1.0

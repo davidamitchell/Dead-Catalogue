@@ -3304,13 +3304,13 @@ Found by the 2026-12-22 audit of W-0061 part 2: site.py turnover_view uses plain
 
 ## W-0132
 
-status: ready
+status: active
 created: 2026-12-22
 updated: 2026-12-22
 
 ### Outcome
 
-Survival on Turnover measures a song still being played at the end of the data to the last show in the data, and decides censoring by that show, not by the final year.
+Survival on Turnover measures a song still played in the data's last year to the last show in the data (W-0061 part 4: "censored at the last show in the data"), not to its own last play.
 
 ### Context
 
@@ -3319,7 +3319,7 @@ Found by the 2026-12-22 audit of W-0061 part 4 (src/turnover.py survival). A fix
 ### Notes
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
-
+- 2026-12-22: Refined and started: which songs count as still played stays the last-year rule (a song not in the very last show can still be in rotation); the fix is the censoring time. Built in src/turnover.py survival; test test_survival_censors_a_song_still_played_at_the_last_show_in_the_data fails before the change and passes after. Awaits the batch review.
 
 ---
 
