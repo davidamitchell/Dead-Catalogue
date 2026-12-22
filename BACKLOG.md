@@ -69,7 +69,7 @@
   7. W-0126 setlist search
   8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
   9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
-  10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types, W-0105 relationships; the gaps noted on W-0060 to W-0064
+  10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first, the rest W-0130), W-0105 relationships; the gaps noted on W-0060 to W-0064
   11. Deferred to later phases: W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
@@ -2657,13 +2657,13 @@ Refinement must define: "in circulation" (played that year, or between its debut
 
 ## W-0104
 
-status: needing_refinement
+status: active
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-22
 
 ### Outcome
 
-The chart types the site has not tried are explored on the existing data: for each one, the question it would answer here, a working example on the site or a stated reason it does not fit, so the owner can see which forms add something.
+Across the years has a slope chart of which songs rose and which fell between two years the reader picks: each song a line from its value in the first year to its value in the second, for the songs in the top N of either year, with a visible label at each end. A quiet setting switches share of shows or play count; both years and the setting stay in the address. The default pair is Year in review's default year against the year before. It reads at 320px with 16px text, and its values match repertoire.json (per_year over shows_per_year).
 
 ### Context
 
@@ -2672,6 +2672,8 @@ Owner, 2026-12-20: "And we haven't even stated to explore the diffent chart type
 What exists: strips, heatmaps, line and area charts, stacked bars, small multiples, a stream graph (Turnover river), a node-and-link arc (One show), a reordered matrix (Affinity), a scatter from multidimensional scaling (Show map), survival curves, a beeswarm (Song length), and a calendar. Each view item asked for at least two variants (W-0059 way of working); most built one.
 
 ### Notes
+- 2026-12-22: Refined by a fresh agent into thin slices; this item keeps the first (slope chart) and is started. Forms already on the site include strips and heatmaps, line, area and stream charts, survival curves, stacked and diverging bars, small multiples, calendars, timeline scatters, a beeswarm, an arc diagram, a clustered matrix, an MDS scatter, a stint timeline and a histogram. The rest of the original Outcome is W-0130. Default pair settled by consistency with Year in review (1977 against 1976), not as a new preference; N is set by rendering 10, 15 and 20 at 320px and keeping the largest with no label overlap.
+- 2026-12-22: Built: Across the years "Rise and fall" (js/slope.js, from repertoire.json): two year pickers and a Share of shows / Shows played setting, all in the address (replaceState). Rising lines in the first series colour, falling in the second. N is 6: at 320px, 10 and 8 pushed labels far from their points; labels that move keep a leader, and long names make the chart scroll in its own frame, never the page. Cross-checked: 1976 to 1977 has 10 songs; Samson And Delilah 95% to 68%, Estimated Prophet 0% to 85%. Controls 78px; page width 390 at 390. Awaits independent review.
 
 ---
 
@@ -3243,3 +3245,24 @@ Found while building W-0128 and in its review, 2026-12-21: the shared header lin
 - 2026-12-21: Added and started: the Outcome is one observable result, checked by an audit script over every page.
 - 2026-12-21: Built in site.css. Header links, button groups, check labels, selects, summaries, table links, link-styled buttons (now in the link colour) and the "?" buttons take 78px; the home list links 60px (they sit inside the edge band). The Year in review calendar squares are dense items under Rule 3 and are left to W-0092 and W-0100. Audit script over 22 pages at 320px and 390px with every details box open: no other target under its size; the text and reflow audit still passes.
 - 2026-12-21: Independent review failed it: standalone links in their own paragraph ("What each measure means", the GitHub link, version B links), the Oddities "Show on the timeline" button (shown after a pick) were under size, and the calendar exclusion did not hold under Rule 3 because Year in review has no drag-and-lift path. Fixed: standalone links are now link rows, every button in a page body is 78px, and the home list puts each link on its own 78px row with its description below. Refined: chart marks a reader taps to select (calendar squares and the marks on Lineup, Runs, Oddities, Show map, Turnover, Affinity, Across the years and Repertoire) are left out of this Outcome; making them pass Rule 3 needs the gesture the owner picks in W-0100. Re-audit at 320px and 390px, including after a pick on Oddities and Song walker: no target under its size. Done.
+
+---
+
+## W-0130
+
+status: needing_refinement
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+The chart types the site has not tried are explored on the existing data: for each one, the question it would answer here, a working example on the site or a stated reason it does not fit, so the owner can see which forms add something. (The slope chart is W-0104.)
+
+### Context
+
+Split from W-0104 on 2026-12-22. Candidate slices from the refiner: dumbbell (each song's first to last play, sorted by span); ridgeline (one song's length distribution per year); box plot (show length by year); waffle (one year's shows by set count or opener); Sankey (set-one closer to set-two opener); chord (segue pairs among the top songs); horizon chart (many songs' play rates in little height); parallel coordinates (overlaps W-0105); and a note of forms judged not to fit (treemap, radar, pie) with one reason each.
+
+### Notes
+
+- 2026-12-22: Added by splitting W-0104. Refine into one slice per form before work.
+

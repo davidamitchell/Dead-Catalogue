@@ -47,6 +47,17 @@
     <p class="chart-sub" id="bump-sub">Share of each year's shows that played the song (%), 1965 to 1995</p>
     <div class="multiples" id="bump-box"></div>
 
+    <h2>Rise and fall</h2>
+    <div class="controls">
+      <label class="check">From <select id="sl-a"></select></label>
+      <label class="check">To <select id="sl-b"></select></label>
+      <div class="seg" role="group" aria-label="Values as" id="sl-unit">
+        <button type="button" data-v="share">Share of shows</button><button type="button" data-v="plays">Shows played</button>
+      </div>
+    </div>
+    <p class="chart-sub" id="sl-sub"></p>
+    <section class="chart scroll"><svg id="sl-chart" role="img"></svg></section>
+
     <h2>Songs per show</h2>
     <p class="muted" id="length-note"></p>
     <p class="chart-sub" id="length-sub">Songs per show (count): median, middle half and range, by year, 1965 to 1995</p>
@@ -62,5 +73,6 @@
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
   <script src="js/across.js"></script>
+  <script src="js/slope.js"></script>
 </body>
 </html>

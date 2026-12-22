@@ -236,3 +236,5 @@ header.site a { flex: none; }
 td a, table.perf td a, td:first-child > a { display: inline-flex; align-items: center; padding-top: 0; white-space: nowrap; }
 /* In and out (W-0103): chart labels at body size. */
 #io-chart text, #io-played text { font-size: 16px; }
+/* Rise and fall (W-0104): labels at body size. */
+#sl-chart text { font-size: 16px; }
