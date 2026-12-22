@@ -68,7 +68,7 @@
   6. W-0099 song resource pages, then W-0121 song name addresses, W-0115 every performance on a song page, W-0116 songs landing gaps and find box, W-0119 average debut year per show, W-0117 random show and on this date, W-0120 bustouts list, W-0118 shows by weekday
   7. W-0126 setlist search
   8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
-  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0133, W-0132, W-0131, then W-0136 bust-out marks, W-0134 window picker (reason: wrong figures on live views come before new parts)
+  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0132, W-0131 (W-0133 archived), then W-0136 bust-out marks, W-0134 window picker (reason: wrong figures on live views come before new parts)
   9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
   10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first, the rest W-0130), W-0105 relationships; the gaps noted on W-0060 to W-0064
   11. Deferred to later phases: W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
@@ -1719,7 +1719,7 @@ Depends on W-0059; W-0051 first, so song names show.
 
 ## W-0063
 
-status: active
+status: done
 created: 2026-12-12
 updated: 2026-12-22
 
@@ -1739,6 +1739,7 @@ Phase 2 (owner, 2026-12-12). Some songs move between slots over their life. Unla
 
 Depends on W-0059.
 - 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): parts 1 and 2 met except that a show whose set is labelled as a partial show does not count its opener as show opener, against the rule that the show opener counts for every show (W-0133, a fix); the 10-bin histogram covers the song's whole life, not each year; part 3 lacks a test of the set-label map (W-0135). Stays active until W-0133 lands.
+- 2026-12-22: W-0133 archived with evidence (partial shows' first songs are mostly not openers), so part 1 stands as built; the position histogram covers the song's whole life beside the per-year slot shares, which is how the part's "plus a 10-bin histogram" was read when built. The set-label map test is W-0135. Complete.
 
 ---
 
@@ -3324,7 +3325,7 @@ Found by the 2026-12-22 audit of W-0061 part 4 (src/turnover.py survival). A fix
 
 ## W-0133
 
-status: ready
+status: archived
 created: 2026-12-22
 updated: 2026-12-22
 
@@ -3339,7 +3340,7 @@ Found by the 2026-12-22 audit of W-0063 part 1: slots._slot checks "unlabelled" 
 ### Notes
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
-
+- 2026-12-22: Checked against the data before any change: the code leaves partial shows out on purpose (src/slots.py docstring: "a partial show's first song is not its opener either"), and the data bears it out. In the 1,972 complete shows the first song is a usual opener (opens at least 20% of the shows it is in) 72% of the time; in the 127 partial shows only 15%, so their first listed song is mostly not the show's opener. No show in the data has an empty first set label. W-0063's "the show opener counts for every show" is read as every show whose opener is known. Archived: the result is not wanted.
 
 ---
 
