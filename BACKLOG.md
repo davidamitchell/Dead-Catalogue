@@ -3407,7 +3407,7 @@ Moved from W-0061 part 1 by the 2026-12-22 audit. The bustouts page (W-0120) lis
 
 ## W-0137
 
-status: ready
+status: active
 created: 2026-12-22
 updated: 2026-12-22
 
@@ -3422,4 +3422,4 @@ Split from W-0100 on 2026-12-22. W-0129 left these marks out of its touch-target
 ### Notes
 
 - 2026-12-22: Added and ready: one observable result per chart, checked the same way as W-0100.
-
+- 2026-12-22: Started and built: holdOnTaps in js/hold.js reuses each chart's own tap and hover handlers, so press and hold, then drag, previews the mark under the finger as hover or tap does, and lifting taps it; mouse clicks keep their own handlers. Wired on Lineup, Runs, Oddities (timeline), Show map, Turnover river, Affinity, Across the years weeks, Repertoire and the Year in review calendar (whose hint now says so). Checked by synthetic touches in emulated iPhone 13 on all nine: a hold then drag previews and the page stays still, lifting keeps a selection, a quick tap on a mark still selects. Awaits the batch review.
