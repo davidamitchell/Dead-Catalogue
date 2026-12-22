@@ -44,7 +44,7 @@
     const svg = document.getElementById("io-chart");
     svg.replaceChildren();
     const W = Math.max(300, Math.round(svg.parentElement.clientWidth || 300)), H = 220;
-    const M = { top: 12, right: 8, bottom: 26, left: 40 };
+    const M = { top: 12, right: 8, bottom: 30, left: 52 };
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const top = Math.max(...rows.map((p) => Math.max(val(p, p.debut), val(p, p.last)))) || 1;
     const mid = M.top + (H - M.top - M.bottom) / 2;
@@ -69,6 +69,27 @@
     });
     if (per === "year") svgEl("text", { x: W - M.right, y: mid + half - 6, "text-anchor": "end" }, axis).textContent = "1995: data ends";
     svg.setAttribute("aria-label", `Songs debuted and last played by ${per}`);
+
+    // Songs played in each period, on its own axis: the base the shares are taken from.
+    document.getElementById("io-played-sub").textContent = `Songs played (count), by ${per}`;
+    const ps = document.getElementById("io-played");
+    ps.replaceChildren();
+    const PH = 160, PM = { top: 12, right: 8, bottom: 30, left: 52 };
+    ps.setAttribute("viewBox", `0 0 ${W} ${PH}`);
+    const pmax = Math.max(...rows.map((p) => p.played)) || 1;
+    const py = (v) => PH - PM.bottom - (v / pmax) * (PH - PM.top - PM.bottom);
+    const px = (i) => PM.left + i * band + band / 2;
+    const pa = svgEl("g", { class: "axis" }, ps);
+    for (const v of [0, pmax]) {
+      svgEl("line", { x1: PM.left, x2: W - PM.right, y1: py(v), y2: py(v), stroke: "var(--rule)" }, ps);
+      svgEl("text", { x: PM.left - 6, y: py(v) + 5, "text-anchor": "end" }, pa).textContent = v;
+    }
+    svgEl("path", { d: rows.map((p, i) => `${i ? "L" : "M"}${px(i).toFixed(1)},${py(p.played).toFixed(1)}`).join(""), fill: "none", stroke: "var(--text-primary)", "stroke-width": 2 }, ps);
+    rows.forEach((p, i) => {
+      svgEl("circle", { cx: px(i), cy: py(p.played), r: 4, fill: "var(--text-primary)" }, ps);
+      if (per === "decade" || p.key % 10 === 0) svgEl("text", { x: px(i), y: PH - 6, "text-anchor": "middle" }, pa).textContent = label(p);
+    });
+    ps.setAttribute("aria-label", `Songs played by ${per}`);
 
     const body = document.getElementById("io-rows");
     body.replaceChildren();

@@ -2632,7 +2632,7 @@ Owner, 2026-12-19: "Don't let the user lose their place" and "Don't break the na
 
 ## W-0103
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-22
 
@@ -2651,6 +2651,7 @@ Refinement must define: "in circulation" (played that year, or between its debut
 ### Notes
 - 2026-12-22: Refined by a fresh agent to ready (first slice), started. Overlaps: Year in review lists one year's debuts and last plays; Turnover already gives songs played per year; repertoire.json holds every song's first and last date. "In circulation" here means songs played that year (Turnover's existing number); songs between debut and last play is a later slice offered as a setting. Censoring: 139 of 416 last plays fall in 1995 and 70 debuts in 1965 to 1966. The original Outcome text (every year and decade, count and share) is kept by the settings.
 - 2026-12-22: Built: Turnover "In and out" (js/inout.js, from repertoire.json, no data change): debuts above a line, last plays below, every value in an always-visible table with songs played; Count/Share and Year/Decade settings in the address (replaceState; no history entry; survive reload). 1995 shows "data ends"; the 1990s decade notes last plays to 1994. Cross-checked in Python: 1977 is 11 debuted, 3 last played, 80 played (Turnover's own count is 80); the 1980s are 90, 76 and 224 (40%, 34%); debuts sum to 416, last plays to 277 (139 fall in 1995). No setting under 78px; no sideways scroll at 390px or 320px. Awaits independent review.
+- 2026-12-22: Independent review failed it on three points, all fixed: songs played is now charted (its own line chart under the bars, the base the shares are taken from); the light-theme orange was 2.88:1 on white, so the site's second series colour is now #e0601c (3.58:1) on every chart; the section's chart labels are 16px. The reviewer's recomputed figures (1977, 1994, 1980s, 1990s in both units) all matched. Re-checked: settings, reload and width as before. Done.
 
 ---
 
