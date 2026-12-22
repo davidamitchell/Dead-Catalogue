@@ -68,9 +68,10 @@
   6. W-0099 song resource pages, then W-0121 song name addresses, W-0115 every performance on a song page, W-0116 songs landing gaps and find box, W-0119 average debut year per show, W-0117 random show and on this date, W-0120 bustouts list, W-0118 shows by weekday
   7. W-0126 setlist search
   8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
+  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), then fixes W-0133, W-0132, W-0131, then W-0136 bust-out marks, W-0134 window picker (reason: wrong figures on live views come before new parts)
   9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
   10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first, the rest W-0130), W-0105 relationships; the gaps noted on W-0060 to W-0064
-  11. Deferred to later phases: W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
+  11. Deferred to later phases: W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
@@ -1600,9 +1601,9 @@ Owner decision (2026-12-13): wait for W-0058; W-0059 starts only once the resolv
 
 ## W-0060
 
-status: active
+status: done
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-22
 
 ### Outcome
 
@@ -1626,6 +1627,7 @@ Depends on W-0059.
 
 Not in scope: a synthetic "most typical" setlist, and the travelling-salesman idea (shortest plausible show through a chosen set of songs). Each can become its own item if wanted.
 - 2026-12-19: Parts 1 and 2 built as W-0059 iteration 3, "Song walker": for a song, what comes before and after it within a set (count, ratio to chance, segue share, via segment), walk by tapping a neighbour, and the songs it never goes to although chance expects at least the configured count. The null keeps each song's traffic within its decade and kind of set (first, second, encore, other), so set place and era do not make false avoidances; slot within the set is not in it yet, so two closers count as avoiding each other. One form only (paired bars); the word-tree and ego-network variants, the chain between two songs and the most typical show are not started.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): parts 1 to 3 are built for the whole catalogue but have no window; part 4 is met; part 5 lacks tests for never-follows, the chain and the neighbour lists. The window picker moves to W-0134 and the tests to W-0135. Complete.
 
 ---
 - 2026-12-19: points 3 and 4 built on the walker page over the whole catalogue: the likeliest chain is found in the browser from the transitions file; the most typical show of each year is scored against the year's other shows (its own transitions left out, so a thin year such as 1975 cannot let a show vouch for itself) and lists the year's show count.
@@ -1637,7 +1639,7 @@ Not in scope: a synthetic "most typical" setlist, and the travelling-salesman id
 
 status: active
 created: 2026-12-12
-updated: 2026-12-21
+updated: 2026-12-22
 
 ### Outcome
 
@@ -1672,6 +1674,7 @@ Depends on W-0059.
   9. Disclosure: not personal data.
 - 2026-12-19: Independent critique (data-visualization skill) passed it with fixes. Done: the longest absence is drawn on each row; a ranked list of the current order is the table view and the touch and keyboard path; the sort and copy say "longest absence for its rate" and state that the even-spread null ignores eras, so a high rank is a conjecture; low-share colours raised to a visible floor; empty search message; redraw on theme change. Open: an era-aware null for absences, low-sample years (1965, 1975) not marked, view state not in the URL.
 - 2026-12-21: W-0122 corrects the "spread evenly" wording this item's 2026-12-19 critique fix brought in.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): part 3 met; part 1 is a heatmap per year, not a tick per performance, and bust-outs are not marked on it (W-0136); part 2's river sizes bands by plain yearly counts, not decayed activity (W-0131, a fix); part 4 measures censored songs to their last play, not to the last show in the data (W-0132, a fix); part 5 lacks river and lifeline tests (W-0135). Stays active until W-0131 and W-0132 land.
 
 ---
 - 2026-12-19: points 2 to 4 built as the Turnover page (`docs/turnover.html`, `src/turnover.py`, `src/lineup.py`). The river draws its 40 bands in one hue, two tones alternating, rather than 40 categorical hues, which the data-visualization skill caps at eight; names show on tap and where a band is thick enough. Lineup changes follow the W-0059 definition (shows now carry the musicians from personnel facts). Survival counts a song still played in 1995 as censored; 21% of songs were played only once.
@@ -1681,9 +1684,9 @@ Depends on W-0059.
 
 ## W-0062
 
-status: active
+status: done
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-22
 
 ### Outcome
 
@@ -1705,6 +1708,7 @@ Depends on W-0059; W-0051 first, so song names show.
 ### Notes
 
 - 2026-12-19: points 2 and 3 built as the Suites and returns page (`docs/suites.html`, `src/suites.py`; settings `suites` in `config/explore.yaml`), over the whole catalogue rather than a window. Only maximal runs are listed; a direct repeat is not a return. Point 1, the affinity matrix, is not built.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): parts 2 and 3 met; part 1 has whole-span and per-decade windows only; part 4 has no planted-avoidance test. The free window picker moves to W-0134, the test to W-0135. Complete.
 
 ---
 - 2026-12-19: point 1 built as the Affinity page (`docs/affinity.html`, `src/affinity.py`); windows are the whole span and each decade. Colour saturates at the window's 98th percentile of |deviation|. Within a decade, songs from its early and late years show as apart because the repertoire changed; the page says so. Lists of the most together and most apart pairs are the way in on a phone.
@@ -1717,7 +1721,7 @@ Depends on W-0059; W-0051 first, so song names show.
 
 status: active
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-22
 
 ### Outcome
 
@@ -1734,6 +1738,7 @@ Variants: stacked bars per year, a year by slot heatmap, and a ridgeline of posi
 Phase 2 (owner, 2026-12-12). Some songs move between slots over their life. Unlabelled shows count toward the position histogram, not toward the set slots.
 
 Depends on W-0059.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): parts 1 and 2 met except that a show whose set is labelled as a partial show does not count its opener as show opener, against the rule that the show opener counts for every show (W-0133, a fix); the 10-bin histogram covers the song's whole life, not each year; part 3 lacks a test of the set-label map (W-0135). Stays active until W-0133 lands.
 
 ---
 
@@ -1747,9 +1752,9 @@ Depends on W-0059.
 
 ## W-0064
 
-status: active
+status: done
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-22
 
 ### Outcome
 
@@ -1781,6 +1786,7 @@ Depends on W-0059.
   7. Checks: data (scored and shown counts on the page reconcile with the build notes): passed. Encoding on a fixture (hand-computed score and baseline test): passed. Rendering light, dark, phone: passed. Algebra (relabelling or row order leaves marks unchanged): pending. Access by keyboard: partial, the ranked list only; timeline dots are not keyboard reachable. Reader check: pending.
   8. Gaps: no durations or guests, so a high score cannot be split into guest-driven and band-driven. Some songs are unidentified placeholders in the source.
   9. Disclosure: not personal data.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): parts 1 to 3 met (the page plots excess surprise; the specified score is computed underneath); part 4 lacks a planted-odd-show test, moved to W-0135. Complete.
 
 ---
 - 2026-12-19: owner saw the early years dominate Oddities (45 of the top 50 shows from 1966 to 1971) and chose to rank each show within its era. Oddities now defaults to "For its time": the percentile of a show's excess among full shows within `prior_months` either side (`era_ranks`), shown as the ranked list; the raw bits stay as the other measure.
@@ -2682,7 +2688,7 @@ What exists: strips, heatmaps, line and area charts, stacked bars, small multipl
 
 status: needing_refinement
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-22
 
 ### Outcome
 
@@ -2695,6 +2701,8 @@ Owner, 2026-12-20: "And what about relationships and multiple dimensions".
 What exists: song-to-song relationships (Song walker transitions, Affinity co-occurrence, Suites), show-to-show similarity (Show map), lineup against songs (Lineup with and without), and song by year (Repertoire). Nothing yet relates venues, places or people to songs, and no view combines more than two dimensions beyond colour on a scatter. Resource pages (W-0099) will carry each resource's relationships; this item covers views across them.
 
 ### Notes
+
+- 2026-12-22: Dispatch: held back this run. Its Outcome needs questions the owner agrees are worth asking, and venue and place relationships need canonical venues (W-0068, enrichment, outside the UI-only limit). Next step: put candidate questions to the owner.
 
 ---
 
@@ -3266,4 +3274,129 @@ Split from W-0104 on 2026-12-22. Candidate slices from the refiner: dumbbell (ea
 ### Notes
 
 - 2026-12-22: Added by splitting W-0104. Refine into one slice per form before work.
+
+---
+
+## W-0131
+
+status: ready
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+The Turnover river picks and sizes its 40 bands by decayed activity as W-0061's Context defines it, not by plain yearly counts.
+
+### Context
+
+Found by the 2026-12-22 audit of W-0061 part 2: site.py turnover_view uses plain yearly counts. A fix of a view that shows the wrong measure.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+
+
+---
+
+## W-0132
+
+status: ready
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+Survival on Turnover measures a song still being played at the end of the data to the last show in the data, and decides censoring by that show, not by the final year.
+
+### Context
+
+Found by the 2026-12-22 audit of W-0061 part 4 (src/turnover.py survival). A fix.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+
+
+---
+
+## W-0133
+
+status: ready
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+On Slots, the first song of every show counts as the show opener, including shows whose set is labelled as a partial show.
+
+### Context
+
+Found by the 2026-12-22 audit of W-0063 part 1: slots._slot checks "unlabelled" before the show opener. A fix.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+
+
+---
+
+## W-0134
+
+status: ready
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+Song walker and Affinity let the reader pick any window of years, kept in the address, and their lists, chain and matrix follow it.
+
+### Context
+
+Moved from W-0060 parts 1 to 3 and W-0062 part 1 by the 2026-12-22 audit. shows.json already holds every setlist, so the walker can count in the browser; the clustered matrix may need prebuilt windows.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+
+
+---
+
+## W-0135
+
+status: needing_refinement
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+The view behaviours the W-0060 to W-0064 Outcomes ask tests for have them: never-follows, the walker chain and neighbour lists, the river, the lifelines, the set-label map, a planted avoidance found in the affinity matrix, and a planted odd show found by surprise.
+
+### Context
+
+Moved from W-0060 to W-0064 by the 2026-12-22 audit. Not a UI story; waits until the UI-only limit is lifted.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064.
+
+
+---
+
+## W-0136
+
+status: ready
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+Repertoire marks bust-outs on each song's row, by the W-0061 definition (a play after at least 100 shows with a setlist that lack the song; a debut is never a bust-out).
+
+### Context
+
+Moved from W-0061 part 1 by the 2026-12-22 audit. The bustouts page (W-0120) lists them by show; the lifelines do not mark them.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
 
