@@ -89,8 +89,8 @@ function draw() {
       hits.push({ px: q.px, py: q.py, p: q.p, fill: over ? "none" : colour, text: `${q.p[0]}: ${mins(q.p[1])}${q.p[2] ? ", segued into the next song" : ""}.` });
     }
   }
-  // Touch-drag-lift (interface-design Rule 3): the finger moves the selection, the readout
-  // below the chart shows it, and lifting commits it. A mouse click works the same way.
+  // Press and hold, then drag (W-0100, js/hold.js): the finger moves the selection, the readout
+  // below the chart shows it, and lifting keeps it; a cancelled read redraws the kept state.
   const nearest = (evt) => {
     const box = svg.getBoundingClientRect();
     const sx = ((evt.clientX - box.left) / box.width) * W, sy = ((evt.clientY - box.top) / box.height) * H;
@@ -111,6 +111,7 @@ function draw() {
     holdToRead(svg, {
       move: (evt) => { const h = state.nearest(evt); if (h) state.show(h); },
       lift: (evt) => { const h = state.nearest(evt); if (!h) return; state.picked = h.p || null; state.show(h); },
+      cancel: () => draw(),
     });
   }
   state.nearest = nearest; state.show = show;

@@ -10,12 +10,14 @@ const SLOP = 8; // px a finger may wander before the hold counts as a swipe
 
 function holdToRead(target, { move, lift, cancel = () => {} }) {
   target.classList.add("hold");
-  let timer = null, reading = false, startX = 0, startY = 0, startT = 0, last = null, moved = false;
+  let timer = null, reading = false, startX = 0, startY = 0, startT = 0, last = null, moved = false, multi = false;
   const at = (t) => ({ clientX: t.clientX, clientY: t.clientY });
   const stop = () => { clearTimeout(timer); timer = null; };
 
   target.addEventListener("touchstart", (e) => {
-    if (e.touches.length !== 1) { stop(); if (reading) { reading = false; cancel(); } return; }
+    // A second finger means a pinch or a two-finger gesture: never a read and never a tap.
+    if (e.touches.length !== 1) { multi = true; stop(); if (reading) { reading = false; cancel(); } return; }
+    multi = false;
     const t = e.touches[0];
     startX = t.clientX; startY = t.clientY; startT = Date.now(); last = at(t); moved = false;
     timer = setTimeout(() => {
@@ -33,8 +35,10 @@ function holdToRead(target, { move, lift, cancel = () => {} }) {
   }, { passive: false });
 
   target.addEventListener("touchend", (e) => {
-    const quickTap = !reading && !moved && Date.now() - startT < HOLD_MS;
+    const quickTap = !reading && !moved && !multi && Date.now() - startT < HOLD_MS;
     stop();
+    if (e.touches.length) return; // a finger is still down
+    if (multi) { multi = false; return; }
     if (reading) { reading = false; e.preventDefault(); lift(last); return; }
     if (quickTap) { e.preventDefault(); lift(last); }
   }, { passive: false });

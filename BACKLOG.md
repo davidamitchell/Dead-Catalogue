@@ -2576,7 +2576,7 @@ Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 
 ## W-0100
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-22
 
@@ -2593,6 +2593,7 @@ Owner, 2026-12-19, third idea the pages miss: "Don't break the native experience
 - 2026-12-20: Not ready until the owner picks the gesture.
 - 2026-12-21: W-0129 left chart marks out of its touch-target Outcome: the calendar squares on Year in review and the tap-to-select marks on Lineup, Runs, Oddities, Show map, Turnover, Affinity, Across the years and Repertoire have no drag-and-lift path (Rule 3). The gesture picked here decides how they pass.
 - 2026-12-22: Owner picked "Press and hold, then drag" on the decision card. Refined to ready and started; the tap-to-select marks named on 2026-12-21 move to W-0137 so this item stays one slice. Built: js/hold.js (hold 300 ms with 8 px slop starts reading; a move before that is a swipe and is left to the page; a quick tap reads and keeps; mouse reads on press). Song length and the Year in review B calendar use it; both set touch-action manipulation, so no chart on the site sets touch-action none or blocks a touchmove before a hold. Each says "Press and hold, then drag" above the chart. Checked in emulated iPhone 13 by synthetic touches: hold then drag reads and the page does not move; a move before 300 ms does not read; a quick tap reads; a mouse press and drag reads. Emulated swipe scrolling was not reliable as evidence, so the real check is the owner's phone. Awaits the batch review.
+- 2026-12-22: Batch review passed it with two low defects, both fixed: a quick two-finger tap counted as a tap (now a second finger is never a read or a tap), and a cancelled read on Song length left an uncommitted readout (now it redraws the kept state). Re-checked by synthetic touches. Seen outside this item: Across the years scrolls sideways at 200% text because of the older weekly canvas. Done; the real-phone feel is the owner's check.
 
 ---
 
@@ -2664,7 +2665,7 @@ Refinement must define: "in circulation" (played that year, or between its debut
 
 ## W-0104
 
-status: active
+status: done
 created: 2026-12-20
 updated: 2026-12-22
 
@@ -2682,6 +2683,7 @@ What exists: strips, heatmaps, line and area charts, stacked bars, small multipl
 - 2026-12-22: Refined by a fresh agent into thin slices; this item keeps the first (slope chart) and is started. Forms already on the site include strips and heatmaps, line, area and stream charts, survival curves, stacked and diverging bars, small multiples, calendars, timeline scatters, a beeswarm, an arc diagram, a clustered matrix, an MDS scatter, a stint timeline and a histogram. The rest of the original Outcome is W-0130. Default pair settled by consistency with Year in review (1977 against 1976), not as a new preference; N is set by rendering 10, 15 and 20 at 320px and keeping the largest with no label overlap.
 - 2026-12-22: Built: Across the years "Rise and fall" (js/slope.js, from repertoire.json): two year pickers and a Share of shows / Shows played setting, all in the address (replaceState). Rising lines in the first series colour, falling in the second. N is 6: at 320px, 10 and 8 pushed labels far from their points; labels that move keep a leader, and long names make the chart scroll in its own frame, never the page. Cross-checked: 1976 to 1977 has 10 songs; Samson And Delilah 95% to 68%, Estimated Prophet 0% to 85%. Controls 78px; page width 390 at 390. Awaits independent review.
 - 2026-12-22: Independent review failed the slope chart: at 320px its end labels could not be matched to their lines (grey 6px leaders running up to 58px, 120px for 1995 against 1965), 19 labels overlapped at 200% text, a never-played song filled the sixth place in 1965, and ties at sixth were cut silently. Finding recorded: a slope chart with named ends does not fit a 320px screen for this data. Refined (the original W-0104 Outcome allows "a stated reason it does not fit") and rebuilt as one row per song, sorted by change: name and both values as text, a hollow dot at the first year and an arrow to the second, rising in the first series colour, falling in the second. Never-played songs are left out and ties at sixth included. Checked: 1976 to 1977 has 10 rows, 1995 to 1965 12 (both match Python); no sideways scroll at 320px or at 200% text. Awaits the next batch review.
+- 2026-12-22: Batch review passed it: rows, order and values matched Python for five year pairs in both units; ties at sixth included (1995 has 7); never-played songs left out; controls 78px, text 16px, arrows 3:1 or more in both themes, no sideways scroll at 320px or 200% text. Done.
 
 ---
 
