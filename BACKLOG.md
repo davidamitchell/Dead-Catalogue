@@ -2195,7 +2195,7 @@ Owner idea list, 2026-12-19 ("All and more"). Calendar heatmaps are a common yea
 
 status: needing_refinement
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-22
 
 ### Outcome
 
@@ -2206,7 +2206,7 @@ A bump chart on the site of each year's top songs by rank, so rises, falls and a
 Owner idea list, 2026-12-19.
 
 ### Notes
-
+- 2026-12-22: Refined by a fresh agent: not ready, held back this run. Across the years already draws the 12 biggest songs as small multiples of share of shows (drawBump in js/across.js); a rank bump chart was built and dropped there as a tangle. Data check: in a typical year 4 to 9 of the top 10 were not in the previous top 10, and 3 to 8 songs tie at 10th, so the tangle is in the data. Ranking by shows and by share gives the same order, so no second measure is needed. Open question for the owner: do the small multiples meet the intent, or does he still want ranks? If ranks: on Across the years at 320px, each year's top 10 by rank (ties share a rank), lines only while in the top 10, tap highlights a song and writes its rank by year as text, song kept in the address, years under 20 shows marked. Also seen: the page meta still says "as a bump chart".
 
 ---
 - 2026-12-19: returned. A bump chart of yearly ranks was built and was a tangle: ranks churn from year to year because many songs tie on a few plays. Built small multiples instead on `docs/across.html` (share of each year's shows for the 12 most played songs). Owner to say whether that meets the intent or a smoothed bump chart is wanted.
@@ -2363,7 +2363,7 @@ W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, an
 
 status: needing_refinement
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-22
 
 ### Outcome
 
@@ -2376,6 +2376,7 @@ Owner ask, 2026-12-19: "a view about venues (or maybe a couple of visuals for ve
 ### Notes
 - 2026-12-20: Overlaps W-0099: the venue views become the venue landing page and the page per venue in that frame. Grouping venue strings needs W-0068; start after it.
 - 2026-12-20: Returned to needing_refinement: grouping venue strings needs canonical venues (W-0068), and its result is the venue kind of the resource pages (W-0099), so the two are refined together once W-0068 is decided.
+- 2026-12-22: Dispatch 2026-12-22: held back this run. Grouping venue strings needs canonical venues (W-0068, enrichment), which is outside the UI-only limit.
 
 ---
 
@@ -2631,13 +2632,13 @@ Owner, 2026-12-19: "Don't let the user lose their place" and "Don't break the na
 
 ## W-0103
 
-status: needing_refinement
+status: active
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-22
 
 ### Outcome
 
-One view shows, for every year and every decade, how many songs debuted, how many were played for the last time, and how many were in circulation, each as a count and as a share, so the flow of songs into and out of the repertoire reads across the whole span at once.
+Turnover has an "In and out" section: for every year from 1965 to 1995 it shows songs debuted, songs played for the last time, and songs played that year, as a chart with every value also in an always-visible table. A quiet setting switches count or share (share of the songs played in that period), and a second switches year or decade; both stay in the address and survive a reload. 1995 shows no last-play value, labelled "data ends", never drawn as zero; the 1990s decade counts last plays in 1990 to 1994 only. It reads at 320px with 16px text and nothing on hover only.
 
 ### Context
 
@@ -2648,6 +2649,8 @@ What exists: Year in review (W-0081) lists one year's debuts and last plays, wit
 Refinement must define: "in circulation" (played that year, or between its debut and last play, which counts a song resting for a year); the base of each share (songs in circulation, or all songs); and how the data's edges read (1965 makes every song a debut, 1995 makes every song a last play).
 
 ### Notes
+- 2026-12-22: Refined by a fresh agent to ready (first slice), started. Overlaps: Year in review lists one year's debuts and last plays; Turnover already gives songs played per year; repertoire.json holds every song's first and last date. "In circulation" here means songs played that year (Turnover's existing number); songs between debut and last play is a later slice offered as a setting. Censoring: 139 of 416 last plays fall in 1995 and 70 debuts in 1965 to 1966. The original Outcome text (every year and decade, count and share) is kept by the settings.
+- 2026-12-22: Built: Turnover "In and out" (js/inout.js, from repertoire.json, no data change): debuts above a line, last plays below, every value in an always-visible table with songs played; Count/Share and Year/Decade settings in the address (replaceState; no history entry; survive reload). 1995 shows "data ends"; the 1990s decade notes last plays to 1994. Cross-checked in Python: 1977 is 11 debuted, 3 last played, 80 played (Turnover's own count is 80); the 1980s are 90, 76 and 224 (40%, 34%); debuts sum to 416, last plays to 277 (139 fall in 1995). No setting under 78px; no sideways scroll at 390px or 320px. Awaits independent review.
 
 ---
 

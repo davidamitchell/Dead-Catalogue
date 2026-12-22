@@ -41,6 +41,23 @@
       </table></div>
     </details>
 
+    <h2>In and out</h2>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Values as" id="io-unit">
+        <button type="button" data-v="count">Count</button><button type="button" data-v="share">Share</button>
+      </div>
+      <div class="seg" role="group" aria-label="Period" id="io-per">
+        <button type="button" data-v="year">Year</button><button type="button" data-v="decade">Decade</button>
+      </div>
+    </div>
+    <p class="chart-sub" id="io-sub"></p>
+    <div class="key"><span><i style="background: var(--series-1)"></i>debuted (above the line)</span><span><i style="background: var(--series-2)"></i>played for the last time (below)</span></div>
+    <section class="chart"><svg id="io-chart" role="img"></svg></section>
+    <div class="scroll"><table>
+      <thead><tr><th id="io-period">Year</th><th class="num">Debuted</th><th class="num">Last played</th><th class="num">Songs played</th></tr></thead>
+      <tbody id="io-rows"></tbody>
+    </table></div>
+
     <h2>The river</h2>
     <p class="muted" id="river-note"></p>
     <p class="chart-sub" id="river-sub">Share of each year's song plays (%), the most played songs and every other song, 1965 to 1995</p>
@@ -60,5 +77,6 @@
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
   <script src="js/turnover.js"></script>
+  <script src="js/inout.js"></script>
 </body>
 </html>
