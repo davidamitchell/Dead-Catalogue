@@ -1,72 +1,64 @@
-// Rise and fall (W-0104): a slope chart of the songs in the top N of either of two years, from
-// their value in the first year to their value in the second. Share of shows or shows played,
-// by a setting; both years and the setting are kept in the address. Reads data/repertoire.json.
+// Rise and fall (W-0104): the songs in the top N of either of two years (ties at Nth included,
+// never-played songs left out), one row each, sorted by change: a hollow dot at the first year's
+// value, an arrow to the second year's. Share of shows or shows played, by a setting; both years
+// and the setting are kept in the address. Reads data/repertoire.json.
+// A slope chart was tried first: at 320px its end labels could not be matched to their lines
+// (review, 2026-12-22), so each song gets its own row instead.
 "use strict";
 
 (() => {
   const NS = "http://www.w3.org/2000/svg";
-  const N = 6; // 10, 8 and 6 were rendered at 320px; 6 keeps labels near their points
-  const GAP = 20; // least vertical distance between two labels, in px
+  const N = 6;
   const svgEl = (name, attrs, parent) => {
     const n = document.createElementNS(NS, name);
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
     parent.appendChild(n);
     return n;
   };
+  const html = (tag, text, parent, cls) => {
+    const n = document.createElement(tag);
+    if (text !== undefined && text !== null) n.textContent = text;
+    if (cls) n.className = cls;
+    parent.appendChild(n);
+    return n;
+  };
 
-  // Push labels apart so no two are closer than GAP, keeping their order.
-  function dodge(ys, lo, hi) {
-    const order = ys.map((y, i) => [y, i]).sort((a, b) => a[0] - b[0]);
-    const out = ys.slice();
-    let last = -Infinity;
-    for (const [y, i] of order) { out[i] = Math.max(y, last + GAP); last = out[i]; }
-    const over = last - hi;
-    if (over > 0) for (const [, i] of order) out[i] = Math.max(lo, out[i] - over);
-    let prev = -Infinity;
-    for (const [, i] of order) { out[i] = Math.max(out[i], prev + GAP); prev = out[i]; }
-    return out;
+  function top(data, i) {
+    const played = data.songs.filter((s) => s.per_year[i] > 0).sort((x, y) => y.per_year[i] - x.per_year[i]);
+    if (played.length <= N) return played;
+    const cut = played[N - 1].per_year[i];
+    return played.filter((s) => s.per_year[i] >= cut);
   }
 
   function draw(data, a, b, unit) {
     const ia = data.years.indexOf(a), ib = data.years.indexOf(b);
     const val = (s, i) => (unit === "share" ? s.per_year[i] / data.shows_per_year[i] : s.per_year[i]);
-    const top = (i) => new Set([...data.songs].sort((x, y) => y.per_year[i] - x.per_year[i] || x.name.localeCompare(y.name)).slice(0, N));
-    const songs = [...new Set([...top(ia), ...top(ib)])];
     const fmt = (v) => (unit === "share" ? `${Math.round(100 * v)}%` : String(v));
+    const songs = [...new Set([...top(data, ia), ...top(data, ib)])]
+      .sort((x, y) => (val(y, ib) - val(y, ia)) - (val(x, ib) - val(x, ia)) || x.name.localeCompare(y.name));
     document.getElementById("sl-sub").textContent =
-      `${unit === "share" ? "Share of the year's shows that played the song (%)" : "Shows that played the song (count)"}, ${a} and ${b}; the top ${N} songs of either year (${songs.length} songs)`;
-
-    const svg = document.getElementById("sl-chart");
-    svg.replaceChildren();
-    const W = Math.max(300, Math.round(svg.parentElement.clientWidth || 300));
-    const H = Math.max(260, songs.length * GAP + 60);
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const xa = 56, xb = Math.round(W * 0.38);
-    const T = 34, B = H - 14;
+      `${unit === "share" ? "Share of the year's shows that played the song (%)" : "Shows that played the song (count)"}, ${a} (hollow dot) to ${b} (arrow); the top ${N} songs of either year, ties included (${songs.length} songs), biggest rise first`;
     const max = Math.max(...songs.flatMap((s) => [val(s, ia), val(s, ib)])) || 1;
-    const y = (v) => B - (v / max) * (B - T);
-    const axis = svgEl("g", { class: "axis sl" }, svg);
-    svgEl("text", { x: xa, y: 18, "text-anchor": "middle", "font-weight": 600 }, axis).textContent = a;
-    svgEl("text", { x: xb, y: 18, "text-anchor": "middle", "font-weight": 600 }, axis).textContent = b;
-    svgEl("line", { x1: xa, x2: xa, y1: T, y2: B, stroke: "var(--rule)" }, svg);
-    svgEl("line", { x1: xb, x2: xb, y1: T, y2: B, stroke: "var(--rule)" }, svg);
-    const ly = dodge(songs.map((s) => y(val(s, ia))), T, B);
-    const ry = dodge(songs.map((s) => y(val(s, ib))), T, B);
-    songs.forEach((s, k) => {
+    const box = document.getElementById("sl-rows");
+    box.replaceChildren();
+    for (const s of songs) {
       const va = val(s, ia), vb = val(s, ib);
       const colour = vb > va ? "var(--series-1)" : vb < va ? "var(--series-2)" : "var(--text-secondary)";
-      svgEl("line", { x1: xa, y1: y(va), x2: xb, y2: y(vb), stroke: colour, "stroke-width": 2.5 }, svg);
-      for (const [x, v] of [[xa, va], [xb, vb]]) svgEl("circle", { cx: x, cy: y(v), r: 4, fill: colour }, svg);
-      // A label moved off its point keeps a thin leader to it.
-      if (Math.abs(ly[k] - y(va)) > 2) svgEl("line", { x1: xa - 6, y1: ly[k], x2: xa, y2: y(va), stroke: "var(--text-secondary)" }, svg);
-      if (Math.abs(ry[k] - y(vb)) > 2) svgEl("line", { x1: xb, y1: y(vb), x2: xb + 6, y2: ry[k], stroke: "var(--text-secondary)" }, svg);
-      svgEl("text", { x: xa - 8, y: ly[k] + 5, "text-anchor": "end" }, axis).textContent = fmt(va);
-      svgEl("text", { x: xb + 10, y: ry[k] + 5 }, axis).textContent = `${fmt(vb)} ${s.name}`;
-    });
-    const right = Math.max(...[...axis.querySelectorAll("text")].map((t) => t.getBBox().x + t.getBBox().width)) + 8;
-    if (right > W) { svg.setAttribute("viewBox", `0 0 ${Math.ceil(right)} ${H}`); svg.style.width = `${Math.ceil(right)}px`; } else svg.style.width = "";
-    svg.setAttribute("aria-label", `Slope chart of ${songs.length} songs from ${a} to ${b}`);
-    return { songs: songs.length, H };
+      const li = html("li", null, box);
+      const head = html("div", null, li, "sl-head");
+      html("span", s.name, head);
+      html("span", `${fmt(va)} to ${fmt(vb)}`, head, "count");
+      const W = Math.max(280, Math.round(box.clientWidth || 300)), H = 24, L = 8, R = 12;
+      const x = (v) => L + (v / max) * (W - L - R);
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${s.name}: ${fmt(va)} in ${a}, ${fmt(vb)} in ${b}` }, li);
+      svgEl("line", { x1: L, x2: W - R, y1: H / 2, y2: H / 2, stroke: "var(--rule)" }, svg);
+      svgEl("line", { x1: x(va), x2: x(vb), y1: H / 2, y2: H / 2, stroke: colour, "stroke-width": 3 }, svg);
+      if (vb !== va) {
+        const d = vb > va ? -1 : 1;
+        svgEl("path", { d: `M${x(vb)},${H / 2} l${d * 8},-6 l0,12 z`, fill: colour }, svg);
+      }
+      svgEl("circle", { cx: x(va), cy: H / 2, r: 5, fill: "var(--surface-1)", stroke: colour, "stroke-width": 2.5 }, svg);
+    }
   }
 
   async function main() {

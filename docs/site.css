@@ -236,5 +236,9 @@ header.site a { flex: none; }
 td a, table.perf td a, td:first-child > a { display: inline-flex; align-items: center; padding-top: 0; white-space: nowrap; }
 /* In and out (W-0103): chart labels at body size. */
 #io-chart text, #io-played text { font-size: 16px; }
-/* Rise and fall (W-0104): labels at body size. */
-#sl-chart text { font-size: 16px; }
+/* Rise and fall (W-0104): one row per song, name and values as text, the arrow drawn below. */
+ol.sl-rows { list-style: none; padding: 0; margin: 0.5rem 0; }
+ol.sl-rows li { padding: 0.4rem 0; border-bottom: 1px solid var(--rule); }
+.sl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.sl-head span:first-child { min-width: 0; overflow-wrap: anywhere; }
+ol.sl-rows svg { display: block; width: 100%; height: 24px; }
