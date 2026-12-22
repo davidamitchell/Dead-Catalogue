@@ -8,7 +8,7 @@
 const HOLD_MS = 300;
 const SLOP = 8; // px a finger may wander before the hold counts as a swipe
 
-function holdToRead(target, { move, lift, cancel = () => {} }) {
+function holdToRead(target, { move, lift, cancel = () => {}, touchOnly = false }) {
   target.classList.add("hold");
   let timer = null, reading = false, startX = 0, startY = 0, startT = 0, last = null, moved = false, multi = false;
   const at = (t) => ({ clientX: t.clientX, clientY: t.clientY });
@@ -47,6 +47,7 @@ function holdToRead(target, { move, lift, cancel = () => {} }) {
   target.addEventListener("contextmenu", (e) => { if (reading || timer) e.preventDefault(); });
 
   // A mouse or pen reads while pressed and keeps the mark on release.
+  if (touchOnly) return;
   let pressing = false;
   target.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "touch") return;
@@ -55,4 +56,26 @@ function holdToRead(target, { move, lift, cancel = () => {} }) {
   target.addEventListener("pointermove", (e) => { if (pressing && e.pointerType !== "touch") move(at(e)); });
   target.addEventListener("pointerup", (e) => { if (!pressing || e.pointerType === "touch") return; pressing = false; lift(at(e)); });
   target.addEventListener("pointercancel", (e) => { if (e.pointerType !== "touch" && pressing) { pressing = false; cancel(); } });
+}
+
+// For a chart whose marks already answer a tap or hover (an onclick or onpointermove on the
+// chart or on a mark): press and hold, then drag, previews each mark under the finger the way
+// hover or tap does, and lifting taps the mark. Mouse clicks keep their own handlers.
+function holdOnTaps(container) {
+  if (!container || container.dataset.hold) return;
+  container.dataset.hold = "1";
+  const find = (evt) => {
+    let n = document.elementFromPoint(evt.clientX, evt.clientY);
+    while (n && n !== container.parentNode) {
+      if (n.onclick || n.onpointermove) return n;
+      n = n.parentNode;
+    }
+    return null;
+  };
+  const as = (evt, n) => ({ clientX: evt.clientX, clientY: evt.clientY, pointerType: "touch", target: n, currentTarget: n, preventDefault() {}, stopPropagation() {} });
+  holdToRead(container, {
+    touchOnly: true,
+    move: (evt) => { const n = find(evt); if (n) (n.onpointermove || n.onclick).call(n, as(evt, n)); },
+    lift: (evt) => { const n = find(evt); if (n && n.onclick) n.onclick.call(n, as(evt, n)); },
+  });
 }

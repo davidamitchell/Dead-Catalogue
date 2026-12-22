@@ -62,7 +62,7 @@ function drawCalendar(year, shows) {
     }
   }
   box.setAttribute("aria-label", `${shows.length} show days in ${year}`);
-  document.getElementById("cal-note").textContent = "Each square is a day, weeks run left to right; tap a filled day for its show.";
+  document.getElementById("cal-note").textContent = "Each square is a day, weeks run left to right; tap a filled day for its show, or press and hold, then drag across the days.";
 }
 
 function draw() {
