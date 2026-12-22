@@ -146,7 +146,8 @@ button.step.text { font-size: 1rem; padding: 0 1rem; }
 td.nowrap { white-space: nowrap; }
 details { border-bottom: 1px solid var(--rule); padding: 0.5rem 0; }
 details summary { cursor: pointer; font-weight: 600; min-height: 1.75rem; }
-#plot.drag { touch-action: none; }
+/* Press and hold, then drag (W-0100): the page keeps its scroll and zoom. */
+.hold { touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 /* Wide tables scroll inside their own frame, never the page (interface-design Rule 5). */
 .scroll { overflow-x: auto; max-width: 100%; }
 input.find { min-height: 60px; max-width: 100%; min-width: 0; box-sizing: border-box; }

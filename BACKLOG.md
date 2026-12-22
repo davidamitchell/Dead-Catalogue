@@ -68,7 +68,7 @@
   6. W-0099 song resource pages, then W-0121 song name addresses, W-0115 every performance on a song page, W-0116 songs landing gaps and find box, W-0119 average debut year per show, W-0117 random show and on this date, W-0120 bustouts list, W-0118 shows by weekday
   7. W-0126 setlist search
   8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
-  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), then fixes W-0133, W-0132, W-0131, then W-0136 bust-out marks, W-0134 window picker (reason: wrong figures on live views come before new parts)
+  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0133, W-0132, W-0131, then W-0136 bust-out marks, W-0134 window picker (reason: wrong figures on live views come before new parts)
   9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
   10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first, the rest W-0130), W-0105 relationships; the gaps noted on W-0060 to W-0064
   11. Deferred to later phases: W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
@@ -2576,9 +2576,9 @@ Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 
 ## W-0100
 
-status: needing_refinement
+status: active
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-22
 
 ### Outcome
 
@@ -2592,6 +2592,7 @@ Owner, 2026-12-19, third idea the pages miss: "Don't break the native experience
 - 2026-12-20: Refined to ready. Spike: the Year in review B calendar and the Song length chart set touch-action none (site-b.css .drag, site.css #plot.drag), so a swipe starting on them reads instead of scrolling, and a pinch on them does not zoom (review). Every other chart allows both (touch-action manipulation). Which gesture starts reading is the owner's choice. The back button is W-0102. The principle goes back to the interface-design skill as Skills repository backlog W-0050 (Skills PR #48).
 - 2026-12-20: Not ready until the owner picks the gesture.
 - 2026-12-21: W-0129 left chart marks out of its touch-target Outcome: the calendar squares on Year in review and the tap-to-select marks on Lineup, Runs, Oddities, Show map, Turnover, Affinity, Across the years and Repertoire have no drag-and-lift path (Rule 3). The gesture picked here decides how they pass.
+- 2026-12-22: Owner picked "Press and hold, then drag" on the decision card. Refined to ready and started; the tap-to-select marks named on 2026-12-21 move to W-0137 so this item stays one slice. Built: js/hold.js (hold 300 ms with 8 px slop starts reading; a move before that is a swipe and is left to the page; a quick tap reads and keeps; mouse reads on press). Song length and the Year in review B calendar use it; both set touch-action manipulation, so no chart on the site sets touch-action none or blocks a touchmove before a hold. Each says "Press and hold, then drag" above the chart. Checked in emulated iPhone 13 by synthetic touches: hold then drag reads and the page does not move; a move before 300 ms does not read; a quick tap reads; a mouse press and drag reads. Emulated swipe scrolling was not reliable as evidence, so the real check is the owner's phone. Awaits the batch review.
 
 ---
 
@@ -3399,4 +3400,24 @@ Moved from W-0061 part 1 by the 2026-12-22 audit. The bustouts page (W-0120) lis
 ### Notes
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+
+---
+
+## W-0137
+
+status: ready
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+Every chart whose marks a reader taps to select (the calendar on Year in review, and Lineup, Runs, Oddities, Show map, Turnover, Affinity, Across the years and Repertoire) can also be read by press and hold, then drag, with the selection following the finger and kept on lift, while a swipe that starts on the chart still scrolls the page (interface-design Rule 3).
+
+### Context
+
+Split from W-0100 on 2026-12-22. W-0129 left these marks out of its touch-target Outcome because they had no drag-and-lift path. The owner picked press and hold, then drag (2026-12-22); js/hold.js provides it.
+
+### Notes
+
+- 2026-12-22: Added and ready: one observable result per chart, checked the same way as W-0100.
 

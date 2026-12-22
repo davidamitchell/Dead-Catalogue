@@ -106,22 +106,20 @@ function draw() {
   };
   const kept = hits.find((h) => h.p && h.p === state.picked);
   if (kept) markSelected(svg, { cx: kept.px, cy: kept.py, r: 5, fill: kept.fill }, kept.p[0], W, H);
-  let dragging = false;
-  svg.onpointerdown = (evt) => { dragging = true; svg.setPointerCapture(evt.pointerId); const h = nearest(evt); if (h) show(h); };
-  svg.onpointermove = (evt) => { if (!dragging) return; const h = nearest(evt); if (h) show(h); };
-  svg.onpointerup = (evt) => {
-    dragging = false;
-    const h = nearest(evt);
-    if (!h) return;
-    state.picked = h.p || null;
-    show(h);
-  };
+  if (!svg.dataset.hold) {
+    svg.dataset.hold = "1";
+    holdToRead(svg, {
+      move: (evt) => { const h = state.nearest(evt); if (h) state.show(h); },
+      lift: (evt) => { const h = state.nearest(evt); if (!h) return; state.picked = h.p || null; state.show(h); },
+    });
+  }
+  state.nearest = nearest; state.show = show;
   svg.setAttribute("aria-label", `${song.name}: length per year, ${pts.length} timed performances`);
   const key = document.getElementById("picked");
   if (!state.picked) {
     key.textContent = state.mode === "band"
-      ? `${song.name}: ${pts.length} timed performances. The line is each year's median, the band the 10th to 90th percentile; touch and drag along the line to read each year.`
-      : `${song.name}: ${pts.length} timed performances. Orange ones segued into the next song, so their track may include the transition; open rings ran longer than the axis. Touch and drag across the chart to read each one; lift to keep it.`;
+      ? `${song.name}: ${pts.length} timed performances. The line is each year's median, the band the 10th to 90th percentile; press and hold, then drag along the line to read each year.`
+      : `${song.name}: ${pts.length} timed performances. Orange ones segued into the next song, so their track may include the transition; open rings ran longer than the axis. Press and hold, then drag across the chart to read each one; lift to keep it.`;
   }
 }
 

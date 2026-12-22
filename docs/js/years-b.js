@@ -86,34 +86,26 @@ function drawCalendar(year, shows) {
     readout.className = `readout ${evt.clientY < window.innerHeight / 2 ? "bottom" : "top"}`;
     readout.style.display = "block";
   };
-  let dragging = false;
-  svg.onpointerdown = (evt) => {
-    dragging = true;
-    svg.setPointerCapture(evt.pointerId);
-    const hit = at(evt);
-    if (hit) { place(evt); readout.textContent = text(hit); }
-  };
-  svg.onpointermove = (evt) => {
-    if (!dragging) return;
-    const hit = at(evt);
-    if (hit) { place(evt); readout.textContent = text(hit); }
-  };
-  const lift = (evt) => {
-    if (!dragging) return;
-    dragging = false;
-    readout.style.display = "none";
-    const hit = at(evt);
-    const note = document.getElementById("cal-note");
-    note.replaceChildren();
-    if (!hit) { note.textContent = "Lift your finger on a blue day to keep its show here."; return; }
-    if (!hit.shows.length) { note.textContent = text(hit); return; }
-    for (const s of hit.shows) {
-      const a = html("a", describe(s), note, "block");
-      a.href = showHref(s);
-    }
-  };
-  svg.onpointerup = lift;
-  svg.onpointercancel = () => { dragging = false; readout.style.display = "none"; };
+  if (!svg.dataset.hold) {
+    svg.dataset.hold = "1";
+    holdToRead(svg, {
+      move: (evt) => { const hit = svg._at(evt); if (hit) { svg._place(evt); readout.textContent = svg._text(hit); } },
+      lift: (evt) => {
+        readout.style.display = "none";
+        const hit = svg._at(evt);
+        const note = document.getElementById("cal-note");
+        note.replaceChildren();
+        if (!hit) { note.textContent = "Lift your finger on a blue day to keep its show here."; return; }
+        if (!hit.shows.length) { note.textContent = svg._text(hit); return; }
+        for (const s of hit.shows) {
+          const a = html("a", describe(s), note, "block");
+          a.href = showHref(s);
+        }
+      },
+      cancel: () => { readout.style.display = "none"; },
+    });
+  }
+  svg._at = at; svg._place = place; svg._text = text;
   document.getElementById("cal-note").textContent = "Lift your finger on a blue day to keep its show here.";
 }
 
