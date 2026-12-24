@@ -70,7 +70,7 @@
   8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
   8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0132, W-0131 (W-0133 archived), then W-0136 bust-out marks, W-0134 walker window, W-0138 affinity window (reason: wrong figures on live views come before new parts)
   9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
-  10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first, the rest W-0130), W-0105 relationships; the gaps noted on W-0060 to W-0064
+  10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first; W-0130 opener waffle, then W-0139 set-break handover), W-0105 relationships; the gaps noted on W-0060 to W-0064
   11. Deferred to later phases: W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
@@ -3264,13 +3264,13 @@ Found while building W-0128 and in its review, 2026-12-21: the shared header lin
 
 ## W-0130
 
-status: needing_refinement
+status: ready
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 
 ### Outcome
 
-The chart types the site has not tried are explored on the existing data: for each one, the question it would answer here, a working example on the site or a stated reason it does not fit, so the owner can see which forms add something. (The slope chart is W-0104.)
+For a year the reader picks, the site shows one square per show with a labelled first set, marked by its opening song (the commonest few named, the rest as "other"), with each count and the number of different openers in text, readable at 320px; thin years are flagged.
 
 ### Context
 
@@ -3279,6 +3279,7 @@ Split from W-0104 on 2026-12-22. Candidate slices from the refiner: dumbbell (ea
 ### Notes
 
 - 2026-12-22: Added by splitting W-0104. Refine into one slice per form before work.
+- 2026-12-24: Refined by a fresh agent against the existing pages and data, to one slice per form. The original Outcome was: "The chart types the site has not tried are explored on the existing data: for each one, the question it would answer here, a working example on the site or a stated reason it does not fit, so the owner can see which forms add something. (The slope chart is W-0104.)" Surviving forms: the opener waffle (this item) and set-break handover (W-0139, as ranked rows). Forms that do not fit, one reason each: dumbbell (Repertoire and Turnover cover first-to-last, Rise and fall uses the form); ridgeline (Song length shows each year's spread and every performance); box plot of show length (Songs per show has median, middle half and range; minutes per show would be incomplete); waffle by set count (set labels too patchy before 1971); chord (names around a circle do not fit at 320px; Song walker and Suites cover neighbours); horizon (play rates are in Repertoire); parallel coordinates (unreadable at 320px; stays with W-0105); treemap and pie (no question beyond the ranked and share views); radar (16px axis labels do not fit); maps (no coordinates). Evidence for the opener: Promised Land opened 31 of 71 first sets in 1973; 1985 had 25 different openers; 1970 has 12 shows with a labelled first set.
 
 ---
 
@@ -3455,3 +3456,23 @@ Split from W-0134 (Song walker and Affinity) so each page is one slice. W-0062 p
 - 2026-12-24: Added by splitting W-0134.
 - 2026-12-24: Started and built. affinity.json carries every show's year, songs and segued pairs (songs numbered in key order, which the clustering's ties follow); affinity.js rebuilds the top songs, pair counts, segue flags and the average-linkage order for the chosen years. From and To selects replace the decade buttons and are kept in the address (?from=&to=, replaceState). The page's rebuild equals the build's own matrices exactly for all years, the 1960s, 1970s and 1990s (songs, order, counts, pairs, segue flags), in 25 to 54 ms. Observed, not changed: in a narrow window (1977 to 1978) the top "together" pair is one show against a chance of 0.0, because the measure divides by the square root of a tiny expected count; this was true of the decade windows too. Awaits review with W-0136 and W-0134.
 - 2026-12-24: Batch review PASS (1972 to 1974 and three more windows match src/affinity.py exactly). Completed.
+
+---
+
+## W-0139
+
+status: ready
+created: 2026-12-24
+updated: 2026-12-24
+
+### Outcome
+
+For a set-one closer the reader picks, the site lists what opened set two, with show counts against chance, and records why a Sankey does not fit at 320px.
+
+### Context
+
+Split from W-0130 on 2026-12-24. No page crosses the set break. 1,684 shows have both sets; 697 distinct closer-to-opener pairs, 80 seen 5 or more times; the top pair, Deal then Samson And Delilah, 30 shows, 1.7 times chance pooled over all years (era may explain it).
+
+### Notes
+
+- 2026-12-24: Added by refining W-0130. Ready: one observable result.
