@@ -168,3 +168,34 @@ def count_transitions(
     for songs in out.avoided.values():
         songs.sort(key=lambda x: (-x[1], x[0]))
     return out
+
+
+KINDS = ("first", "second", "encore", "other")
+
+
+@dataclass
+class YearSteps:
+    """Transitions split by year and kind of set, so a reader can pick any window of years and
+    rebuild counts and the stratified null from them (W-0134)."""
+
+    steps: dict[tuple[int, str, str, str], list[int]] = field(default_factory=dict)
+    """(year, set kind, from, to) to [count, segues, via segment]."""
+    shows_with: dict[tuple[int, str], int] = field(default_factory=dict)
+    shows: dict[int, int] = field(default_factory=dict)
+
+
+def year_steps(shows: Sequence[Show], non_song: frozenset[str]) -> YearSteps:
+    out = YearSteps()
+    for show in shows:
+        year = int(show.date[:4])
+        out.shows[year] = out.shows.get(year, 0) + 1
+        for song in {p.song for p in show.plays if p.song and p.song not in non_song}:
+            out.shows_with[(year, song)] = out.shows_with.get((year, song), 0) + 1
+        for label, steps in show_transitions(show, non_song):
+            kind = set_kind(label)
+            for a, b, segue, via in steps:
+                row = out.steps.setdefault((year, kind, a, b), [0, 0, 0])
+                row[0] += 1
+                row[1] += int(segue)
+                row[2] += int(via)
+    return out

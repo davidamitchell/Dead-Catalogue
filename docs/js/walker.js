@@ -14,10 +14,52 @@ function html(tag, text, parent, cls) {
   return node;
 }
 
+// The window of years (W-0134): counts, the stratified null (decade by kind of set), show
+// counts and "never goes to" rebuilt from the per-year steps, the same way the build does.
+function windowed() {
+  const d = state.data;
+  const lo = d.years.indexOf(state.yFrom), hi = d.years.indexOf(state.yTo);
+  const edges = new Map(), strata = new Map();
+  for (const [y, k, a, b, count, segues, via] of d.year_steps) {
+    if (y < lo || y > hi) continue;
+    const key = a * 1e5 + b;
+    const e = edges.get(key) || [a, b, 0, 0, 0, 0];
+    e[2] += count; e[3] += segues; e[4] += via;
+    edges.set(key, e);
+    const sk = `${Math.floor(d.years[y] / 10)}|${k}`;
+    if (!strata.has(sk)) strata.set(sk, { total: 0, out: new Map(), into: new Map() });
+    const st = strata.get(sk);
+    st.total += count;
+    st.out.set(a, (st.out.get(a) || 0) + count);
+    st.into.set(b, (st.into.get(b) || 0) + count);
+  }
+  const expected = new Map();
+  for (const st of strata.values()) {
+    for (const [a, na] of st.out) for (const [b, nb] of st.into) {
+      const key = a * 1e5 + b;
+      expected.set(key, (expected.get(key) || 0) + (na * nb) / st.total);
+    }
+  }
+  for (const [key, e] of edges) e[5] = expected.get(key) || 0;
+  const avoided = {};
+  for (const [key, e] of expected) {
+    const a = Math.floor(key / 1e5), b = key % 1e5;
+    if (edges.has(key) || a === b || a <= END || b <= END || e < d.notes.min_expected_avoided) continue;
+    (avoided[a] = avoided[a] || []).push([b, e]);
+  }
+  for (const list of Object.values(avoided)) list.sort((x, y) => y[1] - x[1] || x[0] - y[0]);
+  const showsWith = new Array(d.songs.length).fill(0);
+  for (const [y, song, n] of d.year_shows_with) if (y >= lo && y <= hi) showsWith[song] += n;
+  let shows = 0;
+  for (let y = lo; y <= hi; y++) shows += d.year_shows[y];
+  return { edges: [...edges.values()], avoided, showsWith, shows };
+}
+
 function index() {
+  state.view = windowed();
   state.into = new Map();
   state.from = new Map();
-  for (const [a, b, count, segues, via, expected] of state.data.edges) {
+  for (const [a, b, count, segues, via, expected] of state.view.edges) {
     const e = { a, b, count, segues, via, expected };
     if (!state.from.has(a)) state.from.set(a, []);
     state.from.get(a).push(e);
@@ -74,7 +116,7 @@ function draw() {
   }
   const never = document.getElementById("never");
   never.replaceChildren();
-  const avoided = (state.data.avoided[String(s)] || []).slice(0, LIST);
+  const avoided = (state.view.avoided[s] || []).slice(0, LIST);
   document.getElementById("never-h").textContent = `${name} never goes to`;
   document.getElementById("never-note").textContent = avoided.length
     ? `Songs never played straight after ${name}, although chance would expect at least ${state.data.notes.min_expected_avoided}. Chance here does not know a song's place in the set, so two closers count as avoiding each other.`
@@ -92,7 +134,7 @@ function draw() {
   for (const b of document.querySelectorAll("[data-order]")) b.setAttribute("aria-pressed", String(b.dataset.order === state.order));
   const n = state.data.notes;
   document.getElementById("notes").textContent =
-    `${n.shows_with_setlist} shows with a setlist. A set break is not a transition; ${n.segments.join(", ")} are skipped and marked "via segment". ` +
+    `${state.view.shows} shows with a setlist, ${state.yFrom} to ${state.yTo}. A set break is not a transition; ${n.segments.join(", ")} are skipped and marked "via segment". ` +
     `Segue share comes from sources that record segues; a few shows come from sources that do not, so shares are slightly low. ` +
     `"× chance" is observed against the null; patterns here are observed, not tested.`;
   drawChain();
@@ -183,7 +225,6 @@ async function main() {
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;
     return;
   }
-  index();
   const list = document.getElementById("song-list");
   const byName = new Map();
   state.data.songs.forEach((name, i) => {
@@ -199,6 +240,31 @@ async function main() {
     if (i !== undefined) { state.trail = []; walk(i); }
   };
   for (const b of document.querySelectorAll("[data-order]")) b.onclick = () => { state.order = b.dataset.order; draw(); };
+  // The window of years, kept in the address (?from=&to=) without adding history entries.
+  const years = state.data.years;
+  const params = new URL(location.href).searchParams;
+  const asYear = (v, fallback) => (years.includes(+v) ? +v : fallback);
+  state.yFrom = asYear(params.get("from"), years[0]);
+  state.yTo = asYear(params.get("to"), years[years.length - 1]);
+  if (state.yFrom > state.yTo) [state.yFrom, state.yTo] = [state.yTo, state.yFrom];
+  const yFrom = document.getElementById("y-from"), yTo = document.getElementById("y-to");
+  for (const sel of [yFrom, yTo]) for (const y of years) html("option", String(y), sel).value = String(y);
+  yFrom.value = String(state.yFrom);
+  yTo.value = String(state.yTo);
+  const setWindow = () => {
+    state.yFrom = +yFrom.value;
+    state.yTo = +yTo.value;
+    if (state.yFrom > state.yTo) { [state.yFrom, state.yTo] = [state.yTo, state.yFrom]; yFrom.value = String(state.yFrom); yTo.value = String(state.yTo); }
+    const url = new URL(location.href);
+    if (state.yFrom === years[0]) url.searchParams.delete("from"); else url.searchParams.set("from", state.yFrom);
+    if (state.yTo === years[years.length - 1]) url.searchParams.delete("to"); else url.searchParams.set("to", state.yTo);
+    history.replaceState(null, "", url);
+    index();
+    draw();
+  };
+  yFrom.onchange = setWindow;
+  yTo.onchange = setWindow;
+  index();
   const to = document.getElementById("to");
   to.onchange = () => {
     const i = byName.get(to.value.trim().toLowerCase());
@@ -206,7 +272,8 @@ async function main() {
   };
   drawTypical();
   // Start on the most played song.
-  const busiest = state.data.shows_with.reduce((best, n, i) => (i > END && n > state.data.shows_with[best] ? i : best), END + 1);
+  const sw = state.view.showsWith;
+  const busiest = sw.reduce((best, n, i) => (i > END && n > sw[best] ? i : best), END + 1);
   walk(busiest);
 }
 

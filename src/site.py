@@ -38,7 +38,7 @@ from src.slots import SLOTS, song_slots
 from src.songpages import song_pages, write_song_pages
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
-from src.transitions import END, START, count_transitions, typical_shows
+from src.transitions import END, KINDS, START, count_transitions, typical_shows, year_steps
 from src.turnover import activity, footprints, survival
 
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "explore.yaml"
@@ -215,6 +215,8 @@ def transitions_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any
     after it although the null expects at least `min_expected_avoided`.
     """
     found = count_transitions(shows, settings.surprise.non_song, settings.min_expected_avoided)
+    split = year_steps(shows, settings.surprise.non_song)
+    years_seen = sorted(split.shows)
     names = {START: "Set start", END: "Set end"}
     for show in shows:
         for play in show.plays:
@@ -251,6 +253,18 @@ def transitions_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any
             [index[a], index[b], e.count, e.segues, e.via_segment, round(e.expected, 2)]
             for (a, b), e in found.edges.items()
         ),
+        # Per year and kind of set, so the page can rebuild counts and the null for any
+        # window of years (W-0134): [year, kind, from, to, count, segues, via segment].
+        "years": years_seen,
+        "kinds": list(KINDS),
+        "year_steps": sorted(
+            [years_seen.index(y), KINDS.index(k), index[a], index[b], *row]
+            for (y, k, a, b), row in split.steps.items()
+        ),
+        "year_shows_with": sorted(
+            [years_seen.index(y), index[song], n] for (y, song), n in split.shows_with.items()
+        ),
+        "year_shows": [split.shows[y] for y in years_seen],
         "avoided": {
             str(index[a]): [[index[b], round(e, 2)] for b, e in songs]
             for a, songs in sorted(found.avoided.items(), key=lambda kv: index[kv[0]])

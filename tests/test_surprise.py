@@ -330,3 +330,25 @@ def test_bust_outs_are_returns_after_at_least_the_gap_and_never_a_debut():
     assert found["a"] == (days[100], days[202])
     assert bust_outs(shows, RULES.non_song, min_gap=100)["a"] == (days[202],)
     assert "x" not in bust_outs(shows, RULES.non_song, min_gap=100)
+
+
+def test_year_steps_add_up_to_the_whole_span_transitions():
+    """W-0134: the walker rebuilds any window from per-year steps; the full window must match."""
+    from src.transitions import count_transitions, year_steps
+
+    shows = [
+        _show("1970-01-01", ["a", "b", "c"]),
+        _show("1971-01-01", ["a", "c"]),
+        _show("1981-01-01", ["b", "a", "c"]),
+    ]
+    whole = count_transitions(shows, RULES.non_song, 0.5)
+    split = year_steps(shows, RULES.non_song)
+    summed: dict[tuple[str, str], list[int]] = {}
+    for (_, _, a, b), (n, segues, via) in split.steps.items():
+        row = summed.setdefault((a, b), [0, 0, 0])
+        row[0] += n
+        row[1] += segues
+        row[2] += via
+    assert summed == {k: [e.count, e.segues, e.via_segment] for k, e in whole.edges.items()}
+    assert split.shows == {1970: 1, 1971: 1, 1981: 1}
+    assert split.shows_with[(1970, "a")] == 1

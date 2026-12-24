@@ -68,7 +68,7 @@
   6. W-0099 song resource pages, then W-0121 song name addresses, W-0115 every performance on a song page, W-0116 songs landing gaps and find box, W-0119 average debut year per show, W-0117 random show and on this date, W-0120 bustouts list, W-0118 shows by weekday
   7. W-0126 setlist search
   8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
-  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0132, W-0131 (W-0133 archived), then W-0136 bust-out marks, W-0134 window picker (reason: wrong figures on live views come before new parts)
+  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0132, W-0131 (W-0133 archived), then W-0136 bust-out marks, W-0134 walker window, W-0138 affinity window (reason: wrong figures on live views come before new parts)
   9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
   10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first, the rest W-0130), W-0105 relationships; the gaps noted on W-0060 to W-0064
   11. Deferred to later phases: W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
@@ -3349,13 +3349,13 @@ Found by the 2026-12-22 audit of W-0063 part 1: slots._slot checks "unlabelled" 
 
 ## W-0134
 
-status: ready
+status: active
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 
 ### Outcome
 
-Song walker and Affinity let the reader pick any window of years, kept in the address, and their lists, chain and matrix follow it.
+Song walker lets the reader pick any window of years, kept in the address, and its lists and chain follow it.
 
 ### Context
 
@@ -3364,7 +3364,8 @@ Moved from W-0060 parts 1 to 3 and W-0062 part 1 by the 2026-12-22 audit. shows.
 ### Notes
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
-
+- 2026-12-24: Refined to one thin slice: the Outcome named two pages, so Affinity's window moved to W-0138 in its own words.
+- 2026-12-24: Started and built. src/transitions.py year_steps() splits transitions by year and kind of set; transitions.json carries them with per-year show counts. walker.js rebuilds counts, segues, via-segment shares, the stratified null (decade by kind of set) and "never goes to" for the chosen years; From and To selects, kept in the address (?from=&to=, replaceState). The full window reproduces the build: 8,115 of 8,115 edges, expected within 0.005 (the build rounds to 2 places), 1,090 of 1,090 "never goes to" rows in the same order, show counts equal. Test test_year_steps_add_up_to_the_whole_span_transitions. 1977 to 1979: 215 shows. Selects 78px; no sideways scroll at 390px. Awaits review with W-0136.
 
 ---
 
@@ -3430,3 +3431,23 @@ Split from W-0100 on 2026-12-22. W-0129 left these marks out of its touch-target
 - 2026-12-22: Started and built: holdOnTaps in js/hold.js reuses each chart's own tap and hover handlers, so press and hold, then drag, previews the mark under the finger as hover or tap does, and lifting taps it; mouse clicks keep their own handlers. Wired on Lineup, Runs, Oddities (timeline), Show map, Turnover river, Affinity, Across the years weeks, Repertoire and the Year in review calendar (whose hint now says so). Checked by synthetic touches in emulated iPhone 13 on all nine: a hold then drag previews and the page stays still, lifting keeps a selection, a quick tap on a mark still selects. Awaits the batch review.
 - 2026-12-24: Batch review (with W-0132, W-0131): FAIL on two points, both fixed in docs/js/hold.js. (1) A drag that left the chart called the onclick of any control under the finger (on Turnover it switched the river setting); now only marks inside the chart answer. (2) The readout sat 0 to 17 px from the finger, against interface-design Rule 3; the finger's own pointermove redrew it there. Touch pointermove is now stopped on these charts, and the readout moves 44 px above the finger (below when there is no room). Re-checked in emulated iPhone 13 on Turnover, Affinity, Repertoire, Oddities and Show map: 44 px gap on all five, a drag onto the Share button changes nothing, a tap still shows the readout, mouse hover unchanged.
 - 2026-12-24: Completed after the batch review fixes were re-measured.
+
+---
+
+## W-0138
+
+status: ready
+created: 2026-12-24
+updated: 2026-12-24
+
+### Outcome
+
+Affinity lets the reader pick any window of years, kept in the address, and its matrix follows it.
+
+### Context
+
+Split from W-0134 (Song walker and Affinity) so each page is one slice. W-0062 part 1 asked for the window. The clustered matrix may need prebuilt windows.
+
+### Notes
+
+- 2026-12-24: Added by splitting W-0134.
