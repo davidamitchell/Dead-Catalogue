@@ -85,3 +85,34 @@ def first_set_openers(shows: list[Show], non_song: frozenset[str]) -> dict[int, 
         if rows and rows[0].song:
             out.setdefault(int(show.date[:4]), Counter())[rows[0].song] += 1
     return out
+
+
+def set_break_handovers(
+    shows: list[Show], non_song: frozenset[str]
+) -> dict[tuple[str, str], tuple[int, float]]:
+    """Set-one closer to set-two opener (W-0139): per pair, the shows and the count chance gives.
+
+    A show counts when it has a set labelled first and one labelled second, each closing or
+    opening with a matched song (segments skipped). Chance keeps each closer's and opener's
+    count within its decade: expected = closers x openers / shows, summed over decades.
+    """
+    pairs: Counter[tuple[str, str]] = Counter()
+    by_decade: dict[str, tuple[Counter[str], Counter[str], list[int]]] = {}
+    for show in shows:
+        one = [p for p in show.plays if set_kind(p.set_label) == "first" and p.song not in non_song]
+        two = [
+            p for p in show.plays if set_kind(p.set_label) == "second" and p.song not in non_song
+        ]
+        if not one or not two or not one[-1].song or not two[0].song:
+            continue
+        a, b = one[-1].song, two[0].song
+        pairs[(a, b)] += 1
+        closers, openers, n = by_decade.setdefault(show.date[:3], (Counter(), Counter(), [0]))
+        closers[a] += 1
+        openers[b] += 1
+        n[0] += 1
+    out = {}
+    for (a, b), count in pairs.items():
+        expected = sum(c[a] * o[b] / n[0] for c, o, n in by_decade.values())
+        out[(a, b)] = (count, expected)
+    return out

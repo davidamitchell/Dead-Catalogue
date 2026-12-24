@@ -370,3 +370,26 @@ def test_first_set_openers_skip_segments_and_unlabelled_shows():
     ]
     found = first_set_openers(shows, frozenset({"drums"}))
     assert found == {1973: Counter({"a": 2})}
+
+
+def test_set_break_handovers_count_pairs_against_chance_within_the_decade():
+    """W-0139: closer of set one to opener of set two, chance kept within each decade."""
+    from src.slots import set_break_handovers
+
+    def show(date: str, one: list[str], two: list[str]) -> Show:
+        rows = [Play(s, s, "Set 1", False) for s in one] + [Play(s, s, "Set 2", False) for s in two]
+        return Show(date, 1, "V", "P", tuple(rows))
+
+    shows = [
+        show("1970-01-01", ["x", "a"], ["b", "y"]),
+        show("1971-01-01", ["x", "a", "drums"], ["b"]),
+        show("1972-01-01", ["c"], ["d"]),
+        show("1980-01-01", ["a"], ["d"]),
+        show("1980-02-01", ["a"], []),
+    ]
+    found = set_break_handovers(shows, frozenset({"drums"}))
+    # 1970s: a closes 2 of 3, b opens 2 of 3, so chance gives 4/3; 1980s has no b.
+    assert found[("a", "b")] == (2, pytest.approx(4 / 3))
+    # a to d: 1970s 2*1/3, 1980s 1*1/1.
+    assert found[("a", "d")] == (1, pytest.approx(2 / 3 + 1))
+    assert len(found) == 3

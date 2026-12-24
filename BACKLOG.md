@@ -3462,7 +3462,7 @@ Split from W-0134 (Song walker and Affinity) so each page is one slice. W-0062 p
 
 ## W-0139
 
-status: ready
+status: active
 created: 2026-12-24
 updated: 2026-12-24
 
@@ -3477,3 +3477,4 @@ Split from W-0130 on 2026-12-24. No page crosses the set break. 1,684 shows have
 ### Notes
 
 - 2026-12-24: Added by refining W-0130. Ready: one observable result.
+- 2026-12-24: Started and built on Slots, "After the set break". src/slots.py set_break_handovers(): shows with a set labelled first and one labelled second, closer and opener matched songs with segments skipped; chance keeps each closer's and opener's count within its decade (pooling all years would credit era alone). A select of closers with their show counts (commonest first, kept in the address as ?closer=, replaceState); rows give the set-two opener, shows and "× chance", top 15. Deal: 247 shows, 53 different openers, Samson And Delilah 31 at 1.8×. Why not a Sankey: at 320px two columns of 16px song names leave no width for the flows between them, and a Sankey of all closers would draw 697 pairs, most seen once; the slope chart failed the same way on end labels (W-0104). Test test_set_break_handovers_count_pairs_against_chance_within_the_decade. Fits 320px. Awaits review with W-0130.

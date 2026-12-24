@@ -34,7 +34,7 @@ from src.schema import connect
 from src.settwo import STAGES, second_set_flow
 from src.showbook import Play, Show, resolved_shows
 from src.showmap import show_map
-from src.slots import SLOTS, first_set_openers, song_slots
+from src.slots import SLOTS, first_set_openers, set_break_handovers, song_slots
 from src.songpages import song_pages, write_song_pages
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
@@ -332,7 +332,13 @@ def slots_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     found = song_slots(shows, non_song)
     order = sorted(found, key=lambda s: (-found[s].plays, names[s], s))
     openers = first_set_openers(shows, non_song)
+    handovers = set_break_handovers(shows, non_song)
     return {
+        # Set-one closer to set-two opener (W-0139): [closer, opener, shows, chance].
+        "handovers": sorted(
+            ([names[a], names[b], n, round(e, 2)] for (a, b), (n, e) in handovers.items()),
+            key=lambda r: (r[0], -r[2], r[1]),
+        ),
         "slots": list(SLOTS),
         "openers": {
             str(y): sorted(([names[s], n] for s, n in c.items()), key=lambda x: (-x[1], x[0]))
