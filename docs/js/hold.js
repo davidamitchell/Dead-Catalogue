@@ -64,18 +64,34 @@ function holdToRead(target, { move, lift, cancel = () => {}, touchOnly = false }
 function holdOnTaps(container) {
   if (!container || container.dataset.hold) return;
   container.dataset.hold = "1";
+  // Only marks inside this chart answer: a finger dragged off it reaches nothing else.
   const find = (evt) => {
     let n = document.elementFromPoint(evt.clientX, evt.clientY);
-    while (n && n !== container.parentNode) {
+    if (!n || !container.contains(n)) return null;
+    while (n) {
       if (n.onclick || n.onpointermove) return n;
+      if (n === container) return null;
       n = n.parentNode;
     }
     return null;
   };
+  // The readout stays clear of the finger while reading (interface-design Rule 3): a tooltip
+  // beside the chart moves above the finger, or below it when there is no room above.
+  const clear = (evt) => {
+    const tip = container.parentElement && container.parentElement.querySelector(".tooltip");
+    if (!tip || tip.style.display !== "block") return;
+    const box = container.parentElement.getBoundingClientRect();
+    const fy = evt.clientY - box.top;
+    const above = fy - tip.offsetHeight - 44;
+    tip.style.top = `${above >= 0 ? above : fy + 44}px`;
+  };
   const as = (evt, n) => ({ clientX: evt.clientX, clientY: evt.clientY, pointerType: "touch", target: n, currentTarget: n, preventDefault() {}, stopPropagation() {} });
+  // A finger's own pointermove would redraw the readout under it; on touch, only the hold
+  // above drives the marks (a tap still arrives as a click).
+  container.addEventListener("pointermove", (e) => { if (e.pointerType === "touch") e.stopPropagation(); }, true);
   holdToRead(container, {
     touchOnly: true,
-    move: (evt) => { const n = find(evt); if (n) (n.onpointermove || n.onclick).call(n, as(evt, n)); },
-    lift: (evt) => { const n = find(evt); if (n && n.onclick) n.onclick.call(n, as(evt, n)); },
+    move: (evt) => { const n = find(evt); if (n) { (n.onpointermove || n.onclick).call(n, as(evt, n)); clear(evt); } },
+    lift: (evt) => { const n = find(evt); if (n && n.onclick) { n.onclick.call(n, as(evt, n)); clear(evt); } },
   });
 }
