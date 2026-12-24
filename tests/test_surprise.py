@@ -315,3 +315,18 @@ def test_activity_decays_with_a_half_life_of_the_median_gap():
     assert act.per_year["a"][0] == pytest.approx((1 + 1.5 + 1.75) / 3, abs=1e-3)
     # b in 1971: 1 * 0.5 ** (345 / 10) + 1, almost exactly 1.
     assert act.per_year["b"][1] == pytest.approx(1.0, abs=1e-3)
+
+
+def test_bust_outs_are_returns_after_at_least_the_gap_and_never_a_debut():
+    """W-0061 part 1 (W-0136): a bust-out is a play after at least 100 shows that lack it."""
+    from src.repertoire import bust_outs
+
+    days = [f"1970-{1 + i // 28:02d}-{1 + i % 28:02d}" for i in range(220)]
+    shows = [
+        _show(d, ["x"] + (["a"] if i in (0, 100, 101, 202) else [])) for i, d in enumerate(days)
+    ]
+    found = bust_outs(shows, RULES.non_song, min_gap=99)
+    # 99 shows lack a between plays 0 and 100; 100 shows lack it before play 202.
+    assert found["a"] == (days[100], days[202])
+    assert bust_outs(shows, RULES.non_song, min_gap=100)["a"] == (days[202],)
+    assert "x" not in bust_outs(shows, RULES.non_song, min_gap=100)

@@ -86,3 +86,23 @@ def song_lives(shows: Sequence[Show], non_song: frozenset[str]) -> list[SongLife
             )
         )
     return sorted(lives, key=lambda life: (life.first, life.name))
+
+
+BUST_OUT_GAP = 100
+"""W-0061: a bust-out is a play after at least this many shows with a setlist that lack the song."""
+
+
+def bust_outs(
+    shows: Sequence[Show], non_song: frozenset[str], min_gap: int = BUST_OUT_GAP
+) -> dict[str, tuple[str, ...]]:
+    """Dates of each song's bust-outs: plays after at least `min_gap` shows without it. A debut
+    is never one. Songs with none are left out."""
+    ordered = sorted(shows, key=lambda s: (s.date, s.number))
+    last: dict[str, int] = {}
+    found: dict[str, list[str]] = {}
+    for i, show in enumerate(ordered):
+        for song in {p.song for p in show.plays if p.song and p.song not in non_song}:
+            if song in last and i - last[song] - 1 >= min_gap:
+                found.setdefault(song, []).append(show.date)
+            last[song] = i
+    return {song: tuple(dates) for song, dates in found.items()}

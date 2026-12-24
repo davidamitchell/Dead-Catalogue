@@ -109,6 +109,18 @@ function draw() {
       g.lineTo(xOf(song.gap[2]), y0 + rowH / 2);
       g.stroke();
     }
+    // Bust-outs (W-0061 part 1): a dot ringed in the page colour, so it reads on any cell.
+    if (rowH >= 4 || song === state.selected) {
+      for (const d of song.back || []) {
+        g.beginPath();
+        g.arc(xOf(d), y0 + rowH / 2, Math.min(4, rowH / 2 - 0.5), 0, 2 * Math.PI);
+        g.fillStyle = cssVar("--text-primary");
+        g.fill();
+        g.lineWidth = 1.5;
+        g.strokeStyle = cssVar("--surface-1");
+        g.stroke();
+      }
+    }
     if (song === state.selected) {
       g.strokeStyle = cssVar("--text-primary");
       g.lineWidth = 1;
@@ -165,6 +177,7 @@ function drawDetail() {
     ["Last played", s.last],
     ["Shows", String(s.shows)],
     ["Longest gap", s.gap ? `${s.gap[0]} shows, ${s.gap[1]} to ${s.gap[2]}` : "played once"],
+    [`Bust-outs (back after ${state.data.notes.bust_out_gap} or more shows without it)`, s.back && s.back.length ? s.back.join(", ") : "none"],
     ["Chance of any gap that long if its plays fell at random (an upper limit)", s.gap ? chance(s.gap[3]) : "not applicable"],
   ];
   const table = html("table", null, html("div", null, box, "scroll"));
@@ -216,6 +229,9 @@ function drawLegend() {
   const key = html("span", null, box);
   key.style.cssText = "display:inline-block;width:18px;height:2px;margin:0 4px 3px 16px;background:var(--series-2)";
   html("span", "longest absence", box);
+  const dot = html("span", null, box);
+  dot.style.cssText = "display:inline-block;width:9px;height:9px;margin:0 4px 0 16px;border-radius:50%;background:var(--text-primary);box-shadow:0 0 0 1.5px var(--surface-1)";
+  html("span", `bust-out (back after ${state.data.notes.bust_out_gap}+ shows)`, box);
 }
 
 function drawNotes() {

@@ -3391,9 +3391,9 @@ Moved from W-0060 to W-0064 by the 2026-12-22 audit. Not a UI story; waits until
 
 ## W-0136
 
-status: ready
+status: active
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 
 ### Outcome
 
@@ -3406,6 +3406,7 @@ Moved from W-0061 part 1 by the 2026-12-22 audit. The bustouts page (W-0120) lis
 ### Notes
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+- 2026-12-24: Started and built. src/repertoire.py bust_outs() (min gap 100 shows with a setlist; a debut never counts); repertoire.json gives each song a "back" list of dates and notes.bust_out_gap. Each Repertoire row draws a dark dot ringed in the page colour at each bust-out (reads on every ramp step, light and dark, checked by screenshot); the legend names it; the selected song's detail lists the dates. 227 bust-outs over 128 songs; Hey Jude 1990-03-22 and I'm A King Bee 1993-12-08 match the Bustouts page. Test test_bust_outs_are_returns_after_at_least_the_gap_and_never_a_debut (boundary at 99 and 100). Awaits review with W-0134.
 
 ---
 

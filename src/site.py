@@ -28,7 +28,7 @@ from src.export import import_all
 from src.lineup import keyboard_eras, lineup_changes, split_chance, stints, with_and_without
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
-from src.repertoire import song_lives
+from src.repertoire import BUST_OUT_GAP, bust_outs, song_lives
 from src.runs import find_runs
 from src.schema import connect
 from src.settwo import STAGES, second_set_flow
@@ -172,6 +172,7 @@ def repertoire_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]
     shows_per_year = dict.fromkeys(years, 0)
     for s in shows:
         shows_per_year[int(s.date[:4])] += 1
+    back = bust_outs(shows, settings.surprise.non_song)
     return {
         "years": years,
         "shows_per_year": [shows_per_year[y] for y in years],
@@ -190,6 +191,7 @@ def repertoire_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]
                 ]
                 if life.longest_gap
                 else None,
+                "back": list(back.get(life.song, ())),
             }
             for life in song_lives(shows, settings.surprise.non_song)
         ],
@@ -197,6 +199,7 @@ def repertoire_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]
             "shows_with_setlist": len(shows),
             "unmatched_rows": sum(1 for s in shows for p in s.plays if not p.song),
             "small_year": settings.small_year,
+            "bust_out_gap": BUST_OUT_GAP,
             "segments": sorted(
                 {p.name for s in shows for p in s.plays if p.song in settings.surprise.non_song}
             ),
