@@ -4,7 +4,7 @@
 
 const LIST = 15;
 const LABEL_W = 150;
-const state = { data: null, window: "All years", noSegues: false, cells: null, layout: null };
+const state = { data: null, yFrom: null, yTo: null, w: null, noSegues: false, cells: null, layout: null };
 
 function html(tag, text, parent, cls) {
   const node = document.createElement(tag);
@@ -23,9 +23,67 @@ function rgb(hex) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
+// The matrix for the chosen years (W-0138), built the way src/affinity.py builds it: the
+// songs with most shows, pairs counted once per show, rows in average-linkage order on 1 - phi.
+function build(lo, hi) {
+  const cat = state.data.catalogue, top = state.data.notes.songs, share = state.data.notes.segue_share;
+  const shows = cat.shows.filter(([y]) => y >= lo && y <= hi);
+  const N = shows.length;
+  const per = new Map();
+  for (const [, songs] of shows) for (const s of songs) per.set(s, (per.get(s) || 0) + 1);
+  const chosen = [...per.keys()].sort((a, b) => per.get(b) - per.get(a) || a - b).slice(0, top);
+  const keep = new Set(chosen);
+  const pairCount = new Map(), linked = new Map();
+  const key = (a, b) => (a < b ? a * 1e5 + b : b * 1e5 + a);
+  for (const [, songs, segues] of shows) {
+    const here = songs.filter((s) => keep.has(s));
+    for (let x = 0; x < here.length; x++) for (let y = x + 1; y < here.length; y++) {
+      const k = key(here[x], here[y]);
+      pairCount.set(k, (pairCount.get(k) || 0) + 1);
+    }
+    for (const [a, b] of segues) if (keep.has(a) && keep.has(b)) linked.set(key(a, b), (linked.get(key(a, b)) || 0) + 1);
+  }
+  const dist = new Map();
+  for (const a of chosen) for (const b of chosen) {
+    if (a >= b) continue;
+    const na = per.get(a), nb = per.get(b), nab = pairCount.get(key(a, b)) || 0;
+    const den = Math.sqrt(na * (N - na) * nb * (N - nb));
+    dist.set(key(a, b), 1 - (den ? (N * nab - na * nb) / den : 0));
+  }
+  const items = [...chosen].sort((a, b) => a - b);
+  const clusters = new Map(items.map((s, i) => [i, [[s], [s]]]));
+  const between = (a, b) => {
+    let t = 0;
+    for (const x of a) for (const y of b) t += dist.get(key(x, y));
+    return t / (a.length * b.length);
+  };
+  while (clusters.size > 1) {
+    const ids = [...clusters.keys()].sort((a, b) => a - b);
+    let best = null;
+    for (let p = 0; p < ids.length; p++) for (let q = p + 1; q < ids.length; q++) {
+      const A = clusters.get(ids[p]), B = clusters.get(ids[q]);
+      const c = [between(A[0], B[0]), Math.min(...A[0]), Math.min(...B[0])];
+      if (!best || c[0] < best[0] || (c[0] === best[0] && (c[1] < best[1] || (c[1] === best[1] && c[2] < best[2])))) best = [...c, ids[p], ids[q]];
+    }
+    const [, , , i, j] = best;
+    const left = clusters.get(i), right = clusters.get(j);
+    clusters.delete(i); clusters.delete(j);
+    const next = (clusters.size ? Math.max(...clusters.keys()) : -1) + items.length + 1;
+    clusters.set(next, [[...left[0], ...right[0]], [...left[1], ...right[1]]]);
+  }
+  const order = chosen.length ? [...clusters.values()][0][1] : [];
+  const together = [], segue_linked = [];
+  for (let i = 0; i < order.length; i++) for (let j = i + 1; j < order.length; j++) {
+    const k = key(order[i], order[j]), n = pairCount.get(k) || 0;
+    together.push(n);
+    if (n && (linked.get(k) || 0) >= share * n) segue_linked.push([i, j]);
+  }
+  return { songs: order.map((s) => cat.songs[s]), shows: N, counts: order.map((s) => per.get(s)), together, segue_linked };
+}
+
 // Every pair of the window with its observed and expected shows and deviation.
 function pairs() {
-  const w = state.data.windows[state.window];
+  const w = state.w;
   const n = w.songs.length;
   const linked = new Set(w.segue_linked.map(([i, j]) => `${i},${j}`));
   const out = [];
@@ -46,9 +104,9 @@ function visible(p) {
 }
 
 function draw() {
-  const w = state.data.windows[state.window];
+  const w = state.w;
   const n = w.songs.length;
-  document.getElementById("matrix-sub").textContent = `Shows together against chance (standardised difference), pairs of the ${n} most played songs, ${state.window === "All years" ? "all years" : state.window}`;
+  document.getElementById("matrix-sub").textContent = `Shows together against chance (standardised difference), pairs of the ${n} most played songs, ${state.yFrom === state.yTo ? state.yFrom : `${state.yFrom} to ${state.yTo}`}`;
   const canvas = document.getElementById("matrix");
   const width = Math.round(canvas.parentElement.clientWidth);
   const labels = width >= 700;
@@ -100,7 +158,7 @@ function drawKey(cap) {
 }
 
 function describe(p) {
-  const w = state.data.windows[state.window];
+  const w = state.w;
   return `${w.songs[p.i]} and ${w.songs[p.j]}: in ${p.observed} shows together, chance gives ${p.expected.toFixed(1)}${p.segue ? "; mostly segued" : ""}`;
 }
 
@@ -121,7 +179,7 @@ function lists() {
   ]) {
     const body = document.getElementById(id);
     body.replaceChildren();
-    const w = state.data.windows[state.window];
+    const w = state.w;
     for (const p of sorted.slice(0, LIST)) {
       const tr = html("tr", null, body);
       html("td", `${w.songs[p.i]} + ${w.songs[p.j]}`, tr);
@@ -131,24 +189,15 @@ function lists() {
 }
 
 function render() {
-  const box = document.getElementById("windows");
-  box.replaceChildren();
-  const order = ["All years", ...Object.keys(state.data.windows).filter((k) => k !== "All years").sort()];
-  for (const label of order) {
-    const b = html("button", label, box);
-    b.type = "button";
-    b.setAttribute("aria-pressed", String(label === state.window));
-    b.onclick = () => { state.window = label; render(); };
-  }
   draw();
   lists();
-  const w = state.data.windows[state.window];
+  const w = state.w;
   const n = state.data.notes;
   document.getElementById("segue-label").textContent = `Leave out pairs that segue (${w.segue_linked.length} here)`;
   document.getElementById("notes").textContent =
     `${w.shows} shows in this window; the ${w.songs.length} songs with most shows. A pair counts once per show. Chance keeps each song's number of shows and places them at random: ` +
     `expected = shows of one times shows of the other divided by all shows. Colour is (observed minus expected) over the square root of expected. ` +
-    `The repertoire changed over time, so songs from different years look apart for that reason alone; this is strongest in "All years", where most of the "most apart" pairs belong to different eras. Pick a decade to see pairs that kept apart while both were in rotation. ` +
+    `The repertoire changed over time, so songs from different years look apart for that reason alone; this is strongest over all the years, where most of the "most apart" pairs belong to different eras. Pick a few years to see pairs that kept apart while both were in rotation. ` +
     `A pair segues when one ran straight into the other in at least ${Math.round(n.segue_share * 100)}% of its shows together. Counts are observed, not tested.`;
 }
 
@@ -175,6 +224,32 @@ async function main() {
   };
   canvas.onclick = canvas.onpointermove; // a tap on a phone shows the pair too
   canvas.onpointerleave = (e) => { if (e.pointerType === "mouse") tip.style.display = "none"; };
+  // The window of years, kept in the address (?from=&to=) without adding history entries.
+  const years = [...new Set(state.data.catalogue.shows.map(([y]) => y))].sort((a, b) => a - b);
+  const params = new URL(location.href).searchParams;
+  const asYear = (v, fallback) => (years.includes(+v) ? +v : fallback);
+  state.yFrom = asYear(params.get("from"), years[0]);
+  state.yTo = asYear(params.get("to"), years[years.length - 1]);
+  if (state.yFrom > state.yTo) [state.yFrom, state.yTo] = [state.yTo, state.yFrom];
+  const yFrom = document.getElementById("y-from"), yTo = document.getElementById("y-to");
+  for (const sel of [yFrom, yTo]) for (const y of years) html("option", String(y), sel).value = String(y);
+  yFrom.value = String(state.yFrom);
+  yTo.value = String(state.yTo);
+  state.w = build(state.yFrom, state.yTo);
+  const setWindow = () => {
+    state.yFrom = +yFrom.value;
+    state.yTo = +yTo.value;
+    if (state.yFrom > state.yTo) { [state.yFrom, state.yTo] = [state.yTo, state.yFrom]; yFrom.value = String(state.yFrom); yTo.value = String(state.yTo); }
+    const url = new URL(location.href);
+    if (state.yFrom === years[0]) url.searchParams.delete("from"); else url.searchParams.set("from", state.yFrom);
+    if (state.yTo === years[years.length - 1]) url.searchParams.delete("to"); else url.searchParams.set("to", state.yTo);
+    history.replaceState(null, "", url);
+    state.w = build(state.yFrom, state.yTo);
+    tip.style.display = "none";
+    render();
+  };
+  yFrom.onchange = setWindow;
+  yTo.onchange = setWindow;
   document.getElementById("no-segues").onchange = (e) => { state.noSegues = e.target.checked; render(); };
   render();
   let pending = null;

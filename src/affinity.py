@@ -38,7 +38,7 @@ def _song_sets(shows: Sequence[Show], non_song: frozenset[str]) -> list[set[str]
     return [{p.song for p in s.plays if p.song and p.song not in non_song} for s in shows]
 
 
-def _segue_pairs(show: Show, non_song: frozenset[str]) -> set[frozenset[str]]:
+def segue_pairs(show: Show, non_song: frozenset[str]) -> set[frozenset[str]]:
     out: set[frozenset[str]] = set()
     rows = [p for p in show.plays if p.song and p.song not in non_song]
     for a, b in zip(rows, rows[1:], strict=False):
@@ -89,7 +89,7 @@ def affinity(
     for show, songs in zip(shows, sets, strict=True):
         here = sorted(songs & keep)
         pairs.update(frozenset(p) for p in combinations(here, 2))
-        linked.update(p for p in _segue_pairs(show, non_song) if p <= keep)
+        linked.update(p for p in segue_pairs(show, non_song) if p <= keep)
     distance: dict[frozenset[str], float] = {}
     for a, b in combinations(chosen, 2):
         na, nb, nab = per_song[a], per_song[b], pairs[frozenset((a, b))]

@@ -3436,7 +3436,7 @@ Split from W-0100 on 2026-12-22. W-0129 left these marks out of its touch-target
 
 ## W-0138
 
-status: ready
+status: active
 created: 2026-12-24
 updated: 2026-12-24
 
@@ -3451,3 +3451,4 @@ Split from W-0134 (Song walker and Affinity) so each page is one slice. W-0062 p
 ### Notes
 
 - 2026-12-24: Added by splitting W-0134.
+- 2026-12-24: Started and built. affinity.json carries every show's year, songs and segued pairs (songs numbered in key order, which the clustering's ties follow); affinity.js rebuilds the top songs, pair counts, segue flags and the average-linkage order for the chosen years. From and To selects replace the decade buttons and are kept in the address (?from=&to=, replaceState). The page's rebuild equals the build's own matrices exactly for all years, the 1960s, 1970s and 1990s (songs, order, counts, pairs, segue flags), in 25 to 54 ms. Observed, not changed: in a narrow window (1977 to 1978) the top "together" pair is one show against a chance of 0.0, because the measure divides by the square root of a tiny expected count; this was true of the decade windows too. Awaits review with W-0136 and W-0134.

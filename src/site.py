@@ -21,7 +21,7 @@ from typing import Any
 
 import yaml
 
-from src.affinity import affinity
+from src.affinity import affinity, segue_pairs
 from src.config import ConfigError
 from src.eras import find_eras
 from src.export import import_all
@@ -444,8 +444,24 @@ def affinity_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
             ],
             "segue_linked": sorted([i, j] for i, j in found.segue_linked),
         }
+    # Every show's songs and segued pairs, so the page can rebuild the matrix for any window
+    # of years (W-0138). Songs are numbered in key order, which the clustering's ties follow.
+    non_song = settings.surprise.non_song
+    keys = sorted({p.song for s in shows for p in s.plays if p.song and p.song not in non_song})
+    at = {k: i for i, k in enumerate(keys)}
     return {
         "windows": out,
+        "catalogue": {
+            "songs": [names[k] for k in keys],
+            "shows": [
+                [
+                    int(s.date[:4]),
+                    sorted({at[p.song] for p in s.plays if p.song in at}),
+                    sorted(sorted(at[x] for x in pair) for pair in segue_pairs(s, non_song)),
+                ]
+                for s in shows
+            ],
+        },
         "notes": {"segue_share": settings.segue_share, "songs": settings.affinity_songs},
     }
 
