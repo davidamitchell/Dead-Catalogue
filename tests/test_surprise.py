@@ -297,3 +297,21 @@ def test_survival_censors_a_song_still_played_at_the_last_show_in_the_data():
     # at risk when d ends: 3 at risk, not 2.
     assert steps[-1][0] == pytest.approx(1.66, abs=0.01)
     assert steps[-1][2] == 3
+
+
+def test_activity_decays_with_a_half_life_of_the_median_gap():
+    """W-0061 Context (W-0131): each play adds 1 and halves every median-gap days."""
+    from src.turnover import activity
+
+    shows = [
+        ("1970-01-01", frozenset({"a"})),
+        ("1970-01-11", frozenset({"a"})),  # gap 10 days
+        ("1970-01-21", frozenset({"a", "b"})),  # gap 10 days; median gap is 10
+        ("1971-01-01", frozenset({"b"})),
+    ]
+    act = activity(shows, [1970, 1971])
+    assert act.half_life == 10
+    # a: 1, then 1 * 0.5 + 1 = 1.5, then 1.5 * 0.5 + 1 = 1.75; mean over 1970's 3 shows.
+    assert act.per_year["a"][0] == pytest.approx((1 + 1.5 + 1.75) / 3, abs=1e-3)
+    # b in 1971: 1 * 0.5 ** (345 / 10) + 1, almost exactly 1.
+    assert act.per_year["b"][1] == pytest.approx(1.0, abs=1e-3)

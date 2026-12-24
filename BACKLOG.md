@@ -3283,7 +3283,7 @@ Split from W-0104 on 2026-12-22. Candidate slices from the refiner: dumbbell (ea
 
 ## W-0131
 
-status: ready
+status: active
 created: 2026-12-22
 updated: 2026-12-22
 
@@ -3298,7 +3298,7 @@ Found by the 2026-12-22 audit of W-0061 part 2: site.py turnover_view uses plain
 ### Notes
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
-
+- 2026-12-24: Started and built. src/turnover.py activity(): each play adds 1 and halves every median-gap days (9 days on this data), sampled after each show, averaged over the year's shows; the 40 most active songs of the full span (total over the years) are the bands. Per the owner's rule against "X instead of Y", the plain share of plays stays as a setting; Activity is the default because W-0061 specifies it; the setting is kept in the address (?river=share). Four songs differ between the two top-40 sets (Let It Grow, Casey Jones, Friend Of The Devil, Don't Ease Me In). Test test_activity_decays_with_a_half_life_of_the_median_gap. Checked in emulated iPhone 13: switch, address, reload, 78px buttons, no sideways scroll. Awaits the batch review.
 
 ---
 

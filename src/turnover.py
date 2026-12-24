@@ -106,3 +106,64 @@ def survival(lives: Sequence[SongLife]) -> list[tuple[float, float, int]]:
             steps.append((t, round(alive, 4), at_risk))
         at_risk -= ended + censored
     return steps
+
+
+@dataclass(frozen=True)
+class Activity:
+    """Decayed activity (W-0061 Context): each play adds 1, which halves every `half_life`
+    days. `per_year[song]` is the song's mean activity over that year's shows, sampled just
+    after each show; `all_per_year` is the same sum over every song."""
+
+    half_life: float
+    per_year: dict[str, list[float]]
+    all_per_year: list[float]
+
+
+def activity(dated_songs: Sequence[tuple[str, frozenset[str]]], years: Sequence[int]) -> Activity:
+    """Activity per song per year from shows given in date order as (date, songs played).
+
+    The half-life is the median gap in days between consecutive plays of the same song across
+    the whole span, fixed per build.
+    """
+    seen: dict[str, date] = {}
+    gaps: list[int] = []
+    for day, songs in dated_songs:
+        d = date.fromisoformat(day)
+        for s in songs:
+            if s in seen:
+                gaps.append((d - seen[s]).days)
+            seen[s] = d
+    ordered = sorted(gaps)
+    mid = len(ordered) // 2
+    half_life = (
+        (float(ordered[mid]) if len(ordered) % 2 else (ordered[mid - 1] + ordered[mid]) / 2)
+        if ordered
+        else 1.0
+    )
+    half_life = max(half_life, 1.0)
+    index = {y: i for i, y in enumerate(years)}
+    level: dict[str, float] = {}
+    sums: dict[str, list[float]] = {}
+    counts = [0] * len(years)
+    total = [0.0] * len(years)
+    last: date | None = None
+    for day, songs in dated_songs:
+        d = date.fromisoformat(day)
+        if last is not None and d != last:
+            keep = 0.5 ** ((d - last).days / half_life)
+            for s in level:
+                level[s] *= keep
+        last = d
+        for s in songs:
+            level[s] = level.get(s, 0.0) + 1.0
+        i = index[int(day[:4])]
+        counts[i] += 1
+        for s, v in level.items():
+            sums.setdefault(s, [0.0] * len(years))[i] += v
+            total[i] += v
+    per_year = {
+        s: [round(v / counts[i], 4) if counts[i] else 0.0 for i, v in enumerate(row)]
+        for s, row in sums.items()
+    }
+    all_per_year = [round(v / counts[i], 4) if counts[i] else 0.0 for i, v in enumerate(total)]
+    return Activity(half_life, per_year, all_per_year)

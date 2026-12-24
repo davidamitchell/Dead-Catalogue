@@ -3,7 +3,7 @@
 "use strict";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const state = { data: null };
+const state = { data: null, riverBy: new URL(location.href).searchParams.get("river") === "share" ? "share" : "activity" };
 
 function el(name, attrs = {}, parent = null) {
   const node = document.createElementNS(SVG_NS, name);
@@ -83,7 +83,12 @@ function drawFootprint() {
 // bands read as a river; names show on hover or tap, and the biggest are labelled.
 function drawRiver() {
   const svg = document.getElementById("river");
-  const { years, river } = state.data;
+  const { years } = state.data;
+  // The river by share of plays or by decayed activity (W-0131): a setting kept in the address.
+  const act = state.data.river.activity;
+  const byActivity = state.riverBy === "activity" && act;
+  const river = byActivity ? act : state.data.river;
+  for (const b of document.querySelectorAll("#river-by button")) b.setAttribute("aria-pressed", String(b.dataset.v === (byActivity ? "activity" : "share")));
   const W = Math.max(320, Math.round(svg.parentElement.clientWidth)), H = W < 600 ? 420 : 520;
   const M = { top: 8, right: 8, bottom: 24, left: 8 };
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -111,7 +116,7 @@ function drawRiver() {
       const i = Math.round(((evt.clientX - box.left) / box.width * W - M.left) / (W - M.left - M.right) * (years.length - 1));
       tip.replaceChildren();
       html("strong", band.name, tip);
-      html("div", `${years[i]}: ${Math.round(band.row[i] * 100)}% of song plays`, tip, "muted");
+      html("div", `${years[i]}: ${Math.round(band.row[i] * 100)}% of ${byActivity ? "activity" : "song plays"}`, tip, "muted");
       tip.style.left = `${Math.min(evt.clientX - box.left + 12, box.width - 220)}px`;
       tip.style.top = `${evt.clientY - box.top + 12}px`;
       tip.style.display = "block";
@@ -152,9 +157,14 @@ function drawRiver() {
     const end = i === 0 ? "start" : i === years.length - 1 ? "end" : "middle";
     if (yr % 5 === 0) el("text", { x: x(i), y: H - 6, "text-anchor": end }, axis).textContent = yr;
   });
-  svg.setAttribute("aria-label", `Share of each year's song plays taken by the ${river.songs.length} most played songs`);
+  svg.setAttribute("aria-label", byActivity
+    ? `Share of each year's activity held by the ${river.songs.length} most active songs`
+    : `Share of each year's song plays taken by the ${river.songs.length} most played songs`);
+  document.getElementById("river-sub").textContent = byActivity
+    ? `Share of each year's activity (%), the ${river.songs.length} most active songs and every other song, ${years[0]} to ${years[years.length - 1]}; a play adds 1 and halves every ${Math.round(act.half_life_days)} days`
+    : `Share of each year's song plays (%), the ${river.songs.length} most played songs and every other song, ${years[0]} to ${years[years.length - 1]}`;
   document.getElementById("river-note").textContent =
-    `The ${river.songs.length} most played songs, each a band as thick as its share of that year's song plays, oldest at the bottom; the grey band on top is every other song. Thickness is the plain share of that year's plays. Tap a band for its name. Dashed lines mark lineup changes, dated at the show where they happened (see Lineup).`;
+    "Oldest songs at the bottom; the grey band on top is every other song. Tap a band, or press and hold, then drag, for its name. Dashed lines mark lineup changes (see Lineup).";
 }
 
 function drawSurvival() {
@@ -225,6 +235,13 @@ async function main() {
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;
     return;
   }
+  for (const b of document.querySelectorAll("#river-by button")) b.onclick = () => {
+    state.riverBy = b.dataset.v;
+    const url = new URL(location.href);
+    if (state.riverBy === "share") url.searchParams.set("river", "share"); else url.searchParams.delete("river");
+    history.replaceState(null, "", url);
+    drawRiver();
+  };
   render();
   let pending = null;
   window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(render, 150); });

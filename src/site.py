@@ -39,7 +39,7 @@ from src.songpages import song_pages, write_song_pages
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
 from src.transitions import END, START, count_transitions, typical_shows
-from src.turnover import footprints, survival
+from src.turnover import activity, footprints, survival
 
 CONFIG = Path(__file__).resolve().parent.parent / "config" / "explore.yaml"
 UNHEARD, DEBUT = 1, 2
@@ -342,6 +342,31 @@ def _shows_per_year(shows: list[Show]) -> dict[int, int]:
     return dict(Counter(int(s.date[:4]) for s in shows))
 
 
+def _river_activity(
+    shows: list[Show], lives: list[Any], years: list[int], settings: SiteSettings
+) -> dict[str, Any]:
+    """The river by decayed activity (W-0061 part 2, W-0131): the most active songs of the
+    full span, each year's mean activity per song, and every song's total."""
+    non_song = settings.surprise.non_song
+    dated = [
+        (s.date, frozenset(p.song for p in s.plays if p.song and p.song not in non_song))
+        for s in sorted(shows, key=lambda s: (s.date, s.number))
+    ]
+    act = activity(dated, years)
+    names = {life.song: life for life in lives}
+    ranked = sorted(
+        (s for s in act.per_year if s in names),
+        key=lambda s: (-sum(act.per_year[s]), names[s].name),
+    )[: settings.river_songs]
+    ranked.sort(key=lambda s: (names[s].first, names[s].name))
+    return {
+        "half_life_days": act.half_life,
+        "songs": [names[s].name for s in ranked],
+        "per_year": [act.per_year[s] for s in ranked],
+        "all_per_year": act.all_per_year,
+    }
+
+
 def turnover_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
     """The repertoire as a whole: footprint per year, the river, survival and play gaps."""
     lives = song_lives(shows, settings.surprise.non_song)
@@ -360,6 +385,7 @@ def turnover_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
             "songs": [life.name for life in biggest],
             "per_year": [[life.per_year.get(y, 0) for y in years] for life in biggest],
             "all_per_year": [sum(life.per_year.get(y, 0) for life in lives) for y in years],
+            "activity": _river_activity(shows, lives, years, settings),
         },
         "survival": [list(step) for step in survival(lives)],
         "lineup": _changes(shows, settings),
