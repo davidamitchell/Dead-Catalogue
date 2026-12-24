@@ -3349,7 +3349,7 @@ Found by the 2026-12-22 audit of W-0063 part 1: slots._slot checks "unlabelled" 
 
 ## W-0134
 
-status: active
+status: done
 created: 2026-12-22
 updated: 2026-12-24
 
@@ -3366,6 +3366,7 @@ Moved from W-0060 parts 1 to 3 and W-0062 part 1 by the 2026-12-22 audit. shows.
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
 - 2026-12-24: Refined to one thin slice: the Outcome named two pages, so Affinity's window moved to W-0138 in its own words.
 - 2026-12-24: Started and built. src/transitions.py year_steps() splits transitions by year and kind of set; transitions.json carries them with per-year show counts. walker.js rebuilds counts, segues, via-segment shares, the stratified null (decade by kind of set) and "never goes to" for the chosen years; From and To selects, kept in the address (?from=&to=, replaceState). The full window reproduces the build: 8,115 of 8,115 edges, expected within 0.005 (the build rounds to 2 places), 1,090 of 1,090 "never goes to" rows in the same order, show counts equal. Test test_year_steps_add_up_to_the_whole_span_transitions. 1977 to 1979: 215 shows. Selects 78px; no sideways scroll at 390px. Awaits review with W-0136.
+- 2026-12-24: Batch review PASS with one minor defect, fixed: a song not played in the window showed "None with a count of at least 3." and "No song is missing...", which read as results. Both lists and the never note now say "Not played <from> to <to>."; an empty list in count order says "None.". Checked on Hell In A Bucket, 1977 to 1979. Completed.
 
 ---
 
@@ -3392,7 +3393,7 @@ Moved from W-0060 to W-0064 by the 2026-12-22 audit. Not a UI story; waits until
 
 ## W-0136
 
-status: active
+status: done
 created: 2026-12-22
 updated: 2026-12-24
 
@@ -3408,6 +3409,7 @@ Moved from W-0061 part 1 by the 2026-12-22 audit. The bustouts page (W-0120) lis
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
 - 2026-12-24: Started and built. src/repertoire.py bust_outs() (min gap 100 shows with a setlist; a debut never counts); repertoire.json gives each song a "back" list of dates and notes.bust_out_gap. Each Repertoire row draws a dark dot ringed in the page colour at each bust-out (reads on every ramp step, light and dark, checked by screenshot); the legend names it; the selected song's detail lists the dates. 227 bust-outs over 128 songs; Hey Jude 1990-03-22 and I'm A King Bee 1993-12-08 match the Bustouts page. Test test_bust_outs_are_returns_after_at_least_the_gap_and_never_a_debut (boundary at 99 and 100). Awaits review with W-0134.
+- 2026-12-24: Batch review PASS (three songs and the whole count recomputed; every ramp step 3:1 or better in both themes). Correction to the note above: the dot is the primary text colour, dark in light theme and light in dark theme. Completed.
 
 ---
 
@@ -3436,7 +3438,7 @@ Split from W-0100 on 2026-12-22. W-0129 left these marks out of its touch-target
 
 ## W-0138
 
-status: active
+status: done
 created: 2026-12-24
 updated: 2026-12-24
 
@@ -3452,3 +3454,4 @@ Split from W-0134 (Song walker and Affinity) so each page is one slice. W-0062 p
 
 - 2026-12-24: Added by splitting W-0134.
 - 2026-12-24: Started and built. affinity.json carries every show's year, songs and segued pairs (songs numbered in key order, which the clustering's ties follow); affinity.js rebuilds the top songs, pair counts, segue flags and the average-linkage order for the chosen years. From and To selects replace the decade buttons and are kept in the address (?from=&to=, replaceState). The page's rebuild equals the build's own matrices exactly for all years, the 1960s, 1970s and 1990s (songs, order, counts, pairs, segue flags), in 25 to 54 ms. Observed, not changed: in a narrow window (1977 to 1978) the top "together" pair is one show against a chance of 0.0, because the measure divides by the square root of a tiny expected count; this was true of the decade windows too. Awaits review with W-0136 and W-0134.
+- 2026-12-24: Batch review PASS (1972 to 1974 and three more windows match src/affinity.py exactly). Completed.

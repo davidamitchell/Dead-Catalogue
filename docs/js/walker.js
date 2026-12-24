@@ -111,14 +111,18 @@ function draw() {
     const body = document.getElementById(id);
     body.replaceChildren();
     const shown = ordered(edges);
-    if (!shown.length) html("td", "None with a count of at least 3.", html("tr", null, body), "muted");
+    const unplayed = !state.view.showsWith[s];
+    const empty = unplayed ? `Not played ${state.yFrom} to ${state.yTo}.` : edges.length ? "None with a count of at least 3." : "None.";
+    if (!shown.length) html("td", empty, html("tr", null, body), "muted");
     for (const e of shown) row(body, e, e[side], max, true);
   }
   const never = document.getElementById("never");
   never.replaceChildren();
   const avoided = (state.view.avoided[s] || []).slice(0, LIST);
   document.getElementById("never-h").textContent = `${name} never goes to`;
-  document.getElementById("never-note").textContent = avoided.length
+  document.getElementById("never-note").textContent = !state.view.showsWith[s]
+    ? `Not played ${state.yFrom} to ${state.yTo}.`
+    : avoided.length
     ? `Songs never played straight after ${name}, although chance would expect at least ${state.data.notes.min_expected_avoided}. Chance here does not know a song's place in the set, so two closers count as avoiding each other.`
     : `No song is missing that chance would expect at least ${state.data.notes.min_expected_avoided} times.`;
   for (const [b, expected] of avoided) {
