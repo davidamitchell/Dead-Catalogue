@@ -3264,7 +3264,7 @@ Found while building W-0128 and in its review, 2026-12-21: the shared header lin
 
 ## W-0130
 
-status: active
+status: done
 created: 2026-12-22
 updated: 2026-12-24
 
@@ -3281,6 +3281,7 @@ Split from W-0104 on 2026-12-22. Candidate slices from the refiner: dumbbell (ea
 - 2026-12-22: Added by splitting W-0104. Refine into one slice per form before work.
 - 2026-12-24: Refined by a fresh agent against the existing pages and data, to one slice per form. The original Outcome was: "The chart types the site has not tried are explored on the existing data: for each one, the question it would answer here, a working example on the site or a stated reason it does not fit, so the owner can see which forms add something. (The slope chart is W-0104.)" Surviving forms: the opener waffle (this item) and set-break handover (W-0139, as ranked rows). Forms that do not fit, one reason each: dumbbell (Repertoire and Turnover cover first-to-last, Rise and fall uses the form); ridgeline (Song length shows each year's spread and every performance); box plot of show length (Songs per show has median, middle half and range; minutes per show would be incomplete); waffle by set count (set labels too patchy before 1971); chord (names around a circle do not fit at 320px; Song walker and Suites cover neighbours); horizon (play rates are in Repertoire); parallel coordinates (unreadable at 320px; stays with W-0105); treemap and pie (no question beyond the ranked and share views); radar (16px axis labels do not fit); maps (no coordinates). Evidence for the opener: Promised Land opened 31 of 71 first sets in 1973; 1985 had 25 different openers; 1970 has 12 shows with a labelled first set.
 - 2026-12-24: Started and built on Slots, "Show openers in one year". src/slots.py first_set_openers(): the first song of the set labelled first, segments skipped; a show with no first-set label or an unmatched opener is left out. One square per show, one row per opener (up to six named, each opening at least twice), the rest as "n other songs", with count, share and the number of different openers as text; a year under small_year (20) shows is flagged. Year select kept in the address (?year=, replaceState); 1973 by default. Colour is one hue, so no legend is needed. 1973: Promised Land 32 of 72; 1985: 25 different openers; 1970: 19 shows, flagged. Fits 320px. Test test_first_set_openers_skip_segments_and_unlabelled_shows. Awaits review with W-0139.
+- 2026-12-24: Review PASS (1970, 1973, 1985 recomputed exactly). Low, left as is: set_kind counts "Partial Set 1" (13 shows, 1966 to 1973) and the label "Show - 1:32:36" (1969-08-20, matched by the 1 in the timing) as first sets; 29 shows open with an unlabelled acoustic set before "Electric Set 1", so the electric opener is counted, which the Outcome's "labelled first set" allows. Completed.
 
 ---
 
@@ -3462,7 +3463,7 @@ Split from W-0134 (Song walker and Affinity) so each page is one slice. W-0062 p
 
 ## W-0139
 
-status: active
+status: done
 created: 2026-12-24
 updated: 2026-12-24
 
@@ -3478,3 +3479,4 @@ Split from W-0130 on 2026-12-24. No page crosses the set break. 1,684 shows have
 
 - 2026-12-24: Added by refining W-0130. Ready: one observable result.
 - 2026-12-24: Started and built on Slots, "After the set break". src/slots.py set_break_handovers(): shows with a set labelled first and one labelled second, closer and opener matched songs with segments skipped; chance keeps each closer's and opener's count within its decade (pooling all years would credit era alone). A select of closers with their show counts (commonest first, kept in the address as ?closer=, replaceState); rows give the set-two opener, shows and "× chance", top 15. Deal: 247 shows, 53 different openers, Samson And Delilah 31 at 1.8×. Why not a Sankey: at 320px two columns of 16px song names leave no width for the flows between them, and a Sankey of all closers would draw 697 pairs, most seen once; the slope chart failed the same way on end labels (W-0104). Test test_set_break_handovers_count_pairs_against_chance_within_the_decade. Fits 320px. Awaits review with W-0130.
+- 2026-12-24: Review FAIL on one high defect, fixed: the closer block had been pasted inside the year handler, so each change of year added all 113 closers to the select again (113, 226, 339). Moved out; after a year change the select holds 113 and ?year=1985&closer=Deal works together. Data PASS: Deal 247 shows, expected 17.12 by decade (pooled would be 1.70× not 1.81×). Low, left as is: 18 shows with a partial set one or two are counted; in the 1980 acoustic-first shows "set one" is the electric set. Completed.

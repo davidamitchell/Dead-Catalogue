@@ -194,40 +194,6 @@ async function main() {
     url.searchParams.set("year", opSel.value);
     history.replaceState(null, "", url);
     drawOpeners(opSel.value);
-  // What opened set two after each set-one closer (W-0139), the closer kept in the address.
-  const byCloser = new Map();
-  for (const [a, b, n, e] of state.data.handovers) {
-    if (!byCloser.has(a)) byCloser.set(a, []);
-    byCloser.get(a).push([b, n, e]);
-  }
-  const closers = [...byCloser.entries()]
-    .map(([a, rows]) => [a, rows.reduce((t, r) => t + r[1], 0)])
-    .sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
-  const hbSel = document.getElementById("hb-closer");
-  for (const [a, n] of closers) html("option", `${a} (${n})`, hbSel).value = a;
-  const askedCloser = new URL(location.href).searchParams.get("closer");
-  hbSel.value = byCloser.has(askedCloser) ? askedCloser : closers[0][0];
-  const drawHandover = () => {
-    const rows = byCloser.get(hbSel.value);
-    const total = rows.reduce((t, r) => t + r[1], 0);
-    document.getElementById("hb-sub").textContent =
-      `${hbSel.value} closed set one in ${total} shows with a second set; set two opened with ${rows.length} different songs`;
-    const body = document.getElementById("hb-rows");
-    body.replaceChildren();
-    for (const [b, n, e] of rows.slice(0, HANDOVER_ROWS)) {
-      const tr = html("tr", null, body);
-      html("td", b, tr);
-      html("td", String(n), tr, "num");
-      html("td", e > 0 ? `${(n / e).toFixed(1)}×` : "", tr, "num muted");
-    }
-  };
-  hbSel.onchange = () => {
-    const url = new URL(location.href);
-    url.searchParams.set("closer", hbSel.value);
-    history.replaceState(null, "", url);
-    drawHandover();
-  };
-  drawHandover();
   };
   drawOpeners(opSel.value);
   // What opened set two after each set-one closer (W-0139), the closer kept in the address.
