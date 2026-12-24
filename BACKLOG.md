@@ -1637,9 +1637,9 @@ Not in scope: a synthetic "most typical" setlist, and the travelling-salesman id
 
 ## W-0061
 
-status: active
+status: done
 created: 2026-12-12
-updated: 2026-12-22
+updated: 2026-12-24
 
 ### Outcome
 
@@ -1675,6 +1675,7 @@ Depends on W-0059.
 - 2026-12-19: Independent critique (data-visualization skill) passed it with fixes. Done: the longest absence is drawn on each row; a ranked list of the current order is the table view and the touch and keyboard path; the sort and copy say "longest absence for its rate" and state that the even-spread null ignores eras, so a high rank is a conjecture; low-share colours raised to a visible floor; empty search message; redraw on theme change. Open: an era-aware null for absences, low-sample years (1965, 1975) not marked, view state not in the URL.
 - 2026-12-21: W-0122 corrects the "spread evenly" wording this item's 2026-12-19 critique fix brought in.
 - 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): part 3 met; part 1 is a heatmap per year, not a tick per performance, and bust-outs are not marked on it (W-0136); part 2's river sizes bands by plain yearly counts, not decayed activity (W-0131, a fix); part 4 measures censored songs to their last play, not to the last show in the data (W-0132, a fix); part 5 lacks river and lifeline tests (W-0135). Stays active until W-0131 and W-0132 land.
+- 2026-12-24: Completed: W-0131 and W-0132 landed. Part 1 bust-out marks stay with W-0136 and part 5 tests with W-0135.
 
 ---
 - 2026-12-19: points 2 to 4 built as the Turnover page (`docs/turnover.html`, `src/turnover.py`, `src/lineup.py`). The river draws its 40 bands in one hue, two tones alternating, rather than 40 categorical hues, which the data-visualization skill caps at eight; names show on tap and where a band is thick enough. Lineup changes follow the W-0059 definition (shows now carry the musicians from personnel facts). Survival counts a song still played in 1995 as censored; 21% of songs were played only once.
@@ -3283,9 +3284,9 @@ Split from W-0104 on 2026-12-22. Candidate slices from the refiner: dumbbell (ea
 
 ## W-0131
 
-status: active
+status: done
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 
 ### Outcome
 
@@ -3299,14 +3300,15 @@ Found by the 2026-12-22 audit of W-0061 part 2: site.py turnover_view uses plain
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
 - 2026-12-24: Started and built. src/turnover.py activity(): each play adds 1 and halves every median-gap days (9 days on this data), sampled after each show, averaged over the year's shows; the 40 most active songs of the full span (total over the years) are the bands. Per the owner's rule against "X instead of Y", the plain share of plays stays as a setting; Activity is the default because W-0061 specifies it; the setting is kept in the address (?river=share). Four songs differ between the two top-40 sets (Let It Grow, Casey Jones, Friend Of The Devil, Don't Ease Me In). Test test_activity_decays_with_a_half_life_of_the_median_gap. Checked in emulated iPhone 13: switch, address, reload, 78px buttons, no sideways scroll. Awaits the batch review.
+- 2026-12-24: Completed: batch review PASS (half-life and two songs recomputed). Reviewer note kept: ranking sums yearly means, so a year with few shows weighs as much as a busy one; ranking by mean over all shows swaps 3 of 40 songs. W-0061 does not settle it; left as built.
 
 ---
 
 ## W-0132
 
-status: active
+status: done
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 
 ### Outcome
 
@@ -3320,6 +3322,7 @@ Found by the 2026-12-22 audit of W-0061 part 4 (src/turnover.py survival). A fix
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
 - 2026-12-22: Refined and started: which songs count as still played stays the last-year rule (a song not in the very last show can still be in rotation); the fix is the censoring time. Built in src/turnover.py survival; test test_survival_censors_a_song_still_played_at_the_last_show_in_the_data fails before the change and passes after. Awaits the batch review.
+- 2026-12-24: Completed: batch review PASS (all 162 steps recomputed independently).
 
 ---
 
@@ -3408,9 +3411,9 @@ Moved from W-0061 part 1 by the 2026-12-22 audit. The bustouts page (W-0120) lis
 
 ## W-0137
 
-status: active
+status: done
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-24
 
 ### Outcome
 
@@ -3425,3 +3428,4 @@ Split from W-0100 on 2026-12-22. W-0129 left these marks out of its touch-target
 - 2026-12-22: Added and ready: one observable result per chart, checked the same way as W-0100.
 - 2026-12-22: Started and built: holdOnTaps in js/hold.js reuses each chart's own tap and hover handlers, so press and hold, then drag, previews the mark under the finger as hover or tap does, and lifting taps it; mouse clicks keep their own handlers. Wired on Lineup, Runs, Oddities (timeline), Show map, Turnover river, Affinity, Across the years weeks, Repertoire and the Year in review calendar (whose hint now says so). Checked by synthetic touches in emulated iPhone 13 on all nine: a hold then drag previews and the page stays still, lifting keeps a selection, a quick tap on a mark still selects. Awaits the batch review.
 - 2026-12-24: Batch review (with W-0132, W-0131): FAIL on two points, both fixed in docs/js/hold.js. (1) A drag that left the chart called the onclick of any control under the finger (on Turnover it switched the river setting); now only marks inside the chart answer. (2) The readout sat 0 to 17 px from the finger, against interface-design Rule 3; the finger's own pointermove redrew it there. Touch pointermove is now stopped on these charts, and the readout moves 44 px above the finger (below when there is no room). Re-checked in emulated iPhone 13 on Turnover, Affinity, Repertoire, Oddities and Show map: 44 px gap on all five, a drag onto the Share button changes nothing, a tap still shows the readout, mouse hover unchanged.
+- 2026-12-24: Completed after the batch review fixes were re-measured.
