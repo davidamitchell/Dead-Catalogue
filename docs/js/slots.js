@@ -130,6 +130,30 @@ function drawSong() {
   }
 }
 
+// One square per show with a labelled first set, a row per opening song: the commonest
+// named (each opening at least twice, at most six), the rest as "other".
+const OPENER_ROWS = 6;
+function drawOpeners(year) {
+  const list = state.data.openers[year];
+  const total = list.reduce((n, [, c]) => n + c, 0);
+  const named = list.filter(([, c], i) => c >= 2 && i < OPENER_ROWS);
+  const rest = list.slice(named.length);
+  const other = rest.reduce((n, [, c]) => n + c, 0);
+  const thin = total < state.data.notes.small_year;
+  document.getElementById("op-sub").textContent =
+    `${year}: ${total} shows with a labelled first set, ${list.length} different openers${thin ? `; few shows, so read with care` : ""}`;
+  const box = document.getElementById("op-rows");
+  box.replaceChildren();
+  const rows = [...named.map(([name, c]) => [name, c, false]), ...(other ? [[`${rest.length} other ${rest.length === 1 ? "song" : "songs"}`, other, true]] : [])];
+  for (const [name, c, isOther] of rows) {
+    const row = html("div", null, box, isOther ? "w-row other" : "w-row");
+    html("div", `${name}: ${c} of ${total} (${pct(c, total)})`, row, "w-name");
+    const sq = html("div", null, row, "w-sq");
+    sq.setAttribute("aria-hidden", "true");
+    for (let k = 0; k < c; k++) html("i", null, sq);
+  }
+}
+
 function pick(song) {
   state.song = song;
   drawSong();
@@ -158,6 +182,19 @@ async function main() {
     else document.getElementById("song-summary").textContent = `No song matches "${find.value.trim()}".`;
   };
   drawLeaders();
+  // Openers of one year (W-0130), the year kept in the address (?year=) by replaceState.
+  const opYears = Object.keys(state.data.openers);
+  const opSel = document.getElementById("op-year");
+  for (const y of opYears) html("option", y, opSel).value = y;
+  const asked = new URL(location.href).searchParams.get("year");
+  opSel.value = opYears.includes(asked) ? asked : (opYears.includes("1973") ? "1973" : opYears[0]);
+  opSel.onchange = () => {
+    const url = new URL(location.href);
+    url.searchParams.set("year", opSel.value);
+    history.replaceState(null, "", url);
+    drawOpeners(opSel.value);
+  };
+  drawOpeners(opSel.value);
   state.song = state.data.songs[0];
   drawSong();
   const n = state.data.notes;

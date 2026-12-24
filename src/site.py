@@ -34,7 +34,7 @@ from src.schema import connect
 from src.settwo import STAGES, second_set_flow
 from src.showbook import Play, Show, resolved_shows
 from src.showmap import show_map
-from src.slots import SLOTS, song_slots
+from src.slots import SLOTS, first_set_openers, song_slots
 from src.songpages import song_pages, write_song_pages
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
@@ -331,8 +331,13 @@ def slots_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
                 names.setdefault(play.song, play.name)
     found = song_slots(shows, non_song)
     order = sorted(found, key=lambda s: (-found[s].plays, names[s], s))
+    openers = first_set_openers(shows, non_song)
     return {
         "slots": list(SLOTS),
+        "openers": {
+            str(y): sorted(([names[s], n] for s, n in c.items()), key=lambda x: (-x[1], x[0]))
+            for y, c in sorted(openers.items())
+        },
         "songs": [
             {
                 "name": names[s],
@@ -345,6 +350,7 @@ def slots_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
         "notes": {
             "shows_with_setlist": len(shows),
             "min_plays": settings.slot_min_plays,
+            "small_year": settings.small_year,
             "segments": sorted({p.name for s in shows for p in s.plays if p.song in non_song}),
         },
     }

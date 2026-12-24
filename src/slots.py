@@ -71,3 +71,17 @@ def song_slots(shows: list[Show], non_song: frozenset[str]) -> dict[str, SongSlo
                     slots.position[min(BINS - 1, int(where * BINS))] += 1
                 index += 1
     return dict(out)
+
+
+def first_set_openers(shows: list[Show], non_song: frozenset[str]) -> dict[int, Counter[str]]:
+    """Per year, the song that opened each show's labelled first set (W-0130). Segments are
+    skipped; a show with no first-set label, or whose first-set opener is an unmatched name, is
+    left out."""
+    out: dict[int, Counter[str]] = {}
+    for show in shows:
+        rows = [
+            p for p in show.plays if set_kind(p.set_label) == "first" and p.song not in non_song
+        ]
+        if rows and rows[0].song:
+            out.setdefault(int(show.date[:4]), Counter())[rows[0].song] += 1
+    return out

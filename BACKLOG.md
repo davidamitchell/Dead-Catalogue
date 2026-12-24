@@ -3264,7 +3264,7 @@ Found while building W-0128 and in its review, 2026-12-21: the shared header lin
 
 ## W-0130
 
-status: ready
+status: active
 created: 2026-12-22
 updated: 2026-12-24
 
@@ -3280,6 +3280,7 @@ Split from W-0104 on 2026-12-22. Candidate slices from the refiner: dumbbell (ea
 
 - 2026-12-22: Added by splitting W-0104. Refine into one slice per form before work.
 - 2026-12-24: Refined by a fresh agent against the existing pages and data, to one slice per form. The original Outcome was: "The chart types the site has not tried are explored on the existing data: for each one, the question it would answer here, a working example on the site or a stated reason it does not fit, so the owner can see which forms add something. (The slope chart is W-0104.)" Surviving forms: the opener waffle (this item) and set-break handover (W-0139, as ranked rows). Forms that do not fit, one reason each: dumbbell (Repertoire and Turnover cover first-to-last, Rise and fall uses the form); ridgeline (Song length shows each year's spread and every performance); box plot of show length (Songs per show has median, middle half and range; minutes per show would be incomplete); waffle by set count (set labels too patchy before 1971); chord (names around a circle do not fit at 320px; Song walker and Suites cover neighbours); horizon (play rates are in Repertoire); parallel coordinates (unreadable at 320px; stays with W-0105); treemap and pie (no question beyond the ranked and share views); radar (16px axis labels do not fit); maps (no coordinates). Evidence for the opener: Promised Land opened 31 of 71 first sets in 1973; 1985 had 25 different openers; 1970 has 12 shows with a labelled first set.
+- 2026-12-24: Started and built on Slots, "Show openers in one year". src/slots.py first_set_openers(): the first song of the set labelled first, segments skipped; a show with no first-set label or an unmatched opener is left out. One square per show, one row per opener (up to six named, each opening at least twice), the rest as "n other songs", with count, share and the number of different openers as text; a year under small_year (20) shows is flagged. Year select kept in the address (?year=, replaceState); 1973 by default. Colour is one hue, so no legend is needed. 1973: Promised Land 32 of 72; 1985: 25 different openers; 1970: 19 shows, flagged. Fits 320px. Test test_first_set_openers_skip_segments_and_unlabelled_shows. Awaits review with W-0139.
 
 ---
 

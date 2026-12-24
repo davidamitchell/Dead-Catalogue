@@ -243,3 +243,10 @@ ol.sl-rows li { padding: 0.4rem 0; border-bottom: 1px solid var(--rule); }
 .sl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
 .sl-head span:first-child { min-width: 0; overflow-wrap: anywhere; }
 ol.sl-rows svg { display: block; width: 100%; height: 24px; }
+
+/* Opener waffle (W-0130): one square per show, a row per opening song. */
+.waffle .w-row { margin: 0 0 12px; }
+.waffle .w-name { font-size: 16px; }
+.waffle .w-sq { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+.waffle .w-sq i { width: 14px; height: 14px; border-radius: 2px; background: var(--series-1); }
+.waffle .w-row.other .w-sq i { background: var(--text-secondary); }

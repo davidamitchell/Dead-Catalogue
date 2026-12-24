@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections import Counter
 
 import pytest
 
@@ -352,3 +353,20 @@ def test_year_steps_add_up_to_the_whole_span_transitions():
     assert summed == {k: [e.count, e.segues, e.via_segment] for k, e in whole.edges.items()}
     assert split.shows == {1970: 1, 1971: 1, 1981: 1}
     assert split.shows_with[(1970, "a")] == 1
+
+
+def test_first_set_openers_skip_segments_and_unlabelled_shows():
+    """W-0130: the opener is the first song of the labelled first set."""
+    from src.slots import first_set_openers
+
+    def show(date: str, rows: list[tuple[str | None, str]]) -> Show:
+        return Show(date, 1, "V", "P", tuple(Play(s, s or "??", lab, False) for s, lab in rows))
+
+    shows = [
+        show("1973-01-01", [("drums", "Set 1"), ("a", "Set 1"), ("b", "Set 2")]),
+        show("1973-02-01", [("a", "Set 1")]),
+        show("1973-03-01", [("b", "Show")]),
+        show("1973-04-01", [(None, "Set 1"), ("b", "Set 1")]),
+    ]
+    found = first_set_openers(shows, frozenset({"drums"}))
+    assert found == {1973: Counter({"a": 2})}
