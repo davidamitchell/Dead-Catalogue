@@ -2498,7 +2498,7 @@ Owner, 2026-12-19, after work was done without backlog items: "All of this and a
 
 ## W-0097
 
-status: ready
+status: active
 created: 2026-12-20
 updated: 2026-12-26
 
@@ -2519,6 +2519,7 @@ Owner, 2026-12-21 (voice, as transcribed), answering whether a lead can be a fin
 - 2026-12-21: W-0125's purpose line on Show map is a draft that this item's register replaces. To check with the owner: this Outcome defines the lead as "the finding or answer a reader sees first", and on 2026-12-20 he said he does not like generated sentences (song pages). Whether a lead can be a finding is his call.
 - 2026-12-21: Refined from the owner's answer (Context): purpose and lead are separate fields; purpose is a build input, not page text; the lead is data, not narrative. Still waits on his verdict per page.
 - 2026-12-26: Its Outcome requires his verdict per page, so it cannot finish without him. Put to him as a closed question on timing, 2026-12-26.
+- 2026-12-26: Owner chose "Before this PR merges" on a closed card. Started: docs/page-register.md drafts a purpose and a data lead for all 17 navigation pages (Home and Songs included), with what each first screen shows today (captured at 320 by 568: 11 pages open with a paragraph about the page, Turnover's first chart is far down, Lineup's first control is at 2,972px). Verdict put to the owner as one closed card.
 
 ---
 
