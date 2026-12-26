@@ -83,38 +83,42 @@ function drawSong() {
     item.append(LABELS[state.data.slots[i]]);
   });
 
-  const body = document.getElementById("year-rows");
-  body.replaceChildren();
+  // Each year's counts are printed beside its bar, so no value needs hover (Rule 4, W-0141).
+  const yearRows = document.getElementById("year-rows");
+  yearRows.replaceChildren();
   for (const [year, counts] of Object.entries(song.years)) {
-    const n = counts.reduce((a, b) => a + b, 0);
-    const tr = html("tr", null, body);
-    html("td", year, tr);
-    const cell = html("td", null, tr);
+    const n = counts.reduce((x, y) => x + y, 0);
+    const row = html("div", null, yearRows, "b-year");
+    html("strong", `${year}: ${n} ${n === 1 ? "play" : "plays"}`, row);
     if (n < min) {
-      html("span", `fewer than ${min} plays`, cell, "muted");
-    } else {
-      const stack = html("div", null, cell, "stack");
-      slots.forEach((i, k) => {
-        if (!counts[i]) return;
-        const seg = html("span", null, stack);
-        seg.style.flex = String(counts[i]);
-        seg.style.background = colour(i, k);
-        seg.title = `${LABELS[state.data.slots[i]]}: ${counts[i]} of ${n}`;
-      });
+      html("div", `Fewer than ${min} plays, so left blank.`, row, "muted");
+      continue;
     }
-    html("td", String(n), tr, "num");
+    const stack = html("div", null, row, "stack");
+    stack.setAttribute("aria-hidden", "true");
+    const parts = [];
+    slots.forEach((i, k) => {
+      if (!counts[i]) return;
+      const seg = html("span", null, stack);
+      seg.style.flex = String(counts[i]);
+      seg.style.background = colour(i, k);
+      parts.push(`${LABELS[state.data.slots[i]].toLowerCase()} ${counts[i]}`);
+    });
+    html("div", parts.join(", "), row);
   }
 
+  // Position in the show as rows, each tenth with its count printed.
   const hist = document.getElementById("hist");
   hist.replaceChildren();
   const max = Math.max(1, ...song.position);
   song.position.forEach((n, i) => {
-    const bar = html("span", null, hist);
-    bar.style.height = `${(n / max) * 100}%`;
-    bar.title = `${i * 10} to ${(i + 1) * 10}% of the way through the show: ${n} plays`;
+    const row = html("div", null, hist, "b-pos");
+    html("span", `${i * 10} to ${(i + 1) * 10}%`, row);
+    const track = html("span", null, row);
+    html("span", null, track, "bar").style.width = `${(n / max) * 100}%`;
+    html("span", String(n), row, "num");
   });
-  document.getElementById("hist-sub").textContent = `Plays of ${song.name} by tenth of the show (count), first song to last, all years`;
-  hist.setAttribute("aria-label", `Plays of ${song.name} by tenth of the show, first to last: ${song.position.join(", ")}`);
+  document.getElementById("hist-sub").textContent = `Plays of ${song.name} by tenth of the show (count), from the first song to the last, all years`;
 
   const head = document.getElementById("table-head");
   head.replaceChildren();

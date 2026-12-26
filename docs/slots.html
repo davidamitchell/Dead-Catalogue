@@ -6,8 +6,9 @@
   <title>Slots · Dead Catalogue</title>
   <meta name="claude:search" content="Where in a Grateful Dead show each song was played: show opener, set opener, mid-set, set closer or encore, by year, with the commonest songs in each slot and where in the show a song sat.">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site-b.css">
 </head>
-<body>
+<body class="b">
   <header class="site"><nav>
     <a href="index.html">Dead Catalogue</a>
     <a href="songs/index.html">Songs</a>
@@ -29,7 +30,6 @@
   </nav></header>
   <main>
     <h1>Slots</h1>
-    <ul class="links"><li><a href="slots-b.html"><span>Compare: version B, laid out to every phone rule</span></a></li></ul>
     <p class="lede">Where in the show a song was played: did it open the show, open or close a set, sit in the middle, or come back as the encore? And did its place change over the years?</p>
 
     <h2>Commonest in each slot</h2>
@@ -55,14 +55,10 @@
     </div>
     <p id="song-summary" class="muted"></p>
     <div class="key" id="key"></div>
-    <div class="scroll"><table>
-      <thead><tr><th>Year</th><th>Where it was played</th><th class="num">Plays</th></tr></thead>
-      <tbody id="year-rows"></tbody>
-    </table></div>
+    <div id="year-rows"></div>
     <h2>Where in the show</h2>
     <p class="chart-sub" id="hist-sub"></p>
-    <div class="hist" id="hist" role="img"></div>
-    <div class="hist-axis"><span>first song</span><span>last song</span></div>
+    <div id="hist"></div>
     <details><summary>Table view</summary>
       <div class="scroll"><table>
         <thead id="table-head"></thead>

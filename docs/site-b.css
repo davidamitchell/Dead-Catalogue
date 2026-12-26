@@ -1,5 +1,5 @@
-/* Version B pages (W-0092): every rule in the interface-design skill, applied on top of
-   site.css. Rule numbers refer to that skill's Section 2. */
+/* Pages laid out to every rule in the interface-design skill (W-0092, on the real pages
+   since W-0141), applied on top of site.css. Rule numbers refer to that skill's Section 2. */
 
 /* Rule 6: body text at the platform default or more, following the user's text size. */
 html { font: -apple-system-body; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -75,3 +75,6 @@ body.b details.list[open] > summary::after { content: "Close ▴"; }
 @media (prefers-color-scheme: dark) { body.b { --link: var(--series-1); } }
 body.b a.block, body.b button.block, body.b details.list > summary::after, body.b main a { color: var(--link, #1b68c4); }
 body.b .b-pos > span:first-child { white-space: nowrap; }
+
+/* Rule 2: the find box touches the screen edge, so it is 78px tall. */
+body.b input.find { min-height: 78px; }

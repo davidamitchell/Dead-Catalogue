@@ -6,8 +6,9 @@
   <title>Year in review · Dead Catalogue</title>
   <meta name="claude:search" content="A Grateful Dead year in review: for any year from 1965 to 1995, the shows, songs, debuts and last plays, top songs, busiest months and venues, the oddest and most typical show, and a calendar of the year, each compared with the year before.">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site-b.css">
 </head>
-<body>
+<body class="b">
   <header class="site"><nav>
     <a href="index.html">Dead Catalogue</a>
     <a href="songs/index.html">Songs</a>
@@ -28,39 +29,46 @@
     <a href="lengths.html">Song length</a>
   </nav></header>
   <main>
-    <ul class="links"><li><a id="other-b" href="years-b.html"><span>Compare: version B, laid out to every phone rule</span></a></li></ul>
-    <div class="controls">
-      <button type="button" class="step" id="prev" aria-label="Previous year">‹</button>
-      <h1 id="year" style="margin:0">Year</h1>
-      <button type="button" class="step" id="next" aria-label="Next year">›</button>
-      <label class="check">Go to <select id="pick"></select></label>
+    <div class="stepper">
+      <button type="button" class="b-step" id="prev" aria-label="Previous year">‹</button>
+      <h1 id="year">Year</h1>
+      <button type="button" class="b-step" id="next" aria-label="Next year">›</button>
     </div>
+    <label for="pick" class="sr-label">Go to a year</label>
+    <select id="pick" class="b-pick"></select>
     <div class="tiles" id="tiles"></div>
 
     <h2>The year's shows</h2>
     <p class="chart-sub" id="cal-sub"></p>
-    <div id="calendar" class="cal" role="img"></div>
-    <p class="muted" id="cal-note"></p>
+    <p>Each row is a month and each square a day. Press and hold, then drag across the squares to read each show; lift to keep it.</p>
+    <div class="scroll"><svg id="calendar" class="drag" role="img"></svg></div>
+    <p class="committed" id="cal-note" aria-live="polite"></p>
+    <details class="list" id="show-list">
+      <summary>Every show this year, as a list</summary>
+      <div id="shows"></div>
+    </details>
 
-    <div class="pair">
-      <section><h2>Top songs</h2><div class="scroll"><table><tbody id="top"></tbody></table></div></section>
-      <section><h2>Shows by month</h2><p class="chart-sub" id="months-sub"></p><div class="months" id="months"></div>
-        <h2>Most visited</h2><div class="scroll"><table><tbody id="venues"></tbody></table></div></section>
-    </div>
+    <h2>Shows by month</h2>
+    <p class="chart-sub" id="months-sub"></p>
+    <div class="scroll"><div class="months b-months" id="months"></div></div>
 
-    <div class="pair">
-      <section><h2 id="debuts-h">Debuts</h2><p id="debuts"></p></section>
-      <section><h2 id="lasts-h">Last played</h2><p id="lasts"></p></section>
-    </div>
+    <h2>Top songs</h2>
+    <div class="scroll"><table><tbody id="top"></tbody></table></div>
+
+    <h2>Most visited</h2>
+    <div class="scroll"><table><tbody id="venues"></tbody></table></div>
+
+    <h2 id="debuts-h">Debuts</h2><p id="debuts"></p>
+    <h2 id="lasts-h">Last played</h2><p id="lasts"></p>
 
     <h2>Two shows to hear</h2>
-    <p id="picks"></p>
+    <div id="picks"></div>
 
     <div class="notes" id="notes"></div>
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
-  <script src="js/years.js"></script>
+  <div class="readout" id="readout" role="status"></div>
   <script src="js/hold.js"></script>
-  <script>for (const id of ["calendar"]) holdOnTaps(document.getElementById(id));</script>
+  <script src="js/years.js"></script>
 </body>
 </html>

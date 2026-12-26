@@ -1,14 +1,22 @@
-// Year in review: one year of shows and songs, set against the year before.
-// Reads data/years.json, built by `python -m src.main site`.
+// Year in review: the year's figures, a calendar read by press and hold, then drag, and the year's
+// shows as a list. Reads data/years.json, built by `python -m src.main site`.
 "use strict";
 
-const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const SVG_NS = "http://www.w3.org/2000/svg";
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const state = { data: null, year: null };
 
 function html(tag, text, parent, cls) {
   const node = document.createElement(tag);
   if (text !== undefined && text !== null) node.textContent = text;
   if (cls) node.className = cls;
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+function el(name, attrs = {}, parent = null) {
+  const node = document.createElementNS(SVG_NS, name);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
   if (parent) parent.appendChild(node);
   return node;
 }
@@ -22,12 +30,7 @@ function median(xs) {
 
 function figures(y) {
   if (!y) return null;
-  return {
-    shows: y.shows.length,
-    songs: y.songs,
-    debuts: y.debuts.length,
-    length: median(y.shows.map((s) => s[4])),
-  };
+  return { shows: y.shows.length, songs: y.songs, debuts: y.debuts.length, length: median(y.shows.map((s) => s[4])) };
 }
 
 function tile(parent, label, value, before) {
@@ -40,36 +43,90 @@ function tile(parent, label, value, before) {
   }
 }
 
+const describe = (s) => `${s[0]}: ${s[2]}${s[3] ? ", " + s[3] : ""}, ${s[4]} songs${s[5] ? ", released" : ""}`;
+const showHref = (s) => `show.html#${s[0]}${s[1] > 1 ? `-${s[1]}` : ""}`;
+
+// Rule 3: the calendar's days are far smaller than a finger, so it is read by touch-drag-lift.
+// The readout sits in a bar at the top of the screen, or at the bottom when the finger is
+// near the top, so it is never under the finger; lifting writes the show below the calendar.
 function drawCalendar(year, shows) {
-  // One cell per day, weeks as columns, Monday at the top; show days filled.
-  const box = document.getElementById("calendar");
-  box.replaceChildren();
-  const played = new Map(shows.map((s) => [s[0], s]));
-  const first = new Date(Date.UTC(+year, 0, 1));
-  const offset = (first.getUTCDay() + 6) % 7;
-  const days = (Date.UTC(+year + 1, 0, 1) - first) / 864e5;
-  box.style.gridTemplateRows = "repeat(7, 1fr)";
-  for (let i = 0; i < offset; i++) html("span", null, box, "cal-pad");
-  for (let d = 0; d < days; d++) {
-    const date = new Date(first.getTime() + d * 864e5).toISOString().slice(0, 10);
-    const s = played.get(date);
-    const cell = html(s ? "button" : "span", null, box, s ? "cal-day on" : "cal-day");
-    cell.title = s ? `${date} · ${s[2]}${s[3] ? ", " + s[3] : ""} (${s[4]} songs)` : date;
-    if (s) {
-      cell.type = "button";
-      cell.setAttribute("aria-label", cell.title);
-      cell.onclick = () => { document.getElementById("cal-note").textContent = cell.title; };
+  const svg = document.getElementById("calendar");
+  const W = Math.max(260, Math.round(svg.parentElement.clientWidth));
+  // Rule 6: labels and rows grow with the reader's text size.
+  const fs = Math.max(16, parseFloat(getComputedStyle(document.documentElement).fontSize));
+  const label = Math.round(fs * 2.75), rowH = Math.round(fs * 1.5), H = 12 * rowH;
+  const cell = (W - label) / 31;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  svg.replaceChildren();
+  const byDate = new Map();
+  for (const s of shows) { if (!byDate.has(s[0])) byDate.set(s[0], []); byDate.get(s[0]).push(s); }
+  for (let m = 0; m < 12; m++) {
+    el("text", { x: 0, y: m * rowH + rowH / 2 + fs * 0.35, fill: "var(--text-secondary)", "font-size": fs }, svg).textContent = MONTHS[m];
+    const days = new Date(Date.UTC(+year, m + 1, 0)).getUTCDate();
+    for (let d = 1; d <= days; d++) {
+      const date = `${year}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      el("rect", { x: label + (d - 1) * cell + 0.5, y: m * rowH + 3, width: Math.max(cell - 1, 1), height: rowH - 6, rx: 2,
+        fill: byDate.has(date) ? "var(--series-1)" : "var(--grid)", "data-date": date }, svg);
     }
   }
-  box.setAttribute("aria-label", `${shows.length} show days in ${year}`);
-  document.getElementById("cal-note").textContent = "Each square is a day, weeks run left to right; tap a filled day for its show, or press and hold, then drag across the days.";
+  svg.setAttribute("aria-label", `${shows.length} shows in ${year}; the list below names each one`);
+  const readout = document.getElementById("readout");
+  const at = (evt) => {
+    const box = svg.getBoundingClientRect();
+    const sx = ((evt.clientX - box.left) / box.width) * W, sy = ((evt.clientY - box.top) / box.height) * H;
+    const m = Math.floor(sy / rowH), d = Math.floor((sx - label) / cell) + 1;
+    if (m < 0 || m > 11 || d < 1 || d > 31) return null;
+    const date = `${year}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    return { date, shows: byDate.get(date) || [] };
+  };
+  const text = (hit) => (hit.shows.length ? hit.shows.map(describe).join("; ") : `${hit.date}: no show`);
+  const place = (evt) => {
+    readout.className = `readout ${evt.clientY < window.innerHeight / 2 ? "bottom" : "top"}`;
+    readout.style.display = "block";
+  };
+  if (!svg.dataset.hold) {
+    svg.dataset.hold = "1";
+    holdToRead(svg, {
+      move: (evt) => { const hit = svg._at(evt); if (hit) { svg._place(evt); readout.textContent = svg._text(hit); } },
+      lift: (evt) => {
+        readout.style.display = "none";
+        const hit = svg._at(evt);
+        const note = document.getElementById("cal-note");
+        note.replaceChildren();
+        if (!hit) { note.textContent = "Lift your finger on a blue day to keep its show here."; return; }
+        if (!hit.shows.length) { note.textContent = svg._text(hit); return; }
+        // Principle P2: the kept show stays marked in the calendar.
+        for (const r of svg.querySelectorAll("rect.sel")) { r.classList.remove("sel"); r.removeAttribute("stroke"); r.removeAttribute("stroke-width"); }
+        const r = svg.querySelector(`rect[data-date="${hit.date}"]`);
+        if (r) { r.classList.add("sel"); r.setAttribute("stroke", "var(--text-primary)"); r.setAttribute("stroke-width", "2"); }
+        for (const s of hit.shows) {
+          const a = html("a", describe(s), note, "block");
+          a.href = showHref(s);
+        }
+      },
+      cancel: () => { readout.style.display = "none"; },
+    });
+  }
+  svg._at = at; svg._place = place; svg._text = text;
+  document.getElementById("cal-note").textContent = "Lift your finger on a blue day to keep its show here.";
+}
+
+// Rule 4: every value the calendar shows is also in this list, reachable by tap and keyboard.
+function drawList(shows) {
+  const box = document.getElementById("shows");
+  box.replaceChildren();
+  for (const s of shows) {
+    const a = html("a", describe(s), box, "block");
+    a.href = showHref(s);
+  }
+  document.querySelector("#show-list > summary").textContent = `Every show this year, as a list (${shows.length})`;
 }
 
 function draw() {
   const years = Object.keys(state.data.years);
   const year = state.year;
-  document.getElementById("cal-sub").textContent = `Show days in ${year}, by week`;
-  document.getElementById("months-sub").textContent = `Shows per month (count), ${year}`;
   const y = state.data.years[year];
   const prev = state.data.years[String(+year - 1)];
   document.getElementById("year").textContent = year;
@@ -77,6 +134,8 @@ function draw() {
   document.getElementById("prev").disabled = year === years[0];
   document.getElementById("next").disabled = year === years[years.length - 1];
   const f = figures(y), p = figures(prev);
+  document.getElementById("cal-sub").textContent = `Show days in ${year}, by month`;
+  document.getElementById("months-sub").textContent = `Shows per month (count), ${year}`;
   const tiles = document.getElementById("tiles");
   tiles.replaceChildren();
   tile(tiles, "shows", f.shows, p && p.shows);
@@ -85,28 +144,27 @@ function draw() {
   tile(tiles, "songs in a typical show", f.length, p && p.length);
 
   drawCalendar(year, y.shows);
+  drawList(y.shows);
 
-  const top = document.getElementById("top");
-  top.replaceChildren();
-  const max = Math.max(1, ...y.top.map((t) => t[1]));
-  y.top.forEach(([name, n], i) => {
-    const tr = html("tr", null, top);
-    html("td", `${i + 1}. ${name}`, tr);
-    html("td", `${n} of ${f.shows}`, tr, "num");
-    html("span", null, html("td", null, tr, "barcell"), "bar").style.width = `${Math.round((n / max) * 100)}%`;
-  });
-
+  // Rule 4: each month's count is printed, not left to a hover title.
   const months = document.getElementById("months");
   months.replaceChildren();
   const mMax = Math.max(1, ...y.months);
   y.months.forEach((n, i) => {
     const col = html("div", null, months, "month");
-    const bar = html("span", null, col);
-    bar.style.height = `${(n / mMax) * 100}%`;
-    bar.title = `${n} shows`;
-    html("small", MONTHS[i], col);
+    html("b", n ? String(n) : "", col);
+    html("span", null, col).style.height = `${(n / mMax) * 70}%`;
+    html("small", MONTHS[i][0], col);
   });
-  months.setAttribute("aria-label", `Shows by month: ${y.months.join(", ")}`);
+  months.setAttribute("aria-label", `Shows by month: ${y.months.map((n, i) => `${MONTHS[i]} ${n}`).join(", ")}`);
+
+  const top = document.getElementById("top");
+  top.replaceChildren();
+  y.top.forEach(([name, n], i) => {
+    const tr = html("tr", null, top);
+    html("td", `${i + 1}. ${name}`, tr);
+    html("td", `${n} of ${f.shows}`, tr, "num");
+  });
 
   const venues = document.getElementById("venues");
   venues.replaceChildren();
@@ -126,24 +184,18 @@ function draw() {
 
   const picks = document.getElementById("picks");
   picks.replaceChildren();
-  const link = (parent, date, venue, number) => {
-    const a = html("a", `${date}, ${venue}`, parent);
+  const link = (label, date, venue, number, after = "") => {
+    const a = html("a", `${label}: ${date}, ${venue}${after}`, picks, "block");
     a.href = `show.html#${date}${number > 1 ? `-${number}` : ""}`;
   };
   if (y.oddest) {
-    const d = html("div", "The oddest for its time: ", picks);
-    link(d, y.oddest[0], y.oddest[1], y.oddest[3]);
     const pct = Math.round(y.oddest[2]);
-    d.append(pct >= 100 ? " (the oddest of the shows around it)." : ` (odder than ${pct}% of the shows around it).`);
+    link("The oddest for its time", y.oddest[0], y.oddest[1], y.oddest[3],
+      pct >= 100 ? " (the oddest of the shows around it)" : ` (odder than ${pct}% of the shows around it)`);
   }
-  if (y.typical) {
-    const d = html("div", "The most typical: ", picks);
-    link(d, y.typical[0], y.typical[1], y.typical[2]);
-  }
+  if (y.typical) link("The most typical", y.typical[0], y.typical[1], y.typical[2]);
   if (!y.oddest && !y.typical) picks.textContent = "Too few shows this year to pick either.";
   history.replaceState(null, "", `#${year}`);
-  const other = document.getElementById("other-b");
-  if (other) other.href = `years-b.html#${year}`;
 }
 
 async function main() {
@@ -165,6 +217,13 @@ async function main() {
   document.getElementById("prev").onclick = () => { state.year = years[years.indexOf(state.year) - 1]; draw(); };
   document.getElementById("next").onclick = () => { state.year = years[years.indexOf(state.year) + 1]; draw(); };
   draw();
+  // Redraw only when the width changes: a phone's address bar resizing the height must not end a drag.
+  let width = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    drawCalendar(state.year, state.data.years[state.year].shows);
+  });
   document.getElementById("notes").textContent =
     "Counts are of shows with a setlist; a song counts once per show. A typical show is the median number of songs. " +
     "The oddest show is ranked against the shows within a year either side (see Oddities); the most typical is the show whose song-to-song steps fit the rest of the year best (see Song walker).";
