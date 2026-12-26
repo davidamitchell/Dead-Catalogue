@@ -59,6 +59,7 @@
 - **Tests**: test required behaviour at a public boundary; each test names the rule or failure it guards. Helpers are covered by their callers.
 - **Not yet**: the Last.fm join, mapping official releases to shows, and surfacing things to listen to (owner, 2026-12-18).
 - **UI only for now** (owner, 2026-12-21): "Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases". A UI story changes what the site shows or how it is used, from data already held.
+- **Ends** (owner, 2026-12-26: "Let's finish up on this pr / I did want to include the UI IMPROVEMENTS"): this phase's UI work ends with PR 11, the version B changes included (W-0141); MCP, Last.fm and the data pipeline are later phases.
 - **Order** (groomed 2026-12-21; work top down, skipping an item that waits on the owner):
   1. W-0122 correct the unsupported claims in page text
   2. W-0098 mark the selected item in its chart
@@ -68,10 +69,10 @@
   6. W-0099 song resource pages, then W-0121 song name addresses, W-0115 every performance on a song page, W-0116 songs landing gaps and find box, W-0119 average debut year per show, W-0117 random show and on this date, W-0120 bustouts list, W-0118 shows by weekday
   7. W-0126 setlist search
   8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
-  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0132, W-0131 (W-0133 archived), then W-0136 bust-out marks, W-0134 walker window, W-0138 affinity window (reason: wrong figures on live views come before new parts)
-  9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0100 chart gestures (his pick), W-0102 address and back button (his pick), W-0092 version B pages (his comparison)
-  10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first; W-0130 opener waffle, then W-0139 set-break handover), W-0105 relationships; the gaps noted on W-0060 to W-0064
-  11. Deferred to later phases: W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
+  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0132, W-0131 (W-0133 archived), then W-0136 bust-out marks, W-0134 walker window, W-0138 affinity window, then W-0141 version B changes on the real pages (reason: wrong figures on live views come before new parts)
+  9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0083 ranks; W-0102 address and back button (settled 2026-12-26, ready)
+  10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first; W-0130 opener waffle, then W-0139 set-break handover), the gaps noted on W-0060 to W-0064
+  11. Deferred to later phases: W-0105 relationships (needs canonical venues); W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
@@ -2203,7 +2204,7 @@ Owner idea list, 2026-12-19 ("All and more"). Calendar heatmaps are a common yea
 
 status: needing_refinement
 created: 2026-12-19
-updated: 2026-12-22
+updated: 2026-12-26
 
 ### Outcome
 
@@ -2215,6 +2216,7 @@ Owner idea list, 2026-12-19.
 
 ### Notes
 - 2026-12-22: Refined by a fresh agent: not ready, held back this run. Across the years already draws the 12 biggest songs as small multiples of share of shows (drawBump in js/across.js); a rank bump chart was built and dropped there as a tangle. Data check: in a typical year 4 to 9 of the top 10 were not in the previous top 10, and 3 to 8 songs tie at 10th, so the tangle is in the data. Ranking by shows and by share gives the same order, so no second measure is needed. Open question for the owner: do the small multiples meet the intent, or does he still want ranks? If ranks: on Across the years at 320px, each year's top 10 by rank (ties share a rank), lines only while in the top 10, tap highlights a song and writes its rank by year as text, song kept in the address, years under 20 shows marked. Also seen: the page meta still says "as a bump chart".
+- 2026-12-26: Truly the owner's call (whether the small multiples meet his intent is a preference, and the data shows a rank chart tangles): put to him as a closed question, 2026-12-26.
 
 ---
 - 2026-12-19: returned. A bump chart of yearly ranks was built and was a tangle: ranks churn from year to year because many songs tie on a few plays. Built small multiples instead on `docs/across.html` (share of each year's shows for the 12 most played songs). Owner to say whether that meets the intent or a smoothed bump chart is wanted.
@@ -2390,9 +2392,9 @@ Owner ask, 2026-12-19: "a view about venues (or maybe a couple of visuals for ve
 
 ## W-0092
 
-status: active
+status: done
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 
 ### Outcome
 
@@ -2405,6 +2407,7 @@ Owner, 2026-12-19: "for one or two of the pages which are the worst offenders cr
 ### Notes
 - 2026-12-19: Started. Year in review B built (years-b.html), measured at 320px: no target under the rule, no text under 16px, no page overflow, drag-lift readout in 7ms. Slots B in progress.
 - 2026-12-19: Slots B built (slots-b.html). Independent review at 320px and wide, light and dark, found three blocking faults, now fixed and re-measured: link text was 4.13:1 on white (now 5.49:1); slot colours were under 3:1 on white (series 2 to 5 darkened in light, passing the data-visualization validator); the pages scrolled sideways at 200% text size (now none). Also fixed: Year in review B keeps the original's wording for its picks, the original carries the chosen year to B, a height-only resize no longer ends a drag, "1 time". Open: Rule 3's ten-tap test on a real phone; the 288px calendar takes vertical swipes for reading, so the page cannot scroll by a swipe that starts on it.
+- 2026-12-26: The owner confirmed (2026-12-26, thumbs-up on the reading "the phone and design-rule changes you held back to compare side by side", answering his "I did want to include the UI IMPROVEMENTS") that the version B changes go onto the real pages in PR 11. The comparison this item set up has served; the fold-in is W-0141. Completed.
 
 ---
 
@@ -2494,7 +2497,7 @@ Owner, 2026-12-19, after work was done without backlog items: "All of this and a
 
 status: ready
 created: 2026-12-20
-updated: 2026-12-21
+updated: 2026-12-26
 
 ### Outcome
 
@@ -2512,6 +2515,7 @@ Owner, 2026-12-21 (voice, as transcribed), answering whether a lead can be a fin
 - 2026-12-20: Review: completion waits on the owner's verdict for each page.
 - 2026-12-21: W-0125's purpose line on Show map is a draft that this item's register replaces. To check with the owner: this Outcome defines the lead as "the finding or answer a reader sees first", and on 2026-12-20 he said he does not like generated sentences (song pages). Whether a lead can be a finding is his call.
 - 2026-12-21: Refined from the owner's answer (Context): purpose and lead are separate fields; purpose is a build input, not page text; the lead is data, not narrative. Still waits on his verdict per page.
+- 2026-12-26: Its Outcome requires his verdict per page, so it cannot finish without him. Put to him as a closed question on timing, 2026-12-26.
 
 ---
 
@@ -2621,9 +2625,9 @@ Owner, 2026-12-20: "Oh and indoor vs outdoor". Spike (2026-12-20): no source wit
 
 ## W-0102
 
-status: needing_refinement
+status: ready
 created: 2026-12-20
-updated: 2026-12-21
+updated: 2026-12-26
 
 ### Outcome
 
@@ -2637,6 +2641,7 @@ Owner, 2026-12-19: "Don't let the user lose their place" and "Don't break the na
 
 - 2026-12-20: Not ready until the owner picks how back behaves after a selection.
 - 2026-12-21: Refined. Item 6 of the proposals after W-0109 to W-0113 (settings kept in the address, from research/W-0112-owid-chart-settings.md) is folded in here rather than added: page settings (sort, measure, form, window) join the selection, read and written by one shared module. W-0115, W-0116 and W-0120 use that module for their gap setting. First slice: Oddities. Still waits on the owner's choice of back behaviour.
+- 2026-12-26: Back behaviour settled without the owner, on his own rule and the skill: his rule (2026-12-21) "settings must never break the Back button"; interface-design P3 check (b) passes either behaviour (back restores the previous state, or leaves to the page before); every page that keeps state in the address already uses replaceState, so back leaves the page in one press. Kept as is: back leaves in one press. Easy to change later in the one shared module. Ready: one observable result per page, first slice Oddities.
 
 ---
 
@@ -2693,7 +2698,7 @@ What exists: strips, heatmaps, line and area charts, stacked bars, small multipl
 
 status: needing_refinement
 created: 2026-12-20
-updated: 2026-12-22
+updated: 2026-12-26
 
 ### Outcome
 
@@ -2708,6 +2713,7 @@ What exists: song-to-song relationships (Song walker transitions, Affinity co-oc
 ### Notes
 
 - 2026-12-22: Dispatch: held back this run. Its Outcome needs questions the owner agrees are worth asking, and venue and place relationships need canonical venues (W-0068, enrichment, outside the UI-only limit). Next step: put candidate questions to the owner.
+- 2026-12-26: Not a question for the owner now: its venue and place relationships need canonical venues (W-0068), and the owner put enrichment in a later phase (2026-12-21, again 2026-12-26). Moved to the deferred list with enrichment.
 
 ---
 
@@ -3496,6 +3502,26 @@ The skills submodule in `.github/skills` is pinned to Skills main at d95dbec, wh
 ### Context
 
 Owner, 2026-12-26: "Both merged / Bump versions in dead catalog and research". The pin was at f1c8c45. Same kind of change as W-0094.
+
+### Notes
+
+- 2026-12-26: Added and started.
+
+---
+
+## W-0141
+
+status: active
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Year in review and Slots, at their own addresses, pass every rule and principle in the interface-design skill on a 320px phone, carrying the version B changes, and the version B pages are gone from the site.
+
+### Context
+
+Owner, 2026-12-26: "I did want to include the UI IMPROVEMENTS", confirmed (thumbs-up) as the phone and design-rule changes held back for side-by-side comparison (W-0092). Audit at 320px, 2026-12-26: Year in review fails Rule 1 on 60 calendar day buttons (12px) and the two show links (44px tall at the screen edge); Slots fails Rule 2 on the find box (60px at the edge) and keeps segment and position counts in hover-only titles. Both B pages pass. Since B was built the originals gained subtitles, glossary links, press and hold, and on Slots the opener and set-break sections; those stay.
 
 ### Notes
 
