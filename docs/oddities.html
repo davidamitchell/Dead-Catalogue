@@ -29,7 +29,8 @@
   </nav></header>
   <main>
     <h1>Oddities</h1>
-    <p class="lede" id="lede">Each show's songs are judged against what the band played in the months before it. The early years changed repertoire fast, so every show then looks unexpected; "For its time" ranks each show against the shows near it, so every era can surface. "Bits above expected" shows the raw score: zero is a show as predictable as that period's own mix, one step up means the geometric mean of its songs' shares in the months before was half what a show following that mix would have. Tap a show to see which songs made it odd.</p>
+    <div class="lead" id="lead" data-page="oddities" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede" id="lede">Each show's songs are judged against what the band played in the months before it. The early years changed repertoire fast, so every show then looks unexpected; "For its time" ranks each show against the shows near it, so every era can surface. "Bits above expected" shows the raw score: zero is a show as predictable as that period's own mix, one step up means the geometric mean of its songs' shares in the months before was half what a show following that mix would have. Tap a show to see which songs made it odd.</p></details>
 
     <div class="controls" role="group" aria-label="View options">
       <span class="seg" role="group" aria-label="Measure">
@@ -65,5 +66,6 @@
   <script src="js/oddities.js"></script>
   <script src="js/hold.js"></script>
   <script>for (const id of ["plot"]) holdOnTaps(document.getElementById(id));</script>
+  <script src="js/lead.js"></script>
 </body>
 </html>

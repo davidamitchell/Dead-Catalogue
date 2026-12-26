@@ -29,7 +29,8 @@
   </nav></header>
   <main>
     <h1>Song walker</h1>
-    <p class="lede">Pick a song to see what came before and after it within a set, skipping Drums and Space. Bars are counts; "× chance" compares each count with what chance would give, keeping each song's traffic within its decade and kind of set. Tap a neighbour to walk on.</p>
+    <div class="lead" id="lead" data-page="walker" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede">Pick a song to see what came before and after it within a set, skipping Drums and Space. Bars are counts; "× chance" compares each count with what chance would give, keeping each song's traffic within its decade and kind of set. Tap a neighbour to walk on.</p></details>
 
     <div class="controls" role="group" aria-label="View options">
       <label class="check">From <select id="y-from"></select></label>
@@ -75,5 +76,6 @@
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
   <script src="js/walker.js"></script>
+  <script src="js/lead.js"></script>
 </body>
 </html>

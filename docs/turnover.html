@@ -29,7 +29,8 @@
   </nav></header>
   <main>
     <h1>Turnover</h1>
-    <p class="lede">The repertoire as a whole: how big it was each year, how much it changed, which songs carried it, and how long a song stayed in rotation once it arrived.</p>
+    <div class="lead" id="lead" data-page="turnover" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede">The repertoire as a whole: how big it was each year, how much it changed, which songs carried it, and how long a song stayed in rotation once it arrived.</p></details>
 
     <h2>Each year</h2>
     <p class="muted" id="footprint-sub"></p>
@@ -85,5 +86,6 @@
   <script src="js/inout.js"></script>
   <script src="js/hold.js"></script>
   <script>for (const id of ["river"]) holdOnTaps(document.getElementById(id));</script>
+  <script src="js/lead.js"></script>
 </body>
 </html>

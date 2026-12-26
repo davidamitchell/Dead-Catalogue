@@ -1,0 +1,216 @@
+"""Each page's lead (W-0097, docs/page-register.md): the numbers a reader sees first, above any
+control. A lead is data, not sentences: a list of [value, label] pairs per page, read from the
+views the site build has already made, so every figure matches the page below it.
+"""
+
+from __future__ import annotations
+
+import math
+from collections import Counter
+from statistics import median
+from typing import Any
+
+Lead = list[list[str]]
+
+
+def _n(x: float) -> str:
+    return f"{round(x):,}"
+
+
+def _home(v: dict[str, Any]) -> Lead:
+    shows = v["shows"]["shows"]
+    years = sorted({s[0][:4] for s in shows})
+    return [
+        [_n(len(shows)), "shows with a setlist"],
+        [f"{years[0]} to {years[-1]}", "years"],
+        [_n(len(v["repertoire"]["songs"])), "songs"],
+        [_n(len({(s[2], s[3]) for s in shows})), "venues, as the sources name them"],
+    ]
+
+
+def _songs(v: dict[str, Any]) -> Lead:
+    songs = v["repertoire"]["songs"]
+    top = max(songs, key=lambda s: (s["shows"], s["name"]))
+    gap = max((s for s in songs if s["gap"]), key=lambda s: (s["gap"][0], s["name"]))
+    return [
+        [_n(len(songs)), "songs"],
+        [top["name"], f"most played: {_n(top['shows'])} shows"],
+        [gap["name"], f"longest gap: {_n(gap['gap'][0])} shows, back {gap['gap'][2]}"],
+    ]
+
+
+def _across(v: dict[str, Any]) -> Lead:
+    per = {y: len(d["shows"]) for y, d in v["years"]["years"].items()}
+    busiest = max(per, key=lambda y: (per[y], y))
+    return [
+        [_n(sum(per.values())), "shows with a setlist"],
+        [busiest, f"busiest year: {per[busiest]} shows"],
+        [_n(len(per)), "years"],
+    ]
+
+
+def _runs(v: dict[str, Any]) -> Lead:
+    runs = v["runs"]["runs"]
+    return [
+        [_n(len(runs)), "runs of nights at one venue"],
+        [_n(sum(len(r["repeated"]) for r in runs)), "songs repeated within a run"],
+        [_n(sum(r["expected"] for r in runs)), "repeats chance would give"],
+    ]
+
+
+def _settwo(v: dict[str, Any]) -> Lead:
+    decades = v["settwo"]["decades"].values()
+    sets = sum(d["sets"] for d in decades)
+    drums = sum(d["with_drums"] for d in decades)
+    before = [n for d in decades for n in d["before"]]
+    after = [n for d in decades for n in d["after"]]
+    return [
+        [_n(sets), "second sets"],
+        [f"{round(100 * drums / sets)}%", "had Drums or Space"],
+        [f"{median(before):g} and {median(after):g}", "typical songs before and after them"],
+    ]
+
+
+def _oddities(v: dict[str, Any]) -> Lead:
+    scored = [s for s in v["surprise"]["shows"] if s["excess"] is not None]
+    odd = max(scored, key=lambda s: (s["excess"], s["date"]))
+    return [
+        [odd["date"], f"oddest show: {odd['venue']}, {odd['excess']:.1f} bits above its time"],
+        [_n(len(scored)), "shows scored"],
+    ]
+
+
+def _repertoire(v: dict[str, Any]) -> Lead:
+    songs = v["repertoire"]["songs"]
+    top = max(songs, key=lambda s: (s["shows"], s["name"]))
+    rare = sum(1 for s in songs if s["shows"] == 1)
+    return [
+        [_n(len(songs)), "songs"],
+        [top["name"], f"most played: {_n(top['shows'])} shows"],
+        [_n(rare), "songs played at one show only"],
+    ]
+
+
+def _turnover(v: dict[str, Any]) -> Lead:
+    songs = v["repertoire"]["songs"]
+    end = max(s["last"] for s in songs)[:4]
+    debuts = Counter(s["first"][:4] for s in songs)
+    lasts = Counter(s["last"][:4] for s in songs if s["last"][:4] != end)
+    d = max(debuts, key=lambda y: (debuts[y], y))
+    lst = max(lasts, key=lambda y: (lasts[y], y))
+    return [
+        [d, f"most debuts: {debuts[d]} songs"],
+        [lst, f"most songs played for the last time: {lasts[lst]}"],
+    ]
+
+
+def _walker(v: dict[str, Any]) -> Lead:
+    t = v["transitions"]
+    edges = [e for e in t["edges"] if e[0] > 1 and e[1] > 1 and e[0] != e[1]]
+    a, b, count, segues, _, expected = max(edges, key=lambda e: (e[2], -e[0], -e[1]))
+    return [
+        [f"{t['songs'][a]} → {t['songs'][b]}", f"commonest step: {_n(count)} times"],
+        [f"{count / expected:.1f}×", "chance"],
+        [f"{round(100 * segues / count)}%", "segued"],
+    ]
+
+
+def _suites(v: dict[str, Any]) -> Lead:
+    s = max(v["suites"]["suites"], key=lambda x: (x["shows"], len(x["songs"])))
+    r = max(v["suites"]["returns"], key=lambda x: (x["shows"], x["song"]))
+    return [
+        [" > ".join(s["songs"]), f"commonest suite: {_n(s['shows'])} shows"],
+        [r["song"], f"commonest return: {_n(r['shows'])} shows"],
+    ]
+
+
+def _affinity(v: dict[str, Any]) -> Lead:
+    w = v["affinity"]["windows"]["All years"]
+    n, songs, counts, shows = len(w["songs"]), w["songs"], w["counts"], w["shows"]
+    linked = {(i, j) for i, j in w["segue_linked"]}
+    pairs = []
+    k = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            obs = w["together"][k]
+            k += 1
+            exp = counts[i] * counts[j] / shows
+            if exp and (i, j) not in linked:
+                pairs.append(((obs - exp) / math.sqrt(exp), obs, exp, songs[i], songs[j]))
+    hi, lo = max(pairs), min(pairs)
+    return [
+        [f"{hi[3]} + {hi[4]}", f"most together: {hi[1]} shows, chance {hi[2]:.0f}"],
+        [f"{lo[3]} + {lo[4]}", f"most apart: {lo[1]} shows, chance {lo[2]:.0f}"],
+    ]
+
+
+def _slots(v: dict[str, Any]) -> Lead:
+    s = v["slots"]
+    out = []
+    for slot, label in (
+        ("show_opener", "show opener"),
+        ("set_closer", "set closer"),
+        ("encore", "encore"),
+    ):
+        k = s["slots"].index(slot)
+        best = max(s["songs"], key=lambda x: (sum(c[k] for c in x["years"].values()), x["name"]))
+        out.append(
+            [best["name"], f"commonest {label}: {_n(sum(c[k] for c in best['years'].values()))}"]
+        )
+    return out
+
+
+def _showmap(v: dict[str, Any]) -> Lead:
+    m = v["showmap"]
+    longest = max(m["eras"], key=lambda e: (e[2], e[0]))
+    return [
+        [_n(len(m["shows"])), "shows placed"],
+        [_n(len(m["eras"])), "eras found"],
+        [f"{longest[0]} to {longest[1]}", f"longest era: {longest[2]} shows"],
+    ]
+
+
+def _lineup(v: dict[str, Any]) -> Lead:
+    li = v["lineup"]
+    longest = max(li["stints"], key=lambda s: (s[3], s[0]))
+    return [
+        [_n(len({s[0] for s in li["stints"]})), "musicians"],
+        [_n(len(li["changes"])), "lineup changes"],
+        [
+            longest[0],
+            f"longest stint: {_n(longest[3])} shows, {longest[1][:4]} to {longest[2][:4]}",
+        ],
+    ]
+
+
+def _lengths(v: dict[str, Any]) -> Lead:
+    le = v["lengths"]
+    n = le["notes"]
+    return [
+        [f"{round(100 * n['timed'] / n['plays'])}%", "of plays timed"],
+        [_n(len(le["songs"])), f"songs with at least {n['min_song']} timed plays"],
+    ]
+
+
+PAGES = {
+    "index": _home,
+    "songs": _songs,
+    "across": _across,
+    "runs": _runs,
+    "settwo": _settwo,
+    "oddities": _oddities,
+    "repertoire": _repertoire,
+    "turnover": _turnover,
+    "walker": _walker,
+    "suites": _suites,
+    "affinity": _affinity,
+    "slots": _slots,
+    "showmap": _showmap,
+    "lineup": _lineup,
+    "lengths": _lengths,
+}
+
+
+def page_leads(views: dict[str, dict[str, Any]]) -> dict[str, Lead]:
+    """Each page's lead from the built views (keyed by view file name)."""
+    return {page: build(views) for page, build in PAGES.items()}

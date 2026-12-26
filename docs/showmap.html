@@ -29,6 +29,7 @@
   </nav></header>
   <main>
     <h1>Show map and eras</h1>
+    <div class="lead" id="lead" data-page="showmap" role="group" aria-label="Key figures"></div>
     <p class="chart-sub"><span id="map-sub"></span> <button type="button" class="q" data-measure="map-distance" aria-label="What distance on the map means">?</button></p>
     <section class="chart" aria-label="Map of shows by setlist similarity">
       <svg id="map" role="img"></svg>
@@ -68,5 +69,6 @@
   <script src="js/showmap.js"></script>
   <script src="js/hold.js"></script>
   <script>for (const id of ["map"]) holdOnTaps(document.getElementById(id));</script>
+  <script src="js/lead.js"></script>
 </body>
 </html>

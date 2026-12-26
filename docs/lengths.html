@@ -29,7 +29,8 @@
   </nav></header>
   <main>
     <h1>Song length</h1>
-    <p class="lede">How long each song ran, year by year. Times come from the track lengths of one archive.org recording per show, soundboards first.</p>
+    <div class="lead" id="lead" data-page="lengths" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede">How long each song ran, year by year. Times come from the track lengths of one archive.org recording per show, soundboards first.</p></details>
 
     <div class="controls">
       <label class="check">Song <input type="search" id="pick" class="find" list="song-list" autocomplete="off"></label>
@@ -61,5 +62,6 @@
   <script src="js/mark.js"></script>
   <script src="js/hold.js"></script>
   <script src="js/lengths.js"></script>
+  <script src="js/lead.js"></script>
 </body>
 </html>

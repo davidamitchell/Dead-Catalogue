@@ -29,7 +29,8 @@
   </nav></header>
   <main>
     <h1>Affinity</h1>
-    <p class="lede">Which songs turned up in the same shows more often than chance, and which kept apart. Each cell is a pair of the most played songs: blue means together more than chance would give, orange less. Songs that travel together are placed next to each other, so families show as blocks.</p>
+    <div class="lead" id="lead" data-page="affinity" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede">Which songs turned up in the same shows more often than chance, and which kept apart. Each cell is a pair of the most played songs: blue means together more than chance would give, orange less. Songs that travel together are placed next to each other, so families show as blocks.</p></details>
 
     <div class="controls" role="group" aria-label="View options">
       <label class="check">From <select id="y-from"></select></label>
@@ -55,5 +56,6 @@
   <script src="js/affinity.js"></script>
   <script src="js/hold.js"></script>
   <script>for (const id of ["matrix"]) holdOnTaps(document.getElementById(id));</script>
+  <script src="js/lead.js"></script>
 </body>
 </html>

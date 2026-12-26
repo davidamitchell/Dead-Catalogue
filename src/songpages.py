@@ -472,6 +472,7 @@ def song_pages(
             for x in listed
         )
         body = f"""    <h1>Songs</h1>
+    <div class="lead" id="lead" data-page="songs" role="group" aria-label="Key figures"></div>
     <p class="chart-sub">{len(listed)} songs: shows played, first and last year, gap from the last performance to {last_show.date}</p>
     <nav class="sorts" aria-label="Sort by">
 {sorts}
@@ -482,7 +483,10 @@ def song_pages(
 {items}
     </ul>"""
         pages[name] = page(
-            "Songs", body, "songs/index.html", script=FIND_SCRIPT + "\n" + GAP_SCRIPT
+            "Songs",
+            body,
+            "songs/index.html",
+            script=FIND_SCRIPT + "\n" + GAP_SCRIPT + '\n  <script src="../js/lead.js"></script>',
         )
     pages["bustouts.html"] = bustouts(lives, played, song_href)
     return pages

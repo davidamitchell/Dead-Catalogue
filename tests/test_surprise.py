@@ -393,3 +393,35 @@ def test_set_break_handovers_count_pairs_against_chance_within_the_decade():
     # a to d: 1970s 2*1/3, 1980s 1*1/1.
     assert found[("a", "d")] == (1, pytest.approx(2 / 3 + 1))
     assert len(found) == 3
+
+
+def test_page_leads_are_data_read_from_the_views():
+    """W-0097: a lead is [value, label] pairs taken from the view the page shows."""
+    from src.leads import _lineup, _repertoire, _turnover
+
+    songs = [
+        {"name": "A", "shows": 5, "first": "1970-01-01", "last": "1980-01-01", "gap": None},
+        {"name": "B", "shows": 1, "first": "1970-02-01", "last": "1970-02-01", "gap": None},
+        {"name": "C", "shows": 3, "first": "1971-01-01", "last": "1995-07-09", "gap": None},
+    ]
+    views = {
+        "repertoire": {"songs": songs},
+        "lineup": {
+            "stints": [
+                ["X", "1965-01-01", "1995-01-01", 900],
+                ["Y", "1970-01-01", "1972-01-01", 90],
+            ],
+            "changes": [1, 2],
+        },
+    }
+    assert _repertoire(views) == [
+        ["3", "songs"],
+        ["A", "most played: 5 shows"],
+        ["1", "songs played at one show only"],
+    ]
+    # Songs still played in the last year are not counted as last plays.
+    assert _turnover(views) == [
+        ["1970", "most debuts: 2 songs"],
+        ["1980", "most songs played for the last time: 1"],
+    ]
+    assert _lineup(views)[2] == ["X", "longest stint: 900 shows, 1965 to 1995"]

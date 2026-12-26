@@ -29,7 +29,8 @@
   </nav></header>
   <main>
     <h1>Repertoire</h1>
-    <p class="lede">One row per song, one column per year. Stronger colour means a larger share of that year's shows played it. Sorted by first play, the rows form a staircase of debuts; sorted by longest absence for its rate, the top rows are songs whose longest gap would be rare if their plays had fallen at random among the shows since their debut: a sign of a retirement and a return, or of a hole in the data. Sorted by rarest, the one-off songs come first, with the date they were played.</p>
+    <div class="lead" id="lead" data-page="repertoire" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede">One row per song, one column per year. Stronger colour means a larger share of that year's shows played it. Sorted by first play, the rows form a staircase of debuts; sorted by longest absence for its rate, the top rows are songs whose longest gap would be rare if their plays had fallen at random among the shows since their debut: a sign of a retirement and a return, or of a hole in the data. Sorted by rarest, the one-off songs come first, with the date they were played.</p></details>
 
     <div class="controls" role="group" aria-label="View options">
       <span class="seg" role="group" aria-label="Sort">
@@ -68,5 +69,6 @@
   <script src="js/repertoire.js"></script>
   <script src="js/hold.js"></script>
   <script>for (const id of ["heat"]) holdOnTaps(document.getElementById(id));</script>
+  <script src="js/lead.js"></script>
 </body>
 </html>

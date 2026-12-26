@@ -25,6 +25,7 @@ from src.affinity import affinity, segue_pairs
 from src.config import ConfigError
 from src.eras import find_eras
 from src.export import import_all
+from src.leads import page_leads
 from src.lineup import keyboard_eras, lineup_changes, split_chance, stints, with_and_without
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
@@ -837,7 +838,9 @@ def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None
     into `pages_dir` when given (W-0099, ADR-0032)."""
     settings = load_settings()
     shows = site_shows(data_dir, settings)
-    written = [write_view(out_dir, name, build(shows, settings)) for name, build in VIEWS.items()]
+    views = {name: build(shows, settings) for name, build in VIEWS.items()}
+    written = [write_view(out_dir, name, view) for name, view in views.items()]
+    written.append(write_view(out_dir, "leads", page_leads(views)))
     if pages_dir is not None:
         pages = song_pages(
             shows,
