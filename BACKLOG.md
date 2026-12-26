@@ -1882,7 +1882,7 @@ Owner decision (2026-12-14): the build fetches the owner's scrobbles with the ke
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-20
+updated: 2026-12-26
 
 ### Outcome
 
@@ -1904,6 +1904,7 @@ Spike (2026-12-20), read from the pinned datasets in `Claude-investigation/data/
 
 Owner decision (2026-12-13): the agent resolves each match in the review band with stated evidence, and the owner spot-checks a sample. Geocoder: OpenStreetMap Nominatim by default (free with caching and attribution), changeable by the owner.
 - 2026-12-20: Refined, then reviewed. Not ready until the owner decides: using this dataset replaces his 2026-12-13 choice of geocoding through Nominatim ourselves with an agent-resolved review band (the thresholds in Context are from that plan), and either route makes the published venue data ODbL (OpenStreetMap notice, share-alike). The first Context paragraph describes the earlier plan and stands only if he keeps it.
+- 2026-12-26: Canonical venues also feed venue home pages (W-0091) and indoor or outdoor (W-0101), and could give states cleanly (W-0144). The other resource home pages are W-0142 to W-0146, next phase.
 
 ---
 
@@ -2374,7 +2375,7 @@ W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, an
 
 status: needing_refinement
 created: 2026-12-19
-updated: 2026-12-22
+updated: 2026-12-26
 
 ### Outcome
 
@@ -2388,6 +2389,7 @@ Owner ask, 2026-12-19: "a view about venues (or maybe a couple of visuals for ve
 - 2026-12-20: Overlaps W-0099: the venue views become the venue landing page and the page per venue in that frame. Grouping venue strings needs W-0068; start after it.
 - 2026-12-20: Returned to needing_refinement: grouping venue strings needs canonical venues (W-0068), and its result is the venue kind of the resource pages (W-0099), so the two are refined together once W-0068 is decided.
 - 2026-12-22: Dispatch 2026-12-22: held back this run. Grouping venue strings needs canonical venues (W-0068, enrichment), which is outside the UI-only limit.
+- 2026-12-26: This is the venue resource home page item, after W-0068. Sibling resource home pages: W-0142 to W-0146, next phase.
 
 ---
 
@@ -2547,7 +2549,7 @@ Owner, 2026-12-19: "when a show is selected there's nothing in the chart that te
 
 status: done
 created: 2026-12-20
-updated: 2026-12-21
+updated: 2026-12-26
 
 ### Outcome
 
@@ -2578,6 +2580,7 @@ Resource kinds the stored data supports (read from `data/` on 2026-12-20):
 - 2026-12-21: A comparison view (two shows, two years or two versions of a song side by side; research/W-0111-kinds-of-use.md, research/W-0109-baseball-savant-approach.md) was proposed and judged not ready by review: its scope is undefined and its own study makes it wait on W-0127. Recorded here because Savant places comparison tools after resource pages.
 - 2026-12-21: Started and built: `src/songpages.py` writes `docs/songs/` (gitignored) from one template: a landing page in three orders as three files (name, shows played, first year), and 416 song pages with stats, the 5 songs before and after and the 5 most shared shows (each linked, with counts), and charts (share of shows by year, plays per slot, median length by year) each linking to its view. ADR-0032 (proposed) amends ADR-0029. Lists are 78px tap targets, text 16px, no page scrolls sideways at 320px, pages read with scripts off. Songs added to the navigation. Two tests on the figures and the script-free sorting.
 - 2026-12-21: Review checked all 416 pages against the view data (stats, slots, medians, neighbours match). It failed four things, now fixed: length by year keeps only years with `length_min_year` timed performances, as Song length does; link text gets its own colour token (`--link`, 5.2:1 on white; `--series-1` was 4.1:1), site-wide; standalone links (back to Songs, first and last show, links to views, glossary) are 78px rows; at 200% text and 320px nothing scrolls sideways. ADR-0032 decision 3 restated to say which function each figure comes from. Not fixed, noted: the shared header nav's links are under 60px on every page; a date with two shows links to the first. Done.
+- 2026-12-26: The other resource kinds are now items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons (next phase); venues W-0068 then W-0091; indoor or outdoor W-0101.
 
 ---
 
@@ -2608,7 +2611,7 @@ Owner, 2026-12-19, third idea the pages miss: "Don't break the native experience
 
 status: needing_refinement
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-26
 
 ### Outcome
 
@@ -2621,6 +2624,7 @@ Owner, 2026-12-20: "Oh and indoor vs outdoor". Spike (2026-12-20): no source wit
 ### Notes
 
 - 2026-12-20: Not ready: whether to curate 595 venues by hand with a citation each, or stop at the venues a name settles, is the owner's choice. Depends on W-0068.
+- 2026-12-26: Linked to the resource home pages (W-0142 to W-0146, next phase) and to venue pages (W-0091); waits on W-0068 and a source.
 
 ---
 
@@ -3530,3 +3534,113 @@ Owner, 2026-12-26: "I did want to include the UI IMPROVEMENTS", confirmed (thumb
 - 2026-12-26: Added and started.
 - 2026-12-26: Built. Year in review is now the version B page at years.html (78px year stepper and picker, the calendar read by press and hold, then drag, with the readout in a bar away from the finger, every show also in a list, 78px show links), keeping the original's header, subtitles and glossary link; a kept show is now marked in the calendar (principle P2), which B lacked. Slots keeps all its sections and takes B's song section: each year's slot counts printed under its bar and position in the show as rows with counts, so no value is hover-only; the find box is 78px; B's darker light-theme slot colours apply (body class b, site-b.css). The B pages and their scripts are removed. Measured at 320px: no target under its rule, no text under 16px, no sideways scroll, no hover-only titles on either page; on the calendar a hold reads, lift keeps and marks the show, and a swipe scrolls the page 238px. Awaits independent review.
 - 2026-12-26: Independent review FAIL on three points, fixed: (1) Slots P2, a song picked from the leader lists was not marked there; its row now carries a 4px bar in the primary text colour, bold, and aria-pressed, redrawn on every pick. (2) Year in review P2 in dark, the kept day's outline was 2.99:1 on its blue fill; it is now a ring 2px outside the day, against the page and empty days. (3) Rule 7, control edges on the year buttons, year menu, block links and list toggles were the rule colour (1.3:1 light, 1.5:1 dark); now the secondary text colour (156,156,156 in dark, 4.5:1 or more). Also the year heading no longer breaks inside its digits at 200% text. Lost from the originals, accepted as part of the B design: the bar column in Top songs (counts kept), the week layout of the calendar (one row per month), the first song / last song axis labels on Slots (now in the subtitle). Completed.
+
+---
+
+## W-0142
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Shows have resource home pages: a shows landing page listing every show, and one page per show written by the site build from the W-0099 template, with its stats, relationships and charts, each linking to related resources and to the existing views.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: 2,362 shows in the stored data, each with a date, setlist variants, venue strings and tags; held now. The One show view (show.html) already draws a single show from a date in the address; it is a script view, not a page per show.
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+
+---
+
+## W-0143
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+People have resource home pages: a people landing page listing every musician, and one page per musician written by the site build from the W-0099 template, with their shows, stints and the songs that arrived and left with them.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: personnel facts on 2,354 of 2,362 shows, as 39 distinct musician-and-instrument strings; held now. Not held: one identity per person. One musician appears under several instrument strings, so pages need a person identity first; src/lineup.py reads each musician's presence for Lineup, and whether it already gives one identity per person is unchecked.
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+
+---
+
+## W-0144
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+States and provinces have resource home pages: a landing page listing each state or province with its show count, and one page per state written by the site build from the W-0099 template, with its shows, years, venues and songs.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: 2,279 of 2,362 shows have a location ending in a single two-letter code (50 codes, Canadian provinces among them), 9 have conflicting codes across sources and 74 have none (shows abroad). Held now as location strings, not as a field: a rule is needed for the conflicting and missing ones and for telling provinces from states. Canonical venues (W-0068) would give this cleanly; whether to wait for them is a refinement question.
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+
+---
+
+## W-0145
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Months have resource home pages: a landing page listing the twelve months with show counts, and one page per month written by the site build from the W-0099 template, with its shows across the years and the songs played most and least in it.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: every show has a date, so every show falls in a month; held now. Derived at site build; nothing new to collect.
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+
+---
+
+## W-0146
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Seasons of the year have resource home pages: a landing page listing the four seasons with show counts, and one page per season written by the site build from the W-0099 template, with its shows and the songs played most and least in it.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: derived from each show's date; held now. Needs a stated rule for season boundaries (calendar months or solstice dates) and for any show south of the equator (owner, 2026-12-20: "Season, as in of the year").
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
