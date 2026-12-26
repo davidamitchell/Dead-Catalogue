@@ -53,8 +53,11 @@ def _runs(v: dict[str, Any]) -> Lead:
     runs = v["runs"]["runs"]
     return [
         [_n(len(runs)), "runs of nights at one venue"],
-        [_n(sum(len(r["repeated"]) for r in runs)), "songs repeated within a run"],
-        [_n(sum(r["expected"] for r in runs)), "repeats chance would give"],
+        [
+            _n(sum(len(r["repeated"]) for r in runs)),
+            "times a song came back on a later night of its run",
+        ],
+        [_n(sum(r["expected"] for r in runs)), "times chance would give"],
     ]
 
 
@@ -100,7 +103,7 @@ def _turnover(v: dict[str, Any]) -> Lead:
     lst = max(lasts, key=lambda y: (lasts[y], y))
     return [
         [d, f"most debuts: {debuts[d]} songs"],
-        [lst, f"most songs played for the last time: {lasts[lst]}"],
+        [lst, f"most songs played for the last time (before {end}): {lasts[lst]}"],
     ]
 
 
@@ -125,9 +128,9 @@ def _suites(v: dict[str, Any]) -> Lead:
 
 
 def _affinity(v: dict[str, Any]) -> Lead:
+    """The pairs the page lists first by default (segued pairs included), over all years."""
     w = v["affinity"]["windows"]["All years"]
     n, songs, counts, shows = len(w["songs"]), w["songs"], w["counts"], w["shows"]
-    linked = {(i, j) for i, j in w["segue_linked"]}
     pairs = []
     k = 0
     for i in range(n):
@@ -135,12 +138,15 @@ def _affinity(v: dict[str, Any]) -> Lead:
             obs = w["together"][k]
             k += 1
             exp = counts[i] * counts[j] / shows
-            if exp and (i, j) not in linked:
+            if exp:
                 pairs.append(((obs - exp) / math.sqrt(exp), obs, exp, songs[i], songs[j]))
     hi, lo = max(pairs), min(pairs)
     return [
         [f"{hi[3]} + {hi[4]}", f"most together: {hi[1]} shows, chance {hi[2]:.0f}"],
-        [f"{lo[3]} + {lo[4]}", f"most apart: {lo[1]} shows, chance {lo[2]:.0f}"],
+        [
+            f"{lo[3]} + {lo[4]}",
+            f"most apart over all years, eras mixed: {lo[1]} shows, chance {lo[2]:.0f}",
+        ],
     ]
 
 
@@ -155,7 +161,10 @@ def _slots(v: dict[str, Any]) -> Lead:
         k = s["slots"].index(slot)
         best = max(s["songs"], key=lambda x: (sum(c[k] for c in x["years"].values()), x["name"]))
         out.append(
-            [best["name"], f"commonest {label}: {_n(sum(c[k] for c in best['years'].values()))}"]
+            [
+                best["name"],
+                f"commonest {label}: {_n(sum(c[k] for c in best['years'].values()))} plays",
+            ]
         )
     return out
 
@@ -172,14 +181,15 @@ def _showmap(v: dict[str, Any]) -> Lead:
 
 def _lineup(v: dict[str, Any]) -> Lead:
     li = v["lineup"]
-    longest = max(li["stints"], key=lambda s: (s[3], s[0]))
+    most = max(s[3] for s in li["stints"])
+    longest = sorted(s for s in li["stints"] if s[3] == most)
+    names = ", ".join(s[0] for s in longest)
+    span = f"{min(s[1] for s in longest)[:4]} to {max(s[2] for s in longest)[:4]}"
+    each = " each" if len(longest) > 1 else ""
     return [
         [_n(len({s[0] for s in li["stints"]})), "musicians"],
         [_n(len(li["changes"])), "lineup changes"],
-        [
-            longest[0],
-            f"longest stint: {_n(longest[3])} shows, {longest[1][:4]} to {longest[2][:4]}",
-        ],
+        [names, f"longest stint: {_n(most)} shows{each}, {span}"],
     ]
 
 

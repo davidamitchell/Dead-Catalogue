@@ -422,6 +422,9 @@ def test_page_leads_are_data_read_from_the_views():
     # Songs still played in the last year are not counted as last plays.
     assert _turnover(views) == [
         ["1970", "most debuts: 2 songs"],
-        ["1980", "most songs played for the last time: 1"],
+        ["1980", "most songs played for the last time (before 1995): 1"],
     ]
     assert _lineup(views)[2] == ["X", "longest stint: 900 shows, 1965 to 1995"]
+    # A tie for the longest stint names every holder.
+    views["lineup"]["stints"].append(["W", "1966-01-01", "1994-01-01", 900])
+    assert _lineup(views)[2] == ["W, X", "longest stint: 900 shows each, 1965 to 1995"]
