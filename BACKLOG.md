@@ -3491,7 +3491,7 @@ Split from W-0130 on 2026-12-24. No page crosses the set break. 1,684 shows have
 
 ## W-0140
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
@@ -3506,6 +3506,7 @@ Owner, 2026-12-26: "Both merged / Bump versions in dead catalog and research". T
 ### Notes
 
 - 2026-12-26: Added and started.
+- 2026-12-26: Pinned to d95dbec in 2beba67. On that commit Lint and Test, build, deploy and populate passed; the backlog check flagged only the earlier W-0137 commit, not this one. Completed.
 
 ---
 
