@@ -50,7 +50,7 @@
     const W = Math.max(280, Math.round(svg.parentElement.clientWidth));
     const left = 62, rowH = 22, gap = 4;
     const groups = (row) => new Set(row.map(([, r]) => r)).size;
-    const widest = Math.max(...grid.map((row) => row.length + (groups(row) - 1) * gap / 10));
+    const widest = Math.max(...grid.map((row) => row.length + (groups(row) - 1) * gap / 22));
     const cell = Math.min(22, (W - left) / widest);
     const H = years.length * rowH;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);

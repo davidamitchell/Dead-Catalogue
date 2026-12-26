@@ -55,9 +55,9 @@ def _runs(v: dict[str, Any]) -> Lead:
         [_n(len(runs)), "runs of nights at one venue"],
         [
             _n(sum(len(r["repeated"]) for r in runs)),
-            "times a song came back on a later night of its run",
+            "songs repeated within a run, counted once per run",
         ],
-        [_n(sum(r["expected"] for r in runs)), "times chance would give"],
+        [_n(sum(r["expected"] for r in runs)), "what chance would give"],
     ]
 
 
