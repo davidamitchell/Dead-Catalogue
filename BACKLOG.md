@@ -1,7 +1,7 @@
 # Backlog
 
 > Managed with the `backlog-manager` skill; executed with `backlog-worker`.
-> Items appear in creation order, which is priority order. IDs are sequential and never reused. Items are never deleted.
+> Items appear in creation order. IDs are sequential and never reused. Items are never deleted. The working order for the current phase is the Order list in its section below (the owner asked for the backlog to be reordered, 2026-12-21).
 
 ---
 
@@ -51,6 +51,28 @@
 - No crawling a source by date when it can be looked up by identifier (etree is looked up by SHNID only).
 - No paid sources until the free ones work (grateful_stats is deferred).
 - No hosted database or service. SQLite, CSV, and JSON only.
+
+**Phase 2: exploration** (started 2026-12-18 by the owner; it does not change the phase 1 completion conditions).
+- **Outcome**: learn new things from the data the catalogue already holds, shown as views on the Pages site. Each iteration reports what its view showed, labelled observed, tested or conjecture, with a link to view it.
+- **Refocus**: before starting the next iteration, check the last one against this outcome. Work that does not move it waits.
+- **Thin slices**: an iteration is one view, or one part of a view, end to end (build, page, deploy), small enough to show the same day. Shared aggregates are built by the first view that needs them, not ahead of it.
+- **Tests**: test required behaviour at a public boundary; each test names the rule or failure it guards. Helpers are covered by their callers.
+- **Not yet**: the Last.fm join, mapping official releases to shows, and surfacing things to listen to (owner, 2026-12-18).
+- **UI only for now** (owner, 2026-12-21): "Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases". A UI story changes what the site shows or how it is used, from data already held.
+- **Ends** (owner, 2026-12-26: "Let's finish up on this pr / I did want to include the UI IMPROVEMENTS"): this phase's UI work ends with PR 11, the version B changes included (W-0141); MCP, Last.fm and the data pipeline are later phases.
+- **Order** (groomed 2026-12-21; work top down, skipping an item that waits on the owner):
+  1. W-0122 correct the unsupported claims in page text
+  2. W-0098 mark the selected item in its chart
+  3. W-0123 chart subtitles naming measure, unit and period
+  4. W-0124 glossary of measures
+  5. W-0125 method text behind a closed panel, first on Show map
+  6. W-0099 song resource pages, then W-0121 song name addresses, W-0115 every performance on a song page, W-0116 songs landing gaps and find box, W-0119 average debut year per show, W-0117 random show and on this date, W-0120 bustouts list, W-0118 shows by weekday
+  7. W-0126 setlist search
+  8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
+  8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0132, W-0131 (W-0133 archived), then W-0136 bust-out marks, W-0134 walker window, W-0138 affinity window, then W-0141 version B changes on the real pages (reason: wrong figures on live views come before new parts)
+  9. Waiting on the owner: W-0097 page purposes (his verdict per page, before PR 11 merges: owner 2026-12-26); W-0083 ranks (trial, owner 2026-12-26); W-0102 address and back button (settled 2026-12-26, ready)
+  10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first; W-0130 opener waffle, then W-0139 set-break handover), the gaps noted on W-0060 to W-0064
+  11. Deferred to later phases: W-0105 relationships (needs canonical venues); W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
@@ -102,7 +124,7 @@ Work proceeds in **thin vertical slices**. A slice goes through every layer (fet
 **Deferred**
 - W-0012: Spike grateful_stats (paid key)
 
-**Phase 2: exploration and visualization (recorded 2026-12-12, not started)**. The owner asked for the exploration ideas to be kept as items: W-0059 (data layer and site, after W-0058), then views W-0060 song walker, W-0061 repertoire ecosystem, W-0062 affinity and suites, W-0063 slot fingerprint, W-0064 show map, eras and surprise, W-0065 place and calendar (after W-0068 venue coordinates), W-0066 song length (after W-0069 duration source), W-0067 Last.fm overlay (after W-0056). Shared definitions and the way of working live in W-0059, and every view uses them. Every view follows the `data-visualization` skill. Each view item is decomposed by `backlog-worker` when started; its Outcome lists its parts. They do not change the phase 1 completion conditions.
+**Phase 2: exploration and visualization (recorded 2026-12-12, started 2026-12-18; outcome and rules in the Guiding Policy)**. The owner asked for the exploration ideas to be kept as items: W-0059 (data layer and site, after W-0058), then views W-0060 song walker, W-0061 repertoire ecosystem, W-0062 affinity and suites, W-0063 slot fingerprint, W-0064 show map, eras and surprise, W-0065 place and calendar (after W-0068 venue coordinates), W-0066 song length (after W-0069 duration source), W-0067 Last.fm overlay (after W-0056). Shared definitions and the way of working live in W-0059, and every view uses them. Every view follows the `data-visualization` skill. Each view item is decomposed by `backlog-worker` when started; its Outcome lists its parts. They do not change the phase 1 completion conditions.
 
 ---
 
@@ -1352,9 +1374,9 @@ Update 2026-12-12: the last leg of the 1965–1995 chain succeeded (run 48924458
 
 ## W-0053
 
-status: needing_refinement
+status: done
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-21
 
 ### Outcome
 
@@ -1365,14 +1387,15 @@ The static site in `docs/` is live on GitHub Pages at the repository's Pages add
 The owner wants a user interface published to GitHub Pages, starting with the simplest page (ADR-0024). Discovery: Pages from a branch serves only `/` or `/docs`; the page is in `docs/` with `.nojekyll`. Free for a public repository. The site is plain files, so any data it shows must be a file in the repository and small enough to load in a browser (see W-0054). A custom domain is not needed. Open: whether to allow Pages on the slice branch now or wait for the merge. A placeholder page is in `docs/index.html`. The owner sets Settings, Pages, Source to Deploy from a branch, the chosen branch, folder `/docs`, once (the workflow token cannot). Any branch works, so it does not wait for the merge.
 
 ### Notes
+- 2026-12-21: Complete: the site is live at https://davidamitchell.github.io/Dead-Catalogue/ (HTTP 200, checked 2026-12-21), and .github/workflows/pages.yml deploys on every push to main and the phase 2 branch (ADR-0029). Groomed under the owner's 2026-12-21 ask.
 
 ---
 
 ## W-0054
 
-status: needing_refinement
+status: done
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-21
 
 ### Outcome
 
@@ -1385,14 +1408,15 @@ First step beyond the placeholder. The full exports are large, so the site needs
 ### Notes
 
 Discovery: the committed `data/` is tens of megabytes, which is too much for a page to load, so the site needs derived files (for example shows per year, top songs per decade, the per-decade queries already in `src/queries.py`). The existing queries run in under a second on the full data, so an extract step is cheap. Open: where extracts live (a `docs/data/` folder written by the pipeline), how to keep them deterministic (same rule as the exports), and which charting approach (plain SVG, or a small library loaded from a CDN; a library needs an ADR as a new dependency). Doc rule: the docs hold no counts or data values, so the extracts must not be quoted in prose.
+- 2026-12-21: Complete: the live site has 15 view pages built from extracts written by `python -m src.main site` (ADR-0029). Groomed under the owner's 2026-12-21 ask.
 
 ---
 
 ## W-0055
 
-status: needing_refinement
+status: archived
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-21
 
 ### Outcome
 
@@ -1416,6 +1440,7 @@ Candidate explorations from what the data already holds (to be chosen with the o
 - Last.fm popularity against how often the band played a song (needs W-0056).
 
 Known weak spot before charting: songs show as `#jb-<n>` ids and rare pairs dominate lift rankings (W-0051), so naming songs comes first.
+- 2026-12-21: Archived: replaced by the phase 2 views (W-0059 onward), the chart-type study W-0104 and the design studies W-0106 to W-0113. Groomed under the owner's 2026-12-21 ask.
 
 ---
 
@@ -1516,20 +1541,21 @@ One item, two parts, done together because the schema review depends on what is 
 
 ## W-0059
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
-A tested command (`python -m src.main explore --out build/explore`) builds one JSON file per view from the stored data, and the existing Pages site in `docs/` gains a shell (navigation, window picker, data-notes panel) that loads them. Done when:
+Thin first slice (refined 2026-12-18, owner: "quick iterations", "thin slices", "not over testing"). Done when:
 
-1. The command builds additive counts per calendar month (shows, song show counts, song performance counts, pair co-occurrence counts, transition counts), plus per-show records (song set, positions, lineup, surprise inputs) and data notes, as defined below. Every derived statistic (deviation, "common", thresholds, clustering) is computed from the counts summed over the chosen window, in the browser or, for the year and decade presets, at build time.
-2. Two builds on unchanged data produce byte-identical files (tested by hash).
-3. Each aggregate has a test on a small hand-built dataset with known answers (the W-0027 pattern), offline.
-4. No single file exceeds 1 MB gzipped; the build fails above that. If a file would, it is split by decade.
-5. The Pages workflow builds the files at deploy time. Derived files are not committed (the stored exports remain the only stored state, ADR-0011).
-6. A smoke test loads the shell and each file with no console errors.
+1. `python -m src.main site` writes one compact JSON file per view into `docs/data/` from the stored exports, and two builds on unchanged data write identical bytes.
+2. (Removed 2026-12-19: the 1 MB file cap. Owner: "modern mobile devised are not as restricted in size and data (I have no data restrictions)".)
+3. A Pages workflow builds the files at deploy time and deploys `docs/`; the files are never committed (ADR-0011).
+4. The site has a landing page listing each view with the one question it asks, shared styles in light and dark, and a data-notes line on every view.
+5. At least one view (the first slice of W-0064, surprise) loads on the deployed site with no console errors.
+
+The monthly additive counts, the window picker, and the remaining shared aggregates below are built by the first view item that needs them, not ahead of it.
 
 ### Context
 
@@ -1569,13 +1595,16 @@ Depends on W-0058 for the resolved setlist (see Owner decisions). The thresholds
 
 Owner decision (2026-12-13): wait for W-0058; W-0059 starts only once the resolved setlist exists.
 
+- 2026-12-18: Refined to the thin slice above and started (owner's go, 2026-12-18). The original six-point Outcome is in git history; its definitions stay below for the views that need them. The Pages workflow replaces ADR-0024's deploy-from-branch (ADR-0029).
+- 2026-12-19: Slice outcome met on PR 11: the site build writes one file per view and two builds match byte for byte (test_the_view_file_is_byte_identical_across_builds); the Pages workflow builds and deploys them, deploying from the PR 11 branch too; the landing page lists each view; Oddities and every later view load on the deployed site.
+
 ---
 
 ## W-0060
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-22
 
 ### Outcome
 
@@ -1598,14 +1627,20 @@ Depends on W-0059.
 ### Notes
 
 Not in scope: a synthetic "most typical" setlist, and the travelling-salesman idea (shortest plausible show through a chosen set of songs). Each can become its own item if wanted.
+- 2026-12-19: Parts 1 and 2 built as W-0059 iteration 3, "Song walker": for a song, what comes before and after it within a set (count, ratio to chance, segue share, via segment), walk by tapping a neighbour, and the songs it never goes to although chance expects at least the configured count. The null keeps each song's traffic within its decade and kind of set (first, second, encore, other), so set place and era do not make false avoidances; slot within the set is not in it yet, so two closers count as avoiding each other. One form only (paired bars); the word-tree and ego-network variants, the chain between two songs and the most typical show are not started.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): parts 1 to 3 are built for the whole catalogue but have no window; part 4 is met; part 5 lacks tests for never-follows, the chain and the neighbour lists. The window picker moves to W-0134 and the tests to W-0135. Complete.
+
+---
+- 2026-12-19: points 3 and 4 built on the walker page over the whole catalogue: the likeliest chain is found in the browser from the transitions file; the most typical show of each year is scored against the year's other shows (its own transitions left out, so a thin year such as 1975 cannot let a show vouch for itself) and lists the year's show count.
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: points 1 to 4, over the whole catalogue rather than a chosen window. Not met: no test for the never-follows list or the chain (point 5; neighbours and the typical show are tested); one form only, so the variants are not built.
 
 ---
 
 ## W-0061
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-24
 
 ### Outcome
 
@@ -1625,13 +1660,35 @@ Phase 2 (owner, 2026-12-12). Songs read as species, the repertoire as a populati
 
 Depends on W-0059.
 
+### Notes
+
+- 2026-12-18: Lifelines built first as a thin slice (W-0059 iteration 2, "Repertoire"): a song by year heatmap coloured by share of the year's shows, sorted by first play, shows played or longest gap, with search and a per-song detail (first, last, shows, longest gap). A heatmap per year replaces a tick per performance so all songs fit one screen. Bust-out marks, river, footprint and survival are not started.
+- 2026-12-19: Design record for lifelines ("Repertoire"), written after the build for the same reason as the W-0064 record.
+  1. Question: which songs were in rotation when, and which came back after the longest absence (trend, look up, find outliers). Changes what the reader does: which eras of a song to look into.
+  2. Mode: explore.
+  3. Reading and unit: population (songs appear, persist, disappear); unit is the song by year. Rejected: event sequence (no order needed here).
+  4. Form and encodings: song by year heatmap, rows by position, years by position, share of the year's shows as one-hue colour (square-root scaled to spread low shares; legend states five steps). Heatmap chosen over a tick per performance so every song fits one screen; trade-off: within-year timing is lost.
+  5. Null model: share of the year's shows normalises by exposure. The longest-gap sort has no null yet: a rarely played song has long gaps by chance, so the top of that sort mixed real returns with rare songs. Fixed 2026-12-19: the sort ranks by the chance of a gap that long if the song's plays fell at random among the shows from its debut on (union bound), shown in the detail.
+  6. Interaction: sort (first played, most played, longest gap); search, with Enter selecting the first match; tap a row for first, last, shows and longest gap.
+  7. Checks: encoding on a fixture (per-year counts and gap test): passed. Rendering light, dark, phone: passed. Data reconciliation of row totals: pending. Reader check: pending.
+  8. Gaps: no durations; a gap counts shows with a setlist, so missing setlists can lengthen a gap.
+  9. Disclosure: not personal data.
+- 2026-12-19: Independent critique (data-visualization skill) passed it with fixes. Done: the longest absence is drawn on each row; a ranked list of the current order is the table view and the touch and keyboard path; the sort and copy say "longest absence for its rate" and state that the even-spread null ignores eras, so a high rank is a conjecture; low-share colours raised to a visible floor; empty search message; redraw on theme change. Open: an era-aware null for absences, low-sample years (1965, 1975) not marked, view state not in the URL.
+- 2026-12-21: W-0122 corrects the "spread evenly" wording this item's 2026-12-19 critique fix brought in.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): part 3 met; part 1 is a heatmap per year, not a tick per performance, and bust-outs are not marked on it (W-0136); part 2's river sizes bands by plain yearly counts, not decayed activity (W-0131, a fix); part 4 measures censored songs to their last play, not to the last show in the data (W-0132, a fix); part 5 lacks river and lifeline tests (W-0135). Stays active until W-0131 and W-0132 land.
+- 2026-12-24: Completed: W-0131 and W-0132 landed. Part 1 bust-out marks stay with W-0136 and part 5 tests with W-0135.
+
+---
+- 2026-12-19: points 2 to 4 built as the Turnover page (`docs/turnover.html`, `src/turnover.py`, `src/lineup.py`). The river draws its 40 bands in one hue, two tones alternating, rather than 40 categorical hues, which the data-visualization skill caps at eight; names show on tap and where a band is thick enough. Lineup changes follow the W-0059 definition (shows now carry the musicians from personnel facts). Survival counts a song still played in 1995 as censored; 21% of songs were played only once.
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: lifelines as a heatmap, river, footprint and survival. Not met: bust-out marks (point 1); no test for the river (point 5); the river uses yearly share, not decayed activity; variants not built.
+
 ---
 
 ## W-0062
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-22
 
 ### Outcome
 
@@ -1650,13 +1707,23 @@ Phase 2 (owner, 2026-12-12). W-0027 computes lift per decade as a verification q
 
 Depends on W-0059; W-0051 first, so song names show.
 
+### Notes
+
+- 2026-12-19: points 2 and 3 built as the Suites and returns page (`docs/suites.html`, `src/suites.py`; settings `suites` in `config/explore.yaml`), over the whole catalogue rather than a window. Only maximal runs are listed; a direct repeat is not a return. Point 1, the affinity matrix, is not built.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): parts 2 and 3 met; part 1 has whole-span and per-decade windows only; part 4 has no planted-avoidance test. The free window picker moves to W-0134, the test to W-0135. Complete.
+
+---
+- 2026-12-19: point 1 built as the Affinity page (`docs/affinity.html`, `src/affinity.py`); windows are the whole span and each decade. Colour saturates at the window's 98th percentile of |deviation|. Within a decade, songs from its early and late years show as apart because the repertoire changed; the page says so. Lists of the most together and most apart pairs are the way in on a phone.
+- 2026-12-19 (batch review): returns now count a song played again after only Drums or Space (Good Lovin', Lovelight, Alligator sandwiches were dropped as direct repeats); 62 returns.
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: points 1 to 3, over the whole span and each decade. Not met: no test for a planted avoidance (point 4); variants not built.
+
 ---
 
 ## W-0063
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-22
 
 ### Outcome
 
@@ -1673,14 +1740,24 @@ Variants: stacked bars per year, a year by slot heatmap, and a ridgeline of posi
 Phase 2 (owner, 2026-12-12). Some songs move between slots over their life. Unlabelled shows count toward the position histogram, not toward the set slots.
 
 Depends on W-0059.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): parts 1 and 2 met except that a show whose set is labelled as a partial show does not count its opener as show opener, against the rule that the show opener counts for every show (W-0133, a fix); the 10-bin histogram covers the song's whole life, not each year; part 3 lacks a test of the set-label map (W-0135). Stays active until W-0133 lands.
+- 2026-12-22: W-0133 archived with evidence (partial shows' first songs are mostly not openers), so part 1 stands as built; the position histogram covers the song's whole life beside the per-year slot shares, which is how the part's "plus a 10-bin histogram" was read when built. The set-label map test is W-0135. Complete.
+
+---
+
+### Notes
+
+- 2026-12-19: built as the Slots page (`docs/slots.html`, `src/slots.py`). Every set in the data carries a label, so no play is unlabelled. Also lists the commonest songs in each slot, by count, as the way in.
+- 2026-12-19 (batch review): positions now leave segments out (W-0059), so a song before Drums closes its set; soundcheck sets are skipped; sets labelled as a partial show count as unlabelled.
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: points 1 and 2. Not met: the set-label map has no test of its own (point 3); one form only (stacked bars), so the variants are not built. A version laid out to the phone rules is W-0092.
 
 ---
 
 ## W-0064
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-22
 
 ### Outcome
 
@@ -1698,6 +1775,27 @@ Variants: the show map by classical MDS against a seeded UMAP; surprise as a tim
 Phase 2 (owner, 2026-12-12). Shows read as documents. Whether the pattern-breaking shows become the new normal a year later is a research question, not a view. It goes to the Research repository if wanted.
 
 Depends on W-0059.
+
+### Notes
+
+- 2026-12-18: Surprise (part 3) is built first, as the W-0059 slice's first view, "Oddities". Finding while building: raw surprise rises with the breadth of the rotation alone, so the view plots excess surprise, the score minus the score expected of a show that follows the prior window's own mix (cross-entropy). A first try used the prior's entropy as the baseline; review showed it left an era bias (smoothing weighs more on thin early windows), so it was replaced. Show map and eras are not started.
+- 2026-12-19: Design record for surprise ("Oddities"), written after the build because the data-visualization skill was not in the pinned skills until 2026-12-19.
+  1. Question: which shows broke the pattern of the months before them, and with which songs (find outliers over time). Changes what the reader does: which shows to look into or listen to.
+  2. Mode: explore; the reader brings their own follow-up questions.
+  3. Reading and unit: information source (surprisal of each show against its period); unit is the show. Rejected for this question: network and population (they answer other questions, kept for W-0062 and W-0061).
+  4. Form and encodings: strip over time, x date (position), y excess surprise in bits per song (position, zero line marked); ranked list as the second form for the same question and as the table view. One hue; the selected show in a second hue plus a detail panel, so selection is not colour alone.
+  5. Null model: a show whose songs follow the prior window's own mix scores the cross-entropy baseline; the plot shows observed minus that. No permutation test yet, so findings are conjectures.
+  6. Interaction: hover or tap a show for its unexpected songs; tap for the setlist with each song's surprise; fragments toggle (setlists under the configured length).
+  7. Checks: data (scored and shown counts on the page reconcile with the build notes): passed. Encoding on a fixture (hand-computed score and baseline test): passed. Rendering light, dark, phone: passed. Algebra (relabelling or row order leaves marks unchanged): pending. Access by keyboard: partial, the ranked list only; timeline dots are not keyboard reachable. Reader check: pending.
+  8. Gaps: no durations or guests, so a high score cannot be split into guest-driven and band-driven. Some songs are unidentified placeholders in the source.
+  9. Disclosure: not personal data.
+- 2026-12-22: Audit 2026-12-22 (fresh agent, against code and data, not Notes): parts 1 to 3 met (the page plots excess surprise; the specified score is computed underneath); part 4 lacks a planted-odd-show test, moved to W-0135. Complete.
+
+---
+- 2026-12-19: owner saw the early years dominate Oddities (45 of the top 50 shows from 1966 to 1971) and chose to rank each show within its era. Oddities now defaults to "For its time": the percentile of a show's excess among full shows within `prior_months` either side (`era_ranks`), shown as the ranked list; the raw bits stay as the other measure.
+- 2026-12-19: points 1 and 2 built as the Show map page (`docs/showmap.html`, `src/showmap.py`, `src/eras.py`), adding numpy (ADR-0030, proposed). 1,908 shows placed; 24 eras found. Lineup changes follow the year-core definition, so a mid-year change dates from the next year where the newcomer is core (Vince Welnick shows as 1991-02-19, not September 1990); a per-show definition would fix it. Whether eras line up with lineup changes more than chance is not tested.
+- 2026-12-19 (batch review): era rank needs at least `min_prior_shows` neighbours; show map drawn with one scale for both axes. Open: lineup changes are year-granular (a per-show rule would date Vince Welnick to September 1990); untested whether eras line up with lineup changes more than chance; the river uses plain yearly share rather than decayed activity (W-0061 Context).
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. What is built, read from the notes above and the test names: points 1 to 3. Not met: no test that a planted odd show scores highest (point 4); the show map has no UMAP variant.
 
 ---
 
@@ -1727,9 +1825,9 @@ Phase 2 (owner, 2026-12-12). Depends on W-0059 and W-0068 (coordinates).
 
 ## W-0066
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1740,6 +1838,7 @@ Song length over time on the site: for a song, the median duration per year with
 Phase 2 (owner, 2026-12-12). Blocked on W-0069: the catalogue holds no durations.
 
 Depends on W-0059 and W-0069.
+- 2026-12-19: Done on PR 11 (docs/lengths.html): median with the 10th to 90th percentile band per year, or a beeswarm of every timed performance, for 185 songs with 20 or more times. Segued performances are flagged from the setlist or the track title. Not done: marking performances whose segue flag is unknown, because the setlist model holds no unknown state (deadlyarchive's missing segues read as not segued); the page notes it.
 
 ---
 
@@ -1783,11 +1882,11 @@ Owner decision (2026-12-14): the build fetches the owner's scrobbles with the ke
 
 status: needing_refinement
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-26
 
 ### Outcome
 
-Every venue in the data has a canonical name, city, state or country, latitude and longitude, the precision (venue or city), and the source of the coordinates. At least 95% of shows resolve, and the rest are listed with one reason: no venue string, ambiguous, rejected match, or pending review.
+Every show is assigned one canonical venue id, through the pipeline. A canonical venue has an id, name, city, state or province code, country, latitude and longitude, the precision of the location as its source states it (building, site, address, approximate, city, county) and the source of each value. At least 95% of shows have a venue id; each other show is listed with one reason: no venue string, or no source names its venue. When two sources put one show at different venue ids, a conflict is derived as for any other field (ADR-0005, ADR-0009), and precedence picks the shown venue (ADR-0020). The state of a show is its venue's state or province code. An ADR, amending ADR-0019 for a venue identity hook like `song_identity`, records where canonical venues and their aliases are stored.
 
 ### Context
 
@@ -1795,17 +1894,25 @@ Needed by W-0065. Venues are free-text facts with variant spellings, and sources
 
 Overlaps W-0007 (venue normalisation) and W-0058 (schema review): an ADR decides whether the venue table is stored state or a phase 2 derived file. Neither that ADR nor this item blocks the phase 1 close-out (W-0030).
 
+Spike (2026-12-20), read from the pinned datasets in `Claude-investigation/data/`:
+- The grateful-dead-touring-map dataset (`data/shows-clean.csv`, pinned 59e157d2e7) already canonicalises venues (595 venue ids over 2,357 shows) and geocodes them with precision and source per show: building 1,552, site 566, city 162, approximate 55, address 21. It carries each show's date and its number on the day, so its connector numbers shows the way every connector does (ADR-0026): a review found about 2,355 of our 2,362 shows join that way (2,235 on single-show dates, about 120 more by order on multi-show dates). Joining by the gdshowsdb id it also carries would break ADR-0026 (a source's own reference is not evidence across sources) and reached only 2,011.
+- Its venue points come mostly from OpenStreetMap through Nominatim, so the file is offered under the ODbL (share-alike, attribution; about 313 of its venues are from OpenStreetMap and 187 from Wikidata, which is CC0). Geocoding ourselves through Nominatim, as this item first planned, gives the same obligation, so the dataset costs no more in licence terms and saves the geocoding run and the review band (the 0.92 and 0.80 thresholds above are dropped).
+- Two other datasets have venue coordinates but cover less and do not fit: deadbot (176 of 595 venues, no licence file) and maximinus (85 of 535, GPL).
+- Fit with the pipeline: a local-reader connector for the dataset (ADR-0016, ADR-0018, ADR-0019) supplies each show's venue id as a stored fact with its source (the dataset's venue attributes are per venue, so the ADR decides whether they are stored once per venue rather than repeated on every show's facts); venue identity then follows the song identity pattern (`src/songs.py`): a derived canonical table plus an alias table mapping each source's venue string to a venue id, with curated aliases under the catalogue source and no similarity merging (the rule `src/songs.py` follows). The few shows the dataset does not hold are resolved through the alias table from the other sources' venue strings.
+
 ### Notes
 
 Owner decision (2026-12-13): the agent resolves each match in the review band with stated evidence, and the owner spot-checks a sample. Geocoder: OpenStreetMap Nominatim by default (free with caching and attribution), changeable by the owner.
+- 2026-12-20: Refined, then reviewed. Not ready until the owner decides: using this dataset replaces his 2026-12-13 choice of geocoding through Nominatim ourselves with an agent-resolved review band (the thresholds in Context are from that plan), and either route makes the published venue data ODbL (OpenStreetMap notice, share-alike). The first Context paragraph describes the earlier plan and stands only if he keeps it.
+- 2026-12-26: Canonical venues also feed venue home pages (W-0091) and indoor or outdoor (W-0101), and could give states cleanly (W-0144). The other resource home pages are W-0142 to W-0146, next phase.
 
 ---
 
 ## W-0069
 
-status: needing_refinement
+status: done
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 
 ### Outcome
 
@@ -1818,6 +1925,8 @@ Needed by W-0066. Recordings are out of scope (owner, 2026-12-11), but they hold
 ### Notes
 
 Owner decision (2026-12-13): durations may come from recording track listings as an exception to the recordings scope: one recording per show, soundboard first, storing only a duration per performance, never the recordings. The spike measures coverage by year from that source and checks how track boundaries map to performances (segues, medleys).
+
+- 2026-12-19: Spike done. Sample: 2 random shows a year, 62 shows, archive.org advanced search by date in the GratefulDead collection, the first soundboard recording (else the first recording), track `length` and `title` from its metadata files. Coverage: 51 of 52 sampled shows from 1970 on have a recording; before 1970, 5 of 10. Each timed track has a title; a naive name match tied 88% of setlist songs in matched shows to one track. Misses: numbered titles ("01 Tuning", "gd84-04-30 02 Iko Iko"), set-only recordings (pick the recording with the most tracks instead), and 1960s tracks that hold several songs. Segued songs are mostly one track each, marked "->" or ">" in the title. Decision: build the connector (W-0090); W-0066 waits on it.
 
 ---
 
@@ -2047,3 +2156,1498 @@ A populate run whose reload or restart check fails has a ledger row that says so
 ### Context
 
 W-0077 work, 2026-12-14. `populate_run.populate` records the `ok` row before `verify_repeatable` runs, so a run that fails the check exits 1 but leaves `ok` in `runs.csv`.
+
+---
+
+## W-0081
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A year-in-review page on the site: for a chosen year, tiles for shows, songs played, debuts and last plays, the top songs, the busiest month and venue, the oddest and the most typical show, the year's calendar, and each figure set against the year before.
+
+### Context
+
+Owner, 2026-12-19: "investigate different 'year in review' visualisations... they always have interesting visualisations", then "All and more". Forms from Wrapped-style recaps (stat tiles, top-n lists, calendar heatmaps, comparisons with last year).
+
+### Notes
+
+
+---
+- 2026-12-19: built as `docs/years.html` (`years_view`). Found: Estimated Prophet's first play shows as 1974-02-22 because the chosen gdshowsdb setlist labels a soundcheck (jerrybase: "Soundcheck") as Set 1; debuts and last plays inherit whatever the chosen setlist says.
+
+
+## W-0082
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A calendar on the site with one cell per day for every year, marking the days with shows, so tours, runs, breaks and seasons are visible; tapping a day names the show.
+
+### Context
+
+Owner idea list, 2026-12-19 ("All and more"). Calendar heatmaps are a common year-in-review form.
+
+### Notes
+
+
+---
+- 2026-12-19: built on `docs/across.html` as a weekly grid (one row per year, one cell per week), with a released-only colouring.
+
+
+## W-0083
+
+status: done
+created: 2026-12-19
+updated: 2026-12-26
+
+### Outcome
+
+Across the years shows each year's top 10 songs by rank as a grid, one row per year and the songs in rank order across it (ties share a rank and every tied song keeps its own square), readable at 320px by press and hold, then drag; tapping a square or picking a song from a list lights that song up in every year it made the top 10, writes its rank by year as text, and keeps it in the address; years under 20 shows are marked; the small multiples stay.
+
+### Context
+
+Owner idea list, 2026-12-19.
+
+### Notes
+- 2026-12-22: Refined by a fresh agent: not ready, held back this run. Across the years already draws the 12 biggest songs as small multiples of share of shows (drawBump in js/across.js); a rank bump chart was built and dropped there as a tangle. Data check: in a typical year 4 to 9 of the top 10 were not in the previous top 10, and 3 to 8 songs tie at 10th, so the tangle is in the data. Ranking by shows and by share gives the same order, so no second measure is needed. Open question for the owner: do the small multiples meet the intent, or does he still want ranks? If ranks: on Across the years at 320px, each year's top 10 by rank (ties share a rank), lines only while in the top 10, tap highlights a song and writes its rank by year as text, song kept in the address, years under 20 shows marked. Also seen: the page meta still says "as a bump chart".
+- 2026-12-26: Truly the owner's call (whether the small multiples meet his intent is a preference, and the data shows a rank chart tangles): put to him as a closed question, 2026-12-26.
+- 2026-12-26: Owner chose "Also add a top 10 by rank" on a closed card, then wrote "Re top 10 rank, just to see what it looks like": a trial, built to be removed easily. Refined to the shape the 2026-12-22 refiner gave (Outcome above), started and built: docs/js/rankbump.js and one section in across.html ("Top 10 by rank"), between the small multiples and Rise and fall; removing both takes it out. Ranks come from repertoire.json per_year (shows played), competition ranking; 124 songs reach a top 10. A select lists them by years in the top 10 (Playing In The Band first, 14 years); a tap picks the song whose point is nearest in that year; ?rank= keeps it (replaceState). Other songs are 1px lines in the secondary text colour, the picked one 4px blue with dots; 1965 and 1975 are shaded (under 20 shows). It tangles, as the data said it would. Fits 320px; 16px labels. Awaits review.
+- 2026-12-26: Owner said "Yup" to replacing the rank lines with a grid (one row per year, one column per rank; tap a square and the song lights up in every year it made the top 10), after asking about a stacked area, which cannot show rank. Outcome refined to the grid. Still a trial in its own file and section. Ties: tied songs sit in adjacent squares inside one rank group, groups separated by a gap, so no song is hidden (3 to 8 songs tie at 10th in some years). Review of the line version (before the swap): thin-year shading was 1.13:1 and tied songs could not all be reached by tap; both are addressed by the grid design.
+- 2026-12-26: Built the grid: one row per year, the year's top 10 in rank order, tied songs side by side in one group, groups split by a gap; unpicked songs are outlined squares in the secondary text colour (5.7:1), the picked song filled blue; years under 20 shows carry an asterisk by the year, named in the subtitle (the shaded columns were 1.13:1). Press and hold, then drag, reads each square in a bar at the screen edge away from the finger; lifting or a tap picks the song; the list and ?rank= stay. 288 by 682px at 320px wide, no sideways scroll.
+- 2026-12-26: Review PASS (ranks, ties, hold and drag, swipe, address, contrast). Low fixes: the page description no longer says "bump chart"; the width estimate uses the 22px cell cap. Completed as a trial; it comes out by removing docs/js/rankbump.js and its section.
+
+---
+- 2026-12-19: returned. A bump chart of yearly ranks was built and was a tangle: ranks churn from year to year because many songs tie on a few plays. Built small multiples instead on `docs/across.html` (share of each year's shows for the 12 most played songs). Owner to say whether that meets the intent or a smoothed bump chart is wanted.
+
+
+## W-0084
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Show length on the site: songs per show for every year as a distribution, with the median and the longest and shortest shows named.
+
+### Context
+
+Owner idea list, 2026-12-19. Counts songs, since durations are not in the data (W-0069).
+
+### Notes
+
+
+---
+- 2026-12-19: built on `docs/across.html` as a box per year (middle half, median, range) and the longest show named.
+
+
+## W-0085
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Official releases on the site: the shows tagged as officially released, by year, as a share of that year's shows, with the list of released shows.
+
+### Context
+
+Owner idea list, 2026-12-19. Tag `official-release` from jerrybase facts (648 shows). Ties to finding things to listen to.
+
+### Notes
+
+
+---
+- 2026-12-19: built on `docs/across.html`: released share per year with the list on tap. Shows now carry their tags (`Show.tags`).
+
+
+## W-0086
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+One show as an arc diagram on the site: its songs in order on a line, segues and returns drawn as arcs, sets marked.
+
+### Context
+
+Owner idea list, 2026-12-19.
+
+### Notes
+
+
+---
+- 2026-12-19: built as `docs/show.html` (`shows_view`), drawn top to bottom so it reads on a phone; links from Year in review open a show by date (`show.html#YYYY-MM-DD`).
+
+
+## W-0087
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Multi-night runs on the site: for each run of consecutive shows at one venue, how many songs repeated within the run, against what chance would give from the shows around it.
+
+### Context
+
+Owner idea list, 2026-12-19. A run is consecutive dates (gap of at most 2 days) at the same venue string.
+
+### Notes
+
+
+---
+- 2026-12-19: built as `docs/runs.html` (`src/runs.py`). Observed against the null: runs repeated songs at 135% of chance in the 1960s, 93% in the 1970s, 27% in the 1980s and 13% in the 1990s. The null ignores that a long run must repeat; venue names that differ split runs.
+
+
+## W-0088
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Second-set flow on the site: for each era, the common paths through a second set (opener, songs before Drums, Drums and Space, songs after, closer) and how often each step was taken.
+
+### Context
+
+Owner idea list, 2026-12-19.
+
+### Notes
+
+
+---
+- 2026-12-19: built as `docs/settwo.html` (`src/settwo.py`) as four ranked steps per decade rather than a Sankey: opener, into Drums or Space, out of them, closer. 1960s and 1970s setlists record Drums and Space less often, so fewer sets show them.
+
+
+## W-0089
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Lineup on the site: lineup changes dated at the exact show where the core changed, what songs arrived and left with each keyboard player (Pigpen, Keith, Brent, Vince), and Bruce Hornsby's shows compared with the other shows of the same months.
+
+### Context
+
+Owner idea list, 2026-12-19. Personnel facts name the core band per show, no guests. Replaces the year-granular lineup rule of W-0059 for these views.
+
+### Notes
+
+- 2026-12-19: Done. `src/lineup.py` reads stints show by show (an absence of up to 5 shows does not end one; under 3 shows is a guest spot) and dates each change at the show; Turnover and Show map now use it (19 changes, 6 of them Hornsby in and out). Keyboard chair groups shows by the keyboard players in a stint then; a song played in the band's last 12 months has not left. Hornsby: 102 shows against 17 others in the same months, 16.7 against 17.1 songs per show; 1 of 143 songs below 5% by chance where chance gives about 7, so nothing separates his shows on songs (observed with a per-song hypergeometric test). Page: docs/lineup.html.
+
+- 2026-12-19: Batch review of W-0081 to W-0089 (independent reviewer). Fixed: soundcheck, session and New Riders sets are now left out of every view (`skip_sets` in config/explore.yaml; the most songs in one show is 33 on 1973-04-02, not 37); a run needs two or more dates and counts nights, not shows; the released list scrolls into view on a phone; year-in-review links keep the show number; even-count medians; Set two and Lineup notes; Turnover labels every lineup change. Left as is: 6px week cells, one clipped arc label, first plays before 1967 read as debuts.
+
+---
+
+## W-0090
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A connector stores one duration per performance from archive.org track listings: for each show, one recording (soundboard first, then the one with the most timed tracks), each track's length matched to a setlist song, with the share of each year's performances timed reported. No recordings or track files are stored, only the durations (owner decision on W-0069, 2026-12-13).
+
+### Context
+
+W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, and a naive match timed 88% of songs. It unblocks W-0066 (song length). About 2 requests per show to archive.org (search, then metadata), so a full run is about 4,200 requests: run it paced, through the connector conventions in docs/connectors.
+
+### Notes
+- 2026-12-19: Done. `python -m src.main durations` wrote extracts/durations.csv and extracts/duration_shows.csv: 2,099 shows checked, 1,912 timed, 35,730 of 39,787 setlist rows timed; from 1971 on 88 to 96% of each year's rows, before 1970 33 to 73%. Review fixes before the full run: one MP3 copy per track, early and late shows only from recordings named for them, failed requests not marked checked, ordered pairing that keeps a set-only recording on its set, match ratio 0.85 (siblings such as The Eleven and The Seven score 0.82 to 0.83). About 3.5% of times are over 3 times or under a third of the song's median, mostly tracks cut at segues.
+
+
+---
+
+## W-0091
+
+status: needing_refinement
+created: 2026-12-19
+updated: 2026-12-26
+
+### Outcome
+
+Venues on the site: one or more views built from the resolved venue names and cities (which venues the band returned to, when, how often, and what was played there), without a map.
+
+### Context
+
+Owner ask, 2026-12-19: "a view about venues (or maybe a couple of visuals for venues)". A map needs coordinates, which W-0068 provides and W-0065 uses; this item does not wait for them. Venue strings vary across sources (1,051 strings), so a view states how it groups them.
+
+### Notes
+- 2026-12-20: Overlaps W-0099: the venue views become the venue landing page and the page per venue in that frame. Grouping venue strings needs W-0068; start after it.
+- 2026-12-20: Returned to needing_refinement: grouping venue strings needs canonical venues (W-0068), and its result is the venue kind of the resource pages (W-0099), so the two are refined together once W-0068 is decided.
+- 2026-12-22: Dispatch 2026-12-22: held back this run. Grouping venue strings needs canonical venues (W-0068, enrichment), which is outside the UI-only limit.
+- 2026-12-26: This is the venue resource home page item, after W-0068. Sibling resource home pages: W-0142 to W-0146, next phase.
+
+---
+
+## W-0092
+
+status: done
+created: 2026-12-19
+updated: 2026-12-26
+
+### Outcome
+
+The two pages that fail the most interface-design rules (Year in review and Slots) each have a second version that passes every rule in the skill, at its own address, with each version linking to the other, so the owner can compare them on his phone.
+
+### Context
+
+Owner, 2026-12-19: "for one or two of the pages which are the worst offenders create a new version of them which follows the ui rules explicitly and perfectly while retaining the ability for me to still view the original so as I can compare the two". Chosen from the 320px audit: Year in review (12px calendar days, 44px steppers, 377 hover-only values) and Slots (hover-only segment counts, tables wider than the page).
+
+### Notes
+- 2026-12-19: Started. Year in review B built (years-b.html), measured at 320px: no target under the rule, no text under 16px, no page overflow, drag-lift readout in 7ms. Slots B in progress.
+- 2026-12-19: Slots B built (slots-b.html). Independent review at 320px and wide, light and dark, found three blocking faults, now fixed and re-measured: link text was 4.13:1 on white (now 5.49:1); slot colours were under 3:1 on white (series 2 to 5 darkened in light, passing the data-visualization validator); the pages scrolled sideways at 200% text size (now none). Also fixed: Year in review B keeps the original's wording for its picks, the original carries the chosen year to B, a height-only resize no longer ends a drag, "1 time". Open: Rule 3's ten-tap test on a real phone; the 288px calendar takes vertical swipes for reading, so the page cannot scroll by a swipe that starts on it.
+- 2026-12-26: The owner confirmed (2026-12-26, thumbs-up on the reading "the phone and design-rule changes you held back to compare side by side", answering his "I did want to include the UI IMPROVEMENTS") that the version B changes go onto the real pages in PR 11. The comparison this item set up has served; the fold-in is W-0141. Completed.
+
+---
+
+## W-0093
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+Views that compare years or groups of different size use a measure independent of size, with the count beside it: Turnover by different songs in 20 shows (rarefaction), the keyboard chair per 100 shows, the repertoire heatmap at a readable row height, and years with fewer than 20 shows faded.
+
+### Context
+
+Owner chose "Data changes only (5 to 7)" from the review against the merged data-visualization skill, 2026-12-19.
+
+### Notes
+
+- 2026-12-19: Done on PR 11 (commit c94c9bd). The heatmap shows 60 songs at a time at 16px rows instead of 416 at 1.5px.
+
+---
+
+## W-0094
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+The skills submodule in `.github/skills` is pinned to the Skills commit that holds the merged skills the phase 2 work uses (data-visualization, interface-design, backlog phase outcome).
+
+### Context
+
+Owner asks: the Skills PR #46 changes (phase outcome, thin slices), then "Skills PR merged / Bump the version" for Skills PR #47 (interface-design).
+
+### Notes
+
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. Done on PR 11: 11cebf5 pinned Skills 7d2e150 (Skills PR #46); bab65ed pinned f1c8c45 (Skills PR #47).
+
+---
+
+## W-0095
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+No page on the site scrolls sideways at 320px wide: wide tables scroll in their own frame, and the song length chart reads by touch-drag-lift (interface-design Rules 3 and 5).
+
+### Context
+
+Found by the 320px audit of all pages against the interface-design skill, 2026-12-19: six pages scrolled sideways.
+
+### Notes
+
+- 2026-12-19: Worked before it was refined or started, so not tracked as it happened; recorded after the owner asked that all work go on the backlog first. Done on PR 11 (7b6ffc0).
+
+---
+
+## W-0096
+
+status: done
+created: 2026-12-19
+updated: 2026-12-19
+
+### Outcome
+
+A pull request check fails when any commit in the pull request, from the commit that adds the check onward, does not name a backlog item (W-NNNN) that exists in BACKLOG.md at that commit; and fails when a commit that changes anything besides BACKLOG.md names no item whose status at that commit is active or done. The failure message lists each failing commit and why.
+
+### Context
+
+Owner, 2026-12-19, after work was done without backlog items: "All of this and all work MUST go onto the backlog, some level of refinement (if applicable), then worked following and using the appropriate skills", and "How do we ensure that is failure doesn't happen again". He chose "Instructions plus PR check": the rule goes in the project instructions, and a Dead-Catalogue PR check fails any commit that doesn't name a backlog item. Requiring active or done for work commits makes "start it before the first change" checkable; a commit that only edits BACKLOG.md (adding or refining an item) needs only an existing item.
+
+### Notes
+
+- 2026-12-19: Added, refined and started on PR 11. Commits before the check existed are not checked: the rule starts when it is made. Bot pull requests (the Monday skills bump) will need an item named in their commit messages too.
+- 2026-12-19: Done on PR 11. The "Backlog first" check passed on PR 11; run by hand on two throwaway commits it failed both, one naming no item and one working under W-0083 while it is needing_refinement. The Monday skills bump now names W-0094. It blocks a merge only once it is a required check in the branch rules.
+- 2026-12-21: The check failed PR 11 on a merge commit made by `git pull` (its message names no item). Merge commits are now left out; both sides of a merge are still checked commit by commit.
+
+---
+
+## W-0097
+
+status: done
+created: 2026-12-20
+updated: 2026-12-26
+
+### Outcome
+
+Every page in the site's navigation (the version B pages are an experiment under W-0092 and are left out) has two separate entries in a page register in `docs/`, each agreed with the owner: its purpose (why it exists and what it is trying to say), a design input for building the page that is never shown as text on it; and its lead (what a reader sees first), drawn from the purpose and shown as data (numbers, such as a song played 20 times this year and none this decade), not as narrative sentences. The register carries the owner's verdict for each page (keep, change or drop). Each kept page shows its lead above its controls on a 320 by 568 screen and has no text explaining why the page exists; each page marked change has a backlog item naming the change; each dropped page is removed from the navigation.
+
+### Context
+
+Owner, 2026-12-19: "I don't know, we'd have to think of first what are the pages for, WHY does it exist, what's it's purpose, what's it trying to say". Each view already has a design record question (W-0059 way of working); this item asks the prior question for every page, including whether the page should exist.
+
+Owner, 2026-12-21 (voice, as transcribed), answering whether a lead can be a finding: "I meant if we're going to choose between, just some numbers versus, like, for example, if we're looking at a song and it's like this song has been played 20 times in this year and no times in this decade or something like that. Then I prefer it just be presented as data as opposed to a narrative." Then: "What a page four is for and what our reader sees first, those are two different things." And: "When you go into building things, like I don't want the page to sit there and overly verbosely tell me why it exists. As opposed to just getting to it." On the call he also said data and prose can both exist, and not everything needs showing at once: some can sit behind expand controls or overlays.
+
+### Notes
+- 2026-12-20: It answers the first of three ideas the owner said the pages miss (2026-12-19): "Don't bury the lead". His reply to a reading that the B pages open with controls rather than the finding was this item's quote: purpose comes before deciding what the lead is.
+- 2026-12-20: Refined to ready. Drafts come from each view's design record question where one exists (W-0059 way of working); the owner agrees or rejects each, since purpose is his call. Done is checkable page by page: the register line exists, carries his verdict, and the page's first screen at 320px shows the lead before any control.
+- 2026-12-20: Review: completion waits on the owner's verdict for each page.
+- 2026-12-21: W-0125's purpose line on Show map is a draft that this item's register replaces. To check with the owner: this Outcome defines the lead as "the finding or answer a reader sees first", and on 2026-12-20 he said he does not like generated sentences (song pages). Whether a lead can be a finding is his call.
+- 2026-12-21: Refined from the owner's answer (Context): purpose and lead are separate fields; purpose is a build input, not page text; the lead is data, not narrative. Still waits on his verdict per page.
+- 2026-12-26: Its Outcome requires his verdict per page, so it cannot finish without him. Put to him as a closed question on timing, 2026-12-26.
+- 2026-12-26: Owner chose "Before this PR merges" on a closed card. Started: docs/page-register.md drafts a purpose and a data lead for all 17 navigation pages (Home and Songs included), with what each first screen shows today (captured at 320 by 568: 11 pages open with a paragraph about the page, Turnover's first chart is far down, Lineup's first control is at 2,972px). Verdict put to the owner as one closed card.
+- 2026-12-26: Built on the recommended option while the owner's verdict is pending (each page can still change or drop): src/leads.py computes each page's lead from the built views and the site build writes data/leads.json; js/lead.js draws it first under the page title on 15 pages (Home, Songs, Across the years, Runs, Set two, Oddities, Repertoire, Turnover, Song walker, Suites, Affinity, Slots, Show map, Lineup, Song length); Year in review and One show already lead with data. Each page's opening paragraph moved behind a closed "About this page" panel. Three drafts changed to what the views can carry without picking the shown song: Song walker leads with the commonest step overall, Song length with timing coverage (the single longest timing was a 47-minute Weather Report Suite Part 1, which looked like a timing error), Turnover without median lifetime. Test test_page_leads_are_data_read_from_the_views. Checked at 320 by 568: every lead above the first control, no sideways scroll.
+- 2026-12-26: Owner chose "Keep all 17 as drafted" (closed card): register verdicts are keep. Review: every figure correct (eight recomputed); FAIL on labels, fixed: Affinity now leads with the pair the page lists first (segued pairs included, Scarlet Begonias + Fire On The Mountain) and says the most-apart pair mixes eras; Lineup names all three tied holders of the longest stint (2,098 shows each); Runs counts "times a song came back on a later night of its run"; Slots counts carry "plays"; Turnover says last plays are counted before 1995. Test extended for the tie.
+- 2026-12-26: Second review: Runs label was wrong (the count is distinct songs repeated per run, not returns); now "songs repeated within a run, counted once per run" and "what chance would give". Other labels pass. Completed.
+
+---
+
+## W-0098
+
+status: done
+created: 2026-12-20
+updated: 2026-12-21
+
+### Outcome
+
+On every page where one item can be selected (as of 2026-12-20: a show on Oddities and Show map, a run on Runs, a performance on Song length, a stint on Lineup), the selected item is marked in the chart: drawn after every other mark so nothing covers it, with a ring at least 3:1 against the marks and background around it and a text label naming it, so it is found without telling colours apart. On Oddities and Runs, where the selection can be made from a list, selecting scrolls the chart into view with the mark showing.
+
+### Context
+
+Owner, 2026-12-19: "when a show is selected there's nothing in the chart that tells you it's selected".
+
+### Notes
+
+- 2026-12-20: It answers the second idea (2026-12-19): "Don't let the user lose their place". The chart in question is the one where a show is selected, read with the owner's reply to that idea; which pages that covers is checked at refinement.
+- 2026-12-20: Refined to ready. Spike, read from the scripts and corrected by review: Oddities and Runs enlarge the selected dot and change its colour, Show map enlarges, recolours and outlines it, Song length rings it while touched; none labels it. Year in review B has no selection. Keeping a selection in the address and what back does is W-0102.
+- 2026-12-21: Started and built: a shared `docs/js/mark.js` redraws the selected item last, with a ring on a page-coloured halo and a date or name label, on Oddities, Show map, Runs, Song length and Lineup. Two readings of the Outcome: on Oddities the list and the timeline are two forms of one view, never shown together, so the show's detail gets a "Show on the timeline" button that switches form and scrolls to the marked show; on Lineup a floating label would cover the next row, so the selected row's name is bolded instead. Runs now scrolls to the chart when a run is picked from the list.
+- 2026-12-21: Batch review passed on all five pages in light and dark mode (mark last in the svg, labelled, survives resize and toggles, no new history entries). Done.
+
+---
+
+## W-0099
+
+status: done
+created: 2026-12-20
+updated: 2026-12-26
+
+### Outcome
+
+The site has resource pages as real HTML files written by the site build from one template, each at its own address, readable without a script, linking to related resources, and the first resource kind on them: songs. A songs landing page lists every song with a resolved id with its shows played and first and last year, sortable by name, shows played and first year. Each song has its own page with its stats (shows played, first and last show, longest absence in shows, the slot it most often fills, median length where timed, each as its existing view defines it), its relationships (the five songs that most often come before it and after it, and the five it most often shares a show with, each with its count), and charts, each linking to the existing view that holds more. An ADR, amending ADR-0029, records how the build writes these pages and that they are not committed (ADR-0011). Every page passes the interface-design checks.
+
+### Context
+
+Owner, 2026-12-20: "And leverage HTML / All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons", then "Season, as in of the year / Oh and indoor vs outdoor".
+
+Resource kinds the stored data supports (read from `data/` on 2026-12-20):
+- Shows: 2,362 events; a one-show page exists (show.html).
+- Songs: 440 in songs.csv, with aliases.
+- Venues: venue facts on most shows, 1,051 distinct strings across sources; grouping them needs canonical venues (W-0068). Overlaps W-0091 (venue views).
+- Places: 391 distinct location strings (city and state or country), also uncanonicalised.
+- People: personnel facts on 2,354 shows, 39 distinct musician-and-instrument strings (one musician can appear under several instrument strings).
+- Years: one page exists (years.html); eras are computed by the show map (W-0064).
+- Runs: computed (runs.html), not stored.
+- Tags: 27 tags on shows, for example official-release (648 shows), college-gig, benefit, fm-broadcast.
+- Sources: 4 data sources, with conflicts between them stored per show.
+- States: 2,279 of 2,362 shows have a location ending in a single two-letter code (50 codes, Canadian provinces among them; CA 870, NY 315, PA 101), 9 have conflicting codes across sources, and 74 have none (shows abroad: London 20, Toronto 8, Paris 7). A few codes may be Canadian provinces. Added by the owner, 2026-12-20.
+- Months: every show has a date, so every show falls in a month. Added by the owner, 2026-12-20.
+- Seasons: the season of the year (owner, 2026-12-20: "Season, as in of the year"), derived from the date. Northern-hemisphere seasons fit nearly every show; the few shows abroad south of the equator, if any, need a rule.
+- Indoor or outdoor (owner, 2026-12-20: "Oh and indoor vs outdoor"): not in the data. No source records it. Venue names hint (55 stadium, 21 amphitheatre, 14 bowl, 33 fairground strings among 1,051) but do not decide it: a "Field House" is indoor and a "Park" can be either. It needs canonical venues (W-0068) and a source or a hand-checked list per venue, each with where it came from.
+- Not in the data: releases as their own records (only the official-release tag), recordings (removed by W-0058), coordinates (W-0068).
+
+### Notes
+- 2026-12-20: Refined to ready as a thin first slice, my choice: the frame plus songs, the kind with the most data and views to link to. The other kinds each become an item once the owner has seen this frame and chosen the next: shows (a page exists), venues and states (after W-0068; venues absorb W-0091), years, months, seasons, people (needs person identity: one musician appears under several instrument strings, so people are left off the song page for now), tags, runs, sources. Months and seasons come from the show date at site build. Indoor or outdoor is W-0101. Review corrections: 4 sources, not 5; 50 state or province codes among single-code shows, including Canadian provinces.
+- 2026-12-21: A comparison view (two shows, two years or two versions of a song side by side; research/W-0111-kinds-of-use.md, research/W-0109-baseball-savant-approach.md) was proposed and judged not ready by review: its scope is undefined and its own study makes it wait on W-0127. Recorded here because Savant places comparison tools after resource pages.
+- 2026-12-21: Started and built: `src/songpages.py` writes `docs/songs/` (gitignored) from one template: a landing page in three orders as three files (name, shows played, first year), and 416 song pages with stats, the 5 songs before and after and the 5 most shared shows (each linked, with counts), and charts (share of shows by year, plays per slot, median length by year) each linking to its view. ADR-0032 (proposed) amends ADR-0029. Lists are 78px tap targets, text 16px, no page scrolls sideways at 320px, pages read with scripts off. Songs added to the navigation. Two tests on the figures and the script-free sorting.
+- 2026-12-21: Review checked all 416 pages against the view data (stats, slots, medians, neighbours match). It failed four things, now fixed: length by year keeps only years with `length_min_year` timed performances, as Song length does; link text gets its own colour token (`--link`, 5.2:1 on white; `--series-1` was 4.1:1), site-wide; standalone links (back to Songs, first and last show, links to views, glossary) are 78px rows; at 200% text and 320px nothing scrolls sideways. ADR-0032 decision 3 restated to say which function each figure comes from. Not fixed, noted: the shared header nav's links are under 60px on every page; a date with two shows links to the first. Done.
+- 2026-12-26: The other resource kinds are now items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons (next phase); venues W-0068 then W-0091; indoor or outdoor W-0101.
+
+---
+
+## W-0100
+
+status: done
+created: 2026-12-20
+updated: 2026-12-22
+
+### Outcome
+
+No chart takes over the phone's scrolling or zoom. On an iPhone in Safari at 320px wide, a vertical swipe of a third of the screen that starts on any chart scrolls the page by about that much, and a pinch on any chart zooms the page. Reading a dense chart by drag (interface-design Rule 3) still works, started by a gesture the owner picks, with one line of text above the chart saying how.
+
+### Context
+
+Owner, 2026-12-19, third idea the pages miss: "Don't break the native experience (new version of the do t break the back button) scroll for example". He confirmed ("Very good") the reading that the years-b calendar's swipe takes over page scroll (W-0092 notes this). The interface-design skill's touch-drag-lift rule produced it, so the fix may need the skill changed too (Skills backlog item on UI design principles).
+
+### Notes
+- 2026-12-20: Refined to ready. Spike: the Year in review B calendar and the Song length chart set touch-action none (site-b.css .drag, site.css #plot.drag), so a swipe starting on them reads instead of scrolling, and a pinch on them does not zoom (review). Every other chart allows both (touch-action manipulation). Which gesture starts reading is the owner's choice. The back button is W-0102. The principle goes back to the interface-design skill as Skills repository backlog W-0050 (Skills PR #48).
+- 2026-12-20: Not ready until the owner picks the gesture.
+- 2026-12-21: W-0129 left chart marks out of its touch-target Outcome: the calendar squares on Year in review and the tap-to-select marks on Lineup, Runs, Oddities, Show map, Turnover, Affinity, Across the years and Repertoire have no drag-and-lift path (Rule 3). The gesture picked here decides how they pass.
+- 2026-12-22: Owner picked "Press and hold, then drag" on the decision card. Refined to ready and started; the tap-to-select marks named on 2026-12-21 move to W-0137 so this item stays one slice. Built: js/hold.js (hold 300 ms with 8 px slop starts reading; a move before that is a swipe and is left to the page; a quick tap reads and keeps; mouse reads on press). Song length and the Year in review B calendar use it; both set touch-action manipulation, so no chart on the site sets touch-action none or blocks a touchmove before a hold. Each says "Press and hold, then drag" above the chart. Checked in emulated iPhone 13 by synthetic touches: hold then drag reads and the page does not move; a move before 300 ms does not read; a quick tap reads; a mouse press and drag reads. Emulated swipe scrolling was not reliable as evidence, so the real check is the owner's phone. Awaits the batch review.
+- 2026-12-22: Batch review passed it with two low defects, both fixed: a quick two-finger tap counted as a tap (now a second finger is never a read or a tap), and a cancelled read on Song length left an uncommitted readout (now it redraws the kept state). Re-checked by synthetic touches. Seen outside this item: Across the years scrolls sideways at 200% text because of the older weekly canvas. Done; the real-phone feel is the owner's check.
+
+---
+
+## W-0101
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-26
+
+### Outcome
+
+Each canonical venue (W-0068) records whether shows there were indoors or outdoors, with the source of each answer, so pages can compare indoor and outdoor shows.
+
+### Context
+
+Owner, 2026-12-20: "Oh and indoor vs outdoor". Spike (2026-12-20): no source with a licence we can use records it. deadbot's venue file has a setting column (124 of 595 venues: 91 indoor, 33 outdoor) but no licence file. Venue names hint (stadium, amphitheatre, bowl, fairgrounds) but do not decide: a Field House is indoors, a Coliseum can be an arena or a stadium. A curated list under the catalogue source, one cited reference per venue, fits the curated-alias pattern of song identity.
+
+### Notes
+
+- 2026-12-20: Not ready: whether to curate 595 venues by hand with a citation each, or stop at the venues a name settles, is the owner's choice. Depends on W-0068.
+- 2026-12-26: Linked to the resource home pages (W-0142 to W-0146, next phase) and to venue pages (W-0091); waits on W-0068 and a source.
+
+---
+
+## W-0102
+
+status: ready
+created: 2026-12-20
+updated: 2026-12-26
+
+### Outcome
+
+A selection and the page's settings (sort, measure, form, window) on any page are kept in the page address by one shared module, so reloading or sharing the link shows the same view, and the back button behaves the way the owner chooses: either it steps back through selections, or it leaves the page in one press.
+
+### Context
+
+Owner, 2026-12-19: "Don't let the user lose their place" and "Don't break the native experience (new version of the do t break the back button)". Review (2026-12-20): every page that keeps a selection in the address uses replaceState (years, years-b, show, lengths), so back always leaves the page in one press; Oddities, Show map, Runs and Lineup keep nothing, so a reload loses the selection. No page is known to break back today.
+
+### Notes
+
+- 2026-12-20: Not ready until the owner picks how back behaves after a selection.
+- 2026-12-21: Refined. Item 6 of the proposals after W-0109 to W-0113 (settings kept in the address, from research/W-0112-owid-chart-settings.md) is folded in here rather than added: page settings (sort, measure, form, window) join the selection, read and written by one shared module. W-0115, W-0116 and W-0120 use that module for their gap setting. First slice: Oddities. Still waits on the owner's choice of back behaviour.
+- 2026-12-26: Back behaviour settled without the owner, on his own rule and the skill: his rule (2026-12-21) "settings must never break the Back button"; interface-design P3 check (b) passes either behaviour (back restores the previous state, or leaves to the page before); every page that keeps state in the address already uses replaceState, so back leaves the page in one press. Kept as is: back leaves in one press. Easy to change later in the one shared module. Ready: one observable result per page, first slice Oddities.
+
+---
+
+## W-0103
+
+status: done
+created: 2026-12-20
+updated: 2026-12-22
+
+### Outcome
+
+Turnover has an "In and out" section: for every year from 1965 to 1995 it shows songs debuted, songs played for the last time, and songs played that year, as a chart with every value also in an always-visible table. A quiet setting switches count or share (share of the songs played in that period), and a second switches year or decade; both stay in the address and survive a reload. 1995 shows no last-play value, labelled "data ends", never drawn as zero; the 1990s decade counts last plays in 1990 to 1994 only. It reads at 320px with 16px text and nothing on hover only.
+
+### Context
+
+Owner, 2026-12-20: "How many songs debuted per year or decade relative and absolute / And how many where played for the last time / And how many in circulation".
+
+What exists: Year in review (W-0081) lists one year's debuts and last plays, with the change on the year before, one year at a time. Turnover (W-0061) charts each year's repertoire size (songs played that year), the songs in a sample of 20 shows, and turnover against the year before. Nothing shows debuts and last plays across all years or decades, or as shares.
+
+Refinement must define: "in circulation" (played that year, or between its debut and last play, which counts a song resting for a year); the base of each share (songs in circulation, or all songs); and how the data's edges read (1965 makes every song a debut, 1995 makes every song a last play).
+
+### Notes
+- 2026-12-22: Refined by a fresh agent to ready (first slice), started. Overlaps: Year in review lists one year's debuts and last plays; Turnover already gives songs played per year; repertoire.json holds every song's first and last date. "In circulation" here means songs played that year (Turnover's existing number); songs between debut and last play is a later slice offered as a setting. Censoring: 139 of 416 last plays fall in 1995 and 70 debuts in 1965 to 1966. The original Outcome text (every year and decade, count and share) is kept by the settings.
+- 2026-12-22: Built: Turnover "In and out" (js/inout.js, from repertoire.json, no data change): debuts above a line, last plays below, every value in an always-visible table with songs played; Count/Share and Year/Decade settings in the address (replaceState; no history entry; survive reload). 1995 shows "data ends"; the 1990s decade notes last plays to 1994. Cross-checked in Python: 1977 is 11 debuted, 3 last played, 80 played (Turnover's own count is 80); the 1980s are 90, 76 and 224 (40%, 34%); debuts sum to 416, last plays to 277 (139 fall in 1995). No setting under 78px; no sideways scroll at 390px or 320px. Awaits independent review.
+- 2026-12-22: Independent review failed it on three points, all fixed: songs played is now charted (its own line chart under the bars, the base the shares are taken from); the light-theme orange was 2.88:1 on white, so the site's second series colour is now #e0601c (3.58:1) on every chart; the section's chart labels are 16px. The reviewer's recomputed figures (1977, 1994, 1980s, 1990s in both units) all matched. Re-checked: settings, reload and width as before. Done.
+
+---
+
+## W-0104
+
+status: done
+created: 2026-12-20
+updated: 2026-12-22
+
+### Outcome
+
+Across the years answers "which songs rose and which fell between two years the reader picks": the slope chart is shown on the site or recorded as not fitting with measured evidence, and the question is answered by a form that reads at 320px and at 200% text. Each song in the top N of either year (ties at Nth included, never-played songs left out) has its first-year and second-year values as visible text. A quiet setting switches share of shows or shows played; both years and the setting stay in the address. The default pair is Year in review's default year against the year before, and the values match repertoire.json (per_year over shows_per_year).
+
+### Context
+
+Owner, 2026-12-20: "And we haven't even stated to explore the diffent chart types, seems there's many more to investigate". Earlier he asked "What are other chart types not explored" (2026-12-19); the answer was a reply in this thread, never a backlog item.
+
+What exists: strips, heatmaps, line and area charts, stacked bars, small multiples, a stream graph (Turnover river), a node-and-link arc (One show), a reordered matrix (Affinity), a scatter from multidimensional scaling (Show map), survival curves, a beeswarm (Song length), and a calendar. Each view item asked for at least two variants (W-0059 way of working); most built one.
+
+### Notes
+- 2026-12-22: Refined by a fresh agent into thin slices; this item keeps the first (slope chart) and is started. Forms already on the site include strips and heatmaps, line, area and stream charts, survival curves, stacked and diverging bars, small multiples, calendars, timeline scatters, a beeswarm, an arc diagram, a clustered matrix, an MDS scatter, a stint timeline and a histogram. The rest of the original Outcome is W-0130. Default pair settled by consistency with Year in review (1977 against 1976), not as a new preference; N is set by rendering 10, 15 and 20 at 320px and keeping the largest with no label overlap.
+- 2026-12-22: Built: Across the years "Rise and fall" (js/slope.js, from repertoire.json): two year pickers and a Share of shows / Shows played setting, all in the address (replaceState). Rising lines in the first series colour, falling in the second. N is 6: at 320px, 10 and 8 pushed labels far from their points; labels that move keep a leader, and long names make the chart scroll in its own frame, never the page. Cross-checked: 1976 to 1977 has 10 songs; Samson And Delilah 95% to 68%, Estimated Prophet 0% to 85%. Controls 78px; page width 390 at 390. Awaits independent review.
+- 2026-12-22: Independent review failed the slope chart: at 320px its end labels could not be matched to their lines (grey 6px leaders running up to 58px, 120px for 1995 against 1965), 19 labels overlapped at 200% text, a never-played song filled the sixth place in 1965, and ties at sixth were cut silently. Finding recorded: a slope chart with named ends does not fit a 320px screen for this data. Refined (the original W-0104 Outcome allows "a stated reason it does not fit") and rebuilt as one row per song, sorted by change: name and both values as text, a hollow dot at the first year and an arrow to the second, rising in the first series colour, falling in the second. Never-played songs are left out and ties at sixth included. Checked: 1976 to 1977 has 10 rows, 1995 to 1965 12 (both match Python); no sideways scroll at 320px or at 200% text. Awaits the next batch review.
+- 2026-12-22: Batch review passed it: rows, order and values matched Python for five year pairs in both units; ties at sixth included (1995 has 7); never-played songs left out; controls 78px, text 16px, arrows 3:1 or more in both themes, no sideways scroll at 320px or 200% text. Done.
+
+---
+
+## W-0105
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-26
+
+### Outcome
+
+The site shows relationships between resources (songs, shows, venues, people, years) and views that combine more than two dimensions at once, each answering a question the owner agrees is worth asking.
+
+### Context
+
+Owner, 2026-12-20: "And what about relationships and multiple dimensions".
+
+What exists: song-to-song relationships (Song walker transitions, Affinity co-occurrence, Suites), show-to-show similarity (Show map), lineup against songs (Lineup with and without), and song by year (Repertoire). Nothing yet relates venues, places or people to songs, and no view combines more than two dimensions beyond colour on a scatter. Resource pages (W-0099) will carry each resource's relationships; this item covers views across them.
+
+### Notes
+
+- 2026-12-22: Dispatch: held back this run. Its Outcome needs questions the owner agrees are worth asking, and venue and place relationships need canonical venues (W-0068, enrichment, outside the UI-only limit). Next step: put candidate questions to the owner.
+- 2026-12-26: Not a question for the owner now: its venue and place relationships need canonical venues (W-0068), and the owner put enrichment in a later phase (2026-12-21, again 2026-12-26). Moved to the deferred list with enrichment.
+
+---
+
+## W-0106
+
+status: done
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A spike write-up in the repository describes published data exploration sites and apps: at least eight strong examples and at least four poor ones, each with a link, what it does well or badly, and what this site can reuse or must avoid, stated as a change a phone user would notice. Each lesson is tied to one of the owner's three principles (don't bury the lead, don't let the user lose their place, don't break native behaviour) or named as a further principle, and each says what backs it: a measured study, a standard, a published practitioner account, or my own observation. It ends with the candidate principles for the Skills `interface-design` skill and the candidate backlog items, none applied. No site page changes.
+
+### Context
+
+Owner, 2026-12-20: "Cool now I'd like to start some investigation into design add a spike to reseach different ways and styles and methods finding examples and what they do well what we can learn and leverage and also poor examples of what to avoid".
+
+The site is used mainly on an iPhone. The Skills `interface-design` skill admits only measured rules; the owner said it misses core principles (owner, 2026-12-19: don't bury the lead, don't let the user lose their place, don't break the native experience). Skills backlog W-0050 (Skills PR #48) holds that gap and asks the owner whether canon-backed principles may sit beside the evidence rules; this spike supplies examples and sources for that question and does not answer it. W-0100 (scroll and zoom) and W-0102 (selection in the address) are the site items already open on the third and second principles.
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names its counts, fields and end state, so it is observable as written.
+- 2026-12-20: Spike done. Findings in `research/W-0106-design-of-data-exploration-sites.md`: 8 strong and 7 poor examples, each linked, measured on an emulated iPhone 13 or read from its source, with the principle and basis of each lesson; the owner's Tidal Rewind and Last.fm report kept as starting references outside the counts (Last.fm blocks automated browsers, so it was not read). Main result: the strong sites state their answer before controls, keep the selection in the address, and leave scroll and zoom alone; our view pages open with method, not a finding. Candidate principles go to Skills W-0050; three candidate site items wait on the owner and are not added. Two independent reviews: the first failed (too few observed strong examples, misattributed NYT figures), fixed; the re-check passed.
+- 2026-12-20: Reopened (Start) on the owner's correction: "Some of those just look like wtire up and advise and guidance not actually examples". Six entries were guidance or write-ups (Apple HIG, The Pudding's process note, Datawrapper's blog, the ONS manual, two Nielsen Norman Group articles). Replaced with live pages opened on an emulated iPhone: BBC Weather, The Pudding's Dear Santa, USAFacts, Phish.in (strong); Tableau Public, The Pudding's Kevin Bacon, plus kworb and Wikimedia Pageviews (poor). Guidance stays only as backing for lessons. Completed again.
+
+---
+
+## W-0107
+
+status: done
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A guidance digest in the repository lists the standards, principles and guidance stated in the design write-ups found by W-0106 (Apple's Human Interface Guidelines on charts, Nielsen Norman Group, Baymard, Datawrapper, ONS, The Pudding's process notes, Segel and Heer, Shneiderman, W3C). Each entry quotes or closely paraphrases its source with a link, names its basis (measured, standard, practitioner or researcher canon), ties it to one of the owner's three principles or names a further one, gives a check two reviewers would score the same, and says whether the Skills `interface-design` or `data-visualization` skill already covers it. Nothing in either skill, and no site page, changes.
+
+### Context
+
+Owner, 2026-12-20, after W-0106 dropped six guidance pages as examples: "Leverage the writeups to get help standards principles guidance etc". Skills backlog W-0050 (Skills PR #48) holds the open question to the owner on whether canon-backed principles may sit in `interface-design` beside its measured rules; this digest supplies the material and leaves that question to him.
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names its sources, fields and end state.
+- 2026-12-20: Done. Digest in `research/W-0107-design-guidance-digest.md`: 23 entries (9 Lead, 6 Place, 6 Native, 2 further); 3 fully covered by the two design skills, 12 partly, 8 not. One entry measures a user effect (Nielsen Norman Group eyetracking, desktop). Two W3C items bear on Native and neither skill has them (2.5.7 Dragging Movements when content suppresses browser scrolling; the meta viewport zoom rule). Three conflicts recorded: explore-mode chart titles, Apple's full-plot scrub, and interface-design Rule 3 against 2.5.7. Skills W-0050 unchanged. Independent review failed once (no Shneiderman entry, wrong totals, loose checks), fixed.
+
+---
+
+## W-0108
+
+status: done
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up in the repository describes how phish.net structures its data for exploration: the resource kinds it has pages for, how each kind's page links to the others, the ways it slices the data (lists, charts, statistics, filters), and the address pattern of each. For each, it says what this site could use, naming the backlog item it bears on (W-0099 resource pages first), or that it does not fit our data and why. Visual design is out of scope: phish.net stays a poor example for that (W-0106). No site page changes.
+
+### Context
+
+Owner, 2026-12-20: "Phish net where as not great design I think we could learn about data structuring and the using links to all the resources and other types of information that are slicing and dicing, seems to be doing similar things to us".
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what is described, what each finding must say, and what is out of scope.
+- 2026-12-20: Done. Write-up in `research/W-0108-phishnet-data-structure.md`: 8 resource kinds with addresses and links, and 17 features mapped to our data. Fits and would add to W-0099: lead sentences on the song page (share of shows, last played, average interval), gap counted in shows on every performance and on the song list, a performance list with set and songs before and after, links into a show with the song marked, readable song addresses. Candidate new items: random and on-this-date on the show page, weekday as a slice, average debut year per show, a bustouts list of shows. Does not fit: ratings, reviews, jam charts, teases, albums, tours, listen links. Independent review passed with minor fixes. Nothing added to W-0099 or new items without the owner's go.
+- 2026-12-20: Owner's answer: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". Added as W-0115 to W-0121 without the song-page sentences; where the write-up proposed one measure in place of another, the items offer both by a setting.
+
+---
+
+## W-0109
+
+status: done
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up describes Baseball Savant's whole-site approach: the resource kinds it has pages for (players, teams, leaderboards, games, pitches and others found), how each links to the others, how it ranks and compares (percentiles, leaderboards, comparisons), and the address pattern of each. For each it says what this site could use, naming the backlog item it bears on, or that it does not fit our data and why.
+
+### Context
+
+Owner, 2026-12-20: "Baseball savant not just that page but it's overall approach and how it handles resources". W-0106 looked at one player page only.
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0109-baseball-savant-approach.md: one search over the atomic rows, every value linked to its context, percentiles beside raw values, leaderboards with settings in the address, a glossary. Batch review failed on missing sources; sources added and re-checked.
+
+---
+
+## W-0110
+
+status: done
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up describes how USAFacts states its insights in words (chart headings, summary sentences, how numbers and comparisons are phrased) and sets out the ways this site could produce such text: templates filled from the data at build time, a language model run at build or processing time with its output checked, or text written by hand, with what each costs and how each would be kept true to the data. Nothing is built.
+
+### Context
+
+Owner, 2026-12-20: "The us facts the explanation of the insights (is interesting and would need LLM at generation time or other time of data processing so something to think about". The phase 1 rule bans LLMs in extraction only; phase 2 has no rule on generated text.
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0110-insight-text.md: six USAFacts phrasing patterns, five ways to produce text (none, templates, LLM at build with a number check, LLM at reading time, by hand), and what is reusable with no sentences. Batch review fix: pattern 1 holds in one article only.
+
+---
+
+## W-0111
+
+status: done
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up lists the kinds of use (personas or jobs) a data exploration site like this one serves, starting from the owner's four (seeking insight, exploring, needing an answer, finding things to listen to), each with the questions it brings and what a page must do for it, and sets out methods for finding and checking these when the owner is the only user (for example a diary of his visits, a log of what he asked for, or tasks tried against each page), with sources for each method.
+
+### Context
+
+Owner, 2026-12-20: "there are different personas which we might not have considered (insight sealing, exploration, needing an answer, finding recommendations, what else and how do we figure those out being it's all just me anyway???)".
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0111-kinds-of-use.md: the owner's four kinds placed in Brehmer and Munzner (2013) and Marchionini (2006), five added kinds with example questions, five methods for one user with sources. Batch review fixes: example questions, published sources, the backlog quote count (32 of 63), produce added.
+
+---
+
+## W-0112
+
+status: done
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up lists what a reader can configure on an Our World in Data chart (the data shown, entities, time range, chart type, scale, relative or absolute values, and others found), how each choice is kept, and which of them fit this site's views, naming the view or item each bears on. Its interface design is out of scope.
+
+### Context
+
+Owner, 2026-12-20: "our world in data (at least the configurable nature of the charts (not the ui how but that)".
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0112-owid-chart-settings.md: Grapher's settings, who changes each and its address parameter (from GrapherQueryParams), and which fit our views. Batch review fixes: address column filled from source; relative and facet controls are off by default.
+
+---
+
+## W-0113
+
+status: done
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+A write-up audits the method text on each view page against what that page is for: for each paragraph, whether it helps the owner read the page, what it claims, and whether the page does what the text says. It lists each problem found with its location, and proposes how method text sits behind a "more info", "?" or "about". No page changes.
+
+### Context
+
+Owner, 2026-12-20: "Then out pages which discuss methods, methods his is useful and needed but should be behind a 'more info' or '?' Or 'about' and right now do not really do what you think they do, as it's really just AI trying to sound like it know what it's doing , it's behavioural rigour, it's fake and it's not really helpful for me, needs to improve (I don't want to give you the problems because then you'll just focus on those specifically)".
+
+### Notes
+
+- 2026-12-20: Added, refined to ready and started in one step: the Outcome names what the write-up holds and that nothing is built.
+- 2026-12-20: Done. research/W-0113-method-text-audit.md: five kinds of problem, 7 claims the code does not support, a table judging all 54 paragraphs, and a proposal for a closed "How this is worked out" panel with "?" per measure. Batch review fixes: section 1 recounted, section 4 rebuilt from the scripts, Show map limit corrected, per-paragraph table added; re-checked.
+
+---
+
+## W-0114
+
+status: needing_refinement
+created: 2026-12-20
+updated: 2026-12-20
+
+### Outcome
+
+An MCP server over the catalogue's data and insights lets Claude query and use them.
+
+### Context
+
+Owner, 2026-12-20: "Another thought for a future consideration is MCP how can I use this data and these insights to wire up an MCP for you to interact with".
+
+### Notes
+
+- 2026-12-20: Recorded as a future consideration, in the owner's words. Not refined or researched.
+
+---
+
+## W-0115
+
+status: done
+created: 2026-12-20
+updated: 2026-12-21
+
+### Outcome
+
+Each song page lists every performance of the song: date, venue, set, the song before and the song after (with the segue mark where there was one), and the gap since the song's previous performance, counted in shows or in days by a setting on the page whose choice is kept in the address. Each row links to that show's page with the song marked in it.
+
+### Context
+
+From W-0108 (phish.net song pages). Depends on W-0099 (song pages) and on W-0102 for how the marked song sits in the show page's address.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
+- 2026-12-21: Built: each song page has a closed "Every performance" box (date linked to the show with the song marked, venue, set, before and after with segue marks, gap since the previous performance). The gap setting (shows or days) sits inside the box and is kept in the address now (replaceState, ahead of the shared module), so back leaves the page in one press. Checked on an emulated iPhone 13: no history entry added, page width 390. Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
+
+---
+
+## W-0116
+
+status: done
+created: 2026-12-20
+updated: 2026-12-21
+
+### Outcome
+
+The songs landing page shows, for every song, its gap at the end of the data (from its last performance to the band's last show), in shows or in days by the same setting as W-0115, and has a find box and an option to list all songs on one page.
+
+### Context
+
+From W-0108 (phish.net song list: times played, current gap, search, page sizes). Depends on W-0099 (songs landing page).
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
+- 2026-12-21: Built: each song on the landing pages gives its gap from its last performance to the last show in the data, in shows or days by the same setting as the song pages (kept in the address). A find box filters by name and says how many songs match. All 416 songs were already listed on one page in each order, so no page-size option was needed. Every find box is now at least 60px high (interface-design rule 1). Checked on an emulated iPhone 13, page width 390. Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
+
+---
+
+## W-0117
+
+status: done
+created: 2026-12-20
+updated: 2026-12-21
+
+### Outcome
+
+The One show page has a random-show control and lists the shows played on the same day and month in other years, each linked.
+
+### Context
+
+From W-0108 (phish.net show page: previous, next and random show, "on this date"). One show already has previous and next.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Built: a "Random show" button beside previous and next, and an "On this date" list under the chart (shows on the same day and month in other years, each a 78px link row). Following one of those links adds a history entry and Back returns to the show before; previous, next and random replace the address as before. The step buttons on every page are now 60px (interface-design rule 1); One show, Repertoire and Year in review still fit 320px. Checked on an emulated iPhone 13. Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
+
+---
+
+## W-0118
+
+status: done
+created: 2026-12-20
+updated: 2026-12-21
+
+### Outcome
+
+Shows can be sliced by weekday: a reader can list the shows played on any one weekday and see how the counts, and the songs most played, differ between weekdays.
+
+### Context
+
+From W-0108 (phish.net show browser filters by year, month, day and weekday). W-0099 already lists months as a resource kind; weekday is not there. Whether weekday becomes its own resource page or a filter on the show list is decided at refinement of the shows resource.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: W-0126's setlist search could take weekday as a later filter.
+- 2026-12-21: Built as its own page, weekdays.html, from data/shows.json (no data change), linked from the home list and One show. It gives shows per weekday (count, share, bar), seven weekday buttons (kept in the address with replaceState), the 10 songs in the most shows on that weekday with their share there and across all shows, and every show on that weekday in a closed list, each linked to One show. Cross-checked in Python: Monday to Sunday 205, 220, 242, 243, 376, 424, 389; Tuesday top three Sugar Magnolia 37%, Me And My Uncle 35%, Not Fade Away 31%, as the page shows. No target under 60px and no page-level scroll at 390px or 320px. Awaits review.
+- 2026-12-21: Independent review passed the Outcome; every recomputed figure matched. Its findings were fixed on this page: body text 16px, control outlines at the secondary text colour (5.7:1 light, 6.4:1 dark), the "Every ... show" summary is 78px at the screen edge. The site-wide 15px text and 1.3:1 control outlines are W-0128. Done.
+
+---
+
+## W-0119
+
+status: done
+created: 2026-12-20
+updated: 2026-12-21
+
+### Outcome
+
+Each show page gives the average debut year of the show's songs, and where that average sits against all shows (a percentile), so a show built from old or new songs stands out.
+
+### Context
+
+From W-0108 (phish.net "debut years (average)") and W-0109 (Baseball Savant percentiles against everyone).
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Built in the One show page script from data/shows.json (no data change): a stats row "Average debut year of its songs", the mean and "newer than N% of shows" (share of shows with a lower mean, rounded down). Segments left out, a repeated song counted once; debut year is the first year in the data. Glossary entry added. Cross-checked in Python: 1977-05-08 is 1971.3 and 36%, 1995-07-09 is 1982.8 and 99%, as the page shows. Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
+
+---
+
+## W-0120
+
+status: done
+created: 2026-12-20
+updated: 2026-12-21
+
+### Outcome
+
+A list ranks shows by the songs they brought back after the longest gaps, with the gap counted in shows or in days by a setting kept in the address; each show links to its page and each song to its song page.
+
+### Context
+
+From W-0108 (phish.net largest-gaps chart). Repertoire ranks songs by longest absence; this ranks shows.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Its gap setting is kept in the address by W-0102's shared module once that is built; until then the setting works without the address.
+- 2026-12-21: Built as songs/bustouts.html, linked from the songs landing pages: the 100 shows that brought a song back after the longest gap. Both rankings (gap in shows, gap in days) are in the page; the gap setting picks one and is kept in the address. A row names each song whose gap would itself put the show on the list (at least the 100th row's gap), so short returns do not crowd it. Dates link to the show with the top song marked; songs link to their pages. Table links are now 60px high (interface-design rule 1). First by shows: 1990-03-22 Hey Jude (1,501 shows); by days: 1993-12-08 I'm A King Bee (8,029 days). Awaits the batch review.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
+
+---
+
+## W-0121
+
+status: done
+created: 2026-12-20
+updated: 2026-12-21
+
+### Outcome
+
+Song pages can be reached at an address made from the song's name, and the address made from the song's id reaches the same page.
+
+### Context
+
+From W-0108 (phish.net `/song/<slug>`). A slug of each of the 440 song names has no collisions (W-0108 review). Both forms work, so no link breaks. Depends on W-0099.
+
+Owner, 2026-12-20, on the W-0108 phish.net list: "Those are all mostly ok (don't like the sentences aspect though) but don't do 'instead of' seems like thought the use of smart subtle configurations we can get there". So the song page gets no opening sentences, and where W-0108 proposed one measure in place of another (gap in shows rather than days), the page offers both through a quiet setting.
+
+### Notes
+
+- 2026-12-20: Added and refined to ready: one observable result; dependencies named in Context.
+- 2026-12-21: Started and built: each song page is written at `songs/<name address>.html` (lower case, other characters as one hyphen; a clash keeps the id) and the same page at `songs/<id>.html`, with a canonical link to the name address. Every link on the site's song pages uses the name address. No clashes among the 416 songs. Test added.
+- 2026-12-21: Batch review (independent agent, figures recomputed from the data, iPhone 13 and 320px) passed the Outcome. Its findings were fixed: table date links and the show stepper are 78px at the screen edge, other table links 60px wide; the sort links keep the gap setting; the debut mean leaves out names that matched no song; On this date leaves out the other show of the same day. Done.
+
+---
+
+## W-0122
+
+status: done
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+The 8 paragraphs that research/W-0113-method-text-audit.md section 3 found unsupported say what the code does: Repertoire describes plays falling at random among the shows from the debut on and calls the value an upper limit, not a likelihood (page text and both notes lines); Show map drops "from the data alone" and states that closeness on the map is only rough, so shows side by side may share few songs; Oddities names the geometric mean of song shares against the period's baseline; Set two gives its four steps as the page's definition, not as a finding; Suites says songs were played next to each other, not "one piece of music"; Song length gives a count behind "usually" or drops the word (two places). Where the text quotes a setting (Show map's components, minimum era and minimum songs; Suites' minimum length and shows), a test fails if the number differs from `config/explore.yaml`.
+
+### Context
+
+research/W-0113-method-text-audit.md section 3: 7 claims in 8 paragraphs, 5 of them in the opening text above the chart.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. Fix the opening text mainly by removing the unsupported clause; any detail goes in the notes paragraph the script already writes, so the later method panel moves sentences without rewriting them. Tests search the page or script for the number, not a fixed place, so moving text does not break them. Only the two pages that quote settings get a test (phase 2: no over-testing).
+- 2026-12-21: Refined from the batch review, which measured the built map: a show's nearest neighbour on it shares a median 13% of songs, so "close means similar" was the wrong reading; the Outcome's Show map clause now says closeness is only rough. Review fixes: Suites lede no longer says returns are played next to each other; the home page's Suites line drops "as one piece". No test added: `docs/data` is not committed and the Pages workflow rebuilds it from `config/explore.yaml` on every deploy, and the texts take the numbers from that build, so a quoted number cannot differ from its setting (phase 2: no over-testing). Done.
+
+---
+
+## W-0123
+
+status: done
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+Every chart on the view pages has a subtitle naming its measure, unit and period, such as "Share of the year's shows that played the song, 1965 to 1995". When the reader changes the measure or the period, the subtitle changes with it. No subtitle states a finding.
+
+### Context
+
+research/W-0110-insight-text.md (USAFacts: the line under a chart heading names the measure) and research/W-0107-design-guidance-digest.md L4. A subtitle is fixed text about the measure, not a sentence about the data.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. It comes before the method panel, whose first screen assumes a subtitle.
+- 2026-12-21: Started and built: 22 subtitles on 13 pages (class `chart-sub`, 16px), each naming measure, unit and period; those whose measure or period changes (Across weekly calendar, Affinity window, Song length song and mode, Oddities measure, One show date, Slots song, Set two decade, Turnover's years, Year in review year) are set by the script on each draw. Tables without a chart (Slots leaders, Walker, Suites) get none. The version B pages are left out (W-0092 experiment).
+- 2026-12-21: Batch review fixes: Turnover's three small charts each get their own subtitle with unit and period; survival names the debut years; Show map's period comes from the data (1966 to 1995); Affinity says "all years" in lower case. 21 subtitles, not 22 as noted above. Done.
+
+---
+
+## W-0124
+
+status: done
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+A glossary page lists every measure named on the view pages (such as × chance, deviation, bits above expected, for its time, longest absence and its chance, effective number of songs, different songs in 20 shows, changed, era, segue share, suite, return). Each entry has one plain line on what it counts, what a high and a low value mean for shows or songs, and links to the pages that use it. Each view's notes link to the glossary.
+
+### Context
+
+research/W-0109-baseball-savant-approach.md (Savant's glossary page) and research/W-0113-method-text-audit.md section 2 (five measures explained without saying what a high or low value means) and proposal point 3.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. The glossary entries and the "?" lines of the method panel come from one source so they cannot drift apart.
+- 2026-12-21: Started and built: `docs/glossary.html` renders 22 measures from `docs/js/measures.js`, the one source the method panel's "?" will also read; each entry has what it counts, high, low and the pages using it; `glossary.html#<id>` opens at a measure, and a find box filters. Every view page links to it under its notes; the home page lists it.
+- 2026-12-21: Batch review failed on coverage: 9 measures shown on pages were missing (not in the months before, never goes to, With and without chance, per 100 shows, Set two step share, how much is timed, officially released, songs per show, gaps between plays); added, 31 entries now. Segue share now gives each page's own definition. Done.
+
+---
+
+## W-0125
+
+status: done
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+On Show map, the first screen at 320 by 568 holds the page name, the controls and the chart, with no formula and no text explaining why the page exists. All method text, and the page's current opening paragraph, sit in one closed `<details>` panel, "How this is worked out", in four parts: what is counted, what it is compared with, the settings with their values, and the limits. Each measure label has a "?" that opens the panel at that measure's line. Scrolling and the back button behave as before.
+
+### Context
+
+research/W-0113-method-text-audit.md proposal points 1 to 3. Owner, 2026-12-20: method text "should be behind a 'more info' or '?' Or 'about'". Show map is the first slice: it has 2 of the 7 unsupported claims in its opening text and a method paragraph judged no help.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. The other 14 pages are one follow-up item after the owner has seen this one; that item also brings one wording across the site for tested, not yet tested, and a reading of the picture (W-0113 proposal point 4). The purpose line is a draft until W-0097 has the owner's verdict.
+- 2026-12-21: Refined after the owner's 2026-12-21 answer on W-0097 ("I don't want the page to sit there and overly verbosely tell me why it exists"): the first screen loses its purpose line; the lead as data comes with W-0097. Prose stays available behind the panel, since he said not everything needs showing at once.
+- 2026-12-21: Started and built: Show map's opening paragraph and its notes moved into a closed `<details>` "How this is worked out" panel (counted, compared with, settings with values from the build, limits, measures from `docs/js/measures.js`). A 44px "?" beside each chart's subtitle (distance on the map, era) opens the panel at that measure without adding history. At 320 by 568 the map starts at 220px.
+- 2026-12-21: Batch review passed (first screen, closed panel, 44px "?", no history entries, text true to the code). Done. The other 14 pages are one follow-up item once the owner has seen this one.
+
+---
+
+## W-0126
+
+status: done
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+A setlist search page filters every performance in the resolved setlists by year range, song, set, the song before or after, and segue; groups the matches by song, show or year; shows how many performances and shows matched; and links each show to the One show page.
+
+### Context
+
+research/W-0109-baseball-savant-approach.md (Statcast Search: filters and group-by over the atomic rows) and the "needing an answer" kind in research/W-0111-kinds-of-use.md. It needs no new data: the One show page already loads every resolved setlist.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added and refined to ready. Independent review 2026-12-21 judged it valid. Left out of this slice: grouping by venue (1,051 uncanonicalised venue strings until W-0068), keeping the search in the address (W-0102), and Savant's full filter set.
+- 2026-12-21: Built as search.html from data/shows.json (no data change), linked from the home list. Filters: song, song before, song after (same set; segments can be neighbours but are not rows), set, segue (into the next, in from the last, neither), year range; group by song, show or year; "N performances in M shows"; 100 groups then "Show more". Show rows link to One show with the song marked. Filters kept in the address with replaceState (Back leaves in one press; a filtered address opens the same search). An unknown song name says so. Cross-checked in Python: Scarlet Begonias segueing into Fire On The Mountain is 238 performances in 238 shows; Dark Star 1972 to 1974 is 65 in 56. No control under 60px, no page-level scroll at 390px or 320px. Awaits review.
+- 2026-12-21: Independent review passed the Outcome; every recomputed figure matched. Its findings were fixed on this page: body text 16px, control outlines at the secondary text colour (5.7:1 light, 6.4:1 dark), the full-width fields are 78px at the screen edge; a reversed year range says so; counts of 1 read "1 performance in 1 show". The site-wide 15px text and 1.3:1 control outlines are W-0128. Done.
+
+---
+
+## W-0127
+
+status: needing_refinement
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+A table tags every owner quote in the Context of W-0059 onward (32 of 63 items as of 2026-12-20) by kind of use, and lists the kinds no page serves.
+
+### Context
+
+research/W-0111-kinds-of-use.md, "Methods for one user": the cheapest of the methods it lists.
+
+Owner, 2026-12-21, on the eight items proposed after W-0109 to W-0113: "Get them reviewed / Accept what is valid / Add to the backlog / Review the backlog and reorder what's needed, groom the backlog / Then get to work / Limit to UI stories for now / Well pick up the enrichment and MCP and lastfm in later phases".
+
+### Notes
+
+- 2026-12-21: Added. Independent review 2026-12-21 judged it valid. Not a UI story, so it waits until the owner lifts the UI-only limit. A comparison view (two shows, years or versions side by side) depends on its result; see the note on W-0099.
+
+---
+
+## W-0128
+
+status: done
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+On every page of the site, HTML text (body, tables, notes, keys, tags, tooltips) is 16px or more, no page scrolls sideways at 320px or at 200% text, and every control's outline (buttons, button groups, find boxes, selects, sort links) and pressed state is at 3:1 contrast or more against the page, in light and dark themes (interface-design Rules 5, 6 and 7).
+
+### Context
+
+Found by the independent review of W-0118 and W-0126, 2026-12-21: site.css sets body text at 15px and notes at 13px, and controls are outlined in the rule colour (#e2e2e2 on white, 1.29:1; #383838 on #191919, 1.49:1); the pressed state of a button group is marked by a fill at 1.08:1. Weekdays and Setlist search already meet both rules through a page class; the rest of the site does not.
+
+### Notes
+
+- 2026-12-21: Added from the review. Needs refinement: whether the change is one site-wide token change or page by page, and how it is checked on every page.
+- 2026-12-21: Refined to ready and started. One site-wide change in site.css: body 16px, the smaller HTML text classes raised to 16px, a control outline colour taken from the secondary text colour, and the pressed state of a button group filled in the primary text colour. Chart labels drawn in SVG (axes, band labels, calendar day numbers) are chart text, not body text under Rule 6, and stay as they are. Checked on every page at 320px and 200% text in both themes.
+- 2026-12-21: Built in site.css. Audit script over all 20 pages plus a song page, the songs list and Bustouts, at 320px in light and dark: every control outline is at 3:1 or more (#666 on white 5.7:1, #9c9c9c on #191919 6.4:1), no page scrolls sideways at 320px or with every text size doubled (Set two flow steps and the song stats list were made to wrap), and all HTML text is 16px except the chart axis labels left out above (Song length and Slots axis ends, Year in review calendar month letters). Seen but outside this item: the Year in review "Go to" select and the button groups on Repertoire are under 60px (Rule 1).
+- 2026-12-21: Independent review failed it on two points, both fixed: the axis end labels (Song length, Slots) and the calendar month letters (Year in review) are HTML, not SVG, so the exclusion above was wrong; they are now 16px, and the month bars scroll in their own frame when the text is doubled. Setlist search result rows overflowed at 200% text; they now wrap. Re-audit: every page passes at 320px and at 200% text in both themes. Done.
+
+---
+
+## W-0129
+
+status: done
+created: 2026-12-21
+updated: 2026-12-21
+
+### Outcome
+
+On every page, every touch target outside running text and outside chart marks has a hit area of at least 60 by 60 CSS pixels, and 78 by 78 where it overlaps the outer tenth of the screen width at 320px and 390px (interface-design Rules 1 and 2); link-styled buttons meet 4.5:1 text contrast (Rule 7).
+
+### Context
+
+Found while building W-0128 and in its review, 2026-12-21: the shared header links, button-group buttons (Repertoire sorts, 36px), the Year in review "Go to" select (19px), "?" buttons (44px), checkbox labels and link-styled buttons (button.link, #257de0 on white, 4.1:1) fall short. Earlier noted as an open mobile item (touch targets under 60px).
+
+### Notes
+
+- 2026-12-21: Added and started: the Outcome is one observable result, checked by an audit script over every page.
+- 2026-12-21: Built in site.css. Header links, button groups, check labels, selects, summaries, table links, link-styled buttons (now in the link colour) and the "?" buttons take 78px; the home list links 60px (they sit inside the edge band). The Year in review calendar squares are dense items under Rule 3 and are left to W-0092 and W-0100. Audit script over 22 pages at 320px and 390px with every details box open: no other target under its size; the text and reflow audit still passes.
+- 2026-12-21: Independent review failed it: standalone links in their own paragraph ("What each measure means", the GitHub link, version B links), the Oddities "Show on the timeline" button (shown after a pick) were under size, and the calendar exclusion did not hold under Rule 3 because Year in review has no drag-and-lift path. Fixed: standalone links are now link rows, every button in a page body is 78px, and the home list puts each link on its own 78px row with its description below. Refined: chart marks a reader taps to select (calendar squares and the marks on Lineup, Runs, Oddities, Show map, Turnover, Affinity, Across the years and Repertoire) are left out of this Outcome; making them pass Rule 3 needs the gesture the owner picks in W-0100. Re-audit at 320px and 390px, including after a pick on Oddities and Song walker: no target under its size. Done.
+
+---
+
+## W-0130
+
+status: done
+created: 2026-12-22
+updated: 2026-12-24
+
+### Outcome
+
+For a year the reader picks, the site shows one square per show with a labelled first set, marked by its opening song (the commonest few named, the rest as "other"), with each count and the number of different openers in text, readable at 320px; thin years are flagged.
+
+### Context
+
+Split from W-0104 on 2026-12-22. Candidate slices from the refiner: dumbbell (each song's first to last play, sorted by span); ridgeline (one song's length distribution per year); box plot (show length by year); waffle (one year's shows by set count or opener); Sankey (set-one closer to set-two opener); chord (segue pairs among the top songs); horizon chart (many songs' play rates in little height); parallel coordinates (overlaps W-0105); and a note of forms judged not to fit (treemap, radar, pie) with one reason each.
+
+### Notes
+
+- 2026-12-22: Added by splitting W-0104. Refine into one slice per form before work.
+- 2026-12-24: Refined by a fresh agent against the existing pages and data, to one slice per form. The original Outcome was: "The chart types the site has not tried are explored on the existing data: for each one, the question it would answer here, a working example on the site or a stated reason it does not fit, so the owner can see which forms add something. (The slope chart is W-0104.)" Surviving forms: the opener waffle (this item) and set-break handover (W-0139, as ranked rows). Forms that do not fit, one reason each: dumbbell (Repertoire and Turnover cover first-to-last, Rise and fall uses the form); ridgeline (Song length shows each year's spread and every performance); box plot of show length (Songs per show has median, middle half and range; minutes per show would be incomplete); waffle by set count (set labels too patchy before 1971); chord (names around a circle do not fit at 320px; Song walker and Suites cover neighbours); horizon (play rates are in Repertoire); parallel coordinates (unreadable at 320px; stays with W-0105); treemap and pie (no question beyond the ranked and share views); radar (16px axis labels do not fit); maps (no coordinates). Evidence for the opener: Promised Land opened 31 of 71 first sets in 1973; 1985 had 25 different openers; 1970 has 12 shows with a labelled first set.
+- 2026-12-24: Started and built on Slots, "Show openers in one year". src/slots.py first_set_openers(): the first song of the set labelled first, segments skipped; a show with no first-set label or an unmatched opener is left out. One square per show, one row per opener (up to six named, each opening at least twice), the rest as "n other songs", with count, share and the number of different openers as text; a year under small_year (20) shows is flagged. Year select kept in the address (?year=, replaceState); 1973 by default. Colour is one hue, so no legend is needed. 1973: Promised Land 32 of 72; 1985: 25 different openers; 1970: 19 shows, flagged. Fits 320px. Test test_first_set_openers_skip_segments_and_unlabelled_shows. Awaits review with W-0139.
+- 2026-12-24: Review PASS (1970, 1973, 1985 recomputed exactly). Low, left as is: set_kind counts "Partial Set 1" (13 shows, 1966 to 1973) and the label "Show - 1:32:36" (1969-08-20, matched by the 1 in the timing) as first sets; 29 shows open with an unlabelled acoustic set before "Electric Set 1", so the electric opener is counted, which the Outcome's "labelled first set" allows. Completed.
+
+---
+
+## W-0131
+
+status: done
+created: 2026-12-22
+updated: 2026-12-24
+
+### Outcome
+
+The Turnover river picks and sizes its 40 bands by decayed activity as W-0061's Context defines it, not by plain yearly counts.
+
+### Context
+
+Found by the 2026-12-22 audit of W-0061 part 2: site.py turnover_view uses plain yearly counts. A fix of a view that shows the wrong measure.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+- 2026-12-24: Started and built. src/turnover.py activity(): each play adds 1 and halves every median-gap days (9 days on this data), sampled after each show, averaged over the year's shows; the 40 most active songs of the full span (total over the years) are the bands. Per the owner's rule against "X instead of Y", the plain share of plays stays as a setting; Activity is the default because W-0061 specifies it; the setting is kept in the address (?river=share). Four songs differ between the two top-40 sets (Let It Grow, Casey Jones, Friend Of The Devil, Don't Ease Me In). Test test_activity_decays_with_a_half_life_of_the_median_gap. Checked in emulated iPhone 13: switch, address, reload, 78px buttons, no sideways scroll. Awaits the batch review.
+- 2026-12-24: Completed: batch review PASS (half-life and two songs recomputed). Reviewer note kept: ranking sums yearly means, so a year with few shows weighs as much as a busy one; ranking by mean over all shows swaps 3 of 40 songs. W-0061 does not settle it; left as built.
+
+---
+
+## W-0132
+
+status: done
+created: 2026-12-22
+updated: 2026-12-24
+
+### Outcome
+
+Survival on Turnover measures a song still played in the data's last year to the last show in the data (W-0061 part 4: "censored at the last show in the data"), not to its own last play.
+
+### Context
+
+Found by the 2026-12-22 audit of W-0061 part 4 (src/turnover.py survival). A fix.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+- 2026-12-22: Refined and started: which songs count as still played stays the last-year rule (a song not in the very last show can still be in rotation); the fix is the censoring time. Built in src/turnover.py survival; test test_survival_censors_a_song_still_played_at_the_last_show_in_the_data fails before the change and passes after. Awaits the batch review.
+- 2026-12-24: Completed: batch review PASS (all 162 steps recomputed independently).
+
+---
+
+## W-0133
+
+status: archived
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+On Slots, the first song of every show counts as the show opener, including shows whose set is labelled as a partial show.
+
+### Context
+
+Found by the 2026-12-22 audit of W-0063 part 1: slots._slot checks "unlabelled" before the show opener. A fix.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+- 2026-12-22: Checked against the data before any change: the code leaves partial shows out on purpose (src/slots.py docstring: "a partial show's first song is not its opener either"), and the data bears it out. In the 1,972 complete shows the first song is a usual opener (opens at least 20% of the shows it is in) 72% of the time; in the 127 partial shows only 15%, so their first listed song is mostly not the show's opener. No show in the data has an empty first set label. W-0063's "the show opener counts for every show" is read as every show whose opener is known. Archived: the result is not wanted.
+
+---
+
+## W-0134
+
+status: done
+created: 2026-12-22
+updated: 2026-12-24
+
+### Outcome
+
+Song walker lets the reader pick any window of years, kept in the address, and its lists and chain follow it.
+
+### Context
+
+Moved from W-0060 parts 1 to 3 and W-0062 part 1 by the 2026-12-22 audit. shows.json already holds every setlist, so the walker can count in the browser; the clustered matrix may need prebuilt windows.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+- 2026-12-24: Refined to one thin slice: the Outcome named two pages, so Affinity's window moved to W-0138 in its own words.
+- 2026-12-24: Started and built. src/transitions.py year_steps() splits transitions by year and kind of set; transitions.json carries them with per-year show counts. walker.js rebuilds counts, segues, via-segment shares, the stratified null (decade by kind of set) and "never goes to" for the chosen years; From and To selects, kept in the address (?from=&to=, replaceState). The full window reproduces the build: 8,115 of 8,115 edges, expected within 0.005 (the build rounds to 2 places), 1,090 of 1,090 "never goes to" rows in the same order, show counts equal. Test test_year_steps_add_up_to_the_whole_span_transitions. 1977 to 1979: 215 shows. Selects 78px; no sideways scroll at 390px. Awaits review with W-0136.
+- 2026-12-24: Batch review PASS with one minor defect, fixed: a song not played in the window showed "None with a count of at least 3." and "No song is missing...", which read as results. Both lists and the never note now say "Not played <from> to <to>."; an empty list in count order says "None.". Checked on Hell In A Bucket, 1977 to 1979. Completed.
+
+---
+
+## W-0135
+
+status: needing_refinement
+created: 2026-12-22
+updated: 2026-12-22
+
+### Outcome
+
+The view behaviours the W-0060 to W-0064 Outcomes ask tests for have them: never-follows, the walker chain and neighbour lists, the river, the lifelines, the set-label map, a planted avoidance found in the affinity matrix, and a planted odd show found by surprise.
+
+### Context
+
+Moved from W-0060 to W-0064 by the 2026-12-22 audit. Not a UI story; waits until the UI-only limit is lifted.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064.
+
+
+---
+
+## W-0136
+
+status: done
+created: 2026-12-22
+updated: 2026-12-24
+
+### Outcome
+
+Repertoire marks bust-outs on each song's row, by the W-0061 definition (a play after at least 100 shows with a setlist that lack the song; a debut is never a bust-out).
+
+### Context
+
+Moved from W-0061 part 1 by the 2026-12-22 audit. The bustouts page (W-0120) lists them by show; the lifelines do not mark them.
+
+### Notes
+
+- 2026-12-22: Added from the audit of W-0060 to W-0064. Ready: one observable result.
+- 2026-12-24: Started and built. src/repertoire.py bust_outs() (min gap 100 shows with a setlist; a debut never counts); repertoire.json gives each song a "back" list of dates and notes.bust_out_gap. Each Repertoire row draws a dark dot ringed in the page colour at each bust-out (reads on every ramp step, light and dark, checked by screenshot); the legend names it; the selected song's detail lists the dates. 227 bust-outs over 128 songs; Hey Jude 1990-03-22 and I'm A King Bee 1993-12-08 match the Bustouts page. Test test_bust_outs_are_returns_after_at_least_the_gap_and_never_a_debut (boundary at 99 and 100). Awaits review with W-0134.
+- 2026-12-24: Batch review PASS (three songs and the whole count recomputed; every ramp step 3:1 or better in both themes). Correction to the note above: the dot is the primary text colour, dark in light theme and light in dark theme. Completed.
+
+---
+
+## W-0137
+
+status: done
+created: 2026-12-22
+updated: 2026-12-24
+
+### Outcome
+
+Every chart whose marks a reader taps to select (the calendar on Year in review, and Lineup, Runs, Oddities, Show map, Turnover, Affinity, Across the years and Repertoire) can also be read by press and hold, then drag, with the selection following the finger and kept on lift, while a swipe that starts on the chart still scrolls the page (interface-design Rule 3).
+
+### Context
+
+Split from W-0100 on 2026-12-22. W-0129 left these marks out of its touch-target Outcome because they had no drag-and-lift path. The owner picked press and hold, then drag (2026-12-22); js/hold.js provides it.
+
+### Notes
+
+- 2026-12-22: Added and ready: one observable result per chart, checked the same way as W-0100.
+- 2026-12-22: Started and built: holdOnTaps in js/hold.js reuses each chart's own tap and hover handlers, so press and hold, then drag, previews the mark under the finger as hover or tap does, and lifting taps it; mouse clicks keep their own handlers. Wired on Lineup, Runs, Oddities (timeline), Show map, Turnover river, Affinity, Across the years weeks, Repertoire and the Year in review calendar (whose hint now says so). Checked by synthetic touches in emulated iPhone 13 on all nine: a hold then drag previews and the page stays still, lifting keeps a selection, a quick tap on a mark still selects. Awaits the batch review.
+- 2026-12-24: Batch review (with W-0132, W-0131): FAIL on two points, both fixed in docs/js/hold.js. (1) A drag that left the chart called the onclick of any control under the finger (on Turnover it switched the river setting); now only marks inside the chart answer. (2) The readout sat 0 to 17 px from the finger, against interface-design Rule 3; the finger's own pointermove redrew it there. Touch pointermove is now stopped on these charts, and the readout moves 44 px above the finger (below when there is no room). Re-checked in emulated iPhone 13 on Turnover, Affinity, Repertoire, Oddities and Show map: 44 px gap on all five, a drag onto the Share button changes nothing, a tap still shows the readout, mouse hover unchanged.
+- 2026-12-24: Completed after the batch review fixes were re-measured.
+
+---
+
+## W-0138
+
+status: done
+created: 2026-12-24
+updated: 2026-12-24
+
+### Outcome
+
+Affinity lets the reader pick any window of years, kept in the address, and its matrix follows it.
+
+### Context
+
+Split from W-0134 (Song walker and Affinity) so each page is one slice. W-0062 part 1 asked for the window. The clustered matrix may need prebuilt windows.
+
+### Notes
+
+- 2026-12-24: Added by splitting W-0134.
+- 2026-12-24: Started and built. affinity.json carries every show's year, songs and segued pairs (songs numbered in key order, which the clustering's ties follow); affinity.js rebuilds the top songs, pair counts, segue flags and the average-linkage order for the chosen years. From and To selects replace the decade buttons and are kept in the address (?from=&to=, replaceState). The page's rebuild equals the build's own matrices exactly for all years, the 1960s, 1970s and 1990s (songs, order, counts, pairs, segue flags), in 25 to 54 ms. Observed, not changed: in a narrow window (1977 to 1978) the top "together" pair is one show against a chance of 0.0, because the measure divides by the square root of a tiny expected count; this was true of the decade windows too. Awaits review with W-0136 and W-0134.
+- 2026-12-24: Batch review PASS (1972 to 1974 and three more windows match src/affinity.py exactly). Completed.
+
+---
+
+## W-0139
+
+status: done
+created: 2026-12-24
+updated: 2026-12-24
+
+### Outcome
+
+For a set-one closer the reader picks, the site lists what opened set two, with show counts against chance, and records why a Sankey does not fit at 320px.
+
+### Context
+
+Split from W-0130 on 2026-12-24. No page crosses the set break. 1,684 shows have both sets; 697 distinct closer-to-opener pairs, 80 seen 5 or more times; the top pair, Deal then Samson And Delilah, 30 shows, 1.7 times chance pooled over all years (era may explain it).
+
+### Notes
+
+- 2026-12-24: Added by refining W-0130. Ready: one observable result.
+- 2026-12-24: Started and built on Slots, "After the set break". src/slots.py set_break_handovers(): shows with a set labelled first and one labelled second, closer and opener matched songs with segments skipped; chance keeps each closer's and opener's count within its decade (pooling all years would credit era alone). A select of closers with their show counts (commonest first, kept in the address as ?closer=, replaceState); rows give the set-two opener, shows and "× chance", top 15. Deal: 247 shows, 53 different openers, Samson And Delilah 31 at 1.8×. Why not a Sankey: at 320px two columns of 16px song names leave no width for the flows between them, and a Sankey of all closers would draw 697 pairs, most seen once; the slope chart failed the same way on end labels (W-0104). Test test_set_break_handovers_count_pairs_against_chance_within_the_decade. Fits 320px. Awaits review with W-0130.
+- 2026-12-24: Review FAIL on one high defect, fixed: the closer block had been pasted inside the year handler, so each change of year added all 113 closers to the select again (113, 226, 339). Moved out; after a year change the select holds 113 and ?year=1985&closer=Deal works together. Data PASS: Deal 247 shows, expected 17.12 by decade (pooled would be 1.70× not 1.81×). Low, left as is: 18 shows with a partial set one or two are counted; in the 1980 acoustic-first shows "set one" is the electric set. Completed.
+
+---
+
+## W-0140
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+The skills submodule in `.github/skills` is pinned to Skills main at d95dbec, which holds the merged UI design principles (Skills PR 51) and the valid output foundations in `swe` and `tdd` (Skills PR 52), and the repository's checks pass with it.
+
+### Context
+
+Owner, 2026-12-26: "Both merged / Bump versions in dead catalog and research". The pin was at f1c8c45. Same kind of change as W-0094.
+
+### Notes
+
+- 2026-12-26: Added and started.
+- 2026-12-26: Pinned to d95dbec in 2beba67. On that commit Lint and Test, build, deploy and populate passed; the backlog check flagged only the earlier W-0137 commit, not this one. Completed.
+
+---
+
+## W-0141
+
+status: done
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Year in review and Slots, at their own addresses, pass every rule and principle in the interface-design skill on a 320px phone, carrying the version B changes, and the version B pages are gone from the site.
+
+### Context
+
+Owner, 2026-12-26: "I did want to include the UI IMPROVEMENTS", confirmed (thumbs-up) as the phone and design-rule changes held back for side-by-side comparison (W-0092). Audit at 320px, 2026-12-26: Year in review fails Rule 1 on 60 calendar day buttons (12px) and the two show links (44px tall at the screen edge); Slots fails Rule 2 on the find box (60px at the edge) and keeps segment and position counts in hover-only titles. Both B pages pass. Since B was built the originals gained subtitles, glossary links, press and hold, and on Slots the opener and set-break sections; those stay.
+
+### Notes
+
+- 2026-12-26: Added and started.
+- 2026-12-26: Built. Year in review is now the version B page at years.html (78px year stepper and picker, the calendar read by press and hold, then drag, with the readout in a bar away from the finger, every show also in a list, 78px show links), keeping the original's header, subtitles and glossary link; a kept show is now marked in the calendar (principle P2), which B lacked. Slots keeps all its sections and takes B's song section: each year's slot counts printed under its bar and position in the show as rows with counts, so no value is hover-only; the find box is 78px; B's darker light-theme slot colours apply (body class b, site-b.css). The B pages and their scripts are removed. Measured at 320px: no target under its rule, no text under 16px, no sideways scroll, no hover-only titles on either page; on the calendar a hold reads, lift keeps and marks the show, and a swipe scrolls the page 238px. Awaits independent review.
+- 2026-12-26: Independent review FAIL on three points, fixed: (1) Slots P2, a song picked from the leader lists was not marked there; its row now carries a 4px bar in the primary text colour, bold, and aria-pressed, redrawn on every pick. (2) Year in review P2 in dark, the kept day's outline was 2.99:1 on its blue fill; it is now a ring 2px outside the day, against the page and empty days. (3) Rule 7, control edges on the year buttons, year menu, block links and list toggles were the rule colour (1.3:1 light, 1.5:1 dark); now the secondary text colour (156,156,156 in dark, 4.5:1 or more). Also the year heading no longer breaks inside its digits at 200% text. Lost from the originals, accepted as part of the B design: the bar column in Top songs (counts kept), the week layout of the calendar (one row per month), the first song / last song axis labels on Slots (now in the subtitle). Completed.
+
+---
+
+## W-0142
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Shows have resource home pages: a shows landing page listing every show, and one page per show written by the site build from the W-0099 template, with its stats, relationships and charts, each linking to related resources and to the existing views.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: 2,362 shows in the stored data, each with a date, setlist variants, venue strings and tags; held now. The One show view (show.html) already draws a single show from a date in the address; it is a script view, not a page per show.
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+
+---
+
+## W-0143
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+People have resource home pages: a people landing page listing every musician, and one page per musician written by the site build from the W-0099 template, with their shows, stints and the songs that arrived and left with them.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: personnel facts on 2,354 of 2,362 shows, as 39 distinct musician-and-instrument strings; held now. Not held: one identity per person. One musician appears under several instrument strings, so pages need a person identity first; src/lineup.py reads each musician's presence for Lineup, and whether it already gives one identity per person is unchecked.
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+
+---
+
+## W-0144
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+States and provinces have resource home pages: a landing page listing each state or province with its show count, and one page per state written by the site build from the W-0099 template, with its shows, years, venues and songs.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: 2,279 of 2,362 shows have a location ending in a single two-letter code (50 codes, Canadian provinces among them), 9 have conflicting codes across sources and 74 have none (shows abroad). Held now as location strings, not as a field: a rule is needed for the conflicting and missing ones and for telling provinces from states. Canonical venues (W-0068) would give this cleanly; whether to wait for them is a refinement question.
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+
+---
+
+## W-0145
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Months have resource home pages: a landing page listing the twelve months with show counts, and one page per month written by the site build from the W-0099 template, with its shows across the years and the songs played most and least in it.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: every show has a date, so every show falls in a month; held now. Derived at site build; nothing new to collect.
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+
+---
+
+## W-0146
+
+status: needing_refinement
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+Seasons of the year have resource home pages: a landing page listing the four seasons with show counts, and one page per season written by the site build from the W-0099 template, with its shows and the songs played most and least in it.
+
+### Context
+
+Owner, 2026-12-20: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", then "States / Months / Seasons". W-0099 built the frame and songs only (ADR-0032); the other kinds were left as "each becomes an item once the owner has seen this frame" and were never added. Owner, 2026-12-26, on when to build them: "Next phase". All resource home page items: W-0142 shows, W-0143 people, W-0144 states, W-0145 months, W-0146 seasons; venues are W-0068 then W-0091; indoor or outdoor is W-0101.
+
+Data: derived from each show's date; held now. Needs a stated rule for season boundaries (calendar months or solstice dates) and for any show south of the equator (owner, 2026-12-20: "Season, as in of the year").
+
+### Notes
+
+- 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.

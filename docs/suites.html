@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suites and returns · Dead Catalogue</title>
+  <meta name="claude:search" content="Lists of Grateful Dead suites, runs of three or more songs played in the same order in many shows, and returns, songs played again later in the same show with the songs in between. Search by song and sort by shows or length.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="songs/index.html">Songs</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html" aria-current="page">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="lengths.html">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Suites and returns</h1>
+    <div class="lead" id="lead" data-page="suites" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede" id="lede">A suite is a run of songs played back to back, in the same order, in many shows. A return is a song the band came back to later in the same show. A suite shows which songs were played next to each other, show after show; a return shows which songs came back within one show.</p></details>
+
+    <div class="controls" role="group" aria-label="View options">
+      <span class="seg" role="group" aria-label="Show">
+        <button type="button" data-tab="suites" aria-pressed="true">Suites</button>
+        <button type="button" data-tab="returns" aria-pressed="false">Returns</button>
+      </span>
+      <span class="seg" role="group" aria-label="Sort" id="sorts">
+        <button type="button" data-sort="shows" aria-pressed="true">Most shows</button>
+        <button type="button" data-sort="length" aria-pressed="false">Longest</button>
+      </span>
+      <label class="check">Find <input type="search" id="find" class="find" placeholder="song name"></label>
+    </div>
+
+    <section id="suites">
+      <h2 id="suites-head"></h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Suite</th><th class="num">Shows</th><th></th><th>Years</th></tr></thead>
+        <tbody id="suite-rows"></tbody>
+      </table></div>
+    </section>
+
+    <section id="returns" hidden>
+      <h2 id="returns-head"></h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Song</th><th class="num">Shows</th><th>Years</th><th>Commonest songs between</th></tr></thead>
+        <tbody id="return-rows"></tbody>
+      </table></div>
+    </section>
+
+    <div class="notes" id="notes"></div>
+    <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
+  </main>
+  <script src="js/suites.js"></script>
+  <script src="js/lead.js"></script>
+</body>
+</html>

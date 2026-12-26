@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lineup · Dead Catalogue</title>
+  <meta name="claude:search" content="Grateful Dead lineup: each musician's stints, lineup changes dated at the exact show, the songs that arrived and left with each keyboard player, and Bruce Hornsby's shows against the other shows of the same months.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="songs/index.html">Songs</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html" aria-current="page">Lineup</a>
+    <a href="lengths.html">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Lineup</h1>
+    <div class="lead" id="lead" data-page="lineup" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede">Who was in the band at each show, read from the personnel facts. Each change is dated at the show where it happened, and each keyboard chair shows the songs that arrived and left while that player sat in it.</p></details>
+
+    <h2>Stints</h2>
+    <p class="muted">One row per musician; each bar runs from a stint's first show to its last. Tap a bar for its dates.</p>
+    <p class="chart-sub" id="stints-sub">Each musician's stints, first show to last (dates), 1965 to 1995</p>
+    <section class="chart"><svg id="stints" role="img"></svg></section>
+    <p id="picked"></p>
+
+    <h2>Changes</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Show</th><th>Joined</th><th>Left</th></tr></thead>
+      <tbody id="changes"></tbody>
+    </table></div>
+
+    <h2>Keyboard chair</h2>
+    <p class="muted">Tap a chair to open it. Songs whose first show, or last show, fell while these players were in the band. Chairs held for very different numbers of shows (43 to 812), so each count is also given per 100 shows. The number after a song is its shows across all years.</p>
+    <label class="check"><input type="checkbox" id="once"> Include songs played only once</label>
+    <div id="keyboards"></div>
+
+    <h2 id="compare-title">With and without</h2>
+    <div class="tiles" id="tiles"></div>
+    <p id="compare-lede" class="muted"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Song</th><th class="num">With</th><th class="num">Without</th><th class="num">Chance</th></tr></thead>
+      <tbody id="compare"></tbody>
+    </table></div>
+
+    <div class="notes" id="notes"></div>
+    <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
+  </main>
+  <script src="js/mark.js"></script>
+  <script src="js/lineup.js"></script>
+  <script src="js/hold.js"></script>
+  <script>for (const id of ["stints"]) holdOnTaps(document.getElementById(id));</script>
+  <script src="js/lead.js"></script>
+</body>
+</html>

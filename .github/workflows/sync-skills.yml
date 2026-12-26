@@ -33,7 +33,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add .github/skills
-          git commit -m "chore: update skills submodule to latest"
+          git commit -m "chore: update skills submodule to latest (W-0094)"
           git push -f origin "$branch"
           gh pr create --base main --head "$branch" \
             --title "chore: update skills submodule" \

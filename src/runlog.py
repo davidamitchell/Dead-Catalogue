@@ -10,7 +10,6 @@ import json
 import logging
 import re
 import sys
-import time
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -38,13 +37,17 @@ def event(logger: logging.Logger, name: str, level: int = logging.INFO, **fields
 
 
 class JsonFormatter(logging.Formatter):
-    def __init__(self, clock: Callable[[], float] = time.time) -> None:
+    """One JSON line per record. The time is when the event was logged, so every handler
+    writes the same time for it; `clock` replaces that only in tests."""
+
+    def __init__(self, clock: Callable[[], float] | None = None) -> None:
         super().__init__()
         self._clock = clock
 
     def format(self, record: logging.LogRecord) -> str:
+        when = self._clock() if self._clock else record.created
         line: dict[str, Any] = {
-            "ts": datetime.fromtimestamp(self._clock(), UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "ts": datetime.fromtimestamp(when, UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "level": record.levelname,
             "logger": record.name,
             "event": record.getMessage(),

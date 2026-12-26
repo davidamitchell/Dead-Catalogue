@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oddities · Dead Catalogue</title>
+  <meta name="claude:search" content="Interactive timeline of Grateful Dead shows, each scored by how unexpected its songs were compared with the months before it. Tap a dot to see the setlist with each song's surprise; switch to a ranked list of the oddest shows.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="songs/index.html">Songs</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html" aria-current="page">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="lengths.html">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Oddities</h1>
+    <div class="lead" id="lead" data-page="oddities" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede" id="lede">Each show's songs are judged against what the band played in the months before it. The early years changed repertoire fast, so every show then looks unexpected; "For its time" ranks each show against the shows near it, so every era can surface. "Bits above expected" shows the raw score: zero is a show as predictable as that period's own mix, one step up means the geometric mean of its songs' shares in the months before was half what a show following that mix would have. Tap a show to see which songs made it odd.</p></details>
+
+    <div class="controls" role="group" aria-label="View options">
+      <span class="seg" role="group" aria-label="Measure">
+        <button type="button" data-measure="era" aria-pressed="true">For its time</button>
+        <button type="button" data-measure="bits" aria-pressed="false">Bits above expected</button>
+      </span>
+      <span class="seg" role="group" aria-label="Form">
+        <button type="button" data-form="timeline" aria-pressed="false">Timeline</button>
+        <button type="button" data-form="ranked" aria-pressed="true">Ranked list</button>
+      </span>
+      <label class="check"><input type="checkbox" id="hide-fragments" checked> <span id="fragments-label">Hide fragments</span></label>
+    </div>
+
+    <section id="timeline" class="chart" hidden aria-label="Surprise of every show over time">
+      <p class="chart-sub" id="plot-sub"></p>
+      <svg id="plot" role="img" aria-label="Scatter of show surprise by date"></svg>
+      <div class="tooltip" id="tip" role="status"></div>
+    </section>
+
+    <section id="ranked">
+      <div class="scroll"><table>
+        <thead><tr><th>Date</th><th>Venue</th><th class="num">Songs</th><th class="num" id="rank-head">Odder than nearby shows</th><th>Songs not played in the months before</th></tr></thead>
+        <tbody id="ranked-rows"></tbody>
+      </table></div>
+    </section>
+
+    <section id="detail" aria-live="polite"></section>
+
+    <div class="notes" id="notes"></div>
+    <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
+  </main>
+  <script src="js/mark.js"></script>
+  <script src="js/oddities.js"></script>
+  <script src="js/hold.js"></script>
+  <script>for (const id of ["plot"]) holdOnTaps(document.getElementById(id));</script>
+  <script src="js/lead.js"></script>
+</body>
+</html>
