@@ -3480,3 +3480,23 @@ Split from W-0130 on 2026-12-24. No page crosses the set break. 1,684 shows have
 - 2026-12-24: Added by refining W-0130. Ready: one observable result.
 - 2026-12-24: Started and built on Slots, "After the set break". src/slots.py set_break_handovers(): shows with a set labelled first and one labelled second, closer and opener matched songs with segments skipped; chance keeps each closer's and opener's count within its decade (pooling all years would credit era alone). A select of closers with their show counts (commonest first, kept in the address as ?closer=, replaceState); rows give the set-two opener, shows and "× chance", top 15. Deal: 247 shows, 53 different openers, Samson And Delilah 31 at 1.8×. Why not a Sankey: at 320px two columns of 16px song names leave no width for the flows between them, and a Sankey of all closers would draw 697 pairs, most seen once; the slope chart failed the same way on end labels (W-0104). Test test_set_break_handovers_count_pairs_against_chance_within_the_decade. Fits 320px. Awaits review with W-0130.
 - 2026-12-24: Review FAIL on one high defect, fixed: the closer block had been pasted inside the year handler, so each change of year added all 113 closers to the select again (113, 226, 339). Moved out; after a year change the select holds 113 and ?year=1985&closer=Deal works together. Data PASS: Deal 247 shows, expected 17.12 by decade (pooled would be 1.70× not 1.81×). Low, left as is: 18 shows with a partial set one or two are counted; in the 1980 acoustic-first shows "set one" is the electric set. Completed.
+
+---
+
+## W-0140
+
+status: active
+created: 2026-12-26
+updated: 2026-12-26
+
+### Outcome
+
+The skills submodule in `.github/skills` is pinned to Skills main at d95dbec, which holds the merged UI design principles (Skills PR 51) and the valid output foundations in `swe` and `tdd` (Skills PR 52), and the repository's checks pass with it.
+
+### Context
+
+Owner, 2026-12-26: "Both merged / Bump versions in dead catalog and research". The pin was at f1c8c45. Same kind of change as W-0094.
+
+### Notes
+
+- 2026-12-26: Added and started.
