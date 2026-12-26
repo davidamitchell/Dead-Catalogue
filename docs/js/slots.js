@@ -55,9 +55,10 @@ function drawLeaders() {
     const table = html("table", null, html("div", null, section, "scroll"));
     const body = html("tbody", null, table);
     for (const { song, n } of ranked) {
-      const tr = html("tr", null, body);
+      const tr = html("tr", null, body, song === state.song ? "sel" : undefined);
       const b = html("button", song.name, html("td", null, tr), "link");
       b.type = "button";
+      b.setAttribute("aria-pressed", String(song === state.song));
       b.onclick = () => pick(song);
       html("td", String(n), tr, "num");
       html("td", `${pct(n, song.plays)} of its plays`, tr, "muted");
@@ -161,6 +162,7 @@ function drawOpeners(year) {
 
 function pick(song) {
   state.song = song;
+  drawLeaders();
   drawSong();
   document.getElementById("song-head").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -186,7 +188,6 @@ async function main() {
     if (song) pick(song);
     else document.getElementById("song-summary").textContent = `No song matches "${find.value.trim()}".`;
   };
-  drawLeaders();
   // Openers of one year (W-0130), the year kept in the address (?year=) by replaceState.
   const opYears = Object.keys(state.data.openers);
   const opSel = document.getElementById("op-year");
@@ -235,6 +236,7 @@ async function main() {
   };
   drawHandover();
   state.song = state.data.songs[0];
+  drawLeaders();
   drawSong();
   const n = state.data.notes;
   document.getElementById("notes").textContent =

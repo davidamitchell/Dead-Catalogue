@@ -3512,7 +3512,7 @@ Owner, 2026-12-26: "Both merged / Bump versions in dead catalog and research". T
 
 ## W-0141
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 
@@ -3528,3 +3528,4 @@ Owner, 2026-12-26: "I did want to include the UI IMPROVEMENTS", confirmed (thumb
 
 - 2026-12-26: Added and started.
 - 2026-12-26: Built. Year in review is now the version B page at years.html (78px year stepper and picker, the calendar read by press and hold, then drag, with the readout in a bar away from the finger, every show also in a list, 78px show links), keeping the original's header, subtitles and glossary link; a kept show is now marked in the calendar (principle P2), which B lacked. Slots keeps all its sections and takes B's song section: each year's slot counts printed under its bar and position in the show as rows with counts, so no value is hover-only; the find box is 78px; B's darker light-theme slot colours apply (body class b, site-b.css). The B pages and their scripts are removed. Measured at 320px: no target under its rule, no text under 16px, no sideways scroll, no hover-only titles on either page; on the calendar a hold reads, lift keeps and marks the show, and a swipe scrolls the page 238px. Awaits independent review.
+- 2026-12-26: Independent review FAIL on three points, fixed: (1) Slots P2, a song picked from the leader lists was not marked there; its row now carries a 4px bar in the primary text colour, bold, and aria-pressed, redrawn on every pick. (2) Year in review P2 in dark, the kept day's outline was 2.99:1 on its blue fill; it is now a ring 2px outside the day, against the page and empty days. (3) Rule 7, control edges on the year buttons, year menu, block links and list toggles were the rule colour (1.3:1 light, 1.5:1 dark); now the secondary text colour (156,156,156 in dark, 4.5:1 or more). Also the year heading no longer breaks inside its digits at 200% text. Lost from the originals, accepted as part of the B design: the bar column in Top songs (counts kept), the week layout of the calendar (one row per month), the first song / last song axis labels on Slots (now in the subtitle). Completed.

@@ -98,9 +98,13 @@ function drawCalendar(year, shows) {
         if (!hit) { note.textContent = "Lift your finger on a blue day to keep its show here."; return; }
         if (!hit.shows.length) { note.textContent = svg._text(hit); return; }
         // Principle P2: the kept show stays marked in the calendar.
-        for (const r of svg.querySelectorAll("rect.sel")) { r.classList.remove("sel"); r.removeAttribute("stroke"); r.removeAttribute("stroke-width"); }
+        // A ring 2px outside the day, so it reads against the page and the empty days (3:1 or more).
+        for (const old of svg.querySelectorAll("rect.sel")) old.remove();
         const r = svg.querySelector(`rect[data-date="${hit.date}"]`);
-        if (r) { r.classList.add("sel"); r.setAttribute("stroke", "var(--text-primary)"); r.setAttribute("stroke-width", "2"); }
+        if (r) {
+          const x = +r.getAttribute("x"), y = +r.getAttribute("y"), w = +r.getAttribute("width"), h = +r.getAttribute("height");
+          el("rect", { class: "sel", x: x - 2.5, y: y - 2.5, width: w + 5, height: h + 5, rx: 3, fill: "none", stroke: "var(--text-primary)", "stroke-width": 2, "pointer-events": "none" }, svg);
+        }
         for (const s of hit.shows) {
           const a = html("a", describe(s), note, "block");
           a.href = showHref(s);
