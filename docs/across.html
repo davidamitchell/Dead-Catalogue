@@ -47,6 +47,12 @@
     <p class="chart-sub" id="bump-sub">Share of each year's shows that played the song (%), 1965 to 1995</p>
     <div class="multiples" id="bump-box"></div>
 
+    <h2>Top 10 by rank</h2>
+    <div class="controls"><label class="check">Song <select id="rank-song"></select></label></div>
+    <p class="chart-sub" id="rank-sub"></p>
+    <section class="chart"><svg id="rank-chart" role="img"></svg></section>
+    <p id="rank-text"></p>
+
     <h2>Rise and fall</h2>
     <div class="controls">
       <label class="check">From <select id="sl-a"></select></label>
@@ -74,6 +80,7 @@
   </main>
   <script src="js/across.js"></script>
   <script src="js/slope.js"></script>
+  <script src="js/rankbump.js"></script>
   <script src="js/hold.js"></script>
   <script>for (const id of ["weeks"]) holdOnTaps(document.getElementById(id));</script>
 </body>

@@ -70,7 +70,7 @@
   7. W-0126 setlist search
   8. W-0128 site-wide 16px text and control outlines (added from review, 2026-12-21), then W-0129 touch targets on every page
   8a. W-0100 chart gestures (owner picked press and hold, 2026-12-22), W-0137 press and hold on tap-to-select charts, then fixes W-0132, W-0131 (W-0133 archived), then W-0136 bust-out marks, W-0134 walker window, W-0138 affinity window, then W-0141 version B changes on the real pages (reason: wrong figures on live views come before new parts)
-  9. Waiting on the owner: W-0097 page purposes (his verdict per page), W-0083 ranks; W-0102 address and back button (settled 2026-12-26, ready)
+  9. Waiting on the owner: W-0097 page purposes (his verdict per page, before PR 11 merges: owner 2026-12-26); W-0083 ranks (trial, owner 2026-12-26); W-0102 address and back button (settled 2026-12-26, ready)
   10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first; W-0130 opener waffle, then W-0139 set-break handover), the gaps noted on W-0060 to W-0064
   11. Deferred to later phases: W-0105 relationships (needs canonical venues); W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
@@ -2202,13 +2202,13 @@ Owner idea list, 2026-12-19 ("All and more"). Calendar heatmaps are a common yea
 
 ## W-0083
 
-status: needing_refinement
+status: active
 created: 2026-12-19
 updated: 2026-12-26
 
 ### Outcome
 
-A bump chart on the site of each year's top songs by rank, so rises, falls and arrivals read as lines across years.
+Across the years shows each year's top 10 songs by rank (ties share a rank) as lines drawn only while a song is in the top 10, at 320px, with one song picked from a list or by a tap highlighted and its rank by year written as text, the song kept in the address, and years under 20 shows marked; the small multiples stay.
 
 ### Context
 
@@ -2217,6 +2217,7 @@ Owner idea list, 2026-12-19.
 ### Notes
 - 2026-12-22: Refined by a fresh agent: not ready, held back this run. Across the years already draws the 12 biggest songs as small multiples of share of shows (drawBump in js/across.js); a rank bump chart was built and dropped there as a tangle. Data check: in a typical year 4 to 9 of the top 10 were not in the previous top 10, and 3 to 8 songs tie at 10th, so the tangle is in the data. Ranking by shows and by share gives the same order, so no second measure is needed. Open question for the owner: do the small multiples meet the intent, or does he still want ranks? If ranks: on Across the years at 320px, each year's top 10 by rank (ties share a rank), lines only while in the top 10, tap highlights a song and writes its rank by year as text, song kept in the address, years under 20 shows marked. Also seen: the page meta still says "as a bump chart".
 - 2026-12-26: Truly the owner's call (whether the small multiples meet his intent is a preference, and the data shows a rank chart tangles): put to him as a closed question, 2026-12-26.
+- 2026-12-26: Owner chose "Also add a top 10 by rank" on a closed card, then wrote "Re top 10 rank, just to see what it looks like": a trial, built to be removed easily. Refined to the shape the 2026-12-22 refiner gave (Outcome above), started and built: docs/js/rankbump.js and one section in across.html ("Top 10 by rank"), between the small multiples and Rise and fall; removing both takes it out. Ranks come from repertoire.json per_year (shows played), competition ranking; 124 songs reach a top 10. A select lists them by years in the top 10 (Playing In The Band first, 14 years); a tap picks the song whose point is nearest in that year; ?rank= keeps it (replaceState). Other songs are 1px lines in the secondary text colour, the picked one 4px blue with dots; 1965 and 1975 are shaded (under 20 shows). It tangles, as the data said it would. Fits 320px; 16px labels. Awaits review.
 
 ---
 - 2026-12-19: returned. A bump chart of yearly ranks was built and was a tangle: ranks churn from year to year because many songs tie on a few plays. Built small multiples instead on `docs/across.html` (share of each year's shows for the 12 most played songs). Owner to say whether that meets the intent or a smoothed bump chart is wanted.
