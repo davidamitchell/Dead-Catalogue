@@ -1,11 +1,11 @@
 name: Pages
 
-# Builds the site's data files from the stored exports and deploys docs/ (ADR-0029).
+# Builds the site's data files from the stored exports and deploys docs/ (ADR-0029). Publishes
+# main, or the open pull request labelled `live` (ADR-0033; live-label.yml starts this workflow
+# when that label or its branch changes).
 on:
   push:
-    # The phase 2 work branch deploys too, so the owner can review the live site before merging,
-    # but only while its pull request is open (the gate job): after the merge only main deploys.
-    branches: [main, claude/project-thread-i2uds1]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,44 +14,48 @@ permissions:
   id-token: write
   pull-requests: read
 
-jobs:
-  # Lint, type check, tests and site build: the site never goes live from a failing commit.
-  ci:
-    uses: ./.github/workflows/ci.yml
+# One run at a time, and each works out what to publish when it starts, so the last run to
+# finish always reflects the latest labels and commits.
+concurrency:
+  # A run started from another branch does nothing, so it must not push main's run out of the queue.
+  group: ${{ github.ref == 'refs/heads/main' && 'pages' || github.run_id }}
+  cancel-in-progress: false
 
-  gate:
+jobs:
+  target:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
-      deploy: ${{ steps.check.outputs.deploy }}
+      ref: ${{ steps.choose.outputs.ref }}
     steps:
-      - id: check
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: choose
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$GITHUB_REF_NAME" = main ]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"
-          elif [ "$GITHUB_EVENT_NAME" != push ]; then
-            echo "Only main deploys on demand."
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
-          else
-            open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" --jq length)
-            echo "Open pull requests from $GITHUB_REF_NAME: $open"
-            if [ "$open" -gt 0 ]; then echo "deploy=true"; else echo "deploy=false"; fi >> "$GITHUB_OUTPUT"
-          fi
+          gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" |
+            python3 -m src.live_ref "$GITHUB_REPOSITORY" "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # Lint, type check, tests and site build: the site never goes live from a failing commit.
+  ci:
+    needs: target
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.target.outputs.ref }}
 
   deploy:
-    needs: [ci, gate]
-    if: needs.gate.outputs.deploy == 'true'
-    # Only runs that will deploy queue here, so a skipped branch run never replaces main's.
-    concurrency:
-      group: pages
-      cancel-in-progress: false
+    needs: [target, ci]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.target.outputs.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version

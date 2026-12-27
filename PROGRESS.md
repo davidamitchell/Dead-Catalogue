@@ -441,3 +441,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - W-0069 durations spike done: archive.org track lengths cover about 51 of 52 sampled shows from 1970 on; connector item W-0090 added.
 - Independent review of iterations 11 to 16: soundcheck and opening sets now left out everywhere, runs count nights, smaller fixes.
 - Iteration 17: song durations from archive.org track lengths (W-0090, ADR-0031) and the Song length view (W-0066); Skills bumped to PR #47; no page scrolls sideways at 320px.
+
+## 2026-12-28 — Switch the live site to a development branch (W-0153)
+
+- Owner wants to switch publishing to a development branch easily. The label `live` on an open pull request now does it; the fixed exception for PR 11's branch is gone. `src/live_ref.py` picks the commit, the `Pages` workflow runs only on `main`, and `live-label.yml` starts it when the label or the labelled branch changes. ADR-0033 records the choice. The switch runs for real only once it is on `main`.
