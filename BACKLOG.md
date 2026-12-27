@@ -74,6 +74,22 @@
   10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first; W-0130 opener waffle, then W-0139 set-break handover), the gaps noted on W-0060 to W-0064
   11. Deferred to later phases: W-0105 relationships (needs canonical venues); W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
+**Phase 3: home pages for the main things in the catalogue** (started 2026-12-28 by the owner: "New beach and next phase", read as "New branch and next phase"; it does not change the phase 1 completion conditions).
+- **Outcome**: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", with "States / Months / Seasons" (owner, 2026-12-20). Songs have theirs (W-0099). This phase gives shows, people, states and provinces, months and seasons theirs (the five the owner put in the next phase, 2026-12-26).
+- **Done when**:
+  1. Each of the five kinds has a landing page listing every one of its members with its show count, and a page for each member with its stats, relationships and at least one chart.
+  2. Every show the catalogue holds can be reached from its month, its season, its state (or the list of shows with none recorded) and the people named at it, and links back to them.
+  3. Every figure a page shares with an existing view follows that view's definition (ADR-0032).
+  4. Every page passes the interface-design checks at 320px and reads with scripts off.
+- **Rules** carried from phase 2: refocus before each item, thin slices, tests of required behaviour only, a page's purpose is an input and never page text, the lead is numbers, and settings never break the Back button.
+- **Not in this phase**: venues (W-0068, then W-0091) and indoor or outdoor (W-0101). They need canonical venues, which is enrichment, and the owner put enrichment in a later phase (2026-12-21, again 2026-12-26). MCP, Last.fm and the data pipeline are also later.
+- **Order** (groomed 2026-12-28; reason: every other page lists shows, so shows come first; months, seasons and states share one template, simplest rule first):
+  1. W-0142
+  2. W-0145
+  3. W-0146
+  4. W-0144
+  5. W-0143
+
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
 | Source | Hypothesis |
@@ -3547,13 +3563,13 @@ Owner, 2026-12-26: "I did want to include the UI IMPROVEMENTS", confirmed (thumb
 
 ## W-0142
 
-status: needing_refinement
+status: ready
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-Shows have resource home pages: a shows landing page listing every show, and one page per show written by the site build from the W-0099 template, with its stats, relationships and charts, each linking to related resources and to the existing views.
+Shows have resource home pages, written by the site build from the shared template. The landing page lists every show the catalogue holds, by year. Each show has its own page with its date, venue, place and number of songs; its setlist by set, each identified song linked to its page with its length and how many shows it had been away; a chart of its songs by the year they were first played; and links to the shows before and after it, the other nights of its run, the same date in other years, and One show. A show without a setlist says so. Song pages link to the show pages and the song is marked there.
 
 ### Context
 
@@ -3564,18 +3580,19 @@ Data: 2,362 shows in the stored data, each with a date, setlist variants, venue 
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined with an independent refiner that queried `data/`. 2,362 shows are held; 2,099 have a setlist the views use, 263 do not (no setlist, or only a soundcheck). Decided: list all of them, because the item says every show. Average debut year follows One show; the gap follows the song pages. Tags other than official release are left out, as on One show. Links to months, seasons, states and people are added by those items. The header gains one link per kind as each ships; regrouping the header is not part of this phase.
 
 ---
 
 ## W-0143
 
-status: needing_refinement
+status: ready
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-People have resource home pages: a people landing page listing every musician, and one page per musician written by the site build from the W-0099 template, with their shows, stints and the songs that arrived and left with them.
+People have resource home pages: a landing page listing every musician named in the catalogue with their show count, and one page per musician with the shows they are named at, their instruments, their share of each year's shows as a chart, their stints as Lineup counts them, the musicians they played alongside, the songs first played and last played during their stints, and every show. Every show the catalogue holds counts as a show; song figures use only the shows with a setlist, and the page gives both numbers.
 
 ### Context
 
@@ -3586,18 +3603,19 @@ Data: personnel facts on 2,354 of 2,362 shows, as 39 distinct musician-and-instr
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined. The Context's open question is answered: one identity per person already exists. The 39 strings are 12 names once the instruments after " - " are taken off, which `src/showbook.py` does; no name has a spelling variant. Songs that arrived and left follow the rule Lineup's keyboard chair uses (first or last show inside a stint; a song played within 12 months of the band's last show has not left). For the four founders that is nearly every song; the same rule is kept for all twelve rather than a special case, with the count first and the list closed.
 
 ---
 
 ## W-0144
 
-status: needing_refinement
+status: ready
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-States and provinces have resource home pages: a landing page listing each state or province with its show count, and one page per state written by the site build from the W-0099 template, with its shows, years, venues and songs.
+States and provinces have resource home pages: a landing page listing each with its show count, by name and by shows, and one page each with its shows per year as a chart, its seasons, its venues as the sources name them, the songs played most there, the songs played more and less there than the years of its shows would lead one to expect, and every show. The shows with no state or province recorded have a page of their own, so the landing page adds up to every show. Every show the catalogue holds counts as a show; song figures use only the shows with a setlist, and the page gives both numbers.
 
 ### Context
 
@@ -3608,18 +3626,19 @@ Data: 2,279 of 2,362 shows have a location ending in a single two-letter code (5
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined; does not wait for canonical venues (W-0068). Rule for a show's state: the code ending the location that precedence chose (ADR-0020), which settles the 9 conflicts; else the one code the show's other sources agree on; else, when every source gives only a city, the one code the catalogue gives that city at its other shows (Toronto). Codes are turned into names by a table of US states, DC and Canadian provinces in config. No fixes for single cities.
 
 ---
 
 ## W-0145
 
-status: needing_refinement
+status: ready
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-Months have resource home pages: a landing page listing the twelve months with show counts, and one page per month written by the site build from the W-0099 template, with its shows across the years and the songs played most and least in it.
+Months have resource home pages: a landing page listing the twelve months with show counts, and one page per month with its shows per year as a chart, the songs played most in it, the songs played more and less in it than the years of its shows would lead one to expect, the states it was played in most, and every show. Every show the catalogue holds counts as a show; song figures use only the shows with a setlist, and the page gives both numbers.
 
 ### Context
 
@@ -3630,18 +3649,19 @@ Data: every show has a date, so every show falls in a month; held now. Derived a
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined. "Played least" by count is noise: 153 to 248 songs were never played in a given month. So most is shows that played the song, and less than expected is the largest shortfall against what the same years give: for each year, the song's share of that year's shows times the month's shows in that year, summed. This removes the confound W-0065 warns of (a month's songs reflecting the years it was played in), and it needs no minimum. Five songs per list, as on song pages. States are linked when W-0144 ships.
 
 ---
 
 ## W-0146
 
-status: needing_refinement
+status: ready
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-Seasons of the year have resource home pages: a landing page listing the four seasons with show counts, and one page per season written by the site build from the W-0099 template, with its shows and the songs played most and least in it.
+Seasons of the year have resource home pages: a landing page listing the four seasons with show counts, and one page per season from the same template as months, with its three months linked. Every show the catalogue holds counts as a show; song figures use only the shows with a setlist, and the page gives both numbers.
 
 ### Context
 
@@ -3652,6 +3672,7 @@ Data: derived from each show's date; held now. Needs a stated rule for season bo
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined. A season is three whole months (winter is December to February), so a season's page adds up to its months' pages and no cut-off day is needed. Every location outside North America is in the northern hemisphere, so no southern rule is needed. A winter's shows are counted in the calendar year they were played, as everywhere else on the site.
 
 ---
 
