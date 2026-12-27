@@ -27,10 +27,11 @@ from src.config import ConfigError
 from src.eras import find_eras
 from src.export import import_all
 from src.grouppages import group_pages, venues
-from src.groups import months, seasons, states
+from src.groups import months, people, seasons, states
 from src.leads import page_leads
 from src.lineup import keyboard_eras, lineup_changes, split_chance, stints, with_and_without
 from src.pages import write_pages
+from src.peoplepages import people_pages
 from src.places import load_states
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
@@ -885,8 +886,9 @@ def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None
         )
         by_month, by_season = months(book.every), seasons(book.every)
         by_state = states(book.every, load_states())
+        by_person = people(book.every)
         kinds = [by_month, by_season, by_state]
-        written += write_pages(pages_dir / "shows", show_pages(book, runs, kinds))
+        written += write_pages(pages_dir / "shows", show_pages(book, runs, kinds, by_person.groups))
         written += write_pages(
             pages_dir / "months", group_pages(book, by_month, [(by_season, None), (by_state, TOP)])
         )
@@ -896,5 +898,10 @@ def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None
         written += write_pages(
             pages_dir / "states",
             group_pages(book, by_state, [(by_season, None)], [venues], by_shows=True),
+        )
+        spells = stints(shows, settings.lineup_max_absence, settings.lineup_min_stint)
+        written += write_pages(
+            pages_dir / "people",
+            people_pages(book, by_person, spells, settings.lineup_still_months),
         )
     return written

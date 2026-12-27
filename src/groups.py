@@ -1,4 +1,5 @@
-"""Groups of shows with a home page: months (W-0145), seasons (W-0146), states and provinces (W-0144).
+"""Groups of shows with a home page: months (W-0145), seasons (W-0146), states and
+provinces (W-0144), people (W-0143).
 
 A `Kind` is one sort of thing (months) and its `Group`s are its members (January). Each group is
 a set of shows; everything a group's page says is worked out from those shows.
@@ -83,6 +84,15 @@ def states(every: Sequence[Show], names: Mapping[str, str]) -> Kind:
     if unrecorded:
         groups.append(Group("not-recorded", "No state or province recorded", unrecorded))
     return Kind("states", "States and provinces", groups)
+
+
+def people(every: Sequence[Show]) -> Kind:
+    """Musicians named in the personnel facts, by first show then name."""
+    found: dict[str, list[Show]] = {}
+    for show in every:
+        for name in sorted(show.musicians):
+            found.setdefault(name, []).append(show)
+    return Kind("people", "People", [Group(slug(n), n, shows) for n, shows in found.items()])
 
 
 def song_figures(book: Catalogue, group: Sequence[Show]) -> list[SongFigure]:

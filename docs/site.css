@@ -266,8 +266,9 @@ details.about p.lede { margin-top: 0.5rem; }
 
 /* Show pages (W-0142): set names divide the setlist; a song reached from its own page is marked. */
 table.setlist th[scope="rowgroup"] { padding-top: 1.25rem; color: var(--text-primary); }
-table.setlist td { vertical-align: middle; }
-table.setlist td:first-child a { white-space: normal; display: inline-flex; align-items: center; padding-top: 0; }
+table.middle td { vertical-align: middle; }
+table.middle td a, table.middle td:first-child a { display: inline-flex; align-items: center; padding-top: 0; }
+table.setlist td:first-child a { white-space: normal; }
 table.setlist tr:target { background: var(--surface-2); outline: 2px solid var(--text-primary); outline-offset: -2px; font-weight: 700; }
 /* A long row that wraps keeps its two parts together. */
 ul.links a { row-gap: 0; align-content: center; }

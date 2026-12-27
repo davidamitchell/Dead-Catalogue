@@ -61,6 +61,7 @@ function draw() {
   document.getElementById("prev").disabled = state.at === 0;
   document.getElementById("next").disabled = state.at === state.data.shows.length - 1;
   history.replaceState(null, "", `#${date}${n > 1 ? `-${n}` : ""}`);
+  document.getElementById("home").href = `shows/${date}${n > 1 ? `-${n}` : ""}.html`;
 
   const svg = document.getElementById("arcs");
   const W = Math.max(320, Math.round(svg.parentElement.clientWidth));

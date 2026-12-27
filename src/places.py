@@ -45,8 +45,8 @@ def show_states(every: Sequence[Show], names: Mapping[str, str]) -> dict[tuple[s
 
     of_city: dict[str, set[str]] = {}
     for show in every:
-        for place in filter(None, map(read, show.locations)):
-            of_city.setdefault(place[0], set()).add(place[1])
+        for city, code in filter(None, map(read, show.locations)):
+            of_city.setdefault(city, set()).add(code)
     out: dict[tuple[str, int], str] = {}
     for show in every:
         chosen = read(show.location)

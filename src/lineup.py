@@ -144,6 +144,13 @@ class KeyboardEra:
     left: tuple[str, ...]
 
 
+def still_played_from(last_show: str, still_months: int) -> str:
+    """The date from which a last play does not count as the song having left: `still_months`
+    before the band's last show."""
+    months = int(last_show[:4]) * 12 + int(last_show[5:7]) - 1 - still_months
+    return f"{months // 12:04d}-{months % 12 + 1:02d}{last_show[7:]}"
+
+
 def keyboard_eras(
     shows: Sequence[Show],
     keyboards: Sequence[str],
@@ -173,9 +180,7 @@ def keyboard_eras(
                 first_at.setdefault(play.song, show)
                 last_at[play.song] = show
                 names.setdefault(play.song, play.name)
-    end = ordered[-1].date if ordered else "0000-01-01"
-    months = int(end[:4]) * 12 + int(end[5:7]) - 1 - still_months
-    final = f"{months // 12:04d}-{months % 12 + 1:02d}{end[7:]}"
+    final = still_played_from(ordered[-1].date if ordered else "0000-01-01", still_months)
     groups: dict[tuple[str, ...], list[Show]] = {}
     for show in ordered:
         groups.setdefault(era_of[(show.date, show.number)], []).append(show)

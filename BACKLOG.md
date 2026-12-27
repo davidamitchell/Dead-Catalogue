@@ -3587,7 +3587,7 @@ Data: 2,362 shows in the stored data, each with a date, setlist variants, venue 
 
 ## W-0143
 
-status: ready
+status: active
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3605,6 +3605,7 @@ Data: personnel facts on 2,354 of 2,362 shows, as 39 distinct musician-and-instr
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
 - 2026-12-28: Refined. The Context's open question is answered: one identity per person already exists. The 39 strings are 12 names once the instruments after " - " are taken off, which `src/showbook.py` does; no name has a spelling variant. Songs that arrived and left follow the rule Lineup's keyboard chair uses (first or last show inside a stint; a song played within 12 months of the band's last show has not left). For the four founders that is nearly every song; the same rule is kept for all twelve rather than a special case, with the count first and the list closed.
+- 2026-12-28: Review call: the combined review over all five items.
 
 ---
 

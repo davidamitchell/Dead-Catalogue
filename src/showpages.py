@@ -35,7 +35,12 @@ HOME = "shows/index.html"
 Key = tuple[str, int]
 
 
-def show_pages(book: Catalogue, runs: Sequence[Run], kinds: Sequence[Kind] = ()) -> dict[str, str]:
+def show_pages(
+    book: Catalogue,
+    runs: Sequence[Run],
+    kinds: Sequence[Kind] = (),
+    people: Sequence[Group] = (),
+) -> dict[str, str]:
     """The landing page and every show's page, as file name to HTML."""
     away = _gaps(book)
     debut_years = _debut_years(book)
@@ -50,6 +55,11 @@ def show_pages(book: Catalogue, runs: Sequence[Run], kinds: Sequence[Kind] = ())
         for group in kind.groups:
             for s in group.shows:
                 member_of.setdefault(s.key, []).append((kind, group))
+
+    played: dict[Key, list[Group]] = {}
+    for person in people:
+        for s in person.shows:
+            played.setdefault(s.key, []).append(person)
 
     pages = {"index.html": _landing(book)}
     for i, show in enumerate(book.every):
@@ -66,6 +76,7 @@ def show_pages(book: Catalogue, runs: Sequence[Run], kinds: Sequence[Kind] = ())
             _steps(before, after),
             *_setlist(book, show, away),
             _debut_chart(years) if years else None,
+            _musicians(played.get(show.key, [])),
             _context(member_of.get(show.key, [])),
             section("The same run", "Other shows of this run at the venue", show_rows(nights))
             if nights
@@ -168,7 +179,7 @@ def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None
     head = tag(
         "tr", tag("th", "Song"), tag("th", "Length", class_="num"), tag("th", "Gap", class_="num")
     )
-    table = tag("table", tag("thead", head), tag("tbody", *rows), class_="perf setlist")
+    table = tag("table", tag("thead", head), tag("tbody", *rows), class_="perf middle setlist")
     return [
         section(
             "Setlist",
@@ -184,6 +195,18 @@ def _debut_chart(years: list[int]) -> Html:
         "Songs by debut year",
         "The show's songs by the year each was first played (songs)",
         bar_rows(rows, ("Year", "Songs")),
+    )
+
+
+def _musicians(people: list[Group]) -> Html | None:
+    if not people:
+        return None
+    return section(
+        "Musicians",
+        "Who the sources name at this show, with all their shows (count)",
+        link_rows(
+            (f"../people/{g.address}.html", g.name, f"{len(g.shows):,} shows") for g in people
+        ),
     )
 
 

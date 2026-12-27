@@ -32,6 +32,11 @@ def count(n: int, one: str) -> str:
     return f"{n:,} {one}" if n == 1 else f"{n:,} {one}s"
 
 
+def share_of(x: float) -> str:
+    """A share as a percentage to one decimal, or two figures below 1%."""
+    return f"{x:.1%}" if x >= 0.01 else f"{100 * x:.2g}%"
+
+
 def group_pages(
     book: Catalogue,
     kind: Kind,
@@ -42,21 +47,17 @@ def group_pages(
     """The landing page and every group's page, as file name to HTML. `related` names the kinds
     each page links to, with how many of each to list (None for all). `extras` are sections only
     this kind has. `by_shows` adds the landing page in order of shows."""
-    pages = _landings(kind, by_shows)
+    pages = landings(kind, by_shows)
     for group in kind.groups:
         body = join(
             tag("p", tag("a", kind.title, href="index.html"), class_="crumb"),
             tag("h1", group.name),
-            _facts(book, group),
+            facts(book, group),
             _by_year(book, group),
-            *(_related(group, other, top) for other, top in related),
+            *(related_groups(group, other, top) for other, top in related),
             *(extra(group) for extra in extras),
             *_songs(book, group),
-            tag(
-                "details",
-                tag("summary", f"Every show ({len(group.shows):,})"),
-                show_rows(group.shows),
-            ),
+            all_shows(group),
             more("../glossary.html", "What each measure means"),
             sep="\n",
         )
@@ -64,7 +65,12 @@ def group_pages(
     return pages
 
 
-def _facts(book: Catalogue, group: Group) -> Html:
+def all_shows(group: Group) -> Html:
+    summary = tag("summary", f"Every show ({len(group.shows):,})")
+    return tag("details", summary, show_rows(group.shows))
+
+
+def facts(book: Catalogue, group: Group) -> Html:
     held = [s for s in group.shows if s.plays]
     per_year = Counter(s.year for s in group.shows)
     busiest = max(per_year, key=lambda y: (per_year[y], y))
@@ -72,7 +78,7 @@ def _facts(book: Catalogue, group: Group) -> Html:
     share = len(group.shows) / len(book.every)
     return stats(
         [
-            ("Shows", f"{len(group.shows):,}, {100 * share:.2g}% of all"),
+            ("Shows", f"{len(group.shows):,}, {share_of(share)} of all"),
             ("With a setlist", f"{len(held):,}"),
             ("First show", group.shows[0].date),
             ("Last show", group.shows[-1].date),
@@ -97,7 +103,9 @@ def _by_year(book: Catalogue, group: Group) -> Html:
     )
 
 
-def _related(group: Group, kind: Kind, top: int | None) -> Html | None:
+def related_groups(
+    group: Group, kind: Kind, top: int | None, measure: str = "Shows in each (count)"
+) -> Html | None:
     mine = {s.key for s in group.shows}
     shared = [(g, sum(1 for s in g.shows if s.key in mine)) for g in kind.groups]
     shared = [(g, n) for g, n in shared if n]
@@ -105,7 +113,6 @@ def _related(group: Group, kind: Kind, top: int | None) -> Html | None:
         shared = sorted(shared, key=lambda x: (-x[1], x[0].name))[:top]
     if not shared:
         return None
-    measure = "Shows in each (count)"
     return section(
         kind.title,
         measure if top is None else f"The {len(shared)} with the most shows here (count)",
@@ -174,7 +181,7 @@ def _span(group: Group) -> str:
     return str(first) if first == last else f"{first} to {last}"
 
 
-def _landings(kind: Kind, by_shows: bool) -> dict[str, str]:
+def landings(kind: Kind, by_shows: bool = False) -> dict[str, str]:
     top = max(kind.groups, key=lambda g: len(g.shows))
     fewest = min(len(g.shows) for g in kind.groups)
     low = [g for g in kind.groups if len(g.shows) == fewest]

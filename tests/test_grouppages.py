@@ -38,7 +38,7 @@ def test_a_month_page_counts_every_show_and_says_how_many_have_a_setlist():
     pages = group_pages(BOOK, months(BOOK.every))
     assert len(pages) == 13
     may = pages["may.html"]
-    assert "<dt>Shows</dt><dd>4, 24% of all</dd><dt>With a setlist</dt><dd>3</dd>" in may
+    assert "<dt>Shows</dt><dd>4, 23.5% of all</dd><dt>With a setlist</dt><dd>3</dd>" in may
     assert "Every show (4)" in may and "../shows/1970-05-02.html" in may
     less = may[may.index("Less than expected") :]
     assert '<span>C</span><span class="count">0 shows, 0.5 expected</span>' in less
