@@ -20,6 +20,7 @@ NAV = (
     ("songs/index.html", "Songs"),
     ("shows/index.html", "Shows"),
     ("months/index.html", "Months"),
+    ("seasons/index.html", "Seasons"),
     ("years.html", "Year in review"),
     ("across.html", "Across the years"),
     ("show.html", "One show"),

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from src.catalogue import Catalogue
 from src.grouppages import group_pages
-from src.groups import months, song_figures
+from src.groups import months, seasons, song_figures
 from src.showbook import Play, Show
 
 
@@ -46,3 +46,11 @@ def test_a_month_page_counts_every_show_and_says_how_many_have_a_setlist():
         '<a href="may.html"><span>May</span><span class="count">4 shows, 1969 to 1971</span>'
         in (pages["index.html"])
     )
+
+
+def test_every_show_is_in_one_season_and_a_season_links_its_three_months():
+    kind = seasons(BOOK.every)
+    assert sorted(s.key for g in kind.groups for s in g.shows) == [s.key for s in BOOK.every]
+    winter = group_pages(BOOK, kind, [(months(BOOK.every), None)])["winter.html"]
+    linked = [m for m in ("december", "january", "february", "march") if f"{m}.html" in winter]
+    assert linked == ["december", "january", "february"]

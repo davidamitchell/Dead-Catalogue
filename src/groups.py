@@ -1,4 +1,4 @@
-"""Groups of shows with a home page: months, and the kinds after them (W-0145).
+"""Groups of shows with a home page: months (W-0145), seasons (W-0146).
 
 A `Kind` is one sort of thing (months) and its `Group`s are its members (January). Each group is
 a set of shows; everything a group's page says is worked out from those shows.
@@ -48,6 +48,24 @@ def months(every: Sequence[Show]) -> Kind:
             Group(names[m].lower(), names[m], [s for s in every if s.month == m])
             for m in range(1, 13)
         ],
+    )
+
+
+SEASONS = (
+    ("Winter", (12, 1, 2)),
+    ("Spring", (3, 4, 5)),
+    ("Summer", (6, 7, 8)),
+    ("Autumn", (9, 10, 11)),
+)
+"""Whole months, so a season's page adds up to its months'. Northern: the band never played
+south of the equator."""
+
+
+def seasons(every: Sequence[Show]) -> Kind:
+    return Kind(
+        "seasons",
+        "Seasons",
+        [Group(n.lower(), n, [s for s in every if s.month in ms]) for n, ms in SEASONS],
     )
 
 

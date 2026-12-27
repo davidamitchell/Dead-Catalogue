@@ -3657,7 +3657,7 @@ Data: every show has a date, so every show falls in a month; held now. Derived a
 
 ## W-0146
 
-status: ready
+status: active
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3675,6 +3675,7 @@ Data: derived from each show's date; held now. Needs a stated rule for season bo
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
 - 2026-12-28: Refined. A season is three whole months (winter is December to February), so a season's page adds up to its months' pages and no cut-off day is needed. Every location outside North America is in the northern hemisphere, so no southern rule is needed. A winter's shows are counted in the calendar year they were played, as everywhere else on the site.
+- 2026-12-28: Review call: the combined review over all five items.
 
 ---
 

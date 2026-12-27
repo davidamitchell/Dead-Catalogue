@@ -27,7 +27,7 @@ from src.config import ConfigError
 from src.eras import find_eras
 from src.export import import_all
 from src.grouppages import group_pages
-from src.groups import months
+from src.groups import months, seasons
 from src.leads import page_leads
 from src.lineup import keyboard_eras, lineup_changes, split_chance, stints, with_and_without
 from src.pages import write_pages
@@ -882,7 +882,12 @@ def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None
         runs = find_runs(
             shows, settings.surprise.non_song, settings.run_max_gap, settings.run_months
         )
-        by_month = months(book.every)
-        written += write_pages(pages_dir / "shows", show_pages(book, runs, [by_month]))
-        written += write_pages(pages_dir / "months", group_pages(book, by_month))
+        by_month, by_season = months(book.every), seasons(book.every)
+        written += write_pages(pages_dir / "shows", show_pages(book, runs, [by_month, by_season]))
+        written += write_pages(
+            pages_dir / "months", group_pages(book, by_month, [(by_season, None)])
+        )
+        written += write_pages(
+            pages_dir / "seasons", group_pages(book, by_season, [(by_month, None)])
+        )
     return written

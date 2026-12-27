@@ -234,7 +234,7 @@ const MEASURES = [
     counts: "For a group of shows such as a month: for each year, the share of that year's shows that played the song, times the group's shows that year, added up. Only shows with a setlist count.",
     high: "More shows than expected: the song turned up there more than in the same years as a whole.",
     low: "Fewer than expected: it was in rotation in those years but was played there less.",
-    pages: ["months/index"],
+    pages: ["months/index", "seasons/index"],
   },
 ];
 
@@ -243,4 +243,5 @@ const PAGE_NAMES = {
   oddities: "Oddities", repertoire: "Repertoire", runs: "Runs", settwo: "Set two", show: "One show",
   showmap: "Show map", slots: "Slots", suites: "Suites", turnover: "Turnover", walker: "Song walker",
   years: "Year in review", "months/index": "Months",
+  "seasons/index": "Seasons",
 };
