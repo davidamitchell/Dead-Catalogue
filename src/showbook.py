@@ -38,6 +38,18 @@ class Show:
     tags: frozenset[str] = frozenset()
     """Tags from the show's facts (any source), such as official-release or fm-broadcast."""
 
+    @property
+    def key(self) -> tuple[str, int]:
+        return self.date, self.number
+
+    @property
+    def year(self) -> int:
+        return int(self.date[:4])
+
+    @property
+    def month(self) -> int:
+        return int(self.date[5:7])
+
 
 def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
     """Every show that has a setlist, in date order, with its chosen setlist and venue."""

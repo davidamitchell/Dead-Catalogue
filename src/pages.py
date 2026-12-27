@@ -19,6 +19,7 @@ NAV = (
     ("index.html", "Dead Catalogue"),
     ("songs/index.html", "Songs"),
     ("shows/index.html", "Shows"),
+    ("months/index.html", "Months"),
     ("years.html", "Year in review"),
     ("across.html", "Across the years"),
     ("show.html", "One show"),

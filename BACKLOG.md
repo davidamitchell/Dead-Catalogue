@@ -3633,7 +3633,7 @@ Data: 2,279 of 2,362 shows have a location ending in a single two-letter code (5
 
 ## W-0145
 
-status: ready
+status: active
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3651,6 +3651,7 @@ Data: every show has a date, so every show falls in a month; held now. Derived a
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
 - 2026-12-28: Refined. "Played least" by count is noise: 153 to 248 songs were never played in a given month. So most is shows that played the song, and less than expected is the largest shortfall against what the same years give: for each year, the song's share of that year's shows times the month's shows in that year, summed. This removes the confound W-0065 warns of (a month's songs reflecting the years it was played in), and it needs no minimum. Five songs per list, as on song pages. States are linked when W-0144 ships.
+- 2026-12-28: Review call: the combined review over all five items.
 
 ---
 

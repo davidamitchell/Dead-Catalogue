@@ -6,7 +6,9 @@ shows with a setlist.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
+from functools import cached_property
 
 from src.repertoire import SongLife, song_lives
 from src.showbook import Show
@@ -29,6 +31,10 @@ class Catalogue:
         shows = [s for s in ordered if s.plays]
         lives = {life.song: life for life in song_lives(shows, non_song)}
         return cls(ordered, shows, lives, addresses(lives))
+
+    @cached_property
+    def setlists_per_year(self) -> dict[int, int]:
+        return dict(Counter(s.year for s in self.shows))
 
     def song_href(self, song: str) -> str:
         return f"../songs/{self.named[song]}.html"

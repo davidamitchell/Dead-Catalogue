@@ -13,10 +13,12 @@ from datetime import date
 from itertools import groupby
 
 from src.catalogue import Catalogue
+from src.groups import Group, Kind
 from src.markup import Html, join, tag
 from src.pages import (
     bar_rows,
     lead,
+    link_rows,
     minutes,
     more,
     page,
@@ -33,24 +35,30 @@ HOME = "shows/index.html"
 Key = tuple[str, int]
 
 
-def show_pages(book: Catalogue, runs: Sequence[Run]) -> dict[str, str]:
+def show_pages(book: Catalogue, runs: Sequence[Run], kinds: Sequence[Kind] = ()) -> dict[str, str]:
     """The landing page and every show's page, as file name to HTML."""
     away = _gaps(book)
     debut_years = _debut_years(book)
     ranked = sorted(sum(ys) / len(ys) for ys in debut_years.values() if ys)
-    run_of = {_key(s): run for run in runs for s in run.shows}
+    run_of = {s.key: run for run in runs for s in run.shows}
     same_day: dict[str, list[Show]] = {}
     for show in book.every:
         same_day.setdefault(show.date[5:], []).append(show)
+
+    member_of: dict[Key, list[tuple[Kind, Group]]] = {}
+    for kind in kinds:
+        for group in kind.groups:
+            for s in group.shows:
+                member_of.setdefault(s.key, []).append((kind, group))
 
     pages = {"index.html": _landing(book)}
     for i, show in enumerate(book.every):
         before = book.every[i - 1] if i else None
         after = book.every[i + 1] if i + 1 < len(book.every) else None
-        years = debut_years.get(_key(show), [])
-        run = run_of.get(_key(show))
+        years = debut_years.get(show.key, [])
+        run = run_of.get(show.key)
         others = [s for s in same_day[show.date[5:]] if s.date != show.date]
-        nights = [s for s in run.shows if _key(s) != _key(show)] if run else []
+        nights = [s for s in run.shows if s.key != show.key] if run else []
         body = join(
             tag("p", tag("a", "Shows", href="index.html"), class_="crumb"),
             tag("h1", f"{show_day(show)} · {show.venue or 'Venue not recorded'}"),
@@ -58,6 +66,7 @@ def show_pages(book: Catalogue, runs: Sequence[Run]) -> dict[str, str]:
             _steps(before, after),
             *_setlist(book, show, away),
             _debut_chart(years) if years else None,
+            _context(member_of.get(show.key, [])),
             section("The same run", "Other shows of this run at the venue", show_rows(nights))
             if nights
             else None,
@@ -75,10 +84,6 @@ def show_pages(book: Catalogue, runs: Sequence[Run]) -> dict[str, str]:
     return pages
 
 
-def _key(show: Show) -> Key:
-    return show.date, show.number
-
-
 def _day_month(day: str) -> str:
     d = date.fromisoformat(day)
     return f"{d.day} {d:%B}"
@@ -91,7 +96,7 @@ def _gaps(book: Catalogue) -> dict[tuple[Key, str], int | None]:
     out: dict[tuple[Key, str], int | None] = {}
     for i, show in enumerate(book.shows):
         for song in book.songs_at(show):
-            out[_key(show), song] = i - last[song] - 1 if song in last else None
+            out[show.key, song] = i - last[song] - 1 if song in last else None
             last[song] = i
     return out
 
@@ -99,7 +104,7 @@ def _gaps(book: Catalogue) -> dict[tuple[Key, str], int | None]:
 def _debut_years(book: Catalogue) -> dict[Key, list[int]]:
     """For each show, the year each of its songs was first played."""
     return {
-        _key(s): sorted(int(book.lives[x].first[:4]) for x in book.songs_at(s)) for s in book.shows
+        s.key: sorted(int(book.lives[x].first[:4]) for x in book.songs_at(s)) for s in book.shows
     }
 
 
@@ -147,7 +152,7 @@ def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None
             name: str = tag("a", p.name, href=book.song_href(p.song)) if known else p.name
             gap = ""
             if known and p.song not in seen:
-                n = away[_key(show), p.song]
+                n = away[show.key, p.song]
                 gap = "debut" if n is None else str(n)
             rows.append(
                 tag(
@@ -179,6 +184,20 @@ def _debut_chart(years: list[int]) -> Html:
         "Songs by debut year",
         "The show's songs by the year each was first played (songs)",
         bar_rows(rows, ("Year", "Songs")),
+    )
+
+
+def _context(groups: list[tuple[Kind, Group]]) -> Html | None:
+    """The groups the show belongs to, each a link with its number of shows."""
+    if not groups:
+        return None
+    return section(
+        "In context",
+        "What this show belongs to (shows)",
+        link_rows(
+            (f"../{kind.folder}/{g.address}.html", g.name, f"{len(g.shows):,} shows")
+            for kind, g in groups
+        ),
     )
 
 
