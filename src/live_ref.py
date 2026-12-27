@@ -1,7 +1,8 @@
 """Which commit the live site publishes (W-0153, ADR-0033).
 
-The open pull request labelled `live` when there is one, otherwise main. The Pages workflow
-pipes in GitHub's list of open pull requests: `python -m src.live_ref <owner/repo> <main sha>`.
+The open pull request labelled `live` when there is one, otherwise main. Workflows pipe
+in GitHub's list of open pull requests: `python -m src.live_ref <owner/repo> <main sha>`. It
+prints `ref=` and `what=` lines in the form GitHub's step outputs take.
 """
 
 from __future__ import annotations
@@ -43,6 +44,7 @@ def main(argv: list[str]) -> int:
         return 1
     print(f"::notice::Publishing {what}", file=sys.stderr)
     print(f"ref={sha}")
+    print(f"what={what}")
     return 0
 
 

@@ -23,14 +23,19 @@ GitHub limits how a workflow can do this. The `github-pages` environment allows 
 1. The site shows the open pull request labelled `live`, or `main` when there is none.
 2. The `Pages` workflow deploys only when it runs on `main`. At the start of each run it reads the labels (`src/live_ref.py`), then checks, builds and deploys the chosen commit. It never relies on what started it.
 3. `live-label.yml` starts the `Pages` workflow on `main` when the label is added or removed, or when a labelled pull request is pushed to, closed or reopened.
-4. Pull requests from forks are never published. Two labelled pull requests are an error, and the site stays as it is.
+4. Each deploy writes what it published to `data/published.txt` on the site. Once an hour `live-label.yml` compares that with the label and starts `Pages` when they differ, because GitHub starts no `pull_request` workflow while the pull request has merge conflicts.
+5. Pull requests from forks are never published. Two labelled pull requests are an error, and the site stays as it is.
 
-Rejected: a manual run that picks a branch (the next merge to `main` replaces it, and pushes do not republish); a repository variable (a settings page, and changing it starts nothing); a file naming the branch (a commit to `main` for each switch).
+Rejected: a manual run that picks a branch (the next merge to `main` replaces it, and pushes do not republish); a repository variable (a settings page, and changing it starts nothing); a file naming the branch (a commit to `main` for each switch); allowing `pull_request_target` in the repository's Actions policy (it runs despite conflicts, but reopens a trigger GitHub closed for safety).
 
 ## Consequences
 
 - Switching is one change on the pull request, and the label shows which one is on. Any branch needs an open pull request, a draft is enough.
 - While the label is on, merges to `main` wait to be seen until it comes off.
 - If the chosen commit fails its checks, the site keeps what it last showed, although the label is on. The failed `Pages` run says so.
-- `live-label.yml` does not run while the pull request conflicts with its base, so switching waits until the conflict is resolved, or until someone runs `Pages` on `main` by hand.
-- GitHub's deployments list names `main` for every deployment, because the workflow runs there. The notice on the `Pages` run names what was published.
+- A switch made while the pull request has merge conflicts takes effect at the next hourly check. New pushes in that state wait until the conflict is resolved. Running `Pages` on `main` by hand does either at once.
+- If a branch keeps failing its checks after being switched on, the hourly check starts `Pages` again each time, and it fails again until the branch is fixed or the label comes off.
+- Pushes marked `[skip ci]` (the `populate` data commits) start nothing, on `main` or on a branch.
+- The workflow files always come from `main`; only the code, pages and data come from the branch. A change to the workflows themselves cannot be tried this way.
+- Re-running only the failed jobs of an old `Pages` run publishes what that run chose. Start a new run instead.
+- GitHub's deployments list names `main` for every deployment, because the workflow runs there. The notice on the `Pages` run and `data/published.txt` name what was published.
