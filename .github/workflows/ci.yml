@@ -23,6 +23,7 @@ jobs:
         with:
           # Empty outside the Pages workflow, which means the commit that started the run.
           ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:

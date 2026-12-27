@@ -5,19 +5,35 @@ name: Live label
 on:
   pull_request:
     types: [labeled, unlabeled, synchronize, reopened, closed]
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   actions: write
+  contents: read
+  pull-requests: read
 
 jobs:
   publish:
     # The label was added or removed, or a pull request that carries it changed. Forks are left out.
     if: >-
+      github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       (github.event.label.name == 'live' ||
       (!github.event.label && contains(github.event.pull_request.labels.*.name, 'live')))
     runs-on: ubuntu-latest
     steps:
       - run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # GitHub starts no pull request workflow while the pull request has merge conflicts, so a switch
+  # made then goes unnoticed. Once an hour, publish if the site shows something else than it should.
+  catch-up:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/catch_up_site.sh
         env:
           GH_TOKEN: ${{ github.token }}
