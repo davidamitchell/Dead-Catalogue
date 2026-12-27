@@ -22,21 +22,24 @@ from typing import Any
 import yaml
 
 from src.affinity import affinity, segue_pairs
+from src.catalogue import Catalogue
 from src.config import ConfigError
 from src.eras import find_eras
 from src.export import import_all
 from src.leads import page_leads
 from src.lineup import keyboard_eras, lineup_changes, split_chance, stints, with_and_without
+from src.pages import write_pages
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
 from src.repertoire import BUST_OUT_GAP, bust_outs, song_lives
 from src.runs import find_runs
 from src.schema import connect
 from src.settwo import STAGES, second_set_flow
-from src.showbook import Play, Show, resolved_shows
+from src.showbook import Play, Show, every_show
 from src.showmap import show_map
+from src.showpages import show_pages
 from src.slots import SLOTS, first_set_openers, set_break_handovers, song_slots
-from src.songpages import song_pages, write_song_pages
+from src.songpages import song_pages
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
 from src.transitions import END, KINDS, START, count_transitions, typical_shows, year_steps
@@ -774,13 +777,12 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
 
 def performed(shows: list[Show], skip_sets: tuple[str, ...]) -> list[Show]:
     """Drop the sets that are not the Grateful Dead's show (a set label containing any of
-    `skip_sets`, such as a soundcheck or an opening act), and shows left with none."""
+    `skip_sets`, such as a soundcheck or an opening act)."""
 
     def kept(label: str) -> bool:
         return not any(word in label.lower() for word in skip_sets)
 
-    out = [replace(s, plays=tuple(p for p in s.plays if kept(p.set_label))) for s in shows]
-    return [s for s in out if s.plays]
+    return [replace(s, plays=tuple(p for p in s.plays if kept(p.set_label))) for s in shows]
 
 
 def write_view(out_dir: Path, name: str, view: dict[str, Any]) -> Path:
@@ -795,13 +797,19 @@ EXTRACTS = Path("extracts")
 
 
 def site_shows(data_dir: Path, settings: SiteSettings, extracts: Path = EXTRACTS) -> list[Show]:
-    """The resolved shows from the stored exports, without the sets that are not the show."""
+    """The shows with a setlist, which the views are built from."""
+    return [show for show in stored_shows(data_dir, settings, extracts) if show.plays]
+
+
+def stored_shows(data_dir: Path, settings: SiteSettings, extracts: Path = EXTRACTS) -> list[Show]:
+    """Every show in the stored exports, without the sets that are not the show; a show with
+    no setlist left has no plays."""
     with (
         tempfile.TemporaryDirectory() as scratch,
         closing(connect(Path(scratch) / "site.db")) as conn,
     ):
         import_all(conn, data_dir, configured_song_identity())
-        shows = performed(resolved_shows(conn, load_precedence()), settings.skip_sets)
+        shows = performed(every_show(conn, load_precedence()), settings.skip_sets)
     return unidentified(timed(shows, extracts / "durations.csv"), settings.unidentified_prefix)
 
 
@@ -851,20 +859,26 @@ def timed(shows: list[Show], path: Path) -> list[Show]:
 
 
 def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None) -> list[Path]:
-    """Write every view's file from the stored exports in `data_dir`, and the song pages
-    into `pages_dir` when given (W-0099, ADR-0032)."""
+    """Write every view's file from the stored exports in `data_dir`, and the resource
+    pages into their folders under `pages_dir` when given (ADR-0032)."""
     settings = load_settings()
-    shows = site_shows(data_dir, settings)
+    every = stored_shows(data_dir, settings)
+    shows = [show for show in every if show.plays]
     views = {name: build(shows, settings) for name, build in VIEWS.items()}
     written = [write_view(out_dir, name, view) for name, view in views.items()]
     written.append(write_view(out_dir, "leads", page_leads(views)))
     if pages_dir is not None:
-        pages = song_pages(
+        songs = song_pages(
             shows,
             settings.surprise.non_song,
             settings.length_min_song,
             settings.min_expected_avoided,
             settings.length_min_year,
         )
-        written += write_song_pages(pages_dir, pages)
+        written += write_pages(pages_dir / "songs", songs)
+        book = Catalogue.build(every, settings.surprise.non_song)
+        runs = find_runs(
+            shows, settings.surprise.non_song, settings.run_max_gap, settings.run_months
+        )
+        written += write_pages(pages_dir / "shows", show_pages(book, runs))
     return written

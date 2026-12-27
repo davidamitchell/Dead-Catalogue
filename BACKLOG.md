@@ -3563,7 +3563,7 @@ Owner, 2026-12-26: "I did want to include the UI IMPROVEMENTS", confirmed (thumb
 
 ## W-0142
 
-status: ready
+status: active
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3581,6 +3581,7 @@ Data: 2,362 shows in the stored data, each with a date, setlist variants, venue 
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
 - 2026-12-28: Refined with an independent refiner that queried `data/`. 2,362 shows are held; 2,099 have a setlist the views use, 263 do not (no setlist, or only a soundcheck). Decided: list all of them, because the item says every show. Average debut year follows One show; the gap follows the song pages. Tags other than official release are left out, as on One show. Links to months, seasons, states and people are added by those items. The header gains one link per kind as each ships; regrouping the header is not part of this phase.
+- 2026-12-28: Review call: one independent review over all five items, because each changes the same files and what the public site shows.
 
 ---
 

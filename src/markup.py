@@ -1,0 +1,147 @@
+"""HTML the site build writes: a builder that escapes, and a check of the finished page.
+
+`tag` builds one element and escapes every plain string put into it, so a value from the data
+cannot break the markup. Escaping does not stop an element being put where HTML does not allow
+it, so `check_page` reads each finished page against those rules and raises `InvalidPageError`.
+
+Rules checked (HTML Living Standard): every element is closed in order; no link, button or label
+inside another; only list items in a list, only terms and descriptions in a `dl`; table parts in
+table parts; only phrasing content inside a paragraph, heading or span; no attribute twice; no id
+twice. Not checked: attribute values other than ids.
+"""
+
+from __future__ import annotations
+
+from html import escape
+from html.parser import HTMLParser
+
+
+class Html(str):
+    """Markup that is already built, so `tag` does not escape it again."""
+
+    __slots__ = ()
+
+
+class InvalidPageError(ValueError):
+    pass
+
+
+VOID = frozenset({"meta", "link", "br", "hr", "img", "input"})
+HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
+BLOCK = HEADINGS | {"article", "aside", "details", "div", "dl", "figure", "footer", "form"}
+BLOCK |= {"header", "hr", "main", "nav", "ol", "p", "pre", "section", "table", "ul"}
+PHRASING_ONLY = HEADINGS | {"p", "span", "strong", "em", "small", "i", "b", "label", "button"}
+CHILDREN = {
+    "ul": {"li"},
+    "ol": {"li"},
+    "dl": {"dt", "dd", "div"},
+    "table": {"caption", "thead", "tbody", "tfoot", "tr"},
+    "thead": {"tr"},
+    "tbody": {"tr"},
+    "tr": {"th", "td"},
+}
+PARENTS = {
+    "li": {"ul", "ol"},
+    "dt": {"dl", "div"},
+    "dd": {"dl", "div"},
+    "tr": {"table", "thead", "tbody", "tfoot"},
+    "td": {"tr"},
+    "th": {"tr"},
+    "summary": {"details"},
+}
+NOT_INSIDE = {
+    "a": {"a", "button"},
+    "button": {"a", "button"},
+    "label": {"label"},
+    "input": {"a", "button"},
+    "details": {"a", "button"},
+}
+
+
+def tag(name: str, *children: str | None, **attrs: str | int | bool | None) -> Html:
+    """One element. A trailing underscore on an attribute name is dropped (`class_`) and other
+    underscores become hyphens; None and False leave the attribute out, True gives it no value."""
+    parts = [name]
+    for key, value in attrs.items():
+        if value is None or value is False:
+            continue
+        label = key.rstrip("_").replace("_", "-")
+        parts.append(label if value is True else f'{label}="{escape(str(value))}"')
+    opening = f"<{' '.join(parts)}>"
+    if name in VOID:
+        return Html(opening)
+    return Html(f"{opening}{join(*children)}</{name}>")
+
+
+def join(*children: str | None, sep: str = "") -> Html:
+    """Several pieces as one: plain strings escaped, built markup kept, None left out."""
+    return Html(
+        sep.join(c if isinstance(c, Html) else escape(c) for c in children if c is not None)
+    )
+
+
+class _Reader(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.open: list[str] = []
+        self.ids: set[str] = set()
+
+    def fail(self, why: str) -> None:
+        line, column = self.getpos()
+        raise InvalidPageError(f"line {line}, column {column}: {why}")
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._element(tag, attrs)
+        if tag not in VOID:
+            self.open.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag not in VOID and "svg" not in self.open:
+            self.fail(f"<{tag}/> closes itself, which HTML ignores")
+        self._element(tag, attrs)
+
+    def _element(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        names = [k for k, _ in attrs]
+        if len(names) != len(set(names)):
+            self.fail(f"<{tag}> has an attribute twice")
+        for key, value in attrs:
+            if key == "id":
+                if not value or any(c.isspace() for c in value):
+                    self.fail(f"<{tag}> has an empty id or one with a space")
+                elif value in self.ids:
+                    self.fail(f'id "{value}" is used twice')
+                else:
+                    self.ids.add(value)
+        parent = self.open[-1] if self.open else ""
+        if parent in CHILDREN and tag not in CHILDREN[parent]:
+            self.fail(f"<{tag}> directly inside <{parent}>")
+        if tag in PARENTS and parent not in PARENTS[tag]:
+            self.fail(f"<{tag}> directly inside <{parent}>")
+        for outer in NOT_INSIDE.get(tag, ()):
+            if outer in self.open:
+                self.fail(f"<{tag}> inside <{outer}>")
+        if tag in BLOCK and any(outer in PHRASING_ONLY for outer in self.open):
+            self.fail(f"<{tag}> inside {self.open[-1]}, which holds only phrasing content")
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self.open or self.open[-1] != tag:
+            self.fail(f"</{tag}> where <{self.open[-1] if self.open else ''}> is open")
+        self.open.pop()
+
+    def handle_data(self, data: str) -> None:
+        if self.open and self.open[-1] in CHILDREN and data.strip():
+            self.fail(f"text directly inside <{self.open[-1]}>")
+
+
+def check_page(name: str, text: str) -> None:
+    """Raise `InvalidPageError` when a finished page breaks one of the rules above."""
+    reader = _Reader()
+    try:
+        if not text.lower().startswith("<!doctype html>"):
+            raise InvalidPageError("no doctype")
+        reader.feed(text)
+        reader.close()
+        if reader.open:
+            raise InvalidPageError(f"<{reader.open[-1]}> is never closed")
+    except InvalidPageError as exc:
+        raise InvalidPageError(f"{name}: {exc}") from exc

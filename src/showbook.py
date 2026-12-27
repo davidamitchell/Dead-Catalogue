@@ -41,6 +41,11 @@ class Show:
 
 def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
     """Every show that has a setlist, in date order, with its chosen setlist and venue."""
+    return [show for show in every_show(conn, rules) if show.plays]
+
+
+def every_show(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
+    """Every show the catalogue holds, in date order; a show without a setlist has no plays."""
     chosen = chosen_setlists(conn, rules.fields.get("setlist", []))
     places: dict[tuple[str, int], dict[str, str]] = {}
     for row in resolve(conn, rules):
@@ -73,9 +78,9 @@ def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
             number,
             places.get((date, number), {}).get("venue", ""),
             places.get((date, number), {}).get("location", ""),
-            tuple(rows),
+            tuple(plays.get((date, number), ())),
             frozenset(musicians.get((date, number), ())),
             frozenset(tags.get((date, number), ())),
         )
-        for (date, number), rows in sorted(plays.items())
+        for date, number in sorted(conn.execute("SELECT show_date, show_number FROM events"))
     ]
