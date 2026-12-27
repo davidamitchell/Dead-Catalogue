@@ -3715,6 +3715,7 @@ PR 11 review, 2026-12-26: High Time's first-show link opened the early show on 1
 
 - 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
 - 2026-12-27: Built: song pages link the show the song was played at (first, last, both ends of the longest absence); runs.json carries each show's number and Runs links it. High Time now opens 1969-06-20-2. Test added.
+- 2026-12-27: Review: all song page and Runs links PASS (24 two-show dates checked). Lineup links by date only; no Lineup date falls on a two-show day today, so nothing opens the wrong show. Left as is; its data carries dates, not show numbers.
 
 ---
 
@@ -3736,6 +3737,7 @@ PR 11 review, 2026-12-26: 27 of 40 counts in the top tables wrapped (195 read as
 
 - 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
 - 2026-12-27: Built: numeric cells never wrap (site.css); 0 of 224 counts wrap at 320, 390 and 430px (30 did before), no page scrolls sideways. The note and the slots module docstring now say the songs either side of Drums count as mid-set.
+- 2026-12-27: Review: counts PASS; the new note was false in about 5% of cases (a song next to Drums opens or closes its set when nothing else sits on that side). Note and docstring now say so.
 
 ---
 
@@ -3757,6 +3759,7 @@ PR 11 review, 2026-12-26: the Pages workflow did not wait for the tests and depl
 
 - 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
 - 2026-12-27: Built: Pages calls the CI workflow (now also workflow_call) and deploys only after it passes; a gate job lets the work branch deploy only while it has an open pull request, so the live site keeps the PR's pages until the merge and main takes over after. ADR-0029 amended.
+- 2026-12-27: Review: PASS with three holes, fixed: on-demand runs deploy only main; the deploy queue moved to the deploy job so a skipped branch run cannot replace main's queued deploy; ADR-0029 records that a PR closed unmerged leaves its pages live until main next deploys.
 
 ---
 
@@ -3778,3 +3781,4 @@ PR 11 review, 2026-12-26: the PR description covered only iteration 1 and the RE
 
 - 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
 - 2026-12-27: README site section rewritten; PR description replaced with a summary of the whole phase.
+- 2026-12-27: Review: README and PR claimed every page has a lead and a register line; Weekdays and Search have neither. Both now say the 17 menu pages, and list Measures.
