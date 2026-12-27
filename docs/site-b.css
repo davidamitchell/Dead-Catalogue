@@ -1,0 +1,85 @@
+/* Pages laid out to every rule in the interface-design skill (W-0092, on the real pages
+   since W-0141), applied on top of site.css. Rule numbers refer to that skill's Section 2. */
+
+/* Rule 6: body text at the platform default or more, following the user's text size. */
+html { font: -apple-system-body; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { font-size: max(1rem, 16px); line-height: 1.5; }
+body.b table, body.b .notes, body.b .muted, body.b small, body.b td, body.b th,
+body.b .tile, body.b label, body.b p, body.b li, body.b summary, body.b select,
+body.b button, body.b input { font-size: max(1rem, 16px); }
+body.b .tile .big { font-size: 2rem; }
+
+/* Rules 1 and 2: every target at least 60px; any target touching the outer tenth of the
+   screen is at least 78px each way, so full-width rows are 78px tall. */
+body.b .target { min-height: 78px; min-width: 78px; }
+body.b nav.pages > details > summary,
+body.b nav.pages a,
+body.b a.block,
+body.b button.b-step,
+body.b select.b-pick {
+  display: flex; align-items: center; min-height: 78px; min-width: 78px;
+  padding: 0 1rem; font: inherit; color: var(--text-primary);
+}
+body.b nav.pages { border-bottom: 1px solid var(--rule); }
+body.b nav.pages > details > summary { cursor: pointer; font-weight: 600; list-style: none; }
+body.b nav.pages > details > summary::-webkit-details-marker { display: none; }
+body.b nav.pages > details > summary::after { content: "▾"; margin-left: 0.5rem; }
+body.b nav.pages a { text-decoration: none; border-top: 1px solid var(--rule); }
+body.b nav.pages a[aria-current="page"] { font-weight: 600; }
+body.b a.block { border: 1px solid var(--text-secondary); border-radius: 8px; margin: 0.5rem 0; text-decoration: none; color: var(--series-1); }
+body.b .stepper { display: grid; grid-template-columns: 78px 1fr 78px; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }
+body.b .stepper h1 { text-align: center; margin: 0; }
+body.b button.b-step { justify-content: center; font-size: 1.75rem; border: 1px solid var(--text-secondary); border-radius: 8px; background: var(--surface-1); cursor: pointer; }
+body.b button.b-step:disabled { opacity: 0.4; cursor: default; }
+body.b select.b-pick { width: 100%; border: 1px solid var(--text-secondary); border-radius: 8px; background: var(--surface-1); }
+body.b details.list > summary { display: flex; align-items: center; min-height: 78px; cursor: pointer; font-weight: 600; }
+body.b :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Rule 3: dense regions are read by touch-drag-lift; the readout sits away from the finger. */
+body.b .drag { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+body.b .readout {
+  position: fixed; left: 0; right: 0; z-index: 10; padding: 0.75rem 1rem;
+  background: var(--surface-2); border-bottom: 1px solid var(--rule); border-top: 1px solid var(--rule);
+  font-weight: 600; display: none;
+}
+body.b .readout.top { top: 0; }
+body.b .readout.bottom { bottom: 0; }
+body.b .committed { min-height: 3rem; padding: 0.5rem 0; }
+
+/* Rule 5: nothing wider than the page; two-dimensional content scrolls in its own frame. */
+body.b main { overflow-wrap: anywhere; }
+body.b .sr-label { display: block; margin-top: 0.5rem; }
+body.b .b-months { height: 140px; }
+body.b .b-months .month b { font-size: max(1rem, 16px); font-weight: 400; }
+body.b .b-months .month small { font-size: max(1rem, 16px); }
+
+/* Slots B: leaders as full-width rows, years with their counts printed, position as rows. */
+body.b button.block { display: flex; align-items: center; width: 100%; min-height: 78px; padding: 0 1rem; margin: 0.5rem 0;
+  border: 1px solid var(--text-secondary); border-radius: 8px; background: var(--surface-1); color: var(--series-1); font: inherit; text-align: left; cursor: pointer; }
+body.b .b-year { padding: 0.75rem 0; border-top: 1px solid var(--rule); }
+body.b .b-year .stack { height: 24px; margin: 0.25rem 0; }
+body.b .b-pos { display: grid; grid-template-columns: auto minmax(2rem, 1fr) auto; gap: 0.5rem; align-items: center; min-height: 32px; }
+body.b .b-pos .bar { height: 20px; background: var(--series-1); border-radius: 0 4px 4px 0; }
+body.b .b-pos .num { text-align: right; }
+body.b .key span { font-size: max(1rem, 16px); }
+body.b details.list > summary { list-style: none; justify-content: space-between; border-top: 1px solid var(--text-secondary); }
+body.b details.list > summary::-webkit-details-marker { display: none; }
+body.b details.list > summary::after { content: "Open ▾"; font-weight: 400; color: var(--series-1); }
+body.b details.list[open] > summary::after { content: "Close ▴"; }
+
+/* Rule 7 in the light theme: link text at least 4.5:1 and slot colours at least 3:1 on white
+   (series 2 to 5 darkened; the set passes the data-visualization validator's six checks). */
+@media (prefers-color-scheme: light) {
+  body.b { --link: #1b68c4; --series-2: #c4540f; --series-3: #00866b; --series-4: #a06e00; --series-5: #c2457b; }
+}
+@media (prefers-color-scheme: dark) { body.b { --link: var(--series-1); } }
+body.b a.block, body.b button.block, body.b details.list > summary::after, body.b main a { color: var(--link, #1b68c4); }
+body.b .b-pos > span:first-child { white-space: nowrap; }
+
+/* Rule 2: the find box touches the screen edge, so it is 78px tall. */
+body.b input.find { min-height: 78px; }
+/* Rule 7: control edges use the secondary text colour (4.5:1 or more on the page), not the rule colour. */
+/* The year in the stepper never breaks inside its digits at large text sizes. */
+body.b .stepper h1 { overflow-wrap: normal; }
+/* Principle P2: the song chosen from a list stays marked there. */
+tr.sel td:first-child { box-shadow: inset 4px 0 0 var(--text-primary); padding-left: 10px; font-weight: 600; }

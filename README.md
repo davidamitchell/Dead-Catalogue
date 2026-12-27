@@ -57,7 +57,9 @@ python -m src.main check tests/fixtures/dummy.json --out build   # idempotency o
 
 ## Site
 
-A small static page in [`docs/index.html`](docs/index.html) is published with GitHub Pages from a branch and the `/docs` folder ([ADR-0024](docs-adr/0024-static-site-on-github-pages.md)). Charts and other views come later.
+The site at <https://davidamitchell.github.io/Dead-Catalogue/> explores the stored data, built for a phone first. `python -m src.main site` writes one JSON file per view into `docs/data/` and a page per song into `docs/songs/` (both generated, not committed); the pages in `docs/` draw them with plain scripts. The `Pages` workflow runs the CI checks, then builds and deploys `docs/` ([ADR-0029](docs-adr/0029-pages-built-by-a-workflow.md)). Settings for the views live in `config/explore.yaml`.
+
+Views: Year in review, Across the years, One show, Runs, Set two, Oddities, Repertoire, Turnover, Song walker, Suites, Affinity, Slots, Show map, Lineup, Song length, Weekdays, Setlist search and Measures, plus a page for every song. What the 17 pages of the site's menu are for and what each shows first is in [`docs/page-register.md`](docs/page-register.md).
 
 ## Architecture
 

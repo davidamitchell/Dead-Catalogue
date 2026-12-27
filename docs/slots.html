@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slots · Dead Catalogue</title>
+  <meta name="claude:search" content="Where in a Grateful Dead show each song was played: show opener, set opener, mid-set, set closer or encore, by year, with the commonest songs in each slot and where in the show a song sat.">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site-b.css">
+</head>
+<body class="b">
+  <header class="site"><nav>
+    <a href="index.html">Dead Catalogue</a>
+    <a href="songs/index.html">Songs</a>
+    <a href="years.html">Year in review</a>
+    <a href="across.html">Across the years</a>
+    <a href="show.html">One show</a>
+    <a href="runs.html">Runs</a>
+    <a href="settwo.html">Set two</a>
+    <a href="oddities.html">Oddities</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="turnover.html">Turnover</a>
+    <a href="walker.html">Song walker</a>
+    <a href="suites.html">Suites</a>
+    <a href="affinity.html">Affinity</a>
+    <a href="slots.html" aria-current="page">Slots</a>
+    <a href="showmap.html">Show map</a>
+    <a href="lineup.html">Lineup</a>
+    <a href="lengths.html">Song length</a>
+  </nav></header>
+  <main>
+    <h1>Slots</h1>
+    <div class="lead" id="lead" data-page="slots" role="group" aria-label="Key figures"></div>
+    <details class="how about"><summary>About this page</summary><p class="lede">Where in the show a song was played: did it open the show, open or close a set, sit in the middle, or come back as the encore? And did its place change over the years?</p></details>
+
+    <h2>Commonest in each slot</h2>
+    <div class="pair" id="leaders"></div>
+
+    <h2>Show openers in one year</h2>
+    <div class="controls"><label class="check">Year <select id="op-year"></select></label></div>
+    <p class="chart-sub" id="op-sub"></p>
+    <div id="op-rows" class="waffle"></div>
+
+    <h2>After the set break</h2>
+    <div class="controls"><label class="check">Set one closed with <select id="hb-closer"></select></label></div>
+    <p class="chart-sub" id="hb-sub"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Set two opened with</th><th class="num">Shows</th><th class="num">Against chance</th></tr></thead>
+      <tbody id="hb-rows"></tbody>
+    </table></div>
+
+    <h2 id="song-head">One song</h2>
+    <div class="controls">
+      <label class="check">Find <input type="search" id="find" class="find" placeholder="song name" list="song-names"></label>
+      <datalist id="song-names"></datalist>
+    </div>
+    <p id="song-summary" class="muted"></p>
+    <div class="key" id="key"></div>
+    <div id="year-rows"></div>
+    <h2>Where in the show</h2>
+    <p class="chart-sub" id="hist-sub"></p>
+    <div id="hist"></div>
+    <details><summary>Table view</summary>
+      <div class="scroll"><table>
+        <thead id="table-head"></thead>
+        <tbody id="table-rows"></tbody>
+      </table></div>
+    </details>
+
+    <div class="notes" id="notes"></div>
+    <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
+  </main>
+  <script src="js/slots.js"></script>
+  <script src="js/lead.js"></script>
+</body>
+</html>

@@ -417,3 +417,27 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Owner asked for a review of all of PR #10. Two independent reviews (correctness and data; Clean Code and SOLID) passed it with fixes. Owner chose to fix the bug and the design items. jerrybase now stops a month with `NumberingChangedError` when a stored page's show number changed, instead of filing one show under another's number. Design: table groups owned by `schema`, one events-by-date query and transaction helper (`rekey`), one repair-script skeleton (`rebuild`), `populate_run` builds its fetch parts once and returns datasets, the connector module contract is declared in the port, the test-only song identity moved to tests. A re-check passed it; its should-fix (one pass over stored pages) is done. `data/` unchanged; 299 tests pass.
 
+
+## 2026-12-18 — Phase 2 starts: site data layer and the Oddities view (W-0059 slice)
+
+- Owner started phase 2: explore the stored data and grow the Pages site in quick, thin iterations. W-0059 refined to a thin slice and started. Built the `site` command, the `Pages` workflow (ADR-0029, proposed until the owner switches the Pages source to GitHub Actions) and the first view, surprise from W-0064, as "Oddities".
+- An independent review passed it with fixes. The one that mattered: the first baseline (the prior's entropy) left an era bias, so zero did not mean typical; it is now the cross-entropy of the prior's own mix, and the smoothing vocabulary no longer looks ahead. Page copy reads its settings from the data; CI builds the site data on every PR.
+- Iteration 2: Repertoire view (W-0061 lifelines as a heatmap by year). Self-reviewed; one independent review will cover the iterations together before W-0059 is marked done.
+- Iteration 3: Song walker (W-0060 parts 1 and 2). Repertoire gains a rarest-first sort (owner: rare and one-off songs are interesting in their own right).
+- Iteration 4: Suites and returns (W-0062 points 2 and 3). 596 suites and 57 returns over the whole catalogue.
+- Iteration 5: Slots (W-0063). Owner chose to rank Oddities within its era and asked for the rest of the views.
+- Iteration 6: Oddities ranked within its era (owner's choice). The top 50 now spread across 27 years instead of 45 coming from 1966 to 1971.
+- Iteration 7: Song walker chain and typical show per year (W-0060 points 3 and 4).
+- Iteration 8: Turnover page (W-0061 points 2 to 4), with lineup changes from personnel facts.
+- Iteration 9: Affinity matrix (W-0062 point 1).
+- Iteration 10: Show map and eras (W-0064 points 1 and 2); numpy added (ADR-0030, proposed).
+- Independent review of iterations 4 to 10: no blocking defect; fixed the slot positions (segments, soundchecks), returns across segments, phone taps, and smaller issues. Open items noted on W-0064.
+- Owner: "All and more" on the new idea list; W-0081 to W-0089 added. Iteration 11: Year in review (W-0081).
+- Iteration 12: Across the years (W-0082, W-0084, W-0085; W-0083 returned: the bump chart tangled, small multiples built instead).
+- Iteration 13: One show as an arc diagram (W-0086).
+- Iteration 14: Runs (W-0087).
+- Iteration 15: Set two flow (W-0088).
+- Iteration 16: Lineup (W-0089): changes dated at the exact show, keyboard chair, Hornsby with and without.
+- W-0069 durations spike done: archive.org track lengths cover about 51 of 52 sampled shows from 1970 on; connector item W-0090 added.
+- Independent review of iterations 11 to 16: soundcheck and opening sets now left out everywhere, runs count nights, smaller fixes.
+- Iteration 17: song durations from archive.org track lengths (W-0090, ADR-0031) and the Song length view (W-0066); Skills bumped to PR #47; no page scrolls sideways at 320px.
