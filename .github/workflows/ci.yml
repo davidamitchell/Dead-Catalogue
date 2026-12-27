@@ -6,6 +6,11 @@ on:
   pull_request:
   # The Pages workflow runs these checks first and deploys only when they pass.
   workflow_call:
+    inputs:
+      ref:
+        description: The commit to check
+        type: string
+        required: true
 
 jobs:
   lint-and-test:
@@ -15,6 +20,10 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Empty outside the Pages workflow, which means the commit that started the run.
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:

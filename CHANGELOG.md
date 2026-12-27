@@ -10,6 +10,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 ## [Unreleased]
 
 - Home pages for every show, musician, state or province, month and season (`docs/shows/`, `docs/people/`, `docs/states/`, `docs/months/`, `docs/seasons/`), each with a landing page and linked to one another and to the song pages. Song pages now link to the show pages. `python -m src.main site --pages` names the folder that holds them all (it was the songs folder).
+- The live site can show a development branch: the label `live` on an open pull request publishes its branch, and removing the label, merging or closing publishes `main` again (ADR-0033, W-0153).
 - Set two (`docs/settwo.html`, `docs/data/settwo.json`): by decade, the commonest second-set openers, songs into Drums and Space, songs out of them, and closers.
 - Song length (`docs/lengths.html`, `docs/data/lengths.json`): per song, the median and 10th to 90th percentile length per year, or every timed performance as a beeswarm, from archive.org track lengths (`python -m src.main durations`, ADR-0031, W-0090).
 - Lineup (`docs/lineup.html`, `docs/data/lineup.json`): each musician's stints, lineup changes dated at the exact show (Turnover and Show map now use them), the songs that arrived and left in each keyboard chair, and Bruce Hornsby's shows against the other shows of the same months.

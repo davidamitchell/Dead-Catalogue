@@ -446,3 +446,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Owner: "New beach and next phase", read as a new branch and the next phase. Recorded phase 3 with its outcome and Done when, refined the five items with an independent refiner, and ordered them shows first.
 - Built a page per show and landing pages for shows, months, seasons, states and provinces, and people, from one template (ADR-0034). The build now checks every generated page's markup before writing it. Song pages link to the show pages.
+
+## 2026-12-28 — Switch the live site to a development branch (W-0153)
+
+- Owner wants to switch publishing to a development branch easily. The label `live` on an open pull request now does it; the fixed exception for PR 11's branch is gone. `src/live_ref.py` picks the commit, the `Pages` workflow runs only on `main`, and `live-label.yml` starts it when the label or the labelled branch changes. ADR-0033 records the choice. The switch runs for real only once it is on `main`.

@@ -321,3 +321,9 @@ The first multi-show repair passed every test and reproduced `data/` from code, 
 ## 2026-12-18 — A "typical" baseline must be the expectation of the same score
 
 The first excess-surprise baseline was the entropy of the smoothed prior. A real show draws songs from the unsmoothed shares, so its expected score is the cross-entropy of those shares against the smoothed ones; the gap grows with smoothing mass, which is largest in thin early windows, so the "corrected" view still showed an era trend. Check a baseline by computing the median of the corrected value per period on real data: it should sit near zero in every period.
+
+## 2026-12-28 — Workflows that must act for a pull request
+
+GitHub blocks `pull_request_target` by default in public repositories since 2026-12-02. A `pull_request` run is judged by an environment's branch rules as `refs/pull/N/merge`, so it cannot deploy to `github-pages` when only `main` is allowed. A small `pull_request` workflow that starts another workflow on `main` (`gh workflow run --ref main`, with `actions: write`) gets round both: a `workflow_dispatch` sent with the workflow's own token does start a run, unlike most events it causes. `pull_request` workflows do not run while the pull request conflicts with its base, for any activity including `unlabeled` and `closed`, so anything that must follow a label needs a second trigger (here an hourly check).
+
+A commit message that only mentions the skip marker (the words "skip ci" in square brackets) counts as using it: GitHub starts no checks for that push. Leave the brackets out when writing about it.
