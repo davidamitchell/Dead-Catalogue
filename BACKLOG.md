@@ -3563,7 +3563,7 @@ Owner, 2026-12-26: "I did want to include the UI IMPROVEMENTS", confirmed (thumb
 
 ## W-0142
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3583,12 +3583,13 @@ Data: 2,362 shows in the stored data, each with a date, setlist variants, venue 
 - 2026-12-28: Refined with an independent refiner that queried `data/`. 2,362 shows are held; 2,099 have a setlist the views use, 263 do not (no setlist, or only a soundcheck). Decided: list all of them, because the item says every show. Average debut year follows One show; the gap follows the song pages. Tags other than official release are left out, as on One show. Links to months, seasons, states and people are added by those items. The header gains one link per kind as each ships; regrouping the header is not part of this phase.
 - 2026-12-28: Review call: one independent review over all five items, because each changes the same files and what the public site shows.
 - 2026-12-28: Built. Every show held has a page; a check over the whole generated site found every internal link resolves, and every show page links its month, season, state (or the list with none recorded) and the people named at it.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 
 ## W-0143
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3608,12 +3609,13 @@ Data: personnel facts on 2,354 of 2,362 shows, as 39 distinct musician-and-instr
 - 2026-12-28: Refined. The Context's open question is answered: one identity per person already exists. The 39 strings are 12 names once the instruments after " - " are taken off, which `src/showbook.py` does; no name has a spelling variant. Songs that arrived and left follow the rule Lineup's keyboard chair uses (first or last show inside a stint; a song played within 12 months of the band's last show has not left). For the four founders that is nearly every song first played; the same rule is kept for all twelve rather than a special case, with the count first and the list closed.
 - 2026-12-28: Review call: the combined review over all five items.
 - 2026-12-28: Built. The counts of songs first and last played match Lineup's keyboard chairs for the five keyboard players checked.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 
 ## W-0144
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3633,12 +3635,13 @@ Data: 2,279 of 2,362 shows have a location ending in a single two-letter code (5
 - 2026-12-28: Refined; does not wait for canonical venues (W-0068). Rule for a show's state: the code ending the location that precedence chose (ADR-0020), which settles the 9 conflicts; else the one code the show's other sources agree on; else, when every source gives only a city, the one code the catalogue gives that city at its other shows (Toronto). Codes are turned into names by a table of US states, DC and Canadian provinces in config. No fixes for single cities.
 - 2026-12-28: Review call: the combined review over all five items.
 - 2026-12-28: Built. The city rule reads every source's strings, not only the chosen one, or Toronto stays unsettled. What stays under none recorded is outside North America, apart from Montreal, where no source gives a province.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 
 ## W-0145
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3658,12 +3661,13 @@ Data: every show has a date, so every show falls in a month; held now. Derived a
 - 2026-12-28: Refined. "Played least" by count is noise: 153 to 248 songs were never played in a given month. So most is shows that played the song, and less than expected is the largest shortfall against what the same years give: for each year, the song's share of that year's shows times the month's shows in that year, summed. This removes the confound W-0065 warns of (a month's songs reflecting the years it was played in), and it needs no minimum. Five songs per list, as on song pages. States are linked when W-0144 ships.
 - 2026-12-28: Review call: the combined review over all five items.
 - 2026-12-28: Built from a template shared with seasons and states.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 
 ## W-0146
 
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3683,6 +3687,7 @@ Data: derived from each show's date; held now. Needs a stated rule for season bo
 - 2026-12-28: Refined. A season is three whole months (winter is December to February), so a season's page adds up to its months' pages and no cut-off day is needed. Every location outside North America is in the northern hemisphere, so no southern rule is needed. A winter's shows are counted in the calendar year they were played, as everywhere else on the site.
 - 2026-12-28: Review call: the combined review over all five items.
 - 2026-12-28: Built from the months' template.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 

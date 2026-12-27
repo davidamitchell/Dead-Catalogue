@@ -153,7 +153,9 @@ def _steps(before: Show | None, after: Show | None) -> Html:
 def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None]) -> list[Html]:
     if not show.plays:
         left_out = ", ".join(show.left_out)
-        missing = f"Only recorded: {left_out}" if left_out else "No setlist recorded"
+        missing = (
+            f"No setlist for the show, only: {left_out}" if left_out else "No setlist recorded"
+        )
         return [
             tag("h2", "Setlist"),
             tag("p", missing, class_="muted"),

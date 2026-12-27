@@ -67,7 +67,7 @@ def test_a_show_links_its_run_its_neighbours_and_the_same_date_in_other_years():
 def test_a_show_whose_only_sets_were_left_out_says_what_was_recorded():
     session = Show("1970-05-03", 1, "Studio", "Town, CA", (), left_out=("Session",))
     page = show_pages(Catalogue.build([*SHOWS, session], SEGMENTS), [])["1970-05-03.html"]
-    assert "Only recorded: Session" in page and "No setlist recorded" not in page
+    assert "No setlist for the show, only: Session" in page and "No setlist recorded" not in page
 
 
 def test_a_run_links_its_nights_without_a_setlist():
