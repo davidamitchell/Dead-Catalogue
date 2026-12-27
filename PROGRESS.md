@@ -441,3 +441,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - W-0069 durations spike done: archive.org track lengths cover about 51 of 52 sampled shows from 1970 on; connector item W-0090 added.
 - Independent review of iterations 11 to 16: soundcheck and opening sets now left out everywhere, runs count nights, smaller fixes.
 - Iteration 17: song durations from archive.org track lengths (W-0090, ADR-0031) and the Song length view (W-0066); Skills bumped to PR #47; no page scrolls sideways at 320px.
+
+## 2026-12-28 — Phase 3: home pages for shows, months, seasons, states and people (W-0142 to W-0146)
+
+- Owner: "New beach and next phase", read as a new branch and the next phase. Recorded phase 3 with its outcome and Done when, refined the five items with an independent refiner, and ordered them shows first.
+- Built a page per show and landing pages for shows, months, seasons, states and provinces, and people, from one template (ADR-0034). The build now checks every generated page's markup before writing it. Song pages link to the show pages.

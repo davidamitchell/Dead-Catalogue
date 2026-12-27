@@ -57,9 +57,9 @@ python -m src.main check tests/fixtures/dummy.json --out build   # idempotency o
 
 ## Site
 
-The site at <https://davidamitchell.github.io/Dead-Catalogue/> explores the stored data, built for a phone first. `python -m src.main site` writes one JSON file per view into `docs/data/` and a page per song into `docs/songs/` (both generated, not committed); the pages in `docs/` draw them with plain scripts. The `Pages` workflow runs the CI checks, then builds and deploys `docs/` ([ADR-0029](docs-adr/0029-pages-built-by-a-workflow.md)). Settings for the views live in `config/explore.yaml`.
+The site at <https://davidamitchell.github.io/Dead-Catalogue/> explores the stored data, built for a phone first. `python -m src.main site` writes one JSON file per view into `docs/data/` and home pages for every song, show, musician, state or province, month and season into folders beside it (all generated, not committed; [ADR-0034](docs-adr/0034-home-pages-for-groups-of-shows.md)); the pages in `docs/` draw them with plain scripts. The `Pages` workflow runs the CI checks, then builds and deploys `docs/` ([ADR-0029](docs-adr/0029-pages-built-by-a-workflow.md)). Settings for the views live in `config/explore.yaml`.
 
-Views: Year in review, Across the years, One show, Runs, Set two, Oddities, Repertoire, Turnover, Song walker, Suites, Affinity, Slots, Show map, Lineup, Song length, Weekdays, Setlist search and Measures, plus a page for every song. What the 17 pages of the site's menu are for and what each shows first is in [`docs/page-register.md`](docs/page-register.md).
+Views: Year in review, Across the years, One show, Runs, Set two, Oddities, Repertoire, Turnover, Song walker, Suites, Affinity, Slots, Show map, Lineup, Song length, Weekdays, Setlist search and Measures, plus a landing page and a page per member for songs, shows, people, states and provinces, months and seasons. What the pages of the site's menu are for and what each shows first is in [`docs/page-register.md`](docs/page-register.md).
 
 ## Architecture
 
@@ -67,7 +67,7 @@ Each source has a connector that fetches, checks, cleans and transforms its data
 
 ## Layout
 
-`src/` code, `scripts/` helpers run by workflows, `tests/` with `tests/fixtures/<source>/`, `config/` YAML for sources, acts, precedence and songs, `docs/` architecture, sources, per-connector pages and the site page, `docs-adr/` decisions. `data/` is committed. `build/` is generated and ignored.
+`src/` code, `scripts/` helpers run by workflows, `tests/` with `tests/fixtures/<source>/`, `config/` YAML for sources, acts, precedence, songs and places, `docs/` architecture, sources, per-connector pages and the site page, `docs-adr/` decisions. `data/` is committed. `build/` is generated and ignored.
 
 ## Plan
 

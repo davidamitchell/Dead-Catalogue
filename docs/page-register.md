@@ -8,6 +8,11 @@ The leads are built from the same views the pages draw (src/leads.py, data/leads
 |---|---|---|---|---|
 | Home | Route to every view, and say what the catalogue holds | Shows with a setlist, years covered, songs, venues: four numbers | A sentence about the sources, then the list of pages | Keep (2026-12-26) |
 | Songs | Find any song and see where it stands | Songs held; the most played song and its shows; the longest gap back | Already a count line, then the find box | Keep (2026-12-26) |
+| Shows | Find any show the catalogue holds | Shows held; shows with a setlist; the busiest year and its shows | New in phase 3: the lead, then a closed list per year | Draft |
+| People | Who played, and for how much of the band's life | The musicians with the most and the fewest shows | New in phase 3: the lead, then the list by first show | Draft |
+| States | Where the band played | The states with the most and the fewest shows | New in phase 3: the lead, then the list by name or by shows | Draft |
+| Months | When in the year the band played | The months with the most and the fewest shows | New in phase 3: the lead, then the twelve months | Draft |
+| Seasons | The same, by season of the year | The seasons with the most and the fewest shows | New in phase 3: the lead, then the four seasons | Draft |
 | Year in review | One year at a glance, against the year before | Shows, different songs and debuts, each with its change on the year before | Already the lead | Keep (2026-12-26) |
 | Across the years | The long-run shape of the band's playing | Shows over the span; the busiest year and its shows; years | A paragraph about the page, then charts | Keep (2026-12-26) |
 | One show | Everything about one show | Date, venue, place, songs, released or not | Already the lead | Keep (2026-12-26) |

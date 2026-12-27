@@ -36,3 +36,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0030](0030-numpy-for-site-linear-algebra.md) | numpy for the site's linear algebra | Proposed |
 | [0031](0031-durations-from-archive-track-lengths.md) | Song durations from archive.org track lengths | Proposed |
 | [0032](0032-resource-pages-written-by-the-site-build.md) | Resource pages are HTML files written by the site build | Proposed |
+| [0034](0034-home-pages-for-groups-of-shows.md) | Home pages for shows and for groups of shows | Proposed |
