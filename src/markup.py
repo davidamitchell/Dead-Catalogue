@@ -8,7 +8,7 @@ Rules checked (HTML Living Standard): every element is closed in order; no link,
 inside another; only list items in a list, only terms and descriptions in a `dl`; table parts in
 table parts; only phrasing content inside a paragraph, heading or span; no attribute twice; no id
 twice; a summary first in every details; a term and its description in every
-list of them. Not checked, among other rules: attribute values other than ids, the order of table
+list of them. Not checked, among other rules: anything grouped in a div inside such a list, attribute values other than ids, the order of table
 sections, unknown elements.
 """
 
