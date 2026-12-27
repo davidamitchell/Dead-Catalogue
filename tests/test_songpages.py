@@ -88,3 +88,14 @@ def test_bustouts_rank_shows_by_the_gap_of_the_song_they_brought_back():
     assert '<a href="c.html">C</a> (1)' in by_shows
     by_days = page[page.index('class="scroll g-days"') :]
     assert '<a href="c.html">C</a> (1826)' in by_days
+
+
+def test_a_song_first_played_at_the_second_show_of_a_day_links_that_show():
+    """Two shows on one date: the first-show link opens the show the song was played at."""
+    early = _show("1969-06-20", [("a", "Set 1", None)])
+    late = Show("1969-06-20", 2, "Venue", "Place", (Play("b", "B", "Set 1", False, None),))
+    pages = song_pages([early, late, *SHOWS], SEGMENTS, length_min_song=3, min_expected=3)
+    assert (
+        '<a href="../show.html#1969-06-20-2"><span>First show, 1969-06-20</span></a>'
+        in (pages["b.html"])
+    )

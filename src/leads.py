@@ -75,10 +75,19 @@ def _settwo(v: dict[str, Any]) -> Lead:
 
 
 def _oddities(v: dict[str, Any]) -> Lead:
-    scored = [s for s in v["surprise"]["shows"] if s["excess"] is not None]
-    odd = max(scored, key=lambda s: (s["excess"], s["date"]))
+    """The show the page's list puts first by default: full setlists only, ranked by how much
+    odder it was than nearby shows, then by bits above expected."""
+    sv = v["surprise"]
+    scored = [s for s in sv["shows"] if s["excess"] is not None]
+    full = [
+        s
+        for s in scored
+        if s["era"] is not None and len(s["songs"]) >= sv["notes"]["full_setlist_min_songs"]
+    ]
+    odd = min(full, key=lambda s: (-s["era"], -s["excess"], s["date"], s["n"]))
+    day = odd["date"] if odd["n"] == 1 else f"{odd['date']} (show {odd['n']})"
     return [
-        [odd["date"], f"oddest show: {odd['venue']}, {odd['excess']:.1f} bits above its time"],
+        [day, f"oddest full show: {odd['venue']}, odder than {odd['era']:.0f}% of nearby shows"],
         [_n(len(scored)), "shows scored"],
     ]
 

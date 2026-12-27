@@ -2222,6 +2222,7 @@ Owner idea list, 2026-12-19.
 - 2026-12-26: Owner said "Yup" to replacing the rank lines with a grid (one row per year, one column per rank; tap a square and the song lights up in every year it made the top 10), after asking about a stacked area, which cannot show rank. Outcome refined to the grid. Still a trial in its own file and section. Ties: tied songs sit in adjacent squares inside one rank group, groups separated by a gap, so no song is hidden (3 to 8 songs tie at 10th in some years). Review of the line version (before the swap): thin-year shading was 1.13:1 and tied songs could not all be reached by tap; both are addressed by the grid design.
 - 2026-12-26: Built the grid: one row per year, the year's top 10 in rank order, tied songs side by side in one group, groups split by a gap; unpicked songs are outlined squares in the secondary text colour (5.7:1), the picked song filled blue; years under 20 shows carry an asterisk by the year, named in the subtitle (the shaded columns were 1.13:1). Press and hold, then drag, reads each square in a bar at the screen edge away from the finger; lifting or a tap picks the song; the list and ?rank= stay. 288 by 682px at 320px wide, no sideways scroll.
 - 2026-12-26: Review PASS (ranks, ties, hold and drag, swipe, address, contrast). Low fixes: the page description no longer says "bump chart"; the width estimate uses the 22px cell cap. Completed as a trial; it comes out by removing docs/js/rankbump.js and its section.
+- 2026-12-27: 2026-12-27 PR review: the 1986 row overflowed by up to 20px; the square size now solves for each row's squares plus its fixed gaps (last square ends inside the chart at 320, 390 and 430px).
 
 ---
 - 2026-12-19: returned. A bump chart of yearly ranks was built and was a tangle: ranks churn from year to year because many songs tie on a few plays. Built small multiples instead on `docs/across.html` (share of each year's shows for the 12 most played songs). Owner to say whether that meets the intent or a smoothed bump chart is wanted.
@@ -3651,3 +3652,129 @@ Data: derived from each show's date; held now. Needs a stated rule for season bo
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+
+---
+
+## W-0147
+
+status: active
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+The Oddities lead names the show the page's list puts first by default: a full setlist (fragments hidden), ranked by how much odder it was than nearby shows.
+
+### Context
+
+PR 11 review, 2026-12-26: the lead named 1975-03-23, a 3-song fragment the list hides; the lead ranked every scored show by bits without the page's filter or default measure. Owner, 2026-12-27, asked whether to fix all six before merging (recommended, backlog first): "Yes". W-0147 to W-0152 are the six.
+
+### Notes
+
+- 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
+- 2026-12-27: Built: the lead filters fragments and ranks as the list does (era share, then bits, then date). Now 1969-06-27, the list's first row at 320px. Test added.
+
+---
+
+## W-0148
+
+status: active
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+No view counts a placeholder for an unidentified song (a name starting "unidentified-") as a song: it stays in its setlist as an unmatched row, and no song page is written for it.
+
+### Context
+
+PR 11 review, 2026-12-26: five placeholders were among the 416 songs, and one put 1969-05-07 first on Oddities. Owner, 2026-12-27, asked whether to fix all six before merging (recommended, backlog first): "Yes". W-0147 to W-0152 are the six.
+
+### Notes
+
+- 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
+- 2026-12-27: Built: placeholders become unmatched rows at load (config unidentified_prefix); 411 songs, none unidentified; the build also removes song pages of songs no longer present. Test added.
+
+---
+
+## W-0149
+
+status: active
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+On a date with two shows, every show link on the song pages (first show, last show, longest absence) and on Runs opens the show the song or night belongs to.
+
+### Context
+
+PR 11 review, 2026-12-26: High Time's first-show link opened the early show on 1969-06-20 though it was played at the second; 11 first-show links, 1 last-show link and 10 runs were wrong. Owner, 2026-12-27, asked whether to fix all six before merging (recommended, backlog first): "Yes". W-0147 to W-0152 are the six.
+
+### Notes
+
+- 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
+- 2026-12-27: Built: song pages link the show the song was played at (first, last, both ends of the longest absence); runs.json carries each show's number and Runs links it. High Time now opens 1969-06-20-2. Test added.
+
+---
+
+## W-0150
+
+status: active
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+On Slots at 320px no count splits across two lines, and the page's note says truly where a song next to Drums lands.
+
+### Context
+
+PR 11 review, 2026-12-26: 27 of 40 counts in the top tables wrapped (195 read as "19" then "5"); the note said a song just before Drums closes its set, but the code counts it mid-set in 1,514 of 1,518 cases. Owner, 2026-12-27, asked whether to fix all six before merging (recommended, backlog first): "Yes". W-0147 to W-0152 are the six.
+
+### Notes
+
+- 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
+- 2026-12-27: Built: numeric cells never wrap (site.css); 0 of 224 counts wrap at 320, 390 and 430px (30 did before), no page scrolls sideways. The note and the slots module docstring now say the songs either side of Drums count as mid-set.
+
+---
+
+## W-0151
+
+status: active
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+The live site deploys only from a commit whose CI checks pass, and the work branch stops deploying once its pull request is merged or closed, without the live site losing the PR's pages before the merge.
+
+### Context
+
+PR 11 review, 2026-12-26: the Pages workflow did not wait for the tests and deployed from the work branch on every push. Owner, 2026-12-27, asked whether to fix all six before merging (recommended, backlog first): "Yes". W-0147 to W-0152 are the six.
+
+### Notes
+
+- 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
+- 2026-12-27: Built: Pages calls the CI workflow (now also workflow_call) and deploys only after it passes; a gate job lets the work branch deploy only while it has an open pull request, so the live site keeps the PR's pages until the merge and main takes over after. ADR-0029 amended.
+
+---
+
+## W-0152
+
+status: active
+created: 2026-12-27
+updated: 2026-12-27
+
+### Outcome
+
+PR 11's description and the README describe what the PR delivers: the site's views, how it is built and deployed, and where each page's purpose is recorded.
+
+### Context
+
+PR 11 review, 2026-12-26: the PR description covered only iteration 1 and the README said charts "come later". Owner, 2026-12-27, asked whether to fix all six before merging (recommended, backlog first): "Yes". W-0147 to W-0152 are the six.
+
+### Notes
+
+- 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
+- 2026-12-27: README site section rewritten; PR description replaced with a summary of the whole phase.

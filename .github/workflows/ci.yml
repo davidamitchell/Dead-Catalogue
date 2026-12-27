@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The Pages workflow runs these checks first and deploys only when they pass.
+  workflow_call:
 
 jobs:
   lint-and-test:

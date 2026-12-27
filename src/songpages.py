@@ -171,10 +171,16 @@ def _year_chart(life: SongLife, shows_per_year: dict[int, int]) -> str:
     )
 
 
+def show_anchor(show: Show) -> str:
+    """The show page's address for one show: the date, and the show of the day after a dash
+    when it is not the first, so a day with two shows opens the right one."""
+    where = show.date if show.number == 1 else f"{show.date}-{show.number}"
+    return f"../show.html#{where}"
+
+
 def show_href(show: Show, name: str) -> str:
     """The show's page with this song marked in it (show.js reads `song`)."""
-    where = show.date if show.number == 1 else f"{show.date}-{show.number}"
-    return f"../show.html?song={quote(name)}#{where}"
+    return show_anchor(show).replace("#", f"?song={quote(name)}#", 1)
 
 
 GAP_UNITS = """    <div class="gap-units seg" role="group" aria-label="Gap counted in" hidden>
@@ -346,14 +352,24 @@ def song_pages(
         timed = seconds.get(song, [])
         median = _median(timed) if len(timed) >= length_min_song else None
         gap = life.longest_gap
+        mine = [x[0] for x in played[song]]
+        first_show, last_show_of_song = mine[0], mine[-1]
+        gap_hrefs = (
+            (
+                show_anchor([x for x in mine if x.date == gap.before][-1]),
+                show_anchor(next(x for x in mine if x.date == gap.after)),
+            )
+            if gap
+            else ("", "")
+        )
         stats = [
             ("Shows played", str(life.shows)),
             ("First show", life.first),
             ("Last show", life.last),
             (
                 "Longest absence",
-                f'{gap.shows} shows, <a href="../show.html#{gap.before}">{gap.before}</a> to '
-                f'<a href="../show.html#{gap.after}">{gap.after}</a>'
+                f'{gap.shows} shows, <a href="{gap_hrefs[0]}">{gap.before}</a> to '
+                f'<a href="{gap_hrefs[1]}">{gap.after}</a>'
                 if gap
                 else "None: played once",
             ),
@@ -419,8 +435,8 @@ def song_pages(
     <dl class="stats">
 {dl}
     </dl>
-{more(f"../show.html#{life.first}", f"First show, {life.first}")}
-{more(f"../show.html#{life.last}", f"Last show, {life.last}")}
+{more(show_anchor(first_show), f"First show, {life.first}")}
+{more(show_anchor(last_show_of_song), f"Last show, {life.last}")}
     <h2>Comes after</h2>
     <p class="chart-sub">The songs most often played just before it in a set (count)</p>
 {linked(top(before[song]), "No song came before it in a set.")}
@@ -552,7 +568,11 @@ def bustouts(
 
 
 def write_song_pages(out_dir: Path, pages: dict[str, str]) -> list[Path]:
+    """Write the pages and remove any page left from a song no longer in the catalogue."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.html"):
+        if old.name not in pages:
+            old.unlink()
     written = []
     for name, text in sorted(pages.items()):
         path = out_dir / name

@@ -428,3 +428,51 @@ def test_page_leads_are_data_read_from_the_views():
     # A tie for the longest stint names every holder.
     views["lineup"]["stints"].append(["W", "1966-01-01", "1994-01-01", 900])
     assert _lineup(views)[2] == ["W, X", "longest stint: 900 shows each, 1965 to 1995"]
+
+
+def test_the_oddities_lead_names_the_show_the_page_lists_first():
+    """The lead skips fragments, as the page's list does by default, and ranks by the era share."""
+    from src.leads import _oddities
+
+    def show(date: str, era: float, excess: float, songs: int) -> dict[str, object]:
+        return {
+            "date": date,
+            "n": 1,
+            "venue": "V",
+            "era": era,
+            "excess": excess,
+            "songs": [0] * songs,
+        }
+
+    views = {
+        "surprise": {
+            "notes": {"full_setlist_min_songs": 8},
+            "shows": [
+                show("1975-03-23", 100, 9.0, 3),  # a fragment: the page hides it
+                show("1969-06-27", 100, 2.0, 10),
+                show("1970-01-01", 90, 5.0, 12),
+            ],
+        }
+    }
+    assert _oddities(views)[0][0] == "1969-06-27"
+
+
+def test_a_placeholder_for_an_unidentified_song_counts_as_no_song():
+    from src.showbook import Play, Show
+    from src.site import unidentified
+
+    show = Show(
+        "1969-05-07",
+        1,
+        "V",
+        "P",
+        (
+            Play("jb-1508", "unidentified-19690507-01", "Set 1", False, None),
+            Play("jb-1", "Dark Star", "Set 1", False, None),
+        ),
+    )
+    [out] = unidentified([show], "unidentified-")
+    assert [(p.song, p.name) for p in out.plays] == [
+        ("", "unidentified-19690507-01"),
+        ("jb-1", "Dark Star"),
+    ]

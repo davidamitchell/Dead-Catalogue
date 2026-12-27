@@ -35,7 +35,7 @@ function describe(r) {
   const nights = html("div", null, box, "muted");
   r.dates.forEach((d, i) => {
     const a = html("a", d, nights);
-    a.href = `show.html#${d}`;
+    a.href = `show.html#${d}${r.numbers[i] > 1 ? `-${r.numbers[i]}` : ""}`;
     if (i < r.dates.length - 1) nights.append(" · ");
   });
 }

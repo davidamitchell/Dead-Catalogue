@@ -3,7 +3,8 @@ name: Pages
 # Builds the site's data files from the stored exports and deploys docs/ (ADR-0029).
 on:
   push:
-    # The phase 2 work branch deploys too, so the owner can review the live site before merging.
+    # The phase 2 work branch deploys too, so the owner can review the live site before merging,
+    # but only while its pull request is open (the gate job): after the merge only main deploys.
     branches: [main, claude/project-thread-i2uds1]
   workflow_dispatch:
 
@@ -11,13 +12,37 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  pull-requests: read
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+  # Lint, type check, tests and site build: the site never goes live from a failing commit.
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" --jq length)
+            echo "Open pull requests from $GITHUB_REF_NAME: $open"
+            if [ "$open" -gt 0 ]; then echo "deploy=true"; else echo "deploy=false"; fi >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
+    needs: [ci, gate]
+    if: needs.gate.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

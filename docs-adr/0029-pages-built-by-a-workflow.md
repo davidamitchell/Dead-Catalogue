@@ -26,4 +26,5 @@ ADR-0024 deploys `docs/` from a branch with no build step. The views need small 
 
 - Every merge to `main` redeploys the site with data built from the exports on `main`.
 - A work branch is not deployed; it is previewed locally or by publishing its built files elsewhere.
+  Amended 2026-12-27 (W-0151): the workflow first runs the CI checks (lint, types, tests, site build) and deploys only if they pass. The phase 2 work branch also deploys, so the owner can review the live pages before merging, but only while its pull request is open; after the merge only `main` deploys.
 - The deploy needs Python and the package, so the build depends on the same code the tests cover.

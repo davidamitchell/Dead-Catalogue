@@ -1,7 +1,7 @@
 """Slot fingerprint: where in a show a song is played, by year (W-0063).
 
 Non-song segments (Drums, Space, Jam, Feedback) are left out before anything is counted, as
-W-0059 defines positions: a song before Space closes its set. A soundcheck set is not part of
+W-0059 defines positions, so the songs either side of Drums and Space count as mid-set. A soundcheck set is not part of
 the show and is skipped. Each remaining play lands in one slot. The first song of a show is
 the show opener, whatever its set. A song in an encore set is an encore. Otherwise, in a
 labelled set, the first song opens the set, the last closes it, and the rest are mid-set. A

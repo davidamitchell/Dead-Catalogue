@@ -8,6 +8,10 @@ non_song: [jb-26, jb-389, jb-7, jb-1047]
 # of every view (soundchecks, studio sessions, New Riders opening sets).
 skip_sets: [soundcheck, session, new riders]
 
+# A song whose name starts with this is a placeholder for a song nobody has identified
+# (e.g. "unidentified-19690507-01"). Views count it as an unmatched row, not as a song.
+unidentified_prefix: unidentified-
+
 # A year with fewer shows than this is too thin for a share or a count to compare with other
 # years: views fade it and show its number of shows. Turnover compares years by the songs
 # expected in this many shows drawn at random (rarefaction).

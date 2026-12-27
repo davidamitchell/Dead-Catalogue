@@ -71,6 +71,7 @@ class SiteSettings:
     keyboards: tuple[str, ...] = ()
     compare_musician: str = ""
     skip_sets: tuple[str, ...] = ()
+    unidentified_prefix: str = "unidentified-"
     length_min_song: int = 20
     small_year: int = 20
     length_min_year: int = 5
@@ -108,6 +109,7 @@ def load_settings(path: Path = CONFIG) -> SiteSettings:
             keyboards=tuple(str(x) for x in raw["lineup"]["keyboards"]),
             compare_musician=str(raw["lineup"]["compare"]),
             skip_sets=tuple(str(x).lower() for x in raw["skip_sets"]),
+            unidentified_prefix=str(raw["unidentified_prefix"]).lower(),
             length_min_song=int(raw["lengths"]["min_song"]),
             small_year=int(raw["small_year"]),
             length_min_year=int(raw["lengths"]["min_year"]),
@@ -604,6 +606,7 @@ def runs_view(shows: list[Show], settings: SiteSettings) -> dict[str, Any]:
                 "venue": r.shows[0].venue,
                 "place": r.shows[0].location,
                 "dates": [s.date for s in r.shows],
+                "numbers": [s.number for s in r.shows],
                 "songs": r.songs,
                 "repeated": sorted(names[x] for x in r.repeated),
                 "expected": r.expected,
@@ -799,7 +802,21 @@ def site_shows(data_dir: Path, settings: SiteSettings, extracts: Path = EXTRACTS
     ):
         import_all(conn, data_dir, configured_song_identity())
         shows = performed(resolved_shows(conn, load_precedence()), settings.skip_sets)
-    return timed(shows, extracts / "durations.csv")
+    return unidentified(timed(shows, extracts / "durations.csv"), settings.unidentified_prefix)
+
+
+def unidentified(shows: list[Show], prefix: str) -> list[Show]:
+    """Make each placeholder for an unidentified song an unmatched row (song ""): it keeps its
+    place and name in the setlist but counts as no song in any view."""
+    return [
+        replace(
+            s,
+            plays=tuple(
+                replace(p, song="") if p.name.lower().startswith(prefix) else p for p in s.plays
+            ),
+        )
+        for s in shows
+    ]
 
 
 def _with_time(play: Play, time: tuple[float, bool] | None) -> Play:
