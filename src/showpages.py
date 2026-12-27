@@ -1,7 +1,7 @@
 """Show home pages (W-0142): a landing page of every show by year, and a page per show.
 
 The number of songs, the average debut year and its rank follow One show (docs/js/show.js), the
-gap follows the song pages, and the run follows Runs.
+gap follows the song pages, and a run is found as Runs finds it, but over every show held.
 """
 
 from __future__ import annotations
@@ -17,11 +17,13 @@ from src.groups import Group, Kind
 from src.markup import Html, join, tag
 from src.pages import (
     bar_rows,
+    count,
     lead,
     link_rows,
     minutes,
     more,
     page,
+    page_href,
     section,
     show_day,
     show_name,
@@ -150,17 +152,19 @@ def _steps(before: Show | None, after: Show | None) -> Html:
 
 def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None]) -> list[Html]:
     if not show.plays:
+        left_out = ", ".join(show.left_out)
+        missing = f"Only recorded: {left_out}" if left_out else "No setlist recorded"
         return [
             tag("h2", "Setlist"),
-            tag("p", "No setlist recorded", class_="muted"),
+            tag("p", missing, class_="muted"),
         ]
-    rows: list[Html] = []
+    sets: list[Html] = []
     seen: set[str] = set()
     for label, plays in groupby(show.plays, key=lambda p: p.set_label):
-        rows.append(tag("tr", tag("th", label or "No set label", colspan=3, scope="rowgroup")))
+        rows = [tag("tr", tag("th", label or "No set label", colspan=3, scope="rowgroup"))]
         for p in plays:
             known = p.song in book.lives
-            name: str = tag("a", p.name, href=book.song_href(p.song)) if known else p.name
+            name = f"{p.name} >" if p.segue else p.name
             gap = ""
             if known and p.song not in seen:
                 n = away[show.key, p.song]
@@ -168,7 +172,7 @@ def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None
             rows.append(
                 tag(
                     "tr",
-                    tag("td", name, " >" if p.segue else None),
+                    tag("td", tag("a", name, href=book.song_href(p.song)) if known else name),
                     tag("td", minutes(p.seconds) if p.seconds is not None else "", class_="num"),
                     tag("td", gap, class_="num"),
                     # The first time a song is played carries its address, for links to it here.
@@ -176,10 +180,11 @@ def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None
                 )
             )
             seen.add(p.song)
+        sets.append(tag("tbody", *rows))
     head = tag(
         "tr", tag("th", "Song"), tag("th", "Length", class_="num"), tag("th", "Gap", class_="num")
     )
-    table = tag("table", tag("thead", head), tag("tbody", *rows), class_="perf middle setlist")
+    table = tag("table", tag("thead", head), *sets, class_="perf middle setlist")
     return [
         section(
             "Setlist",
@@ -205,7 +210,7 @@ def _musicians(people: list[Group]) -> Html | None:
         "Musicians",
         "Who the sources name at this show, with all their shows (count)",
         link_rows(
-            (f"../people/{g.address}.html", g.name, f"{len(g.shows):,} shows") for g in people
+            (page_href("people", g.address), g.name, count(len(g.shows), "show")) for g in people
         ),
     )
 
@@ -218,7 +223,7 @@ def _context(groups: list[tuple[Kind, Group]]) -> Html | None:
         "In context",
         "What this show belongs to (shows)",
         link_rows(
-            (f"../{kind.folder}/{g.address}.html", g.name, f"{len(g.shows):,} shows")
+            (page_href(kind.folder, g.address), g.name, count(len(g.shows), "show"))
             for kind, g in groups
         ),
     )

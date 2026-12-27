@@ -227,7 +227,7 @@ const MEASURES = [
     counts: "For each song in a show (segments and names that matched no song left out, a song played twice counted once), the year it was first played in the data; the show's figure is the mean. The percentile is the share of all shows with a setlist whose mean is lower.",
     high: "The show leaned on songs that were new at the time.",
     low: "The show leaned on songs from the band's early years.",
-    pages: ["show"],
+    pages: ["show", "shows/index"],
   },
   {
     id: "expected-shows", name: "Expected shows",
@@ -242,6 +242,6 @@ const PAGE_NAMES = {
   across: "Across the years", affinity: "Affinity", lengths: "Song length", lineup: "Lineup",
   oddities: "Oddities", repertoire: "Repertoire", runs: "Runs", settwo: "Set two", show: "One show",
   showmap: "Show map", slots: "Slots", suites: "Suites", turnover: "Turnover", walker: "Song walker",
-  years: "Year in review", "months/index": "Months",
+  years: "Year in review", "shows/index": "Shows", "months/index": "Months",
   "seasons/index": "Seasons", "states/index": "States and provinces",
 };

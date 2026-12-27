@@ -77,7 +77,7 @@
 **Phase 3: home pages for the main things in the catalogue** (started 2026-12-28 by the owner: "New beach and next phase", read as "New branch and next phase"; it does not change the phase 1 completion conditions).
 - **Outcome**: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", with "States / Months / Seasons" (owner, 2026-12-20). Songs have theirs (W-0099). This phase gives shows, people, states and provinces, months and seasons theirs (the five the owner put in the next phase, 2026-12-26).
 - **Done when**:
-  1. Each of the five kinds has a landing page listing every one of its members with its show count, and a page for each member with its stats, relationships and at least one chart.
+  1. Each of the five kinds has a landing page listing every one of its members with its show count, and a page for each member with its stats, relationships and at least one chart (a show with no identified songs has nothing to chart).
   2. Every show the catalogue holds can be reached from its month, its season, its state (or the list of shows with none recorded) and the people named at it, and links back to them.
   3. Every figure a page shares with an existing view follows that view's definition (ADR-0032).
   4. Every page passes the interface-design checks at 320px and reads with scripts off.
@@ -3605,7 +3605,7 @@ Data: personnel facts on 2,354 of 2,362 shows, as 39 distinct musician-and-instr
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
-- 2026-12-28: Refined. The Context's open question is answered: one identity per person already exists. The 39 strings are 12 names once the instruments after " - " are taken off, which `src/showbook.py` does; no name has a spelling variant. Songs that arrived and left follow the rule Lineup's keyboard chair uses (first or last show inside a stint; a song played within 12 months of the band's last show has not left). For the four founders that is nearly every song; the same rule is kept for all twelve rather than a special case, with the count first and the list closed.
+- 2026-12-28: Refined. The Context's open question is answered: one identity per person already exists. The 39 strings are 12 names once the instruments after " - " are taken off, which `src/showbook.py` does; no name has a spelling variant. Songs that arrived and left follow the rule Lineup's keyboard chair uses (first or last show inside a stint; a song played within 12 months of the band's last show has not left). For the four founders that is nearly every song first played; the same rule is kept for all twelve rather than a special case, with the count first and the list closed.
 - 2026-12-28: Review call: the combined review over all five items.
 - 2026-12-28: Built. The counts of songs first and last played match Lineup's keyboard chairs for the five keyboard players checked.
 

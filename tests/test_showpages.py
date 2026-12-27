@@ -25,7 +25,7 @@ SHOWS = [
 
 def _pages() -> dict[str, str]:
     book = Catalogue.build(SHOWS, SEGMENTS)
-    return show_pages(book, find_runs(book.shows, SEGMENTS, max_gap=2, months=24))
+    return show_pages(book, find_runs(book.every, SEGMENTS, max_gap=2, months=24))
 
 
 def test_every_show_is_listed_and_has_a_page_with_or_without_a_setlist():
@@ -62,3 +62,17 @@ def test_a_show_links_its_run_its_neighbours_and_the_same_date_in_other_years():
     assert '<a href="../shows/1971-05-01.html">' in first[first.index("On this date") :]
     assert '<a href="1970-05-02.html" rel="next">' in first
     assert 'rel="prev"' not in first
+
+
+def test_a_show_whose_only_sets_were_left_out_says_what_was_recorded():
+    session = Show("1970-05-03", 1, "Studio", "Town, CA", (), left_out=("Session",))
+    page = show_pages(Catalogue.build([*SHOWS, session], SEGMENTS), [])["1970-05-03.html"]
+    assert "Only recorded: Session" in page and "No setlist recorded" not in page
+
+
+def test_a_run_links_its_nights_without_a_setlist():
+    shows = [_show("1970-05-01", "a"), _show("1970-05-02", ""), _show("1970-05-03", "a")]
+    book = Catalogue.build([*shows, _show("1970-06-01", "a", venue="Park")], SEGMENTS)
+    page = show_pages(book, find_runs(book.every, SEGMENTS, 2, 6))["1970-05-01.html"]
+    run = page[page.index("The same run") :]
+    assert "../shows/1970-05-02.html" in run and "../shows/1970-05-03.html" in run

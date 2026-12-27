@@ -7,7 +7,9 @@ it, so `check_page` reads each finished page against those rules and raises `Inv
 Rules checked (HTML Living Standard): every element is closed in order; no link, button or label
 inside another; only list items in a list, only terms and descriptions in a `dl`; table parts in
 table parts; only phrasing content inside a paragraph, heading or span; no attribute twice; no id
-twice. Not checked: attribute values other than ids.
+twice; a summary first in every details; a term and its description in every
+list of them. Not checked, among other rules: attribute values other than ids, the order of table
+sections, unknown elements.
 """
 
 from __future__ import annotations
@@ -26,16 +28,27 @@ class InvalidPageError(ValueError):
     pass
 
 
-VOID = frozenset({"meta", "link", "br", "hr", "img", "input"})
+VOID = frozenset({"meta", "link", "br", "hr", "img", "input", "wbr", "col"})
 HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
-BLOCK = HEADINGS | {"article", "aside", "details", "div", "dl", "figure", "footer", "form"}
+BLOCK = HEADINGS | {
+    "article",
+    "aside",
+    "blockquote",
+    "details",
+    "div",
+    "dl",
+    "figure",
+    "footer",
+    "form",
+}
 BLOCK |= {"header", "hr", "main", "nav", "ol", "p", "pre", "section", "table", "ul"}
 PHRASING_ONLY = HEADINGS | {"p", "span", "strong", "em", "small", "i", "b", "label", "button"}
 CHILDREN = {
     "ul": {"li"},
     "ol": {"li"},
     "dl": {"dt", "dd", "div"},
-    "table": {"caption", "thead", "tbody", "tfoot", "tr"},
+    "table": {"caption", "colgroup", "thead", "tbody", "tfoot", "tr"},
+    "colgroup": {"col"},
     "thead": {"tr"},
     "tbody": {"tr"},
     "tr": {"th", "td"},
@@ -84,6 +97,8 @@ class _Reader(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.open: list[str] = []
+        self.inside: list[list[str]] = []
+        """For each open element, the elements directly inside it so far."""
         self.ids: set[str] = set()
 
     def fail(self, why: str) -> None:
@@ -94,6 +109,7 @@ class _Reader(HTMLParser):
         self._element(tag, attrs)
         if tag not in VOID:
             self.open.append(tag)
+            self.inside.append([])
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag not in VOID and "svg" not in self.open:
@@ -120,13 +136,27 @@ class _Reader(HTMLParser):
         for outer in NOT_INSIDE.get(tag, ()):
             if outer in self.open:
                 self.fail(f"<{tag}> inside <{outer}>")
-        if tag in BLOCK and any(outer in PHRASING_ONLY for outer in self.open):
-            self.fail(f"<{tag}> inside {self.open[-1]}, which holds only phrasing content")
+        if parent == "details" and (tag == "summary") == bool(self.inside[-1]):
+            self.fail("<details> holds one <summary>, before anything else")
+        if parent == "dl" and tag == "dd" and not self.inside[-1]:
+            self.fail("<dd> with no <dt> before it")
+        for outer in self.open:
+            if tag in BLOCK and outer in PHRASING_ONLY:
+                self.fail(f"<{tag}> inside <{outer}>, which holds only phrasing content")
+            if tag in BLOCK - HEADINGS and outer == "summary":
+                self.fail(f"<{tag}> inside <summary>, which holds a heading or phrasing content")
+        if self.inside:
+            self.inside[-1].append(tag)
 
     def handle_endtag(self, tag: str) -> None:
         if not self.open or self.open[-1] != tag:
             self.fail(f"</{tag}> where <{self.open[-1] if self.open else ''}> is open")
         self.open.pop()
+        inside = self.inside.pop()
+        if tag == "details" and not inside:
+            self.fail("<details> with no <summary>")
+        if tag == "dl" and inside and inside[-1] == "dt":
+            self.fail("<dl> ends on a <dt> with no <dd>")
 
     def handle_data(self, data: str) -> None:
         if self.open and self.open[-1] in CHILDREN and data.strip():

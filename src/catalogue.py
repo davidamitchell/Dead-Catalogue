@@ -10,6 +10,7 @@ from collections import Counter
 from dataclasses import dataclass
 from functools import cached_property
 
+from src.pages import page_href
 from src.repertoire import SongLife, song_lives
 from src.showbook import Show
 from src.songpages import addresses
@@ -37,7 +38,7 @@ class Catalogue:
         return dict(Counter(s.year for s in self.shows))
 
     def song_href(self, song: str) -> str:
-        return f"../songs/{self.named[song]}.html"
+        return page_href("songs", self.named[song])
 
     def songs_at(self, show: Show) -> set[str]:
         """The songs played at a show, each once; segments and unmatched rows left out."""

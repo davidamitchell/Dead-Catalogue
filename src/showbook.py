@@ -39,6 +39,8 @@ class Show:
     """Tags from the show's facts (any source), such as official-release or fm-broadcast."""
     personnel: frozenset[str] = frozenset()
     """The personnel facts as given: a musician, then " - " and their instruments when named."""
+    left_out: tuple[str, ...] = ()
+    """Labels of the sets left out because they are not the band's show, such as a session."""
     locations: frozenset[str] = frozenset()
     """The location as each source gives it; `location` is the one precedence chose."""
 
@@ -58,11 +60,6 @@ class Show:
 def musician(personnel: str) -> str:
     """The musician a personnel fact names, without the instruments."""
     return personnel.split(" - ")[0].strip()
-
-
-def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
-    """Every show that has a setlist, in date order, with its chosen setlist and venue."""
-    return [show for show in every_show(conn, rules) if show.plays]
 
 
 def every_show(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
@@ -101,8 +98,8 @@ def every_show(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
             tuple(plays.get((date, number), ())),
             frozenset(musician(x) for x in personnel.get((date, number), ())),
             frozenset(tags.get((date, number), ())),
-            frozenset(personnel.get((date, number), ())),
-            frozenset(locations.get((date, number), ())),
+            personnel=frozenset(personnel.get((date, number), ())),
+            locations=frozenset(locations.get((date, number), ())),
         )
         for date, number in sorted(conn.execute("SELECT show_date, show_number FROM events"))
     ]

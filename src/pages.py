@@ -127,6 +127,15 @@ def year_bars(heights: Mapping[int, float], note: str, label: str) -> Html:
     )
 
 
+def page_href(folder: str, address: str) -> str:
+    """A page's address from another resource folder."""
+    return f"../{folder}/{address}.html"
+
+
+def count(n: int, one: str) -> str:
+    return f"{n:,} {one}" if n == 1 else f"{n:,} {one}s"
+
+
 def show_day(show: Show) -> str:
     """A show's date, naming the show of the day when it is not the first."""
     return show.date if show.number == 1 else f"{show.date} (show {show.number})"
@@ -140,7 +149,7 @@ def show_name(show: Show) -> str:
 
 def show_href(show: Show, song_address: str = "") -> str:
     """The show's page, from another resource folder; with a song's address, at that song."""
-    return f"../shows/{show_name(show)}.html" + (f"#{song_address}" if song_address else "")
+    return page_href("shows", show_name(show)) + (f"#{song_address}" if song_address else "")
 
 
 def lead(figures: Iterable[tuple[str, str]]) -> Html:

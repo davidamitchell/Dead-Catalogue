@@ -20,6 +20,8 @@ from src.pages import NAV, page, write_pages
         '<p id="x"></p><p id="x"></p>',
         "<p><div>block in a paragraph</div></p>",
         "<div>never closed",
+        "<details><p>no summary</p></details>",
+        "<dl><dt>a term alone</dt></dl>",
     ],
 )
 def test_a_page_with_broken_markup_stops_the_build_and_writes_nothing(tmp_path, body):

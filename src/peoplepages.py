@@ -11,11 +11,11 @@ from collections import Counter
 from collections.abc import Iterable, Sequence
 
 from src.catalogue import Catalogue
-from src.grouppages import all_shows, count, facts, landings, related_groups
+from src.grouppages import all_shows, facts, landings, related_groups
 from src.groups import Group, Kind
 from src.lineup import Stint, still_played_from
 from src.markup import Html, join, tag
-from src.pages import bar_rows, link_rows, more, page, section, year_bars
+from src.pages import bar_rows, count, link_rows, more, page, page_href, section, year_bars
 from src.repertoire import SongLife
 from src.showbook import musician
 
@@ -66,9 +66,9 @@ def people_pages(
 
 
 def _by_year(book: Catalogue, person: Group) -> Html:
-    named = Counter(s.year for s in book.every if s.musicians)
+    held = Counter(s.year for s in book.every)
     mine = Counter(s.year for s in person.shows)
-    share = {y: mine[y] / n for y, n in named.items()}
+    share = {y: mine[y] / n for y, n in held.items()}
     peak = f"highest {max(share.values()):.0%}"
     return section(
         "By year",
@@ -96,7 +96,7 @@ def _stints(stints: Iterable[Stint]) -> Html:
     rows = [
         tag(
             "tr",
-            *(tag("td", tag("a", day, href=f"../shows/{day}.html")) for day in (s.first, s.last)),
+            *(tag("td", tag("a", day, href=page_href("shows", day))) for day in (s.first, s.last)),
             tag("td", f"{s.shows:,}", class_="num"),
         )
         for s in stints
@@ -105,7 +105,7 @@ def _stints(stints: Iterable[Stint]) -> Html:
     table = tag("table", tag("thead", head), tag("tbody", *rows), class_="perf middle")
     return section(
         "Stints",
-        "First and last show of each, and its shows with a setlist (count)",
+        "First and last show with a setlist in each, and the number of them (count)",
         tag("div", table, class_="scroll"),
     )
 
@@ -113,7 +113,7 @@ def _stints(stints: Iterable[Stint]) -> Html:
 def _songs(
     book: Catalogue, heading: str, subtitle: str, dated: list[tuple[str, SongLife]]
 ) -> Html | None:
-    """A closed list, by date: a founder's holds nearly every song."""
+    """A closed list, by date: a founder's can hold nearly every song."""
     if not dated:
         return None
     dated.sort(key=lambda x: (x[0], x[1].name))

@@ -786,7 +786,14 @@ def performed(shows: list[Show], skip_sets: tuple[str, ...]) -> list[Show]:
     def kept(label: str) -> bool:
         return not any(word in label.lower() for word in skip_sets)
 
-    return [replace(s, plays=tuple(p for p in s.plays if kept(p.set_label))) for s in shows]
+    return [
+        replace(
+            s,
+            plays=tuple(p for p in s.plays if kept(p.set_label)),
+            left_out=tuple(dict.fromkeys(p.set_label for p in s.plays if not kept(p.set_label))),
+        )
+        for s in shows
+    ]
 
 
 def write_view(out_dir: Path, name: str, view: dict[str, Any]) -> Path:
@@ -882,7 +889,7 @@ def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None
         written += write_pages(pages_dir / "songs", songs)
         book = Catalogue.build(every, settings.surprise.non_song)
         runs = find_runs(
-            shows, settings.surprise.non_song, settings.run_max_gap, settings.run_months
+            book.every, settings.surprise.non_song, settings.run_max_gap, settings.run_months
         )
         by_month, by_season = months(book.every), seasons(book.every)
         by_state = states(book.every, load_states())

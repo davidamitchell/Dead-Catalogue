@@ -14,10 +14,12 @@ from src.groups import Group, Kind, song_figures
 from src.markup import Html, join, tag
 from src.pages import (
     bar_rows,
+    count,
     lead,
     link_rows,
     more,
     page,
+    page_href,
     section,
     show_rows,
     stats,
@@ -26,10 +28,6 @@ from src.pages import (
 from src.songpages import TOP
 
 Extra = Callable[[Group], Html | None]
-
-
-def count(n: int, one: str) -> str:
-    return f"{n:,} {one}" if n == 1 else f"{n:,} {one}s"
 
 
 def share_of(x: float) -> str:
@@ -73,7 +71,8 @@ def all_shows(group: Group) -> Html:
 def facts(book: Catalogue, group: Group) -> Html:
     held = [s for s in group.shows if s.plays]
     per_year = Counter(s.year for s in group.shows)
-    busiest = max(per_year, key=lambda y: (per_year[y], y))
+    most = max(per_year.values())
+    busiest = [str(y) for y in sorted(per_year) if per_year[y] == most]
     songs = {song for s in held for song in book.songs_at(s)}
     share = len(group.shows) / len(book.every)
     return stats(
@@ -82,7 +81,11 @@ def facts(book: Catalogue, group: Group) -> Html:
             ("With a setlist", f"{len(held):,}"),
             ("First show", group.shows[0].date),
             ("Last show", group.shows[-1].date),
-            ("Busiest year", f"{busiest}, {count(per_year[busiest], 'show')}"),
+            (
+                "Busiest year" if len(busiest) == 1 else "Busiest years",
+                f"{', '.join(busiest)}: {count(most, 'show')}"
+                + (" each" if len(busiest) > 1 else ""),
+            ),
             ("Different songs", str(len(songs))),
         ]
     )
@@ -116,9 +119,7 @@ def related_groups(
     return section(
         kind.title,
         measure if top is None else f"The {len(shared)} with the most shows here (count)",
-        link_rows(
-            (f"../{kind.folder}/{g.address}.html", g.name, count(n, "show")) for g, n in shared
-        ),
+        link_rows((page_href(kind.folder, g.address), g.name, count(n, "show")) for g, n in shared),
     )
 
 

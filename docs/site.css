@@ -166,6 +166,7 @@ details.how h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
    78px (interface-design Rules 1 and 2: 60px, plus 18px where they reach the screen edge);
    text is 16px (Rule 6). */
 main.res { font-size: 1rem; }
+main.res h1 { overflow-wrap: anywhere; }
 main.res table { font-size: 1rem; }
 .crumb { margin: 0.5rem 0 0; }
 .crumb a { display: inline-flex; align-items: center; min-height: 78px; min-width: 78px; }
@@ -174,7 +175,7 @@ ul.links li { border-bottom: 1px solid var(--rule); }
 ul.links a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; min-height: 78px; color: var(--text-primary); text-decoration: none; }
 ul.links a span:first-child { color: var(--link); min-width: 0; overflow-wrap: anywhere; }
 ul.links a span { min-width: 0; }
-ul.links .count { color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; }
+ul.links .count { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 nav.sorts { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
 nav.sorts a { display: inline-flex; align-items: center; justify-content: center; min-height: 78px; padding: 0 1rem; border: 1px solid var(--control); border-radius: 8px; color: var(--text-primary); text-decoration: none; }
 nav.sorts a[aria-current] { border-color: var(--text-primary); font-weight: 600; }
@@ -252,7 +253,7 @@ ol.sl-rows svg { display: block; width: 100%; height: 24px; }
 .waffle .w-row.other .w-sq i { background: var(--text-secondary); }
 
 /* Each page's lead (W-0097): its key figures, first on the page. */
-.lead { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.25rem 1.5rem; margin: 0.5rem 0 0.75rem; }
+.lead { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 0.25rem 1.5rem; margin: 0.5rem 0 0.75rem; }
 .lead-item { padding: 0.35rem 0; border-top: 1px solid var(--rule); }
 .lead-item strong { display: block; font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
 .lead-item span { display: block; font-size: 16px; color: var(--text-secondary); }

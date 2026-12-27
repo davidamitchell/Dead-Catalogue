@@ -54,3 +54,10 @@ def test_every_show_is_in_one_season_and_a_season_links_its_three_months():
     winter = group_pages(BOOK, kind, [(months(BOOK.every), None)])["winter.html"]
     linked = [m for m in ("december", "january", "february", "march") if f"{m}.html" in winter]
     assert linked == ["december", "january", "february"]
+
+
+def test_years_tied_for_the_most_shows_are_all_named():
+    july = group_pages(BOOK, months(BOOK.every))["july.html"]
+    assert "<dt>Busiest year</dt><dd>1969: 1 show</dd>" in july
+    june = group_pages(BOOK, months(BOOK.every))["june.html"]
+    assert "<dt>Busiest years</dt><dd>1969, 1970, 1971: 1 show each</dd>" in june

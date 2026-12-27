@@ -19,8 +19,8 @@ ADR-0032 built the frame and song pages. The other kinds raise questions it did 
 ## Decision
 
 1. `python -m src.main site` writes each kind into its own folder under `docs/` (`--pages` names the parent): `shows/`, `people/`, `states/`, `months/`, `seasons/` beside `songs/`. None is committed.
-2. **Which shows count.** A show page exists for every show held, with or without a setlist, and a group counts every show. Song figures use only shows with a setlist, as the views do. A group's page gives both numbers.
-3. **Groups.** Months, seasons, states and people are all sets of shows (`src/groups.py`), so one template serves them (`src/grouppages.py`). A new kind is one function that returns its groups.
+2. **Which shows count.** A show page exists for every show held, with or without a setlist, and a group counts every show. Song figures use only shows with a setlist, as the views do. A group's page gives both numbers. A show with no identified songs has nothing to chart, so its page has no chart.
+3. **Groups.** Months, seasons, states and people are all sets of shows (`src/groups.py`), so they share landing pages, facts and links between kinds (`src/grouppages.py`). Months, seasons and states have the same page; a person's page has its own sections (`src/peoplepages.py`).
 4. **State of a show** (`src/places.py`): the code ending the location precedence chose (ADR-0020); otherwise the one code its other sources give; otherwise, when every source names only a city, the one code any source gives that city at other shows. A show none of these settles is listed under "No state or province recorded". There are no fixes for single shows or cities; the codes and names are in `config/places.yaml`.
 5. **Seasons are whole months**: winter is December to February. A season's page then adds up to its months' pages. Solstice dates would need cut-off days and add nothing the data can show.
 6. **More and less than expected.** A raw count of least played songs lists songs that were never played. Each song is compared with what the same years give: for each year, its share of that year's shows times the group's shows that year, summed. This also stops a group being credited with the songs of the years it happens to fall in.
@@ -33,4 +33,4 @@ Rejected: waiting for canonical venues to give states (W-0068 is a later phase, 
 
 - The site build writes several thousand more small files and takes a few seconds longer.
 - Venue names on state pages are the sources' own, so one venue can appear under two names until W-0068.
-- A person's page counts songs first and last played inside their stints. For the founders that is nearly every song.
+- A person's page counts songs first and last played inside their stints. For the founders that is nearly every song first played, and most of those last played.
