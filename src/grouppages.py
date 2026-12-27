@@ -13,6 +13,7 @@ from src.catalogue import Catalogue
 from src.groups import Group, Kind, song_figures
 from src.markup import Html, join, tag
 from src.pages import (
+    bar_rows,
     lead,
     link_rows,
     more,
@@ -71,7 +72,7 @@ def _facts(book: Catalogue, group: Group) -> Html:
     share = len(group.shows) / len(book.every)
     return stats(
         [
-            ("Shows", f"{len(group.shows):,}, {share:.1%} of all"),
+            ("Shows", f"{len(group.shows):,}, {100 * share:.2g}% of all"),
             ("With a setlist", f"{len(held):,}"),
             ("First show", group.shows[0].date),
             ("Last show", group.shows[-1].date),
@@ -104,13 +105,24 @@ def _related(group: Group, kind: Kind, top: int | None) -> Html | None:
         shared = sorted(shared, key=lambda x: (-x[1], x[0].name))[:top]
     if not shared:
         return None
-    cut = "The most" if top is not None else "All of them"
+    measure = "Shows in each (count)"
     return section(
         kind.title,
-        f"Shows shared with each (count). {cut}",
+        measure if top is None else f"The {len(shared)} with the most shows here (count)",
         link_rows(
             (f"../{kind.folder}/{g.address}.html", g.name, count(n, "show")) for g, n in shared
         ),
+    )
+
+
+def venues(group: Group) -> Html | None:
+    """The venues with the most of a group's shows, under the names the sources give them."""
+    found = Counter(s.venue for s in group.shows if s.venue)
+    top = sorted(found.items(), key=lambda x: (-x[1], x[0]))[:TOP]
+    return section(
+        "Venues",
+        "The venue names with the most shows here, as the sources name them (shows)",
+        bar_rows([(name, n, str(n)) for name, n in top], ("Venue", "Shows")),
     )
 
 
@@ -126,15 +138,16 @@ def _songs(book: Catalogue, group: Group) -> list[Html]:
 
     out = []
     most = sorted(figures, key=lambda f: (-f.shows, name(f.song)))[:TOP]
-    # When no song was played twice there is no most played song to name.
-    if most and most[0].shows > 1:
-        out.append(
-            section(
-                "Most played",
-                f"Shows that played the song, of {count(held, 'show')} with a setlist",
-                rows([(f.song, count(f.shows, "show")) for f in most]),
-            )
+    # When no song was played twice there is nothing to rank or compare.
+    if not most or most[0].shows < 2:
+        return []
+    out.append(
+        section(
+            "Most played",
+            f"Shows that played the song, of {count(held, 'show')} with a setlist",
+            rows([(f.song, count(f.shows, "show")) for f in most]),
         )
+    )
     ranked = sorted(figures, key=lambda f: (f.expected - f.shows, name(f.song)))
     for heading, chosen in (
         ("More than expected", [f for f in ranked if f.shows > f.expected][:TOP]),
@@ -156,9 +169,15 @@ def _songs(book: Catalogue, group: Group) -> list[Html]:
     return out
 
 
+def _span(group: Group) -> str:
+    first, last = group.shows[0].year, group.shows[-1].year
+    return str(first) if first == last else f"{first} to {last}"
+
+
 def _landings(kind: Kind, by_shows: bool) -> dict[str, str]:
     top = max(kind.groups, key=lambda g: len(g.shows))
-    low = min(kind.groups, key=lambda g: len(g.shows))
+    fewest = min(len(g.shows) for g in kind.groups)
+    low = [g for g in kind.groups if len(g.shows) == fewest]
     orders = {"index.html": ("Name", kind.groups)}
     if by_shows:
         ranked = sorted(kind.groups, key=lambda g: (-len(g.shows), g.name))
@@ -174,7 +193,9 @@ def _landings(kind: Kind, by_shows: bool) -> dict[str, str]:
             lead(
                 [
                     (top.name, f"most shows: {len(top.shows):,}"),
-                    (low.name, f"fewest shows: {len(low.shows):,}"),
+                    (low[0].name, f"fewest shows: {fewest:,}")
+                    if len(low) == 1
+                    else (str(len(low)), f"with the fewest shows: {fewest:,} each"),
                 ]
             ),
             tag("p", "Shows, first and last year", class_="chart-sub"),
@@ -183,7 +204,7 @@ def _landings(kind: Kind, by_shows: bool) -> dict[str, str]:
                 (
                     f"{g.address}.html",
                     g.name,
-                    f"{count(len(g.shows), 'show')}, {g.shows[0].year} to {g.shows[-1].year}",
+                    f"{count(len(g.shows), 'show')}, {_span(g)}",
                 )
                 for g in groups
             ),

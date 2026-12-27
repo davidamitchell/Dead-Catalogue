@@ -26,11 +26,12 @@ from src.catalogue import Catalogue
 from src.config import ConfigError
 from src.eras import find_eras
 from src.export import import_all
-from src.grouppages import group_pages
-from src.groups import months, seasons
+from src.grouppages import group_pages, venues
+from src.groups import months, seasons, states
 from src.leads import page_leads
 from src.lineup import keyboard_eras, lineup_changes, split_chance, stints, with_and_without
 from src.pages import write_pages
+from src.places import load_states
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
 from src.repertoire import BUST_OUT_GAP, bust_outs, song_lives
@@ -41,7 +42,7 @@ from src.showbook import Play, Show, every_show
 from src.showmap import show_map
 from src.showpages import show_pages
 from src.slots import SLOTS, first_set_openers, set_break_handovers, song_slots
-from src.songpages import song_pages
+from src.songpages import TOP, song_pages
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
 from src.transitions import END, KINDS, START, count_transitions, typical_shows, year_steps
@@ -883,11 +884,17 @@ def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None
             shows, settings.surprise.non_song, settings.run_max_gap, settings.run_months
         )
         by_month, by_season = months(book.every), seasons(book.every)
-        written += write_pages(pages_dir / "shows", show_pages(book, runs, [by_month, by_season]))
+        by_state = states(book.every, load_states())
+        kinds = [by_month, by_season, by_state]
+        written += write_pages(pages_dir / "shows", show_pages(book, runs, kinds))
         written += write_pages(
-            pages_dir / "months", group_pages(book, by_month, [(by_season, None)])
+            pages_dir / "months", group_pages(book, by_month, [(by_season, None), (by_state, TOP)])
         )
         written += write_pages(
-            pages_dir / "seasons", group_pages(book, by_season, [(by_month, None)])
+            pages_dir / "seasons", group_pages(book, by_season, [(by_month, None), (by_state, TOP)])
+        )
+        written += write_pages(
+            pages_dir / "states",
+            group_pages(book, by_state, [(by_season, None)], [venues], by_shows=True),
         )
     return written

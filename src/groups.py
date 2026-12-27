@@ -1,4 +1,4 @@
-"""Groups of shows with a home page: months (W-0145), seasons (W-0146).
+"""Groups of shows with a home page: months (W-0145), seasons (W-0146), states and provinces (W-0144).
 
 A `Kind` is one sort of thing (months) and its `Group`s are its members (January). Each group is
 a set of shows; everything a group's page says is worked out from those shows.
@@ -8,10 +8,12 @@ from __future__ import annotations
 
 import calendar
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from src.catalogue import Catalogue
+from src.pages import slug
+from src.places import show_states
 from src.showbook import Show
 
 
@@ -67,6 +69,20 @@ def seasons(every: Sequence[Show]) -> Kind:
         "Seasons",
         [Group(n.lower(), n, [s for s in every if s.month in ms]) for n, ms in SEASONS],
     )
+
+
+def states(every: Sequence[Show], names: Mapping[str, str]) -> Kind:
+    """States and provinces by name, then the shows with none recorded, so the kind holds every
+    show."""
+    code_of = show_states(every, names)
+    found: dict[str, list[Show]] = {}
+    for show in every:
+        found.setdefault(names[code_of[show.key]] if show.key in code_of else "", []).append(show)
+    unrecorded = found.pop("", [])
+    groups = [Group(slug(name), name, shows) for name, shows in sorted(found.items())]
+    if unrecorded:
+        groups.append(Group("not-recorded", "No state or province recorded", unrecorded))
+    return Kind("states", "States and provinces", groups)
 
 
 def song_figures(book: Catalogue, group: Sequence[Show]) -> list[SongFigure]:

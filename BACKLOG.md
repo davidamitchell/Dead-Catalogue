@@ -3610,7 +3610,7 @@ Data: personnel facts on 2,354 of 2,362 shows, as 39 distinct musician-and-instr
 
 ## W-0144
 
-status: ready
+status: active
 created: 2026-12-26
 updated: 2026-12-28
 
@@ -3628,6 +3628,7 @@ Data: 2,279 of 2,362 shows have a location ending in a single two-letter code (5
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
 - 2026-12-28: Refined; does not wait for canonical venues (W-0068). Rule for a show's state: the code ending the location that precedence chose (ADR-0020), which settles the 9 conflicts; else the one code the show's other sources agree on; else, when every source gives only a city, the one code the catalogue gives that city at its other shows (Toronto). Codes are turned into names by a table of US states, DC and Canadian provinces in config. No fixes for single cities.
+- 2026-12-28: Review call: the combined review over all five items.
 
 ---
 
