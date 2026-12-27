@@ -35,7 +35,7 @@ Rejected: a manual run that picks a branch (the next merge to `main` replaces it
 - If the chosen commit fails its checks, the site keeps what it last showed, although the label is on. The failed `Pages` run says so.
 - A switch made while the pull request has merge conflicts takes effect at the next hourly check, and so does a push. Running `Pages` on `main` by hand does either at once.
 - If a branch keeps failing its checks after being switched on, the hourly check starts `Pages` again each time, and it fails again until the branch is fixed or the label comes off.
-- Pushes marked `[skip ci]` (the `populate` data commits) start nothing themselves. On a branch that is switched on the hourly check picks them up; on `main` they wait for the next publish.
+- Pushes marked `[skip ci]` (the `populate` data commits) start nothing themselves. On a branch that is switched on the hourly check picks them up, and a label change made while such a commit is the latest can also wait for that check; on `main` they wait for the next publish.
 - The workflow files always come from `main`; only the code, pages and data come from the branch. A change to the workflows themselves cannot be tried this way.
 - Re-running only the failed jobs of an old `Pages` run publishes what that run chose. Start a new run instead.
 - GitHub's deployments list names `main` for every deployment, because the workflow runs there. The notice on the `Pages` run and `data/published.txt` name what was published.
