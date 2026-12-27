@@ -3657,7 +3657,7 @@ Data: derived from each show's date; held now. Needs a stated rule for season bo
 
 ## W-0147
 
-status: active
+status: done
 created: 2026-12-27
 updated: 2026-12-27
 
@@ -3678,7 +3678,7 @@ PR 11 review, 2026-12-26: the lead named 1975-03-23, a 3-song fragment the list 
 
 ## W-0148
 
-status: active
+status: done
 created: 2026-12-27
 updated: 2026-12-27
 
@@ -3699,7 +3699,7 @@ PR 11 review, 2026-12-26: five placeholders were among the 416 songs, and one pu
 
 ## W-0149
 
-status: active
+status: done
 created: 2026-12-27
 updated: 2026-12-27
 
@@ -3721,7 +3721,7 @@ PR 11 review, 2026-12-26: High Time's first-show link opened the early show on 1
 
 ## W-0150
 
-status: active
+status: done
 created: 2026-12-27
 updated: 2026-12-27
 
@@ -3738,12 +3738,13 @@ PR 11 review, 2026-12-26: 27 of 40 counts in the top tables wrapped (195 read as
 - 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
 - 2026-12-27: Built: numeric cells never wrap (site.css); 0 of 224 counts wrap at 320, 390 and 430px (30 did before), no page scrolls sideways. The note and the slots module docstring now say the songs either side of Drums count as mid-set.
 - 2026-12-27: Review: counts PASS; the new note was false in about 5% of cases (a song next to Drums opens or closes its set when nothing else sits on that side). Note and docstring now say so.
+- 2026-12-27: Second review PASS; 29 encore and unlabelled cases were outside the sentence, so it now names labelled sets other than encores. Completed.
 
 ---
 
 ## W-0151
 
-status: active
+status: done
 created: 2026-12-27
 updated: 2026-12-27
 
@@ -3765,7 +3766,7 @@ PR 11 review, 2026-12-26: the Pages workflow did not wait for the tests and depl
 
 ## W-0152
 
-status: active
+status: done
 created: 2026-12-27
 updated: 2026-12-27
 

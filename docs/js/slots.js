@@ -241,7 +241,7 @@ async function main() {
   const n = state.data.notes;
   document.getElementById("notes").textContent =
     `From ${n.shows_with_setlist} shows with a setlist. The first song of a show is its opener whatever its set; any song in an encore set is an encore; ` +
-    `otherwise the first and last songs of a set open and close it. ${n.segments.join(", ")} are left out before slots are counted, so a song next to Drums is mid-set unless no other song sits between it and the start or end of its set; soundcheck sets are skipped, and sets marked as a partial show have no slots ("no set label"). ` +
+    `otherwise the first and last songs of a set open and close it. ${n.segments.join(", ")} are left out before slots are counted, so in a labelled set other than an encore, a song next to Drums is mid-set unless no other song sits between it and the start or end of its set; soundcheck sets are skipped, and sets marked as a partial show have no slots ("no set label"). ` +
     `Years with fewer than ${n.min_plays} plays are left blank. Counts are observed. ` +
     `After the set break: shows with a set labelled first and one labelled second; "against chance" divides the shows by what chance gives when each closer and opener keeps its count within its decade.`;
 }
