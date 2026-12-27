@@ -3783,3 +3783,26 @@ PR 11 review, 2026-12-26: the PR description covered only iteration 1 and the RE
 - 2026-12-27: Added, refined (testable as written) and started in one step, to be fixed in PR 11 before merge.
 - 2026-12-27: README site section rewritten; PR description replaced with a summary of the whole phase.
 - 2026-12-27: Review: README and PR claimed every page has a lead and a register line; Weekdays and Search have neither. Both now say the 17 menu pages, and list Measures.
+
+---
+
+## W-0153
+
+status: active
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The owner switches the live site from `main` to a development branch, and back, by one change on that branch's pull request that he can make on his iPhone. While a branch is switched on, every push to it republishes it and a merge to `main` does not replace it. When it is switched off, merged or closed, the site shows `main` again. No workflow file names a branch other than `main`, and which branch is switched on can be read in one place.
+
+### Context
+
+Owner, 2026-12-28, after being told only `main` should publish: "That's not good enough I want to easily switch to publishing from a development branch". Until now `pages.yml` named PR 11's branch as a fixed exception (W-0151); PR 11 is merged. Extends W-0151 and ADR-0029: the site still deploys only from a commit whose checks pass.
+
+### Notes
+
+- 2026-12-28: Added, refined and started in one step. Reading of "easily": from the phone, no file edit, no settings page. It does not serve the phase 2 outcome's Done when (phase 2's UI work ended with PR 11); it is dispatched on the owner's direct ask.
+- 2026-12-28: Kinds of switch compared. **Label on the pull request**: stays on across pushes, a merge to `main` leaves it alone, the label itself says what is on, goes away with the pull request. **Manual run that picks a branch**: lasts for one run; the next push does not republish and the next merge to `main` replaces it. **Repository setting naming the branch**: stays, but lives on a settings page, does not start a publish when changed, and has to be cleared by hand after a merge. **File in the repository naming the branch**: needs a commit to `main` for each switch. **Fixed exception in the workflow** (today): needs a pull request for each branch. Chosen: the label, called `live`.
+- 2026-12-28: `pull_request_target` would run on `main` directly, but GitHub blocks it by default in public repositories from 2026-12-02. A `pull_request` run is judged by the `github-pages` environment as `refs/pull/N/merge`, not `main`. So the label's workflow only starts the `Pages` workflow on `main`, which works out what to publish.
+- 2026-12-28: Review call: independent (`code-review`), because it changes what the public site shows and cannot be run for real before it is on `main`.
