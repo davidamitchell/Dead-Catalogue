@@ -27,6 +27,12 @@ def test_the_labelled_pull_request_is_published_and_otherwise_main() -> None:
     assert choose([], REPO, "main1")[0] == "main1"
 
 
+def test_a_new_commit_on_the_labelled_branch_reads_as_a_change() -> None:
+    before, after = pull(2, "live"), pull(2, "live")
+    after["head"]["sha"] = "other"
+    assert choose([before], REPO, "main1")[1] != choose([after], REPO, "main1")[1]
+
+
 def test_a_fork_is_never_published() -> None:
     forks = [pull(1, "live", repo="stranger/site"), pull(2, "live", repo=None)]
     assert choose(forks, REPO, "main1")[0] == "main1"

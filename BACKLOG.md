@@ -3794,7 +3794,7 @@ updated: 2026-12-28
 
 ### Outcome
 
-The owner switches the live site from `main` to a development branch, and back, by one change on that branch's pull request that he can make on his iPhone. While a branch is switched on, every push to it republishes it and a merge to `main` does not replace it. When it is switched off, merged or closed, the site shows `main` again. No workflow file names a branch other than `main`, and which branch is switched on can be read in one place.
+The owner switches the live site from `main` to a development branch, and back, by one change on that branch's pull request that he can make on his iPhone. While a branch is switched on, every push to it republishes it and a merge to `main` does not replace it. When it is switched off, merged or closed, the site shows `main` again. No publishing workflow names a branch other than `main`, and which branch is switched on can be read in one place.
 
 ### Context
 
@@ -3807,3 +3807,4 @@ Owner, 2026-12-28, after being told only `main` should publish: "That's not good
 - 2026-12-28: `pull_request_target` would run on `main` directly, but GitHub blocks it by default in public repositories from 2026-12-02. A `pull_request` run is judged by the `github-pages` environment as `refs/pull/N/merge`, not `main`. So the label's workflow only starts the `Pages` workflow on `main`, which works out what to publish.
 - 2026-12-28: Review call: independent (`code-review`), because it changes what the public site shows and cannot be run for real before it is on `main`.
 - 2026-12-28: Built, 339 tests pass. Independent review: Fail, one high finding: GitHub starts no `pull_request` workflow while the pull request has merge conflicts, so switching off in that state left the branch live. Fixed with an hourly check that compares the label with what the site says it shows (`data/published.txt`). Smaller findings: deploy and check jobs no longer keep the token in the checkout; `[skip ci]` data commits, workflow files coming from `main` and re-running old jobs are stated in ADR-0033. Left as is: only the newest 100 open pull requests are read.
+- 2026-12-28: Second independent review, of the fixed version: Fail, one high finding: pushes made while the pull request has merge conflicts were still missed. Fixed: `published.txt` names the branch's commit, so the hourly check sees them. Also fixed: a missing `published.txt` now starts a publish, and the hourly check has its own workflow file. Outcome wording narrowed to publishing workflows, because `lastfm-spike.yml` names an old branch and does not publish.

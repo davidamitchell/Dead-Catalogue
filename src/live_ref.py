@@ -17,6 +17,8 @@ LABEL = "live"
 def choose(pulls: list[dict[str, Any]], repo: str, main_sha: str) -> tuple[str, str]:
     """The commit to publish, and what it is in words.
 
+    The words name a branch's commit, so the hourly check sees a push the label workflow missed.
+
     A pull request from a fork is never published: its code would run with the right to deploy.
     """
     live = [
@@ -32,7 +34,8 @@ def choose(pulls: list[dict[str, Any]], repo: str, main_sha: str) -> tuple[str, 
         )
     if live:
         head = live[0]["head"]
-        return head["sha"], f"pull request #{live[0]['number']} (branch {head['ref']})"
+        what = f"pull request #{live[0]['number']} (branch {head['ref']}, commit {head['sha'][:7]})"
+        return head["sha"], what
     return main_sha, "main"
 
 
