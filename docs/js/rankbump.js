@@ -80,9 +80,9 @@
     const mine = rb.ranks.get(rb.song);
     const inTop = mine.map((r, j) => [years[j], r]).filter(([, r]) => r !== null);
     document.getElementById("rank-sub").textContent = `Each year's top ${TOP} songs by shows played, rank 1 at the left (ties side by side), ${years[0]} to ${years[years.length - 1]}; * under ${notes.small_year} shows`;
-    document.getElementById("rank-text").textContent = inTop.length
-      ? `${rb.song.name}, rank by year: ${inTop.map(([yr, r]) => `${yr} ${r}`).join(", ")}`
-      : `${rb.song.name} was never in a year's top ${TOP}.`;
+    document.getElementById("rank-text").replaceChildren(songLink(rb.song.name), ...(inTop.length
+      ? [", rank by year: ", ...inTop.flatMap(([yr, r], i) => [yearLink(yr), ` ${r}${i < inTop.length - 1 ? ", " : ""}`])]
+      : [` was never in a year's top ${TOP}.`]));
   }
 
   // The square under the finger, or null.
@@ -129,6 +129,7 @@
       const res = await fetch("data/repertoire.json");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       rb.data = await res.json();
+      await linksReady;
     } catch (err) {
       document.getElementById("rank-text").textContent = `The data file did not load (${err.message}).`;
       return;

@@ -37,6 +37,7 @@
     <dl class="glossary" id="list"></dl>
     <noscript><p>This list needs JavaScript; each page's notes give its measures in brief.</p></noscript>
   </main>
+  <script src="js/links.js"></script>
   <script src="js/measures.js"></script>
   <script>
   "use strict";
@@ -56,7 +57,9 @@
         const p = document.createElement("p");
         const b = document.createElement("strong");
         b.textContent = `${label}: `;
-        p.append(b, text);
+        // A page the text names is a link to it.
+        const named = m.pages.map((pg) => ["page", PAGE_NAMES[pg], `${pg}.html`]).filter(([, name]) => text.includes(name));
+        p.append(b, ...linkedText(text, named.sort((x, y) => text.indexOf(x[1]) - text.indexOf(y[1]))));
         dd.append(p);
       }
       const p = document.createElement("p");

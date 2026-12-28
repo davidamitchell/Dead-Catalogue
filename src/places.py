@@ -19,6 +19,8 @@ from typing import Any
 import yaml
 
 from src.config import ConfigError
+from src.markup import Html, join, tag
+from src.pages import page_href, slug
 from src.showbook import Show
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "config" / "places.yaml"
@@ -62,3 +64,13 @@ def show_states(every: Sequence[Show], names: Mapping[str, str]) -> dict[tuple[s
         if len(codes) == 1:
             out[show.key] = codes.pop()
     return out
+
+
+def place(location: str, names: Mapping[str, str]) -> Html:
+    """A location as recorded, its state's code linked to the state's page."""
+    found = ENDING.match(location.strip())
+    if not found or found[2] not in names:
+        return join(location)
+    name = names[found[2]]
+    code = tag("abbr", found[2], title=name)
+    return join(f"{found[1]}, ", tag("a", code, href=page_href("states", slug(name))))

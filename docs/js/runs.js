@@ -29,15 +29,22 @@ function label(r) {
 function describe(r) {
   const box = document.getElementById("picked");
   box.replaceChildren();
-  html("strong", label(r), box);
+  const first = [r.dates[0], r.numbers[0]], last = [r.dates.at(-1), r.numbers.at(-1)];
+  html("strong", null, box).append(showLink(...first), " to ", showLink(...last), `, ${r.venue}`);
   box.append(`: ${nightsOf(r)} nights${nightsOf(r) < r.dates.length ? ` (${r.dates.length} shows)` : ""}, ${r.songs} different songs, ${r.repeated.length} repeated where chance gives ${r.expected.toFixed(1)}. `);
-  if (r.repeated.length) box.append(`Repeated: ${r.repeated.join(", ")}.`);
+  if (r.repeated.length) box.append("Repeated: ", ...spaced(r.repeated.map(songLink), ", "), ".");
   const nights = html("div", null, box, "muted");
-  r.dates.forEach((d, i) => {
-    const a = html("a", d, nights);
-    a.href = `show.html#${d}${r.numbers[i] > 1 ? `-${r.numbers[i]}` : ""}`;
-    if (i < r.dates.length - 1) nights.append(" · ");
-  });
+  nights.append(...spaced(r.dates.map((d, i) => showLink(d, r.numbers[i])), " · "));
+}
+
+// A run's address on this page: its first show.
+const runId = (r) => showId(r.dates[0], r.numbers[0]);
+
+function choose(r) {
+  state.picked = r;
+  history.replaceState(null, "", `#${runId(r)}`);
+  drawPlot();
+  describe(r);
 }
 
 function drawDecades() {
@@ -94,7 +101,7 @@ function drawPlot() {
     const sx = ((evt.clientX - box.left) / box.width) * W, sy = ((evt.clientY - box.top) / box.height) * H;
     let best = null, bd = Infinity;
     for (const p of points) { const d = (p.px - sx) ** 2 + (p.py - sy) ** 2; if (d < bd) { bd = d; best = p; } }
-    if (best && bd <= (20 * (W / box.width)) ** 2) { state.picked = best.r; drawPlot(); describe(best.r); }
+    if (best && bd <= (20 * (W / box.width)) ** 2) choose(best.r);
   };
   svg.setAttribute("aria-label", `${runs.length} runs: songs repeated as a share of chance, by date`);
 }
@@ -104,16 +111,15 @@ function drawLongest() {
   body.replaceChildren();
   const rows = [...state.data.runs].sort((a, b) => nightsOf(b) - nightsOf(a) || a.dates[0].localeCompare(b.dates[0])).slice(0, 20);
   for (const r of rows) {
-    const tr = html("tr", null, body, "pick");
-    tr.tabIndex = 0;
-    html("td", label(r), tr);
+    const tr = html("tr", null, body);
+    html("td", null, tr).append(hereLink(`#${runId(r)}`, label(r), () => {
+      choose(r);
+      // The chart comes into view with the run marked; its description sits just below it.
+      document.getElementById("plot").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
     html("td", nightsOf(r), tr, "num");
     html("td", r.repeated.length, tr, "num");
     html("td", r.expected.toFixed(1), tr, "num");
-    const pick = () => { state.picked = r; drawPlot(); describe(r); // The chart comes into view with the run marked; its description sits just below it.
-      document.getElementById("plot").scrollIntoView({ behavior: "smooth", block: "start" }); };
-    tr.onclick = pick;
-    tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
   }
 }
 
@@ -122,13 +128,15 @@ async function main() {
     const res = await fetch("data/runs.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;
     return;
   }
   drawDecades();
-  drawPlot();
+  const asked = state.data.runs.find((r) => runId(r) === location.hash.slice(1));
+  if (asked) choose(asked); else drawPlot();
   drawLongest();
   window.addEventListener("resize", () => drawPlot());
   const n = state.data.notes;

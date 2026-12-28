@@ -43,6 +43,10 @@ function allShows() {
   return Object.values(state.years.years).flatMap((y) => y.shows);
 }
 
+// Shows as text: each date a link, then its venue.
+const named = (shows, after = () => "") =>
+  shows.flatMap((s, i) => [showLink(s[0], s[1]), ` ${s[2]}${after(s)}${i < shows.length - 1 ? "; " : ""}`]);
+
 function drawWeeks() {
   const canvas = document.getElementById("weeks");
   const years = Object.keys(state.years.years);
@@ -78,9 +82,9 @@ function drawWeeks() {
     const w = Math.floor((evt.clientX - box.left - left) / cell), r = Math.floor((evt.clientY - box.top) / cell);
     if (w < 0 || w >= 53 || r < 0 || r >= years.length) return;
     const shows = counts.get(`${years[r]},${w}`) || [];
-    document.getElementById("week-note").textContent = shows.length
-      ? shows.map((s) => `${s[0]} ${s[2]}${s[5] ? " (released)" : ""}`).join("; ")
-      : `No ${state.cal === "released" ? "released " : ""}shows in week ${w + 1} of ${years[r]}.`;
+    document.getElementById("week-note").replaceChildren(...(shows.length
+      ? named(shows, (s) => (s[5] ? " (released)" : ""))
+      : [`No ${state.cal === "released" ? "released " : ""}shows in week ${w + 1} of ${years[r]}.`]));
   };
   document.getElementById("weeks-sub").textContent = `${state.cal === "released" ? "Officially released shows" : "Shows"} per week (count), ${years[0]} to ${years[years.length - 1]}`;
   for (const b of document.querySelectorAll("[data-cal]")) b.setAttribute("aria-pressed", String(b.dataset.cal === state.cal));
@@ -98,7 +102,7 @@ function drawBump() {
   const top = [...songs].sort((a, b) => total(b) - total(a)).slice(0, SONGS);
   for (const s of top) {
     const cell = html("div", null, box, "multiple");
-    html("div", s.name, cell, "multiple-name");
+    html("div", null, cell, "multiple-name").append(songLink(s.name));
     const W = 200, H = 60;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, cell);
     const x = (i) => 2 + (i / (years.length - 1)) * (W - 4);
@@ -118,7 +122,7 @@ function drawBump() {
     share.forEach((v, i) => { if (thin(i)) el("circle", { cx: x(i), cy: y(v), r: 2.5, fill: "none", stroke: "var(--series-1)", "stroke-width": 1 }, svg); });
     const peak = share.reduce((best, v, i) => (!thin(i) && v > share[best] ? i : best), share.findIndex((_, i) => !thin(i)));
     svg.setAttribute("aria-label", `${s.name}: played in ${Math.round(share[peak] * 100)}% of ${years[peak]}'s shows at its peak`);
-    html("div", `peak ${Math.round(share[peak] * 100)}% in ${years[peak]}; ${total(s)} shows`, cell, "muted multiple-foot");
+    html("div", null, cell, "muted multiple-foot").append(`peak ${Math.round(share[peak] * 100)}% in `, yearLink(years[peak]), `; ${total(s)} shows`);
   }
   document.getElementById("bump-note").textContent =
     `The ${SONGS} most played songs. Each line is the share of that year's shows that played the song, ${years[0]} to ${years[years.length - 1]}; the faint line is 50%. Years with fewer than ${state.rep.notes.small_year} shows (1965 with 3, 1975 with 4) break the line and show as hollow dots, since a share of so few shows does not compare.`;
@@ -154,8 +158,9 @@ function drawLength() {
   });
   const longest = allShows().reduce((a, b) => (b[4] > a[4] ? b : a));
   svg.setAttribute("aria-label", "Songs per show by year: median, middle half and range");
-  document.getElementById("length-note").textContent =
-    `For each year, the bar spans the middle half of shows by number of songs, the white line is the median, and the thin line the shortest to the longest. The most songs in one show: ${longest[4]}, on ${longest[0]} at ${longest[2]}. Partial setlists pull the low end down.`;
+  document.getElementById("length-note").replaceChildren(...linkedText(
+    `For each year, the bar spans the middle half of shows by number of songs, the white line is the median, and the thin line the shortest to the longest. The most songs in one show: ${longest[4]}, on ${longest[0]} at ${longest[2]}. Partial setlists pull the low end down.`,
+    [["show", longest[0], longest[1]]]));
 }
 
 function drawReleases() {
@@ -167,25 +172,24 @@ function drawReleases() {
     const shows = state.years.years[yr].shows;
     const released = shows.filter((s) => s[5]);
     total += released.length;
-    const tr = html("tr", null, body, "pick");
-    tr.tabIndex = 0;
-    html("td", yr, tr);
-    html("td", `${released.length} of ${shows.length}`, tr, "num");
+    const tr = html("tr", null, body);
+    html("td", null, tr).append(yearLink(yr));
+    const open = html("button", `${released.length} of ${shows.length}`, html("td", null, tr, "num"), "link");
+    open.type = "button";
+    open.setAttribute("aria-label", `${released.length} of ${shows.length} released: list the ${yr} shows`);
     const share = shows.length ? released.length / shows.length : 0;
     const bar = html("span", null, html("td", null, tr, "barcell"), "bar");
     bar.style.width = `${Math.max(1, Math.round(share * 100))}%`;
     bar.style.background = "var(--series-2)";
-    const show = () => {
-      document.getElementById("release-list").textContent = released.length
-        ? `${yr}: ` + released.map((s) => `${s[0]} ${s[2]}`).join("; ")
-        : `No ${yr} show is tagged as released.`;
+    open.onclick = () => {
+      document.getElementById("release-list").replaceChildren(...(released.length
+        ? [yearLink(yr), ": ", ...named(released)]
+        : [`No ${yr} show is tagged as released.`]));
       document.getElementById("release-list").scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
-    tr.onclick = show;
-    tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } };
   }
   document.getElementById("release-note").textContent =
-    `${total} shows are tagged as officially released (from jerrybase's tags). Bars are each year's share. Tap a year for its released shows. Tags mark a release of all or part of a show.`;
+    `${total} shows are tagged as officially released (from jerrybase's tags). Bars are each year's share. Tap a year's count for its released shows. Tags mark a release of all or part of a show.`;
 }
 
 function render() {
@@ -203,6 +207,7 @@ async function main() {
     if (!a.ok || !b.ok) throw new Error(`HTTP ${a.ok ? b.status : a.status}`);
     state.years = await a.json();
     state.rep = await b.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data files did not load (${err.message}). Build them with: python -m src.main site`;

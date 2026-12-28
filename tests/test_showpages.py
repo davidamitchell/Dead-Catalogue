@@ -60,7 +60,12 @@ def test_a_show_links_its_run_its_neighbours_and_the_same_date_in_other_years():
     run = first[first.index("The same run") : first.index("On this date")]
     assert '<a href="../shows/1970-05-02.html">' in run
     assert '<a href="../shows/1971-05-01.html">' in first[first.index("On this date") :]
-    assert '<a href="1970-05-02.html" rel="next">' in first
+    # Previous and next say so in words; the end with no show says there is none (W-0155).
+    assert (
+        '<a href="1970-05-02.html" rel="next" class="step-link"><strong>Next show ›</strong>'
+        "<span><time>1970-05-02</time></span></a>" in first
+    )
+    assert "<strong>‹ Previous show</strong><span>None</span></span>" in first
     assert 'rel="prev"' not in first
 
 

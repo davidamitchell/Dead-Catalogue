@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from bisect import bisect_left
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import date
 from itertools import groupby
 
@@ -20,6 +20,7 @@ from src.pages import (
     count,
     lead,
     link_rows,
+    measure,
     minutes,
     more,
     page,
@@ -28,13 +29,19 @@ from src.pages import (
     show_day,
     show_name,
     show_rows,
+    show_when,
     stats,
+    steps,
+    weekday_link,
+    year_link,
 )
+from src.places import place
 from src.runs import Run
 from src.showbook import Show
 
 HOME = "shows/index.html"
 Key = tuple[str, int]
+NO_STATES: Mapping[str, str] = {}
 
 
 def show_pages(
@@ -42,6 +49,7 @@ def show_pages(
     runs: Sequence[Run],
     kinds: Sequence[Kind] = (),
     people: Sequence[Group] = (),
+    states: Mapping[str, str] = NO_STATES,
 ) -> dict[str, str]:
     """The landing page and every show's page, as file name to HTML."""
     away = _gaps(book)
@@ -73,8 +81,8 @@ def show_pages(
         nights = [s for s in run.shows if s.key != show.key] if run else []
         body = join(
             tag("p", tag("a", "Shows", href="index.html"), class_="crumb"),
-            tag("h1", f"{show_day(show)} · {show.venue or 'Venue not recorded'}"),
-            _facts(show, years, ranked),
+            tag("h1", show_when(show), f" · {show.venue or 'Venue not recorded'}"),
+            _facts(show, years, ranked, states),
             _steps(before, after),
             *_setlist(book, show, away),
             _debut_chart(years) if years else None,
@@ -121,17 +129,20 @@ def _debut_years(book: Catalogue) -> dict[Key, list[int]]:
     }
 
 
-def _facts(show: Show, years: list[int], ranked: list[float]) -> Html:
-    rows = [
-        ("Day", f"{date.fromisoformat(show.date):%A}"),
-        ("Place", show.location or "Not recorded"),
+def _facts(show: Show, years: list[int], ranked: list[float], states: Mapping[str, str]) -> Html:
+    rows: list[tuple[str, str]] = [
+        ("Day", weekday_link(show.date)),
+        ("Place", place(show.location, states) or "Not recorded"),
     ]
     if years:
         mean = sum(years) / len(years)
         newer = 100 * bisect_left(ranked, mean) // len(ranked)
         rows += [
             ("Different songs", str(len(years))),
-            ("Average debut year of its songs", f"{mean:.1f}, newer than {newer}% of shows"),
+            (
+                measure("Average debut year of its songs", "debut-year"),
+                f"{mean:.1f}, newer than {newer}% of shows",
+            ),
         ]
     if "official-release" in show.tags:
         rows.append(("Officially released", "All or part"))
@@ -139,15 +150,10 @@ def _facts(show: Show, years: list[int], ranked: list[float]) -> Html:
 
 
 def _steps(before: Show | None, after: Show | None) -> Html:
-    links = [
-        tag("a", text, href=f"{show_name(s)}.html", rel=rel)
-        for s, text, rel in (
-            (before, f"‹ {show_day(before)}" if before else "", "prev"),
-            (after, f"{show_day(after)} ›" if after else "", "next"),
-        )
-        if s
-    ]
-    return tag("nav", *links, class_="sorts", aria_label="Show before and after")
+    def step(show: Show | None) -> tuple[str, str] | None:
+        return (f"{show_name(show)}.html", show_when(show)) if show else None
+
+    return steps("show", step(before), step(after))
 
 
 def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None]) -> list[Html]:
@@ -197,7 +203,7 @@ def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None
 
 
 def _debut_chart(years: list[int]) -> Html:
-    rows = [(str(y), n, str(n)) for y, n in sorted(Counter(years).items())]
+    rows = [(year_link(y), n, str(n)) for y, n in sorted(Counter(years).items())]
     return section(
         "Songs by debut year",
         "The show's songs by the year each was first played (songs)",
@@ -254,7 +260,7 @@ def _landing(book: Catalogue) -> str:
             [
                 (f"{len(book.every):,}", "shows"),
                 (f"{len(book.shows):,}", "with a setlist"),
-                (busiest, f"busiest year: {len(by_year[busiest])} shows"),
+                (year_link(busiest), f"busiest year: {len(by_year[busiest])} shows"),
             ]
         ),
         section("By year", "Every show (shows in the year)", *panels),

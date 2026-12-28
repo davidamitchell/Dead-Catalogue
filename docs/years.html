@@ -34,11 +34,8 @@
     <a href="lengths.html">Song length</a>
   </nav></header>
   <main>
-    <div class="stepper">
-      <button type="button" class="b-step" id="prev" aria-label="Previous year">‹</button>
-      <h1 id="year">Year</h1>
-      <button type="button" class="b-step" id="next" aria-label="Next year">›</button>
-    </div>
+    <h1 id="year">Year</h1>
+    <nav class="steps" id="steps" aria-label="Previous and next year"></nav>
     <label for="pick" class="sr-label">Go to a year</label>
     <select id="pick" class="b-pick"></select>
     <div class="tiles" id="tiles"></div>
@@ -63,8 +60,8 @@
     <h2>Most visited</h2>
     <div class="scroll"><table><tbody id="venues"></tbody></table></div>
 
-    <h2 id="debuts-h">Debuts</h2><p id="debuts"></p>
-    <h2 id="lasts-h">Last played</h2><p id="lasts"></p>
+    <h2 id="debuts-h">Debuts</h2><p id="debuts" class="names"></p>
+    <h2 id="lasts-h">Last played</h2><p id="lasts" class="names"></p>
 
     <h2>Two shows to hear</h2>
     <div id="picks"></div>
@@ -73,6 +70,7 @@
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
   <div class="readout" id="readout" role="status"></div>
+  <script src="js/links.js"></script>
   <script src="js/hold.js"></script>
   <script src="js/years.js"></script>
 </body>

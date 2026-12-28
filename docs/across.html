@@ -46,7 +46,7 @@
     </div>
     <p class="chart-sub" id="weeks-sub"></p>
     <section class="chart"><canvas id="weeks"></canvas></section>
-    <p class="muted" id="week-note">One row per year, one cell per week; darker means more shows that week. Tap a cell for its shows.</p>
+    <p class="muted names" id="week-note">One row per year, one cell per week; darker means more shows that week. Tap a cell for its shows.</p>
 
     <h2>The biggest songs, year by year</h2>
     <p class="muted" id="bump-note"></p>
@@ -57,7 +57,7 @@
     <div class="controls"><label class="check">Song <select id="rank-song"></select></label></div>
     <p class="chart-sub" id="rank-sub"></p>
     <section class="chart"><svg id="rank-chart" role="img"></svg></section>
-    <p id="rank-text"></p>
+    <p id="rank-text" class="names"></p>
     <div class="rank-readout" id="rank-readout" role="status"></div>
 
     <h2>Rise and fall</h2>
@@ -80,11 +80,12 @@
     <p class="muted" id="release-note"></p>
     <p class="chart-sub" id="release-sub">Share of each year's shows tagged as officially released (%), 1965 to 1995</p>
     <div class="scroll"><table><tbody id="releases"></tbody></table></div>
-    <p id="release-list" class="muted"></p>
+    <p id="release-list" class="muted names"></p>
 
     <div class="notes" id="notes"></div>
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
+  <script src="js/links.js"></script>
   <script src="js/across.js"></script>
   <script src="js/slope.js"></script>
   <script src="js/rankbump.js"></script>

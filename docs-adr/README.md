@@ -38,3 +38,4 @@ Format: MADR, files named `NNNN-short-title.md`. Use the `decisions` skill. Add 
 | [0032](0032-resource-pages-written-by-the-site-build.md) | Resource pages are HTML files written by the site build | Proposed |
 | [0033](0033-live-label-chooses-what-the-site-shows.md) | A label on a pull request chooses what the live site shows | Proposed |
 | [0034](0034-home-pages-for-groups-of-shows.md) | Home pages for shows and for groups of shows | Proposed |
+| [0035](0035-a-name-with-a-page-is-a-link.md) | A name that has a page is a link to it | Proposed |

@@ -34,13 +34,12 @@
   </nav></header>
   <main>
     <div class="controls">
-      <button type="button" class="step" id="prev" aria-label="Previous show">‹</button>
       <label class="check">Show <input type="date" id="pick" min="1965-01-01" max="1995-12-31"></label>
-      <button type="button" class="step" id="next" aria-label="Next show">›</button>
       <button type="button" class="step text" id="random">Random show</button>
     </div>
     <h1 id="title">One show</h1>
     <p class="muted" id="sub"></p>
+    <nav class="steps" id="steps" aria-label="Previous and next show"></nav>
     <dl class="stats" id="stats"></dl>
     <div class="key" id="key"></div>
     <p class="chart-sub" id="arcs-sub"></p>
@@ -52,6 +51,7 @@
     <div class="notes" id="notes"></div>
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
+  <script src="js/links.js"></script>
   <script src="js/show.js"></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 """What every resource page shares (W-0099, W-0142, ADR-0032): the template, the navigation, the
-blocks pages are built from, a show's address, and writing the pages out.
+blocks pages are built from, the links to a show, a year or a weekday, and writing the pages out.
+
+A name that has a page is always a link to it (ADR-0035); `write_pages` checks that it is.
 
 A page's folder sits one level below the site, so its links start with `../`. Pages are build
 output, never committed (ADR-0011).
@@ -9,10 +11,11 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Mapping
+from datetime import date
 from html import escape
 from pathlib import Path
 
-from src.markup import Html, check_page, join, tag
+from src.markup import NOTHING, Html, Names, check_page, join, tag
 from src.showbook import Show
 
 NAV = (
@@ -86,11 +89,13 @@ def minutes(seconds: float) -> str:
     return f"{t // 60}:{t % 60:02d}"
 
 
-def bar_rows(rows: list[tuple[str, int, str]], head: tuple[str, str]) -> Html:
+def bar_rows(rows: Iterable[tuple[str, int, str]], head: tuple[str, str]) -> Html:
     """A table whose last column draws each value as a bar: values stay visible as numbers."""
+    rows = list(rows)
     top = max((n for _, n, _ in rows), default=0) or 1
     body = "\n".join(
-        f'      <tr><td>{escape(label)}</td><td class="num">{escape(shown)}</td>'
+        f"      <tr>{tag('td', label)}"
+        f'<td class="num">{escape(shown)}</td>'
         f'<td class="barcell"><span class="bar" style="width:{round(100 * n / top)}%"></span></td></tr>'
         for label, n, shown in rows
     )
@@ -141,6 +146,11 @@ def show_day(show: Show) -> str:
     return show.date if show.number == 1 else f"{show.date} (show {show.number})"
 
 
+def show_when(show: Show) -> Html:
+    """A show's date as `show_day` words it, marked as a date."""
+    return join(tag("time", show.date), show_day(show).removeprefix(show.date))
+
+
 def show_name(show: Show) -> str:
     """The show's address without its folder or ending: the date, and the show of the day after
     a dash when it is not the first."""
@@ -150,6 +160,28 @@ def show_name(show: Show) -> str:
 def show_href(show: Show, song_address: str = "") -> str:
     """The show's page, from another resource folder; with a song's address, at that song."""
     return page_href("shows", show_name(show)) + (f"#{song_address}" if song_address else "")
+
+
+def show_link(show: Show) -> Html:
+    return tag("a", show_when(show), href=show_href(show))
+
+
+def year_link(year: int | str) -> Html:
+    return tag("a", year_text(year), href=f"../years.html#{year}")
+
+
+def year_text(year: int | str) -> Html:
+    return tag("time", str(year))
+
+
+def weekday_link(day: str) -> Html:
+    name = f"{date.fromisoformat(day):%A}"
+    return tag("a", name, href=f"../weekdays.html?day={name.lower()}")
+
+
+def measure(name: str, entry: str) -> Html:
+    """A measure's name, linked to what it counts (docs/js/measures.js holds the entries)."""
+    return tag("a", name, href=f"../glossary.html#{entry}")
 
 
 def lead(figures: Iterable[tuple[str, str]]) -> Html:
@@ -176,7 +208,8 @@ def link_rows(rows: Iterable[tuple[str, str, str]]) -> Html:
 def show_rows(shows: Iterable[Show]) -> Html:
     """A row per show: its day, then its venue and place."""
     return link_rows(
-        (show_href(s), show_day(s), ", ".join(x for x in (s.venue, s.location) if x)) for s in shows
+        (show_href(s), show_when(s), ", ".join(x for x in (s.venue, s.location) if x))
+        for s in shows
     )
 
 
@@ -189,13 +222,28 @@ def stats(rows: Iterable[tuple[str, str]]) -> Html:
     return tag("dl", *(join(tag("dt", k), tag("dd", v)) for k, v in rows), class_="stats")
 
 
-def write_pages(out_dir: Path, pages: dict[str, str]) -> list[Path]:
+def steps(thing: str, before: tuple[str, str] | None, after: tuple[str, str] | None) -> Html:
+    """Previous and next (W-0155), each an (address, name) link; an end with nothing keeps its
+    place so the other does not move. The view pages draw the same with docs/js/links.js."""
+
+    def one(word: str, rel: str, to: tuple[str, str] | None) -> Html:
+        label = tag("strong", f"‹ {word} {thing}" if rel == "prev" else f"{word} {thing} ›")
+        if to is None:
+            return tag("span", label, tag("span", "None"), class_="step-link")
+        return tag("a", label, tag("span", to[1]), href=to[0], rel=rel, class_="step-link")
+
+    links = (one("Previous", "prev", before), one("Next", "next", after))
+    return tag("nav", *links, class_="steps", aria_label=f"Previous and next {thing}")
+
+
+def write_pages(out_dir: Path, pages: dict[str, str], named: Names = NOTHING) -> list[Path]:
     """Check every page, then write them and remove any page left from an earlier build. A page
-    that breaks the format's rules raises before anything is written."""
+    that breaks the format's rules, or that names something in `named` without a link to it,
+    raises before anything is written."""
     checked: set[str] = set()
     for name, text in pages.items():
         if text not in checked:
-            check_page(f"{out_dir.name}/{name}", text)
+            check_page(f"{out_dir.name}/{name}", text, named)
             checked.add(text)
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("*.html"):

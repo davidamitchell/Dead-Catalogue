@@ -95,7 +95,7 @@
     body.replaceChildren();
     for (const p of rows) {
       const tr = document.createElement("tr");
-      cell(tr, label(p));
+      if (per === "year") { const td = document.createElement("td"); td.append(yearLink(p.key)); tr.appendChild(td); } else cell(tr, label(p));
       cell(tr, fmt(p, p.debut), "num");
       cell(tr, p.ends && per === "year" ? "data ends" : fmt(p, p.last) + (p.ends ? ` (to ${end - 1})` : ""), "num");
       cell(tr, String(p.played), "num");
@@ -107,6 +107,7 @@
     const res = await fetch("data/repertoire.json");
     if (!res.ok) return;
     const data = await res.json();
+    await linksReady;
     const q = new URL(location.href).searchParams;
     const state = { unit: q.get("io") === "share" ? "share" : "count", per: q.get("per") === "decade" ? "decade" : "year" };
     const sync = () => {

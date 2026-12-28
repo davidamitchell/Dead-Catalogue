@@ -15,7 +15,6 @@ body.b .target { min-height: 78px; min-width: 78px; }
 body.b nav.pages > details > summary,
 body.b nav.pages a,
 body.b a.block,
-body.b button.b-step,
 body.b select.b-pick {
   display: flex; align-items: center; min-height: 78px; min-width: 78px;
   padding: 0 1rem; font: inherit; color: var(--text-primary);
@@ -27,10 +26,6 @@ body.b nav.pages > details > summary::after { content: "▾"; margin-left: 0.5re
 body.b nav.pages a { text-decoration: none; border-top: 1px solid var(--rule); }
 body.b nav.pages a[aria-current="page"] { font-weight: 600; }
 body.b a.block { border: 1px solid var(--text-secondary); border-radius: 8px; margin: 0.5rem 0; text-decoration: none; color: var(--series-1); }
-body.b .stepper { display: grid; grid-template-columns: 78px 1fr 78px; gap: 0.5rem; align-items: center; margin: 0.5rem 0; }
-body.b .stepper h1 { text-align: center; margin: 0; }
-body.b button.b-step { justify-content: center; font-size: 1.75rem; border: 1px solid var(--text-secondary); border-radius: 8px; background: var(--surface-1); cursor: pointer; }
-body.b button.b-step:disabled { opacity: 0.4; cursor: default; }
 body.b select.b-pick { width: 100%; border: 1px solid var(--text-secondary); border-radius: 8px; background: var(--surface-1); }
 body.b details.list > summary { display: flex; align-items: center; min-height: 78px; cursor: pointer; font-weight: 600; }
 body.b :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -79,7 +74,5 @@ body.b .b-pos > span:first-child { white-space: nowrap; }
 /* Rule 2: the find box touches the screen edge, so it is 78px tall. */
 body.b input.find { min-height: 78px; }
 /* Rule 7: control edges use the secondary text colour (4.5:1 or more on the page), not the rule colour. */
-/* The year in the stepper never breaks inside its digits at large text sizes. */
-body.b .stepper h1 { overflow-wrap: normal; }
 /* Principle P2: the song chosen from a list stays marked there. */
 tr.sel td:first-child { box-shadow: inset 4px 0 0 var(--text-primary); padding-left: 10px; font-weight: 600; }

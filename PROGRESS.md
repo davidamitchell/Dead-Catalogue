@@ -450,3 +450,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-28 — Switch the live site to a development branch (W-0153)
 
 - Owner wants to switch publishing to a development branch easily. The label `live` on an open pull request now does it; the fixed exception for PR 11's branch is gone. `src/live_ref.py` picks the commit, the `Pages` workflow runs only on `main`, and `live-label.yml` starts it when the label or the labelled branch changes. ADR-0033 records the choice. The switch runs for real only once it is on `main`.
+
+## 2026-12-28 — Every name with a page is a link; previous and next say so (W-0154, W-0155)
+
+- Every generated page and every view page now links the songs, shows, musicians, states, months, seasons, years, weekdays and measures it names (ADR-0035). The site build stops on a generated page that leaves one as plain text; the view pages are drawn in the browser, so the build cannot check them (W-0135).
+- Picking a song, show, run or weekday on a view is a link with its own address. Previous and next are links in words with the date or year they go to, from one control.

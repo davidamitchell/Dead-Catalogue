@@ -7,12 +7,13 @@ Two builds of unchanged data write identical bytes. A new view adds one entry to
 
 from __future__ import annotations
 
+import calendar
 import csv
 import json
 import math
 import tempfile
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import closing
 from dataclasses import dataclass, replace
 from itertools import groupby
@@ -27,10 +28,11 @@ from src.config import ConfigError
 from src.eras import find_eras
 from src.export import import_all
 from src.grouppages import group_pages, venues
-from src.groups import months, people, seasons, states
+from src.groups import Kind, months, people, seasons, states
 from src.leads import page_leads
 from src.lineup import keyboard_eras, lineup_changes, split_chance, stints, with_and_without
-from src.pages import write_pages
+from src.markup import Names
+from src.pages import slug, write_pages
 from src.peoplepages import people_pages
 from src.places import load_states
 from src.precedence import load_precedence
@@ -869,6 +871,25 @@ def timed(shows: list[Show], path: Path) -> list[Show]:
     ]
 
 
+def names_with_pages(book: Catalogue, kinds: Sequence[Kind]) -> Names:
+    """Every name and show date that has an address on the site, for the check that a page links
+    them (ADR-0035)."""
+    names = {life.name for life in book.lives.values()}
+    names.update(group.name for kind in kinds for group in kind.groups)
+    names.update(calendar.day_name)
+    names.update(str(year) for year in book.setlists_per_year)
+    return Names(frozenset(names), frozenset(s.date for s in book.every))
+
+
+def links_view(book: Catalogue, by_person: Kind, state_names: Mapping[str, str]) -> dict[str, Any]:
+    """The addresses the view pages link names to (docs/js/links.js)."""
+    return {
+        "songs": {life.name: book.named[song] for song, life in book.lives.items()},
+        "people": {group.name: group.address for group in by_person.groups},
+        "states": {code: [name, slug(name)] for code, name in sorted(state_names.items())},
+    }
+
+
 def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None) -> list[Path]:
     """Write every view's file from the stored exports in `data_dir`, and the resource
     pages into their folders under `pages_dir` when given (ADR-0032)."""
@@ -879,6 +900,14 @@ def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None
     written = [write_view(out_dir, name, view) for name, view in views.items()]
     written.append(write_view(out_dir, "leads", page_leads(views)))
     if pages_dir is not None:
+        book = Catalogue.build(every, settings.surprise.non_song)
+        by_month, by_season = months(book.every), seasons(book.every)
+        state_names = load_states()
+        by_state = states(book.every, state_names)
+        by_person = people(book.every)
+        kinds = [by_month, by_season, by_state]
+        named = names_with_pages(book, [*kinds, by_person])
+        written.append(write_view(out_dir, "links", links_view(book, by_person, state_names)))
         songs = song_pages(
             shows,
             settings.surprise.non_song,
@@ -886,29 +915,34 @@ def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None
             settings.min_expected_avoided,
             settings.length_min_year,
         )
-        written += write_pages(pages_dir / "songs", songs)
-        book = Catalogue.build(every, settings.surprise.non_song)
+        written += write_pages(pages_dir / "songs", songs, named)
         runs = find_runs(
             book.every, settings.surprise.non_song, settings.run_max_gap, settings.run_months
         )
-        by_month, by_season = months(book.every), seasons(book.every)
-        by_state = states(book.every, load_states())
-        by_person = people(book.every)
-        kinds = [by_month, by_season, by_state]
-        written += write_pages(pages_dir / "shows", show_pages(book, runs, kinds, by_person.groups))
         written += write_pages(
-            pages_dir / "months", group_pages(book, by_month, [(by_season, None), (by_state, TOP)])
+            pages_dir / "shows",
+            show_pages(book, runs, kinds, by_person.groups, state_names),
+            named,
         )
         written += write_pages(
-            pages_dir / "seasons", group_pages(book, by_season, [(by_month, None), (by_state, TOP)])
+            pages_dir / "months",
+            group_pages(book, by_month, [(by_season, None), (by_state, TOP)]),
+            named,
+        )
+        written += write_pages(
+            pages_dir / "seasons",
+            group_pages(book, by_season, [(by_month, None), (by_state, TOP)]),
+            named,
         )
         written += write_pages(
             pages_dir / "states",
             group_pages(book, by_state, [(by_season, None)], [venues], by_shows=True),
+            named,
         )
         spells = stints(shows, settings.lineup_max_absence, settings.lineup_min_stint)
         written += write_pages(
             pages_dir / "people",
             people_pages(book, by_person, spells, settings.lineup_still_months),
+            named,
         )
     return written

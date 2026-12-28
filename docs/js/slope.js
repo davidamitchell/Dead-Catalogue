@@ -46,7 +46,7 @@
       const colour = vb > va ? "var(--series-1)" : vb < va ? "var(--series-2)" : "var(--text-secondary)";
       const li = html("li", null, box);
       const head = html("div", null, li, "sl-head");
-      html("span", s.name, head);
+      html("span", null, head).append(songLink(s.name));
       html("span", `${fmt(va)} to ${fmt(vb)}`, head, "count");
       const W = Math.max(280, Math.round(box.clientWidth || 300)), H = 24, L = 8, R = 12;
       const x = (v) => L + (v / max) * (W - L - R);
@@ -65,6 +65,7 @@
     const res = await fetch("data/repertoire.json");
     if (!res.ok) return;
     const data = await res.json();
+    await linksReady;
     const q = new URL(location.href).searchParams;
     const years = data.years;
     const pick = (v, d) => (years.includes(+v) ? +v : d);

@@ -37,7 +37,10 @@ def test_a_song_page_states_the_figures_its_views_define():
     pages = song_pages(SHOWS, SEGMENTS, length_min_song=3, min_expected=3)
     a = pages["a.html"]
     assert "<dt>Shows played</dt><dd>3</dd>" in a
-    assert '<a href="../shows/1970-01-01.html"><span>First show, 1970-01-01</span></a>' in a
+    assert (
+        '<dt>First show</dt><dd><a href="../shows/1970-01-01.html#a"><time>1970-01-01</time></a></dd>'
+        in a
+    )
     assert "Show opener (2 of 3 plays)" in a  # the slot it most often fills
     assert "6:00 over 3 timed performances" in a  # median of 300, 360, 420 seconds
     # Neighbours skip segments (A > B, and C before A), and link to the song's own page.
@@ -96,6 +99,6 @@ def test_a_song_first_played_at_the_second_show_of_a_day_links_that_show():
     late = Show("1969-06-20", 2, "Venue", "Place", (Play("b", "B", "Set 1", False, None),))
     pages = song_pages([early, late, *SHOWS], SEGMENTS, length_min_song=3, min_expected=3)
     assert (
-        '<a href="../shows/1969-06-20-2.html"><span>First show, 1969-06-20</span></a>'
+        '<a href="../shows/1969-06-20-2.html#b"><time>1969-06-20</time> (show 2)</a>'
         in (pages["b.html"])
     )

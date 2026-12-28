@@ -89,6 +89,8 @@
   3. W-0146
   4. W-0144
   5. W-0143
+  6. W-0154 (owner, 2026-12-28, on seeing the pages)
+  7. W-0155 (same)
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
@@ -3425,6 +3427,7 @@ Moved from W-0060 to W-0064 by the 2026-12-22 audit. Not a UI story; waits until
 ### Notes
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064.
+- 2026-12-28: When this is built, the same browser run can list plain-text names on the view pages; the build check of W-0154 reads only the pages the build writes.
 
 
 ---
@@ -3845,3 +3848,49 @@ Owner, 2026-12-28, after being told only `main` should publish: "That's not good
 - 2026-12-28: Built, 339 tests pass. Independent review: Fail, one high finding: GitHub starts no `pull_request` workflow while the pull request has merge conflicts, so switching off in that state left the branch live. Fixed with an hourly check that compares the label with what the site says it shows (`data/published.txt`). Smaller findings: deploy and check jobs no longer keep the token in the checkout; `[skip ci]` data commits, workflow files coming from `main` and re-running old jobs are stated in ADR-0033. Left as is: only the newest 100 open pull requests are read.
 - 2026-12-28: Second independent review, of the fixed version: Fail, one high finding: pushes made while the pull request has merge conflicts were still missed. Fixed: `published.txt` names the branch's commit, so the hourly check sees them. Also fixed: a missing `published.txt` now starts a publish, and the hourly check has its own workflow file. Outcome wording narrowed to publishing workflows, because `lastfm-spike.yml` names an old branch and does not publish.
 - 2026-12-28: Re-check of the final version: Pass; its one low finding (a label change can wait for the hourly check after a `[skip ci]` commit) is now in the README and ADR-0033. Stays active until the first real switch works: the workflows run only once they are on `main`.
+
+---
+
+## W-0154
+
+status: active
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+On every page of the site, a name that has a page or an address of its own (a song, a show's date, a musician, a state, a month, a season, a year, a weekday, a measure, another page of the site) is a real link to it, and moving to another thing is done by a link with an address, not by a script on a button or a table row. The site build stops when a page it writes names one of these as plain text.
+
+### Context
+
+Owner, 2026-12-28, on the PR 13 sample pages: "I would think that things that can be linked to should be linked to", and "HTML is a thing, and that href rel a all of those things mean something very deeply". Extends W-0099 and W-0142 to W-0146, whose links covered lists and tables but not the figures beside them. W-0121 gives song addresses. Venues have no page yet (W-0068, then W-0091), so their names stay as text.
+
+### Notes
+
+- 2026-12-28: Added, refined and started in one step. Every page was read in a browser at 390px for plain text naming a thing with an address: about 1,700 places on 19 view pages and the generated pages, among them the first and last show and busiest year on group pages, place and day on show pages, every song name on One show, Set two, Suites, Oddities, Lineup, Slots, Affinity, Across the years and Year in review, and the leads.
+- 2026-12-28: What stays text, by one rule each: a page's own heading and a control's or closed box's label; a chart's scale and subtitle (1965 to 1995 as the range drawn); labels inside a chart read by press and hold, where a mark is smaller than a finger; venue names.
+- 2026-12-28: Selecting something on the same page (a song in Song walker, Slots or Repertoire, a show in Oddities, a run in Runs) becomes a link with an address. A plain tap still changes the view in place without a history entry (W-0102's rule: Back leaves in one press).
+- 2026-12-28: Review call: independent, with W-0155, because it touches every page.
+- 2026-12-28: Built. Generated pages: src/pages.py helpers and the `named` check in src/markup.py. View pages: docs/js/links.js with docs/data/links.json; every page script uses it. Read again in a browser with the same script as at the start: what is left as plain text is the exceptions above, plus a year or a name inside a sentence that explains a chart. The build check covers generated pages only; W-0135 has a note for the rest.
+
+---
+
+## W-0155
+
+status: active
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Every previous and next control on the site says what it goes to in words (Previous show, Next show, Previous year, Next year, Previous songs, Next songs), looks the same, and where it goes to another show or year is a link, so Back returns to the one before, as links do everywhere else.
+
+### Context
+
+Owner, 2026-12-28, on the show page's two date buttons: "Yes if th button are next and previous buttons then make it clear", with "Don't make me think", "Follow idioms" and "Be consistent in the site itself but also with the norms people would expect". Until now show pages gave only a date, and One show, Year in review and Repertoire only an arrow.
+
+### Notes
+
+- 2026-12-28: Added, refined and started in one step. Another show or year is another thing, not a setting of the page, so W-0102's rule for settings (no history entries) does not cover it: the links are plain links, as "On this date" on One show already is. Repertoire's pages of a list have no address, so its two stay buttons.
+- 2026-12-28: Review call: with W-0154.
+- 2026-12-28: Built: `steps` in src/pages.py and `drawSteps` in docs/js/links.js give the same markup, wording and look; checked by tapping through One show and Year in review, both ends included, and Back.

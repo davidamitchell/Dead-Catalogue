@@ -15,7 +15,16 @@ from src.grouppages import all_shows, facts, landings, related_groups
 from src.groups import Group, Kind
 from src.lineup import Stint, still_played_from
 from src.markup import Html, join, tag
-from src.pages import bar_rows, count, link_rows, more, page, page_href, section, year_bars
+from src.pages import (
+    bar_rows,
+    count,
+    link_rows,
+    more,
+    page,
+    page_href,
+    section,
+    year_bars,
+)
 from src.repertoire import SongLife
 from src.showbook import musician
 
@@ -96,7 +105,10 @@ def _stints(stints: Iterable[Stint]) -> Html:
     rows = [
         tag(
             "tr",
-            *(tag("td", tag("a", day, href=page_href("shows", day))) for day in (s.first, s.last)),
+            *(
+                tag("td", tag("a", tag("time", day), href=page_href("shows", day)))
+                for day in (s.first, s.last)
+            ),
             tag("td", f"{s.shows:,}", class_="num"),
         )
         for s in stints
@@ -118,7 +130,8 @@ def _songs(
         return None
     dated.sort(key=lambda x: (x[0], x[1].name))
     rows = link_rows(
-        (book.song_href(x.song), x.name, f"{day}, {count(x.shows, 'show')}") for day, x in dated
+        (book.song_href(x.song), x.name, join(tag("time", day), f", {count(x.shows, 'show')}"))
+        for day, x in dated
     )
     listed = tag("details", tag("summary", count(len(dated), "song")), rows)
     return section(heading, subtitle, listed)

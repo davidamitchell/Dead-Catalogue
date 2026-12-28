@@ -157,16 +157,14 @@ function drawRanked() {
   body.replaceChildren();
   const top = [...visibleShows()].sort((a, b) => value(b) - value(a) || b.excess - a.excess || a.date.localeCompare(b.date) || a.n - b.n).slice(0, 100);
   for (const s of top) {
-    const tr = html("tr", null, body, "pick");
-    tr.tabIndex = 0;
-    tr.setAttribute("aria-selected", String(state.selected === s));
-    html("td", label(s), tr);
-    html("td", [s.venue, s.place].filter(Boolean).join(", "), tr);
+    const tr = html("tr", null, body, state.selected === s ? "picked" : undefined);
+    const a = hereLink(`#${showId(s.date, s.n)}`, showWhen(s.date, s.n), () => select(s));
+    if (state.selected === s) a.setAttribute("aria-current", "true");
+    html("td", null, tr).append(a);
+    html("td", null, tr, "names").append(s.venue && s.place ? `${s.venue}, ` : s.venue, ...placeNodes(s.place));
     html("td", s.songs.length, tr, "num");
     html("td", state.measure === "era" ? `${Math.round(s.era)}%` : signed(s.excess), tr, "num");
-    html("td", unheardNames(s).join(", "), tr);
-    tr.onclick = () => select(s);
-    tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(s); } };
+    html("td", null, tr, "names").append(...spaced(unheardNames(s).map(songLink), ", "));
   }
 }
 
@@ -175,7 +173,7 @@ function drawDetail() {
   box.replaceChildren();
   const s = state.selected;
   if (!s) return;
-  html("h2", `${label(s)} · ${s.venue}${s.place ? ", " + s.place : ""}`, box);
+  html("h2", null, box).append(showLink(s.date, s.n), ` · ${s.venue}${s.place ? ", " : ""}`, ...placeNodes(s.place));
   if (state.form === "ranked") {
     // The list and the timeline are two forms of one view: one tap shows this show on the timeline.
     const go = html("button", "Show on the timeline", box);
@@ -197,7 +195,8 @@ function drawDetail() {
   const max = state.maxBits;
   for (const [i, bits, flags] of s.songs) {
     const tr = html("tr", null, body);
-    const name = html("td", state.data.songs[i], tr);
+    const name = html("td", null, tr);
+    name.append(songLink(state.data.songs[i]));
     if (flags & DEBUT) html("span", "debut", name, "tag");
     else if (flags & UNHEARD) html("span", `not in the ${state.data.notes.prior_months} months before`, name, "tag");
     html("td", bits.toFixed(1), tr, "num");
@@ -220,6 +219,7 @@ function drawNotes() {
 
 function select(show) {
   state.selected = show;
+  history.replaceState(null, "", `#${showId(show.date, show.n)}`);
   render();
   document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -240,6 +240,7 @@ async function main() {
     const res = await fetch("data/surprise.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;
@@ -255,7 +256,8 @@ async function main() {
   };
   for (const b of document.querySelectorAll("[data-form]")) b.onclick = () => { state.form = b.dataset.form; render(); };
   document.getElementById("hide-fragments").onchange = (e) => { state.hideFragments = e.target.checked; render(); };
-  render();
+  const asked = state.data.shows.find((s) => s.excess !== null && showId(s.date, s.n) === location.hash.slice(1));
+  if (asked) select(asked); else render();
   let pending = null;
   window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(render, 150); });
 }

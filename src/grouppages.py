@@ -21,9 +21,11 @@ from src.pages import (
     page,
     page_href,
     section,
+    show_link,
     show_rows,
     stats,
     year_bars,
+    year_link,
 )
 from src.songpages import TOP
 
@@ -72,19 +74,21 @@ def facts(book: Catalogue, group: Group) -> Html:
     held = [s for s in group.shows if s.plays]
     per_year = Counter(s.year for s in group.shows)
     most = max(per_year.values())
-    busiest = [str(y) for y in sorted(per_year) if per_year[y] == most]
+    busiest = [year_link(y) for y in sorted(per_year) if per_year[y] == most]
     songs = {song for s in held for song in book.songs_at(s)}
     share = len(group.shows) / len(book.every)
     return stats(
         [
             ("Shows", f"{len(group.shows):,}, {share_of(share)} of all"),
             ("With a setlist", f"{len(held):,}"),
-            ("First show", group.shows[0].date),
-            ("Last show", group.shows[-1].date),
+            ("First show", show_link(group.shows[0])),
+            ("Last show", show_link(group.shows[-1])),
             (
                 "Busiest year" if len(busiest) == 1 else "Busiest years",
-                f"{', '.join(busiest)}: {count(most, 'show')}"
-                + (" each" if len(busiest) > 1 else ""),
+                join(
+                    join(*busiest, sep=", "),
+                    f": {count(most, 'show')}{' each' if len(busiest) > 1 else ''}",
+                ),
             ),
             ("Different songs", str(len(songs))),
         ]
@@ -182,6 +186,10 @@ def _span(group: Group) -> str:
     return str(first) if first == last else f"{first} to {last}"
 
 
+def _named(group: Group) -> Html:
+    return tag("a", group.name, href=f"{group.address}.html")
+
+
 def landings(kind: Kind, by_shows: bool = False) -> dict[str, str]:
     top = max(kind.groups, key=lambda g: len(g.shows))
     fewest = min(len(g.shows) for g in kind.groups)
@@ -200,8 +208,8 @@ def landings(kind: Kind, by_shows: bool = False) -> dict[str, str]:
             tag("h1", kind.title),
             lead(
                 [
-                    (top.name, f"most shows: {len(top.shows):,}"),
-                    (low[0].name, f"fewest shows: {fewest:,}")
+                    (_named(top), f"most shows: {len(top.shows):,}"),
+                    (_named(low[0]), f"fewest shows: {fewest:,}")
                     if len(low) == 1
                     else (str(len(low)), f"with the fewest shows: {fewest:,} each"),
                 ]

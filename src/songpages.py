@@ -18,8 +18,22 @@ from collections.abc import Callable
 from datetime import date
 from html import escape
 from itertools import groupby
+from urllib.parse import quote
 
-from src.pages import bar_rows, minutes, more, page, show_href, slug, year_bars
+from src.markup import Html, join, tag
+from src.pages import (
+    bar_rows,
+    measure,
+    minutes,
+    more,
+    page,
+    show_href,
+    show_when,
+    slug,
+    stats,
+    year_bars,
+    year_link,
+)
 from src.repertoire import SongLife, song_lives
 from src.showbook import Play, Show
 from src.slots import SLOTS, song_slots
@@ -152,7 +166,7 @@ def performances(
         into = " &gt;" if prev is not None and prev.segue else ""
         out_mark = " &gt;" if p.segue else ""
         out.append(
-            f'      <tr><td><a href="{show_href(show, here)}">{show.date}</a></td>'
+            f'      <tr><td><a href="{show_href(show, here)}"><time>{show.date}</time></a></td>'
             f"<td>{escape(show.venue)}</td><td>{escape(p.set_label or 'No set label')}</td>"
             f"<td>{neighbour(prev, 'set start')}{into}</td><td>{out_mark.strip()} {neighbour(nxt, 'set end')}</td>"
             f'<td class="num"><span class="g-shows">{shows_gap}</span><span class="g-days">{days_gap}</span></td></tr>'
@@ -240,45 +254,46 @@ def song_pages(
         gap = life.longest_gap
         mine = [x[0] for x in played[song]]
         first_show, last_show_of_song = mine[0], mine[-1]
-        gap_hrefs = (
-            (
-                show_href([x for x in mine if x.date == gap.before][-1]),
-                show_href(next(x for x in mine if x.date == gap.after)),
-            )
-            if gap
-            else ("", "")
-        )
-        stats = [
+        here = named[song]
+
+        def at(show: Show, here: str = here) -> Html:
+            """The show, at this song."""
+            return tag("a", show_when(show), href=show_href(show, here))
+
+        facts: list[tuple[str, str]] = [
             ("Shows played", str(life.shows)),
-            ("First show", life.first),
-            ("Last show", life.last),
+            ("First show", at(first_show)),
+            ("Last show", at(last_show_of_song)),
             (
-                "Longest absence",
-                f'{gap.shows} shows, <a href="{gap_hrefs[0]}">{gap.before}</a> to '
-                f'<a href="{gap_hrefs[1]}">{gap.after}</a>'
+                measure("Longest absence", "longest-absence"),
+                join(
+                    f"{gap.shows} shows, ",
+                    at([x for x in mine if x.date == gap.before][-1]),
+                    " to ",
+                    at(next(x for x in mine if x.date == gap.after)),
+                )
                 if gap
                 else "None: played once",
             ),
             (
-                "Slot most often filled",
+                measure("Slot most often filled", "slot"),
                 f"{SLOT_LABELS[slot]} ({slot_counts[slot]} of {sum(slot_counts.values())} plays)"
                 if slot
                 else "None",
             ),
             (
-                "Median length",
+                measure("Median length", "length"),
                 f"{minutes(median)} over {len(timed)} timed performances"
                 if median is not None
                 else f"Not given: {len(timed)} timed performances, under {length_min_song}",
             ),
         ]
-        dl = "\n".join(f"      <dt>{k}</dt><dd>{v}</dd>" for k, v in stats)
         span = f"{min(shows_per_year)} to {max(shows_per_year)}"
         charts = [
             "    <h2>By year</h2>",
             f'    <p class="chart-sub">Share of each year\'s shows that played the song (%), {span}</p>',
             _year_chart(life, shows_per_year),
-            more("../repertoire.html", "Every song by year in Repertoire"),
+            more(f"../repertoire.html?song={quote(life.name)}", "Every song by year in Repertoire"),
         ]
         if slot_counts:
             charts += [
@@ -292,7 +307,7 @@ def song_pages(
                     ],
                     ("Slot", "Plays"),
                 ),
-                more("../slots.html", "Every song's slots in Slots"),
+                more(f"../slots.html?song={quote(life.name)}", "Every song's slots in Slots"),
             ]
         rows: list[tuple[str, int, str]] = []
         if median is not None:
@@ -302,34 +317,29 @@ def song_pages(
                     if p.song == song and p.seconds is not None:
                         by_year.setdefault(show.date[:4], []).append(p.seconds)
             # A year needs `length_min_year` timed performances, as in Song length.
+            kept = {y: xs for y, xs in sorted(by_year.items()) if len(xs) >= length_min_year}
             rows = [
-                (y, round(_median(xs)), minutes(_median(xs)))
-                for y, xs in sorted(by_year.items())
-                if len(xs) >= length_min_year
+                (year_link(y), round(_median(xs)), minutes(_median(xs))) for y, xs in kept.items()
             ]
         if median is not None and rows:
             charts += [
                 "    <h2>Length</h2>",
-                f'    <p class="chart-sub">Median length by year (minutes), {rows[0][0]} to {rows[-1][0]}</p>',
+                f'    <p class="chart-sub">Median length by year (minutes), {min(kept)} to {max(kept)}</p>',
                 bar_rows(rows, ("Year", "Median")),
                 more(
-                    f"../lengths.html#{escape(life.name)}", "Every timed performance in Song length"
+                    f"../lengths.html#{quote(life.name)}", "Every timed performance in Song length"
                 ),
             ]
         body = f"""    <p class="crumb"><a href="index.html">Songs</a></p>
     <h1>{escape(life.name)}</h1>
-    <dl class="stats">
-{dl}
-    </dl>
-{more(show_href(first_show), f"First show, {life.first}")}
-{more(show_href(last_show_of_song), f"Last show, {life.last}")}
+{stats(facts)}
     <h2>Comes after</h2>
     <p class="chart-sub">The songs most often played just before it in a set (count)</p>
 {linked(top(before[song]), "No song came before it in a set.")}
     <h2>Goes to</h2>
     <p class="chart-sub">The songs most often played just after it in a set (count)</p>
 {linked(top(after[song]), "No song followed it in a set.")}
-{more("../walker.html", "Walk from song to song in Song walker")}
+{more(f"../walker.html?song={quote(life.name)}", "Walk from song to song in Song walker")}
     <h2>Shares shows with</h2>
     <p class="chart-sub">The songs most often in the same show (shows)</p>
 {linked(top(together[song]), "It never shared a show with another song.")}
@@ -388,7 +398,10 @@ def song_pages(
             "Songs",
             body,
             "songs/index.html",
-            script=FIND_SCRIPT + "\n" + GAP_SCRIPT + '\n  <script src="../js/lead.js"></script>',
+            script=FIND_SCRIPT
+            + "\n"
+            + GAP_SCRIPT
+            + '\n  <script src="../js/links.js"></script>\n  <script src="../js/lead.js"></script>',
         )
     pages["bustouts.html"] = bustouts(lives, played, song_href)
     return pages
@@ -431,7 +444,7 @@ def bustouts(
                 for x in found
             )
             out.append(
-                f'      <tr><td><a href="{show_href(show, song_href(found[0][0]).removesuffix(".html"))}">{show.date}</a></td>'
+                f'      <tr><td><a href="{show_href(show, song_href(found[0][0]).removesuffix(".html"))}"><time>{show.date}</time></a></td>'
                 f"<td>{escape(show.venue)}</td><td>{names}</td></tr>"
             )
         return f"""    <div class="scroll g-{unit}"><table class="perf">

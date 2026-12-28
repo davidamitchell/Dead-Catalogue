@@ -106,12 +106,12 @@ function main(data) {
         const [date, k, venue] = data.shows[key];
         const a = html("a", null, li);
         const mark = song !== undefined ? `?song=${encodeURIComponent(data.songs[song])}` : "";
-        a.href = `show.html${mark}#${date}${k > 1 ? `-${k}` : ""}`;
-        html("span", `${date} · ${venue}`, a);
+        a.href = `show.html${mark}#${showId(date, k)}`;
+        html("span", null, a).append(showWhen(date, k), ` · ${venue}`);
         html("span", n, a, "count");
       } else {
         const row = html("span", null, li, "row");
-        html("span", group === "song" ? data.songs[key] : key, row);
+        html("span", null, row).append(group === "song" ? songLink(data.songs[key]) : yearLink(key));
         html("span", n, row, "count");
       }
     }
@@ -130,5 +130,5 @@ function main(data) {
 
 fetch("data/shows.json")
   .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-  .then(main)
+  .then((data) => linksReady.then(() => main(data)))
   .catch((err) => { document.getElementById("notes").textContent = `The data file did not load (${err.message}). Build it with: python -m src.main site`; });
