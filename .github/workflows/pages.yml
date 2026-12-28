@@ -2,7 +2,8 @@ name: Pages
 
 # Publishes the site from main, with a preview of every open pull request in its own folder and a
 # Preview page that lists them (ADR-0029, ADR-0033). Each run rebuilds the whole site from what is
-# open at that moment, so a closed pull request's preview is gone with the next run.
+# open at that moment, so a closed pull request's preview is gone with the next run. Started by
+# hand from another branch, it does everything except publish, to try a change to this workflow.
 on:
   # Every finished check, passed or not: the Preview page says when a commit has not passed.
   workflow_run:
@@ -15,14 +16,13 @@ permissions:
 
 # One run at a time, and each works out what to publish when it starts, so the last one is right.
 concurrency:
-  # A run started by hand from another branch does nothing, so it must not replace a waiting run.
+  # A trial run from another branch must not replace a waiting run on main.
   group: ${{ github.ref == 'refs/heads/main' && 'pages' || github.run_id }}
   cancel-in-progress: false
 
 jobs:
   # Picks the newest commit that passed CI on main and on each open pull request.
   plan:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -76,16 +76,9 @@ jobs:
           path: docs
           retention-days: 1
 
-  publish:
+  assemble:
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -101,9 +94,20 @@ jobs:
           pattern: site-*
           path: sites
       - run: python -m src.previews compose plan.json sites build/pages
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/pages
+
+  publish:
+    needs: assemble
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

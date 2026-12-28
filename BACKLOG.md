@@ -103,8 +103,8 @@
   7. W-0162 Slots
   8. W-0163 Song walker
   9. W-0164 Song length
-  10. W-0165 Lineup
-  11. W-0166 Runs
+  10. W-0166 Runs
+  11. W-0165 Lineup
   12. W-0167 Set two
   13. W-0168 Suites and returns
   14. W-0169 Across the years
@@ -3872,9 +3872,11 @@ Owner, 2026-12-28, after being told only `main` should publish: "That's not good
 - 2026-12-28: Second independent review, of the fixed version: Fail, one high finding: pushes made while the pull request has merge conflicts were still missed. Fixed: `published.txt` names the branch's commit, so the hourly check sees them. Also fixed: a missing `published.txt` now starts a publish, and the hourly check has its own workflow file. Outcome wording narrowed to publishing workflows, because `lastfm-spike.yml` names an old branch and does not publish.
 - 2026-12-28: Re-check of the final version: Pass; its one low finding (a label change can wait for the hourly check after a `[skip ci]` commit) is now in the README and ADR-0033. Stays active until the first real switch works: the workflows run only once they are on `main`.
 - 2026-12-28: The label design was dropped before merge. Owner: he asked whether a switch was common practice; it is not (the usual practice is a preview per pull request while the live site stays on `main`), and he chose previews: "I like the auto cleanup / Like the subfolders / Want the to be a "preview" page with the details of any wip accessible on the main site and removed if there's nothing wip / Don't need the comments on the prs". The comparison above missed that option. Outcome refined; it was: "The owner switches the live site from `main` to a development branch, and back, by one change on that branch's pull request that he can make on his iPhone. While a branch is switched on, every push to it republishes it and a merge to `main` does not replace it. When it is switched off, merged or closed, the site shows `main` again. No publishing workflow names a branch other than `main`, and which branch is switched on can be read in one place."
-- 2026-12-28: Owner said `rossjrw/pr-preview-action` "looks workable". Its README says it needs Pages set to deploy from a branch and does not work with the GitHub Actions source; it also commits every built copy (about 4 MB compressed each) to the repository. Building all copies in one deploy gives the same subfolders and cleanup with no setting to change. Details in ADR-0033.
+- 2026-12-28: Owner said `rossjrw/pr-preview-action` "looks workable". Its README says it needs Pages set to deploy from a branch and does not work with the GitHub Actions source; it also keeps the built pages on a branch. Building all copies in one deploy gives the same subfolders and cleanup with no setting to change. Details in ADR-0033.
 - 2026-12-28: Tried locally with real data: plan from GitHub, builds of `main` and pull requests 12 and 13, assembled and opened at an iPhone size from a subfolder; every link on the Preview page and seven views in each copy loaded without an error. Review call: independent, as above.
 - 2026-12-28: Independent review of the preview version: Pass. Fixed from it: the planning job installs the package it runs, build time limits sit on steps so a hung preview cannot stop `main`, an unreadable page in a preview is reported instead of failing the publish, and the reason to stay on `download-artifact@v4` is stated. Merge with a merge commit: pull request 13 holds this branch's earlier commits. Stays active until the first real run on `main` shows a preview, and one closing removes it.
+- 2026-12-28: Correction: an earlier version of the note above counted about 4 MB for every copy the action saves. Git stores only files that differ: measured, a copy identical to `main` adds nothing and pull request 13's copy adds about 3.4 MB. Owner, after hearing the comparison: "Keep what we have but first I need to see it working". So `Pages` can now be tried from a branch, everything but the publish, and a demo he can open comes before the merge.
+- 2026-12-28: Shown before the merge. The new `Pages` ran on GitHub from this branch (run 52227538079): plan, builds of `main` and pull requests 12 and 13, and assembly all passed in about two minutes; publishing was skipped. A demo the owner can open is made from that run's own output, with pull request 12 taken off the list, then both, by the same code to show the site after a close. Still untested until this is on `main`: the publish step, GitHub starting `Pages` after a check, and GitHub starting it when a pull request closes. Independent review of the trial-run change: Pass.
 
 ---
 
@@ -3945,7 +3947,7 @@ Owner, 2026-12-28, "Yes", to the question: should complete pages be the default,
 ### Notes
 
 - 2026-12-28: Added and started. Each of the 19 pages in docs/ was opened with scripts off and on: 18 draw their content by script, and the home page only its key figures.
-- 2026-12-28: ADR-0036 written; W-0157 to W-0175 added. Review call: self-review only, because it changes text and no page. Completed.
+- 2026-12-28: ADR-0036 written; W-0157 to W-0175 added. Link counts are of the 3,292 HTML pages in the site. Review call: self-review only, because it changes text and no page. Completed.
 
 ---
 
@@ -3966,7 +3968,7 @@ Today one page (docs/years.html) draws the year named after the # in its address
 ### Notes
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
-- 2026-12-28: Place in the order: First: proposed to the owner and agreed. 2,811 of the generated pages link to it.
+- 2026-12-28: Place in the order: First: proposed to the owner and agreed. 2,811 pages link to it.
 
 ---
 
@@ -3987,7 +3989,7 @@ The entries are held in docs/js/measures.js, which Show map and Turnover also re
 ### Notes
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
-- 2026-12-28: Place in the order: 3,282 generated pages link to an entry, the most of any older page.
+- 2026-12-28: Place in the order: 3,282 pages link to an entry, the most of any older page.
 
 ---
 
@@ -4008,7 +4010,7 @@ Today docs/weekdays.html draws the day named in its address (?day=sunday). From 
 ### Notes
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
-- 2026-12-28: Place in the order: 2,365 generated pages link to it.
+- 2026-12-28: Place in the order: 2,365 pages link to it.
 
 ---
 
@@ -4029,7 +4031,7 @@ Every show already has a complete page (W-0142); docs/show.html adds the arcs, t
 ### Notes
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
-- 2026-12-28: Place in the order: 2,100 generated pages link to it.
+- 2026-12-28: Place in the order: 2,100 pages link to it.
 
 ---
 
@@ -4050,7 +4052,7 @@ The order, the find box and the detail of a picked song are settings. Song pages
 ### Notes
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
-- 2026-12-28: Place in the order: 824 generated pages link to it.
+- 2026-12-28: Place in the order: 824 pages link to it.
 
 ---
 
@@ -4071,7 +4073,7 @@ The song, the opener year and the set one closer are settings. From ADR-0036.
 ### Notes
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
-- 2026-12-28: Place in the order: 823 generated pages link to it.
+- 2026-12-28: Place in the order: 823 pages link to it.
 
 ---
 
@@ -4092,7 +4094,7 @@ The song, the range of years, the order and the chain between two songs are sett
 ### Notes
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
-- 2026-12-28: Place in the order: 823 generated pages link to it.
+- 2026-12-28: Place in the order: 823 pages link to it.
 
 ---
 
@@ -4113,7 +4115,7 @@ The song and the chart's form are settings. From ADR-0036.
 ### Notes
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
-- 2026-12-28: Place in the order: 369 generated pages link to it.
+- 2026-12-28: Place in the order: 369 pages link to it.
 
 ---
 
