@@ -91,6 +91,7 @@
   5. W-0143
   6. W-0154 (owner, 2026-12-28, on seeing the pages)
   7. W-0155 (same)
+  8. W-0176 (completes W-0155)
 
 **Later UI: pages built complete** (owner, 2026-12-28: "Yes" to complete pages as the default with scripts only for what needs them, and the older pages on this backlog; ADR-0036). Not started, and no phase set.
 - **Order** (reason: Year in review first, as put to the owner; then the pages most other pages link to; then the rest, those with the fewest settings first; then the two whose charts may be too large to write into HTML; Search last, because its answer depends on what is typed):
@@ -2419,7 +2420,7 @@ W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, an
 
 status: needing_refinement
 created: 2026-12-19
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
@@ -2434,6 +2435,7 @@ Owner ask, 2026-12-19: "a view about venues (or maybe a couple of visuals for ve
 - 2026-12-20: Returned to needing_refinement: grouping venue strings needs canonical venues (W-0068), and its result is the venue kind of the resource pages (W-0099), so the two are refined together once W-0068 is decided.
 - 2026-12-22: Dispatch 2026-12-22: held back this run. Grouping venue strings needs canonical venues (W-0068, enrichment), which is outside the UI-only limit.
 - 2026-12-26: This is the venue resource home page item, after W-0068. Sibling resource home pages: W-0142 to W-0146, next phase.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: venues are named and counted on show, state and Year in review pages with no page to go to, and nothing on the site says why. Until this item is built, that stays so unless the pages say that one venue can appear under several names.
 
 ---
 
@@ -2680,7 +2682,7 @@ Owner, 2026-12-20: "Oh and indoor vs outdoor". Spike (2026-12-20): no source wit
 
 status: ready
 created: 2026-12-20
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
@@ -2695,6 +2697,7 @@ Owner, 2026-12-19: "Don't let the user lose their place" and "Don't break the na
 - 2026-12-20: Not ready until the owner picks how back behaves after a selection.
 - 2026-12-21: Refined. Item 6 of the proposals after W-0109 to W-0113 (settings kept in the address, from research/W-0112-owid-chart-settings.md) is folded in here rather than added: page settings (sort, measure, form, window) join the selection, read and written by one shared module. W-0115, W-0116 and W-0120 use that module for their gap setting. First slice: Oddities. Still waits on the owner's choice of back behaviour.
 - 2026-12-26: Back behaviour settled without the owner, on his own rule and the skill: his rule (2026-12-21) "settings must never break the Back button"; interface-design P3 check (b) passes either behaviour (back restores the previous state, or leaves to the page before); every page that keeps state in the address already uses replaceState, so back leaves the page in one press. Kept as is: back leaves in one press. Easy to change later in the one shared module. Ready: one observable result per page, first slice Oddities.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: the Find box on Repertoire leaves no address, and neither do those on Suites, the songs landing page and the glossary, so a filtered list cannot be shared or reloaded. The Outcome's list of settings does not name find boxes; add them when it is started. Choosing a song on Song length, Song walker and Slots leaves no history entry, as settled in the note of 2026-12-26; W-0155 has since made previous and next do the opposite for shows and years, so check that rule for songs too.
 
 ---
 
@@ -3969,6 +3972,7 @@ Today one page (docs/years.html) draws the year named after the # in its address
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
 - 2026-12-28: Place in the order: First: proposed to the owner and agreed. 2,811 pages link to it.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: the year menu replaces the address, so Back does not return to the year before, although previous and next do (W-0155); with a page per year, choosing one is following a link. The months on this page are chart labels, which ADR-0035 leaves as text; decide here whether a year page links its months to the month pages.
 
 ---
 
@@ -4032,6 +4036,7 @@ Every show already has a complete page (W-0142); docs/show.html adds the arcs, t
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
 - 2026-12-28: Place in the order: 2,100 pages link to it.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: every show has two addresses, shows/<date>.html and show.html#<date>. Every view that names a show links to the second (Weekdays, Year in review, Repertoire, Lineup, Song walker, Show map, Turnover, Song length, Runs, Oddities, Across the years), and so do One show's own previous, next and On this date; generated pages link to the first. Refinement has to end with one address per show that every link uses, with old addresses still working. The date picker and Random show also replace the address, so Back does not return to the show before, although previous and next do (W-0155).
 
 ---
 
@@ -4116,6 +4121,7 @@ The song and the chart's form are settings. From ADR-0036.
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
 - 2026-12-28: Place in the order: 369 pages link to it.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: once a point or a year in the chart is picked, the line under the chart drops the song's name and with it the link to its page. archive.org and deadlyarchive are named as sources with no link (the glossary's Length entry names archive.org the same way).
 
 ---
 
@@ -4137,6 +4143,7 @@ Reading the stints chart and including songs played once still need a script. Fr
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
 - 2026-12-28: Place in the order: No filter but one, so nearly all of it is the same for every reader.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: the notes name Ron McKernan by his nickname, Pigpen, as plain text, although he has a page. The link should name him in a way a reader can match to that page.
 
 ---
 
@@ -4347,3 +4354,23 @@ Both pages are otherwise complete. docs/js/lead.js draws the figures from data/l
 
 - 2026-12-28: Added. How much work it takes has not been looked at.
 - 2026-12-28: Place in the order: after Year in review, which has to settle how the build writes into a page in docs/.
+
+---
+
+## W-0176
+
+status: ready
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Previous and next sit in the same place on show pages, One show and Year in review: directly under the page's heading and its line of place and date, above the facts.
+
+### Context
+
+Owner, 2026-12-28: "Be consistent in the site itself but also with the norms people would expect". W-0155 gave the controls the same words, look and behaviour, not the same place. Repertoire's paging stays above the chart it pages.
+
+### Notes
+
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: on show pages the controls come after the facts; on One show and Year in review they come before them. The reviews of W-0155 did not compare positions. Ready: one observable result. Not started.
