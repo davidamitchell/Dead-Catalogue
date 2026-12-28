@@ -445,3 +445,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-28 — Switch the live site to a development branch (W-0153)
 
 - Owner wants to switch publishing to a development branch easily. The label `live` on an open pull request now does it; the fixed exception for PR 11's branch is gone. `src/live_ref.py` picks the commit, the `Pages` workflow runs only on `main`, and `live-label.yml` starts it when the label or the labelled branch changes. ADR-0033 records the choice. The switch runs for real only once it is on `main`.
+
+## 2026-12-28 — Previews replace the live label (W-0153)
+
+- Owner chose previews of each open pull request over switching the live site to a branch, so the `live` label, its workflows and `src/live_ref.py` are removed before they reached `main`. `src/previews.py` plans and assembles one site: `main` at the root, each open pull request under `preview/`, and a Preview page in the menu while something is open. Tried locally with `main` and the two open pull requests; the workflows themselves run only once on `main`. ADR-0033 rewritten.
