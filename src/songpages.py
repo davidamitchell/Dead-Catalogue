@@ -167,7 +167,8 @@ def performances(
         out_mark = " &gt;" if p.segue else ""
         out.append(
             f'      <tr><td><a href="{show_href(show, here)}"><time>{show.date}</time></a></td>'
-            f"<td>{escape(show.venue)}</td><td>{escape(p.set_label or 'No set label')}</td>"
+            f'<td class="venue">{escape(show.venue)}</td>'
+            f"<td>{escape(p.set_label or 'No set label')}</td>"
             f"<td>{neighbour(prev, 'set start')}{into}</td><td>{out_mark.strip()} {neighbour(nxt, 'set end')}</td>"
             f'<td class="num"><span class="g-shows">{shows_gap}</span><span class="g-days">{days_gap}</span></td></tr>'
         )
@@ -445,7 +446,8 @@ def bustouts(
             )
             out.append(
                 f'      <tr><td><a href="{show_href(show, song_href(found[0][0]).removesuffix(".html"))}"><time>{show.date}</time></a></td>'
-                f"<td>{escape(show.venue)}</td><td>{names}</td></tr>"
+                f'<td class="venue">{escape(show.venue)}</td>'
+                f"<td>{names}</td></tr>"
             )
         return f"""    <div class="scroll g-{unit}"><table class="perf">
       <thead><tr><th>Date</th><th>Venue</th><th>Brought back (gap in {unit})</th></tr></thead>

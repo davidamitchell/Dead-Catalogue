@@ -219,7 +219,16 @@ def section(heading: str, subtitle: str, *content: str) -> Html:
 
 
 def stats(rows: Iterable[tuple[str, str]]) -> Html:
-    return tag("dl", *(join(tag("dt", k), tag("dd", v)) for k, v in rows), class_="stats")
+    # A value that is only a link is a full touch target; a link in a phrase is not.
+    alone = re.compile(r"<a [^>]*>(?:(?!</a>).)*</a>")
+    return tag(
+        "dl",
+        *(
+            join(tag("dt", k), tag("dd", v, class_="alone" if alone.fullmatch(v) else None))
+            for k, v in rows
+        ),
+        class_="stats",
+    )
 
 
 def steps(thing: str, before: tuple[str, str] | None, after: tuple[str, str] | None) -> Html:

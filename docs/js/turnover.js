@@ -22,7 +22,9 @@ function html(tag, text, parent, cls) {
 
 // One small line chart with its own axis: x is the year, y runs from 0 to the max.
 function lineChart(box, title, points, format, sub) {
-  html("h3", title, box);
+  // A chart of a measure the glossary explains is headed by a link to it.
+  const entry = MEASURES.find((m) => m.name === title);
+  html("h3", null, box).append(entry ? measureLink(entry.id, title) : title);
   if (sub) html("p", sub, box, "chart-sub");
   const W = Math.max(300, Math.round(box.clientWidth || 300)), H = 180;
   const M = { top: 10, right: 12, bottom: 24, left: 40 };

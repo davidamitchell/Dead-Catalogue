@@ -3871,6 +3871,7 @@ Owner, 2026-12-28, on the PR 13 sample pages: "I would think that things that ca
 - 2026-12-28: What stays text, by one rule each: a page's own heading and a control's or closed box's label; a chart's scale and subtitle (1965 to 1995 as the range drawn); labels inside a chart read by press and hold, where a mark is smaller than a finger; venue names.
 - 2026-12-28: Selecting something on the same page (a song in Song walker, Slots or Repertoire, a show in Oddities, a run in Runs) becomes a link with an address. A plain tap still changes the view in place without a history entry (W-0102's rule: Back leaves in one press).
 - 2026-12-28: Review call: independent, with W-0155, because it touches every page.
+- 2026-12-28: Independent review: every link resolves; eight faults, all fixed (gap after a year, focus lost after a step, measures in table heads, One show links inside an image role, eras, one small target, settings dropped from a copied address, a place sharing a song's name stopping the build).
 - 2026-12-28: Built. Generated pages: src/pages.py helpers and the `named` check in src/markup.py. View pages: docs/js/links.js with docs/data/links.json; every page script uses it. Read again in a browser with the same script as at the start: what is left as plain text is the exceptions above, plus a year or a name inside a sentence that explains a chart. The build check covers generated pages only; W-0135 has a note for the rest.
 
 ---

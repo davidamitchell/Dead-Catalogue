@@ -228,7 +228,9 @@ function render() {
   document.getElementById("timeline").hidden = state.form !== "timeline";
   document.getElementById("ranked").hidden = state.form !== "ranked";
   for (const b of document.querySelectorAll("[data-measure]")) b.setAttribute("aria-pressed", String(b.dataset.measure === state.measure));
-  document.getElementById("rank-head").textContent = state.measure === "era" ? "Odder than nearby shows" : "Surprise above expected";
+  document.getElementById("rank-head").replaceChildren(state.measure === "era"
+    ? measureLink("for-its-time", "Odder than nearby shows")
+    : measureLink("bits-above-expected", "Surprise above expected"));
   for (const b of document.querySelectorAll("[data-form]")) b.setAttribute("aria-pressed", String(b.dataset.form === state.form));
   if (state.form === "timeline") drawTimeline(); else drawRanked();
   drawDetail();

@@ -134,7 +134,9 @@ def venues(group: Group) -> Html | None:
     return section(
         "Venues",
         "The venue names with the most shows here, as the sources name them (shows)",
-        bar_rows([(name, n, str(n)) for name, n in top], ("Venue", "Shows")),
+        bar_rows(
+            [(tag("span", name, class_="venue"), n, str(n)) for name, n in top], ("Venue", "Shows")
+        ),
     )
 
 

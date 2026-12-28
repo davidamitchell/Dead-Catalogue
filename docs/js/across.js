@@ -84,7 +84,7 @@ function drawWeeks() {
     const shows = counts.get(`${years[r]},${w}`) || [];
     document.getElementById("week-note").replaceChildren(...(shows.length
       ? named(shows, (s) => (s[5] ? " (released)" : ""))
-      : [`No ${state.cal === "released" ? "released " : ""}shows in week ${w + 1} of ${years[r]}.`]));
+      : [`No ${state.cal === "released" ? "released " : ""}shows in week ${w + 1} of `, yearLink(years[r]), "."]));
   };
   document.getElementById("weeks-sub").textContent = `${state.cal === "released" ? "Officially released shows" : "Shows"} per week (count), ${years[0]} to ${years[years.length - 1]}`;
   for (const b of document.querySelectorAll("[data-cal]")) b.setAttribute("aria-pressed", String(b.dataset.cal === state.cal));
@@ -184,7 +184,7 @@ function drawReleases() {
     open.onclick = () => {
       document.getElementById("release-list").replaceChildren(...(released.length
         ? [yearLink(yr), ": ", ...named(released)]
-        : [`No ${yr} show is tagged as released.`]));
+        : ["No ", yearLink(yr), " show is tagged as released."]));
       document.getElementById("release-list").scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
   }

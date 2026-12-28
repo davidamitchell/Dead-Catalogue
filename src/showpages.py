@@ -190,7 +190,10 @@ def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None
             seen.add(p.song)
         sets.append(tag("tbody", *rows))
     head = tag(
-        "tr", tag("th", "Song"), tag("th", "Length", class_="num"), tag("th", "Gap", class_="num")
+        "tr",
+        tag("th", "Song"),
+        tag("th", measure("Length", "length"), class_="num"),
+        tag("th", "Gap", class_="num"),
     )
     table = tag("table", tag("thead", head), *sets, class_="perf middle setlist")
     return [

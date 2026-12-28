@@ -52,8 +52,10 @@ VOID = frozenset({"meta", "link", "br", "hr", "img", "input", "wbr", "col"})
 HEADINGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 UNLINKED = HEADINGS | {"a", "title", "summary", "svg", "script"}
 """Where a name need not be a link: in one already, a heading or a label, or a chart."""
-NO_NAMES = frozenset({"num", "chart-sub"})
-"""Classes of elements that hold figures, or say what a chart measures and over what years."""
+NO_NAMES = frozenset({"num", "venue"})
+"""Classes of elements that hold a count, or a place that may share a song's name (New Orleans)."""
+SCALE = "chart-sub"
+"""Says what a chart measures and over what years: neither names nor dates are read in it."""
 BLOCK = HEADINGS | {
     "article",
     "aside",
@@ -122,7 +124,9 @@ class _Reader(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.named = named
         self.unread: list[bool] = []
-        """For each open element, whether a name in it need not be a link."""
+        """For each open element, whether nothing in it need be a link."""
+        self.nameless: list[bool] = []
+        """For each open element, whether a name in it need not be a link; a show's date must."""
         self.open: list[str] = []
         self.inside: list[list[str]] = []
         """For each open element, the elements directly inside it so far."""
@@ -138,8 +142,11 @@ class _Reader(HTMLParser):
             self.open.append(tag)
             self.inside.append([])
             classes = (dict(attrs).get("class") or "").split()
-            unread = tag in UNLINKED or not NO_NAMES.isdisjoint(classes)
-            self.unread.append(unread or bool(self.unread and self.unread[-1]))
+            for stack, here in (
+                (self.unread, tag in UNLINKED or SCALE in classes),
+                (self.nameless, not NO_NAMES.isdisjoint(classes)),
+            ):
+                stack.append(here or bool(stack and stack[-1]))
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag not in VOID and "svg" not in self.open:
@@ -183,6 +190,7 @@ class _Reader(HTMLParser):
             self.fail(f"</{tag}> where <{self.open[-1] if self.open else ''}> is open")
         self.open.pop()
         self.unread.pop()
+        self.nameless.pop()
         inside = self.inside.pop()
         if tag == "details" and not inside:
             self.fail("<details> with no <summary>")
@@ -194,7 +202,7 @@ class _Reader(HTMLParser):
             self.fail(f"text directly inside <{self.open[-1]}>")
         if not self.open or self.unread[-1]:
             return
-        unlinked = {data.strip()} & self.named.names
+        unlinked = set() if self.nameless[-1] else {data.strip()} & self.named.names
         unlinked.update(day for day in DAY.findall(data) if day in self.named.days)
         if unlinked:
             self.fail(f"{sorted(unlinked)[0]} has a page but is not a link to it")

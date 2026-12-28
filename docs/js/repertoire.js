@@ -184,15 +184,15 @@ function drawDetail() {
     ["First played", showLink(s.first)],
     ["Last played", showLink(s.last)],
     ["Shows", String(s.shows)],
-    ["Longest gap", ...(s.gap ? [`${s.gap[0]} shows, `, ...gapShows(s)] : ["played once"])],
+    [measureLink("longest-absence", "Longest absence"), ...(s.gap ? [`${s.gap[0]} shows, `, ...gapShows(s)] : ["played once"])],
     [`Bust-outs (back after ${state.data.notes.bust_out_gap} or more shows without it)`, ...(s.back && s.back.length ? spaced(s.back.map((d) => showLink(d)), ", ") : ["none"])],
-    ["Chance of any gap that long if its plays fell at random (an upper limit)", s.gap ? chance(s.gap[3]) : "not applicable"],
+    [measureLink("absence-chance", "Chance of any gap that long if its plays fell at random (an upper limit)"), s.gap ? chance(s.gap[3]) : "not applicable"],
   ];
   const table = html("table", null, html("div", null, box, "scroll"));
   const body = html("tbody", null, table);
   for (const [k, ...v] of facts) {
     const tr = html("tr", null, body);
-    html("th", k, tr);
+    html("th", null, tr).append(k);
     html("td", null, tr, "names").append(...v);
   }
 }
@@ -219,7 +219,7 @@ function drawList() {
     if (s === state.selected) a.setAttribute("aria-current", "true");
     html("td", null, tr).append(a);
     const years = [...new Set([s.first.slice(0, 4), s.last.slice(0, 4)])];
-    html("td", null, tr, "names").append(...(s.shows === 1 ? [showLink(s.first)] : spaced(years.map(yearLink), " to ")));
+    html("td", null, tr, s.shows === 1 ? undefined : "names").append(...(s.shows === 1 ? [showLink(s.first)] : spaced(years.map(yearLink), " to ")));
     html("td", String(s.shows), tr, "num");
     html("td", null, tr, "names").append(...(s.gap ? gapShows(s) : ["played once"]));
     html("td", s.gap ? chance(s.gap[3]) : "", tr);

@@ -52,6 +52,7 @@ NAMED = Names(frozenset({"Althea", "1977"}), frozenset({"1977-05-08"}))
         "<p>Althea</p>",
         "<table><tr><td>Althea</td></tr></table>",
         "<p>First played 1977-05-08 at Barton Hall</p>",
+        '<table><tr><td class="num">1977-05-08</td></tr></table>',
     ],
 )
 def test_a_name_with_a_page_left_as_plain_text_stops_the_build(tmp_path, body):
@@ -68,6 +69,7 @@ def test_a_name_with_a_page_left_as_plain_text_stops_the_build(tmp_path, body):
         "<details><summary>1977</summary><p>Shows</p></details>",
         "<svg><text>1977</text></svg>",
         '<table><tr><td class="num">1977</td></tr></table>',
+        '<table><tr><td class="venue">Althea</td></tr></table>',
         "<p>1977-05-09 had no show, and Altheas is another word</p>",
     ],
 )

@@ -70,7 +70,7 @@ def place(location: str, names: Mapping[str, str]) -> Html:
     """A location as recorded, its state's code linked to the state's page."""
     found = ENDING.match(location.strip())
     if not found or found[2] not in names:
-        return join(location)
+        return tag("span", location, class_="venue") if location else join()
     name = names[found[2]]
     code = tag("abbr", found[2], title=name)
     return join(f"{found[1]}, ", tag("a", code, href=page_href("states", slug(name))))

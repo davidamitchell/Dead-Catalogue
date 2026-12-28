@@ -25,7 +25,9 @@ function timeNode(text) {
 
 const songLink = (name) => (Object.hasOwn(ADDRESSES.songs, name) ? link(`songs/${ADDRESSES.songs[name]}.html`, name) : document.createTextNode(name));
 const personLink = (name) => (Object.hasOwn(ADDRESSES.people, name) ? link(`people/${ADDRESSES.people[name]}.html`, name) : document.createTextNode(name));
-const yearLink = (year) => link(`years.html#${year}`, timeNode(String(year)));
+// A year, or a month such as 1975-03, linked to its year's page.
+const yearLink = (when) => link(`years.html#${String(when).slice(0, 4)}`, timeNode(String(when)));
+const measureLink = (id, name) => link(`glossary.html#${id}`, name);
 
 // A show's address on this site: its date, and the show of the day when it is not the first.
 const showId = (date, n) => `${date}${n > 1 ? `-${n}` : ""}`;
@@ -74,13 +76,30 @@ function linkedText(text, names = []) {
 
 // A link to something this page itself can show. A plain tap shows it in place, with no history
 // entry, so Back still leaves the page in one press; any other use of the link (a new tab, a
-// copied address) is the browser's.
+// copied address) is the browser's. A ?song= address keeps the page's other settings, read when
+// the link is reached because they may have changed since it was drawn.
 function hereLink(href, text, show) {
   const a = link(href, text);
+  const address = () => {
+    const url = new URL(location.href);
+    url.hash = "";
+    for (const [key, value] of new URLSearchParams(href)) url.searchParams.set(key, value);
+    a.href = url.search;
+  };
+  if (href.startsWith("?")) {
+    address();
+    for (const reached of ["pointerdown", "focus", "contextmenu"]) a.addEventListener(reached, address);
+  }
   a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    const focused = document.activeElement === a;
     show();
+    // Showing it may redraw the list the link is in: focus stays on the same link.
+    if (focused && !a.isConnected) {
+      const same = [...document.querySelectorAll("main a")].find((x) => x.search === a.search && x.hash === a.hash && x.pathname === a.pathname);
+      if (same) same.focus({ preventScroll: true });
+    }
   });
   return a;
 }
@@ -99,7 +118,11 @@ function drawSteps(nav, thing, before, after) {
     box.append(label, name);
     return box;
   };
+  // Stepping again with the keyboard needs the focus where it was.
+  const focused = nav.contains(document.activeElement) && document.activeElement.rel;
   nav.replaceChildren(one("Previous", "prev", before), one("Next", "next", after));
+  const again = focused && (nav.querySelector(`a[rel="${focused}"]`) || nav.querySelector("a"));
+  if (again) again.focus({ preventScroll: true });
 }
 
 // Keeps a selection in the address without adding a history entry.

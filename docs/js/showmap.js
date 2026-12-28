@@ -137,7 +137,7 @@ function drawEras() {
   body.replaceChildren();
   for (const [start, end, shows] of eras) {
     const tr = html("tr", null, body);
-    html("td", `${start} to ${end}`, tr);
+    html("td", null, tr, "names").append(yearLink(start), " to ", yearLink(end));
     html("td", String(shows), tr, "num");
     const near = lineup
       .map(([date, joined, left]) => ({ date, joined, left, gap: Math.round(day(date) - day(`${start}-01`)) }))
@@ -183,7 +183,8 @@ function drawHow() {
   list.replaceChildren();
   for (const id of ["map-distance", "era"]) {
     const m = MEASURES.find((x) => x.id === id);
-    const dt = html("dt", m.name, list);
+    const dt = html("dt", null, list);
+    dt.append(measureLink(id, m.name));
     dt.id = `how-${id}`;
     html("dd", `${m.counts} High: ${m.high} Low: ${m.low}`, list);
   }

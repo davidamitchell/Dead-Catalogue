@@ -216,7 +216,11 @@ def _showmap(v: dict[str, Any]) -> Lead:
     return [
         [_n(len(m["shows"])), "shows placed"],
         [_n(len(m["eras"])), "eras found"],
-        [f"{longest[0]} to {longest[1]}", f"longest era: {longest[2]} shows"],
+        [
+            f"{longest[0]} to {longest[1]}",
+            f"longest era: {longest[2]} shows",
+            [["year", longest[0]], ["year", longest[1]]],
+        ],
     ]
 
 

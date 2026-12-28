@@ -38,7 +38,7 @@ def test_a_song_page_states_the_figures_its_views_define():
     a = pages["a.html"]
     assert "<dt>Shows played</dt><dd>3</dd>" in a
     assert (
-        '<dt>First show</dt><dd><a href="../shows/1970-01-01.html#a"><time>1970-01-01</time></a></dd>'
+        '<dt>First show</dt><dd class="alone"><a href="../shows/1970-01-01.html#a"><time>1970-01-01</time></a></dd>'
         in a
     )
     assert "Show opener (2 of 3 plays)" in a  # the slot it most often fills
