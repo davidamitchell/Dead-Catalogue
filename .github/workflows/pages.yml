@@ -1,75 +1,109 @@
 name: Pages
 
-# Builds the site's data files from the stored exports and deploys docs/ (ADR-0029). Publishes
-# main, or the open pull request labelled `live` (ADR-0033; live-label.yml starts this workflow
-# when that label or its branch changes).
+# Publishes the site from main, with a preview of every open pull request in its own folder and a
+# Preview page that lists them (ADR-0029, ADR-0033). Each run rebuilds the whole site from what is
+# open at that moment, so a closed pull request's preview is gone with the next run.
 on:
-  push:
-    branches: [main]
+  # Every finished check, passed or not: the Preview page says when a commit has not passed.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-  pull-requests: read
 
-# One run at a time, and each works out what to publish when it starts, so the last run to
-# finish always reflects the latest labels and commits.
+# One run at a time, and each works out what to publish when it starts, so the last one is right.
 concurrency:
-  # A run started from another branch does nothing, so it must not push main's run out of the queue.
+  # A run started by hand from another branch does nothing, so it must not replace a waiting run.
   group: ${{ github.ref == 'refs/heads/main' && 'pages' || github.run_id }}
   cancel-in-progress: false
 
 jobs:
-  target:
+  # Picks the newest commit that passed CI on main and on each open pull request.
+  plan:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     outputs:
-      ref: ${{ steps.choose.outputs.ref }}
-      what: ${{ steps.choose.outputs.what }}
+      sites: ${{ steps.plan.outputs.sites }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install .
+      - id: plan
+        run: python -m src.previews plan plan.json >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan.json
+          retention-days: 1
+
+  # A pull request's code runs only here, with a token that can only read. If its build fails the
+  # Preview page says so and the rest is published; if main's fails nothing is.
+  build:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.plan.outputs.sites) }}
+    continue-on-error: ${{ matrix.site.name != 'main' }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-      - id: choose
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" |
-            python3 -m src.live_ref "$GITHUB_REPOSITORY" "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          ref: ${{ matrix.site.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      # The limits are on the steps: a step that runs out of time fails, which
+      # continue-on-error forgives, but a job that runs out of time is cancelled and would stop the publishing.
+      - run: pip install .
+        timeout-minutes: 5
+      - run: python -m src.main site --data data --out docs/data
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ matrix.site.name }}
+          path: docs
+          retention-days: 1
 
-  # Lint, type check, tests and site build: the site never goes live from a failing commit.
-  ci:
-    needs: target
-    uses: ./.github/workflows/ci.yml
-    with:
-      ref: ${{ needs.target.outputs.ref }}
-
-  deploy:
-    needs: [target, ci]
+  publish:
+    needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.target.outputs.ref }}
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
-          cache: pip
       - run: pip install .
-      - run: python -m src.main site --data data --out docs/data
-      - run: echo "$WHAT" > docs/data/published.txt
-        env:
-          WHAT: ${{ needs.target.outputs.what }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+      # Stays on v4: later versions leave out the site-main folder when it is the only match.
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: site-*
+          path: sites
+      - run: python -m src.previews compose plan.json sites build/pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: build/pages
       - id: deployment
         uses: actions/deploy-pages@v4

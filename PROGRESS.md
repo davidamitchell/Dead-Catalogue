@@ -455,3 +455,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Every generated page and every view page now links the songs, shows, musicians, states, months, seasons, years and weekdays it names, and a heading that is a glossary measure links to its entry (ADR-0035). The site build stops on a generated page that leaves one as plain text; the view pages are drawn in the browser, so the build cannot check them (W-0135).
 - Picking a song, show, run or weekday on a view is a link with its own address. Previous and next are links in words with the date or year they go to, from one control.
+
+## 2026-12-28 — Previews replace the live label (W-0153)
+
+- Owner chose previews of each open pull request over switching the live site to a branch, so the `live` label, its workflows and `src/live_ref.py` are removed before they reached `main`. `src/previews.py` plans and assembles one site: `main` at the root, each open pull request under `preview/`, and a Preview page in the menu while something is open. Tried locally with `main` and the two open pull requests; the workflows themselves run only once on `main`. ADR-0033 rewritten.
