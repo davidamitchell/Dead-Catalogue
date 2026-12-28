@@ -4036,7 +4036,7 @@ Every show already has a complete page (W-0142); docs/show.html adds the arcs, t
 
 - 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
 - 2026-12-28: Place in the order: 2,100 pages link to it.
-- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: every show has two addresses, shows/<date>.html and show.html#<date>. Every view that names a show links to the second (Weekdays, Year in review, Repertoire, Lineup, Song walker, Show map, Turnover, Song length, Runs, Oddities, Across the years), and so do One show's own previous, next and On this date; generated pages link to the first. Refinement has to end with one address per show that every link uses, with old addresses still working. The date picker and Random show also replace the address, so Back does not return to the show before, although previous and next do (W-0155).
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: every show has two addresses, shows/<date>.html and show.html#<date>. Every view that names a show links to the second (Weekdays, Year in review, Repertoire, Lineup, Song walker, Show map, Turnover, Song length, Runs, Oddities, Across the years), and so do One show's own previous, next and On this date; generated pages link to the first. Refinement has to end with one address per show that every link uses, with old addresses still working. One show steps only through shows with a setlist, so its next show can differ from the show page's (after 1965-05-05 they differ), and an address for a show with no setlist opens another show without saying so. The date picker and Random show also replace the address, so Back does not return to the show before, although previous and next do (W-0155).
 
 ---
 
@@ -4359,7 +4359,7 @@ Both pages are otherwise complete. docs/js/lead.js draws the figures from data/l
 
 ## W-0176
 
-status: active
+status: done
 created: 2026-12-28
 updated: 2026-12-28
 
@@ -4375,3 +4375,4 @@ Owner, 2026-12-28: "Be consistent in the site itself but also with the norms peo
 
 - 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: on show pages the controls come after the facts; on One show and Year in review they come before them. The reviews of W-0155 did not compare positions. Ready: one observable result. Not started.
 - 2026-12-28: Started. Every page that has the controls was listed first: the show pages, One show, Year in review, and Repertoire, whose two page through a list and stay above the chart they page. One show had its line of place and song count between the heading and the controls, so that moves below them too. Review call: independent, asked for by the coordinator.
+- 2026-12-28: Built and compared side by side at 320px, 390px, 200% text and desktop: the same place, gap, width and wording on all three. Independent review: Pass. Three smaller differences it found are fixed with it: the controls' text did not grow with large text on One show and Repertoire, Year in review kept its scroll position after a step where the show pages start at the top, and ADR-0035 did not say where Repertoire's paging sits. Completed.

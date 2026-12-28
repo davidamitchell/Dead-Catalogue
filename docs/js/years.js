@@ -221,7 +221,7 @@ async function main() {
     state.year = years.includes(wanted) ? wanted : "1977";
   };
   fromHash();
-  window.addEventListener("hashchange", () => { fromHash(); draw(); });
+  window.addEventListener("hashchange", () => { fromHash(); draw(); window.scrollTo(0, 0); });
   pick.onchange = () => { state.year = pick.value; draw(); };
   draw();
   // Redraw only when the width changes: a phone's address bar resizing the height must not end a drag.
