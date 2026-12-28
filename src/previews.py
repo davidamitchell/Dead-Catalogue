@@ -162,7 +162,8 @@ def _links(links: list[tuple[str, str]]) -> str:
 
 def compose(what: dict[str, Any], built: Path, out: Path) -> None:
     """Assemble the site to publish from the separate builds, one folder each, named as the
-    workflow names their artifacts: `site-main`, `site-pr-<number>`."""
+    workflow names their artifacts: `site-main`, `site-pr-<number>`. A pull request with a page
+    that is not readable text is shown as not built, so it cannot hold up main."""
     shutil.copytree(built / "site-main", out)
     if not what["previews"]:
         return
@@ -179,9 +180,11 @@ def compose(what: dict[str, Any], built: Path, out: Path) -> None:
         source = built / f"site-{folder.name}"
         if source.is_dir():
             shutil.copytree(source, folder)
+            try:
+                _add_menu_link(folder, index, f"Preview of pull request {preview['number']}")
+            except UnicodeDecodeError:
+                shutil.rmtree(folder)
         body.append(_entry(preview, folder))
-        if folder.is_dir():
-            _add_menu_link(folder, index, f"Preview of pull request {preview['number']}")
     index.write_text(page("Preview", "\n".join(body), script=LOCAL_TIME), "utf-8")
 
 
