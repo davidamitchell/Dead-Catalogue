@@ -118,7 +118,7 @@ Before marking any backlog item `done`:
 - `src/`: package code, one module per concern. Source modules (one per data source) come later.
 - `scripts/`: small helpers run by workflows and spikes. Logic with branches belongs in `src/` with tests.
 - `tests/`: pytest. Saved responses live in `tests/fixtures/<source>/`, trimmed to what tests use.
-- `docs/`: reference that is not a decision (`docs/sources.md`). Decisions go in `docs-adr/`. `docs/index.html` is the GitHub Pages site (ADR-0024). The `Pages` workflow builds the view data into `docs/data/` (gitignored) with `python -m src.main site` and deploys `docs/` (ADR-0029), from `main` or from the open pull request labelled `live` (ADR-0033). Only the owner decides when that label goes on or off.
+- `docs/`: reference that is not a decision (`docs/sources.md`). Decisions go in `docs-adr/`. `docs/index.html` is the GitHub Pages site (ADR-0024). The `Pages` workflow builds the view data into `docs/data/` (gitignored) with `python -m src.main site` and deploys `docs/` (ADR-0029), with a preview of every open pull request under `preview/` (ADR-0033). Links inside the site must stay relative, because a preview is served from a subfolder.
 - Root holds only the mandated files (`BACKLOG.md`, `PROGRESS.md`, `learnings.md`, `CHANGELOG.md`, `README.md`, agent files) and tool config.
 - `data/`: committed CSV and JSON, the stored state between runs (ADR-0011). Written only by the pipeline.
 - `build/` is generated output and is gitignored. `data/` is committed.

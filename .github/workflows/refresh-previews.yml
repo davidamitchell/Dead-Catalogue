@@ -1,0 +1,22 @@
+name: Refresh previews
+
+# Takes a preview off the site when its pull request closes. GitHub starts nothing for a pull
+# request with merge conflicts, so a daily run catches one closed in that state (ADR-0033).
+on:
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: "17 14 * * *"
+
+permissions:
+  actions: write
+
+jobs:
+  refresh:
+    # A pull request from a fork has no preview, and its token could not start the workflow.
+    if: github.event_name == 'schedule' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
