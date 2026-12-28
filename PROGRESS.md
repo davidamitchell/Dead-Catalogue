@@ -459,3 +459,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-28 — Previews replace the live label (W-0153)
 
 - Owner chose previews of each open pull request over switching the live site to a branch, so the `live` label, its workflows and `src/live_ref.py` are removed before they reached `main`. `src/previews.py` plans and assembles one site: `main` at the root, each open pull request under `preview/`, and a Preview page in the menu while something is open. Tried locally with `main` and the two open pull requests; the workflows themselves run only once on `main`. ADR-0033 rewritten.
+
+## 2026-12-28 — Phase 4 defined: the older pages built complete (W-0177)
+
+- Owner: "Schedule the 18older pages fixes into a defined phase then I'll merge 13". Phase 4 in `BACKLOG.md` now holds the 18 older pages (W-0157 to W-0174) and the key figures (W-0175), with an outcome, Done when, exclusions and the order they already had. No page is converted; it starts on the owner's go.

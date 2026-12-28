@@ -93,8 +93,19 @@
   7. W-0155 (same)
   8. W-0176 (completes W-0155)
 
-**Later UI: pages built complete** (owner, 2026-12-28: "Yes" to complete pages as the default with scripts only for what needs them, and the older pages on this backlog; ADR-0036). Not started, and no phase set.
-- **Order** (reason: Year in review first, as put to the owner; then the pages most other pages link to; then the rest, those with the fewest settings first; then the two whose charts may be too large to write into HTML; Search last, because its answer depends on what is typed):
+**Phase 4: the older pages built complete** (asked for by the owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I'll merge 13"; it follows phase 3; not started: it starts on the owner's go; it does not change the phase 1 completion conditions).
+- **Outcome**: the 18 older pages that draw their content by script are built complete, with scripts only for what needs one, and the faults recorded on their items are fixed. The owner said "Yes" to complete pages as the default and to putting the older pages on this backlog (2026-12-28, ADR-0036). The wording here is not his.
+- **Done when**:
+  1. With scripts off, each of the 18 pages holds the figures, names, tables, links and charts it shows when it opens with scripts on. Set two holds its tables for every decade, every show's arcs can be seen at that show's address, and a link to a glossary entry opens at that entry. Search is the exception: it says it needs a script and links to where the same shows can be reached. The key figures on the home page and the songs landing pages are there too.
+  2. Every year and every weekday has its own page holding, with scripts off, what the site shows for it today, and one page lists every year. Every year, show and weekday has one address, which every link on the site uses, and the addresses used before still lead to it.
+  3. With scripts on, everything a reader can do on these pages today still works: filters, orders, settings, find boxes, picking a song, show or date, Random show, paging, and reading a chart by press and hold. A figure the build writes and a script redraws is the same in both.
+  4. The site build checks the markup, the links and the linked names (ADR-0035) of the 18 pages and of every page this phase adds, as it does for the pages it already writes.
+  5. Every fault recorded on W-0157, W-0160, W-0164 (the glossary's Length entry included) and W-0165 is fixed, and W-0157 records whether year pages link their months, with the pages matching it.
+  6. The 18 pages and every page this phase adds pass the interface-design checks at 320px.
+- **Rules** carried from phase 3: refocus before each item, thin slices, tests of required behaviour only, a page's purpose is an input and never page text, the lead is numbers, and settings never break the Back button.
+- **Not in this phase**: new views or new figures (the year list, and the year and weekday pages, hold what the site shows today); settings and find boxes kept in the address (W-0102); browser tests of the views (W-0135); venues (W-0068, then W-0091) and indoor or outdoor (W-0101); enrichment, MCP, Last.fm and the data pipeline.
+- **Items**: W-0157 to W-0174 are the 18 pages, one each. W-0175, the key figures, is not one of the 18; it is here because those figures are the only part of the home page and the songs landing pages still drawn by script. Every item needs refining before it starts, and how much work each takes has not been looked at.
+- **Order** (reason: Year in review first, as put to the owner; the key figures soon after it, because it settles how the build writes into an existing page; the pages most other pages link to; then the rest, roughly those with the fewest settings first; then the two whose charts may be too large to write into HTML; Search last, because its answer depends on what is typed):
   1. W-0157 Year in review
   2. W-0158 What each measure means (the glossary)
   3. W-0175 key figures on the home page and songs landing pages
@@ -4376,3 +4387,24 @@ Owner, 2026-12-28: "Be consistent in the site itself but also with the norms peo
 - 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: on show pages the controls come after the facts; on One show and Year in review they come before them. The reviews of W-0155 did not compare positions. Ready: one observable result. Not started.
 - 2026-12-28: Started. Every page that has the controls was listed first: the show pages, One show, Year in review, and Repertoire, whose two page through a list and stay above the chart they page. One show had its line of place and song count between the heading and the controls, so that moves below them too. Review call: independent, asked for by the coordinator.
 - 2026-12-28: Built and compared side by side at 320px, 390px, 200% text and desktop: the same place, gap, width and wording on all three. Independent review: Pass. Three smaller differences it found are fixed with it: the controls' text did not grow with large text on One show and Repertoire, Year in review kept its scroll position after a step where the show pages start at the top, and ADR-0035 did not say where Repertoire's paging sits. Completed.
+
+---
+
+## W-0177
+
+status: done
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The older pages (W-0157 to W-0174) and the key figures (W-0175) are in a defined next phase, with its outcome, Done when, what is not in it, and order, and nothing in the backlog or the docs says they have no phase.
+
+### Context
+
+Owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I'll merge 13". Scheduling only: no page is converted.
+
+### Notes
+
+- 2026-12-28: Added and started. Phase 4 replaces "Later UI: pages built complete", which had no phase; the order is unchanged. W-0175 is included although it is not one of the 18, on the coordinator's reading. Review call: independent, asked for by the coordinator.
+- 2026-12-28: Independent review: Pass with fixes. It found that Done when asked for less than the items do (every decade on Set two, every show's arcs, the year and weekday pages, glossary links, picking and paging) and that two phrases credited the owner with more than he said. All of its points are taken in; the changes were then checked by the author, not reviewed again. Completed.
