@@ -32,8 +32,12 @@ jobs:
       sites: ${{ steps.plan.outputs.sites }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install .
       - id: plan
-        run: python3 -m src.previews plan plan.json >> "$GITHUB_OUTPUT"
+        run: python -m src.previews plan plan.json >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@v4
@@ -51,7 +55,6 @@ jobs:
       matrix:
         site: ${{ fromJSON(needs.plan.outputs.sites) }}
     continue-on-error: ${{ matrix.site.name != 'main' }}
-    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -61,8 +64,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
+      # The limits are on the steps: a step that runs out of time fails, which
+      # continue-on-error forgives, but a job that runs out of time is cancelled and would stop the publishing.
       - run: pip install .
+        timeout-minutes: 5
       - run: python -m src.main site --data data --out docs/data
+        timeout-minutes: 10
       - uses: actions/upload-artifact@v4
         with:
           name: site-${{ matrix.site.name }}
@@ -88,6 +95,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: plan
+      # Stays on v4: later versions leave out the site-main folder when it is the only match.
       - uses: actions/download-artifact@v4
         with:
           pattern: site-*

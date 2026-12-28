@@ -79,6 +79,17 @@ def test_open_pull_requests_get_a_folder_and_a_place_on_the_preview_page(tmp_pat
     assert 'href="../../index.html">Preview of pull request 1<' in inside
 
 
+def test_an_unreadable_page_in_a_preview_does_not_stop_main(tmp_path: Path) -> None:
+    runs = {"main": [run("m1")], "branch1": [run("new1")]}
+    write_site(tmp_path / "in/site-main")
+    write_site(tmp_path / "in/site-pr-1")
+    (tmp_path / "in/site-pr-1/bad.html").write_bytes(b"\xff\xfe")
+    compose(plan(github([pull(1)], runs), REPO), tmp_path / "in", tmp_path / "out")
+    assert (tmp_path / "out/index.html").is_file()
+    assert not (tmp_path / "out/preview/pr-1").exists()
+    assert "did not build" in (tmp_path / "out/preview/index.html").read_text()
+
+
 def test_with_nothing_open_the_site_is_mains_build_unchanged(tmp_path: Path) -> None:
     write_site(tmp_path / "in/site-main")
     compose(plan(github([], {"main": [run("m1")]}), REPO), tmp_path / "in", tmp_path / "out")
