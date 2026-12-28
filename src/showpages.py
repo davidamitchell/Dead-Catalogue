@@ -193,7 +193,7 @@ def _setlist(book: Catalogue, show: Show, away: dict[tuple[Key, str], int | None
         "tr",
         tag("th", "Song"),
         tag("th", measure("Length", "length"), class_="num"),
-        tag("th", "Gap", class_="num"),
+        tag("th", measure("Gap", "gap-between-plays"), class_="num"),
     )
     table = tag("table", tag("thead", head), *sets, class_="perf middle setlist")
     return [

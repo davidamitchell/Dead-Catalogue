@@ -161,10 +161,10 @@ function drawRanked() {
     const a = hereLink(`#${showId(s.date, s.n)}`, showWhen(s.date, s.n), () => select(s));
     if (state.selected === s) a.setAttribute("aria-current", "true");
     html("td", null, tr).append(a);
-    html("td", null, tr, "names").append(s.venue && s.place ? `${s.venue}, ` : s.venue, ...placeNodes(s.place));
+    namesIn(html("td", null, tr), [s.venue && s.place ? `${s.venue}, ` : s.venue, ...placeNodes(s.place)]);
     html("td", s.songs.length, tr, "num");
     html("td", state.measure === "era" ? `${Math.round(s.era)}%` : signed(s.excess), tr, "num");
-    html("td", null, tr, "names").append(...spaced(unheardNames(s).map(songLink), ", "));
+    namesIn(html("td", null, tr), spaced(unheardNames(s).map(songLink), ", "));
   }
 }
 

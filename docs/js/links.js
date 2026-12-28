@@ -55,6 +55,12 @@ function placeNodes(place) {
 // Nodes with a separator between them: ["a", "b"] and ", " give a, b.
 const spaced = (nodes, sep) => nodes.flatMap((n, i) => (i ? [sep, n] : [n]));
 
+// Fills a cell with names: a name on its own is a full touch target, several read as text.
+function namesIn(cell, nodes) {
+  if (nodes.length !== 1 || nodes[0].nodeName !== "A") cell.classList.add("names");
+  cell.append(...nodes);
+}
+
 // A text with the names in it made links: `names` lists each as [kind, name], in order.
 const KIND_LINKS = {
   song: songLink, person: personLink, year: yearLink, show: showLink,
@@ -94,11 +100,14 @@ function hereLink(href, text, show) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const focused = document.activeElement === a;
+    const list = a.closest("[id]");
     show();
-    // Showing it may redraw the list the link is in: focus stays on the same link.
+    // Showing it may redraw the list the link is in: focus stays on the same link, or goes to the
+    // first of the list's new links.
     if (focused && !a.isConnected) {
-      const same = [...document.querySelectorAll("main a")].find((x) => x.search === a.search && x.hash === a.hash && x.pathname === a.pathname);
-      if (same) same.focus({ preventScroll: true });
+      const now = [...list.querySelectorAll("a")];
+      const next = now.find((x) => x.href === a.href) || now[0];
+      if (next) next.focus({ preventScroll: true });
     }
   });
   return a;
@@ -111,6 +120,8 @@ function drawSteps(nav, thing, before, after) {
     const box = to ? link(to[0]) : document.createElement("span");
     box.className = "step-link";
     if (to) box.rel = rel;
+    else box.tabIndex = -1;
+    box.dataset.step = rel;
     const label = document.createElement("strong");
     label.textContent = rel === "prev" ? `‹ ${word} ${thing}` : `${word} ${thing} ›`;
     const name = document.createElement("span");
@@ -119,10 +130,9 @@ function drawSteps(nav, thing, before, after) {
     return box;
   };
   // Stepping again with the keyboard needs the focus where it was.
-  const focused = nav.contains(document.activeElement) && document.activeElement.rel;
+  const focused = nav.contains(document.activeElement) && document.activeElement.dataset.step;
   nav.replaceChildren(one("Previous", "prev", before), one("Next", "next", after));
-  const again = focused && (nav.querySelector(`a[rel="${focused}"]`) || nav.querySelector("a"));
-  if (again) again.focus({ preventScroll: true });
+  if (focused) nav.querySelector(`[data-step="${focused}"]`).focus({ preventScroll: true });
 }
 
 // Keeps a selection in the address without adding a history entry.

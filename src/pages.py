@@ -101,7 +101,7 @@ def bar_rows(rows: Iterable[tuple[str, int, str]], head: tuple[str, str]) -> Htm
     )
     return Html(
         f'    <div class="scroll"><table class="bars">\n'
-        f'      <thead><tr><th>{escape(head[0])}</th><th class="num">{escape(head[1])}</th><th></th></tr></thead>\n'
+        f'      <thead><tr><th>{join(head[0])}</th><th class="num">{escape(head[1])}</th><th></th></tr></thead>\n'
         f"      <tbody>\n{body}\n      </tbody>\n    </table></div>"
     )
 

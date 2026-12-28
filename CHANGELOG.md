@@ -9,7 +9,7 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
-- Every song, show date, musician, state, month, season, year, weekday and measure named on the site is a link to its page, and the site build stops when a page it writes leaves one as plain text (ADR-0035, W-0154). A song, show, run or weekday picked on a view has its own address, so it can be shared.
+- Every song, show date, musician, state, month, season, year and weekday named on the site is a link to its page, and a figure, chart or column headed by a glossary measure links to its entry. The site build stops when a page it writes leaves one as plain text (ADR-0035, W-0154). A song, show, run or weekday picked on a view has its own address, so it can be shared.
 - Moving to the show or year before or after reads "Previous show" and "Next show" with the date it goes to, the same way on every page (W-0155).
 - Home pages for every show, musician, state or province, month and season (`docs/shows/`, `docs/people/`, `docs/states/`, `docs/months/`, `docs/seasons/`), each with a landing page and linked to one another and to the song pages. Song pages now link to the show pages. `python -m src.main site --pages` names the folder that holds them all (it was the songs folder).
 - The live site can show a development branch: the label `live` on an open pull request publishes its branch, and removing the label, merging or closing publishes `main` again (ADR-0033, W-0153).

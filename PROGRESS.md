@@ -453,5 +453,5 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 ## 2026-12-28 — Every name with a page is a link; previous and next say so (W-0154, W-0155)
 
-- Every generated page and every view page now links the songs, shows, musicians, states, months, seasons, years, weekdays and measures it names (ADR-0035). The site build stops on a generated page that leaves one as plain text; the view pages are drawn in the browser, so the build cannot check them (W-0135).
+- Every generated page and every view page now links the songs, shows, musicians, states, months, seasons, years and weekdays it names, and a heading that is a glossary measure links to its entry (ADR-0035). The site build stops on a generated page that leaves one as plain text; the view pages are drawn in the browser, so the build cannot check them (W-0135).
 - Picking a song, show, run or weekday on a view is a link with its own address. Previous and next are links in words with the date or year they go to, from one control.

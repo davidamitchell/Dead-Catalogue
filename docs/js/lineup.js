@@ -77,8 +77,8 @@ function drawChanges() {
   for (const [date, joined, left] of state.data.changes) {
     const tr = html("tr", null, body);
     html("td", null, tr).append(showLink(date));
-    html("td", null, tr, "names").append(...spaced(joined.map(personLink), ", "));
-    html("td", null, tr, "names").append(...spaced(left.map(personLink), ", "));
+    namesIn(html("td", null, tr), spaced(joined.map(personLink), ", "));
+    namesIn(html("td", null, tr), spaced(left.map(personLink), ", "));
   }
 }
 

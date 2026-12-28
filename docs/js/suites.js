@@ -45,7 +45,7 @@ function drawSuites() {
     html("td", String(s.shows), tr, "num");
     const barCell = html("td", null, tr, "barcell");
     html("span", null, barCell, "bar").style.width = `${Math.max(2, Math.round((s.shows / max) * 100))}%`;
-    html("td", null, tr, "names").append(...years(s.first, s.last));
+    namesIn(html("td", null, tr), years(s.first, s.last));
   }
 }
 
@@ -60,7 +60,7 @@ function drawReturns() {
     const tr = html("tr", null, body);
     html("td", null, tr).append(songLink(r.song));
     html("td", String(r.shows), tr, "num");
-    html("td", null, tr, "names").append(...years(r.first, r.last));
+    namesIn(html("td", null, tr), years(r.first, r.last));
     const between = html("td", null, tr, "names");
     r.between.forEach(([run, n], i) => between.append(...spaced(run.map(songLink), " > "), ` (${n})${i < r.between.length - 1 ? "; " : ""}`));
   }

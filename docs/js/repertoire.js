@@ -193,7 +193,7 @@ function drawDetail() {
   for (const [k, ...v] of facts) {
     const tr = html("tr", null, body);
     html("th", null, tr).append(k);
-    html("td", null, tr, "names").append(...v);
+    namesIn(html("td", null, tr), v);
   }
 }
 
@@ -219,9 +219,9 @@ function drawList() {
     if (s === state.selected) a.setAttribute("aria-current", "true");
     html("td", null, tr).append(a);
     const years = [...new Set([s.first.slice(0, 4), s.last.slice(0, 4)])];
-    html("td", null, tr, s.shows === 1 ? undefined : "names").append(...(s.shows === 1 ? [showLink(s.first)] : spaced(years.map(yearLink), " to ")));
+    namesIn(html("td", null, tr), s.shows === 1 ? [showLink(s.first)] : spaced(years.map(yearLink), " to "));
     html("td", String(s.shows), tr, "num");
-    html("td", null, tr, "names").append(...(s.gap ? gapShows(s) : ["played once"]));
+    namesIn(html("td", null, tr), s.gap ? gapShows(s) : ["played once"]);
     html("td", s.gap ? chance(s.gap[3]) : "", tr);
   }
 }

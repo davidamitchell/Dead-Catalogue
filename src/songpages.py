@@ -177,7 +177,7 @@ def performances(
     <p class="chart-sub">{len(rows)} performances in {life.shows} shows, {life.first[:4]} to {life.last[:4]}; gap since the previous one</p>
     <details class="perf-box"><summary>Every performance ({len(rows)})</summary>
 {GAP_UNITS}    <div class="scroll" id="perf" data-gap="shows"><table class="perf">
-      <thead><tr><th>Date</th><th>Venue</th><th>Set</th><th>Before</th><th>After</th><th class="num">Gap</th></tr></thead>
+      <thead><tr><th>Date</th><th>Venue</th><th>Set</th><th>Before</th><th>After</th><th class="num">{measure("Gap", "gap-between-plays")}</th></tr></thead>
       <tbody>
 {chr(10).join(out)}
       </tbody>
@@ -306,7 +306,7 @@ def song_pages(
                         for k in SLOTS
                         if slot_counts[k]
                     ],
-                    ("Slot", "Plays"),
+                    (measure("Slot", "slot"), "Plays"),
                 ),
                 more(f"../slots.html?song={quote(life.name)}", "Every song's slots in Slots"),
             ]
