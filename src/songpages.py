@@ -324,7 +324,7 @@ def song_pages(
             ]
         if median is not None and rows:
             charts += [
-                "    <h2>Length</h2>",
+                f"    <h2>{measure('Length', 'length')}</h2>",
                 f'    <p class="chart-sub">Median length by year (minutes), {min(kept)} to {max(kept)}</p>',
                 bar_rows(rows, ("Year", "Median")),
                 more(

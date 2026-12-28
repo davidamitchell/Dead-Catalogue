@@ -19,6 +19,7 @@ from src.pages import (
     bar_rows,
     count,
     link_rows,
+    measure,
     more,
     page,
     page_href,
@@ -116,7 +117,7 @@ def _stints(stints: Iterable[Stint]) -> Html:
     head = tag("tr", tag("th", "First"), tag("th", "Last"), tag("th", "Shows", class_="num"))
     table = tag("table", tag("thead", head), tag("tbody", *rows), class_="perf middle")
     return section(
-        "Stints",
+        measure("Stints", "stint"),
         "First and last show with a setlist in each, and the number of them (count)",
         tag("div", table, class_="scroll"),
     )

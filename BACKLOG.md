@@ -3853,7 +3853,7 @@ Owner, 2026-12-28, after being told only `main` should publish: "That's not good
 
 ## W-0154
 
-status: active
+status: done
 created: 2026-12-28
 updated: 2026-12-28
 
@@ -3873,13 +3873,14 @@ Owner, 2026-12-28, on the PR 13 sample pages: "I would think that things that ca
 - 2026-12-28: Review call: independent, with W-0155, because it touches every page.
 - 2026-12-28: Independent review: every link resolves; eight faults, all fixed (gap after a year, focus lost after a step, measures in table heads, One show links inside an image role, eras, one small target, settings dropped from a copied address, a place sharing a song's name stopping the build).
 - 2026-12-28: Recheck by the same reviewer: six fixed, two partly (three measure headings, lone links in cells and headings under 60px), three new and small (focus at either end and in Song walker, heading targets). All fixed after it.
+- 2026-12-28: Final recheck: Pass. Two headings it named as leftovers (Length on song pages, Stints on people pages) are linked too. Completed.
 - 2026-12-28: Built. Generated pages: src/pages.py helpers and the `named` check in src/markup.py. View pages: docs/js/links.js with docs/data/links.json; every page script uses it. Read again in a browser with the same script as at the start: what is left as plain text is the exceptions above, plus a year or a name inside a sentence that explains a chart. The build check covers generated pages only; W-0135 has a note for the rest.
 
 ---
 
 ## W-0155
 
-status: active
+status: done
 created: 2026-12-28
 updated: 2026-12-28
 
@@ -3896,3 +3897,4 @@ Owner, 2026-12-28, on the show page's two date buttons: "Yes if th button are ne
 - 2026-12-28: Added, refined and started in one step. Another show or year is another thing, not a setting of the page, so W-0102's rule for settings (no history entries) does not cover it: the links are plain links, as "On this date" on One show already is. Repertoire's pages of a list have no address, so its two stay buttons.
 - 2026-12-28: Review call: with W-0154.
 - 2026-12-28: Built: `steps` in src/pages.py and `drawSteps` in docs/js/links.js give the same markup, wording and look; checked by tapping through One show and Year in review, both ends included, and Back.
+- 2026-12-28: Reviewed and rechecked with W-0154: Pass. Completed.
