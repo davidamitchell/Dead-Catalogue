@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from src.catalogue import Catalogue
 from src.runs import find_runs
 from src.showbook import Play, Show
@@ -67,6 +69,8 @@ def test_a_show_links_its_run_its_neighbours_and_the_same_date_in_other_years():
     )
     assert "<strong>‹ Previous show</strong><span>None</span></span>" in first
     assert 'rel="prev"' not in first
+    # They come straight after the heading, as on One show and Year in review (W-0176).
+    assert re.search(r'</h1>\s*<nav class="steps"', first)
 
 
 def test_a_show_whose_only_sets_were_left_out_says_what_was_recorded():

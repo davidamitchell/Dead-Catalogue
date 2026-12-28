@@ -82,8 +82,8 @@ def show_pages(
         body = join(
             tag("p", tag("a", "Shows", href="index.html"), class_="crumb"),
             tag("h1", show_when(show), f" · {show.venue or 'Venue not recorded'}"),
-            _facts(show, years, ranked, states),
             _steps(before, after),
+            _facts(show, years, ranked, states),
             *_setlist(book, show, away),
             _debut_chart(years) if years else None,
             _musicians(played.get(show.key, [])),

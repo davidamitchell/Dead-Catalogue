@@ -4359,13 +4359,13 @@ Both pages are otherwise complete. docs/js/lead.js draws the figures from data/l
 
 ## W-0176
 
-status: ready
+status: active
 created: 2026-12-28
 updated: 2026-12-28
 
 ### Outcome
 
-Previous and next sit in the same place on show pages, One show and Year in review: directly under the page's heading and its line of place and date, above the facts.
+Previous and next sit in the same place on show pages, One show and Year in review: directly under the page's heading, above everything else about the show or year.
 
 ### Context
 
@@ -4374,3 +4374,4 @@ Owner, 2026-12-28: "Be consistent in the site itself but also with the norms peo
 ### Notes
 
 - 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: on show pages the controls come after the facts; on One show and Year in review they come before them. The reviews of W-0155 did not compare positions. Ready: one observable result. Not started.
+- 2026-12-28: Started. Every page that has the controls was listed first: the show pages, One show, Year in review, and Repertoire, whose two page through a list and stay above the chart they page. One show had its line of place and song count between the heading and the controls, so that moves below them too. Review call: independent, asked for by the coordinator.
