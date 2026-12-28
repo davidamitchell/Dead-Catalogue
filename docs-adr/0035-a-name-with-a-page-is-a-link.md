@@ -29,6 +29,6 @@ Rejected: matching every name inside running text (song titles such as "Truckin'
 
 ## Consequences
 
-- The build cannot check the view pages, whose text is written in the browser. That needs the browser tests of W-0135.
+- The build cannot check the view pages, whose text is written in the browser. That needs the browser tests of W-0135, until each page is built complete (ADR-0036).
 - A name inside a longer sentence is caught only when it is a date.
 - Each view page fetches one more small file before it draws.

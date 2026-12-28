@@ -92,6 +92,28 @@
   6. W-0154 (owner, 2026-12-28, on seeing the pages)
   7. W-0155 (same)
 
+**Later UI: pages built complete** (owner, 2026-12-28: "Yes" to complete pages as the default with scripts only for what needs them, and the older pages on this backlog; ADR-0036). Not started, and no phase set.
+- **Order** (reason: Year in review first, as put to the owner; then the pages most other pages link to; then the rest, those with the fewest settings first; then the two whose charts may be too large to write into HTML; Search last, because its answer depends on what is typed):
+  1. W-0157 Year in review
+  2. W-0158 What each measure means (the glossary)
+  3. W-0175 key figures on the home page and songs landing pages
+  4. W-0159 Weekdays
+  5. W-0160 One show
+  6. W-0161 Repertoire
+  7. W-0162 Slots
+  8. W-0163 Song walker
+  9. W-0164 Song length
+  10. W-0165 Lineup
+  11. W-0166 Runs
+  12. W-0167 Set two
+  13. W-0168 Suites and returns
+  14. W-0169 Across the years
+  15. W-0170 Turnover
+  16. W-0171 Oddities
+  17. W-0172 Show map
+  18. W-0173 Affinity
+  19. W-0174 Search
+
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
 | Source | Hypothesis |
@@ -3428,6 +3450,7 @@ Moved from W-0060 to W-0064 by the 2026-12-22 audit. Not a UI story; waits until
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064.
 - 2026-12-28: When this is built, the same browser run can list plain-text names on the view pages; the build check of W-0154 reads only the pages the build writes.
+- 2026-12-28: Each page built complete (ADR-0036, W-0157 to W-0174) comes under the build's checks and needs less of this.
 
 
 ---
@@ -3898,3 +3921,423 @@ Owner, 2026-12-28, on the show page's two date buttons: "Yes if th button are ne
 - 2026-12-28: Review call: with W-0154.
 - 2026-12-28: Built: `steps` in src/pages.py and `drawSteps` in docs/js/links.js give the same markup, wording and look; checked by tapping through One show and Year in review, both ends included, and Back.
 - 2026-12-28: Reviewed and rechecked with W-0154: Pass. Completed.
+
+---
+
+## W-0156
+
+status: done
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The choice to build pages complete, with scripts only for what needs one, is recorded as a decision that extends ADR-0032, and each older page that draws its content by script has its own item, in a working order.
+
+### Context
+
+Owner, 2026-12-28, "Yes", to the question: should complete pages be the default, with scripts only for what needs them, and the older pages go on this backlog. His yes covers the choice and the backlog, not converting any page.
+
+### Notes
+
+- 2026-12-28: Added and started. Each of the 19 pages in docs/ was opened with scripts off and on: 18 draw their content by script, and the home page only its key figures.
+- 2026-12-28: ADR-0036 written; W-0157 to W-0175 added. Review call: self-review only, because it changes text and no page. Completed.
+
+---
+
+## W-0157
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Each year has its own page, written complete by the site build: its figures against the year before, its calendar, songs, debuts, last plays, shows by month, venues and the two shows to hear. A landing page lists every year, and every link to a year on the site opens that year's page.
+
+### Context
+
+Today one page (docs/years.html) draws the year named after the # in its address. Year links across the site use that address, so old addresses need to keep working. Reading the calendar by press and hold still needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: First: proposed to the owner and agreed. 2,811 of the generated pages link to it.
+
+---
+
+## W-0158
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The glossary's entries are in its HTML with scripts off, and a link to an entry opens at it.
+
+### Context
+
+The entries are held in docs/js/measures.js, which Show map and Turnover also read. The find box still needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 3,282 generated pages link to an entry, the most of any older page.
+
+---
+
+## W-0159
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Each day of the week has its shows and songs in HTML written by the site build, and every link to a weekday opens there.
+
+### Context
+
+Today docs/weekdays.html draws the day named in its address (?day=sunday). From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 2,365 generated pages link to it.
+
+---
+
+## W-0160
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Every show's arcs for segues and returning songs can be seen with scripts off, at that show's address.
+
+### Context
+
+Every show already has a complete page (W-0142); docs/show.html adds the arcs, the date picker and the random show. Refinement decides whether the arcs move to the show pages or this page stays. The date picker and random show still need a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 2,100 generated pages link to it.
+
+---
+
+## W-0161
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Repertoire's chart and list, in the order the page opens with, are in its HTML with scripts off.
+
+### Context
+
+The order, the find box and the detail of a picked song are settings. Song pages already hold that detail (W-0099). From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 824 generated pages link to it.
+
+---
+
+## W-0162
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Slots' tables of the commonest songs in each slot, and its charts for what the page opens with, are in its HTML with scripts off.
+
+### Context
+
+The song, the opener year and the set one closer are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 823 generated pages link to it.
+
+---
+
+## W-0163
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+For the song the page opens with, Song walker's lists of what comes before, after and never after are in its HTML with scripts off, and so is the most typical show of each year.
+
+### Context
+
+The song, the range of years, the order and the chain between two songs are settings. Song pages already list a song's commonest neighbours (W-0099). From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 823 generated pages link to it.
+
+---
+
+## W-0164
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+For the song the page opens with, Song length's chart, its longest and shortest performances and the share timed are in its HTML with scripts off.
+
+### Context
+
+The song and the chart's form are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 369 generated pages link to it.
+
+---
+
+## W-0165
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Lineup's stints, changes, keyboard chair and with-and-without figures are in its HTML with scripts off.
+
+### Context
+
+Reading the stints chart and including songs played once still need a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: No filter but one, so nearly all of it is the same for every reader.
+
+---
+
+## W-0166
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Runs' figures by decade, its chart and its longest runs are in its HTML with scripts off.
+
+### Context
+
+Reading the chart by press and hold still needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: No filters; the chart is its only control.
+
+---
+
+## W-0167
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Set two's tables for every decade can be read with scripts off.
+
+### Context
+
+The decade is the page's one setting. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: One setting with few values.
+
+---
+
+## W-0168
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The suites and the returns, in the order the page opens with, are in its HTML with scripts off.
+
+### Context
+
+The order and the find box are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Tables, with an order and a find box.
+
+---
+
+## W-0169
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Across the years' charts and tables, as the page opens, are in its HTML with scripts off.
+
+### Context
+
+The calendar's colour, the rank song, and the years and unit of Rise and fall are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Six sections, several with their own setting.
+
+---
+
+## W-0170
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Turnover's charts and tables, as the page opens, are in its HTML with scripts off.
+
+### Context
+
+The period and unit of In and out and the river's measure are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Five sections, several with their own setting.
+
+---
+
+## W-0171
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Oddities' ranked list, as the page opens, is in its HTML with scripts off.
+
+### Context
+
+The measure, the form, hiding fragments and the detail of a picked show are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Several settings that change the whole page.
+
+---
+
+## W-0172
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Show map's map, eras and nearest lineup changes are in its HTML with scripts off.
+
+### Context
+
+Reading the map by press and hold still needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: The map marks about 2,000 shows, so its size in HTML needs checking first.
+
+---
+
+## W-0173
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Affinity's matrix for all years, and its most together and most apart pairs, are in its HTML with scripts off.
+
+### Context
+
+The range of years and leaving out pairs that segue are settings, and the matrix is worked out again in the browser for each range. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: The matrix has 100 songs each way, so its size in HTML needs checking first.
+
+---
+
+## W-0174
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+With scripts off, Search says it needs a script and links to the songs, shows and years, where the same shows can be reached.
+
+### Context
+
+The answer depends on what the reader types, so the search itself needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Last: the page that most needs a script.
+
+---
+
+## W-0175
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The key figures at the top of the home page and of the songs landing pages are in their HTML with scripts off.
+
+### Context
+
+Both pages are otherwise complete. docs/js/lead.js draws the figures from data/leads.json; the older pages use it too, and their items cover theirs. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added. How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: after Year in review, which has to settle how the build writes into a page in docs/.
