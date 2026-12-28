@@ -298,3 +298,4 @@ nav.steps a.step-link { color: var(--text-primary); }
 /* A date moves to the next line whole, and breaks only when it is wider than its column. */
 dl.stats time { display: inline-block; max-width: 100%; white-space: normal; text-decoration: inherit; }
 td.names { min-width: 8.5em; }
+#list-rows td:last-child { min-width: 14em; }
