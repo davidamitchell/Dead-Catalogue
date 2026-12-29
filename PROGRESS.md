@@ -467,3 +467,8 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-29 — Information map phase defined (W-0180)
 
 - Owner: "Let's put that into a separate phase now that I'm thinking about it, because this is like an information map." The phase in `BACKLOG.md` covers the menu, duplication between pages, how they are organised, and plain names. It opens with two spikes (W-0178, W-0179); build items wait until he has agreed a map. Its order against phase 4 is open.
+
+## 2026-12-29 — Information map discovery (W-0178, W-0179), and previews proven (W-0153)
+
+- Owner said yes to the discovery and widened it to "what's on what page". `research/W-0178-what-the-site-holds-now.md` lists every section of every page, what repeats, how each page is reached and which names are not plain. `research/W-0179-ways-to-organise-the-site.md` compares other sites and gives four ways to organise this one. Nothing on the site changes; he picks a way before any build item is added.
+- W-0153 completed: previews and their removal on merge were seen on the live site.

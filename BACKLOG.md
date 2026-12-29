@@ -4430,7 +4430,7 @@ Owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I
 
 ## W-0178
 
-status: active
+status: done
 created: 2026-12-29
 updated: 2026-12-29
 
@@ -4449,12 +4449,13 @@ Owner, 2026-12-29: "I bet you there's a lot of duplication and reorganization th
 - 2026-12-29: Seen while preparing, on the build of d1918b6 in a browser emulating an iPhone 13; a starting point, not the finding. The menu is one row of 22 links, 2,037px wide on a 390px screen, with 3 links wholly visible. It does not stay on screen when the page scrolls. On Repertoire the link for the current page is off screen. Setlist search, Weekdays and Measures are not in the menu. The home page lists 24 pages under "Explorations", in a different order from the menu.
 - 2026-12-29: Seen in the same look, overlaps to check: a song's neighbours, place in the show and lengths are on its own page and on Song walker, Slots and Song length; a show is on its own page and on One show (W-0160); stints are on the people pages and on Lineup; debuts are on Year in review and Turnover. One thing under two names: the menu says Show map where the page says Show map and eras, and Suites where the page says Suites and returns; the page called Measures is at glossary.html; "longest gap" on Songs is "longest absence" on Repertoire.
 - 2026-12-29: The owner said yes to the discovery and widened it (his words are in the phase text). Refined by a fresh agent with those words, ready, and started. It moves Discovery done when 1. Review call: independent (`research-reviewer` and `feedback`), one review over both spikes, because a map drawn from wrong findings would move every page.
+- 2026-12-29: Written up in research/W-0178-what-the-site-holds-now.md. Independent fact check and critique: missing rows and wording that decided for the owner, both corrected; a second independent check found the Outcome met. docs/page-register.md is left as it is until the owner agrees a map. Completed.
 
 ---
 
 ## W-0179
 
-status: active
+status: done
 created: 2026-12-29
 updated: 2026-12-29
 
@@ -4474,6 +4475,8 @@ Owner, 2026-12-29: "this is like an information map. And that needs a little bit
 - 2026-12-29: Published guidance found: "Navigation is not a site map and does not need to list every part of your service" (GOV.UK Design System, https://design-system.service.gov.uk/patterns/navigate-a-service/); "Failing to indicate the current location is probably the single most common mistake we see on website menus" (Nielsen Norman Group, https://www.nngroup.com/articles/menu-design/). Neither is a measured result. interface-design leaves out two general claims as unproven: that a hidden menu always hurts phone use, and that broad, shallow menus are always better.
 - 2026-12-29: The owner said yes to the discovery and widened it (his words are in the phase text). Refined by a fresh agent with those words, ready, and started. It moves Discovery done when 1. Review call: independent (`research-reviewer` and `feedback`), one review over both spikes, because a map drawn from wrong findings would move every page.
 - 2026-12-29: The owner added: "Also a good time to re visit some of those sites which had good ux since the two things are just about the same". So the strong examples of W-0106 and the sites of W-0109 to W-0112 are opened again, this time for what is on which page and how a reader moves between pages on a phone. phish.net is not opened (its robots.txt blocks our crawlers); W-0108 stands for it.
+- 2026-12-29: The owner added: "The modern sports analytics sites have some things to learn from". Seven of them are read and recorded in their own table. Organisation is judged separately from design, so well organised sites with a poor design count.
+- 2026-12-29: Written up in research/W-0179-ways-to-organise-the-site.md, with four ways. Independent fact check: Fail on the first draft (a false claim about the menu's width, claims wider than what was seen). Independent critique: Pass with fixes; the pick rested on trimmed quotes and on a fault the runner-up shares, so the pick changed from way 2 to way 3. A second independent check: Pass with fixes; all were made and checked by the author, not reviewed again. Completed. Choosing one is the owner's; no build item is added before he does.
 
 ---
 

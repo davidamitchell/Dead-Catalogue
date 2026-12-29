@@ -329,3 +329,11 @@ GitHub blocks `pull_request_target` by default in public repositories since 2026
 Compare with common practice before comparing designs: the label compared five ways to switch one live site and never the usual answer, a preview per pull request.
 
 A commit message that only mentions the skip marker (the words "skip ci" in square brackets) counts as using it: GitHub starts no checks for that push. Leave the brackets out when writing about it.
+
+## 2026-12-29 — Comparing ways to organise the site
+
+Measure a proposed menu with the site's own link styles. The first draft said six entries fit one phone row from the width of the words; the links have a 78px minimum width, so they need two rows.
+
+When quotes are the evidence for a choice, list the ones that point the other way first. The first draft's pick rested on asks that start from one song and left out the asks for graphics made in the same message.
+
+Check what already planned work will fix before charging an option with it. Phase 4 already removes over half of the misplaced sections that counted against keeping today's pages.

@@ -10,7 +10,7 @@ Spike, 2026-12-29. Question: what is on which page today, how does a reader reac
 
 1. **There are two sites here, one on top of the other.** The first was built one analysis at a time: Oddities, Slots, Turnover. The second, added from 21 December, is built one thing at a time: a page per song, show, person, state, month and season. The second was added beside the first, and nothing was taken away.
 2. **20 of the 54 sections on the 18 older pages are about one song, show, year, person or weekday.** They ask the reader to pick one from a box, on a page about a kind of chart. Ten of the 20 are about a song, a show or a person, which already have pages of their own, and eight of those ten repeat at least part of what that page says.
-3. **A show has two pages with the same heading.** `show.html#1977-05-08-1` and `shows/1977-05-08.html` both open with "1977-05-08 · Barton Hall, Cornell University". Which one a date leads to depends on where it was tapped: ten of the older pages lead to the first, the generated pages to the second.
+3. **A show has two pages with the same heading.** `show.html#1977-05-08-1` and `shows/1977-05-08.html` both open with "1977-05-08 · Barton Hall, Cornell University". Which one a date leads to depends on where it was tapped: eleven of the older pages lead to the first (search results included), the generated pages to the second.
 4. **The page about a thing does not hold what the site knows about it.** A show's page does not say how unusual the show was (Oddities) or which shows were like it (Show map). A song's page does not say what the song never led into, what it keeps company with beyond chance, or in which states or months it was played more. A year has no page of its own: it is a setting on Year in review, which links to two (Oddities, Song walker) of at least seven other pages that say something about that year (also Across the years, Turnover, Repertoire, Slots, Shows).
 5. **Seven pages are cut off.** No page about a song, show, year, person or place links to Across the years, Runs, Set two, Turnover, Suites, Affinity or Show map. They are reached only from the menu, the home page and the glossary.
 6. **The menu shows 3 of its 22 links on a phone.** It is one row, 2,037 pixels wide on a 390 pixel screen, so everything after Shows has to be found by swiping sideways. The home page is a second menu of 24 pages in another order, 6.5 screens long, with Songs 18th.
@@ -21,7 +21,7 @@ So the owner's guess about duplication holds, and it has one cause: two ways of 
 
 ## Every section, and what it is about
 
-One row per section a reader can see. "About" says what one row, mark or setting of the section describes. "Reads as belonging" is a finding for the map, not a decision. The count depends on where one section ends and the next begins, which is my reading; a different split would move the numbers a little and not the pattern.
+One row per section, with small ones of the same subject joined. "About" says what one row, mark or setting of the section describes. "Reads as belonging" is a finding for the map, not a decision. The count depends on where one section ends and the next begins, which is my reading; a different split would move the numbers a little and not the pattern.
 
 | Page | Section | Question it answers | About | Also answered at | Reads as belonging | Basis |
 |---|---|---|---|---|---|---|
@@ -48,7 +48,7 @@ One row per section a reader can see. "About" says what one row, mark or setting
 | Runs | Longest runs | What were the longest runs? | all shows | - | all shows together | Guess |
 | Set two | Opened the set, Closed the set | What opened and closed second sets? | all songs | Slots, set opener and set closer | with Slots, all songs together | Evidence |
 | Set two | Led into, Came out of Drums or Space | What sat either side of Drums and Space? | all songs | Song walker | with Slots, all songs together | Guess |
-| Oddities | Timeline, Ranked list | Which shows broke the pattern? | all shows | Year in review, two shows to hear | all shows together; the score also on each show's page | Evidence |
+| Oddities | Timeline, Ranked list | Which shows broke the pattern? | all shows | Year in review, two shows to hear | all shows together; the score should be on each show's page too | Guess |
 | Repertoire | Songs by year | Which songs were in rotation when? | all songs | Across the years, biggest songs; each song's page, by year | all songs together | Evidence |
 | Repertoire | Top 25 in this order | Which songs were most played, rarest, longest away? | all songs | Songs landing, by shows and bustouts | the list of songs | Evidence |
 | Turnover | Each year: three charts | How big was the repertoire, and how much did it change? | all years | Year in review, key figures | all years together | Guess |
@@ -68,7 +68,7 @@ One row per section a reader can see. "About" says what one row, mark or setting
 | Slots | Show openers in one year | What opened shows that year? | one year | - | a page for the year | Evidence |
 | Slots | After the set break | What followed the last song of set one? | song pairs | - | with Slots, all songs together | Guess |
 | Slots | One song, Where in the show | Where did this song sit, year by year? | one song | the song's page (no years) | the song's page | Evidence |
-| Show map and eras | The map | Which shows were alike? | all shows | - | all shows together; nearest shows also on each show's page | Guess |
+| Show map and eras | The map | Which shows were alike? | all shows | - | all shows together; the nearest shows should be on each show's page too | Guess |
 | Show map and eras | Eras | When did the mix of songs shift? | all years | Lineup, changes | all years together | Guess |
 | Lineup | Stints | Who was in the band when? | all people | People landing; each person's page | the list of people | Evidence |
 | Lineup | Changes | When did the lineup change? | all people | each person's page, stints | the list of people | Evidence |
@@ -105,11 +105,13 @@ One row per section a reader can see. "About" says what one row, mark or setting
 | States, Months, Seasons | The three lists | Which had the most shows? | all shows | - | here, or together as ways to divide the shows | Guess |
 | A state, month or season | Facts and shows by year | How much did they play here or then? | one group | - | here | Evidence |
 | A state, month or season | Most played, More and Less than expected | What was different here or then? | one group | Weekdays (most played only) | here | Evidence |
+| A state, month or season | The other divisions (a state's seasons, a month's seasons and states, a season's months and states) | How do its shows divide? | one group | - | here | Evidence |
+| A state, month or season | Venues (states only) | Where did they play here? | one group | Year in review, most visited (by year) | here until venues have pages | Evidence |
 | A state, month or season | Every show | Which shows? | one group | - | here | Evidence |
 
 **Where a page mixes kinds.** Slots holds four kinds of section: all songs, one song, one year and pairs of songs. Song walker holds three: one song, pairs, and one year (its last section, the most typical show of each year, takes up about two thirds of the page and has nothing to do with the song picked). Across the years, Turnover, Show map, Lineup, Song length and Weekdays hold two each.
 
-**One song can be looked up in eight places.** Its own page, and a box or menu on Repertoire, Song walker, Slots, Song length, Suites, Setlist search and Across the years (only songs that made a yearly top 10). The song's page links to four of the seven.
+**One song can be looked up in eight places, and appears in more.** Its own page, and a box or menu on Repertoire, Song walker, Slots, Song length, Suites, Setlist search and Across the years (only songs that made a yearly top 10). The song's page links to four of the seven. Affinity has no box for a song, so a song that keeps company beyond chance is found there only by reading the lists.
 
 **The same question, two answers a reader could trip on.** Set two and Slots both list what opened and closed second sets or sets, by decade in one and over all years in the other. The Songs list and Repertoire both order songs, with different orders on each.
 
@@ -124,7 +126,7 @@ One row per section a reader can see. "About" says what one row, mark or setting
 | People, States, Months, Seasons | 4th to 7th | 20th to 23rd | Their own members; Measures (not People) |
 | Year in review | 8th | 1st | Most pages, wherever a year is named |
 | Across the years | 9th | 2nd | Measures only |
-| One show | 10th | 3rd | 10 older pages, show pages, Measures |
+| One show | 10th | 3rd | 11 older pages, show pages, Measures |
 | Runs | 11th | 6th | Measures only |
 | Set two | 12th | 7th | Measures only |
 | Oddities | 13th | 8th | Year in review, Measures |
@@ -140,6 +142,10 @@ One row per section a reader can see. "About" says what one row, mark or setting
 | Setlist search | Not in it | 4th | Shows |
 | Weekdays | Not in it | 5th | Shows, show pages, One show |
 | Measures | Not in it | 24th | Every page that uses a measure |
+| One song | Not in it | Through Songs | Songs, show, person, state, month and season pages, 13 older pages |
+| One show | Not in it | Through Shows | Song, person, state, month and season pages, Shows, One show; the older pages send dates to One show instead |
+| One person | Not in it | Through People (Bruce Hornsby directly) | Show and person pages, Lineup, Show map, Turnover |
+| One state, month or season | Not in it | Through its list (the four seasons directly) | Show pages and each other; states also from Oddities, Song walker and One show |
 
 "Dead Catalogue" is first in the menu and leads home. On a phone the first screen shows Dead Catalogue, Songs, Shows and part of People.
 
