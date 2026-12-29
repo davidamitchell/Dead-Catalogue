@@ -3880,9 +3880,9 @@ PR 11 review, 2026-12-26: the PR description covered only iteration 1 and the RE
 
 ## W-0153
 
-status: active
+status: done
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 
 ### Outcome
 
@@ -3907,6 +3907,7 @@ Owner, 2026-12-28, after being told only `main` should publish: "That's not good
 - 2026-12-28: Independent review of the preview version: Pass. Fixed from it: the planning job installs the package it runs, build time limits sit on steps so a hung preview cannot stop `main`, an unreadable page in a preview is reported instead of failing the publish, and the reason to stay on `download-artifact@v4` is stated. Merge with a merge commit: pull request 13 holds this branch's earlier commits. Stays active until the first real run on `main` shows a preview, and one closing removes it.
 - 2026-12-28: Correction: an earlier version of the note above counted about 4 MB for every copy the action saves. Git stores only files that differ: measured, a copy identical to `main` adds nothing and pull request 13's copy adds about 3.4 MB. Owner, after hearing the comparison: "Keep what we have but first I need to see it working". So `Pages` can now be tried from a branch, everything but the publish, and a demo he can open comes before the merge.
 - 2026-12-28: Shown before the merge. The new `Pages` ran on GitHub from this branch (run 52227538079): plan, builds of `main` and pull requests 12 and 13, and assembly all passed in about two minutes; publishing was skipped. A demo the owner can open is made from that run's own output, with pull request 12 taken off the list, then both, by the same code to show the site after a close. Still untested until this is on `main`: the publish step, GitHub starting `Pages` after a check, and GitHub starting it when a pull request closes. Independent review of the trial-run change: Pass.
+- 2026-12-29: The last checks, on the live site. After pull request 12 merged, the site published from `main` by itself, both when the pull request closed and after `main`'s checks passed, and the Preview page listed pull request 13 with a working copy. After pull request 13 merged, the run started by its closing (52480226020) took `preview/`, `preview/pr-13/` and the menu link off the live site, and the run after `main`'s checks (52480929327) brought the new pages in about five minutes later. 43 live pages opened at an iPhone size without an error. Every part of the Outcome has now been seen working. Completed.
 
 ---
 
