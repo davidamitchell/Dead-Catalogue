@@ -127,9 +127,9 @@
   18. W-0173 Affinity
   19. W-0174 Search
 
-**Information map phase** (asked for by the owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking about it, because this is like an information map. And that needs a little bit more thought and research. So we would have to do a couple spikes, some discovery."). It has no number until its place in the order is set. Not started. It does not change the phase 1 completion conditions.
-- **Outcome**: the site is organised by an information map the owner has agreed, and its menu, pages and names follow that map. That sentence is not his wording. What he said (2026-12-29), of the menu: "the menuing is look like it's got no thought put behind it"; of names: "we've named some things with cutesy words", then "song walker, oddities, one show, all those types of things"; and as a guess to check: "I bet you there's a lot of duplication and reorganization that could probably be done".
-- **Covers**: the menu, duplication between pages, how pages are organised, and plain names for pages, headings and labels.
+**Information map phase** (asked for by the owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking about it, because this is like an information map. And that needs a little bit more thought and research. So we would have to do a couple spikes, some discovery."). It has no number until its place in the order is set. Its discovery started 2026-12-29 on the owner's yes. It does not change the phase 1 completion conditions.
+- **Outcome**: the site is organised by an information map the owner has agreed, and its menu, pages and names follow that map. That sentence is not his wording. What he said (2026-12-29), of the menu: "the menuing is look like it's got no thought put behind it"; of names: "we've named some things with cutesy words", then "song walker, oddities, one show, all those types of things"; and as a guess to check: "I bet you there's a lot of duplication and reorganization that could probably be done". Later that day, starting the discovery, he widened it: "Not just mending but also what's on what page" (we read "mending" as "menuing") and "But yes discovery , research, be courious".
+- **Covers**: the menu, what's on what page (including whether today's pages are the right units, which is our reading of it), duplication between pages, how pages are organised, and plain names for pages, headings and labels.
 - **Discovery done when**:
   1. Both spikes below have handed back what their items ask for.
   2. The owner has agreed an information map drawn from them: what the site is organised by, where each page belongs, and what each is called. docs/page-register.md matches it.
@@ -140,7 +140,7 @@
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
-- **Order**: open. The owner has not said whether this phase, or only its discovery, comes before phase 4.
+- **Order**: the discovery runs first, on the owner's yes to starting it (2026-12-29). Whether what gets built from the map comes before phase 4 is not said.
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
@@ -4430,13 +4430,13 @@ Owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I
 
 ## W-0178
 
-status: needing_refinement
+status: active
 created: 2026-12-29
 updated: 2026-12-29
 
 ### Outcome
 
-A write-up in research/ answers: what does each page of the site hold now, how does a reader reach it, where do pages repeat each other, and which names do not say plainly what the thing is? It hands back one table with a row for every kind of page and every section on it (the question it answers, the thing it is about, and any other place that answers the same question), one list of the ways to each page (what the menu and the home page list and in what order, and which kinds of page link to it), and one list of every page name, heading and label that is not plain, with why, and what a rename would do to the page's address and the links to it.
+A write-up in research/ shows what is on which page today. One table has a row for every kind of page and every section on it: the question it answers, what it is about, every other place that answers the same question, and whether it reads as belonging on this page, on another, on its own or as part of a larger one, with the evidence or marked as a guess. It also lists every way to reach each kind of page (menu, home page, links, with what a phone shows) and every page name, heading and label that is not plain, with why and what renaming would do to addresses and links. Nothing on the site changes.
 
 ### Context
 
@@ -4448,18 +4448,19 @@ Owner, 2026-12-29: "I bet you there's a lot of duplication and reorganization th
 - 2026-12-29: Bounds: it reports overlaps and names; it does not decide what to merge, drop or rename. Proposed test for a plain name, for the owner to correct: a term Dead listeners use counts as plain where it is their ordinary word. Old addresses have to keep working whatever is renamed.
 - 2026-12-29: Seen while preparing, on the build of d1918b6 in a browser emulating an iPhone 13; a starting point, not the finding. The menu is one row of 22 links, 2,037px wide on a 390px screen, with 3 links wholly visible. It does not stay on screen when the page scrolls. On Repertoire the link for the current page is off screen. Setlist search, Weekdays and Measures are not in the menu. The home page lists 24 pages under "Explorations", in a different order from the menu.
 - 2026-12-29: Seen in the same look, overlaps to check: a song's neighbours, place in the show and lengths are on its own page and on Song walker, Slots and Song length; a show is on its own page and on One show (W-0160); stints are on the people pages and on Lineup; debuts are on Year in review and Turnover. One thing under two names: the menu says Show map where the page says Show map and eras, and Suites where the page says Suites and returns; the page called Measures is at glossary.html; "longest gap" on Songs is "longest absence" on Repertoire.
+- 2026-12-29: The owner said yes to the discovery and widened it (his words are in the phase text). Refined by a fresh agent with those words, ready, and started. It moves Discovery done when 1. Review call: independent (`research-reviewer` and `feedback`), one review over both spikes, because a map drawn from wrong findings would move every page.
 
 ---
 
 ## W-0179
 
-status: needing_refinement
+status: active
 created: 2026-12-29
 updated: 2026-12-29
 
 ### Outcome
 
-A write-up in research/ answers: what do people, the owner first, come to a catalogue like this to find, and how do comparable sites organise and name the same kinds of thing? It hands back the list of what people come for, each with its evidence (the owner's own asks included, tagged by kind of use as W-0127 describes) and with how many taps it takes to reach from this site's home page on a phone, and a comparison of how at least five comparable sites arrange their top level, their menu on a phone and their names, ending with two to four candidate ways to organise this site and what each would make easy and hard.
+A write-up in research/ shows what people, the owner first, come to a catalogue like this to find, and how at least five comparable sites group content into pages, arrange their top level and phone menu, and name things. Each thing people come for carries its evidence (his past asks tagged by kind of use, outside sources, or marked as a guess) and the taps it takes from this site's home page on a phone. It ends with two to four candidate ways to organise the site, each showing which content sits on which page, including at least one that does not keep today's pages as the units, with what each makes easy and hard. The owner picks.
 
 ### Context
 
@@ -4471,6 +4472,7 @@ Owner, 2026-12-29: "this is like an information map. And that needs a little bit
 - 2026-12-29: Bounds: it hands back candidates and what they cost; choosing one is the owner's.
 - 2026-12-29: Seen while preparing, in a browser emulating an iPhone 13; a starting point, not the finding. jerrybase.com has five top entries: Events, Songs, Musicians and Bands, Venues, Releases. baseball-reference.com opens a Menu button onto Players, Teams, Seasons, Leaders, Scores and more. setlist.fm has a Show Menu button. dead.net lists shows by venue and by year. relisten.net refused the visit. phish.net's robots.txt blocks Anthropic crawlers, so use W-0108 instead of visiting.
 - 2026-12-29: Published guidance found: "Navigation is not a site map and does not need to list every part of your service" (GOV.UK Design System, https://design-system.service.gov.uk/patterns/navigate-a-service/); "Failing to indicate the current location is probably the single most common mistake we see on website menus" (Nielsen Norman Group, https://www.nngroup.com/articles/menu-design/). Neither is a measured result. interface-design leaves out two general claims as unproven: that a hidden menu always hurts phone use, and that broad, shallow menus are always better.
+- 2026-12-29: The owner said yes to the discovery and widened it (his words are in the phase text). Refined by a fresh agent with those words, ready, and started. It moves Discovery done when 1. Review call: independent (`research-reviewer` and `feedback`), one review over both spikes, because a map drawn from wrong findings would move every page.
 
 ---
 
