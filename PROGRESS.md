@@ -463,3 +463,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-28 — Phase 4 defined: the older pages built complete (W-0177)
 
 - Owner: "Schedule the 18older pages fixes into a defined phase then I'll merge 13". Phase 4 in `BACKLOG.md` now holds the 18 older pages (W-0157 to W-0174) and the key figures (W-0175), with an outcome, Done when, exclusions and the order they already had. No page is converted; it starts on the owner's go.
+
+## 2026-12-29 — Information map phase defined (W-0180)
+
+- Owner: "Let's put that into a separate phase now that I'm thinking about it, because this is like an information map." The phase in `BACKLOG.md` covers the menu, duplication between pages, how they are organised, and plain names. It opens with two spikes (W-0178, W-0179); build items wait until he has agreed a map. Its order against phase 4 is open.

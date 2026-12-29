@@ -93,7 +93,7 @@
   7. W-0155 (same)
   8. W-0176 (completes W-0155)
 
-**Phase 4: the older pages built complete** (asked for by the owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I'll merge 13"; it follows phase 3; not started: it starts on the owner's go; it does not change the phase 1 completion conditions).
+**Phase 4: the older pages built complete** (asked for by the owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I'll merge 13"; it follows phase 3; its place against the information map phase is open; not started: it starts on the owner's go; it does not change the phase 1 completion conditions).
 - **Outcome**: the 18 older pages that draw their content by script are built complete, with scripts only for what needs one, and the faults recorded on their items are fixed. The owner said "Yes" to complete pages as the default and to putting the older pages on this backlog (2026-12-28, ADR-0036). The wording here is not his.
 - **Done when**:
   1. With scripts off, each of the 18 pages holds the figures, names, tables, links and charts it shows when it opens with scripts on. Set two holds its tables for every decade, every show's arcs can be seen at that show's address, and a link to a glossary entry opens at that entry. Search is the exception: it says it needs a script and links to where the same shows can be reached. The key figures on the home page and the songs landing pages are there too.
@@ -102,6 +102,7 @@
   4. The site build checks the markup, the links and the linked names (ADR-0035) of the 18 pages and of every page this phase adds, as it does for the pages it already writes.
   5. Every fault recorded on W-0157, W-0160, W-0164 (the glossary's Length entry included) and W-0165 is fixed, and W-0157 records whether year pages link their months, with the pages matching it.
   6. The 18 pages and every page this phase adds pass the interface-design checks at 320px.
+- **Depends on** what the information map phase (below) decides: a page converted here and then merged, dropped or renamed there is work done twice. When the map is agreed, the 18 pages, the addresses and the order here are read again. Which of the two runs first is the owner's to say.
 - **Rules** carried from phase 3: refocus before each item, thin slices, tests of required behaviour only, a page's purpose is an input and never page text, the lead is numbers, and settings never break the Back button.
 - **Not in this phase**: new views or new figures (the year list, and the year and weekday pages, hold what the site shows today); settings and find boxes kept in the address (W-0102); browser tests of the views (W-0135); venues (W-0068, then W-0091) and indoor or outdoor (W-0101); enrichment, MCP, Last.fm and the data pipeline.
 - **Items**: W-0157 to W-0174 are the 18 pages, one each. W-0175, the key figures, is not one of the 18; it is here because those figures are the only part of the home page and the songs landing pages still drawn by script. Every item needs refining before it starts, and how much work each takes has not been looked at.
@@ -125,6 +126,21 @@
   17. W-0172 Show map
   18. W-0173 Affinity
   19. W-0174 Search
+
+**Information map phase** (asked for by the owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking about it, because this is like an information map. And that needs a little bit more thought and research. So we would have to do a couple spikes, some discovery."). It has no number until its place in the order is set. Not started. It does not change the phase 1 completion conditions.
+- **Outcome**: the site is organised by an information map the owner has agreed, and its menu, pages and names follow that map. That sentence is not his wording. What he said (2026-12-29), of the menu: "the menuing is look like it's got no thought put behind it"; of names: "we've named some things with cutesy words", then "song walker, oddities, one show, all those types of things"; and as a guess to check: "I bet you there's a lot of duplication and reorganization that could probably be done".
+- **Covers**: the menu, duplication between pages, how pages are organised, and plain names for pages, headings and labels.
+- **Discovery done when**:
+  1. Both spikes below have handed back what their items ask for.
+  2. The owner has agreed an information map drawn from them: what the site is organised by, where each page belongs, and what each is called. docs/page-register.md matches it.
+  3. The build items that follow from the map are on this backlog, each naming the part of the map it carries out, and this phase has a Done when for the build.
+- **Spikes** (the discovery; W-0179 needs the table from W-0178 before it writes its candidate ways to organise the site, and the rest of the two can run in either order):
+  - W-0178 What the site holds now, how a reader reaches it, where it repeats itself, and which names are not plain
+  - W-0179 What people come to a catalogue like this to find, and how comparable sites are organised
+- **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
+- **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
+- **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
+- **Order**: open. The owner has not said whether this phase, or only its discovery, comes before phase 4.
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
@@ -4408,3 +4424,70 @@ Owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I
 
 - 2026-12-28: Added and started. Phase 4 replaces "Later UI: pages built complete", which had no phase; the order is unchanged. W-0175 is included although it is not one of the 18, on the coordinator's reading. Review call: independent, asked for by the coordinator.
 - 2026-12-28: Independent review: Pass with fixes. It found that Done when asked for less than the items do (every decade on Set two, every show's arcs, the year and weekday pages, glossary links, picking and paging) and that two phrases credited the owner with more than he said. All of its points are taken in; the changes were then checked by the author, not reviewed again. Completed.
+
+---
+
+## W-0178
+
+status: needing_refinement
+created: 2026-12-29
+updated: 2026-12-29
+
+### Outcome
+
+A write-up in research/ answers: what does each page of the site hold now, how does a reader reach it, where do pages repeat each other, and which names do not say plainly what the thing is? It hands back one table with a row for every kind of page and every section on it (the question it answers, the thing it is about, and any other place that answers the same question), one list of the ways to each page (what the menu and the home page list and in what order, and which kinds of page link to it), and one list of every page name, heading and label that is not plain, with why, and what a rename would do to the page's address and the links to it.
+
+### Context
+
+Owner, 2026-12-29: "I bet you there's a lot of duplication and reorganization that could probably be done", and of names, "song walker, oddities, one show, all those types of things". Discovery for the information map phase. The purposes in docs/page-register.md are the input for the question each page answers; the owner kept 17 of them on 2026-12-26, and we read his later words as reopening how the pages are organised and named. His yardstick (2026-12-28): "Don't make me think", "Follow idioms", "Be consistent in the site itself but also with the norms people would expect" (W-0155).
+
+### Notes
+
+- 2026-12-29: Added. Not started: it waits for the owner's go.
+- 2026-12-29: Bounds: it reports overlaps and names; it does not decide what to merge, drop or rename. Proposed test for a plain name, for the owner to correct: a term Dead listeners use counts as plain where it is their ordinary word. Old addresses have to keep working whatever is renamed.
+- 2026-12-29: Seen while preparing, on the build of d1918b6 in a browser emulating an iPhone 13; a starting point, not the finding. The menu is one row of 22 links, 2,037px wide on a 390px screen, with 3 links wholly visible. It does not stay on screen when the page scrolls. On Repertoire the link for the current page is off screen. Setlist search, Weekdays and Measures are not in the menu. The home page lists 24 pages under "Explorations", in a different order from the menu.
+- 2026-12-29: Seen in the same look, overlaps to check: a song's neighbours, place in the show and lengths are on its own page and on Song walker, Slots and Song length; a show is on its own page and on One show (W-0160); stints are on the people pages and on Lineup; debuts are on Year in review and Turnover. One thing under two names: the menu says Show map where the page says Show map and eras, and Suites where the page says Suites and returns; the page called Measures is at glossary.html; "longest gap" on Songs is "longest absence" on Repertoire.
+
+---
+
+## W-0179
+
+status: needing_refinement
+created: 2026-12-29
+updated: 2026-12-29
+
+### Outcome
+
+A write-up in research/ answers: what do people, the owner first, come to a catalogue like this to find, and how do comparable sites organise and name the same kinds of thing? It hands back the list of what people come for, each with its evidence (the owner's own asks included, tagged by kind of use as W-0127 describes) and with how many taps it takes to reach from this site's home page on a phone, and a comparison of how at least five comparable sites arrange their top level, their menu on a phone and their names, ending with two to four candidate ways to organise this site and what each would make easy and hard.
+
+### Context
+
+Owner, 2026-12-29: "this is like an information map. And that needs a little bit more thought and research." Discovery for the information map phase. Builds on research/W-0111-kinds-of-use.md (his four kinds of use, and tagging his past asks as a way to find what he comes for), research/W-0106 and research/W-0108 (how phish.net structures and links its data). His yardstick is on W-0178.
+
+### Notes
+
+- 2026-12-29: Added. Not started: it waits for the owner's go.
+- 2026-12-29: Bounds: it hands back candidates and what they cost; choosing one is the owner's.
+- 2026-12-29: Seen while preparing, in a browser emulating an iPhone 13; a starting point, not the finding. jerrybase.com has five top entries: Events, Songs, Musicians and Bands, Venues, Releases. baseball-reference.com opens a Menu button onto Players, Teams, Seasons, Leaders, Scores and more. setlist.fm has a Show Menu button. dead.net lists shows by venue and by year. relisten.net refused the visit. phish.net's robots.txt blocks Anthropic crawlers, so use W-0108 instead of visiting.
+- 2026-12-29: Published guidance found: "Navigation is not a site map and does not need to list every part of your service" (GOV.UK Design System, https://design-system.service.gov.uk/patterns/navigate-a-service/); "Failing to indicate the current location is probably the single most common mistake we see on website menus" (Nielsen Norman Group, https://www.nngroup.com/articles/menu-design/). Neither is a measured result. interface-design leaves out two general claims as unproven: that a hidden menu always hurts phone use, and that broad, shallow menus are always better.
+
+---
+
+## W-0180
+
+status: done
+created: 2026-12-29
+updated: 2026-12-29
+
+### Outcome
+
+The information map is a separate phase on this backlog, with its outcome in the owner's words where there are any, two discovery spikes that each name their question and what they hand back, no build items, and its order left open; phase 4 says what it depends on.
+
+### Context
+
+Owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking about it". Backlog text only: no menu, page or name changes, and no spike starts.
+
+### Notes
+
+- 2026-12-29: Added and started. His message just before, about the menu and names, was first read as work for the current change; nothing had been changed for it. Review call: independent, asked for by the coordinator.
+- 2026-12-29: Independent review: Pass with fixes. All its points are taken in: the spikes were called independent and are not; how a reader reaches each page was missing; the owner's own asks were not named as evidence; some notes leaned towards an answer; and his words were joined or stretched in three places. The changes were then checked by the author, not reviewed again. Completed.
