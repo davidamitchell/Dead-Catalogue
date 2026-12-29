@@ -22,7 +22,9 @@ function html(tag, text, parent, cls) {
 
 // One small line chart with its own axis: x is the year, y runs from 0 to the max.
 function lineChart(box, title, points, format, sub) {
-  html("h3", title, box);
+  // A chart of a measure the glossary explains is headed by a link to it.
+  const entry = MEASURES.find((m) => m.name === title);
+  html("h3", null, box).append(entry ? measureLink(entry.id, title) : title);
   if (sub) html("p", sub, box, "chart-sub");
   const W = Math.max(300, Math.round(box.clientWidth || 300)), H = 180;
   const M = { top: 10, right: 12, bottom: 24, left: 40 };
@@ -69,7 +71,7 @@ function drawFootprint() {
   body.replaceChildren();
   for (const [year, size, eff, turn, shows, sampled] of f) {
     const tr = html("tr", null, body, shows < small ? "muted" : "");
-    html("td", shows < small ? `${year} (only ${shows} shows)` : year, tr);
+    html("td", null, tr).append(yearLink(year), shows < small ? ` (only ${shows} shows)` : "");
     html("td", shows, tr, "num");
     html("td", size, tr, "num");
     html("td", sampled === null ? "" : Math.round(sampled), tr, "num");
@@ -149,8 +151,8 @@ function drawRiver() {
     let row = rows.findIndex((last) => lx - last >= 16);
     if (row < 0) { row = rows.length; rows.push(lx); } else rows[row] = lx;
     el("text", { x: lx, y: M.top + 10 + row * 12, "text-anchor": "middle", class: "band-label" }, svg).textContent = k + 1;
-    const parts = [...joined.map((m) => `${m} joins`), ...left.map((m) => `${m} leaves`)];
-    html("li", `${date}: ${parts.join("; ")}`, list);
+    const parts = [...joined.map((m) => [m, "joins"]), ...left.map((m) => [m, "leaves"])];
+    html("li", null, list, "names").append(showLink(date), ": ", ...parts.flatMap(([m, did], i) => [personLink(m), ` ${did}${i < parts.length - 1 ? "; " : ""}`]));
   });
   const axis = el("g", { class: "axis" }, svg);
   years.forEach((yr, i) => {
@@ -163,8 +165,9 @@ function drawRiver() {
   document.getElementById("river-sub").textContent = byActivity
     ? `Share of each year's activity (%), the ${river.songs.length} most active songs and every other song, ${years[0]} to ${years[years.length - 1]}; a play adds 1 and halves every ${Math.round(act.half_life_days)} days`
     : `Share of each year's song plays (%), the ${river.songs.length} most played songs and every other song, ${years[0]} to ${years[years.length - 1]}`;
-  document.getElementById("river-note").textContent =
-    "Oldest songs at the bottom; the grey band on top is every other song. Tap a band, or press and hold, then drag, for its name. Dashed lines mark lineup changes (see Lineup).";
+  document.getElementById("river-note").replaceChildren(...linkedText(
+    "Oldest songs at the bottom; the grey band on top is every other song. Tap a band, or press and hold, then drag, for its name. Dashed lines mark lineup changes (see Lineup).",
+    [["page", "Lineup", "lineup.html"]]));
 }
 
 function drawSurvival() {
@@ -230,6 +233,7 @@ async function main() {
     const res = await fetch("data/turnover.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;

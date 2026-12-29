@@ -396,7 +396,8 @@ def test_set_break_handovers_count_pairs_against_chance_within_the_decade():
 
 
 def test_page_leads_are_data_read_from_the_views():
-    """W-0097: a lead is [value, label] pairs taken from the view the page shows."""
+    """W-0097: a lead is [value, label] pairs taken from the view the page shows, with the names to
+    link as a third part (W-0154)."""
     from src.leads import _lineup, _repertoire, _turnover
 
     songs = [
@@ -416,18 +417,22 @@ def test_page_leads_are_data_read_from_the_views():
     }
     assert _repertoire(views) == [
         ["3", "songs"],
-        ["A", "most played: 5 shows"],
+        ["A", "most played: 5 shows", [["song", "A"]]],
         ["1", "songs played at one show only"],
     ]
     # Songs still played in the last year are not counted as last plays.
     assert _turnover(views) == [
-        ["1970", "most debuts: 2 songs"],
-        ["1980", "most songs played for the last time (before 1995): 1"],
+        ["1970", "most debuts: 2 songs", [["year", "1970"]]],
+        ["1980", "most songs played for the last time (before 1995): 1", [["year", "1980"]]],
     ]
-    assert _lineup(views)[2] == ["X", "longest stint: 900 shows, 1965 to 1995"]
+    assert _lineup(views)[2] == ["X", "longest stint: 900 shows, 1965 to 1995", [["person", "X"]]]
     # A tie for the longest stint names every holder.
     views["lineup"]["stints"].append(["W", "1966-01-01", "1994-01-01", 900])
-    assert _lineup(views)[2] == ["W, X", "longest stint: 900 shows each, 1965 to 1995"]
+    assert _lineup(views)[2] == [
+        "W, X",
+        "longest stint: 900 shows each, 1965 to 1995",
+        [["person", "W"], ["person", "X"]],
+    ]
 
 
 def test_the_oddities_lead_names_the_show_the_page_lists_first():

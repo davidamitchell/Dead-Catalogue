@@ -44,7 +44,6 @@ function tile(parent, label, value, before) {
 }
 
 const describe = (s) => `${s[0]}: ${s[2]}${s[3] ? ", " + s[3] : ""}, ${s[4]} songs${s[5] ? ", released" : ""}`;
-const showHref = (s) => `show.html#${s[0]}${s[1] > 1 ? `-${s[1]}` : ""}`;
 
 // Rule 3: the calendar's days are far smaller than a finger, so it is read by touch-drag-lift.
 // The readout sits in a bar at the top of the screen, or at the bottom when the finger is
@@ -107,7 +106,7 @@ function drawCalendar(year, shows) {
         }
         for (const s of hit.shows) {
           const a = html("a", describe(s), note, "block");
-          a.href = showHref(s);
+          a.href = showHref(s[0], s[1]);
         }
       },
       cancel: () => { readout.style.display = "none"; },
@@ -123,7 +122,7 @@ function drawList(shows) {
   box.replaceChildren();
   for (const s of shows) {
     const a = html("a", describe(s), box, "block");
-    a.href = showHref(s);
+    a.href = showHref(s[0], s[1]);
   }
   document.querySelector("#show-list > summary").textContent = `Every show this year, as a list (${shows.length})`;
 }
@@ -135,8 +134,8 @@ function draw() {
   const prev = state.data.years[String(+year - 1)];
   document.getElementById("year").textContent = year;
   document.getElementById("pick").value = year;
-  document.getElementById("prev").disabled = year === years[0];
-  document.getElementById("next").disabled = year === years[years.length - 1];
+  const step = (y) => y && [`#${y}`, timeNode(y)];
+  drawSteps(document.getElementById("steps"), "year", step(years[years.indexOf(year) - 1]), step(years[years.indexOf(year) + 1]));
   const f = figures(y), p = figures(prev);
   document.getElementById("cal-sub").textContent = `Show days in ${year}, by month`;
   document.getElementById("months-sub").textContent = `Shows per month (count), ${year}`;
@@ -166,7 +165,7 @@ function draw() {
   top.replaceChildren();
   y.top.forEach(([name, n], i) => {
     const tr = html("tr", null, top);
-    html("td", `${i + 1}. ${name}`, tr);
+    html("td", null, tr).append(`${i + 1}. `, songLink(name));
     html("td", `${n} of ${f.shows}`, tr, "num");
   });
 
@@ -179,18 +178,18 @@ function draw() {
   }
 
   document.getElementById("debuts-h").textContent = `Debuts (${y.debuts.length})`;
-  document.getElementById("debuts").textContent = y.debuts.join(", ") || "None.";
+  document.getElementById("debuts").replaceChildren(...(y.debuts.length ? spaced(y.debuts.map(songLink), ", ") : ["None."]));
   const last = years[years.length - 1];
   document.getElementById("lasts-h").textContent = `Last played (${y.lasts.length})`;
-  document.getElementById("lasts").textContent = year === last
-    ? "The data ends this year, so no last plays are counted."
-    : y.lasts.join(", ") || "None.";
+  document.getElementById("lasts").replaceChildren(...(year === last
+    ? ["The data ends this year, so no last plays are counted."]
+    : y.lasts.length ? spaced(y.lasts.map(songLink), ", ") : ["None."]));
 
   const picks = document.getElementById("picks");
   picks.replaceChildren();
   const link = (label, date, venue, number, after = "") => {
     const a = html("a", `${label}: ${date}, ${venue}${after}`, picks, "block");
-    a.href = `show.html#${date}${number > 1 ? `-${number}` : ""}`;
+    a.href = showHref(date, number);
   };
   if (y.oddest) {
     const pct = Math.round(y.oddest[2]);
@@ -207,6 +206,7 @@ async function main() {
     const res = await fetch("data/years.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;
@@ -215,11 +215,14 @@ async function main() {
   const years = Object.keys(state.data.years);
   const pick = document.getElementById("pick");
   for (const y of years) html("option", y, pick).value = y;
-  const wanted = location.hash.slice(1);
-  state.year = years.includes(wanted) ? wanted : "1977";
+  // A link to another year (previous, next, or from another page) moves the address; Back returns.
+  const fromHash = () => {
+    const wanted = location.hash.slice(1);
+    state.year = years.includes(wanted) ? wanted : "1977";
+  };
+  fromHash();
+  window.addEventListener("hashchange", () => { fromHash(); draw(); window.scrollTo(0, 0); });
   pick.onchange = () => { state.year = pick.value; draw(); };
-  document.getElementById("prev").onclick = () => { state.year = years[years.indexOf(state.year) - 1]; draw(); };
-  document.getElementById("next").onclick = () => { state.year = years[years.indexOf(state.year) + 1]; draw(); };
   draw();
   // Redraw only when the width changes: a phone's address bar resizing the height must not end a drag.
   let width = window.innerWidth;
@@ -228,9 +231,10 @@ async function main() {
     width = window.innerWidth;
     drawCalendar(state.year, state.data.years[state.year].shows);
   });
-  document.getElementById("notes").textContent =
+  document.getElementById("notes").replaceChildren(...linkedText(
     "Counts are of shows with a setlist; a song counts once per show. A typical show is the median number of songs. " +
-    "The oddest show is ranked against the shows within a year either side (see Oddities); the most typical is the show whose song-to-song steps fit the rest of the year best (see Song walker).";
+    "The oddest show is ranked against the shows within a year either side (see Oddities); the most typical is the show whose song-to-song steps fit the rest of the year best (see Song walker).",
+    [["page", "Oddities", "oddities.html"], ["page", "Song walker", "walker.html"]]));
 }
 
 main();

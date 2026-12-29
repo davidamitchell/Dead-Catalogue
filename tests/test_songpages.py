@@ -37,7 +37,10 @@ def test_a_song_page_states_the_figures_its_views_define():
     pages = song_pages(SHOWS, SEGMENTS, length_min_song=3, min_expected=3)
     a = pages["a.html"]
     assert "<dt>Shows played</dt><dd>3</dd>" in a
-    assert '<a href="../show.html#1970-01-01"><span>First show, 1970-01-01</span></a>' in a
+    assert (
+        '<dt>First show</dt><dd class="alone"><a href="../shows/1970-01-01.html#a"><time>1970-01-01</time></a></dd>'
+        in a
+    )
     assert "Show opener (2 of 3 plays)" in a  # the slot it most often fills
     assert "6:00 over 3 timed performances" in a  # median of 300, 360, 420 seconds
     # Neighbours skip segments (A > B, and C before A), and link to the song's own page.
@@ -70,7 +73,7 @@ def test_every_performance_gives_its_gap_in_shows_and_in_days():
     # C at 1970-01-01 then 1975-01-01: one show between, 1,826 days.
     assert '<span class="g-shows">1</span><span class="g-days">1826 days</span>' in table
     # The date links to the show with the song marked.
-    assert 'href="../show.html?song=C#1975-01-01"' in table
+    assert 'href="../shows/1975-01-01.html#c"' in table
 
 
 def test_the_landing_page_gives_each_songs_gap_at_the_end_of_the_data():
@@ -96,6 +99,6 @@ def test_a_song_first_played_at_the_second_show_of_a_day_links_that_show():
     late = Show("1969-06-20", 2, "Venue", "Place", (Play("b", "B", "Set 1", False, None),))
     pages = song_pages([early, late, *SHOWS], SEGMENTS, length_min_song=3, min_expected=3)
     assert (
-        '<a href="../show.html#1969-06-20-2"><span>First show, 1969-06-20</span></a>'
+        '<a href="../shows/1969-06-20-2.html#b"><time>1969-06-20</time> (show 2)</a>'
         in (pages["b.html"])
     )

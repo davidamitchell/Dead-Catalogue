@@ -182,7 +182,7 @@ function lists() {
     const w = state.w;
     for (const p of sorted.slice(0, LIST)) {
       const tr = html("tr", null, body);
-      html("td", `${w.songs[p.i]} + ${w.songs[p.j]}`, tr);
+      html("td", null, tr, "names").append(songLink(w.songs[p.i]), " + ", songLink(w.songs[p.j]));
       html("td", `${p.observed} ${p.observed === 1 ? "show" : "shows"}; chance ${p.expected.toFixed(1)}`, tr, "muted");
     }
   }
@@ -206,6 +206,7 @@ async function main() {
     const res = await fetch("data/affinity.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;

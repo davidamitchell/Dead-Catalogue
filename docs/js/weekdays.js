@@ -36,7 +36,11 @@ function main(data) {
   const cb = html("tbody", null, counts);
   perDay.forEach((xs, d) => {
     const tr = html("tr", null, cb);
-    html("td", DAYS[d], tr); html("td", xs.length, tr, "num"); html("td", pct(xs.length / shows.length), tr, "num");
+    html("td", null, tr).append(hereLink(`?day=${DAYS[d].toLowerCase()}`, DAYS[d], () => {
+      pick(d);
+      document.getElementById("songs-head").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+    html("td", xs.length, tr, "num"); html("td", pct(xs.length / shows.length), tr, "num");
     const bar = html("span", null, html("td", null, tr, "barcell"), "bar");
     bar.style.width = `${Math.round(100 * xs.length / most)}%`;
   });
@@ -66,7 +70,7 @@ function main(data) {
     const tb = html("tbody", null, t);
     for (const [i, n] of top) {
       const tr = html("tr", null, tb);
-      html("td", data.songs[i], tr);
+      html("td", null, tr).append(songLink(data.songs[i]));
       html("td", pct(n / xs.length), tr, "num");
       html("td", pct(all.get(i) / shows.length), tr, "num");
     }
@@ -75,8 +79,8 @@ function main(data) {
     list.replaceChildren();
     for (const { s: [date, n, venue] } of xs) {
       const a = html("a", null, html("li", null, list));
-      a.href = `show.html#${date}${n > 1 ? `-${n}` : ""}`;
-      html("span", `${date}${n > 1 ? ` (show ${n})` : ""}`, a);
+      a.href = showHref(date, n);
+      a.append(showWhen(date, n));
       html("span", venue, a, "count");
     }
   }
@@ -89,5 +93,5 @@ function main(data) {
 
 fetch("data/shows.json")
   .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-  .then(main)
+  .then((data) => linksReady.then(() => main(data)))
   .catch((err) => { document.getElementById("notes").textContent = `The data file did not load (${err.message}). Build it with: python -m src.main site`; });

@@ -13,9 +13,7 @@ function html(tag, text, parent, cls) {
   return node;
 }
 
-function years(a, b) {
-  return a.slice(0, 4) === b.slice(0, 4) ? a.slice(0, 4) : `${a.slice(0, 4)} to ${b.slice(0, 4)}`;
-}
+const years = (a, b) => spaced([...new Set([a.slice(0, 4), b.slice(0, 4)])].map(yearLink), " to ");
 
 function matches(names) {
   return !state.find || names.some((n) => n.toLowerCase().includes(state.find));
@@ -35,9 +33,9 @@ function drawSuites() {
     : `No suite has a song matching "${state.find}"`;
   for (const s of rows) {
     const tr = html("tr", null, body);
-    const cell = html("td", null, tr);
+    const cell = html("td", null, tr, "names");
     s.songs.forEach((name, i) => {
-      html("span", name, cell);
+      cell.append(songLink(name));
       if (i < s.songs.length - 1) {
         // The link mark says how often this step was a segue in the suite's shows.
         const share = s.segue_links[i] / s.shows;
@@ -47,7 +45,7 @@ function drawSuites() {
     html("td", String(s.shows), tr, "num");
     const barCell = html("td", null, tr, "barcell");
     html("span", null, barCell, "bar").style.width = `${Math.max(2, Math.round((s.shows / max) * 100))}%`;
-    html("td", years(s.first, s.last), tr);
+    namesIn(html("td", null, tr), years(s.first, s.last));
   }
 }
 
@@ -60,10 +58,11 @@ function drawReturns() {
     : `No return matches "${state.find}"`;
   for (const r of rows.slice(0, LIST)) {
     const tr = html("tr", null, body);
-    html("td", r.song, tr);
+    html("td", null, tr).append(songLink(r.song));
     html("td", String(r.shows), tr, "num");
-    html("td", years(r.first, r.last), tr);
-    html("td", r.between.map(([run, n]) => `${run.join(" > ")} (${n})`).join("; "), tr);
+    namesIn(html("td", null, tr), years(r.first, r.last));
+    const between = html("td", null, tr, "names");
+    r.between.forEach(([run, n], i) => between.append(...spaced(run.map(songLink), " > "), ` (${n})${i < r.between.length - 1 ? "; " : ""}`));
   }
 }
 
@@ -87,6 +86,7 @@ async function main() {
     const res = await fetch("data/suites.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;

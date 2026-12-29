@@ -6,7 +6,8 @@
 const marked = new URLSearchParams(location.search).get("song");
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const ROW = 24;
+// Each song is a link, so on a touch screen its row is a full target (interface-design Rule 1).
+const ROW = matchMedia("(pointer: coarse)").matches ? 60 : 28;
 const state = { data: null, at: 0, ages: null };
 
 // Debut years (W-0119): each song's first year in the data, each show's mean over its songs
@@ -46,21 +47,23 @@ function html(tag, text, parent, cls) {
 function draw() {
   const [date, n, venue, place, released, sets] = state.data.shows[state.at];
   const names = state.data.songs;
-  document.getElementById("title").textContent = `${date}${n > 1 ? ` (show ${n})` : ""} · ${venue}`;
+  document.getElementById("title").replaceChildren(showWhen(date, n), ` · ${venue}`);
   const songs = sets.flatMap(([, rows]) => rows).filter((r) => !r[2]).length;
-  document.getElementById("sub").textContent = `${place}${place ? " · " : ""}${songs} songs${released ? " · officially released (all or part)" : ""}`;
+  document.getElementById("sub").replaceChildren(
+    ...placeNodes(place), `${place ? " · " : ""}${songs} songs${released ? " · officially released (all or part)" : ""}`);
   const stats = document.getElementById("stats");
   stats.replaceChildren();
   const mean = state.ages.means[state.at];
   if (mean !== null) {
-    html("dt", "Average debut year of its songs", stats);
+    html("dt", null, stats).append(link("glossary.html#debut-year", "Average debut year of its songs"));
     html("dd", `${mean.toFixed(1)}, newer than ${percentile(state.ages.sorted, mean)}% of shows`, stats);
   }
   document.getElementById("arcs-sub").textContent = `Songs of ${date} in the order played; arcs join segues and returns`;
   document.getElementById("pick").value = date;
-  document.getElementById("prev").disabled = state.at === 0;
-  document.getElementById("next").disabled = state.at === state.data.shows.length - 1;
-  history.replaceState(null, "", `#${date}${n > 1 ? `-${n}` : ""}`);
+  const step = (s) => s && [`#${showId(s[0], s[1])}`, showWhen(s[0], s[1])];
+  drawSteps(document.getElementById("steps"), "show", step(state.data.shows[state.at - 1]), step(state.data.shows[state.at + 1]));
+  history.replaceState(null, "", `#${showId(date, n)}`);
+  document.getElementById("home").href = `shows/${showId(date, n)}.html`;
 
   const svg = document.getElementById("arcs");
   const W = Math.max(320, Math.round(svg.parentElement.clientWidth));
@@ -104,7 +107,10 @@ function draw() {
       continue;
     }
     el("circle", { cx: x0, cy: r.y, r: 4, fill: r.segment ? "var(--text-secondary)" : "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
-    const t = el("text", { x: x0 + 12, y: r.y + 4, fill: r.segment ? "var(--text-secondary)" : "var(--text-primary)" }, svg);
+    const address = !r.segment && ADDRESSES.songs[names[r.song]];
+    const at = address ? el("a", { href: `${SITE}songs/${address}.html` }, svg) : svg;
+    if (address) el("rect", { x: x0 + 10, y: r.y - ROW / 2, width: W - x0 - 10, height: ROW, fill: "transparent" }, at);
+    const t = el("text", { x: x0 + 12, y: r.y + 4, fill: address ? "var(--link)" : "var(--text-secondary)" }, at);
     t.textContent = names[r.song] + (r.segue ? " >" : "");
     // A song named in the address (?song=, from a song page) is marked: a ring and bold text.
     if (marked && names[r.song] === marked) {
@@ -125,8 +131,8 @@ function onThisDate(date) {
   document.getElementById("otd-head").hidden = same.length === 0;
   for (const [d, k, venue] of same) {
     const a = html("a", null, html("li", null, list));
-    a.href = `#${d}${k > 1 ? `-${k}` : ""}`;
-    html("span", `${d}${k > 1 ? ` (show ${k})` : ""}`, a);
+    a.href = `#${showId(d, k)}`;
+    a.append(showWhen(d, k));
     html("span", venue, a, "count");
   }
 }
@@ -142,6 +148,7 @@ async function main() {
     const res = await fetch("data/shows.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
     state.ages = debuts(state.data);
   } catch (err) {
     document.getElementById("notes").textContent =
@@ -155,20 +162,18 @@ async function main() {
     item.append(label);
   }
   document.getElementById("pick").onchange = (e) => { if (e.target.value) goTo(e.target.value); };
-  document.getElementById("prev").onclick = () => { state.at -= 1; draw(); };
-  document.getElementById("next").onclick = () => { state.at += 1; draw(); };
   document.getElementById("random").onclick = () => { state.at = Math.floor(Math.random() * state.data.shows.length); draw(); };
   const fromHash = () => {
     const [date, n] = location.hash.slice(1).split(/-(?=\d$)/);
     goTo(/^\d{4}-\d{2}-\d{2}$/.test(date || "") ? date : "1977-05-08", n ? +n : undefined);
   };
   fromHash();
-  // A link to another show on this page (On this date) moves the address; Back returns to the last show.
+  // A link to another show on this page (previous, next, On this date) moves the address; Back returns to the last show.
   window.addEventListener("hashchange", () => { fromHash(); window.scrollTo(0, 0); });
   window.addEventListener("resize", () => draw());
   document.getElementById("notes").textContent =
     `${state.data.notes.shows_with_setlist} shows have a setlist; this is the setlist the catalogue chose for each show among its sources. ` +
-    `"Next" and "previous" step through shows with a setlist. Segue marks come from the chosen source; some sources do not record segues.`;
+    `Previous and next step through shows with a setlist. Segue marks come from the chosen source; some sources do not record segues.`;
 }
 
 main();

@@ -166,26 +166,34 @@ function chance(p) {
   return `about 1 in ${Math.round(1 / p).toLocaleString()}`;
 }
 
+const gapShows = (s) => [showLink(s.gap[1]), " to ", showLink(s.gap[2])];
+
+function choose(song) {
+  state.selected = song;
+  keepInAddress("song", song.name);
+  render();
+}
+
 function drawDetail() {
   const box = document.getElementById("detail");
   box.replaceChildren();
   const s = state.selected;
   if (!s) return;
-  html("h2", s.name, box);
+  html("h2", null, box).append(songLink(s.name));
   const facts = [
-    ["First played", s.first],
-    ["Last played", s.last],
+    ["First played", showLink(s.first)],
+    ["Last played", showLink(s.last)],
     ["Shows", String(s.shows)],
-    ["Longest gap", s.gap ? `${s.gap[0]} shows, ${s.gap[1]} to ${s.gap[2]}` : "played once"],
-    [`Bust-outs (back after ${state.data.notes.bust_out_gap} or more shows without it)`, s.back && s.back.length ? s.back.join(", ") : "none"],
-    ["Chance of any gap that long if its plays fell at random (an upper limit)", s.gap ? chance(s.gap[3]) : "not applicable"],
+    [measureLink("longest-absence", "Longest absence"), ...(s.gap ? [`${s.gap[0]} shows, `, ...gapShows(s)] : ["played once"])],
+    [`Bust-outs (back after ${state.data.notes.bust_out_gap} or more shows without it)`, ...(s.back && s.back.length ? spaced(s.back.map((d) => showLink(d)), ", ") : ["none"])],
+    [measureLink("absence-chance", "Chance of any gap that long if its plays fell at random (an upper limit)"), s.gap ? chance(s.gap[3]) : "not applicable"],
   ];
   const table = html("table", null, html("div", null, box, "scroll"));
   const body = html("tbody", null, table);
-  for (const [k, v] of facts) {
+  for (const [k, ...v] of facts) {
     const tr = html("tr", null, body);
-    html("th", k, tr);
-    html("td", v, tr);
+    html("th", null, tr).append(k);
+    namesIn(html("td", null, tr), v);
   }
 }
 
@@ -203,17 +211,18 @@ function drawList() {
       : `Top ${Math.min(LIST_SIZE, state.rows.length)} in this order`
     : `No song matches "${state.find}"`;
   for (const s of state.rows.slice(0, state.sort === "rare" ? RARE_LIST_SIZE : LIST_SIZE)) {
-    const tr = html("tr", null, body, "pick");
-    tr.tabIndex = 0;
-    if (s === state.selected) tr.className = "pick picked";
-    html("td", s.name, tr);
-    html("td", s.shows === 1 ? s.first : `${s.first.slice(0, 4)} to ${s.last.slice(0, 4)}`, tr);
+    const tr = html("tr", null, body, s === state.selected ? "picked" : undefined);
+    const a = hereLink(`?song=${encodeURIComponent(s.name)}`, s.name, () => {
+      choose(s);
+      document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    if (s === state.selected) a.setAttribute("aria-current", "true");
+    html("td", null, tr).append(a);
+    const years = [...new Set([s.first.slice(0, 4), s.last.slice(0, 4)])];
+    namesIn(html("td", null, tr), s.shows === 1 ? [showLink(s.first)] : spaced(years.map(yearLink), " to "));
     html("td", String(s.shows), tr, "num");
-    html("td", s.gap ? `${s.gap[1]} to ${s.gap[2]}` : "played once", tr);
+    namesIn(html("td", null, tr), s.gap ? gapShows(s) : ["played once"]);
     html("td", s.gap ? chance(s.gap[3]) : "", tr);
-    const pick = () => { state.selected = s; render(); };
-    tr.onclick = pick;
-    tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
   }
 }
 
@@ -248,8 +257,12 @@ function drawPager() {
   state.page = Math.min(state.page, pages - 1);
   const first = state.rows.length ? state.page * PAGE + 1 : 0, last = Math.min(state.rows.length, (state.page + 1) * PAGE);
   document.getElementById("page-label").textContent = `Songs ${first} to ${last} of ${state.rows.length}`;
-  document.getElementById("page-prev").disabled = state.page === 0;
-  document.getElementById("page-next").disabled = state.page >= pages - 1;
+  const range = (p) => (p < 0 || p >= pages ? "None" : `${p * PAGE + 1} to ${Math.min(state.rows.length, (p + 1) * PAGE)}`);
+  for (const [id, p] of [["page-prev", state.page - 1], ["page-next", state.page + 1]]) {
+    const b = document.getElementById(id);
+    b.disabled = range(p) === "None";
+    b.lastElementChild.textContent = range(p);
+  }
 }
 
 function render() {
@@ -269,6 +282,7 @@ async function main() {
     const res = await fetch("data/repertoire.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;
@@ -280,15 +294,21 @@ async function main() {
   const find = document.getElementById("find");
   find.oninput = () => { state.find = find.value.trim().toLowerCase(); state.page = 0; render(); };
   // Enter picks the first match, so the detail is reachable from the keyboard.
-  find.onkeydown = (e) => { if (e.key === "Enter" && state.find && state.rows.length) { state.selected = state.rows[0]; render(); } };
+  find.onkeydown = (e) => { if (e.key === "Enter" && state.find && state.rows.length) choose(state.rows[0]); };
   const canvas = document.getElementById("heat");
   canvas.onpointermove = showTip;
   canvas.onpointerleave = () => { document.getElementById("tip").style.display = "none"; };
   canvas.onclick = (evt) => {
     const h = hit(evt);
-    if (h) { state.selected = h.song; render(); document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    if (h) { choose(h.song); document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
   };
-  render();
+  const asked = state.data.songs.find((s) => s.name === askedFor("song"));
+  if (asked) {
+    // Open at the song: its page of the chart in the first order, and its figures.
+    state.page = Math.floor(sorted().indexOf(asked) / PAGE);
+    choose(asked);
+    document.getElementById("detail").scrollIntoView({ block: "nearest" });
+  } else render();
   let pending = null;
   window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(draw, 150); });
   // The canvas bakes colours in, so redraw when the theme changes.

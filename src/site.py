@@ -7,12 +7,13 @@ Two builds of unchanged data write identical bytes. A new view adds one entry to
 
 from __future__ import annotations
 
+import calendar
 import csv
 import json
 import math
 import tempfile
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import closing
 from dataclasses import dataclass, replace
 from itertools import groupby
@@ -22,21 +23,29 @@ from typing import Any
 import yaml
 
 from src.affinity import affinity, segue_pairs
+from src.catalogue import Catalogue
 from src.config import ConfigError
 from src.eras import find_eras
 from src.export import import_all
+from src.grouppages import group_pages, venues
+from src.groups import Kind, months, people, seasons, states
 from src.leads import page_leads
 from src.lineup import keyboard_eras, lineup_changes, split_chance, stints, with_and_without
+from src.markup import Names
+from src.pages import slug, write_pages
+from src.peoplepages import people_pages
+from src.places import load_states
 from src.precedence import load_precedence
 from src.registry import configured_song_identity
 from src.repertoire import BUST_OUT_GAP, bust_outs, song_lives
 from src.runs import find_runs
 from src.schema import connect
 from src.settwo import STAGES, second_set_flow
-from src.showbook import Play, Show, resolved_shows
+from src.showbook import Play, Show, every_show
 from src.showmap import show_map
+from src.showpages import show_pages
 from src.slots import SLOTS, first_set_openers, set_break_handovers, song_slots
-from src.songpages import song_pages, write_song_pages
+from src.songpages import TOP, song_pages
 from src.suites import find_returns, find_suites
 from src.surprise import SurpriseRules, era_ranks, score_shows
 from src.transitions import END, KINDS, START, count_transitions, typical_shows, year_steps
@@ -774,13 +783,19 @@ VIEWS: dict[str, Callable[[list[Show], SiteSettings], dict[str, Any]]] = {
 
 def performed(shows: list[Show], skip_sets: tuple[str, ...]) -> list[Show]:
     """Drop the sets that are not the Grateful Dead's show (a set label containing any of
-    `skip_sets`, such as a soundcheck or an opening act), and shows left with none."""
+    `skip_sets`, such as a soundcheck or an opening act)."""
 
     def kept(label: str) -> bool:
         return not any(word in label.lower() for word in skip_sets)
 
-    out = [replace(s, plays=tuple(p for p in s.plays if kept(p.set_label))) for s in shows]
-    return [s for s in out if s.plays]
+    return [
+        replace(
+            s,
+            plays=tuple(p for p in s.plays if kept(p.set_label)),
+            left_out=tuple(dict.fromkeys(p.set_label for p in s.plays if not kept(p.set_label))),
+        )
+        for s in shows
+    ]
 
 
 def write_view(out_dir: Path, name: str, view: dict[str, Any]) -> Path:
@@ -795,13 +810,19 @@ EXTRACTS = Path("extracts")
 
 
 def site_shows(data_dir: Path, settings: SiteSettings, extracts: Path = EXTRACTS) -> list[Show]:
-    """The resolved shows from the stored exports, without the sets that are not the show."""
+    """The shows with a setlist, which the views are built from."""
+    return [show for show in stored_shows(data_dir, settings, extracts) if show.plays]
+
+
+def stored_shows(data_dir: Path, settings: SiteSettings, extracts: Path = EXTRACTS) -> list[Show]:
+    """Every show in the stored exports, without the sets that are not the show; a show with
+    no setlist left has no plays."""
     with (
         tempfile.TemporaryDirectory() as scratch,
         closing(connect(Path(scratch) / "site.db")) as conn,
     ):
         import_all(conn, data_dir, configured_song_identity())
-        shows = performed(resolved_shows(conn, load_precedence()), settings.skip_sets)
+        shows = performed(every_show(conn, load_precedence()), settings.skip_sets)
     return unidentified(timed(shows, extracts / "durations.csv"), settings.unidentified_prefix)
 
 
@@ -850,21 +871,78 @@ def timed(shows: list[Show], path: Path) -> list[Show]:
     ]
 
 
+def names_with_pages(book: Catalogue, kinds: Sequence[Kind]) -> Names:
+    """Every name and show date that has an address on the site, for the check that a page links
+    them (ADR-0035)."""
+    names = {life.name for life in book.lives.values()}
+    names.update(group.name for kind in kinds for group in kind.groups)
+    names.update(calendar.day_name)
+    names.update(str(year) for year in book.setlists_per_year)
+    return Names(frozenset(names), frozenset(s.date for s in book.every))
+
+
+def links_view(book: Catalogue, by_person: Kind, state_names: Mapping[str, str]) -> dict[str, Any]:
+    """The addresses the view pages link names to (docs/js/links.js)."""
+    return {
+        "songs": {life.name: book.named[song] for song, life in book.lives.items()},
+        "people": {group.name: group.address for group in by_person.groups},
+        "states": {code: [name, slug(name)] for code, name in sorted(state_names.items())},
+    }
+
+
 def build_site_data(data_dir: Path, out_dir: Path, pages_dir: Path | None = None) -> list[Path]:
-    """Write every view's file from the stored exports in `data_dir`, and the song pages
-    into `pages_dir` when given (W-0099, ADR-0032)."""
+    """Write every view's file from the stored exports in `data_dir`, and the resource
+    pages into their folders under `pages_dir` when given (ADR-0032)."""
     settings = load_settings()
-    shows = site_shows(data_dir, settings)
+    every = stored_shows(data_dir, settings)
+    shows = [show for show in every if show.plays]
     views = {name: build(shows, settings) for name, build in VIEWS.items()}
     written = [write_view(out_dir, name, view) for name, view in views.items()]
     written.append(write_view(out_dir, "leads", page_leads(views)))
     if pages_dir is not None:
-        pages = song_pages(
+        book = Catalogue.build(every, settings.surprise.non_song)
+        by_month, by_season = months(book.every), seasons(book.every)
+        state_names = load_states()
+        by_state = states(book.every, state_names)
+        by_person = people(book.every)
+        kinds = [by_month, by_season, by_state]
+        named = names_with_pages(book, [*kinds, by_person])
+        written.append(write_view(out_dir, "links", links_view(book, by_person, state_names)))
+        songs = song_pages(
             shows,
             settings.surprise.non_song,
             settings.length_min_song,
             settings.min_expected_avoided,
             settings.length_min_year,
         )
-        written += write_song_pages(pages_dir, pages)
+        written += write_pages(pages_dir / "songs", songs, named)
+        runs = find_runs(
+            book.every, settings.surprise.non_song, settings.run_max_gap, settings.run_months
+        )
+        written += write_pages(
+            pages_dir / "shows",
+            show_pages(book, runs, kinds, by_person.groups, state_names),
+            named,
+        )
+        written += write_pages(
+            pages_dir / "months",
+            group_pages(book, by_month, [(by_season, None), (by_state, TOP)]),
+            named,
+        )
+        written += write_pages(
+            pages_dir / "seasons",
+            group_pages(book, by_season, [(by_month, None), (by_state, TOP)]),
+            named,
+        )
+        written += write_pages(
+            pages_dir / "states",
+            group_pages(book, by_state, [(by_season, None)], [venues], by_shows=True),
+            named,
+        )
+        spells = stints(shows, settings.lineup_max_absence, settings.lineup_min_stint)
+        written += write_pages(
+            pages_dir / "people",
+            people_pages(book, by_person, spells, settings.lineup_still_months),
+            named,
+        )
     return written

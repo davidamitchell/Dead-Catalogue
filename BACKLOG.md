@@ -74,6 +74,74 @@
   10. Later UI, needing refinement: W-0083 bump chart, W-0091 venues from resolved names, W-0103 song flow, W-0104 chart types (slope chart first; W-0130 opener waffle, then W-0139 set-break handover), the gaps noted on W-0060 to W-0064
   11. Deferred to later phases: W-0105 relationships (needs canonical venues); W-0135 view tests (not UI); W-0127 tagging asks (not UI); enrichment W-0065, W-0068, W-0101; MCP W-0114; Last.fm W-0056, W-0067; phase 1 pipeline items
 
+**Phase 3: home pages for the main things in the catalogue** (started 2026-12-28 by the owner: "New beach and next phase", read as "New branch and next phase"; it does not change the phase 1 completion conditions).
+- **Outcome**: "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc", with "States / Months / Seasons" (owner, 2026-12-20). Songs have theirs (W-0099). This phase gives shows, people, states and provinces, months and seasons theirs (the five the owner put in the next phase, 2026-12-26).
+- **Done when**:
+  1. Each of the five kinds has a landing page listing every one of its members with its show count, and a page for each member with its stats, relationships and at least one chart (a show with no identified songs has nothing to chart).
+  2. Every show the catalogue holds can be reached from its month, its season, its state (or the list of shows with none recorded) and the people named at it, and links back to them.
+  3. Every figure a page shares with an existing view follows that view's definition (ADR-0032).
+  4. Every page passes the interface-design checks at 320px and reads with scripts off.
+- **Rules** carried from phase 2: refocus before each item, thin slices, tests of required behaviour only, a page's purpose is an input and never page text, the lead is numbers, and settings never break the Back button.
+- **Not in this phase**: venues (W-0068, then W-0091) and indoor or outdoor (W-0101). They need canonical venues, which is enrichment, and the owner put enrichment in a later phase (2026-12-21, again 2026-12-26). MCP, Last.fm and the data pipeline are also later.
+- **Order** (groomed 2026-12-28; reason: every other page lists shows, so shows come first; months, seasons and states share one template, simplest rule first):
+  1. W-0142
+  2. W-0145
+  3. W-0146
+  4. W-0144
+  5. W-0143
+  6. W-0154 (owner, 2026-12-28, on seeing the pages)
+  7. W-0155 (same)
+  8. W-0176 (completes W-0155)
+
+**Phase 4: the older pages built complete** (asked for by the owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I'll merge 13"; it follows phase 3; its place against the information map phase is open; not started: it starts on the owner's go; it does not change the phase 1 completion conditions).
+- **Outcome**: the 18 older pages that draw their content by script are built complete, with scripts only for what needs one, and the faults recorded on their items are fixed. The owner said "Yes" to complete pages as the default and to putting the older pages on this backlog (2026-12-28, ADR-0036). The wording here is not his.
+- **Done when**:
+  1. With scripts off, each of the 18 pages holds the figures, names, tables, links and charts it shows when it opens with scripts on. Set two holds its tables for every decade, every show's arcs can be seen at that show's address, and a link to a glossary entry opens at that entry. Search is the exception: it says it needs a script and links to where the same shows can be reached. The key figures on the home page and the songs landing pages are there too.
+  2. Every year and every weekday has its own page holding, with scripts off, what the site shows for it today, and one page lists every year. Every year, show and weekday has one address, which every link on the site uses, and the addresses used before still lead to it.
+  3. With scripts on, everything a reader can do on these pages today still works: filters, orders, settings, find boxes, picking a song, show or date, Random show, paging, and reading a chart by press and hold. A figure the build writes and a script redraws is the same in both.
+  4. The site build checks the markup, the links and the linked names (ADR-0035) of the 18 pages and of every page this phase adds, as it does for the pages it already writes.
+  5. Every fault recorded on W-0157, W-0160, W-0164 (the glossary's Length entry included) and W-0165 is fixed, and W-0157 records whether year pages link their months, with the pages matching it.
+  6. The 18 pages and every page this phase adds pass the interface-design checks at 320px.
+- **Depends on** what the information map phase (below) decides: a page converted here and then merged, dropped or renamed there is work done twice. When the map is agreed, the 18 pages, the addresses and the order here are read again. Which of the two runs first is the owner's to say.
+- **Rules** carried from phase 3: refocus before each item, thin slices, tests of required behaviour only, a page's purpose is an input and never page text, the lead is numbers, and settings never break the Back button.
+- **Not in this phase**: new views or new figures (the year list, and the year and weekday pages, hold what the site shows today); settings and find boxes kept in the address (W-0102); browser tests of the views (W-0135); venues (W-0068, then W-0091) and indoor or outdoor (W-0101); enrichment, MCP, Last.fm and the data pipeline.
+- **Items**: W-0157 to W-0174 are the 18 pages, one each. W-0175, the key figures, is not one of the 18; it is here because those figures are the only part of the home page and the songs landing pages still drawn by script. Every item needs refining before it starts, and how much work each takes has not been looked at.
+- **Order** (reason: Year in review first, as put to the owner; the key figures soon after it, because it settles how the build writes into an existing page; the pages most other pages link to; then the rest, roughly those with the fewest settings first; then the two whose charts may be too large to write into HTML; Search last, because its answer depends on what is typed):
+  1. W-0157 Year in review
+  2. W-0158 What each measure means (the glossary)
+  3. W-0175 key figures on the home page and songs landing pages
+  4. W-0159 Weekdays
+  5. W-0160 One show
+  6. W-0161 Repertoire
+  7. W-0162 Slots
+  8. W-0163 Song walker
+  9. W-0164 Song length
+  10. W-0166 Runs
+  11. W-0165 Lineup
+  12. W-0167 Set two
+  13. W-0168 Suites and returns
+  14. W-0169 Across the years
+  15. W-0170 Turnover
+  16. W-0171 Oddities
+  17. W-0172 Show map
+  18. W-0173 Affinity
+  19. W-0174 Search
+
+**Information map phase** (asked for by the owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking about it, because this is like an information map. And that needs a little bit more thought and research. So we would have to do a couple spikes, some discovery."). It has no number until its place in the order is set. Not started. It does not change the phase 1 completion conditions.
+- **Outcome**: the site is organised by an information map the owner has agreed, and its menu, pages and names follow that map. That sentence is not his wording. What he said (2026-12-29), of the menu: "the menuing is look like it's got no thought put behind it"; of names: "we've named some things with cutesy words", then "song walker, oddities, one show, all those types of things"; and as a guess to check: "I bet you there's a lot of duplication and reorganization that could probably be done".
+- **Covers**: the menu, duplication between pages, how pages are organised, and plain names for pages, headings and labels.
+- **Discovery done when**:
+  1. Both spikes below have handed back what their items ask for.
+  2. The owner has agreed an information map drawn from them: what the site is organised by, where each page belongs, and what each is called. docs/page-register.md matches it.
+  3. The build items that follow from the map are on this backlog, each naming the part of the map it carries out, and this phase has a Done when for the build.
+- **Spikes** (the discovery; W-0179 needs the table from W-0178 before it writes its candidate ways to organise the site, and the rest of the two can run in either order):
+  - W-0178 What the site holds now, how a reader reaches it, where it repeats itself, and which names are not plain
+  - W-0179 What people come to a catalogue like this to find, and how comparable sites are organised
+- **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
+- **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
+- **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
+- **Order**: open. The owner has not said whether this phase, or only its discovery, comes before phase 4.
+
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
 | Source | Hypothesis |
@@ -2379,7 +2447,7 @@ W-0069 spike, 2026-12-19: about 51 of 52 shows from 1970 on have a recording, an
 
 status: needing_refinement
 created: 2026-12-19
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
@@ -2394,6 +2462,7 @@ Owner ask, 2026-12-19: "a view about venues (or maybe a couple of visuals for ve
 - 2026-12-20: Returned to needing_refinement: grouping venue strings needs canonical venues (W-0068), and its result is the venue kind of the resource pages (W-0099), so the two are refined together once W-0068 is decided.
 - 2026-12-22: Dispatch 2026-12-22: held back this run. Grouping venue strings needs canonical venues (W-0068, enrichment), which is outside the UI-only limit.
 - 2026-12-26: This is the venue resource home page item, after W-0068. Sibling resource home pages: W-0142 to W-0146, next phase.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: venues are named and counted on show, state and Year in review pages with no page to go to, and nothing on the site says why. Until this item is built, that stays so unless the pages say that one venue can appear under several names.
 
 ---
 
@@ -2640,7 +2709,7 @@ Owner, 2026-12-20: "Oh and indoor vs outdoor". Spike (2026-12-20): no source wit
 
 status: ready
 created: 2026-12-20
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
@@ -2655,6 +2724,7 @@ Owner, 2026-12-19: "Don't let the user lose their place" and "Don't break the na
 - 2026-12-20: Not ready until the owner picks how back behaves after a selection.
 - 2026-12-21: Refined. Item 6 of the proposals after W-0109 to W-0113 (settings kept in the address, from research/W-0112-owid-chart-settings.md) is folded in here rather than added: page settings (sort, measure, form, window) join the selection, read and written by one shared module. W-0115, W-0116 and W-0120 use that module for their gap setting. First slice: Oddities. Still waits on the owner's choice of back behaviour.
 - 2026-12-26: Back behaviour settled without the owner, on his own rule and the skill: his rule (2026-12-21) "settings must never break the Back button"; interface-design P3 check (b) passes either behaviour (back restores the previous state, or leaves to the page before); every page that keeps state in the address already uses replaceState, so back leaves the page in one press. Kept as is: back leaves in one press. Easy to change later in the one shared module. Ready: one observable result per page, first slice Oddities.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: the Find box on Repertoire leaves no address, and neither do those on Suites, the songs landing page and the glossary, so a filtered list cannot be shared or reloaded. The Outcome's list of settings does not name find boxes; add them when it is started. Choosing a song on Song length, Song walker and Slots leaves no history entry, as settled in the note of 2026-12-26; W-0155 has since made previous and next do the opposite for shows and years, so check that rule for songs too.
 
 ---
 
@@ -3409,6 +3479,8 @@ Moved from W-0060 to W-0064 by the 2026-12-22 audit. Not a UI story; waits until
 ### Notes
 
 - 2026-12-22: Added from the audit of W-0060 to W-0064.
+- 2026-12-28: When this is built, the same browser run can list plain-text names on the view pages; the build check of W-0154 reads only the pages the build writes.
+- 2026-12-28: Each page built complete (ADR-0036, W-0157 to W-0174) comes under the build's checks and needs less of this.
 
 
 ---
@@ -3547,13 +3619,13 @@ Owner, 2026-12-26: "I did want to include the UI IMPROVEMENTS", confirmed (thumb
 
 ## W-0142
 
-status: needing_refinement
+status: done
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-Shows have resource home pages: a shows landing page listing every show, and one page per show written by the site build from the W-0099 template, with its stats, relationships and charts, each linking to related resources and to the existing views.
+Shows have resource home pages, written by the site build from the shared template. The landing page lists every show the catalogue holds, by year. Each show has its own page with its date, venue, place and number of songs; its setlist by set, each identified song linked to its page with its length and how many shows it had been away; a chart of its songs by the year they were first played; and links to the shows before and after it, the other nights of its run, the same date in other years, and One show. A show without a setlist says so. Song pages link to the show pages and the song is marked there.
 
 ### Context
 
@@ -3564,18 +3636,22 @@ Data: 2,362 shows in the stored data, each with a date, setlist variants, venue 
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined with an independent refiner that queried `data/`. 2,362 shows are held; 2,099 have a setlist the views use, 263 do not (no setlist, or only a soundcheck). Decided: list all of them, because the item says every show. Average debut year follows One show; the gap follows the song pages. Tags other than official release are left out, as on One show. Links to months, seasons, states and people are added by those items. The header gains one link per kind as each ships; regrouping the header is not part of this phase.
+- 2026-12-28: Review call: one independent review over all five items, because each changes the same files and what the public site shows.
+- 2026-12-28: Built. Every show held has a page; a check over the whole generated site found every internal link resolves, and every show page links its month, season, state (or the list with none recorded) and the people named at it.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 
 ## W-0143
 
-status: needing_refinement
+status: done
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-People have resource home pages: a people landing page listing every musician, and one page per musician written by the site build from the W-0099 template, with their shows, stints and the songs that arrived and left with them.
+People have resource home pages: a landing page listing every musician named in the catalogue with their show count, and one page per musician with the shows they are named at, their instruments, their share of each year's shows as a chart, their stints as Lineup counts them, the musicians they played alongside, the songs first played and last played during their stints, and every show. Every show the catalogue holds counts as a show; song figures use only the shows with a setlist, and the page gives both numbers.
 
 ### Context
 
@@ -3586,18 +3662,22 @@ Data: personnel facts on 2,354 of 2,362 shows, as 39 distinct musician-and-instr
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined. The Context's open question is answered: one identity per person already exists. The 39 strings are 12 names once the instruments after " - " are taken off, which `src/showbook.py` does; no name has a spelling variant. Songs that arrived and left follow the rule Lineup's keyboard chair uses (first or last show inside a stint; a song played within 12 months of the band's last show has not left). For the four founders that is nearly every song first played; the same rule is kept for all twelve rather than a special case, with the count first and the list closed.
+- 2026-12-28: Review call: the combined review over all five items.
+- 2026-12-28: Built. The counts of songs first and last played match Lineup's keyboard chairs for the five keyboard players checked.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 
 ## W-0144
 
-status: needing_refinement
+status: done
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-States and provinces have resource home pages: a landing page listing each state or province with its show count, and one page per state written by the site build from the W-0099 template, with its shows, years, venues and songs.
+States and provinces have resource home pages: a landing page listing each with its show count, by name and by shows, and one page each with its shows per year as a chart, its seasons, its venues as the sources name them, the songs played most there, the songs played more and less there than the years of its shows would lead one to expect, and every show. The shows with no state or province recorded have a page of their own, so the landing page adds up to every show. Every show the catalogue holds counts as a show; song figures use only the shows with a setlist, and the page gives both numbers.
 
 ### Context
 
@@ -3608,18 +3688,22 @@ Data: 2,279 of 2,362 shows have a location ending in a single two-letter code (5
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined; does not wait for canonical venues (W-0068). Rule for a show's state: the code ending the location that precedence chose (ADR-0020), which settles the 9 conflicts; else the one code the show's other sources agree on; else, when every source gives only a city, the one code the catalogue gives that city at its other shows (Toronto). Codes are turned into names by a table of US states, DC and Canadian provinces in config. No fixes for single cities.
+- 2026-12-28: Review call: the combined review over all five items.
+- 2026-12-28: Built. The city rule reads every source's strings, not only the chosen one, or Toronto stays unsettled. What stays under none recorded is outside North America, apart from Montreal, where no source gives a province.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 
 ## W-0145
 
-status: needing_refinement
+status: done
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-Months have resource home pages: a landing page listing the twelve months with show counts, and one page per month written by the site build from the W-0099 template, with its shows across the years and the songs played most and least in it.
+Months have resource home pages: a landing page listing the twelve months with show counts, and one page per month with its shows per year as a chart, the songs played most in it, the songs played more and less in it than the years of its shows would lead one to expect, the states it was played in most, and every show. Every show the catalogue holds counts as a show; song figures use only the shows with a setlist, and the page gives both numbers.
 
 ### Context
 
@@ -3630,18 +3714,22 @@ Data: every show has a date, so every show falls in a month; held now. Derived a
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined. "Played least" by count is noise: 153 to 248 songs were never played in a given month. So most is shows that played the song, and less than expected is the largest shortfall against what the same years give: for each year, the song's share of that year's shows times the month's shows in that year, summed. This removes the confound W-0065 warns of (a month's songs reflecting the years it was played in), and it needs no minimum. Five songs per list, as on song pages. States are linked when W-0144 ships.
+- 2026-12-28: Review call: the combined review over all five items.
+- 2026-12-28: Built from a template shared with seasons and states.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 
 ## W-0146
 
-status: needing_refinement
+status: done
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 
 ### Outcome
 
-Seasons of the year have resource home pages: a landing page listing the four seasons with show counts, and one page per season written by the site build from the W-0099 template, with its shows and the songs played most and least in it.
+Seasons of the year have resource home pages: a landing page listing the four seasons with show counts, and one page per season from the same template as months, with its three months linked. Every show the catalogue holds counts as a show; song figures use only the shows with a setlist, and the page gives both numbers.
 
 ### Context
 
@@ -3652,6 +3740,10 @@ Data: derived from each show's date; held now. Needs a stated rule for season bo
 ### Notes
 
 - 2026-12-26: Added for the next phase (owner's pick). Not to be built in phase 2.
+- 2026-12-28: Refined. A season is three whole months (winter is December to February), so a season's page adds up to its months' pages and no cut-off day is needed. Every location outside North America is in the northern hemisphere, so no southern rule is needed. A winter's shows are counted in the calendar year they were played, as everywhere else on the site.
+- 2026-12-28: Review call: the combined review over all five items.
+- 2026-12-28: Built from the months' template.
+- 2026-12-28: Combined independent review: Fail with 14 findings (every recomputed figure right; wording, large text and small gaps wrong), all fixed; recheck of the fixed version: Pass. Done.
 
 ---
 
@@ -3815,3 +3907,587 @@ Owner, 2026-12-28, after being told only `main` should publish: "That's not good
 - 2026-12-28: Independent review of the preview version: Pass. Fixed from it: the planning job installs the package it runs, build time limits sit on steps so a hung preview cannot stop `main`, an unreadable page in a preview is reported instead of failing the publish, and the reason to stay on `download-artifact@v4` is stated. Merge with a merge commit: pull request 13 holds this branch's earlier commits. Stays active until the first real run on `main` shows a preview, and one closing removes it.
 - 2026-12-28: Correction: an earlier version of the note above counted about 4 MB for every copy the action saves. Git stores only files that differ: measured, a copy identical to `main` adds nothing and pull request 13's copy adds about 3.4 MB. Owner, after hearing the comparison: "Keep what we have but first I need to see it working". So `Pages` can now be tried from a branch, everything but the publish, and a demo he can open comes before the merge.
 - 2026-12-28: Shown before the merge. The new `Pages` ran on GitHub from this branch (run 52227538079): plan, builds of `main` and pull requests 12 and 13, and assembly all passed in about two minutes; publishing was skipped. A demo the owner can open is made from that run's own output, with pull request 12 taken off the list, then both, by the same code to show the site after a close. Still untested until this is on `main`: the publish step, GitHub starting `Pages` after a check, and GitHub starting it when a pull request closes. Independent review of the trial-run change: Pass.
+
+---
+
+## W-0154
+
+status: done
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+On every page of the site, a name that has a page or an address of its own (a song, a show's date, a musician, a state, a month, a season, a year, a weekday, a measure, another page of the site) is a real link to it, and moving to another thing is done by a link with an address, not by a script on a button or a table row. The site build stops when a page it writes names one of these as plain text.
+
+### Context
+
+Owner, 2026-12-28, on the PR 13 sample pages: "I would think that things that can be linked to should be linked to", and "HTML is a thing, and that href rel a all of those things mean something very deeply". Extends W-0099 and W-0142 to W-0146, whose links covered lists and tables but not the figures beside them. W-0121 gives song addresses. Venues have no page yet (W-0068, then W-0091), so their names stay as text.
+
+### Notes
+
+- 2026-12-28: Added, refined and started in one step. Every page was read in a browser at 390px for plain text naming a thing with an address: about 1,700 places on 19 view pages and the generated pages, among them the first and last show and busiest year on group pages, place and day on show pages, every song name on One show, Set two, Suites, Oddities, Lineup, Slots, Affinity, Across the years and Year in review, and the leads.
+- 2026-12-28: What stays text, by one rule each: a page's own heading and a control's or closed box's label; a chart's scale and subtitle (1965 to 1995 as the range drawn); labels inside a chart read by press and hold, where a mark is smaller than a finger; venue names.
+- 2026-12-28: Selecting something on the same page (a song in Song walker, Slots or Repertoire, a show in Oddities, a run in Runs) becomes a link with an address. A plain tap still changes the view in place without a history entry (W-0102's rule: Back leaves in one press).
+- 2026-12-28: Review call: independent, with W-0155, because it touches every page.
+- 2026-12-28: Independent review: every link resolves; eight faults, all fixed (gap after a year, focus lost after a step, measures in table heads, One show links inside an image role, eras, one small target, settings dropped from a copied address, a place sharing a song's name stopping the build).
+- 2026-12-28: Recheck by the same reviewer: six fixed, two partly (three measure headings, lone links in cells and headings under 60px), three new and small (focus at either end and in Song walker, heading targets). All fixed after it.
+- 2026-12-28: Final recheck: Pass. Two headings it named as leftovers (Length on song pages, Stints on people pages) are linked too. Completed.
+- 2026-12-28: Built. Generated pages: src/pages.py helpers and the `named` check in src/markup.py. View pages: docs/js/links.js with docs/data/links.json; every page script uses it. Read again in a browser with the same script as at the start: what is left as plain text is the exceptions above, plus a year or a name inside a sentence that explains a chart. The build check covers generated pages only; W-0135 has a note for the rest.
+
+---
+
+## W-0155
+
+status: done
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Every previous and next control on the site says what it goes to in words (Previous show, Next show, Previous year, Next year, Previous songs, Next songs), looks the same, and where it goes to another show or year is a link, so Back returns to the one before, as links do everywhere else.
+
+### Context
+
+Owner, 2026-12-28, on the show page's two date buttons: "Yes if th button are next and previous buttons then make it clear", with "Don't make me think", "Follow idioms" and "Be consistent in the site itself but also with the norms people would expect". Until now show pages gave only a date, and One show, Year in review and Repertoire only an arrow.
+
+### Notes
+
+- 2026-12-28: Added, refined and started in one step. Another show or year is another thing, not a setting of the page, so W-0102's rule for settings (no history entries) does not cover it: the links are plain links, as "On this date" on One show already is. Repertoire's pages of a list have no address, so its two stay buttons.
+- 2026-12-28: Review call: with W-0154.
+- 2026-12-28: Built: `steps` in src/pages.py and `drawSteps` in docs/js/links.js give the same markup, wording and look; checked by tapping through One show and Year in review, both ends included, and Back.
+- 2026-12-28: Reviewed and rechecked with W-0154: Pass. Completed.
+
+---
+
+## W-0156
+
+status: done
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The choice to build pages complete, with scripts only for what needs one, is recorded as a decision that extends ADR-0032, and each older page that draws its content by script has its own item, in a working order.
+
+### Context
+
+Owner, 2026-12-28, "Yes", to the question: should complete pages be the default, with scripts only for what needs them, and the older pages go on this backlog. His yes covers the choice and the backlog, not converting any page.
+
+### Notes
+
+- 2026-12-28: Added and started. Each of the 19 pages in docs/ was opened with scripts off and on: 18 draw their content by script, and the home page only its key figures.
+- 2026-12-28: ADR-0036 written; W-0157 to W-0175 added. Link counts are of the 3,292 HTML pages in the site. Review call: self-review only, because it changes text and no page. Completed.
+
+---
+
+## W-0157
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Each year has its own page, written complete by the site build: its figures against the year before, its calendar, songs, debuts, last plays, shows by month, venues and the two shows to hear. A landing page lists every year, and every link to a year on the site opens that year's page.
+
+### Context
+
+Today one page (docs/years.html) draws the year named after the # in its address. Year links across the site use that address, so old addresses need to keep working. Reading the calendar by press and hold still needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: First: proposed to the owner and agreed. 2,811 pages link to it.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: the year menu replaces the address, so Back does not return to the year before, although previous and next do (W-0155); with a page per year, choosing one is following a link. The months on this page are chart labels, which ADR-0035 leaves as text; decide here whether a year page links its months to the month pages.
+
+---
+
+## W-0158
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The glossary's entries are in its HTML with scripts off, and a link to an entry opens at it.
+
+### Context
+
+The entries are held in docs/js/measures.js, which Show map and Turnover also read. The find box still needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 3,282 pages link to an entry, the most of any older page.
+
+---
+
+## W-0159
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Each day of the week has its shows and songs in HTML written by the site build, and every link to a weekday opens there.
+
+### Context
+
+Today docs/weekdays.html draws the day named in its address (?day=sunday). From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 2,365 pages link to it.
+
+---
+
+## W-0160
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Every show's arcs for segues and returning songs can be seen with scripts off, at that show's address.
+
+### Context
+
+Every show already has a complete page (W-0142); docs/show.html adds the arcs, the date picker and the random show. Refinement decides whether the arcs move to the show pages or this page stays. The date picker and random show still need a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 2,100 pages link to it.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: every show has two addresses, shows/<date>.html and show.html#<date>. Every view that names a show links to the second (Weekdays, Year in review, Repertoire, Lineup, Song walker, Show map, Turnover, Song length, Runs, Oddities, Across the years), and so do One show's own previous, next and On this date; generated pages link to the first. Refinement has to end with one address per show that every link uses, with old addresses still working. One show steps only through shows with a setlist, so its next show can differ from the show page's (after 1965-05-05 they differ), and an address for a show with no setlist opens another show without saying so. The date picker and Random show also replace the address, so Back does not return to the show before, although previous and next do (W-0155).
+
+---
+
+## W-0161
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Repertoire's chart and list, in the order the page opens with, are in its HTML with scripts off.
+
+### Context
+
+The order, the find box and the detail of a picked song are settings. Song pages already hold that detail (W-0099). From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 824 pages link to it.
+
+---
+
+## W-0162
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Slots' tables of the commonest songs in each slot, and its charts for what the page opens with, are in its HTML with scripts off.
+
+### Context
+
+The song, the opener year and the set one closer are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 823 pages link to it.
+
+---
+
+## W-0163
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+For the song the page opens with, Song walker's lists of what comes before, after and never after are in its HTML with scripts off, and so is the most typical show of each year.
+
+### Context
+
+The song, the range of years, the order and the chain between two songs are settings. Song pages already list a song's commonest neighbours (W-0099). From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 823 pages link to it.
+
+---
+
+## W-0164
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+For the song the page opens with, Song length's chart, its longest and shortest performances and the share timed are in its HTML with scripts off.
+
+### Context
+
+The song and the chart's form are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: 369 pages link to it.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: once a point or a year in the chart is picked, the line under the chart drops the song's name and with it the link to its page. archive.org and deadlyarchive are named as sources with no link (the glossary's Length entry names archive.org the same way).
+
+---
+
+## W-0165
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Lineup's stints, changes, keyboard chair and with-and-without figures are in its HTML with scripts off.
+
+### Context
+
+Reading the stints chart and including songs played once still need a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: No filter but one, so nearly all of it is the same for every reader.
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: the notes name Ron McKernan by his nickname, Pigpen, as plain text, although he has a page. The link should name him in a way a reader can match to that page.
+
+---
+
+## W-0166
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Runs' figures by decade, its chart and its longest runs are in its HTML with scripts off.
+
+### Context
+
+Reading the chart by press and hold still needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: No filters; the chart is its only control.
+
+---
+
+## W-0167
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Set two's tables for every decade can be read with scripts off.
+
+### Context
+
+The decade is the page's one setting. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: One setting with few values.
+
+---
+
+## W-0168
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The suites and the returns, in the order the page opens with, are in its HTML with scripts off.
+
+### Context
+
+The order and the find box are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Tables, with an order and a find box.
+
+---
+
+## W-0169
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Across the years' charts and tables, as the page opens, are in its HTML with scripts off.
+
+### Context
+
+The calendar's colour, the rank song, and the years and unit of Rise and fall are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Six sections, several with their own setting.
+
+---
+
+## W-0170
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Turnover's charts and tables, as the page opens, are in its HTML with scripts off.
+
+### Context
+
+The period and unit of In and out and the river's measure are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Five sections, several with their own setting.
+
+---
+
+## W-0171
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Oddities' ranked list, as the page opens, is in its HTML with scripts off.
+
+### Context
+
+The measure, the form, hiding fragments and the detail of a picked show are settings. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Several settings that change the whole page.
+
+---
+
+## W-0172
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Show map's map, eras and nearest lineup changes are in its HTML with scripts off.
+
+### Context
+
+Reading the map by press and hold still needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: The map marks about 2,000 shows, so its size in HTML needs checking first.
+
+---
+
+## W-0173
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Affinity's matrix for all years, and its most together and most apart pairs, are in its HTML with scripts off.
+
+### Context
+
+The range of years and leaving out pairs that segue are settings, and the matrix is worked out again in the browser for each range. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: The matrix has 100 songs each way, so its size in HTML needs checking first.
+
+---
+
+## W-0174
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+With scripts off, Search says it needs a script and links to the songs, shows and years, where the same shows can be reached.
+
+### Context
+
+The answer depends on what the reader types, so the search itself needs a script. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added (owner's yes, 2026-12-28). How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: Last: the page that most needs a script.
+
+---
+
+## W-0175
+
+status: needing_refinement
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The key figures at the top of the home page and of the songs landing pages are in their HTML with scripts off.
+
+### Context
+
+Both pages are otherwise complete. docs/js/lead.js draws the figures from data/leads.json; the older pages use it too, and their items cover theirs. From ADR-0036.
+
+### Notes
+
+- 2026-12-28: Added. How much work it takes has not been looked at.
+- 2026-12-28: Place in the order: after Year in review, which has to settle how the build writes into a page in docs/.
+
+---
+
+## W-0176
+
+status: done
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+Previous and next sit in the same place on show pages, One show and Year in review: directly under the page's heading, above everything else about the show or year.
+
+### Context
+
+Owner, 2026-12-28: "Be consistent in the site itself but also with the norms people would expect". W-0155 gave the controls the same words, look and behaviour, not the same place. Repertoire's paging stays above the chart it pages.
+
+### Notes
+
+- 2026-12-28: Reported by reviewers of the Skills repository on this site, checked in a browser against the current pages: on show pages the controls come after the facts; on One show and Year in review they come before them. The reviews of W-0155 did not compare positions. Ready: one observable result. Not started.
+- 2026-12-28: Started. Every page that has the controls was listed first: the show pages, One show, Year in review, and Repertoire, whose two page through a list and stay above the chart they page. One show had its line of place and song count between the heading and the controls, so that moves below them too. Review call: independent, asked for by the coordinator.
+- 2026-12-28: Built and compared side by side at 320px, 390px, 200% text and desktop: the same place, gap, width and wording on all three. Independent review: Pass. Three smaller differences it found are fixed with it: the controls' text did not grow with large text on One show and Repertoire, Year in review kept its scroll position after a step where the show pages start at the top, and ADR-0035 did not say where Repertoire's paging sits. Completed.
+
+---
+
+## W-0177
+
+status: done
+created: 2026-12-28
+updated: 2026-12-28
+
+### Outcome
+
+The older pages (W-0157 to W-0174) and the key figures (W-0175) are in a defined next phase, with its outcome, Done when, what is not in it, and order, and nothing in the backlog or the docs says they have no phase.
+
+### Context
+
+Owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I'll merge 13". Scheduling only: no page is converted.
+
+### Notes
+
+- 2026-12-28: Added and started. Phase 4 replaces "Later UI: pages built complete", which had no phase; the order is unchanged. W-0175 is included although it is not one of the 18, on the coordinator's reading. Review call: independent, asked for by the coordinator.
+- 2026-12-28: Independent review: Pass with fixes. It found that Done when asked for less than the items do (every decade on Set two, every show's arcs, the year and weekday pages, glossary links, picking and paging) and that two phrases credited the owner with more than he said. All of its points are taken in; the changes were then checked by the author, not reviewed again. Completed.
+
+---
+
+## W-0178
+
+status: needing_refinement
+created: 2026-12-29
+updated: 2026-12-29
+
+### Outcome
+
+A write-up in research/ answers: what does each page of the site hold now, how does a reader reach it, where do pages repeat each other, and which names do not say plainly what the thing is? It hands back one table with a row for every kind of page and every section on it (the question it answers, the thing it is about, and any other place that answers the same question), one list of the ways to each page (what the menu and the home page list and in what order, and which kinds of page link to it), and one list of every page name, heading and label that is not plain, with why, and what a rename would do to the page's address and the links to it.
+
+### Context
+
+Owner, 2026-12-29: "I bet you there's a lot of duplication and reorganization that could probably be done", and of names, "song walker, oddities, one show, all those types of things". Discovery for the information map phase. The purposes in docs/page-register.md are the input for the question each page answers; the owner kept 17 of them on 2026-12-26, and we read his later words as reopening how the pages are organised and named. His yardstick (2026-12-28): "Don't make me think", "Follow idioms", "Be consistent in the site itself but also with the norms people would expect" (W-0155).
+
+### Notes
+
+- 2026-12-29: Added. Not started: it waits for the owner's go.
+- 2026-12-29: Bounds: it reports overlaps and names; it does not decide what to merge, drop or rename. Proposed test for a plain name, for the owner to correct: a term Dead listeners use counts as plain where it is their ordinary word. Old addresses have to keep working whatever is renamed.
+- 2026-12-29: Seen while preparing, on the build of d1918b6 in a browser emulating an iPhone 13; a starting point, not the finding. The menu is one row of 22 links, 2,037px wide on a 390px screen, with 3 links wholly visible. It does not stay on screen when the page scrolls. On Repertoire the link for the current page is off screen. Setlist search, Weekdays and Measures are not in the menu. The home page lists 24 pages under "Explorations", in a different order from the menu.
+- 2026-12-29: Seen in the same look, overlaps to check: a song's neighbours, place in the show and lengths are on its own page and on Song walker, Slots and Song length; a show is on its own page and on One show (W-0160); stints are on the people pages and on Lineup; debuts are on Year in review and Turnover. One thing under two names: the menu says Show map where the page says Show map and eras, and Suites where the page says Suites and returns; the page called Measures is at glossary.html; "longest gap" on Songs is "longest absence" on Repertoire.
+
+---
+
+## W-0179
+
+status: needing_refinement
+created: 2026-12-29
+updated: 2026-12-29
+
+### Outcome
+
+A write-up in research/ answers: what do people, the owner first, come to a catalogue like this to find, and how do comparable sites organise and name the same kinds of thing? It hands back the list of what people come for, each with its evidence (the owner's own asks included, tagged by kind of use as W-0127 describes) and with how many taps it takes to reach from this site's home page on a phone, and a comparison of how at least five comparable sites arrange their top level, their menu on a phone and their names, ending with two to four candidate ways to organise this site and what each would make easy and hard.
+
+### Context
+
+Owner, 2026-12-29: "this is like an information map. And that needs a little bit more thought and research." Discovery for the information map phase. Builds on research/W-0111-kinds-of-use.md (his four kinds of use, and tagging his past asks as a way to find what he comes for), research/W-0106 and research/W-0108 (how phish.net structures and links its data). His yardstick is on W-0178.
+
+### Notes
+
+- 2026-12-29: Added. Not started: it waits for the owner's go.
+- 2026-12-29: Bounds: it hands back candidates and what they cost; choosing one is the owner's.
+- 2026-12-29: Seen while preparing, in a browser emulating an iPhone 13; a starting point, not the finding. jerrybase.com has five top entries: Events, Songs, Musicians and Bands, Venues, Releases. baseball-reference.com opens a Menu button onto Players, Teams, Seasons, Leaders, Scores and more. setlist.fm has a Show Menu button. dead.net lists shows by venue and by year. relisten.net refused the visit. phish.net's robots.txt blocks Anthropic crawlers, so use W-0108 instead of visiting.
+- 2026-12-29: Published guidance found: "Navigation is not a site map and does not need to list every part of your service" (GOV.UK Design System, https://design-system.service.gov.uk/patterns/navigate-a-service/); "Failing to indicate the current location is probably the single most common mistake we see on website menus" (Nielsen Norman Group, https://www.nngroup.com/articles/menu-design/). Neither is a measured result. interface-design leaves out two general claims as unproven: that a hidden menu always hurts phone use, and that broad, shallow menus are always better.
+
+---
+
+## W-0180
+
+status: done
+created: 2026-12-29
+updated: 2026-12-29
+
+### Outcome
+
+The information map is a separate phase on this backlog, with its outcome in the owner's words where there are any, two discovery spikes that each name their question and what they hand back, no build items, and its order left open; phase 4 says what it depends on.
+
+### Context
+
+Owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking about it". Backlog text only: no menu, page or name changes, and no spike starts.
+
+### Notes
+
+- 2026-12-29: Added and started. His message just before, about the menu and names, was first read as work for the current change; nothing had been changed for it. Review call: independent, asked for by the coordinator.
+- 2026-12-29: Independent review: Pass with fixes. All its points are taken in: the spikes were called independent and are not; how a reader reaches each page was missing; the owner's own asks were not named as evidence; some notes leaned towards an answer; and his words were joined or stretched in three places. The changes were then checked by the author, not reviewed again. Completed.

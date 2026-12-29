@@ -10,7 +10,7 @@ superseded_by: ""
 
 ## Status
 
-Proposed 2026-12-21 with W-0099 (song pages). Amends ADR-0029: the site build now writes pages as well as data files.
+Proposed 2026-12-21 with W-0099 (song pages). Amends ADR-0029: the site build now writes pages as well as data files. Amended by ADR-0034 (2026-12-28): `--pages` now names the folder that holds every group's pages (default `docs`), the template lives in `src/pages.py`, and the other groups' folders are gitignored too. Extended to every page of the site by ADR-0036 (2026-12-28).
 
 ## Context
 

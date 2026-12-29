@@ -93,7 +93,7 @@ function drawMap() {
     const p = nearest(evt);
     if (!p) return;
     state.picked = p.s;
-    document.getElementById("picked").textContent = `Picked: ${p.s[0]} · ${p.s[2]}${p.s[3] ? ", " + p.s[3] : ""}`;
+    document.getElementById("picked").replaceChildren("Picked: ", showLink(p.s[0], p.s[1]), ` · ${p.s[2]}${p.s[3] ? ", " : ""}`, ...placeNodes(p.s[3]));
     drawMap();
   };
   const key = document.getElementById("key");
@@ -137,14 +137,15 @@ function drawEras() {
   body.replaceChildren();
   for (const [start, end, shows] of eras) {
     const tr = html("tr", null, body);
-    html("td", `${start} to ${end}`, tr);
+    html("td", null, tr, "names").append(yearLink(start), " to ", yearLink(end));
     html("td", String(shows), tr, "num");
     const near = lineup
       .map(([date, joined, left]) => ({ date, joined, left, gap: Math.round(day(date) - day(`${start}-01`)) }))
       .sort((a, b) => Math.abs(a.gap) - Math.abs(b.gap))[0];
-    const who = [...near.joined.map((m) => `${m} joins`), ...near.left.map((m) => `${m} leaves`)].join("; ");
+    const who = [...near.joined.map((m) => [m, "joins"]), ...near.left.map((m) => [m, "leaves"])]
+      .flatMap(([m, did], i) => [i ? "; " : ", ", personLink(m), ` ${did}`]);
     const when = near.gap === 0 ? "the same day" : `${Math.abs(near.gap)} ${Math.abs(near.gap) === 1 ? "day" : "days"} ${near.gap > 0 ? "after" : "before"} the era starts`;
-    html("td", `${near.date}, ${who}: ${when}`, tr, Math.abs(near.gap) > 180 ? "muted" : null);
+    html("td", null, tr, Math.abs(near.gap) > 180 ? "names muted" : "names").append(showLink(near.date), ...who, `: ${when}`);
   }
 }
 
@@ -161,10 +162,11 @@ function drawHow() {
   document.getElementById("how-counted").textContent =
     `${state.data.shows.length} of the ${n.shows_with_setlist} shows with a setlist have at least ${n.min_songs} songs and are placed. ` +
     `For the eras, each month's share of shows that played each song.`;
-  document.getElementById("how-compared").textContent =
+  document.getElementById("how-compared").replaceChildren(...linkedText(
     `Each pair of shows: distance is 1 minus the share of songs they have in common, flattened to two dimensions (classical scaling). ` +
     `Each month against the months around it: an era ends where the mix shifts most (PELT on the months' principal components). ` +
-    `Lineup changes are dated at the show where they happened (see Lineup); gaps are measured from the first of the era's month.`;
+    `Lineup changes are dated at the show where they happened (see Lineup); gaps are measured from the first of the era's month.`,
+    [["page", "Lineup", "lineup.html"]]));
   const settings = document.getElementById("how-settings");
   settings.replaceChildren();
   for (const line of [
@@ -181,7 +183,8 @@ function drawHow() {
   list.replaceChildren();
   for (const id of ["map-distance", "era"]) {
     const m = MEASURES.find((x) => x.id === id);
-    const dt = html("dt", m.name, list);
+    const dt = html("dt", null, list);
+    dt.append(measureLink(id, m.name));
     dt.id = `how-${id}`;
     html("dd", `${m.counts} High: ${m.high} Low: ${m.low}`, list);
   }
@@ -202,6 +205,7 @@ async function main() {
     const res = await fetch("data/showmap.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;

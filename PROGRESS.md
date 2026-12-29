@@ -442,10 +442,28 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 - Independent review of iterations 11 to 16: soundcheck and opening sets now left out everywhere, runs count nights, smaller fixes.
 - Iteration 17: song durations from archive.org track lengths (W-0090, ADR-0031) and the Song length view (W-0066); Skills bumped to PR #47; no page scrolls sideways at 320px.
 
+## 2026-12-28 — Phase 3: home pages for shows, months, seasons, states and people (W-0142 to W-0146)
+
+- Owner: "New beach and next phase", read as a new branch and the next phase. Recorded phase 3 with its outcome and Done when, refined the five items with an independent refiner, and ordered them shows first.
+- Built a page per show and landing pages for shows, months, seasons, states and provinces, and people, from one template (ADR-0034). The build now checks every generated page's markup before writing it. Song pages link to the show pages.
+
 ## 2026-12-28 — Switch the live site to a development branch (W-0153)
 
 - Owner wants to switch publishing to a development branch easily. The label `live` on an open pull request now does it; the fixed exception for PR 11's branch is gone. `src/live_ref.py` picks the commit, the `Pages` workflow runs only on `main`, and `live-label.yml` starts it when the label or the labelled branch changes. ADR-0033 records the choice. The switch runs for real only once it is on `main`.
 
+## 2026-12-28 — Every name with a page is a link; previous and next say so (W-0154, W-0155)
+
+- Every generated page and every view page now links the songs, shows, musicians, states, months, seasons, years and weekdays it names, and a heading that is a glossary measure links to its entry (ADR-0035). The site build stops on a generated page that leaves one as plain text; the view pages are drawn in the browser, so the build cannot check them (W-0135).
+- Picking a song, show, run or weekday on a view is a link with its own address. Previous and next are links in words with the date or year they go to, from one control.
+
 ## 2026-12-28 — Previews replace the live label (W-0153)
 
 - Owner chose previews of each open pull request over switching the live site to a branch, so the `live` label, its workflows and `src/live_ref.py` are removed before they reached `main`. `src/previews.py` plans and assembles one site: `main` at the root, each open pull request under `preview/`, and a Preview page in the menu while something is open. Tried locally with `main` and the two open pull requests; the workflows themselves run only once on `main`. ADR-0033 rewritten.
+
+## 2026-12-28 — Phase 4 defined: the older pages built complete (W-0177)
+
+- Owner: "Schedule the 18older pages fixes into a defined phase then I'll merge 13". Phase 4 in `BACKLOG.md` now holds the 18 older pages (W-0157 to W-0174) and the key figures (W-0175), with an outcome, Done when, exclusions and the order they already had. No page is converted; it starts on the owner's go.
+
+## 2026-12-29 — Information map phase defined (W-0180)
+
+- Owner: "Let's put that into a separate phase now that I'm thinking about it, because this is like an information map." The phase in `BACKLOG.md` covers the menu, duplication between pages, how they are organised, and plain names. It opens with two spikes (W-0178, W-0179); build items wait until he has agreed a map. Its order against phase 4 is open.

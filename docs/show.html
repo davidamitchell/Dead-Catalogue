@@ -11,6 +11,11 @@
   <header class="site"><nav>
     <a href="index.html">Dead Catalogue</a>
     <a href="songs/index.html">Songs</a>
+    <a href="shows/index.html">Shows</a>
+    <a href="people/index.html">People</a>
+    <a href="states/index.html">States</a>
+    <a href="months/index.html">Months</a>
+    <a href="seasons/index.html">Seasons</a>
     <a href="years.html">Year in review</a>
     <a href="across.html">Across the years</a>
     <a href="show.html" aria-current="page">One show</a>
@@ -29,23 +34,24 @@
   </nav></header>
   <main>
     <div class="controls">
-      <button type="button" class="step" id="prev" aria-label="Previous show">‹</button>
       <label class="check">Show <input type="date" id="pick" min="1965-01-01" max="1995-12-31"></label>
-      <button type="button" class="step" id="next" aria-label="Next show">›</button>
       <button type="button" class="step text" id="random">Random show</button>
     </div>
     <h1 id="title">One show</h1>
+    <nav class="steps" id="steps" aria-label="Previous and next show"></nav>
     <p class="muted" id="sub"></p>
     <dl class="stats" id="stats"></dl>
     <div class="key" id="key"></div>
     <p class="chart-sub" id="arcs-sub"></p>
-    <section class="chart" aria-label="Arc diagram of the show"><svg id="arcs" role="img"></svg></section>
+    <section class="chart" aria-label="Arc diagram of the show"><svg id="arcs" role="group"></svg></section>
     <h2 id="otd-head" hidden>On this date</h2>
     <ul class="links" id="otd"></ul>
+    <ul class="links"><li><a id="home" href="shows/index.html"><span>This show's page: setlist with gaps, musicians, run</span></a></li></ul>
     <ul class="links"><li><a href="weekdays.html"><span>Shows by weekday</span></a></li></ul>
     <div class="notes" id="notes"></div>
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
+  <script src="js/links.js"></script>
   <script src="js/show.js"></script>
 </body>
 </html>

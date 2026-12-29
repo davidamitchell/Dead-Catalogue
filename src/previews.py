@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from src.songpages import page
+from src.pages import page
 
 Api = Callable[[str], Any]
 

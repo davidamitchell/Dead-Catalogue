@@ -9,6 +9,9 @@ New entries go under `## [Unreleased]` at the top. On release, move them to a da
 
 ## [Unreleased]
 
+- Every song, show date, musician, state, month, season, year and weekday named on the site is a link to its page, and a figure, chart or column headed by a glossary measure links to its entry. The site build stops when a page it writes leaves one as plain text (ADR-0035, W-0154). A song, show, run or weekday picked on a view has its own address, so it can be shared.
+- Moving to the show or year before or after reads "Previous show" and "Next show" with the date it goes to, the same way and in the same place, under the heading, on every page (W-0155, W-0176).
+- Home pages for every show, musician, state or province, month and season (`docs/shows/`, `docs/people/`, `docs/states/`, `docs/months/`, `docs/seasons/`), each with a landing page and linked to one another and to the song pages. Song pages now link to the show pages. `python -m src.main site --pages` names the folder that holds them all (it was the songs folder).
 - Previews: while a pull request is open, the site has a Preview page listing it, with its own copy of the site under `preview/pr-<number>/`; both go when it closes (ADR-0033, W-0153).
 - Set two (`docs/settwo.html`, `docs/data/settwo.json`): by decade, the commonest second-set openers, songs into Drums and Space, songs out of them, and closers.
 - Song length (`docs/lengths.html`, `docs/data/lengths.json`): per song, the median and 10th to 90th percentile length per year, or every timed performance as a beeswarm, from archive.org track lengths (`python -m src.main durations`, ADR-0031, W-0090).

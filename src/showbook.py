@@ -37,25 +37,47 @@ class Show:
     """Musicians named in the show's personnel facts (any source); empty when none."""
     tags: frozenset[str] = frozenset()
     """Tags from the show's facts (any source), such as official-release or fm-broadcast."""
+    personnel: frozenset[str] = frozenset()
+    """The personnel facts as given: a musician, then " - " and their instruments when named."""
+    left_out: tuple[str, ...] = ()
+    """Labels of the sets left out because they are not the band's show, such as a session."""
+    locations: frozenset[str] = frozenset()
+    """The location as each source gives it; `location` is the one precedence chose."""
+
+    @property
+    def key(self) -> tuple[str, int]:
+        return self.date, self.number
+
+    @property
+    def year(self) -> int:
+        return int(self.date[:4])
+
+    @property
+    def month(self) -> int:
+        return int(self.date[5:7])
 
 
-def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
-    """Every show that has a setlist, in date order, with its chosen setlist and venue."""
+def musician(personnel: str) -> str:
+    """The musician a personnel fact names, without the instruments."""
+    return personnel.split(" - ")[0].strip()
+
+
+def every_show(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
+    """Every show the catalogue holds, in date order; a show without a setlist has no plays."""
     chosen = chosen_setlists(conn, rules.fields.get("setlist", []))
     places: dict[tuple[str, int], dict[str, str]] = {}
     for row in resolve(conn, rules):
         if row.field in ("venue", "location"):
             places.setdefault((row.show_date, row.show_number), {})[row.field] = row.value
     names = dict(conn.execute("SELECT song_id, name FROM songs"))
-    musicians: dict[tuple[str, int], set[str]] = {}
+    personnel: dict[tuple[str, int], set[str]] = {}
     tags: dict[tuple[str, int], set[str]] = {}
+    locations: dict[tuple[str, int], set[str]] = {}
+    into = {"personnel": personnel, "tag": tags, "location": locations}
     for date, number, field, value in conn.execute(
-        "SELECT show_date, show_number, field, value FROM facts WHERE field IN ('personnel', 'tag')"
+        "SELECT show_date, show_number, field, value FROM facts WHERE field IN ('personnel', 'tag', 'location')"
     ):
-        if field == "personnel":
-            musicians.setdefault((date, number), set()).add(value.split(" - ")[0].strip())
-        else:
-            tags.setdefault((date, number), set()).add(value)
+        into[field].setdefault((date, number), set()).add(value)
     plays: dict[tuple[str, int], list[Play]] = {}
     for date, number, source, version, label, raw, song_id, segue in conn.execute(
         "SELECT show_date, show_number, source_id, content_hash, set_label, song_raw, song_id,"
@@ -73,9 +95,11 @@ def resolved_shows(conn: sqlite3.Connection, rules: Precedence) -> list[Show]:
             number,
             places.get((date, number), {}).get("venue", ""),
             places.get((date, number), {}).get("location", ""),
-            tuple(rows),
-            frozenset(musicians.get((date, number), ())),
+            tuple(plays.get((date, number), ())),
+            frozenset(musician(x) for x in personnel.get((date, number), ())),
             frozenset(tags.get((date, number), ())),
+            personnel=frozenset(personnel.get((date, number), ())),
+            locations=frozenset(locations.get((date, number), ())),
         )
-        for (date, number), rows in sorted(plays.items())
+        for date, number in sorted(conn.execute("SELECT show_date, show_number FROM events"))
     ]

@@ -11,6 +11,11 @@
   <header class="site"><nav>
     <a href="index.html">Dead Catalogue</a>
     <a href="songs/index.html">Songs</a>
+    <a href="shows/index.html">Shows</a>
+    <a href="people/index.html">People</a>
+    <a href="states/index.html">States</a>
+    <a href="months/index.html">Months</a>
+    <a href="seasons/index.html">Seasons</a>
     <a href="years.html">Year in review</a>
     <a href="across.html">Across the years</a>
     <a href="show.html">One show</a>
@@ -32,7 +37,7 @@
     <div class="lead" id="lead" data-page="lineup" role="group" aria-label="Key figures"></div>
     <details class="how about"><summary>About this page</summary><p class="lede">Who was in the band at each show, read from the personnel facts. Each change is dated at the show where it happened, and each keyboard chair shows the songs that arrived and left while that player sat in it.</p></details>
 
-    <h2>Stints</h2>
+    <h2><a href="glossary.html#stint">Stints</a></h2>
     <p class="muted">One row per musician; each bar runs from a stint's first show to its last. Tap a bar for its dates.</p>
     <p class="chart-sub" id="stints-sub">Each musician's stints, first show to last (dates), 1965 to 1995</p>
     <section class="chart"><svg id="stints" role="img"></svg></section>
@@ -53,13 +58,14 @@
     <div class="tiles" id="tiles"></div>
     <p id="compare-lede" class="muted"></p>
     <div class="scroll"><table>
-      <thead><tr><th>Song</th><th class="num">With</th><th class="num">Without</th><th class="num">Chance</th></tr></thead>
+      <thead><tr><th>Song</th><th class="num">With</th><th class="num">Without</th><th class="num"><a href="glossary.html#split-chance">Chance</a></th></tr></thead>
       <tbody id="compare"></tbody>
     </table></div>
 
     <div class="notes" id="notes"></div>
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
+  <script src="js/links.js"></script>
   <script src="js/mark.js"></script>
   <script src="js/lineup.js"></script>
   <script src="js/hold.js"></script>

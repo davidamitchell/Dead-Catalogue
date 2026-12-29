@@ -87,9 +87,7 @@ function row(body, e, other, max, segueKnown) {
   if (other === START || other === END) {
     html("span", state.data.songs[other], name, "muted");
   } else {
-    const b = html("button", state.data.songs[other], name, "link");
-    b.type = "button";
-    b.onclick = () => walk(other);
+    name.append(walkLink(other));
   }
   if (e.via) html("span", `via segment ${Math.round((100 * e.via) / e.count)}%`, name, "tag");
   html("td", String(e.count), tr, "num");
@@ -105,8 +103,8 @@ function draw() {
   const after = state.from.get(s) || [];
   const max = Math.max(1, ...before.map((e) => e.count), ...after.map((e) => e.count));
   const name = state.data.songs[s];
-  document.getElementById("before-h").textContent = `Comes before ${name}`;
-  document.getElementById("after-h").textContent = `${name} goes to`;
+  document.getElementById("before-h").replaceChildren("Comes before ", songLink(name));
+  document.getElementById("after-h").replaceChildren(songLink(name), " goes to");
   for (const [id, edges, side] of [["before", before, "a"], ["after", after, "b"]]) {
     const body = document.getElementById(id);
     body.replaceChildren();
@@ -119,22 +117,20 @@ function draw() {
   const never = document.getElementById("never");
   never.replaceChildren();
   const avoided = (state.view.avoided[s] || []).slice(0, LIST);
-  document.getElementById("never-h").textContent = `${name} never goes to`;
-  document.getElementById("never-note").textContent = !state.view.showsWith[s]
+  document.getElementById("never-h").replaceChildren(songLink(name), " never goes to");
+  document.getElementById("never-note").replaceChildren(...linkedText(!state.view.showsWith[s]
     ? `Not played ${state.yFrom} to ${state.yTo}.`
     : avoided.length
     ? `Songs never played straight after ${name}, although chance would expect at least ${state.data.notes.min_expected_avoided}. Chance here does not know a song's place in the set, so two closers count as avoiding each other.`
-    : `No song is missing that chance would expect at least ${state.data.notes.min_expected_avoided} times.`;
+    : `No song is missing that chance would expect at least ${state.data.notes.min_expected_avoided} times.`, [["song", name]]));
   for (const [b, expected] of avoided) {
     const tr = html("tr", null, never);
     const cell = html("td", null, tr);
-    const btn = html("button", state.data.songs[b], cell, "link");
-    btn.type = "button";
-    btn.onclick = () => walk(b);
+    cell.append(walkLink(b));
     html("td", `chance expects ${expected.toFixed(1)}, seen 0`, tr, "muted");
   }
   const trail = document.getElementById("trail");
-  trail.textContent = state.trail.length > 1 ? `Walk: ${state.trail.map((i) => state.data.songs[i]).join(" → ")}` : "";
+  trail.replaceChildren(...(state.trail.length > 1 ? ["Walk: ", ...spaced(state.trail.map(walkLink), " → ")] : []));
   for (const b of document.querySelectorAll("[data-order]")) b.setAttribute("aria-pressed", String(b.dataset.order === state.order));
   const n = state.data.notes;
   document.getElementById("notes").textContent =
@@ -142,6 +138,18 @@ function draw() {
     `Segue share comes from sources that record segues; a few shows come from sources that do not, so shares are slightly low. ` +
     `"× chance" is observed against the null; patterns here are observed, not tested.`;
   drawChain();
+}
+
+// A song's name as a link that walks to it: ?song= is its address on this page. A row whose name
+// matched no song has no page and no address that would last, and still walks.
+function walkLink(i) {
+  return hereLink(`?song=${encodeURIComponent(state.data.songs[i])}`, state.data.songs[i], () => {
+    walk(i);
+    keepInAddress("song", state.data.songs[i]);
+    // Walking from further down the page brings the song's neighbours into view.
+    const heading = document.getElementById("before-h");
+    if (heading.getBoundingClientRect().top < 0) heading.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 function walk(song) {
@@ -189,9 +197,7 @@ function drawChain() {
     return;
   }
   found.path.forEach((i, k) => {
-    const b = html("button", state.data.songs[i], box, "link");
-    b.type = "button";
-    b.onclick = () => walk(i);
+    box.append(walkLink(i));
     if (k < found.path.length - 1) box.append(" → ");
   });
   box.append(` (${found.path.length - 1} ${found.path.length === 2 ? "step" : "steps"}; about 1 in ${Math.round(2 ** found.cost).toLocaleString()} for a random walk from the first song to take exactly this route)`);
@@ -201,21 +207,19 @@ function drawTypical() {
   const t = state.data.typical;
   const n = state.data.notes;
   document.getElementById("typical-note").textContent =
-    `For each year, the show of at least ${n.typical_min_songs} songs whose song-to-song steps were likeliest given that year's other shows. Tap a year for its setlist. A year with few shows has a weak model.`;
+    `For each year, the show of at least ${n.typical_min_songs} songs whose song-to-song steps were likeliest given that year's other shows. Open a show's setlist to walk from it. A year with few shows has a weak model.`;
   const body = document.getElementById("typical");
   body.replaceChildren();
   for (const [year, s] of Object.entries(t)) {
-    const tr = html("tr", null, body, "pick");
-    tr.tabIndex = 0;
-    html("td", year, tr);
-    const cell = html("td", `${s.date} · ${s.venue}${s.place ? ", " + s.place : ""}`, tr);
+    const tr = html("tr", null, body);
+    html("td", null, tr).append(yearLink(year));
+    const cell = html("td", null, tr);
+    html("div", null, cell, "names").append(showLink(s.date, s.n), ` · ${s.venue}${s.place ? ", " : ""}`, ...placeNodes(s.place));
+    const detail = html("details", null, cell);
+    html("summary", "Setlist", detail);
+    const byName = (name) => { const i = state.data.songs.indexOf(name); return i > END ? walkLink(i) : name; };
+    for (const [label, songs] of s.sets) html("div", `${label}: `, detail, "names").append(...spaced(songs.map(byName), ", "));
     html("td", String(s.shows_that_year), tr, "num");
-    const detail = html("div", null, cell, "muted");
-    detail.hidden = true;
-    for (const [label, songs] of s.sets) html("div", `${label}: ${songs.join(", ")}`, detail);
-    const toggle = () => { detail.hidden = !detail.hidden; };
-    tr.onclick = toggle;
-    tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
   }
 }
 
@@ -224,6 +228,7 @@ async function main() {
     const res = await fetch("data/transitions.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;
@@ -241,7 +246,7 @@ async function main() {
   const pick = document.getElementById("pick");
   pick.onchange = () => {
     const i = byName.get(pick.value.trim().toLowerCase());
-    if (i !== undefined) { state.trail = []; walk(i); }
+    if (i !== undefined) { state.trail = []; walk(i); keepInAddress("song", state.data.songs[i]); }
   };
   for (const b of document.querySelectorAll("[data-order]")) b.onclick = () => { state.order = b.dataset.order; draw(); };
   // The window of years, kept in the address (?from=&to=) without adding history entries.
@@ -275,10 +280,11 @@ async function main() {
     if (i !== undefined) { state.to = i; drawChain(); }
   };
   drawTypical();
-  // Start on the most played song.
+  // Start on the song in the address, or the most played one.
   const sw = state.view.showsWith;
   const busiest = sw.reduce((best, n, i) => (i > END && n > sw[best] ? i : best), END + 1);
-  walk(busiest);
+  const asked = state.data.songs.indexOf(askedFor("song"));
+  walk(asked > END ? asked : busiest);
 }
 
 main();

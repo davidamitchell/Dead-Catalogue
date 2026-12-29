@@ -21,7 +21,6 @@ function html(tag, text, parent, cls) {
 }
 
 const mins = (s) => { const t = Math.round(s); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
-const showHref = (p) => `show.html#${p[0]}${p[3] > 1 ? `-${p[3]}` : ""}`;
 const yearOf = (d) => +d.slice(0, 4) + (+d.slice(5, 7) - 1) / 12 + (+d.slice(8, 10) - 1) / 365;
 
 function draw() {
@@ -100,8 +99,9 @@ function draw() {
   };
   const show = (h) => {
     const box2 = document.getElementById("picked");
-    box2.replaceChildren(h.text);
-    if (h.p) { box2.append(" "); const a = html("a", "Open the show", box2); a.href = showHref(h.p); }
+    // The text opens with the show's date, or with the year.
+    const at = h.text.indexOf(":");
+    box2.replaceChildren(h.p ? showLink(h.p[0], h.p[3]) : yearLink(h.text.slice(0, at)), h.text.slice(at));
     markSelected(svg, { cx: h.px, cy: h.py, r: 5, fill: h.fill || "var(--series-1)" }, h.p ? h.p[0] : h.text.split(":")[0], W, H);
   };
   const kept = hits.find((h) => h.p && h.p === state.picked);
@@ -118,9 +118,9 @@ function draw() {
   svg.setAttribute("aria-label", `${song.name}: length per year, ${pts.length} timed performances`);
   const key = document.getElementById("picked");
   if (!state.picked) {
-    key.textContent = state.mode === "band"
-      ? `${song.name}: ${pts.length} timed performances. The line is each year's median, the band the 10th to 90th percentile; press and hold, then drag along the line to read each year.`
-      : `${song.name}: ${pts.length} timed performances. Orange ones segued into the next song, so their track may include the transition; open rings ran longer than the axis. Press and hold, then drag across the chart to read each one; lift to keep it.`;
+    key.replaceChildren(songLink(song.name), state.mode === "band"
+      ? `: ${pts.length} timed performances. The line is each year's median, the band the 10th to 90th percentile; press and hold, then drag along the line to read each year.`
+      : `: ${pts.length} timed performances. Orange ones segued into the next song, so their track may include the transition; open rings ran longer than the axis. Press and hold, then drag across the chart to read each one; lift to keep it.`);
   }
 }
 
@@ -131,8 +131,7 @@ function drawExtremes() {
   const rows = pts.length > 10 ? [...pts.slice(0, 5), ...pts.slice(-5)] : pts;
   rows.forEach((p, i) => {
     const tr = html("tr", null, body);
-    const a = html("a", p[0], html("td", null, tr, "nowrap"));
-    a.href = showHref(p);
+    html("td", null, tr).append(showLink(p[0], p[3]));
     html("td", mins(p[1]), tr, "num");
     html("td", `${i < 5 && pts.length > 10 ? "longest" : pts.length > 10 ? "shortest" : ""}${p[2] ? " (segued)" : ""}`, tr, "muted");
   });
@@ -167,6 +166,7 @@ async function main() {
     const res = await fetch("data/lengths.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;

@@ -81,7 +81,6 @@ label.check { display: inline-flex; gap: 0.4rem; align-items: center; min-height
 .chart svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
 .chart canvas { display: block; touch-action: manipulation; }
 input.find { font: inherit; font-size: 16px; padding: 0.3rem 0.5rem; border: 1px solid var(--control); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
-tr.picked { background: var(--surface-2); }
 .axis text { fill: var(--text-secondary); font-size: 12px; }
 .axis line, .axis path { stroke: var(--rule); }
 .grid line { stroke: var(--grid); }
@@ -95,11 +94,9 @@ tr.picked { background: var(--surface-2); }
 /* Chart subtitle (W-0123): names the measure, unit and period; never a finding. */
 .chart-sub { color: var(--text-secondary); font-size: 1rem; margin: 0.25rem 0 0.5rem; }
 table { border-collapse: collapse; width: 100%; font-size: 16px; }
-th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
 th { font-weight: 600; color: var(--text-secondary); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-tr.pick { cursor: pointer; }
-tr.pick:hover, tr.pick[aria-selected="true"] { background: var(--surface-2); }
 .notes { color: var(--text-secondary); font-size: 16px; border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 0.5rem; }
 .bar { display: inline-block; height: 8px; border-radius: 0 4px 4px 0; background: var(--series-1); vertical-align: middle; }
 .tag { font-size: 16px; border: 1px solid var(--control); border-radius: 4px; padding: 0 0.3rem; margin-left: 0.3rem; color: var(--text-secondary); }
@@ -162,10 +159,11 @@ button.q { font-size: 16px; min-width: 44px; min-height: 44px; border: 1px solid
 details.how { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: 0.5rem; }
 details.how summary { font-weight: 600; padding: 0.7rem 0; cursor: pointer; }
 details.how h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
-/* Resource pages (W-0099): written by the build into docs/songs/. Lists are tap targets of
+/* Resource pages (W-0099): written by the build into docs/songs/, docs/shows/ and so on. Lists are tap targets of
    78px (interface-design Rules 1 and 2: 60px, plus 18px where they reach the screen edge);
    text is 16px (Rule 6). */
 main.res { font-size: 1rem; }
+main.res h1 { overflow-wrap: anywhere; }
 main.res table { font-size: 1rem; }
 .crumb { margin: 0.5rem 0 0; }
 .crumb a { display: inline-flex; align-items: center; min-height: 78px; min-width: 78px; }
@@ -174,7 +172,7 @@ ul.links li { border-bottom: 1px solid var(--rule); }
 ul.links a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; min-height: 78px; color: var(--text-primary); text-decoration: none; }
 ul.links a span:first-child { color: var(--link); min-width: 0; overflow-wrap: anywhere; }
 ul.links a span { min-width: 0; }
-ul.links .count { color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; }
+ul.links .count { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 nav.sorts { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
 nav.sorts a { display: inline-flex; align-items: center; justify-content: center; min-height: 78px; padding: 0 1rem; border: 1px solid var(--control); border-radius: 8px; color: var(--text-primary); text-decoration: none; }
 nav.sorts a[aria-current] { border-color: var(--text-primary); font-weight: 600; }
@@ -224,7 +222,6 @@ details > summary::before { content: "▸"; margin-right: 0.5rem; }
 details[open] > summary::before { content: "▾"; }
 button.link { color: var(--link); min-height: 78px; display: inline-flex; align-items: center; }
 button.q { min-width: 60px; min-height: 60px; border-radius: 30px; }
-tr.pick td { height: 78px; }
 ul.pages { list-style: none; padding: 0; }
 ul.pages li { margin-bottom: 0.75rem; color: var(--text-secondary); }
 ul.pages li > a:first-child { display: flex; align-items: flex-end; min-height: 78px; padding-bottom: 0.25rem; box-sizing: border-box; font-weight: 600; }
@@ -252,10 +249,10 @@ ol.sl-rows svg { display: block; width: 100%; height: 24px; }
 .waffle .w-row.other .w-sq i { background: var(--text-secondary); }
 
 /* Each page's lead (W-0097): its key figures, first on the page. */
-.lead { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.25rem 1.5rem; margin: 0.5rem 0 0.75rem; }
+.lead { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 0.25rem 1.5rem; margin: 0.5rem 0 0.75rem; }
 .lead-item { padding: 0.35rem 0; border-top: 1px solid var(--rule); }
 .lead-item strong { display: block; font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
-.lead-item span { display: block; font-size: 16px; color: var(--text-secondary); }
+.lead-item > span { display: block; font-size: 16px; color: var(--text-secondary); }
 details.about { margin: 0 0 1rem; border-top: 0; padding-top: 0; }
 details.about p.lede { margin-top: 0.5rem; }
 
@@ -263,3 +260,44 @@ details.about p.lede { margin-top: 0.5rem; }
 .rank-readout { position: fixed; left: 0; right: 0; z-index: 10; padding: 0.75rem 1rem; background: var(--surface-2); border-top: 1px solid var(--text-secondary); border-bottom: 1px solid var(--text-secondary); font-weight: 600; display: none; }
 .rank-readout.top { top: 0; }
 .rank-readout.bottom { bottom: 0; }
+
+/* Show pages (W-0142): set names divide the setlist; a song reached from its own page is marked. */
+table.setlist th[scope="rowgroup"] { padding-top: 1.25rem; color: var(--text-primary); }
+table.middle td { vertical-align: middle; }
+table.middle td a, table.middle td:first-child a { display: inline-flex; align-items: center; padding-top: 0; }
+table.setlist td:first-child a { white-space: normal; }
+table.setlist tr:target { background: var(--surface-2); outline: 2px solid var(--text-primary); outline-offset: -2px; font-weight: 700; }
+/* A long row that wraps keeps its two parts together. */
+ul.links a { row-gap: 0; align-content: center; }
+
+/* Links on every name that has a page (W-0154) and previous and next (W-0155). A link alone in
+   a fact or a lead is a full target; links in running text or a list of names stay in the line,
+   with room between the lines. */
+dl.stats dt a, dl.stats dd.alone > a, th a, main :is(h2, h3, dt) > a[href*="glossary.html"], #compare-title a, .lead-item strong > a { display: inline-flex; align-items: center; min-height: 60px; min-width: 60px; }
+dl.stats { align-items: center; }
+.names, td.names { line-height: 2.25; }
+td.names a { display: inline; min-height: 0; min-width: 0; white-space: normal; }
+abbr { text-decoration: none; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25em), 1fr)); gap: 0.5rem; margin: 0.5rem 0; }
+.step-link { display: flex; flex-direction: column; justify-content: center; min-height: 78px; padding: 0.5rem 0.75rem; border: 1px solid var(--control); border-radius: 8px; color: var(--text-primary); background: var(--surface-1); text-decoration: none; font: inherit; text-align: left; min-width: 0; overflow-wrap: anywhere; }
+.step-link:last-child { text-align: right; }
+a.step-link strong { color: var(--link); }
+button.step-link { cursor: pointer; }
+button.step-link strong { color: var(--link); }
+span.step-link, button.step-link:disabled { color: var(--text-secondary); border-color: var(--rule); cursor: default; }
+button.step-link:disabled strong { color: inherit; }
+td a { white-space: normal; }
+time { white-space: nowrap; }
+.w-name a, .multiple-name a, .sl-head a, ul.links span.row a { display: inline-flex; align-items: center; min-height: 60px; min-width: 60px; }
+#arcs a { cursor: pointer; }
+#arcs a text { text-decoration: underline; }
+#song-head a, #detail h2 a { display: inline-flex; align-items: center; min-height: 60px; min-width: 60px; }
+nav.steps a.step-link { color: var(--text-primary); }
+/* Large text: a long name breaks rather than pushing the page sideways. */
+.names { overflow-wrap: break-word; }
+/* A date moves to the next line whole, and breaks only when it is wider than its column. */
+dl.stats time { display: inline-block; max-width: 100%; white-space: normal; text-decoration: inherit; }
+td.names { min-width: 8.5em; }
+#list-rows td:last-child { min-width: 14em; }
+/* The same size on every page, and it follows the text size the reader sets. */
+.steps .step-link { font-size: max(1rem, 16px); }

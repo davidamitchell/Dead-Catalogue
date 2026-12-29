@@ -39,6 +39,12 @@ function colour(i, k) {
 
 function pct(n, d) { return `${Math.round((n / d) * 100)}%`; }
 
+// A song's name as a link that shows it below: ?song= is its address on this page.
+function pickLink(name) {
+  const song = state.data.songs.find((s) => s.name === name);
+  return song ? hereLink(`?song=${encodeURIComponent(name)}`, name, () => pick(song)) : songLink(name);
+}
+
 function drawLeaders() {
   const box = document.getElementById("leaders");
   box.replaceChildren();
@@ -56,10 +62,9 @@ function drawLeaders() {
     const body = html("tbody", null, table);
     for (const { song, n } of ranked) {
       const tr = html("tr", null, body, song === state.song ? "sel" : undefined);
-      const b = html("button", song.name, html("td", null, tr), "link");
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(song === state.song));
-      b.onclick = () => pick(song);
+      const a = pickLink(song.name);
+      if (song === state.song) a.setAttribute("aria-current", "true");
+      html("td", null, tr).append(a);
       html("td", String(n), tr, "num");
       html("td", `${pct(n, song.plays)} of its plays`, tr, "muted");
     }
@@ -70,7 +75,7 @@ function drawSong() {
   const song = state.song;
   const min = state.data.notes.min_plays;
   const slots = used();
-  document.getElementById("song-head").textContent = song.name;
+  document.getElementById("song-head").replaceChildren(songLink(song.name));
   const t = totals(song);
   document.getElementById("song-summary").textContent = song.plays < min
     ? `Only ${song.plays} plays, too few to say where it belonged.`
@@ -90,7 +95,7 @@ function drawSong() {
   for (const [year, counts] of Object.entries(song.years)) {
     const n = counts.reduce((x, y) => x + y, 0);
     const row = html("div", null, yearRows, "b-year");
-    html("strong", `${year}: ${n} ${n === 1 ? "play" : "plays"}`, row);
+    html("strong", null, row).append(yearLink(year), `: ${n} ${n === 1 ? "play" : "plays"}`);
     if (n < min) {
       html("div", `Fewer than ${min} plays, so left blank.`, row, "muted");
       continue;
@@ -130,7 +135,7 @@ function drawSong() {
   rows.replaceChildren();
   for (const [year, counts] of Object.entries(song.years)) {
     const tr = html("tr", null, rows);
-    html("td", year, tr);
+    html("td", null, tr).append(yearLink(year));
     for (const i of slots) html("td", String(counts[i]), tr, "num");
   }
 }
@@ -153,7 +158,7 @@ function drawOpeners(year) {
   const rows = [...named.map(([name, c]) => [name, c, false]), ...(other ? [[`${rest.length} other ${rest.length === 1 ? "song" : "songs"}`, other, true]] : [])];
   for (const [name, c, isOther] of rows) {
     const row = html("div", null, box, isOther ? "w-row other" : "w-row");
-    html("div", `${name}: ${c} of ${total} (${pct(c, total)})`, row, "w-name");
+    html("div", null, row, "w-name").append(isOther ? name : pickLink(name), `: ${c} of ${total} (${pct(c, total)})`);
     const sq = html("div", null, row, "w-sq");
     sq.setAttribute("aria-hidden", "true");
     for (let k = 0; k < c; k++) html("i", null, sq);
@@ -162,6 +167,7 @@ function drawOpeners(year) {
 
 function pick(song) {
   state.song = song;
+  keepInAddress("song", song.name);
   drawLeaders();
   drawSong();
   document.getElementById("song-head").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -172,6 +178,7 @@ async function main() {
     const res = await fetch("data/slots.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;
@@ -223,7 +230,7 @@ async function main() {
     body.replaceChildren();
     for (const [b, n, e] of rows.slice(0, HANDOVER_ROWS)) {
       const tr = html("tr", null, body);
-      html("td", b, tr);
+      html("td", null, tr).append(pickLink(b));
       html("td", String(n), tr, "num");
       html("td", e > 0 ? `${(n / e).toFixed(1)}×` : "", tr, "num muted");
     }
@@ -235,9 +242,11 @@ async function main() {
     drawHandover();
   };
   drawHandover();
-  state.song = state.data.songs[0];
+  const wanted = state.data.songs.find((s) => s.name === askedFor("song"));
+  state.song = wanted || state.data.songs[0];
   drawLeaders();
   drawSong();
+  if (wanted) document.getElementById("song-head").scrollIntoView({ block: "start" });
   const n = state.data.notes;
   document.getElementById("notes").textContent =
     `From ${n.shows_with_setlist} shows with a setlist. The first song of a show is its opener whatever its set; any song in an encore set is an encore; ` +

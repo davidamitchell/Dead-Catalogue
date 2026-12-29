@@ -45,7 +45,7 @@ function draw() {
     const max = Math.max(1, ...rows.map((r) => r[1]));
     for (const [name, n] of rows) {
       const tr = html("tr", null, body);
-      html("td", name, tr);
+      html("td", null, tr).append(songLink(name));
       html("td", `${Math.round((n / base) * 100)}%`, tr, "num");
       html("span", null, html("td", null, tr, "barcell"), "bar").style.width = `${Math.round((n / max) * 100)}%`;
     }
@@ -58,6 +58,7 @@ async function main() {
     const res = await fetch("data/settwo.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
+    await linksReady;
   } catch (err) {
     document.getElementById("notes").textContent =
       `The data file did not load (${err.message}). Build it with: python -m src.main site`;

@@ -11,6 +11,11 @@
   <header class="site"><nav>
     <a href="index.html">Dead Catalogue</a>
     <a href="songs/index.html">Songs</a>
+    <a href="shows/index.html">Shows</a>
+    <a href="people/index.html">People</a>
+    <a href="states/index.html">States</a>
+    <a href="months/index.html">Months</a>
+    <a href="seasons/index.html">Seasons</a>
     <a href="years.html">Year in review</a>
     <a href="across.html">Across the years</a>
     <a href="show.html">One show</a>
@@ -37,7 +42,7 @@
     <div class="pair" id="footprint"></div>
     <details><summary>Table view</summary>
       <div class="scroll"><table>
-        <thead><tr><th>Year</th><th class="num">Shows</th><th class="num">Songs played</th><th class="num">In 20 shows</th><th class="num">Effective number</th><th class="num">Changed from year before</th></tr></thead>
+        <thead><tr><th>Year</th><th class="num">Shows</th><th class="num">Songs played</th><th class="num"><a href="glossary.html#songs-in-20">In 20 shows</a></th><th class="num"><a href="glossary.html#effective-songs">Effective number</a></th><th class="num"><a href="glossary.html#changed">Changed from year before</a></th></tr></thead>
         <tbody id="footprint-rows"></tbody>
       </table></div>
     </details>
@@ -75,13 +80,15 @@
     <p class="chart-sub" id="survival-sub"></p>
     <section class="chart"><svg id="survival" role="img"></svg></section>
 
-    <h2>Gaps between plays</h2>
+    <h2><a href="glossary.html#gap-between-plays">Gaps between plays</a></h2>
     <p class="muted">How many shows with a setlist fell between one play of a song and its next.</p>
     <div class="scroll"><table><tbody id="gaps"></tbody></table></div>
 
     <div class="notes" id="notes"></div>
     <ul class="links"><li><a href="glossary.html"><span>What each measure means</span></a></li></ul>
   </main>
+  <script src="js/links.js"></script>
+  <script src="js/measures.js"></script>
   <script src="js/turnover.js"></script>
   <script src="js/inout.js"></script>
   <script src="js/hold.js"></script>
