@@ -480,3 +480,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-30 — What others say is performed (W-0182)
 
 - Owner: "Let's see what others use", for the word that finishes "a performance of ___". `research/W-0182-what-others-say-is-performed.md` compares rights societies, web and library vocabularies, setlist and Dead reference sites, jazz, folk, classical and Indian classical usage, and the band. It recommends "piece" with a tighter definition and says where that is weak. Nothing is adopted.
+
+## 2026-12-30 — Who belongs to a band (W-0183)
+
+- Owner said yes to having the rule for belonging worked out, with what sources claim kept as evidence only. `research/W-0183-who-belongs-to-a-band.md` proposes one, says who decides, and runs it on Hornsby, Constanten, Donna Jean Godchaux, Hart, Hunter, Welnick, Haynes and Mayer. Nothing is adopted.

@@ -4549,7 +4549,7 @@ Owner, 2026-12-30: "What we need is "... a performance of xxx" something meaning
 
 ## W-0183
 
-status: active
+status: done
 created: 2026-12-30
 updated: 2026-12-30
 
@@ -4564,3 +4564,6 @@ The owner agreed that relations need rules, and that whether one band carries on
 ### Notes
 
 - 2026-12-30: Added, refined and started. Two rules were put to him before this and neither was taken up: that the person and the band both say they have joined, and a regular place in the lineup over a sustained period. Both are ours and are tested as candidates. Review call: independent, on the final version, because "carries on" rests on this rule.
+- 2026-12-30: done. `research/W-0183-who-belongs-to-a-band.md`. Proposed rule: a person belongs to a band when the two have taken each other on with no end in view; it lasts until the person leaves, is let go or dies, or the band ends. The two of them decide, at the time; later words are evidence. Out: Hornsby, and Hart from 1971 to 1974. In: Constanten, Donna Jean Godchaux, Hunter, Welnick, Mayer. Not settled: Warren Haynes in The Dead.
+- Independent check: the first version failed (the rule as worded did not settle Hornsby, left out death, and cut a Welnick quote that bears on who decides). The rule was reworded and the same reviewer passed the revised version with four small fixes, which were made as advised and not read again.
+- Nothing is adopted. The rule is the owner's to accept or change.
