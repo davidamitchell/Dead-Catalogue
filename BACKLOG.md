@@ -140,6 +140,7 @@
   - W-0181 How others have said what exists in live music, and what covers both Casey Jones and Drums and Space (added 2026-12-30, when the owner put choosing a way aside to start from the ontology; its place in this phase is ours, not his)
   - W-0182 What word others use in "a performance of a ___", and what it lets in and keeps out (added 2026-12-30, on the owner's "Let's see what others use"; its place in this phase is ours, not his)
   - W-0183 When a person belongs to a band, as opposed to performing with it (added 2026-12-30, on the owner's yes to having the rule worked out; its place in this phase is ours, not his)
+  - W-0184 The whole ontology on one page: each concept and relation, its rule, and where the parts contradict each other (added 2026-12-30, once the owner had gone through the concepts one at a time; its place in this phase is ours, not his)
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
@@ -4567,3 +4568,23 @@ The owner agreed that relations need rules, and that whether one band carries on
 - 2026-12-30: done. `research/W-0183-who-belongs-to-a-band.md`. Proposed rule: a person belongs to a band when the two have taken each other on with no end in view; it lasts until the person leaves, is let go or dies, or the band ends. The two of them decide, at the time; later words are evidence. Out: Hornsby, and Hart from 1971 to 1974. In: Constanten, Donna Jean Godchaux, Hunter, Welnick, Mayer. Not settled: Warren Haynes in The Dead.
 - Independent check: the first version failed (the rule as worded did not settle Hornsby, left out death, and cut a Welnick quote that bears on who decides). The rule was reworded and the same reviewer passed the revised version with four small fixes, which were made as advised and not read again.
 - Nothing is adopted. The rule is the owner's to accept or change.
+
+---
+
+## W-0184
+
+status: active
+created: 2026-12-30
+updated: 2026-12-30
+
+### Outcome
+
+One page, `docs/ontology.md`, holds every concept and relation the owner has gone through: what a performance is of, show, band, how one band relates to another, person, belonging, a person's part in a performance, venue, order within a show, writing, recordings and hearing. Each has its rule, the cases that test it, and its standing (agreed, put to him, or open). What he typed appears as quotes and everything else is marked as proposed wording. Contradictions between the parts are listed and left unresolved. An independent check of the final version is recorded here. Concepts and relations only: no data model, schema, page of the site, menu, or statement about what data is held.
+
+### Context
+
+The owner went through the concepts one at a time on 2026-12-30, in chat and on a voice call, answering short proposals. Most of the definitions are not his wording. Three things were still open when this was added: who belongs to a band (W-0183 proposes a rule), which word to use for the thing performed, and where an unnamed jam belongs. Follows W-0181 to W-0183. It replaces the name-based definition of "piece" that W-0182 recommended.
+
+### Notes
+
+- 2026-12-30: Added, refined and started. It goes in `docs/` because it is reference that is not a decision; no ADR, because nothing in the repository changes to follow it yet. Review call: independent, on the final version, because later work would build on it.
