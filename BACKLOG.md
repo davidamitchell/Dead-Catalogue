@@ -137,10 +137,10 @@
 - **Spikes** (the discovery; W-0179 needs the table from W-0178 before it writes its candidate ways to organise the site, and the rest of the two can run in either order):
   - W-0178 What the site holds now, how a reader reaches it, where it repeats itself, and which names are not plain
   - W-0179 What people come to a catalogue like this to find, and how comparable sites are organised
-  - W-0181 How others have said what exists in live music, and what covers both Casey Jones and Drums and Space (added 2026-12-30, when the owner put choosing a way aside to start from the ontology; its place in this phase is ours, not his)
-  - W-0182 What word others use in "a performance of a ___", and what it lets in and keeps out (added 2026-12-30, on the owner's "Let's see what others use"; its place in this phase is ours, not his)
-  - W-0183 When a person belongs to a band, as opposed to performing with it (added 2026-12-30, on the owner's yes to having the rule worked out; its place in this phase is ours, not his)
-  - W-0184 The whole ontology on one page: each concept and relation, its rule, and where the parts contradict each other (added 2026-12-30, once the owner had gone through the concepts one at a time; its place in this phase is ours, not his)
+  - W-0181 How others have said what exists in live music, and what covers both Casey Jones and Drums and Space (added 2026-12-30; choosing a way waits while the ontology is worked out)
+  - W-0182 What word others use in "a performance of a ___", and what it lets in and keeps out (added 2026-12-30)
+  - W-0183 When a person belongs to a band, as opposed to performing with it (added 2026-12-30)
+  - W-0184 The whole ontology on one page: each concept and relation, its rule, and where the parts contradict each other (added 2026-12-30)
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
@@ -4517,12 +4517,12 @@ A write-up in research/ says how formal ontologies, library and music catalogues
 
 ### Context
 
-Owner, 2026-12-30: "let's start from the info design, and completely ignore any and all presentation" / "At their purest sense what our ontology"; "A person performed during a performance of a song at a show"; of Donna Jean Godchaux, "sang and sometimes played an instrument"; "Don't worry about what we have now, we can enrich if needed, we are in the unconstrained space atm" / "Also we are not defining a data model here but the ontology, which MAY inform that model"; then "1. Kick off a research into prior art" / "2. Is there something more fundamental than song which allows for drums and space and Casey jones to all be of that concept".
+What the site is organised by should follow from what exists in live music. So this starts from the ontology: presentation is left out, and what data is held is no limit. It is not a data model, though it may inform one. The working sentence is that a person performed in a performance of a song, at a show. "Song" does not clearly cover Drums and Space.
 
 ### Notes
 
-- 2026-12-30: Added, refined from his words and started. Its place on this backlog and in the information map phase is ours, not his. It informs Discovery done when 2: what the site is organised by. Bounds: it hands back what others did and how their concepts fare; choosing the ontology is the owner's. Review call: independent (`research-reviewer` and `feedback`), because the ontology would sit under everything built after it.
-- 2026-12-30: Written up in research/W-0181-prior-art-for-the-ontology.md. Independent review: Fail on the first draft (the pick hid its weakness on Space, the encyclopedia and the library standard were misreported, one example was wrong, people and shows were thin, and inferences were unmarked). All of these were corrected and checked by the author against the saved sources, not reviewed again. Completed. No ontology is adopted; that is the owner's.
+- 2026-12-30: Added, refined and started. It informs Discovery done when 2: what the site is organised by. Bounds: it hands back what others did and how their concepts fare; choosing an ontology is a later step. Review call: independent (`research-reviewer` and `feedback`), because the ontology would sit under everything built after it.
+- 2026-12-30: Written up in research/W-0181-prior-art-for-the-ontology.md. Independent review: Fail on the first draft (the pick hid its weakness on Space, the encyclopedia and the library standard were misreported, one example was wrong, people and shows were thin, and inferences were unmarked). All of these were corrected and checked by the author against the saved sources, not reviewed again. Completed. No ontology is adopted.
 
 ---
 
@@ -4534,19 +4534,19 @@ updated: 2026-12-30
 
 ### Outcome
 
-A write-up in research/ compares the word others put in "a performance of a ___": rights societies and cue sheets, schema.org and Wikidata, setlist sites and Dead reference books, jazz, folk, classical and Indian classical usage, and the band and its crew. For each it gives their definition where they have one, and how they treat Drums, Space, Spanish Jam, an unnamed jam and tuning, or says that was not found. It tests the coordinator's proposal ("piece") against them and recommends a word. An independent check of the final version is recorded here. No ontology is adopted, and no schema, page or menu changes.
+A write-up in research/ compares the word others put in "a performance of a ___": rights societies and cue sheets, schema.org and Wikidata, setlist sites and Dead reference books, jazz, folk, classical and Indian classical usage, and the band and its crew. For each it gives their definition where they have one, and how they treat Drums, Space, Spanish Jam, an unnamed jam and tuning, or says that was not found. It tests a first proposal ("piece") against them and recommends a word. An independent check of the final version is recorded here. No ontology is adopted, and no schema, page or menu changes.
 
 ### Context
 
-Owner, 2026-12-30: "What we need is "... a performance of xxx" something meaningful and constraining". Shown a proposal of "piece", defined as something the band could choose to play and that you would recognise if they played it again, he answered: "Let's see what others use". Follows W-0181.
+"A performance of ___" needs a word that means something and rules some playing out. The first proposal was "piece", defined as something the band could choose to play and that you would recognise if they played it again. Before choosing, see what others use. Follows W-0181.
 
 ### Notes
 
-- 2026-12-30: Added, refined from his words and started. "Piece" and its test are ours, not his. It informs Discovery done when 2. Review call: independent, on the final version, because the word would sit under everything built after it.
+- 2026-12-30: Added, refined and started. It informs Discovery done when 2. Review call: independent, on the final version, because the word would sit under everything built after it.
 
 - 2026-12-30: done. `research/W-0182-what-others-say-is-performed.md`. Others share no single word: work, tune, song and piece. Recommends "piece" with a changed definition: music with a name of its own, whose name people would use again if the band played it again. Weak on Space, which is in by custom, and it leaves out an unnamed jam that stands on its own.
 - Independent check: the first version passed with fixes (published definitions of Space left out, the case for "song" too thin, the gap in the sentence not near the top). The same reviewer then read the revised version and passed it with two fixes (names for one night's playing are a borderline call; "every Dead source" was two). Those two were made as advised and not read again.
-- Nothing is adopted. The word is the owner's to choose.
+- Nothing is adopted. The word is open.
 
 ## W-0183
 
@@ -4560,14 +4560,14 @@ A write-up in research/ proposes one rule for when a person belongs to a band, a
 
 ### Context
 
-The owner agreed that relations need rules, and that whether one band carries on another rests on who belonged. On belonging, his recollection was that Hornsby says he never joined. Asked whether he wanted the rule worked out, with what sources claim kept as evidence only, he said yes. He had rejected counting shared members in the rule for one band carrying on another, because no number settles it; that was not said about belonging. Follows W-0181 and W-0182.
+Every relation needs a rule. Whether one band carries on another rests on who belonged, and nothing yet says what belonging is. The hard part is who gets to decide. Counting shared members was rejected for "carries on"; that does not settle belonging. Follows W-0181 and W-0182.
 
 ### Notes
 
-- 2026-12-30: Added, refined and started. Two rules were put to him before this and neither was taken up: that the person and the band both say they have joined, and a regular place in the lineup over a sustained period. Both are ours and are tested as candidates. Review call: independent, on the final version, because "carries on" rests on this rule.
+- 2026-12-30: Added, refined and started. Two earlier candidates, neither adopted: that the person and the band both say they have joined, and a regular place in the lineup over a sustained period. Both are tested here. Review call: independent, on the final version, because "carries on" rests on this rule.
 - 2026-12-30: done. `research/W-0183-who-belongs-to-a-band.md`. Proposed rule: a person belongs to a band when the two have taken each other on with no end in view; it lasts until the person leaves, is let go or dies, or the band ends. The two of them decide, at the time; later words are evidence. Out: Hornsby, and Hart from 1971 to 1974. In: Constanten, Donna Jean Godchaux, Hunter, Welnick, Mayer. Not settled: Warren Haynes in The Dead.
 - Independent check: the first version failed (the rule as worded did not settle Hornsby, left out death, and cut a Welnick quote that bears on who decides). The rule was reworded and the same reviewer passed the revised version with four small fixes, which were made as advised and not read again.
-- Nothing is adopted. The rule is the owner's to accept or change.
+- Nothing is adopted. The rule is open.
 
 ---
 
@@ -4579,16 +4579,16 @@ updated: 2026-12-30
 
 ### Outcome
 
-One page, `docs/ontology.md`, holds every concept and relation the owner has gone through: what a performance is of, show, band, how one band relates to another, person, belonging, a person's part in a performance, venue, order within a show, writing, recordings and hearing. Each has its rule, the cases that test it, and its standing (agreed, put to him, or open). What he typed appears as quotes and everything else is marked as proposed wording. Contradictions between the parts are listed and left unresolved. An independent check of the final version is recorded here. Concepts and relations only: no data model, schema, page of the site, menu, or statement about what data is held.
+One page, `docs/ontology.md`, holds every concept and relation worked out so far: what a performance is of, show, band, how one band relates to another, person, belonging, a person's part in a performance, venue, order within a show, writing, recordings and hearing. Each has its rule, the cases that test it, and its standing (settled, proposed or open). Contradictions between the parts are listed and left unresolved. An independent check of the final version is recorded here. Concepts and relations only: no data model, schema, page of the site, menu, or statement about what data is held.
 
 ### Context
 
-The owner went through the concepts one at a time on 2026-12-30, in chat and on a voice call, answering short proposals. Most of the definitions are not his wording. Three things were still open when this was added: who belongs to a band (W-0183 proposes a rule), which word to use for the thing performed, and where an unnamed jam belongs. Follows W-0181 to W-0183. It replaces the name-based definition of "piece" that W-0182 recommended.
+The concepts were worked out one at a time on 2026-12-30. Three things were still open when this was added: who belongs to a band (W-0183 proposes a rule), which word to use for the thing performed, and where an unnamed jam belongs. Follows W-0181 to W-0183. It replaces the name-based definition of "piece" that W-0182 recommended.
 
 ### Notes
 
 - 2026-12-30: Added, refined and started. It goes in `docs/` because it is reference that is not a decision; no ADR, because nothing in the repository changes to follow it yet. Review call: independent, on the final version, because later work would build on it.
-- 2026-12-30: done. `docs/ontology.md`. Concepts and relations with their rules, cases and standing, then a list of where the parts clash or miss a case, and the three things still open. Some rules had never been worded and are worded there for the first time; the page marks which.
+- 2026-12-30: done. `docs/ontology.md`. Concepts and relations with their rules, cases and standing, then a list of where the parts clash or miss a case, and the three things still open. Some rules had never been worded and are worded there for the first time, as proposals.
 - Independent check: the first version passed with fixes (one listed contradiction was not real, two failures were missed: the cover rule lets in the Dead, and "resumes" caught every later playing). The same reviewer read the revised version and passed it with three small fixes, which were made as advised and not read again.
-- What he said on the call is summarised, not quoted, at his choice (2026-12-31 NZ). Quotes are from chat.
-- Nothing is adopted beyond what the owner said yes to. The contradictions are his to settle.
+- Only what is marked settled is decided. The contradictions are open.
+- 2026-12-30: reworded so that each rule carries its reason and whether it is settled, proposed or open, and nothing about who said what.

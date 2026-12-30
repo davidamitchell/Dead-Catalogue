@@ -1,6 +1,6 @@
 # What others say in "a performance of a ___" (W-0182)
 
-Research, 2026-12-30. The owner asked for a word that is "meaningful and constraining" to finish "a performance of ___", and then to see what others use. This compares their words and tests the proposal he was shown, "piece". It adopts nothing.
+Research, 2026-12-30. What word finishes "a performance of ___" in a way that means something and rules some playing out? This compares the words others use and tests a first proposal, "piece". It adopts nothing.
 
 **How to read it.** A statement with a link was read at that link on 2026-12-30, in the parts that bear on the question. *Second hand* means I read someone else's account. *Mine* means I concluded it; no source says it. "Not found" means I looked at that source and saw nothing, not that nothing exists.
 
@@ -74,7 +74,7 @@ A source not named for a case says nothing I could find on it.
 
 ## Testing "piece"
 
-The proposal he was shown: *a piece is something the band could choose to play, and that you'd recognise if they played it again.*
+The first proposal: *a piece is something the band could choose to play, and that you'd recognise if they played it again.*
 
 | Part | Verdict (*mine*) | Why |
 |---|---|---|

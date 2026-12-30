@@ -44,7 +44,7 @@ Research, 2026-12-30. When does a person belong to a band, as opposed to perform
 | **John Perry Barlow** | Likely belonged; the taking on is not shown | The band's site lists him as an official member, and the Hall of Fame left him out ([Wikipedia](https://en.wikipedia.org/wiki/Grateful_Dead), *second hand*) |
 | **Pigpen and Bob Weir, 1968** | Not settled | They were ["temporarily 'fired'"](https://deadessays.blogspot.com/2010/07/constanten-on-constanten.html) (*second hand*, the blog writer's words). If that was carried through, each has two spells. If nobody acted on it, one. Pigpen was [too ill to tour](https://en.wikipedia.org/wiki/Grateful_Dead) from mid 1972 (*second hand*). He still belonged until he died in 1973 |
 
-**On Hornsby's own word.** The owner's recollection is that Hornsby says he never joined. A Wikipedia editor recalls the same from the Garcia biography, without the exact quote. Another editor quotes Hornsby's website as saying he "became a part-time member" ([talk page](https://en.wikipedia.org/wiki/Talk:Grateful_Dead/Archive_1), both *second hand*; that web page is gone). So his own words may point both ways. Under this rule the refused offer, and the part-time place agreed instead, weigh more than words used later.
+**On Hornsby's own word.** A Wikipedia editor recalls Hornsby saying he never joined, from the Garcia biography, without the exact quote. Another editor quotes Hornsby's website as saying he "became a part-time member" ([talk page](https://en.wikipedia.org/wiki/Talk:Grateful_Dead/Archive_1), both *second hand*; that web page is gone). So his own words may point both ways. Under this rule the refused offer, and the part-time place agreed instead, weigh more than words used later.
 
 ## Other rules, on the same cases
 
@@ -76,12 +76,12 @@ I found nobody who has a rule for bands that settles disputes. Most of those abo
 
 ## What it does to "carries on"
 
-As worked out with the owner so far, one band carries on another when someone who belonged to the first is in the second, and the second was formed to play the first one's music. This rule supplies "belonged".
+As it stands so far, one band carries on another when someone who belonged to the first is in the second, and the second was formed to play the first one's music. This rule supplies "belonged".
 
 - Dead & Company carries on the Grateful Dead through Weir, Hart and Kreutzmann.
 - A new band made by Mayer, Burbridge and Chimenti would carry on Dead & Company, because all three founded it.
 - A band with Hornsby in it, and nobody else from the Dead, would not carry on the Dead.
-- **It shows a gap in "carries on".** Suppose someone from the Dead joined a cover band years after it started, such as Dark Star Orchestra, which the owner counts as a cover band. The band would then carry on the Dead. "Carries on" may need to say the person was there when the band was formed.
+- **It shows a gap in "carries on".** Suppose someone from the Dead joined a cover band years after it started, such as Dark Star Orchestra, which counts as a cover band. The band would then carry on the Dead. "Carries on" may need to say the person was there when the band was formed.
 
 ## Confidence and gaps
 

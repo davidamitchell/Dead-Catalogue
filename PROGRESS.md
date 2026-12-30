@@ -475,16 +475,16 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 ## 2026-12-30 — Prior art for the ontology (W-0181)
 
-- Owner: "Kick off a research into prior art", for an ontology of live music with presentation and current data left out. `research/W-0181-prior-art-for-the-ontology.md` compares formal models, philosophy of music, research on improvisers and live music catalogues on whether something more fundamental than song covers Drums, Space and Casey Jones. Nothing is adopted and nothing on the site or in the data changes.
+- Prior art for an ontology of live music, with presentation and current data left out. `research/W-0181-prior-art-for-the-ontology.md` compares formal models, philosophy of music, research on improvisers and live music catalogues on whether something more fundamental than song covers Drums, Space and Casey Jones. Nothing is adopted and nothing on the site or in the data changes.
 
 ## 2026-12-30 — What others say is performed (W-0182)
 
-- Owner: "Let's see what others use", for the word that finishes "a performance of ___". `research/W-0182-what-others-say-is-performed.md` compares rights societies, web and library vocabularies, setlist and Dead reference sites, jazz, folk, classical and Indian classical usage, and the band. It recommends "piece" with a tighter definition and says where that is weak. Nothing is adopted.
+- What others use for the word that finishes "a performance of ___". `research/W-0182-what-others-say-is-performed.md` compares rights societies, web and library vocabularies, setlist and Dead reference sites, jazz, folk, classical and Indian classical usage, and the band. It recommends "piece" with a tighter definition and says where that is weak. Nothing is adopted.
 
 ## 2026-12-30 — Who belongs to a band (W-0183)
 
-- Owner said yes to having the rule for belonging worked out, with what sources claim kept as evidence only. `research/W-0183-who-belongs-to-a-band.md` proposes one, says who decides, and runs it on Hornsby, Constanten, Donna Jean Godchaux, Hart, Hunter, Welnick, Haynes and Mayer. Nothing is adopted.
+- The rule for belonging to a band, with what sources claim kept as evidence only. `research/W-0183-who-belongs-to-a-band.md` proposes one, says who decides, and runs it on Hornsby, Constanten, Donna Jean Godchaux, Hart, Hunter, Welnick, Haynes and Mayer. Nothing is adopted.
 
 ## 2026-12-30 — The ontology on one page (W-0184)
 
-- The owner went through the concepts one at a time, in chat and on a call. `docs/ontology.md` writes them down with each rule, its test cases and whether he agreed, and lists where the parts contradict each other. Who belongs to a band, the word for the thing performed, and where an unnamed jam belongs are still open. Nothing on the site or in the data changes.
+- `docs/ontology.md` writes down each concept and relation with its rule, its test cases and whether it is settled, proposed or open, and lists where the parts contradict each other. Who belongs to a band, the word for the thing performed, and where an unnamed jam belongs are still open. Nothing on the site or in the data changes.

@@ -89,7 +89,7 @@ MusicBrainz editors were discussing it [in 2016](https://community.metabrainz.or
 | jerrybase | A lead singer is given for each time a song was played | An event, with sets |
 | MusicBrainz | [Not looked at](https://musicbrainz.org/doc/Event) | An event holding a list of songs performed |
 
-**This supports the owner's sentence**, "A person performed during a performance of a song at a show". The three formal models all attach people to the performance. LRMoo and the Jazz Ontology both build the larger occasion out of performances. The Jazz Ontology's three-way link has the shape of his point that Donna Jean Godchaux "sang and sometimes played an instrument". I found nothing there on how it treats singing. The only part of his sentence the sources pull apart is "of a song".
+**This supports the working sentence**: a person performed in a performance of a song, at a show. The three formal models all attach people to the performance. LRMoo and the Jazz Ontology both build the larger occasion out of performances. The Jazz Ontology's three-way link fits Donna Jean Godchaux, who sang and sometimes played an instrument. I found nothing there on how it treats singing. The only part of the sentence the sources pull apart is "of a song".
 
 ---
 
@@ -129,6 +129,6 @@ The verdicts are *mine*. The facts about the music come from [Michael Parrish's 
 - **Not opened**: phish.net, whose robots.txt blocks our crawlers. That DeadBase traditionally listed just "Drums" comes only from the fan essay.
 - **Not covered**: how libraries actually catalogue Grateful Dead recordings, and music outside the Western tradition, such as raga.
 
-## Open question for the owner
+## Open question
 
 Is Space one thing the band played on many nights, or a different thing each night? jerrybase files it the first way and MusicBrainz the second. If it is one thing, something has to say what makes it one. If not, Playing is enough.
