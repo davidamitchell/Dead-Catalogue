@@ -139,6 +139,7 @@
   - W-0179 What people come to a catalogue like this to find, and how comparable sites are organised
   - W-0181 How others have said what exists in live music, and what covers both Casey Jones and Drums and Space (added 2026-12-30, when the owner put choosing a way aside to start from the ontology; its place in this phase is ours, not his)
   - W-0182 What word others use in "a performance of a ___", and what it lets in and keeps out (added 2026-12-30, on the owner's "Let's see what others use"; its place in this phase is ours, not his)
+  - W-0183 When a person belongs to a band, as opposed to performing with it (added 2026-12-30, on the owner's yes to having the rule worked out; its place in this phase is ours, not his)
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
@@ -4545,3 +4546,21 @@ Owner, 2026-12-30: "What we need is "... a performance of xxx" something meaning
 - 2026-12-30: done. `research/W-0182-what-others-say-is-performed.md`. Others share no single word: work, tune, song and piece. Recommends "piece" with a changed definition: music with a name of its own, whose name people would use again if the band played it again. Weak on Space, which is in by custom, and it leaves out an unnamed jam that stands on its own.
 - Independent check: the first version passed with fixes (published definitions of Space left out, the case for "song" too thin, the gap in the sentence not near the top). The same reviewer then read the revised version and passed it with two fixes (names for one night's playing are a borderline call; "every Dead source" was two). Those two were made as advised and not read again.
 - Nothing is adopted. The word is the owner's to choose.
+
+## W-0183
+
+status: active
+created: 2026-12-30
+updated: 2026-12-30
+
+### Outcome
+
+A write-up in research/ proposes one rule for when a person belongs to a band, as opposed to performing with it, and says who decides under that rule and why. It compares how others decide membership and what they do when people dispute it. It runs the rule on Bruce Hornsby, Tom Constanten, Donna Jean Godchaux, Mickey Hart's years away, Robert Hunter, Vince Welnick, Warren Haynes in The Dead and John Mayer in Dead & Company, and names the cases it gets wrong. An independent check of the final version is recorded here. Concept only: no data model, schema, page or menu changes, and nothing is adopted.
+
+### Context
+
+The owner agreed that relations need rules, and that whether one band carries on another rests on who belonged. On belonging, his recollection was that Hornsby says he never joined. Asked whether he wanted the rule worked out, with what sources claim kept as evidence only, he said yes. He had rejected counting shared members in the rule for one band carrying on another, because no number settles it; that was not said about belonging. Follows W-0181 and W-0182.
+
+### Notes
+
+- 2026-12-30: Added, refined and started. Two rules were put to him before this and neither was taken up: that the person and the band both say they have joined, and a regular place in the lineup over a sustained period. Both are ours and are tested as candidates. Review call: independent, on the final version, because "carries on" rests on this rule.
