@@ -476,3 +476,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-30 — Prior art for the ontology (W-0181)
 
 - Owner: "Kick off a research into prior art", for an ontology of live music with presentation and current data left out. `research/W-0181-prior-art-for-the-ontology.md` compares formal models, philosophy of music, research on improvisers and live music catalogues on whether something more fundamental than song covers Drums, Space and Casey Jones. Nothing is adopted and nothing on the site or in the data changes.
+
+## 2026-12-30 — What others say is performed (W-0182)
+
+- Owner: "Let's see what others use", for the word that finishes "a performance of ___". `research/W-0182-what-others-say-is-performed.md` compares rights societies, web and library vocabularies, setlist and Dead reference sites, jazz, folk, classical and Indian classical usage, and the band. It recommends "piece" with a tighter definition and says where that is weak. Nothing is adopted.

@@ -4526,7 +4526,7 @@ Owner, 2026-12-30: "let's start from the info design, and completely ignore any 
 
 ## W-0182
 
-status: active
+status: done
 created: 2026-12-30
 updated: 2026-12-30
 
@@ -4541,3 +4541,7 @@ Owner, 2026-12-30: "What we need is "... a performance of xxx" something meaning
 ### Notes
 
 - 2026-12-30: Added, refined from his words and started. "Piece" and its test are ours, not his. It informs Discovery done when 2. Review call: independent, on the final version, because the word would sit under everything built after it.
+
+- 2026-12-30: done. `research/W-0182-what-others-say-is-performed.md`. Others share no single word: work, tune, song and piece. Recommends "piece" with a changed definition: music with a name of its own, whose name people would use again if the band played it again. Weak on Space, which is in by custom, and it leaves out an unnamed jam that stands on its own.
+- Independent check: the first version passed with fixes (published definitions of Space left out, the case for "song" too thin, the gap in the sentence not near the top). The same reviewer then read the revised version and passed it with two fixes (names for one night's playing are a borderline call; "every Dead source" was two). Those two were made as advised and not read again.
+- Nothing is adopted. The word is the owner's to choose.

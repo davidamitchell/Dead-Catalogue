@@ -341,3 +341,5 @@ Check what already planned work will fix before charging an option with it. Phas
 ## 2026-12-30 — Researching prior art
 
 When a recommendation and a listed weakness sit in the same write-up, check one against the other before publishing. The first draft picked an idea for Space and, further down, gave the reason it does not work for Space.
+
+When testing a definition, run the same reading of its words over every example, in and out. A definition used "again" to mean the music comes back in one case and the custom comes back in another, and only a reviewer noticed.
