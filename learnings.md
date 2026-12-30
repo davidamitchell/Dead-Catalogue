@@ -337,3 +337,7 @@ Measure a proposed menu with the site's own link styles. The first draft said si
 When quotes are the evidence for a choice, list the ones that point the other way first. The first draft's pick rested on asks that start from one song and left out the asks for graphics made in the same message.
 
 Check what already planned work will fix before charging an option with it. Phase 4 already removes over half of the misplaced sections that counted against keeping today's pages.
+
+## 2026-12-30 — Researching prior art
+
+When a recommendation and a listed weakness sit in the same write-up, check one against the other before publishing. The first draft picked an idea for Space and, further down, gave the reason it does not work for Space.

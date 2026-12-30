@@ -472,3 +472,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 
 - Owner said yes to the discovery and widened it to "what's on what page". `research/W-0178-what-the-site-holds-now.md` lists every section of every page, what repeats, how each page is reached and which names are not plain. `research/W-0179-ways-to-organise-the-site.md` compares other sites and gives four ways to organise this one. Nothing on the site changes; he picks a way before any build item is added.
 - W-0153 completed: previews and their removal on merge were seen on the live site.
+
+## 2026-12-30 — Prior art for the ontology (W-0181)
+
+- Owner: "Kick off a research into prior art", for an ontology of live music with presentation and current data left out. `research/W-0181-prior-art-for-the-ontology.md` compares formal models, philosophy of music, research on improvisers and live music catalogues on whether something more fundamental than song covers Drums, Space and Casey Jones. Nothing is adopted and nothing on the site or in the data changes.

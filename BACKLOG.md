@@ -4504,7 +4504,7 @@ Owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking a
 
 ## W-0181
 
-status: active
+status: done
 created: 2026-12-30
 updated: 2026-12-30
 
@@ -4519,3 +4519,4 @@ Owner, 2026-12-30: "let's start from the info design, and completely ignore any 
 ### Notes
 
 - 2026-12-30: Added, refined from his words and started. Its place on this backlog and in the information map phase is ours, not his. It informs Discovery done when 2: what the site is organised by. Bounds: it hands back what others did and how their concepts fare; choosing the ontology is the owner's. Review call: independent (`research-reviewer` and `feedback`), because the ontology would sit under everything built after it.
+- 2026-12-30: Written up in research/W-0181-prior-art-for-the-ontology.md. Independent review: Fail on the first draft (the pick hid its weakness on Space, the encyclopedia and the library standard were misreported, one example was wrong, people and shows were thin, and inferences were unmarked). All of these were corrected and checked by the author against the saved sources, not reviewed again. Completed. No ontology is adopted; that is the owner's.
