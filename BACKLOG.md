@@ -138,6 +138,7 @@
   - W-0178 What the site holds now, how a reader reaches it, where it repeats itself, and which names are not plain
   - W-0179 What people come to a catalogue like this to find, and how comparable sites are organised
   - W-0181 How others have said what exists in live music, and what covers both Casey Jones and Drums and Space (added 2026-12-30, when the owner put choosing a way aside to start from the ontology; its place in this phase is ours, not his)
+  - W-0182 What word others use in "a performance of a ___", and what it lets in and keeps out (added 2026-12-30, on the owner's "Let's see what others use"; its place in this phase is ours, not his)
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
@@ -4520,3 +4521,23 @@ Owner, 2026-12-30: "let's start from the info design, and completely ignore any 
 
 - 2026-12-30: Added, refined from his words and started. Its place on this backlog and in the information map phase is ours, not his. It informs Discovery done when 2: what the site is organised by. Bounds: it hands back what others did and how their concepts fare; choosing the ontology is the owner's. Review call: independent (`research-reviewer` and `feedback`), because the ontology would sit under everything built after it.
 - 2026-12-30: Written up in research/W-0181-prior-art-for-the-ontology.md. Independent review: Fail on the first draft (the pick hid its weakness on Space, the encyclopedia and the library standard were misreported, one example was wrong, people and shows were thin, and inferences were unmarked). All of these were corrected and checked by the author against the saved sources, not reviewed again. Completed. No ontology is adopted; that is the owner's.
+
+---
+
+## W-0182
+
+status: active
+created: 2026-12-30
+updated: 2026-12-30
+
+### Outcome
+
+A write-up in research/ compares the word others put in "a performance of a ___": rights societies and cue sheets, schema.org and Wikidata, setlist sites and Dead reference books, jazz, folk, classical and Indian classical usage, and the band and its crew. For each it gives their definition where they have one, and how they treat Drums, Space, Spanish Jam, an unnamed jam and tuning, or says that was not found. It tests the coordinator's proposal ("piece") against them and recommends a word. An independent check of the final version is recorded here. No ontology is adopted, and no schema, page or menu changes.
+
+### Context
+
+Owner, 2026-12-30: "What we need is "... a performance of xxx" something meaningful and constraining". Shown a proposal of "piece", defined as something the band could choose to play and that you would recognise if they played it again, he answered: "Let's see what others use". Follows W-0181.
+
+### Notes
+
+- 2026-12-30: Added, refined from his words and started. "Piece" and its test are ours, not his. It informs Discovery done when 2. Review call: independent, on the final version, because the word would sit under everything built after it.
