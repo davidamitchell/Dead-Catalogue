@@ -1,6 +1,6 @@
 # What the site holds now, page by page (W-0178)
 
-Spike, 2026-12-29. Question: what is on which page today, how does a reader reach it, where does the site repeat itself, and which names are not plain? Nothing on the site is changed by this spike. The owner's words that opened it (2026-12-29): "the menuing is look like it's got no thought put behind it", "we've named some things with cutesy words", "I bet you there's a lot of duplication and reorganization that could probably be done", then "Not just mending but also what's on what page" (we read "mending" as "menuing").
+Spike, 2026-12-29. Question: what is on which page today, how does a reader reach it, where does the site repeat itself, and which names are not plain? Nothing on the site is changed by this spike. It was opened because the menu shows no thought about order, some names are cute instead of plain, and content seems to repeat between pages.
 
 **How it was done.** The site was built from `main` at d85d1d3 and served locally. Every page in the menu and on the home page, and one member of each kind (Bertha, 1977-05-08, Keith Godchaux, New York, May, spring), was opened in Chromium emulating an iPhone 13 (390 by 664 visible). Headings, controls, page heights and link targets were read from the page after its scripts ran. Links from generated pages were counted in the built files. "Evidence" and "Guess" in the tables mark which readings rest on something seen and which are mine.
 
@@ -15,7 +15,7 @@ Spike, 2026-12-29. Question: what is on which page today, how does a reader reac
 5. **Seven pages are cut off.** No page about a song, show, year, person or place links to Across the years, Runs, Set two, Turnover, Suites, Affinity or Show map. They are reached only from the menu, the home page and the glossary.
 6. **The menu shows 3 of its 22 links on a phone.** It is one row, 2,037 pixels wide on a 390 pixel screen, so everything after Shows has to be found by swiping sideways. The home page is a second menu of 24 pages in another order, 6.5 screens long, with Songs 18th.
 
-So the owner's guess about duplication holds, and it has one cause: two ways of dividing the same content. Tidying the menu alone would leave both in place.
+So the duplication is real, and it has one cause: two ways of dividing the same content. Tidying the menu alone would leave both in place.
 
 ---
 
@@ -153,7 +153,7 @@ One row per section, with small ones of the same subject joined. "About" says wh
 
 ## Names that do not say what the thing is
 
-The test used, which the owner has not confirmed: a stranger who knows the band can say what is on the page from its name alone, and a word Dead listeners use every day (segue, encore, bust-out, set two) counts as plain. The owner named the first three. The rest are my readings. The words offered are starting points for the map, not decisions.
+The test used, which is a proposal: a stranger who knows the band can say what is on the page from its name alone, and a word Dead listeners use every day (segue, encore, bust-out, set two) counts as plain. These are my readings. The words offered are starting points for the map, not decisions.
 
 | Name now | Where | Why it is not plain | Words that would say it |
 |---|---|---|---|

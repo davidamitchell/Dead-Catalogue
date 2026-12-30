@@ -334,7 +334,7 @@ A commit message that only mentions the skip marker (the words "skip ci" in squa
 
 Measure a proposed menu with the site's own link styles. The first draft said six entries fit one phone row from the width of the words; the links have a 78px minimum width, so they need two rows.
 
-When quotes are the evidence for a choice, list the ones that point the other way first. The first draft's pick rested on asks that start from one song and left out the asks for graphics made in the same message.
+When past questions are the evidence for a choice, list the ones that point the other way first. The first draft's pick rested on questions that start from one song and left out the interest in graphics for their own sake.
 
 Check what already planned work will fix before charging an option with it. Phase 4 already removes over half of the misplaced sections that counted against keeping today's pages.
 

@@ -1,50 +1,50 @@
 # What people come to find, and four ways to organise the site (W-0179)
 
-Spike, 2026-12-29. Question: what do people, the owner first, come to a catalogue like this to find, and how do other sites divide the same kinds of content into pages, arrange their top level and name things? It ends with four ways to organise this site. The owner picks; nothing is changed by this spike. It uses the section table of [W-0178](W-0178-what-the-site-holds-now.md).
+Spike, 2026-12-29. Question: what do people come to a catalogue like this to find, and how do other sites divide the same kinds of content into pages, arrange their top level and name things? It ends with four ways to organise this site. It recommends one and changes nothing. It uses the section table of [W-0178](W-0178-what-the-site-holds-now.md).
 
-**Three kinds of statement, kept apart.** *He said*: his words, quoted with the date. *Seen*: something read or measured. *Guess*: mine.
+**Three kinds of statement, kept apart.** *Raised*: a question already put to this site while it was being planned. *Seen*: something read or measured. *Guess*: mine.
 
 ---
 
 ## The choice, and what matters most
 
-**The question for the owner: which of the four ways at the end should this site follow?** I would pick the third: a page for each song, show, year, person and place that holds everything known about it, and the charts that compare them all together in one place called Charts.
+**The open question: which of the four ways at the end should this site follow?** I would pick the third: a page for each song, show, year, person and place that holds everything known about it, and the charts that compare them all together in one place called Charts.
 
-1. **He asks both ways.** Of 17 asks, five start from one song (three of those in one breath) and five are about all songs or all shows at once. He started from things ("Pick a song. What are the other songs what are all the songs that follow it?") and from pictures ("I'm more interested in just data visualization, ways of exploring, learning, understanding the data"), in the same thread on 2026-12-12. A site for him has to do both, and what he said does not settle which comes first.
+1. **The questions put to this site go both ways.** Of 17, five start from one song (three of those are one line of thought) and five are about all songs or all shows at once. There is also an interest in the pictures for their own sake, as a way to explore and learn from the data. The site has to do both, and the questions do not settle which comes first.
 2. **Several of the catalogues and sports sites studied do both, in two parts.** A page for each player, team and season, and a separate place for comparing them all: Leaders on Basketball-Reference, Leaderboards on Baseball Savant, Statistics in the printed DeadBase. Some put every chart in the page for the thing instead (HockeyViz). The ones that offer only tools (databallr, PBP Stats) make the reader pick the player again in each tool, which is what our older pages do with a song.
 3. **Pages for a thing should link to the charts it appears in** (*guess*). Savant's player page has 199 leaderboard links, its menu's included. Our song pages link to four charts of the many a song appears in, and seven of our charts have no link from any song, show or year.
 4. **Following a song to the next song needs no page of its own.** On lichess each chess opening has a page listing its popular continuations, each a link to its own page. The Session does it for Irish tunes: "This tune gets played in sets together with…". Our song pages already have those links. They lack the span of years, the comparison with chance and the "never" list.
-5. **Two things he asked about in the first conversation cannot be asked from a song today.** *He said*: "Does something only happen in one city?" and "Time of year." The state and month pages answer from their side. A song's page has neither.
+5. **Two early questions cannot be asked from a song today.** Was it played only in some cities or states, and does it follow the time of year? The state and month pages answer from their side. A song's page has neither.
 
 ---
 
-## What the owner has come for
+## What people come for
 
-Every ask of his I found about what the data should tell him, from the first exploration thread (2026-12-12), the backlog and the project chat. Asks about design, process or tooling are left out. They come from the project's chat and threads, so not every quote is in this repo. Kinds of use are from [W-0111](W-0111-kinds-of-use.md). Taps and screens were measured on the built site at iPhone 13 size (664 pixels visible), starting at the home page: a tap is a press on a link, box or menu, and choosing from a menu counts two; screens are how far the page has to be scrolled in total. Dark Star, New York and spring are my examples.
+Every question I found about what the data should tell a reader, from the backlog and the planning of the site so far, paraphrased. Matters of design, process or tooling are left out. This is a planning record, not a survey of readers. Kinds of use are from [W-0111](W-0111-kinds-of-use.md). Taps and screens were measured on the built site at iPhone 13 size (664 pixels visible), starting at the home page: a tap is a press on a link, box or menu, and choosing from a menu counts two; screens are how far the page has to be scrolled in total. Dark Star, New York and spring are my examples.
 
-| What he asked, in his words | Date | Kind of use | Starts from | Where it is now | Taps | Screens |
-|---|---|---|---|---|---|---|
-| "what are all the songs that follow it? What are all the songs that precede it?" | 12-12 | Exploring | A song | The song's page | 3 | 4.7 |
-| "What about just in this time frame?" | 12-12 | Exploring | A song | Song walker | 6 | 3.8 |
-| "What are the songs that never follow it?" | 12-12 | Exploring | A song | Song walker | 2 | 6.3 |
-| "Length evolution of songs" | 12-12 | Insight | A song | The song's page, Song length | 3 | 7.6 |
-| "what a particular song might travel with" | 12-12 | Exploring | A song | The song's page (counts only) | 3 | 5.6 |
-| "the 7 degrees of separation type things" | 12-12 | Exploring | Two songs | Song walker, From one song to another | 3 | 7.1 |
-| "affinity and anti-affinity" | 12-12 | Insight | All songs | Affinity | 1 | Not measured |
-| "things that come in and go out"; "How many songs debuted per year or decade ... played for the last time ... in circulation" | 12-12, 12-20 | Insight | All songs, all years | Turnover | 1 | 3.7 |
-| "how that species evolves over time" (songs as species) | 12-12 | Insight | All songs | Repertoire, Turnover | 1 | 2.0 |
-| "what are the unique shows, the ones that break the patterns" | 12-12 | Insight, listening | All shows | Oddities | 1 | 1.8 |
-| "Rare and unique song are also interesting" | 12-18 or 19 | Exploring | All songs | Repertoire, rarest | 2 | Not measured |
-| "Does something only happen in one city? North, south? Just particular states?" | 12-12 | Insight | A song, or a place | From the state only; no city pages | 2 | 10.4 |
-| "Time of year" | 12-12 | Insight | A song, or a season | From the month or season only | 2 | 7.2 |
-| "a view about venues" | 12-19 | Exploring | A venue | In part: lists on state pages and Year in review, under the names the sources use; no venue has a page | 2 | 9.1 |
-| "All of our resources (songs, venues, people, what else??) / Should have a landing page , a page for it showing it in context with stats relationships charts etc" | 12-20 | Exploring | Any thing | Songs, shows, people, states, months, seasons have one; years, weekdays and venues do not | Varies | |
-| "where do I have blind spots? What have I not heard before?" | 12-12 | Listening | Himself | Nowhere: Last.fm is a later phase | No page to reach | |
-| "find me things to listen to, where it could be looking for oddities or similar sequences or just what have I been missing" | 12-18 | Listening | A show, or himself | Oddities in part; no page lists shows like this one | 1 for Oddities | 1.8 |
+| Question | Kind of use | Starts from | Where it is now | Taps | Screens |
+|---|---|---|---|---|---|
+| Which songs follow it, and which come before it? | Exploring | A song | The song's page | 3 | 4.7 |
+| The same, in a chosen span of years | Exploring | A song | Song walker | 6 | 3.8 |
+| Which songs never follow it? | Exploring | A song | Song walker | 2 | 6.3 |
+| How did its length change over the years? | Insight | A song | The song's page, Song length | 3 | 7.6 |
+| Which songs does it tend to share a show with? | Exploring | A song | The song's page (counts only) | 3 | 5.6 |
+| How many steps from one song to another? | Exploring | Two songs | Song walker, From one song to another | 3 | 7.1 |
+| Which songs go together, and which avoid each other? | Insight | All songs | Affinity | 1 | Not measured |
+| Which songs came in, went out or were in circulation, by year or decade? | Insight | All songs, all years | Turnover | 1 | 3.7 |
+| How did the songs evolve, as species do? | Insight | All songs | Repertoire, Turnover | 1 | 2.0 |
+| Which shows are unusual and break the patterns? | Insight, listening | All shows | Oddities | 1 | 1.8 |
+| Which songs are rare? | Exploring | All songs | Repertoire, rarest | 2 | Not measured |
+| Was it played only in one city, region or state? | Insight | A song, or a place | From the state only; no city pages | 2 | 10.4 |
+| Does it follow the time of year? | Insight | A song, or a season | From the month or season only | 2 | 7.2 |
+| What happened at each venue? | Exploring | A venue | In part: lists on state pages and Year in review, under the names the sources use; no venue has a page | 2 | 9.1 |
+| For any song, venue or person: one page with its statistics, relations and charts | Exploring | Any thing | Songs, shows, people, states, months, seasons have one; years, weekdays and venues do not | Varies |  |
+| Which music has the listener not heard? | Listening | The listener | Nowhere: Last.fm is a later phase | No page to reach |  |
+| What is worth hearing next: oddities, similar sequences, things missed? | Listening | A show, or the listener | Oddities in part; no page lists shows like this one | 1 for Oddities | 1.8 |
 
-**What the list shows** (*seen*): five rows start from one song, and three of those come from one breath of one message. Five are about all songs or all shows at once. The other seven start from two songs, a place, a season, any thing, a show or himself. So the list does not settle which should come first. In the same thread he also asked for pictures for their own sake: "There's an interesting graphic", said just before "Pick a song"; "what is the story that data can tell us"; and a 3D "Cube you can spin around".
+**What the list shows** (*seen*): five rows start from one song, and three of those are one line of thought. Five are about all songs or all shows at once. The other seven start from two songs, a place, a season, any thing, a show or the listener. So the list does not settle which should come first. Graphics worth looking at for their own sake, and the story the data can tell, were raised alongside it and fit no row.
 
-**What it cannot show**: these are asks for things to be built, not a record of visits. What he opens the site for on a given evening is not known. W-0111 proposed a one-line diary; no one has kept one.
+**What it cannot show**: these are questions raised while planning, not a record of visits. What a reader opens the site for on a given evening is not known. W-0111 proposed a one-line diary; no one has kept one.
 
 **Two ordinary lookups I added** (*guess*): one show, 1977-05-08, takes 3 taps and 6.9 screens; one year, 1972, takes 3 taps and 1.1 screens.
 
@@ -54,7 +54,7 @@ Every ask of his I found about what the data should tell him, from the first exp
 
 ## How other sites divide the same content
 
-Opened on 2026-12-29 in Chromium emulating an iPhone 13, one to six pages each. Organisation and design are judged separately: the owner rated phish.net "not great design" with something to learn "about data structuring and the using links to all the resources" (2026-12-20). Judgements are mine.
+Opened on 2026-12-29 in Chromium emulating an iPhone 13, one to six pages each. Organisation and design are judged separately: phish.net, for example, looks poor and is worth learning from for its structure and links (W-0108). Judgements are mine.
 
 ### Sites this repo had already studied
 
@@ -92,7 +92,7 @@ Not read: Understat (drew nothing), Opta Analyst, Natural Stat Trick, Pro Footba
 |---|---|---|
 | [lichess openings](https://lichess.org/opening) | Moves follow moves as songs follow songs | An opening's page lists its popular continuations with their share of games; each is a link to that position's own page. Walking is following links |
 | [The Session (Irish tunes)](https://thesession.org) | Tunes are played in sets, as songs are | A tune's page says what it is played with and recorded with. Plain menu: tunes, recordings, sessions, events. One page is 70 phone screens long |
-| [The Dead Atlas](https://dead-atlas.vercel.app) | A Dead catalogue with pages per show, song, year, member, venue, city and state | Its charts sit on one page where "Each visual is a door: tap any year, venue, song, or era to drop into its full history." It charts one listener's coverage of each year, close to what the owner asked for in "blind spots". Its menu reads Today, Atlas, Lab, Trail, Mixes, and four of those five do not say what they hold |
+| [The Dead Atlas](https://dead-atlas.vercel.app) | A Dead catalogue with pages per show, song, year, member, venue, city and state | Its charts sit on one page where "Each visual is a door: tap any year, venue, song, or era to drop into its full history." It charts one listener's coverage of each year, close to the question about music not yet heard. Its menu reads Today, Atlas, Lab, Trail, Mixes, and four of those five do not say what they hold |
 | [JerryBase](https://jerrybase.com) | The most complete source for this data | Events, songs, musicians, venues, releases. A year's page lists its shows with the years either side at the top. Plain names, dated design, well organised |
 | [setlist.fm](https://www.setlist.fm) | The common habit for looking up a setlist | Setlists on one page, statistics on another. The statistics page is 37,561 pixels long |
 
@@ -109,7 +109,7 @@ Not read: Understat (drew nothing), Opta Analyst, Natural Stat Trick, Pro Footba
 
 ![Four ways to organise the site](W-0179-four-ways.png)
 
-In all four, old addresses keep working and no content is dropped. Names are placeholders in plain words, for the owner to correct. "Charts" means the pages that compare all songs, all shows or all years.
+In all four, old addresses keep working and no content is dropped. Names are placeholders in plain words. "Charts" means the pages that compare all songs, all shows or all years.
 
 **One fact changes the comparison.** Phase 4, already on the backlog, gives every year, show and weekday one address. That alone puts at least 11 of the 20 misplaced sections where they belong (seven on Year in review, three on One show, one on Weekdays) and removes the second show page. So the ways differ in what happens to the rest: the song and person sections, the charts, and the menu.
 
@@ -128,7 +128,7 @@ In all four, old addresses keep working and no content is dropped. Names are pla
 ### 3. A page for each thing, with all charts in one place (my pick)
 
 - **Which content where**: the same pages as way 2. The eight charts sit together on one Charts page, under the headings Songs and Shows, divided as in way 2. Menu: Songs, Shows, Years, People, Places, Charts, Search.
-- **Easy**: both ways he has asked have a front door: look a thing up, or look around the charts. Basketball-Reference, Baseball Savant and FanGraphs are arranged this way, so readers of those sites will know it. All charts are on one page, so a chart about both songs and shows is seen whichever heading it sits under.
+- **Easy**: both kinds of question have a front door: look a thing up, or look around the charts. Basketball-Reference, Baseball Savant and FanGraphs are arranged this way, so readers of those sites will know it. All charts are on one page, so a chart about both songs and shows is seen whichever heading it sits under.
 - **Hard**: song pages get longer. Bertha's is 8.7 phone screens now, and HockeyViz's team page, at 25, shows where that ends, so the order of sections has to be settled first. The charts get cut off again unless every page for a thing links to the charts it appears in. Way 2 needs the same links.
 
 Where all 54 sections of the older pages would go. Every one has a place; months, seasons and states keep the pages they have, listed under Shows (months, seasons, weekdays) and Places (states).
@@ -159,18 +159,18 @@ Pages a reader chooses among go from 25 to 20: home, seven in the menu, eight ch
 ### 4. By question
 
 - **Which content where**: four chapters. How did the songs change (Repertoire, Turnover, Across the years, Song length, Lineup)? How was a show put together (Slots, Set two, Song walker, Suites, Affinity)? Which shows stand out (Oddities, Show map, Runs)? Who, where and when (people, states, months, seasons, weekdays, Year in review)? Songs, shows, search and Measures stay as an index.
-- **Easy**: reading through to learn something. It is the only one of the four built around what he asked on the first day, "what is the story that data can tell us", and fits "gain insights and learn novel things" (2026-12-18).
+- **Easy**: reading through to learn something. It is the only one of the four built around the story the data can tell, and it fits the project's aim of learning something new from the data.
 - **Hard**: finding one thing. The questions would be ours, and the next chart may fit none of them.
 
 ### Considered and left out
 
-- **By time**, with a year as the way into everything. He named "time and space" as dimensions. It suits years and lineups, and leaves a song's whole life cut into 31 pieces. A span of years works better as a setting on a page.
-- **One explorer** in place of pages: choose songs, shows, years or places, then a way to view them. This is the strongest challenge to pages as the unit, and it fits how he spoke of phish.net's "slicing and dicing". It has no address for a song or show that others can link to unless pages stay behind it, and it needs a script for everything, against ADR-0036. Setlist search already does a part of it.
-- **By use**: look something up, look around, find something to hear. The third waits for his listening data. The first two are what the pages and the Charts entry in way 3 are for.
+- **By time**, with a year as the way into everything. It suits years and lineups, and leaves a song's whole life cut into 31 pieces. A span of years works better as a setting on a page.
+- **One explorer** in place of pages: choose songs, shows, years or places, then a way to view them. This is the strongest challenge to pages as the unit, and it suits slicing the data many ways, as phish.net allows. It has no address for a song or show that others can link to unless pages stay behind it, and it needs a script for everything, against ADR-0036. Setlist search already does a part of it.
+- **By use**: look something up, look around, find something to hear. The third waits for listening data. The first two are what the pages and the Charts entry in way 3 are for.
 
 ### Why way 3, and how sure
 
-Ways 2 and 3 are close. They have the same pages and differ only in where charts are listed, so changing from one to the other later is a menu change. Way 3 comes out ahead because he asks both about one thing and about everything at once, because it follows a pattern used by well known sites, and he asks for the norms ("Be consistent in the site itself but also with the norms people would expect", 2026-12-28), and because a chart about two things can be found without guessing. My first draft picked way 2; the independent review showed that its case rested on trimmed quotes and on a fault way 2 shares.
+Ways 2 and 3 are close. They have the same pages and differ only in where charts are listed, so changing from one to the other later is a menu change. Way 3 comes out ahead because the questions are both about one thing and about everything at once, because it follows a pattern used by well known sites, which readers will expect, and because a chart about two things can be found without guessing. My first draft picked way 2; the independent review showed that its case rested on part of the evidence and on a fault way 2 shares.
 
 Way 1 is the honest cheap option: with phase 4 it fixes shows and years, and leaves songs scattered.
 
@@ -178,18 +178,18 @@ Way 1 is the honest cheap option: with phase 4 it fixes shows and years, and lea
 
 **What it would mean for phase 4.** Under ways 2 and 3 Song walker and Song length would not be rebuilt as pages: they would be built into the song pages, and One show into the show pages. Set two and Slots would become one page, as would Suites and Affinity. Under way 1 phase 4 stands as written. Under way 4 it would need reading again.
 
-**What would show way 3 is wrong**: he opens the site almost only to look around charts, which favours way 4, or almost only to look things up, which favours way 2.
+**What would show way 3 is wrong**: readers open the site almost only to look around charts, which favours way 4, or almost only to look things up, which favours way 2.
 
-## Questions only the owner can answer
+## Still to decide
 
 1. **Which of the four?** It decides what goes on the backlog next.
-2. When he opens the site, is it more often to look something up or to look around? It would settle a close call between ways 2, 3 and 4.
+2. Is the site opened more often to look something up or to look around? It would settle a close call between ways 2, 3 and 4.
 3. Which names? The list in W-0178 is a start, and can follow the choice.
 
 ## Limits
 
 - Other sites were seen once, on an emulated phone, by one reader. A page behind a login or a robot check was not read.
-- No one but the owner has asked anything of this site, so "people" here means him and what other sites offer.
+- The questions come from planning this site, not from its readers. "People" here means those questions and what other sites offer.
 - The four ways have not been tried. Taps and screens under them are not estimated, because nothing has been built to measure.
 - An independent fact check and an independent critique were run on the first draft. Both found faults that changed this document, the pick included. A second independent check of the corrected version passed it with fixes; those were made and checked by the author, not reviewed again.
 
