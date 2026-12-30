@@ -484,3 +484,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-30 — Who belongs to a band (W-0183)
 
 - Owner said yes to having the rule for belonging worked out, with what sources claim kept as evidence only. `research/W-0183-who-belongs-to-a-band.md` proposes one, says who decides, and runs it on Hornsby, Constanten, Donna Jean Godchaux, Hart, Hunter, Welnick, Haynes and Mayer. Nothing is adopted.
+
+## 2026-12-30 — The ontology on one page (W-0184)
+
+- The owner went through the concepts one at a time, in chat and on a call. `docs/ontology.md` writes them down with each rule, its test cases and whether he agreed, and lists where the parts contradict each other. Who belongs to a band, the word for the thing performed, and where an unnamed jam belongs are still open. Nothing on the site or in the data changes.

@@ -345,3 +345,5 @@ When a recommendation and a listed weakness sit in the same write-up, check one 
 When testing a definition, run the same reading of its words over every example, in and out. A definition used "again" to mean the music comes back in one case and the custom comes back in another, and only a reviewer noticed.
 
 Run a proposed rule word for word on its hardest case before writing the case table. The first rule for belonging to a band let in Bruce Hornsby, the case it was written to keep out, because he had accepted a part-time place.
+
+Run each rule word for word on the main example as well as the edge cases. The rule for a cover band, written with Dark Star Orchestra in mind, made the Grateful Dead a cover band too.

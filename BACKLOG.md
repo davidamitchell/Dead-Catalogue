@@ -4573,7 +4573,7 @@ The owner agreed that relations need rules, and that whether one band carries on
 
 ## W-0184
 
-status: active
+status: done
 created: 2026-12-30
 updated: 2026-12-30
 
@@ -4588,3 +4588,7 @@ The owner went through the concepts one at a time on 2026-12-30, in chat and on 
 ### Notes
 
 - 2026-12-30: Added, refined and started. It goes in `docs/` because it is reference that is not a decision; no ADR, because nothing in the repository changes to follow it yet. Review call: independent, on the final version, because later work would build on it.
+- 2026-12-30: done. `docs/ontology.md`. Concepts and relations with their rules, cases and standing, then a list of where the parts clash or miss a case, and the three things still open. Some rules had never been worded and are worded there for the first time; the page marks which.
+- Independent check: the first version passed with fixes (one listed contradiction was not real, two failures were missed: the cover rule lets in the Dead, and "resumes" caught every later playing). The same reviewer read the revised version and passed it with three small fixes, which were made as advised and not read again.
+- What he said on the call is summarised, not quoted, at his choice (2026-12-31 NZ). Quotes are from chat.
+- Nothing is adopted beyond what the owner said yes to. The contradictions are his to settle.
