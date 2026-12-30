@@ -137,6 +137,7 @@
 - **Spikes** (the discovery; W-0179 needs the table from W-0178 before it writes its candidate ways to organise the site, and the rest of the two can run in either order):
   - W-0178 What the site holds now, how a reader reaches it, where it repeats itself, and which names are not plain
   - W-0179 What people come to a catalogue like this to find, and how comparable sites are organised
+  - W-0181 How others have said what exists in live music, and what covers both Casey Jones and Drums and Space (added 2026-12-30, when the owner put choosing a way aside to start from the ontology; its place in this phase is ours, not his)
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
@@ -4498,3 +4499,23 @@ Owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking a
 
 - 2026-12-29: Added and started. His message just before, about the menu and names, was first read as work for the current change; nothing had been changed for it. Review call: independent, asked for by the coordinator.
 - 2026-12-29: Independent review: Pass with fixes. All its points are taken in: the spikes were called independent and are not; how a reader reaches each page was missing; the owner's own asks were not named as evidence; some notes leaned towards an answer; and his words were joined or stretched in three places. The changes were then checked by the author, not reviewed again. Completed.
+
+---
+
+## W-0181
+
+status: active
+created: 2026-12-30
+updated: 2026-12-30
+
+### Outcome
+
+A write-up in research/ says how formal ontologies, library and music catalogues, live music catalogues and the philosophy of music describe people, performances, songs and shows, and answers from them: how has each treated improvised or unfixed music beside a fixed song, and has any of them a concept more fundamental than song that covers Drums, Space and Casey Jones alike? It shows where they disagree or fail, tests each candidate concept against the same set of cases, and marks what was read at its source against what is inferred. No ontology is adopted, and no schema, page or menu changes.
+
+### Context
+
+Owner, 2026-12-30: "let's start from the info design, and completely ignore any and all presentation" / "At their purest sense what our ontology"; "A person performed during a performance of a song at a show"; of Donna Jean Godchaux, "sang and sometimes played an instrument"; "Don't worry about what we have now, we can enrich if needed, we are in the unconstrained space atm" / "Also we are not defining a data model here but the ontology, which MAY inform that model"; then "1. Kick off a research into prior art" / "2. Is there something more fundamental than song which allows for drums and space and Casey jones to all be of that concept".
+
+### Notes
+
+- 2026-12-30: Added, refined from his words and started. Its place on this backlog and in the information map phase is ours, not his. It informs Discovery done when 2: what the site is organised by. Bounds: it hands back what others did and how their concepts fare; choosing the ontology is the owner's. Review call: independent (`research-reviewer` and `feedback`), because the ontology would sit under everything built after it.
