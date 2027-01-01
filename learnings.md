@@ -349,3 +349,5 @@ Run a proposed rule word for word on its hardest case before writing the case ta
 Run each rule word for word on the main example as well as the edge cases. The rule for one band covering another, written with Dark Star Orchestra in mind, caught the Grateful Dead too.
 
 Word a relation as a relation. "Is it a cover band?" asks for a label; "does this band cover that one?" asks for the rule.
+
+When two definitions are both consistent, ask which one gives the right answer to a question someone would put to the catalogue. Consistency alone could not say if a one-off jam is a piece.

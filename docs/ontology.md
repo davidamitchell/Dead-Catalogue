@@ -9,7 +9,12 @@ The concepts and relations behind live music as the Dead and the bands around th
 - **Open**: a question with no decided answer.
 - Facts have a link. *From memory* means nobody checked it.
 
-The sentence it all hangs on: **a person performed in a performance of a piece, at a show.**
+The sentence it all hangs on: **a person performed in a performance of a piece, at a show.** It describes most performances. One can also be of no piece, or happen without a show.
+
+**Questions it has to answer.** Where two rules are both consistent, these decide between them.
+
+1. What did a band play only once? One-off jams are left out.
+2. How many one-off jams were played in the summers?
 
 ---
 
@@ -26,7 +31,7 @@ It holds even if nobody ever named the thing.
 - **Why**: "a performance of" has to be finished by something that rules some playing in and some out.
 - **In**: Casey Jones, Dark Star, Spanish Jam, Drums.
 - **In, less surely**: Space. What is handed on may be [mostly the custom of playing it](../research/W-0181-prior-art-for-the-ontology.md), more than any music. Drums is surer than Space, with roots in drum breaks inside songs.
-- **Out**: a jam played once that nothing carried on from.
+- **Out**: a one-off jam, played once with nothing carried on from it. It is a performance of no piece.
 - **Hard**: tuning. An earlier proposal left it out. The band did it again and again, so if a custom is enough for Space, it may be enough for tuning.
 - **Hard**: the Main Ten, a ten-beat riff of Mickey Hart's, was played for a couple of years and then [became part of Playing in the Band](https://deadessays.blogspot.com/2010/01/deads-early-thematic-jams.html). Something was handed on. The rule does not say whether that makes them one thing or two.
 
@@ -34,9 +39,12 @@ This page says **piece** where it needs a word. That is a stand-in, because the 
 
 ### Performance
 
-*Proposed.*
+*Settled that it can be of no piece. The wording is proposed.*
 
-> One playing of a piece, by people, on one occasion.
+> One playing, by people, on one occasion. It is of one piece, or of none.
+
+- **Of no piece**: a one-off jam. Counting it as a piece is just as consistent, and [the library standard does](../research/W-0181-prior-art-for-the-ontology.md). It would then be on the list for question 1, which is the wrong answer.
+- **Being a jam** (*proposed*) is said of the performance itself. It is not worked out from having no piece, because tuning may have no piece either. A one-off jam is then a performance that is a jam and is of no piece. Spanish Jam is a jam too, but of a piece.
 
 It does not need a show: a soundcheck or a studio session can have performances in it.
 
@@ -206,13 +214,13 @@ The other choice was one performance in two parts. "Unfinished" is proposed word
 
 ## Where the parts contradict each other
 
-Found while writing this down. Each keeps its number once settled. Settled so far: 1, 8, 11 and 12.
+Found while writing this down. Each keeps its number once settled. Settled so far: 1, 2, 8, 11 and 12.
 
 ### Parts that cannot both stand, or that miss a case
 
 1. **The invented band both covered the Dead and did not.** It was formed to play Dead music, and nobody who belonged to the Dead was there. By the earlier rule, it covered the Dead. *Settled*: what counts is which band it set out to follow, not whose songs it plays. It set out to follow Dead & Company, so it carries them on and does not cover the Dead.
-2. **A jam nothing was handed on from has no place in a set.** A set is made of performances, and a performance is of something handed on. Such a jam is played in the set all the same.
-3. **A piece can exist before anything is handed on.** A person writes it first. The rule only finds it from the second playing on. A song played once fails the rule, and nobody has said that is meant.
+2. **A one-off jam had no place in a set.** A set is made of performances, and a performance had to be of something handed on. *Settled*: a one-off jam is a performance of no piece. So it is in the set, and it is not among the things played only once.
+3. **A piece can exist before anything is handed on.** A person writes it first. The rule only finds it from the second playing on. A song played once fails the rule, and nobody has said that is meant. It matters for question 1: as the rule stands, a song played once is not a piece either, so the list would be empty.
 4. **"Resumes" may cross from one show to another.** It was settled as part of order within a show. A reader on the band's site says the band once [finished Playing in the Band the following evening](https://dead.net/node/360852).
 5. **There is a third way to hear a performance.** Fare Thee Well was [shown live in cinemas](https://en.wikipedia.org/wiki/Fare_Thee_Well:_Celebrating_50_Years_of_the_Grateful_Dead). People there were not at the show and were not playing a recording. Someone in the room for a soundcheck is missed too, because a soundcheck is not a show.
 
@@ -243,4 +251,5 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 
 1. **Who belongs to a band.** One rule is proposed above.
 2. **The word for the thing performed.** "Piece" or "song". [W-0182](../research/W-0182-what-others-say-is-performed.md) compares what others use. Its own definition of "piece", music with a name, is replaced by the concept settled here.
-3. **Where an unnamed jam belongs.** Proposed: to the performance it grew out of. That leaves a jam that grew out of nothing, which is contradiction 2.
+3. **Where a jam that grew out of a song belongs.** Proposed: to the performance it grew out of. Then it is not a performance of its own, and question 2 does not count it. A jam that stands alone is settled: it is a performance of no piece.
+4. **When something happened.** Question 2 asks about summers. No concept here says when a performance or a show took place.
