@@ -53,7 +53,7 @@ Load the relevant skill at the start of any task that matches its description �
 | `adversarial-review` | Reviewing plans and phase-end results for hidden risks. |
 | `peer-reviewer` / `research-reviewer` | Auditing a finished research item or spike write-up before marking it done. |
 | `technical-writer` | Writing documentation (`README.md`, `PROGRESS.md`, `learnings.md`, ADRs). |
-| `adr` / `decisions` | Recording significant decisions in `docs-adr/`. Use `adr` to write the record; `decisions` when weighing options first. |
+| `adr` | Recording significant decisions in `docs-adr/`. |
 | `feedback` | Evaluating non-code outputs before marking an item done. |
 
 Skills compose — `backlog-worker` orchestrates `swe`, `tdd`, `code-review`, `technical-writer`, and `feedback` as needed. Reviews run in a sub-agent, not in the context that wrote the work.
@@ -72,7 +72,7 @@ Guidance for non-trivial work only; skip for minor config or doc edits.
 | Implement a feature or fix a bug | `swe` → `tdd` → `code-review` (add `remote-client-etiquette` when it makes outbound calls) |
 | Review a plan or the end of a phase | `adversarial-review` in a sub-agent → revise the backlog |
 | Write or improve documentation | `technical-writer` → `feedback` |
-| Write an ADR | `decisions` (if options are open) → `adr` |
+| Write an ADR | `research` (if options are open) → `adr` |
 
 ---
 

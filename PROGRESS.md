@@ -512,3 +512,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-01 — How Roon and the Music Genome Project treat a piece (W-0186)
 
 - Added `research/W-0186-roon-and-the-music-genome-project.md`. Roon keeps a composition as a thing of its own, so one played once still counts. The Music Genome Project describes recordings and has nothing they are performances of. The write-up sets out four rules for a piece and what each leaves to settle. `docs/ontology.md` is unchanged, and nothing on the site or in the data changes.
+
+## 2027-01-02 — ADR instructions name the `adr` skill (W-0187)
+
+- The instructions named a `decisions` skill that does not exist. They now name `adr`, with `research` first when options are open.
