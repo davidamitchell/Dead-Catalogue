@@ -4656,7 +4656,7 @@ No live instruction in this repository names a skill called `decisions`, which t
 
 ### Context
 
-Owner, 2027-01-02: "Change them". The `decisions` folder in Skills holds one decision record and no skill.
+The `decisions` folder in Skills holds one decision record and no skill, so an instruction that names it as a skill leads nowhere.
 
 ### Notes
 
