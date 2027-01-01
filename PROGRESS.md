@@ -508,3 +508,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-01 — A one-off jam is a performance of no piece (W-0185)
 
 - `docs/ontology.md` now opens with the questions it has to answer, and uses them to choose where two rules are both consistent. The first choice made that way: a one-off jam is a performance of no piece, so it is not among the things played only once. Nothing on the site or in the data changes.
+
+## 2027-01-01 — How Roon and the Music Genome Project treat a piece (W-0186)
+
+- Added `research/W-0186-roon-and-the-music-genome-project.md`. Roon keeps a composition as a thing of its own, so one played once still counts. The Music Genome Project describes recordings and has nothing they are performances of. The write-up sets out four rules for a piece and what each leaves to settle. `docs/ontology.md` is unchanged, and nothing on the site or in the data changes.

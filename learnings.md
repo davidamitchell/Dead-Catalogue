@@ -351,3 +351,5 @@ Run each rule word for word on the main example as well as the edge cases. The r
 Word a relation as a relation. "Is it a cover band?" asks for a label; "does this band cover that one?" asks for the rule.
 
 When two definitions are both consistent, ask which one gives the right answer to a question someone would put to the catalogue. Consistency alone could not say if a one-off jam is a piece.
+
+"This is enough" and "this is needed" are two claims. Roon staff said every track with a composer is a composition. That says nothing about a track without one, and the first draft treated it as if it did.

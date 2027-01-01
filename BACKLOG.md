@@ -4625,7 +4625,7 @@ The page lists 17 places where the parts clash or miss a case. They are being se
 
 ## W-0186
 
-status: active
+status: done
 created: 2027-01-01
 updated: 2027-01-01
 
@@ -4640,3 +4640,4 @@ What a piece is stays open (contradiction 3, W-0185). Two ideas are on the table
 ### Notes
 
 - 2027-01-01: Added, refined and started. Discovery only. Review call: independent, on the final version, because the rule for a piece rests on it.
+- 2027-01-01: Done. Write-up: `research/W-0186-roon-and-the-music-genome-project.md`. Roon has a composition that exists however few times it is played; the Music Genome Project describes recordings and has nothing they are performances of. Neither says whether improvising is composing. An independent reviewer read it twice: pass with fixes both times, all applied, the last seven not read again. The rule for a piece is unchanged; contradiction 3 now has four candidate rules in the write-up.
