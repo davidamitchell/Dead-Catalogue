@@ -162,13 +162,18 @@ Covering is a relation between two bands. It is not a kind of band.
 - **What separates it from "carries on"**: whether someone who belonged to the first band was there at the start.
 - **Holds**: Dark Star Orchestra covers the Grateful Dead.
 
-### A member's own band
+### A person formed a band
 
-*Proposed.*
+*Settled as a relation. The rule's wording is proposed.*
 
-> A band formed by someone who belongs to another band.
+> A person formed a band when they started it, alone or with others.
 
-- **In**: RatDog, the Jerry Garcia Band, Legion of Mary.
+This is a relation between a person and a band. It replaces "a member's own band", which was a kind of band.
+
+- **Alone or as leader**: Jerry Garcia formed the [Jerry Garcia Band](https://en.wikipedia.org/wiki/Jerry_Garcia_Band).
+- **With others**: Jerry Garcia and Merl Saunders formed [Legion of Mary](https://en.wikipedia.org/wiki/Legion_of_Mary_(band)).
+- **How it links two bands**: Garcia formed the Jerry Garcia Band and belonged to the Grateful Dead. The link between those two bands runs through him.
+- **It says nothing about "carries on"**: Phil Lesh formed Phil Lesh and Friends, and that band carries on the Dead. Both are true.
 
 ### A performance resumes another
 
@@ -201,7 +206,7 @@ The other choice was one performance in two parts. "Unfinished" is proposed word
 
 ## Where the parts contradict each other
 
-Found while writing this down. Each keeps its number once settled. Settled so far: 1, 8 and 12.
+Found while writing this down. Each keeps its number once settled. Settled so far: 1, 8, 11 and 12.
 
 ### Parts that cannot both stand, or that miss a case
 
@@ -221,7 +226,7 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 ### Parts that overlap or do not line up
 
 10. **The Other Ones and The Dead are listed as two bands that carry on.** They changed name, so by the renaming rule they are one.
-11. **Phil Lesh and Friends is a member's own band and also carries on.** So is Furthur, as the own-band rule is worded. Nobody has said whether a band can be both. RatDog also [played some Dead songs](https://en.wikipedia.org/wiki/RatDog), so what keeps it out of "carries on" is only what it set out to do.
+11. **Phil Lesh and Friends was a member's own band and also carried on.** *Settled*: a person forming a band and that band carrying on another are two different relations, so both can hold. RatDog also [played some Dead songs](https://en.wikipedia.org/wiki/RatDog). It does not carry on the Dead, because it did not set out to follow them.
 12. **The cover rule was too wide.** It let in any band that played one song linked to another band, so the Dead covered every band whose songs they played. *Settled*: one band covers another only when it set out to follow that band and play what it played. Like "carries on", it looks at who was there at the start, so it now matches 8.
 13. **A show needs a band and an audience. A performance needs neither.** This is not a contradiction. It does mean "at a show", in the sentence at the top, describes most performances and not all. A person playing alone to an audience has no show at all under the rule.
 

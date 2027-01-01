@@ -500,3 +500,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-01 — Which band a new one follows (W-0185)
 
 - "Carries on" and "covers" now turn on which band the new one set out to follow, not on whose songs it plays. That settles the first contradiction in `docs/ontology.md`. Nothing on the site or in the data changes.
+
+## 2027-01-01 — A person formed a band (W-0185)
+
+- In `docs/ontology.md`, "a member's own band" is replaced by a relation: a person formed a band. That settles contradiction 11. Nothing on the site or in the data changes.
