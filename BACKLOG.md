@@ -142,6 +142,7 @@
   - W-0183 When a person belongs to a band, as opposed to performing with it (added 2026-12-30)
   - W-0184 The whole ontology on one page: each concept and relation, its rule, and where the parts contradict each other (added 2026-12-30)
   - W-0185 Settle the contradictions on the ontology page, one at a time (added 2027-01-01)
+  - W-0186 How Roon and the Music Genome Project treat compositions, performances and improvising (added 2027-01-01)
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
@@ -4619,3 +4620,23 @@ The page lists 17 places where the parts clash or miss a case. They are being se
 - 2027-01-01: 1 settled. What counts is which band the new one set out to follow, not whose songs it plays. "Carries on" and "covers" are both reworded to say so, and now differ only in whether someone who belonged to the first band was there at the start. Run on the page's cases: the invented band carries on Dead & Company and has no relation of its own to the Dead; every other band stays where it was. Two weak spots are noted under "carries on": intention is a judgement when nobody said, and the rule does not say if a band can follow two. Checked by its author only.
 - 2027-01-01: 11 settled. "A member's own band" was a kind of band. It is replaced by a relation between a person and a band: a person formed a band. Forming a band and that band carrying on another are different relations, so Phil Lesh and Friends can have both. The wording of the "formed" rule is a proposal. Checked by its author only.
 - 2027-01-01: 2 settled, by use. Two answers were consistent: a one-off jam is a piece played once, or a performance of no piece. It should not be on a list of what was played only once, so it is a performance of no piece. The page now opens with the questions the ontology has to answer, two so far. Proposed with it: being a jam is said of the performance, not worked out from having no piece. Two things came to light. As the rule in 3 stands, a band's own song, played once and by nobody else, would be missing from a list of what was played only once. And no concept says when anything happened, which a question about summers needs. Checked by its author only.
+
+---
+
+## W-0186
+
+status: active
+created: 2027-01-01
+updated: 2027-01-01
+
+### Outcome
+
+A write-up in research/ says, from their own documentation, what Roon and the Music Genome Project (Pandora's) treat as the thing a performance is of; how each handles one-off jams, medleys, Drums, Space, ragas and Umphrey's McGee's Jimmy Stewarts; whether either has structure as something of its own; and whether either treats improvising as composing. It says where their documentation is silent or could not be read. It ends with what this means for contradiction 3 in `docs/ontology.md`. An independent check is recorded here. The rule for a piece is not changed.
+
+### Context
+
+What a piece is stays open (contradiction 3, W-0185). Two ideas are on the table. One is composition, a concept the ontology lacks, and with it the question of whether a composition has to be written on purpose, or can be made by improvising. The other is that a piece is a structure the players know before they start, which would put a raga, Drums and a planned jam on one line with a written song. Follows W-0181, which did not look at either source.
+
+### Notes
+
+- 2027-01-01: Added, refined and started. Discovery only. Review call: independent, on the final version, because the rule for a piece rests on it.
