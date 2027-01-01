@@ -127,9 +127,9 @@
   18. W-0173 Affinity
   19. W-0174 Search
 
-**Information map phase** (asked for by the owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking about it, because this is like an information map. And that needs a little bit more thought and research. So we would have to do a couple spikes, some discovery."). It has no number until its place in the order is set. Not started. It does not change the phase 1 completion conditions.
-- **Outcome**: the site is organised by an information map the owner has agreed, and its menu, pages and names follow that map. That sentence is not his wording. What he said (2026-12-29), of the menu: "the menuing is look like it's got no thought put behind it"; of names: "we've named some things with cutesy words", then "song walker, oddities, one show, all those types of things"; and as a guess to check: "I bet you there's a lot of duplication and reorganization that could probably be done".
-- **Covers**: the menu, duplication between pages, how pages are organised, and plain names for pages, headings and labels.
+**Information map phase.** A separate phase, because the menu, the duplication between pages and the names are one question: what the site is organised by. It needs discovery before anything is built. It has no number until its place in the order is set. Its discovery started 2026-12-29. It does not change the phase 1 completion conditions.
+- **Outcome**: the site is organised by an agreed information map, and its menu, pages and names follow that map. The faults it answers: the menu shows no thought about order or grouping; some names are cute and do not say what the page is (Song walker, Oddities, One show); content repeats between pages; and it is not settled what belongs on which page.
+- **Covers**: the menu, what is on which page (including whether today's pages are the right units), duplication between pages, how pages are organised, and plain names for pages, headings and labels.
 - **Discovery done when**:
   1. Both spikes below have handed back what their items ask for.
   2. The owner has agreed an information map drawn from them: what the site is organised by, where each page belongs, and what each is called. docs/page-register.md matches it.
@@ -137,10 +137,16 @@
 - **Spikes** (the discovery; W-0179 needs the table from W-0178 before it writes its candidate ways to organise the site, and the rest of the two can run in either order):
   - W-0178 What the site holds now, how a reader reaches it, where it repeats itself, and which names are not plain
   - W-0179 What people come to a catalogue like this to find, and how comparable sites are organised
+  - W-0181 How others have said what exists in live music, and what covers both Casey Jones and Drums and Space (added 2026-12-30; choosing a way waits while the ontology is worked out)
+  - W-0182 What word others use in "a performance of a ___", and what it lets in and keeps out (added 2026-12-30)
+  - W-0183 When a person belongs to a band, as opposed to performing with it (added 2026-12-30)
+  - W-0184 The whole ontology on one page: each concept and relation, its rule, and where the parts contradict each other (added 2026-12-30)
+  - W-0185 Settle the contradictions on the ontology page, one at a time (added 2027-01-01)
+  - W-0186 How Roon and the Music Genome Project treat compositions, performances and improvising (added 2027-01-01)
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
-- **Order**: open. The owner has not said whether this phase, or only its discovery, comes before phase 4.
+- **Order**: the discovery runs before phase 4, because the map can change which older pages are worth rebuilding. Whether what gets built from the map also comes before phase 4 is open.
 
 **Sources.** These are hypotheses from early exploration. Each has a spike that confirms or corrects it.
 
@@ -3880,9 +3886,9 @@ PR 11 review, 2026-12-26: the PR description covered only iteration 1 and the RE
 
 ## W-0153
 
-status: active
+status: done
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 
 ### Outcome
 
@@ -3907,6 +3913,7 @@ Owner, 2026-12-28, after being told only `main` should publish: "That's not good
 - 2026-12-28: Independent review of the preview version: Pass. Fixed from it: the planning job installs the package it runs, build time limits sit on steps so a hung preview cannot stop `main`, an unreadable page in a preview is reported instead of failing the publish, and the reason to stay on `download-artifact@v4` is stated. Merge with a merge commit: pull request 13 holds this branch's earlier commits. Stays active until the first real run on `main` shows a preview, and one closing removes it.
 - 2026-12-28: Correction: an earlier version of the note above counted about 4 MB for every copy the action saves. Git stores only files that differ: measured, a copy identical to `main` adds nothing and pull request 13's copy adds about 3.4 MB. Owner, after hearing the comparison: "Keep what we have but first I need to see it working". So `Pages` can now be tried from a branch, everything but the publish, and a demo he can open comes before the merge.
 - 2026-12-28: Shown before the merge. The new `Pages` ran on GitHub from this branch (run 52227538079): plan, builds of `main` and pull requests 12 and 13, and assembly all passed in about two minutes; publishing was skipped. A demo the owner can open is made from that run's own output, with pull request 12 taken off the list, then both, by the same code to show the site after a close. Still untested until this is on `main`: the publish step, GitHub starting `Pages` after a check, and GitHub starting it when a pull request closes. Independent review of the trial-run change: Pass.
+- 2026-12-29: The last checks, on the live site. After pull request 12 merged, the site published from `main` by itself, both when the pull request closed and after `main`'s checks passed, and the Preview page listed pull request 13 with a working copy. After pull request 13 merged, the run started by its closing (52480226020) took `preview/`, `preview/pr-13/` and the menu link off the live site, and the run after `main`'s checks (52480929327) brought the new pages in about five minutes later. 43 live pages opened at an iPhone size without an error. Every part of the Outcome has now been seen working. Completed.
 
 ---
 
@@ -4429,13 +4436,13 @@ Owner, 2026-12-28: "Schedule the 18older pages fixes into a defined phase then I
 
 ## W-0178
 
-status: needing_refinement
+status: done
 created: 2026-12-29
 updated: 2026-12-29
 
 ### Outcome
 
-A write-up in research/ answers: what does each page of the site hold now, how does a reader reach it, where do pages repeat each other, and which names do not say plainly what the thing is? It hands back one table with a row for every kind of page and every section on it (the question it answers, the thing it is about, and any other place that answers the same question), one list of the ways to each page (what the menu and the home page list and in what order, and which kinds of page link to it), and one list of every page name, heading and label that is not plain, with why, and what a rename would do to the page's address and the links to it.
+A write-up in research/ shows what is on which page today. One table has a row for every kind of page and every section on it: the question it answers, what it is about, every other place that answers the same question, and whether it reads as belonging on this page, on another, on its own or as part of a larger one, with the evidence or marked as a guess. It also lists every way to reach each kind of page (menu, home page, links, with what a phone shows) and every page name, heading and label that is not plain, with why and what renaming would do to addresses and links. Nothing on the site changes.
 
 ### Context
 
@@ -4447,18 +4454,20 @@ Owner, 2026-12-29: "I bet you there's a lot of duplication and reorganization th
 - 2026-12-29: Bounds: it reports overlaps and names; it does not decide what to merge, drop or rename. Proposed test for a plain name, for the owner to correct: a term Dead listeners use counts as plain where it is their ordinary word. Old addresses have to keep working whatever is renamed.
 - 2026-12-29: Seen while preparing, on the build of d1918b6 in a browser emulating an iPhone 13; a starting point, not the finding. The menu is one row of 22 links, 2,037px wide on a 390px screen, with 3 links wholly visible. It does not stay on screen when the page scrolls. On Repertoire the link for the current page is off screen. Setlist search, Weekdays and Measures are not in the menu. The home page lists 24 pages under "Explorations", in a different order from the menu.
 - 2026-12-29: Seen in the same look, overlaps to check: a song's neighbours, place in the show and lengths are on its own page and on Song walker, Slots and Song length; a show is on its own page and on One show (W-0160); stints are on the people pages and on Lineup; debuts are on Year in review and Turnover. One thing under two names: the menu says Show map where the page says Show map and eras, and Suites where the page says Suites and returns; the page called Measures is at glossary.html; "longest gap" on Songs is "longest absence" on Repertoire.
+- 2026-12-29: Widened from the menu and names to what is on which page. Refined by a fresh agent, ready, and started. It moves Discovery done when 1. Review call: independent (`research-reviewer` and `feedback`), one review over both spikes, because a map drawn from wrong findings would move every page.
+- 2026-12-29: Written up in research/W-0178-what-the-site-holds-now.md. Independent fact check and critique: missing rows and wording that decided the map early, both corrected; a second independent check found the Outcome met. docs/page-register.md is left as it is until a map is agreed. Completed.
 
 ---
 
 ## W-0179
 
-status: needing_refinement
+status: done
 created: 2026-12-29
 updated: 2026-12-29
 
 ### Outcome
 
-A write-up in research/ answers: what do people, the owner first, come to a catalogue like this to find, and how do comparable sites organise and name the same kinds of thing? It hands back the list of what people come for, each with its evidence (the owner's own asks included, tagged by kind of use as W-0127 describes) and with how many taps it takes to reach from this site's home page on a phone, and a comparison of how at least five comparable sites arrange their top level, their menu on a phone and their names, ending with two to four candidate ways to organise this site and what each would make easy and hard.
+A write-up in research/ shows what people come to a catalogue like this to find, and how at least five comparable sites group content into pages, arrange their top level and phone menu, and name things. Each thing people come for carries its evidence (questions already raised for this site, tagged by kind of use, outside sources, or marked as a guess) and the taps it takes from this site's home page on a phone. It ends with two to four candidate ways to organise the site, each showing which content sits on which page, including at least one that does not keep today's pages as the units, with what each makes easy and hard. It does not choose one.
 
 ### Context
 
@@ -4470,6 +4479,11 @@ Owner, 2026-12-29: "this is like an information map. And that needs a little bit
 - 2026-12-29: Bounds: it hands back candidates and what they cost; choosing one is the owner's.
 - 2026-12-29: Seen while preparing, in a browser emulating an iPhone 13; a starting point, not the finding. jerrybase.com has five top entries: Events, Songs, Musicians and Bands, Venues, Releases. baseball-reference.com opens a Menu button onto Players, Teams, Seasons, Leaders, Scores and more. setlist.fm has a Show Menu button. dead.net lists shows by venue and by year. relisten.net refused the visit. phish.net's robots.txt blocks Anthropic crawlers, so use W-0108 instead of visiting.
 - 2026-12-29: Published guidance found: "Navigation is not a site map and does not need to list every part of your service" (GOV.UK Design System, https://design-system.service.gov.uk/patterns/navigate-a-service/); "Failing to indicate the current location is probably the single most common mistake we see on website menus" (Nielsen Norman Group, https://www.nngroup.com/articles/menu-design/). Neither is a measured result. interface-design leaves out two general claims as unproven: that a hidden menu always hurts phone use, and that broad, shallow menus are always better.
+- 2026-12-29: Widened from the menu and names to what is on which page. Refined by a fresh agent, ready, and started. It moves Discovery done when 1. Review call: independent (`research-reviewer` and `feedback`), one review over both spikes, because a map drawn from wrong findings would move every page.
+- 2026-12-29: Organisation and good UX are close to the same question, so the strong examples of W-0106 and the sites of W-0109 to W-0112 are opened again, this time for what is on which page and how a reader moves between pages on a phone. phish.net is not opened (its robots.txt blocks our crawlers); W-0108 stands for it.
+- 2026-12-29: Modern sports analytics sites are added, because they put many measures about many things on a phone. Seven of them are read and recorded in their own table. Organisation is judged separately from design, so well organised sites with a poor design count.
+- 2026-12-29: Written up in research/W-0179-ways-to-organise-the-site.md, with four ways. Independent fact check: Fail on the first draft (a false claim about the menu's width, claims wider than what was seen). Independent critique: Pass with fixes; the pick rested on part of the evidence and on a fault the runner-up shares, so the pick changed from way 2 to way 3. A second independent check: Pass with fixes; all were made and checked by the author, not reviewed again. Completed. No build item is added before a way is chosen.
+- 2026-12-31: Both write-ups, these items and the phase text reworded to state each decision with its reason, and the questions in W-0179 paraphrased. No finding changed.
 
 ---
 
@@ -4491,3 +4505,159 @@ Owner, 2026-12-29: "Let's put that into a separate phase now that I'm thinking a
 
 - 2026-12-29: Added and started. His message just before, about the menu and names, was first read as work for the current change; nothing had been changed for it. Review call: independent, asked for by the coordinator.
 - 2026-12-29: Independent review: Pass with fixes. All its points are taken in: the spikes were called independent and are not; how a reader reaches each page was missing; the owner's own asks were not named as evidence; some notes leaned towards an answer; and his words were joined or stretched in three places. The changes were then checked by the author, not reviewed again. Completed.
+
+---
+
+## W-0181
+
+status: done
+created: 2026-12-30
+updated: 2026-12-30
+
+### Outcome
+
+A write-up in research/ says how formal ontologies, library and music catalogues, live music catalogues and the philosophy of music describe people, performances, songs and shows, and answers from them: how has each treated improvised or unfixed music beside a fixed song, and has any of them a concept more fundamental than song that covers Drums, Space and Casey Jones alike? It shows where they disagree or fail, tests each candidate concept against the same set of cases, and marks what was read at its source against what is inferred. No ontology is adopted, and no schema, page or menu changes.
+
+### Context
+
+What the site is organised by should follow from what exists in live music. So this starts from the ontology: presentation is left out, and what data is held is no limit. It is not a data model, though it may inform one. The working sentence is that a person performed in a performance of a song, at a show. "Song" does not clearly cover Drums and Space.
+
+### Notes
+
+- 2026-12-30: Added, refined and started. It informs Discovery done when 2: what the site is organised by. Bounds: it hands back what others did and how their concepts fare; choosing an ontology is a later step. Review call: independent (`research-reviewer` and `feedback`), because the ontology would sit under everything built after it.
+- 2026-12-30: Written up in research/W-0181-prior-art-for-the-ontology.md. Independent review: Fail on the first draft (the pick hid its weakness on Space, the encyclopedia and the library standard were misreported, one example was wrong, people and shows were thin, and inferences were unmarked). All of these were corrected and checked by the author against the saved sources, not reviewed again. Completed. No ontology is adopted.
+
+---
+
+## W-0182
+
+status: done
+created: 2026-12-30
+updated: 2026-12-30
+
+### Outcome
+
+A write-up in research/ compares the word others put in "a performance of a ___": rights societies and cue sheets, schema.org and Wikidata, setlist sites and Dead reference books, jazz, folk, classical and Indian classical usage, and the band and its crew. For each it gives their definition where they have one, and how they treat Drums, Space, Spanish Jam, an unnamed jam and tuning, or says that was not found. It tests a first proposal ("piece") against them and recommends a word. An independent check of the final version is recorded here. No ontology is adopted, and no schema, page or menu changes.
+
+### Context
+
+"A performance of ___" needs a word that means something and rules some playing out. The first proposal was "piece", defined as something the band could choose to play and that you would recognise if they played it again. Before choosing, see what others use. Follows W-0181.
+
+### Notes
+
+- 2026-12-30: Added, refined and started. It informs Discovery done when 2. Review call: independent, on the final version, because the word would sit under everything built after it.
+
+- 2026-12-30: done. `research/W-0182-what-others-say-is-performed.md`. Others share no single word: work, tune, song and piece. Recommends "piece" with a changed definition: music with a name of its own, whose name people would use again if the band played it again. Weak on Space, which is in by custom, and it leaves out an unnamed jam that stands on its own.
+- Independent check: the first version passed with fixes (published definitions of Space left out, the case for "song" too thin, the gap in the sentence not near the top). The same reviewer then read the revised version and passed it with two fixes (names for one night's playing are a borderline call; "every Dead source" was two). Those two were made as advised and not read again.
+- Nothing is adopted. The word is open.
+
+## W-0183
+
+status: done
+created: 2026-12-30
+updated: 2026-12-30
+
+### Outcome
+
+A write-up in research/ proposes one rule for when a person belongs to a band, as opposed to performing with it, and says who decides under that rule and why. It compares how others decide membership and what they do when people dispute it. It runs the rule on Bruce Hornsby, Tom Constanten, Donna Jean Godchaux, Mickey Hart's years away, Robert Hunter, Vince Welnick, Warren Haynes in The Dead and John Mayer in Dead & Company, and names the cases it gets wrong. An independent check of the final version is recorded here. Concept only: no data model, schema, page or menu changes, and nothing is adopted.
+
+### Context
+
+Every relation needs a rule. Whether one band carries on another rests on who belonged, and nothing yet says what belonging is. The hard part is who gets to decide. Counting shared members was rejected for "carries on"; that does not settle belonging. Follows W-0181 and W-0182.
+
+### Notes
+
+- 2026-12-30: Added, refined and started. Two earlier candidates, neither adopted: that the person and the band both say they have joined, and a regular place in the lineup over a sustained period. Both are tested here. Review call: independent, on the final version, because "carries on" rests on this rule.
+- 2026-12-30: done. `research/W-0183-who-belongs-to-a-band.md`. Proposed rule: a person belongs to a band when the two have taken each other on with no end in view; it lasts until the person leaves, is let go or dies, or the band ends. The two of them decide, at the time; later words are evidence. Out: Hornsby, and Hart from 1971 to 1974. In: Constanten, Donna Jean Godchaux, Hunter, Welnick, Mayer. Not settled: Warren Haynes in The Dead.
+- Independent check: the first version failed (the rule as worded did not settle Hornsby, left out death, and cut a Welnick quote that bears on who decides). The rule was reworded and the same reviewer passed the revised version with four small fixes, which were made as advised and not read again.
+- Nothing is adopted. The rule is open.
+
+---
+
+## W-0184
+
+status: done
+created: 2026-12-30
+updated: 2026-12-30
+
+### Outcome
+
+One page, `docs/ontology.md`, holds every concept and relation worked out so far: what a performance is of, show, band, how one band relates to another, person, belonging, a person's part in a performance, venue, order within a show, writing, recordings and hearing. Each has its rule, the cases that test it, and its standing (settled, proposed or open). Contradictions between the parts are listed and left unresolved. An independent check of the final version is recorded here. Concepts and relations only: no data model, schema, page of the site, menu, or statement about what data is held.
+
+### Context
+
+The concepts were worked out one at a time on 2026-12-30. Three things were still open when this was added: who belongs to a band (W-0183 proposes a rule), which word to use for the thing performed, and where an unnamed jam belongs. Follows W-0181 to W-0183. It replaces the name-based definition of "piece" that W-0182 recommended.
+
+### Notes
+
+- 2026-12-30: Added, refined and started. It goes in `docs/` because it is reference that is not a decision; no ADR, because nothing in the repository changes to follow it yet. Review call: independent, on the final version, because later work would build on it.
+- 2026-12-30: done. `docs/ontology.md`. Concepts and relations with their rules, cases and standing, then a list of where the parts clash or miss a case, and the three things still open. Some rules had never been worded and are worded there for the first time, as proposals.
+- Independent check: the first version passed with fixes (one listed contradiction was not real, two failures were missed: the cover rule lets in the Dead, and "resumes" caught every later playing). The same reviewer read the revised version and passed it with three small fixes, which were made as advised and not read again.
+- Only what is marked settled is decided. The contradictions are open.
+- 2026-12-30: reworded so that each rule carries its reason and whether it is settled, proposed or open, and nothing about who said what.
+
+---
+
+## W-0185
+
+status: active
+created: 2027-01-01
+updated: 2027-01-01
+
+### Outcome
+
+Each contradiction listed in `docs/ontology.md` (W-0184) is settled or kept open on purpose. When one is settled, the rule it touches is reworded with its reason, its entry says how it was settled and keeps its number, and the other rules and entries are checked against the new wording. Concepts and relations only, as in W-0184.
+
+### Context
+
+The page lists 17 places where the parts clash or miss a case. They are being settled one at a time, starting with 8: whether a band that covers another starts to carry it on when a past member joins late.
+
+### Notes
+
+- 2027-01-01: Added, refined and started. Review call: each settled rule is run word for word on the page's own cases by its author. An independent check comes when the last one is settled, because the rules lean on each other.
+- 2027-01-01: 8 settled. For one band to carry on another, someone who belonged to the first must be there when the second forms. Run on the page's cases: every band listed in stays in, every band listed out stays out. 7 narrows to who belonged among those who form a band. 12 gains a point: the cover rule as worded would stop Dark Star Orchestra covering the Dead if a past member joined late. Checked by its author only.
+- 2027-01-01: 12 settled. One band covers another only when it was formed to play that band's music, with nobody who belonged to that band there at the start. Playing one of its songs makes no relation between the bands. Covering is worded as a relation throughout, not as a kind of band. Run on the page's cases: Dark Star Orchestra covers the Dead, the Dead cover nobody by playing one song, and no band that carries on another also covers that same band. 1 is still open, and narrows to whose music a shared repertoire counts as. Checked by its author only.
+- 2027-01-01: 1 settled. What counts is which band the new one set out to follow, not whose songs it plays. "Carries on" and "covers" are both reworded to say so, and now differ only in whether someone who belonged to the first band was there at the start. Run on the page's cases: the invented band carries on Dead & Company and has no relation of its own to the Dead; every other band stays where it was. Two weak spots are noted under "carries on": intention is a judgement when nobody said, and the rule does not say if a band can follow two. Checked by its author only.
+- 2027-01-01: 11 settled. "A member's own band" was a kind of band. It is replaced by a relation between a person and a band: a person formed a band. Forming a band and that band carrying on another are different relations, so Phil Lesh and Friends can have both. The wording of the "formed" rule is a proposal. Checked by its author only.
+- 2027-01-01: 2 settled, by use. Two answers were consistent: a one-off jam is a piece played once, or a performance of no piece. It should not be on a list of what was played only once, so it is a performance of no piece. The page now opens with the questions the ontology has to answer, two so far. Proposed with it: being a jam is said of the performance, not worked out from having no piece. Two things came to light. As the rule in 3 stands, a band's own song, played once and by nobody else, would be missing from a list of what was played only once. And no concept says when anything happened, which a question about summers needs. Checked by its author only.
+
+---
+
+## W-0186
+
+status: done
+created: 2027-01-01
+updated: 2027-01-01
+
+### Outcome
+
+A write-up in research/ says, from their own documentation, what Roon and the Music Genome Project (Pandora's) treat as the thing a performance is of; how each handles one-off jams, medleys, Drums, Space, ragas and Umphrey's McGee's Jimmy Stewarts; whether either has structure as something of its own; and whether either treats improvising as composing. It says where their documentation is silent or could not be read. It ends with what this means for contradiction 3 in `docs/ontology.md`. An independent check is recorded here. The rule for a piece is not changed.
+
+### Context
+
+What a piece is stays open (contradiction 3, W-0185). Two ideas are on the table. One is composition, a concept the ontology lacks, and with it the question of whether a composition has to be written on purpose, or can be made by improvising. The other is that a piece is a structure the players know before they start, which would put a raga, Drums and a planned jam on one line with a written song. Follows W-0181, which did not look at either source.
+
+### Notes
+
+- 2027-01-01: Added, refined and started. Discovery only. Review call: independent, on the final version, because the rule for a piece rests on it.
+- 2027-01-01: Done. Write-up: `research/W-0186-roon-and-the-music-genome-project.md`. Roon has a composition that exists however few times it is played; the Music Genome Project describes recordings and has nothing they are performances of. Neither says whether improvising is composing. An independent reviewer read it twice: pass with fixes both times, all applied, the last seven not read again. The rule for a piece is unchanged; contradiction 3 now has four candidate rules in the write-up.
+
+---
+
+## W-0187
+
+status: done
+created: 2027-01-02
+updated: 2027-01-02
+
+### Outcome
+
+No live instruction in this repository names a skill called `decisions`, which the Skills repository does not have; they name `adr`.
+
+### Context
+
+The `decisions` folder in Skills holds one decision record and no skill, so an instruction that names it as a skill leads nowhere.
+
+### Notes
+
+- 2027-01-02: Done. Three lines changed, in `.github/copilot-instructions.md` and `docs-adr/README.md`; a search finds no other live one. Past backlog notes are left as written. On this branch because one pull request is open at a time.

@@ -329,3 +329,27 @@ GitHub blocks `pull_request_target` by default in public repositories since 2026
 Compare with common practice before comparing designs: the label compared five ways to switch one live site and never the usual answer, a preview per pull request.
 
 A commit message that only mentions the skip marker (the words "skip ci" in square brackets) counts as using it: GitHub starts no checks for that push. Leave the brackets out when writing about it.
+
+## 2026-12-29 — Comparing ways to organise the site
+
+Measure a proposed menu with the site's own link styles. The first draft said six entries fit one phone row from the width of the words; the links have a 78px minimum width, so they need two rows.
+
+When past questions are the evidence for a choice, list the ones that point the other way first. The first draft's pick rested on questions that start from one song and left out the interest in graphics for their own sake.
+
+Check what already planned work will fix before charging an option with it. Phase 4 already removes over half of the misplaced sections that counted against keeping today's pages.
+
+## 2026-12-30 — Researching prior art
+
+When a recommendation and a listed weakness sit in the same write-up, check one against the other before publishing. The first draft picked an idea for Space and, further down, gave the reason it does not work for Space.
+
+When testing a definition, run the same reading of its words over every example, in and out. A definition used "again" to mean the music comes back in one case and the custom comes back in another, and only a reviewer noticed.
+
+Run a proposed rule word for word on its hardest case before writing the case table. The first rule for belonging to a band let in Bruce Hornsby, the case it was written to keep out, because he had accepted a part-time place.
+
+Run each rule word for word on the main example as well as the edge cases. The rule for one band covering another, written with Dark Star Orchestra in mind, caught the Grateful Dead too.
+
+Word a relation as a relation. "Is it a cover band?" asks for a label; "does this band cover that one?" asks for the rule.
+
+When two definitions are both consistent, ask which one gives the right answer to a question someone would put to the catalogue. Consistency alone could not say if a one-off jam is a piece.
+
+"This is enough" and "this is needed" are two claims. Roon staff said every track with a composer is a composition. That says nothing about a track without one, and the first draft treated it as if it did.

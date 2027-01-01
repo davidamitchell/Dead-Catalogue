@@ -467,3 +467,52 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-29 — Information map phase defined (W-0180)
 
 - Owner: "Let's put that into a separate phase now that I'm thinking about it, because this is like an information map." The phase in `BACKLOG.md` covers the menu, duplication between pages, how they are organised, and plain names. It opens with two spikes (W-0178, W-0179); build items wait until he has agreed a map. Its order against phase 4 is open.
+
+## 2026-12-29 — Information map discovery (W-0178, W-0179), and previews proven (W-0153)
+
+- The discovery covers what is on which page as well as the menu and names. `research/W-0178-what-the-site-holds-now.md` lists every section of every page, what repeats, how each page is reached and which names are not plain. `research/W-0179-ways-to-organise-the-site.md` compares other sites and gives four ways to organise this one. Nothing on the site changes, and no build item is added before a way is chosen.
+- W-0153 completed: previews and their removal on merge were seen on the live site.
+
+## 2026-12-30 — Prior art for the ontology (W-0181)
+
+- Prior art for an ontology of live music, with presentation and current data left out. `research/W-0181-prior-art-for-the-ontology.md` compares formal models, philosophy of music, research on improvisers and live music catalogues on whether something more fundamental than song covers Drums, Space and Casey Jones. Nothing is adopted and nothing on the site or in the data changes.
+
+## 2026-12-30 — What others say is performed (W-0182)
+
+- What others use for the word that finishes "a performance of ___". `research/W-0182-what-others-say-is-performed.md` compares rights societies, web and library vocabularies, setlist and Dead reference sites, jazz, folk, classical and Indian classical usage, and the band. It recommends "piece" with a tighter definition and says where that is weak. Nothing is adopted.
+
+## 2026-12-30 — Who belongs to a band (W-0183)
+
+- The rule for belonging to a band, with what sources claim kept as evidence only. `research/W-0183-who-belongs-to-a-band.md` proposes one, says who decides, and runs it on Hornsby, Constanten, Donna Jean Godchaux, Hart, Hunter, Welnick, Haynes and Mayer. Nothing is adopted.
+
+## 2026-12-30 — The ontology on one page (W-0184)
+
+- `docs/ontology.md` writes down each concept and relation with its rule, its test cases and whether it is settled, proposed or open, and lists where the parts contradict each other. Who belongs to a band, the word for the thing performed, and where an unnamed jam belongs are still open. Nothing on the site or in the data changes.
+
+## 2027-01-01 — First ontology contradiction settled (W-0185)
+
+- For one band to carry on another, someone who belonged to the first must be there when the second forms. What a band is formed for decides it, and a later arrival had no part in that. `docs/ontology.md` and the note on it in `research/W-0183-who-belongs-to-a-band.md` say so. Nothing on the site or in the data changes.
+
+## 2027-01-01 — When one band covers another (W-0185)
+
+- One band covers another only when it was formed to play that band's music and nobody who belonged to that band was there at the start. Playing one of its songs makes no relation between the bands. `docs/ontology.md` words covering as a relation between two bands. Nothing on the site or in the data changes.
+
+## 2027-01-01 — Which band a new one follows (W-0185)
+
+- "Carries on" and "covers" now turn on which band the new one set out to follow, not on whose songs it plays. That settles the first contradiction in `docs/ontology.md`. Nothing on the site or in the data changes.
+
+## 2027-01-01 — A person formed a band (W-0185)
+
+- In `docs/ontology.md`, "a member's own band" is replaced by a relation: a person formed a band. That settles contradiction 11. Nothing on the site or in the data changes.
+
+## 2027-01-01 — A one-off jam is a performance of no piece (W-0185)
+
+- `docs/ontology.md` now opens with the questions it has to answer, and uses them to choose where two rules are both consistent. The first choice made that way: a one-off jam is a performance of no piece, so it is not among the things played only once. Nothing on the site or in the data changes.
+
+## 2027-01-01 — How Roon and the Music Genome Project treat a piece (W-0186)
+
+- Added `research/W-0186-roon-and-the-music-genome-project.md`. Roon keeps a composition as a thing of its own, so one played once still counts. The Music Genome Project describes recordings and has nothing they are performances of. The write-up sets out four rules for a piece and what each leaves to settle. `docs/ontology.md` is unchanged, and nothing on the site or in the data changes.
+
+## 2027-01-02 — ADR instructions name the `adr` skill (W-0187)
+
+- The instructions named a `decisions` skill that does not exist. They now name `adr`, with `research` first when options are open.
