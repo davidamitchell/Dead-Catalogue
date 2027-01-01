@@ -142,20 +142,24 @@ Evidence and weak points are in [W-0183](../research/W-0183-who-belongs-to-a-ban
 
 - **How many members**: membership matters, and no number of members settles it.
 - **Why intention counts**: Phil Lesh and Friends is in because it was formed to play Dead songs.
-- **Why they must be there at the start**: what the band was formed for decides it, and someone who joins later had no part in that. If a past member of the Dead joined Dark Star Orchestra now, it would stay a cover band.
+- **Why they must be there at the start**: what the band was formed for decides it, and someone who joins later had no part in that. If a past member of the Dead joined Dark Star Orchestra now, it would still cover the Dead, and not carry them on.
 - **Timing** counts only against a band. It can rule a band out and never in, because starting later proves nothing. Exactly what timing rules a band out is not settled (contradiction 9).
-- **Any two bands**: take an invented band, made of members of Dead & Company who were never in the Dead, playing only Dead music. It carries on Dead & Company. It is not a Grateful Dead cover band.
+- **Any two bands**: take an invented band, made of members of Dead & Company who were never in the Dead, playing only Dead music. It carries on Dead & Company. It does not cover the Grateful Dead.
 - **It does not pass down a chain**: that invented band carries on Dead & Company, not the Grateful Dead. Each step is its own relation.
 - **In**: Dead & Company, The Other Ones, The Dead, Furthur, Phil Lesh and Friends.
 - **Out**: RatDog, the Jerry Garcia Band, Legion of Mary, Dark Star Orchestra.
 
 ### One band covers another
 
-*Settled that this is a relation of its own. The rule is proposed.*
+*Settled.*
 
-> A band that plays another band's pieces, with nobody in it who belonged to that band.
+> The one band is formed to play the other's music, and nobody who belonged to the other is there when it forms.
 
-- **In**: Dark Star Orchestra.
+Covering is a relation between two bands. It is not a kind of band.
+
+- **Why intention counts**: playing one of a band's songs makes no relation between the bands. When the Dead played Dancing in the Street, that was a performance of a piece other people wrote.
+- **What separates it from "carries on"**: whether someone who belonged to the first band was there at the start.
+- **Holds**: Dark Star Orchestra covers the Grateful Dead.
 
 ### A member's own band
 
@@ -196,11 +200,11 @@ The other choice was one performance in two parts. "Unfinished" is proposed word
 
 ## Where the parts contradict each other
 
-Found while writing this down. Each keeps its number once settled. Settled so far: 8.
+Found while writing this down. Each keeps its number once settled. Settled so far: 8 and 12.
 
 ### Parts that cannot both stand, or that miss a case
 
-1. **The invented band is both a cover band and not one.** It plays the Dead's music and nobody in it belonged to the Dead. That is the rule for a cover band. It is settled that this band is not a Dead cover band. The cover rule is only proposed.
+1. **The invented band both covers the Dead and does not.** It was formed to play Dead music, and nobody who belonged to the Dead was there. By the rule, it covers the Dead. It is also settled that it does not. The same music is both the Dead's and Dead & Company's, and no rule says whose it counts as.
 2. **A jam nothing was handed on from has no place in a set.** A set is made of performances, and a performance is of something handed on. Such a jam is played in the set all the same.
 3. **A piece can exist before anything is handed on.** A person writes it first. The rule only finds it from the second playing on. A song played once fails the rule, and nobody has said that is meant.
 4. **"Resumes" may cross from one show to another.** It was settled as part of order within a show. A reader on the band's site says the band once [finished Playing in the Band the following evening](https://dead.net/node/360852).
@@ -210,14 +214,14 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 
 6. **Band and belonging define each other.** A band is a group people belong to. Belonging is to a band. Starting from the founders helps, and does not say what makes a group a band.
 7. **"Carries on" rests on "belonged", which is open.** Members of the Dead including Bob Weir and Phil Lesh have [appeared on stage with Dark Star Orchestra](https://en.wikipedia.org/wiki/Dark_Star_Orchestra). That no longer matters, because they were not there when it formed (see 8). It still matters for whoever starts a band. If Bruce Hornsby formed a band to play the Dead's music, with nobody else from the Dead, whether it carried on the Dead would depend on whether he had belonged.
-8. **Someone could join a cover band late.** Suppose a past member of the Grateful Dead joined Dark Star Orchestra tomorrow. *Settled*: it stays a cover band. The rule now says the person must be there when the band forms.
+8. **Someone could join late.** Suppose a past member of the Grateful Dead joined Dark Star Orchestra tomorrow. *Settled*: it still covers the Dead. The "carries on" rule now says the person must be there when the band forms.
 9. **Timing can rule a band out, and nothing says when.** The one example is Dark Star Orchestra, ruled out for overlap in time. It [began in 1997](https://en.wikipedia.org/wiki/Dark_Star_Orchestra), after the Dead ended, so what it overlapped with is not clear. Phil Lesh and Friends did overlap: the name was [first used for one gig in 1994](https://en.wikipedia.org/wiki/Phil_Lesh_and_Friends). That band still counts as carrying on. The clash goes away if the band Lesh formed under the name in 1998 is a different one.
 
 ### Parts that overlap or do not line up
 
 10. **The Other Ones and The Dead are listed as two bands that carry on.** They changed name, so by the renaming rule they are one.
 11. **Phil Lesh and Friends is a member's own band and also carries on.** So is Furthur, as the own-band rule is worded. Nobody has said whether a band can be both. RatDog also [played some Dead songs](https://en.wikipedia.org/wiki/RatDog), so what keeps it out of "carries on" is only what it was formed for.
-12. **The cover rule is too wide.** The Dead played Dancing in the Street, [written by other people](https://en.wikipedia.org/wiki/30_Trips_Around_the_Sun) and first a hit for Martha and the Vandellas (*from memory*). Word for word, that makes the Dead a cover band. Nothing says when a piece counts as a band's own, because pieces have writers and not bands. The rule also needs to match 8. It says "nobody in it who belonged to that band", so a past member joining late would stop Dark Star Orchestra being a cover band.
+12. **The cover rule was too wide.** It let in any band that played one song linked to another band, so the Dead covered every band whose songs they played. *Settled*: one band covers another only when it was formed to play that band's music. Like "carries on", it looks at who was there at the start, so it now matches 8.
 13. **A show needs a band and an audience. A performance needs neither.** This is not a contradiction. It does mean "at a show", in the sentence at the top, describes most performances and not all. A person playing alone to an audience has no show at all under the rule.
 
 ### Words in the rules that are too narrow

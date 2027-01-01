@@ -346,4 +346,6 @@ When testing a definition, run the same reading of its words over every example,
 
 Run a proposed rule word for word on its hardest case before writing the case table. The first rule for belonging to a band let in Bruce Hornsby, the case it was written to keep out, because he had accepted a part-time place.
 
-Run each rule word for word on the main example as well as the edge cases. The rule for a cover band, written with Dark Star Orchestra in mind, made the Grateful Dead a cover band too.
+Run each rule word for word on the main example as well as the edge cases. The rule for one band covering another, written with Dark Star Orchestra in mind, caught the Grateful Dead too.
+
+Word a relation as a relation. "Is it a cover band?" asks for a label; "does this band cover that one?" asks for the rule.

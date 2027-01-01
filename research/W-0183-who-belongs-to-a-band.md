@@ -81,7 +81,7 @@ As it stands so far, one band carries on another when someone who belonged to th
 - Dead & Company carries on the Grateful Dead through Weir, Hart and Kreutzmann.
 - A new band made by Mayer, Burbridge and Chimenti would carry on Dead & Company, because all three founded it.
 - A band with Hornsby in it, and nobody else from the Dead, would not carry on the Dead.
-- **It showed a gap in "carries on", since closed.** Suppose someone from the Dead joined a cover band years after it started, such as Dark Star Orchestra, which counts as a cover band. Under the earlier wording, the band would then carry on the Dead. The rule now says the person must be there when the band forms, so it stays a cover band.
+- **It showed a gap in "carries on", since closed.** Suppose someone from the Dead joined Dark Star Orchestra, which covers the Dead, years after it started. Under the earlier wording, the band would then carry on the Dead. The rule now says the person must be there when the band forms, so it still covers the Dead.
 
 ## Confidence and gaps
 

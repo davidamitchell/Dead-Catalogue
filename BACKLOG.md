@@ -4609,9 +4609,10 @@ Each contradiction listed in `docs/ontology.md` (W-0184) is settled or kept open
 
 ### Context
 
-The page lists 17 places where the parts clash or miss a case. They are being settled one at a time, starting with 8: whether a past member joining a cover band late makes it carry on the first band.
+The page lists 17 places where the parts clash or miss a case. They are being settled one at a time, starting with 8: whether a band that covers another starts to carry it on when a past member joins late.
 
 ### Notes
 
 - 2027-01-01: Added, refined and started. Review call: each settled rule is run word for word on the page's own cases by its author. An independent check comes when the last one is settled, because the rules lean on each other.
-- 2027-01-01: 8 settled. For one band to carry on another, someone who belonged to the first must be there when the second forms. Run on the page's cases: every band listed in stays in, every band listed out stays out. 7 narrows to who belonged among those who form a band. 12 gains a point: the cover rule as worded would stop Dark Star Orchestra being a cover band if a past member joined late. Checked by its author only.
+- 2027-01-01: 8 settled. For one band to carry on another, someone who belonged to the first must be there when the second forms. Run on the page's cases: every band listed in stays in, every band listed out stays out. 7 narrows to who belonged among those who form a band. 12 gains a point: the cover rule as worded would stop Dark Star Orchestra covering the Dead if a past member joined late. Checked by its author only.
+- 2027-01-01: 12 settled. One band covers another only when it was formed to play that band's music, with nobody who belonged to that band there at the start. Playing one of its songs makes no relation between the bands. Covering is worded as a relation throughout, not as a kind of band. Run on the page's cases: Dark Star Orchestra covers the Dead, the Dead cover nobody by playing one song, and no band that carries on another also covers that same band. 1 is still open, and narrows to whose music a shared repertoire counts as. Checked by its author only.

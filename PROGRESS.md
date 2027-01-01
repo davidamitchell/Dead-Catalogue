@@ -492,3 +492,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-01 — First ontology contradiction settled (W-0185)
 
 - For one band to carry on another, someone who belonged to the first must be there when the second forms. What a band is formed for decides it, and a later arrival had no part in that. `docs/ontology.md` and the note on it in `research/W-0183-who-belongs-to-a-band.md` say so. Nothing on the site or in the data changes.
+
+## 2027-01-01 — When one band covers another (W-0185)
+
+- One band covers another only when it was formed to play that band's music and nobody who belonged to that band was there at the start. Playing one of its songs makes no relation between the bands. `docs/ontology.md` words covering as a relation between two bands. Nothing on the site or in the data changes.
