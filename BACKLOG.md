@@ -4614,3 +4614,4 @@ The page lists 17 places where the parts clash or miss a case. They are being se
 ### Notes
 
 - 2027-01-01: Added, refined and started. Review call: each settled rule is run word for word on the page's own cases by its author. An independent check comes when the last one is settled, because the rules lean on each other.
+- 2027-01-01: 8 settled. For one band to carry on another, someone who belonged to the first must be there when the second forms. Run on the page's cases: every band listed in stays in, every band listed out stays out. 7 narrows to who belonged among those who form a band. 12 gains a point: the cover rule as worded would stop Dark Star Orchestra being a cover band if a past member joined late. Checked by its author only.

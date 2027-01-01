@@ -488,3 +488,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2026-12-30 — The ontology on one page (W-0184)
 
 - `docs/ontology.md` writes down each concept and relation with its rule, its test cases and whether it is settled, proposed or open, and lists where the parts contradict each other. Who belongs to a band, the word for the thing performed, and where an unnamed jam belongs are still open. Nothing on the site or in the data changes.
+
+## 2027-01-01 — First ontology contradiction settled (W-0185)
+
+- For one band to carry on another, someone who belonged to the first must be there when the second forms. What a band is formed for decides it, and a later arrival had no part in that. `docs/ontology.md` and the note on it in `research/W-0183-who-belongs-to-a-band.md` say so. Nothing on the site or in the data changes.

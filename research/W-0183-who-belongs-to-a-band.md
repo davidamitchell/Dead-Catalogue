@@ -76,12 +76,12 @@ I found nobody who has a rule for bands that settles disputes. Most of those abo
 
 ## What it does to "carries on"
 
-As it stands so far, one band carries on another when someone who belonged to the first is in the second, and the second was formed to play the first one's music. This rule supplies "belonged".
+As it stands so far, one band carries on another when someone who belonged to the first is there when the second forms, and the second is formed to play the first one's music. This rule supplies "belonged".
 
 - Dead & Company carries on the Grateful Dead through Weir, Hart and Kreutzmann.
 - A new band made by Mayer, Burbridge and Chimenti would carry on Dead & Company, because all three founded it.
 - A band with Hornsby in it, and nobody else from the Dead, would not carry on the Dead.
-- **It shows a gap in "carries on".** Suppose someone from the Dead joined a cover band years after it started, such as Dark Star Orchestra, which counts as a cover band. The band would then carry on the Dead. "Carries on" may need to say the person was there when the band was formed.
+- **It showed a gap in "carries on", since closed.** Suppose someone from the Dead joined a cover band years after it started, such as Dark Star Orchestra, which counts as a cover band. Under the earlier wording, the band would then carry on the Dead. The rule now says the person must be there when the band forms, so it stays a cover band.
 
 ## Confidence and gaps
 
