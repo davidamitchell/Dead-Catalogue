@@ -136,16 +136,17 @@ Evidence and weak points are in [W-0183](../research/W-0183-who-belongs-to-a-ban
 
 *Settled.*
 
-> Someone who belonged to the first band is there when the second one forms, and the second is formed to play the first one's music.
+> Someone who belonged to the first band is there when the second one forms, and the second sets out to follow the first and play what it played.
 
 "Belonged" ties this to the rule above, which is open.
 
 - **How many members**: membership matters, and no number of members settles it.
-- **Why intention counts**: Phil Lesh and Friends is in because it was formed to play Dead songs.
+- **Why intention counts**: Phil Lesh and Friends is in because it set out to follow the Dead and play their songs. Whose songs they are does not decide it. Which band the new one set out to follow does.
 - **Why they must be there at the start**: what the band was formed for decides it, and someone who joins later had no part in that. If a past member of the Dead joined Dark Star Orchestra now, it would still cover the Dead, and not carry them on.
 - **Timing** counts only against a band. It can rule a band out and never in, because starting later proves nothing. Exactly what timing rules a band out is not settled (contradiction 9).
-- **Any two bands**: take an invented band, made of members of Dead & Company who were never in the Dead, playing only Dead music. It carries on Dead & Company. It does not cover the Grateful Dead.
+- **Any two bands**: take an invented band, made of members of Dead & Company who were never in the Dead, playing only Dead music. It set out to follow Dead & Company. So it carries on Dead & Company, and has no relation of its own to the Grateful Dead.
 - **It does not pass down a chain**: that invented band carries on Dead & Company, not the Grateful Dead. Each step is its own relation.
+- **Hard**: what a band set out to do is a judgement when nobody said. The rule also does not say if a band can set out to follow two at once.
 - **In**: Dead & Company, The Other Ones, The Dead, Furthur, Phil Lesh and Friends.
 - **Out**: RatDog, the Jerry Garcia Band, Legion of Mary, Dark Star Orchestra.
 
@@ -153,7 +154,7 @@ Evidence and weak points are in [W-0183](../research/W-0183-who-belongs-to-a-ban
 
 *Settled.*
 
-> The one band is formed to play the other's music, and nobody who belonged to the other is there when it forms.
+> The one band sets out to follow the other and play what it played, and nobody who belonged to the other is there when it forms.
 
 Covering is a relation between two bands. It is not a kind of band.
 
@@ -200,11 +201,11 @@ The other choice was one performance in two parts. "Unfinished" is proposed word
 
 ## Where the parts contradict each other
 
-Found while writing this down. Each keeps its number once settled. Settled so far: 8 and 12.
+Found while writing this down. Each keeps its number once settled. Settled so far: 1, 8 and 12.
 
 ### Parts that cannot both stand, or that miss a case
 
-1. **The invented band both covers the Dead and does not.** It was formed to play Dead music, and nobody who belonged to the Dead was there. By the rule, it covers the Dead. It is also settled that it does not. The same music is both the Dead's and Dead & Company's, and no rule says whose it counts as.
+1. **The invented band both covered the Dead and did not.** It was formed to play Dead music, and nobody who belonged to the Dead was there. By the earlier rule, it covered the Dead. *Settled*: what counts is which band it set out to follow, not whose songs it plays. It set out to follow Dead & Company, so it carries them on and does not cover the Dead.
 2. **A jam nothing was handed on from has no place in a set.** A set is made of performances, and a performance is of something handed on. Such a jam is played in the set all the same.
 3. **A piece can exist before anything is handed on.** A person writes it first. The rule only finds it from the second playing on. A song played once fails the rule, and nobody has said that is meant.
 4. **"Resumes" may cross from one show to another.** It was settled as part of order within a show. A reader on the band's site says the band once [finished Playing in the Band the following evening](https://dead.net/node/360852).
@@ -220,8 +221,8 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 ### Parts that overlap or do not line up
 
 10. **The Other Ones and The Dead are listed as two bands that carry on.** They changed name, so by the renaming rule they are one.
-11. **Phil Lesh and Friends is a member's own band and also carries on.** So is Furthur, as the own-band rule is worded. Nobody has said whether a band can be both. RatDog also [played some Dead songs](https://en.wikipedia.org/wiki/RatDog), so what keeps it out of "carries on" is only what it was formed for.
-12. **The cover rule was too wide.** It let in any band that played one song linked to another band, so the Dead covered every band whose songs they played. *Settled*: one band covers another only when it was formed to play that band's music. Like "carries on", it looks at who was there at the start, so it now matches 8.
+11. **Phil Lesh and Friends is a member's own band and also carries on.** So is Furthur, as the own-band rule is worded. Nobody has said whether a band can be both. RatDog also [played some Dead songs](https://en.wikipedia.org/wiki/RatDog), so what keeps it out of "carries on" is only what it set out to do.
+12. **The cover rule was too wide.** It let in any band that played one song linked to another band, so the Dead covered every band whose songs they played. *Settled*: one band covers another only when it set out to follow that band and play what it played. Like "carries on", it looks at who was there at the start, so it now matches 8.
 13. **A show needs a band and an audience. A performance needs neither.** This is not a contradiction. It does mean "at a show", in the sentence at the top, describes most performances and not all. A person playing alone to an audience has no show at all under the rule.
 
 ### Words in the rules that are too narrow

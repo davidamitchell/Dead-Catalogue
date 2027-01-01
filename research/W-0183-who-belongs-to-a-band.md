@@ -76,7 +76,7 @@ I found nobody who has a rule for bands that settles disputes. Most of those abo
 
 ## What it does to "carries on"
 
-As it stands so far, one band carries on another when someone who belonged to the first is there when the second forms, and the second is formed to play the first one's music. This rule supplies "belonged".
+As it stands so far, one band carries on another when someone who belonged to the first is there when the second forms, and the second sets out to follow the first and play what it played. This rule supplies "belonged".
 
 - Dead & Company carries on the Grateful Dead through Weir, Hart and Kreutzmann.
 - A new band made by Mayer, Burbridge and Chimenti would carry on Dead & Company, because all three founded it.

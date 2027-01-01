@@ -496,3 +496,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-01 — When one band covers another (W-0185)
 
 - One band covers another only when it was formed to play that band's music and nobody who belonged to that band was there at the start. Playing one of its songs makes no relation between the bands. `docs/ontology.md` words covering as a relation between two bands. Nothing on the site or in the data changes.
+
+## 2027-01-01 — Which band a new one follows (W-0185)
+
+- "Carries on" and "covers" now turn on which band the new one set out to follow, not on whose songs it plays. That settles the first contradiction in `docs/ontology.md`. Nothing on the site or in the data changes.
