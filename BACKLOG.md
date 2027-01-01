@@ -141,6 +141,7 @@
   - W-0182 What word others use in "a performance of a ___", and what it lets in and keeps out (added 2026-12-30)
   - W-0183 When a person belongs to a band, as opposed to performing with it (added 2026-12-30)
   - W-0184 The whole ontology on one page: each concept and relation, its rule, and where the parts contradict each other (added 2026-12-30)
+  - W-0185 Settle the contradictions on the ontology page, one at a time (added 2027-01-01)
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
@@ -4593,3 +4594,23 @@ The concepts were worked out one at a time on 2026-12-30. Three things were stil
 - Independent check: the first version passed with fixes (one listed contradiction was not real, two failures were missed: the cover rule lets in the Dead, and "resumes" caught every later playing). The same reviewer read the revised version and passed it with three small fixes, which were made as advised and not read again.
 - Only what is marked settled is decided. The contradictions are open.
 - 2026-12-30: reworded so that each rule carries its reason and whether it is settled, proposed or open, and nothing about who said what.
+
+---
+
+## W-0185
+
+status: active
+created: 2027-01-01
+updated: 2027-01-01
+
+### Outcome
+
+Each contradiction listed in `docs/ontology.md` (W-0184) is settled or kept open on purpose. When one is settled, the rule it touches is reworded with its reason, its entry says how it was settled and keeps its number, and the other rules and entries are checked against the new wording. Concepts and relations only, as in W-0184.
+
+### Context
+
+The page lists 17 places where the parts clash or miss a case. They are being settled one at a time, starting with 8: whether a past member joining a cover band late makes it carry on the first band.
+
+### Notes
+
+- 2027-01-01: Added, refined and started. Review call: each settled rule is run word for word on the page's own cases by its author. An independent check comes when the last one is settled, because the rules lean on each other.
