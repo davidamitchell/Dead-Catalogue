@@ -536,3 +536,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-02 — Fare Thee Well and belonging (W-0185)
 
 - `docs/ontology.md` proposes that Fare Thee Well is a band, and rewords the proposed belonging rule so a band with a fixed run has members. Nothing on the site or in the data changes.
+
+## 2027-01-02 — Last settled points (W-0185)
+
+- `docs/ontology.md` records that one person playing to an audience gives a show, that hearing a layered work is not hearing its sources, and that the Main Ten and Playing in the Band are one composition. The undecided cases are listed as open. Nothing on the site or in the data changes.

@@ -47,6 +47,7 @@ It holds even if nobody ever named it. It need not have been written down, and n
 - **Of no composition**: a free one-off jam. Counting it as a composition is just as consistent, and [the library standard does](../research/W-0181-prior-art-for-the-ontology.md). It would then be on the list for question 1, which is the wrong answer.
 - **When** (*settled*): a performance happens at a time. One played at 1am, at a show that started on 31 December, happened on 1 January, at the 31 December show.
 - **A jam inside a song** (*settled*) is part of that performance of the song. It is not a performance of its own, so the long jam in a Playing in the Band is not a one-off jam. Question 2 counts only jams that stand alone.
+- **Only inside another performance** (*open*): whether music played only inside another performance, as the Main Ten was inside Dark Star, counts as played.
 - **Between a song left and resumed** (*proposed*, from the settled "resumes" rule, whose word "unfinished" is proposed): leaving a song unfinished ends that performance, so a jam between then and the band coming back stands alone, unless it belongs to the end of the performance that stopped or the start of the one that resumes. Where a song stops and a jam starts is a judgement.
 - **Being a jam** (*proposed*) is said of the performance itself. It is not worked out from having no composition, because tuning may have none either. A free one-off jam is then a performance that is a jam and is of no composition. Spanish Jam is a jam too, but of a composition.
 
@@ -61,9 +62,10 @@ It does not need a show: a soundcheck or a studio session can have performances 
 > An occasion when a person or a band performs for an audience, in one place, as one event.
 
 - **When** (*settled*): a show starts at one time and ends at another. Its date is the day it started.
+- **In**: a person playing a concert alone.
 - **Two shows**: the early and late shows at Fillmore East on [14 February 1970](https://archive.org/details/gd1970-02-14.sbd.miller.97644.flac16).
 - **Not a show**: a soundcheck, a studio session.
-- **Not one show**: a run of nights, which is a pattern of several. A festival is a bigger occasion around the band's show.
+- **Not one show**: a run of nights, which is a pattern of several. A festival is a bigger occasion around each performer's show.
 
 ### Band
 
@@ -247,7 +249,7 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 10. **The Other Ones and The Dead were listed as two bands that carry on, and one source says they changed name.** *Settled*: they are two bands, and each carries on the Grateful Dead.
 11. **Phil Lesh and Friends was a member's own band and also carried on.** *Settled*: a person forming a band and that band carrying on another are two different relations, so both can hold. RatDog also [played some Dead songs](https://en.wikipedia.org/wiki/RatDog). It does not carry on the Dead, because it did not set out to follow them.
 12. **The cover rule was too wide.** It let in any band that played one song linked to another band, so the Dead covered every band whose songs they played. *Settled*: one band covers another only when it set out to follow that band and play what it played. Like "carries on", it looks at who was there at the start, so it now matches 8.
-13. **A show needs an audience.** It does mean "at a show", in the sentence at the top, describes most performances and not all. *Settled*: a person playing alone to an audience gives a show, as a band does. That does not make one person a band.
+13. **A show needed a band. A performance does not.** A person playing alone to an audience gave no show. *Settled*: they give a show, as a band does. That does not make one person a band. "At a show", in the sentence at the top, still describes most performances and not all.
 
 ### Words in the rules that are too narrow
 
