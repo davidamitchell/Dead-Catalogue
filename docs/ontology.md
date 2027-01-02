@@ -26,7 +26,7 @@ The sentence it all hangs on: **a person performed in a performance of a composi
 
 > A composition is music settled beforehand, or kept from one playing to the next.
 
-It holds even if nobody ever named it. It need not have been written down, and nobody has to have sat down to write it.
+It holds even if nobody ever named it. It need not have been written down, and nobody has to have sat down to write it. It has no date of its own.
 
 - **Why**: "a performance of" has to be finished by something that rules some playing in and some out.
 - **Why the word**: "piece" says too little. [W-0182](../research/W-0182-what-others-say-is-performed.md) compares the words others use, and [W-0186](../research/W-0186-roon-and-the-music-genome-project.md) how Roon and the Music Genome Project treat it.
@@ -44,6 +44,7 @@ It holds even if nobody ever named it. It need not have been written down, and n
 > One playing, by people, on one occasion. It is of one composition, or of none.
 
 - **Of no composition**: a free one-off jam. Counting it as a composition is just as consistent, and [the library standard does](../research/W-0181-prior-art-for-the-ontology.md). It would then be on the list for question 1, which is the wrong answer.
+- **When** (*settled*): a performance happens at a time. One played at 1am, at a show that started on 31 December, happened on 1 January, at the 31 December show.
 - **A jam inside a song** (*settled*) is part of that performance of the song. It is not a performance of its own, so the long jam in a Playing in the Band is not a one-off jam. Question 2 counts only jams that stand alone.
 - **Being a jam** (*proposed*) is said of the performance itself. It is not worked out from having no composition, because tuning may have none either. A free one-off jam is then a performance that is a jam and is of no composition. Spanish Jam is a jam too, but of a composition.
 
@@ -57,6 +58,7 @@ It does not need a show: a soundcheck or a studio session can have performances 
 
 > An occasion when a band performs for an audience, in one place, as one event.
 
+- **When** (*settled*): a show starts at one time and ends at another. Its date is the day it started.
 - **Two shows**: the early and late shows at Fillmore East on [14 February 1970](https://archive.org/details/gd1970-02-14.sbd.miller.97644.flac16).
 - **Not a show**: a soundcheck, a studio session.
 - **Not one show**: a run of nights, which is a pattern of several. A festival is a bigger occasion around the band's show.
@@ -80,10 +82,11 @@ It does not need a show: a soundcheck or a studio session can have performances 
 
 ### Venue
 
-*Settled.*
+*Settled. That it need not be in a city is proposed.*
 
-> A place where shows happen, in a city. It is the same venue when it is renamed.
+> A place where shows happen. It is the same venue when it is renamed.
 
+- **Not only in cities** (*proposed*): a festival in a field is a venue.
 - **A building pulled down, or a new one somewhere else with the same name**: a new building is a new venue, even with the old name or on the old site. A rebuild on the same site is linked to the old one as its successor.
 - **One venue**: the Carousel Ballroom and [Fillmore West](https://en.wikipedia.org/wiki/Fillmore_West), the same hall renamed.
 - **Several venues**: [Madison Square Garden](https://en.wikipedia.org/wiki/Madison_Square_Garden). The present one is the fourth to have the name.
@@ -156,7 +159,7 @@ Evidence and weak points are in [W-0183](../research/W-0183-who-belongs-to-a-ban
 - **Any two bands**: take an invented band, made of members of Dead & Company who were never in the Dead, playing only Dead music. It set out to follow Dead & Company. So it carries on Dead & Company, and has no relation of its own to the Grateful Dead.
 - **It does not pass down a chain**: that invented band carries on Dead & Company, not the Grateful Dead. Each step is its own relation.
 - **Hard**: what a band set out to do is a judgement when nobody said. The rule also does not say if a band can set out to follow two at once.
-- **In**: Dead & Company, The Other Ones, The Dead, Furthur, Phil Lesh and Friends.
+- **In**: Dead & Company, The Other Ones (later named The Dead, and one band with it, which is *proposed*), Furthur, Phil Lesh and Friends.
 - **Out**: RatDog, the Jerry Garcia Band, Legion of Mary, Dark Star Orchestra.
 
 ### One band covers another
@@ -205,17 +208,18 @@ The other choice was one performance in two parts. "Unfinished" is proposed word
 
 ### A person heard a performance
 
-*Settled.*
+*Settled that a show and a recording are ways of hearing one. Hearing it live without being at a show is proposed.*
 
-> A person heard a performance at the show, or through a recording.
+> A person heard a performance live, or through a recording.
 
+- **Live**: as it was being played. At the show, in the room at a soundcheck, or through a broadcast such as the [cinema showing of Fare Thee Well](https://en.wikipedia.org/wiki/Fare_Thee_Well:_Celebrating_50_Years_of_the_Grateful_Dead).
 - **Test**: someone who was there and later played the tape heard the same performance both ways.
 
 ---
 
 ## Where the parts contradict each other
 
-Found while writing this down. Each keeps its number once settled. Settled so far: 1, 2, 3, 8, 11 and 12.
+Found while writing this down. Each keeps its number once settled. Settled so far: 1, 2, 3, 8, 11 and 12. Proposed answers: 5, 10 and 14.
 
 ### Parts that cannot both stand, or that miss a case
 
@@ -223,7 +227,7 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 2. **A one-off jam had no place in a set.** A set is made of performances, and a performance had to be of something handed on. *Settled*: a free one-off jam is a performance of no composition. So it is in the set, and it is not among the things played only once.
 3. **A song could exist before anything was handed on.** A person writes it first. An earlier rule needed something handed on from one playing to the next, so a song nobody else ever played was lost from question 1 if the band played it once. *Settled*: the thing performed is a composition, and music settled beforehand is one without a second playing. The wording of the rule is proposed.
 4. **"Resumes" may cross from one show to another.** It was settled as part of order within a show. A reader on the band's site says the band once [finished Playing in the Band the following evening](https://dead.net/node/360852).
-5. **There is a third way to hear a performance.** Fare Thee Well was [shown live in cinemas](https://en.wikipedia.org/wiki/Fare_Thee_Well:_Celebrating_50_Years_of_the_Grateful_Dead). People there were not at the show and were not playing a recording. Someone in the room for a soundcheck is missed too, because a soundcheck is not a show.
+5. **There is a third way to hear a performance.** Fare Thee Well was [shown live in cinemas](https://en.wikipedia.org/wiki/Fare_Thee_Well:_Celebrating_50_Years_of_the_Grateful_Dead). People there were not at the show and were not playing a recording. Someone in the room for a soundcheck is missed too, because a soundcheck is not a show. *Proposed*: hearing is live or through a recording, and live does not need a show.
 
 ### Parts that need each other in a circle, or lean on something open
 
@@ -234,14 +238,14 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 
 ### Parts that overlap or do not line up
 
-10. **The Other Ones and The Dead are listed as two bands that carry on.** They changed name, so by the renaming rule they are one.
+10. **The Other Ones and The Dead are listed as two bands that carry on.** They changed name, so by the renaming rule they are one. *Proposed*: they are one band, renamed.
 11. **Phil Lesh and Friends was a member's own band and also carried on.** *Settled*: a person forming a band and that band carrying on another are two different relations, so both can hold. RatDog also [played some Dead songs](https://en.wikipedia.org/wiki/RatDog). It does not carry on the Dead, because it did not set out to follow them.
 12. **The cover rule was too wide.** It let in any band that played one song linked to another band, so the Dead covered every band whose songs they played. *Settled*: one band covers another only when it set out to follow that band and play what it played. Like "carries on", it looks at who was there at the start, so it now matches 8.
 13. **A show needs a band and an audience. A performance needs neither.** This is not a contradiction. It does mean "at a show", in the sentence at the top, describes most performances and not all. A person playing alone to an audience has no show at all under the rule.
 
 ### Words in the rules that are too narrow
 
-14. **"In a city."** A festival in a field is a place where a show happens.
+14. **"In a city."** A festival in a field is a place where a show happens. *Proposed*: a venue does not have to be in a city.
 15. **"A person wrote."** The credits for Dark Star differ even within [one article](https://en.wikipedia.org/wiki/Dark_Star_(song)): the summary credits the music to the Grateful Dead, the text to Jerry Garcia. If a band can write, the rule needs to say so. Drums is a harder case. It was first treated as having no known writer, but [one box set](https://en.wikipedia.org/wiki/30_Trips_Around_the_Sun) credits it to the drummers who played it, so the credit changes with the line-up. That sits badly with Drums being one composition, kept from one playing to the next.
 16. **"One after another."** The Main Ten turned up [inside two versions of Dark Star in 1969](https://deadessays.blogspot.com/2010/01/deads-early-thematic-jams.html). Either one performance sat within another, or the riff was part of Dark Star. The order rule has no room for the first.
 17. **"A recording captures performances."** The release Grayfolded was [layered from many performances of Dark Star](https://en.wikipedia.org/wiki/Dark_Star_(song)). Hearing it is not hearing any one of them.
@@ -252,4 +256,3 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 
 1. **Who belongs to a band.** One rule is proposed above.
 2. **How much has to be settled beforehand** for music to be a composition, and where tuning and the Main Ten fall.
-3. **When something happened.** Question 2 asks about summers. No concept here says when a performance or a show took place, or whether a song played after midnight belongs to the date the show started.

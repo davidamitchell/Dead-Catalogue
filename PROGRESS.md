@@ -524,3 +524,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-02 — A jam inside a song (W-0185)
 
 - In `docs/ontology.md`, a jam inside a song is part of that performance of the song. Only a jam that stands alone is a one-off jam. Nothing on the site or in the data changes.
+
+## 2027-01-02 — When things happen, and three smaller contradictions (W-0185)
+
+- `docs/ontology.md` settles that a performance happens at a time and a show's date is the day it started. It proposes answers to contradictions 5, 10 and 14: hearing live does not need a show, The Other Ones and The Dead are one band, and a venue need not be in a city. Nothing on the site or in the data changes.
