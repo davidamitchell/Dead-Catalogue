@@ -516,3 +516,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-02 — ADR instructions name the `adr` skill (W-0187)
 
 - The instructions named a `decisions` skill that does not exist. They now name `adr`, with `research` first when options are open.
+
+## 2027-01-02 — A proposed information map from the ontology (W-0188)
+
+- Added `research/W-0188-information-map-from-the-ontology.md`: which things in the ontology get a page, what becomes of each page the site has now, what changes in phase 4, and the next phase as slices. No build item is on the backlog yet, and nothing on the site or in the data changes. It reads the ontology as it stands on pull request 15.
