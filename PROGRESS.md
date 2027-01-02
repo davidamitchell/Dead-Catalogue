@@ -516,3 +516,27 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-02 — ADR instructions name the `adr` skill (W-0187)
 
 - The instructions named a `decisions` skill that does not exist. They now name `adr`, with `research` first when options are open.
+
+## 2027-01-02 — The thing a performance is of is a composition (W-0185)
+
+- `docs/ontology.md` names it a composition in place of "piece", which says too little, and counts Drums and Space as compositions. The proposed rule is music settled beforehand, or kept from one playing to the next, so a song written and played once counts. That settles contradiction 3. Nothing on the site or in the data changes.
+
+## 2027-01-02 — A jam inside a song (W-0185)
+
+- In `docs/ontology.md`, a jam inside a song is part of that performance of the song. Only a jam that stands alone is a one-off jam. Nothing on the site or in the data changes.
+
+## 2027-01-02 — When things happen, and three smaller contradictions (W-0185)
+
+- `docs/ontology.md` settles that a performance happens at a time and a show's date is the day it started. It proposes answers to contradictions 5, 10 and 14: hearing live does not need a show, The Other Ones and The Dead are one band, and a venue need not be in a city. Nothing on the site or in the data changes.
+
+## 2027-01-02 — Open points on the ontology page worked through (W-0185)
+
+- `docs/ontology.md` settles that The Other Ones and The Dead are two bands and that a renamed band is the same band, and that the Main Ten inside Dark Star was part of that performance. It answers what the settled rules decide, marked proposed, and lists the rest as open. Nothing on the site or in the data changes.
+
+## 2027-01-02 — Fare Thee Well and belonging (W-0185)
+
+- `docs/ontology.md` proposes that Fare Thee Well is a band, and rewords the proposed belonging rule so a band with a fixed run has members. Nothing on the site or in the data changes.
+
+## 2027-01-02 — Last settled points (W-0185)
+
+- `docs/ontology.md` records that one person playing to an audience gives a show, that hearing a layered work is not hearing its sources, and that the Main Ten and Playing in the Band are one composition. The undecided cases are listed as open. Nothing on the site or in the data changes.
