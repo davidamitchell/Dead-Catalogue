@@ -520,3 +520,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-02 — The thing a performance is of is a composition (W-0185)
 
 - `docs/ontology.md` names it a composition in place of "piece", which says too little, and counts Drums and Space as compositions. The proposed rule is music settled beforehand, or kept from one playing to the next, so a song written and played once counts. That settles contradiction 3. Nothing on the site or in the data changes.
+
+## 2027-01-02 — A jam inside a song (W-0185)
+
+- In `docs/ontology.md`, a jam inside a song is part of that performance of the song. Only a jam that stands alone is a one-off jam. Nothing on the site or in the data changes.

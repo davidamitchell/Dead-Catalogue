@@ -14,7 +14,7 @@ The sentence it all hangs on: **a person performed in a performance of a composi
 **Questions it has to answer.** Where two rules are both consistent, these decide between them.
 
 1. What did a band play only once? One-off jams are left out.
-2. How many one-off jams were played in the summers?
+2. How many one-off jams were played in the summers? A one-off jam is one that stands alone.
 
 ---
 
@@ -44,6 +44,7 @@ It holds even if nobody ever named it. It need not have been written down, and n
 > One playing, by people, on one occasion. It is of one composition, or of none.
 
 - **Of no composition**: a free one-off jam. Counting it as a composition is just as consistent, and [the library standard does](../research/W-0181-prior-art-for-the-ontology.md). It would then be on the list for question 1, which is the wrong answer.
+- **A jam inside a song** (*settled*) is part of that performance of the song. It is not a performance of its own, so the long jam in a Playing in the Band is not a one-off jam. Question 2 counts only jams that stand alone.
 - **Being a jam** (*proposed*) is said of the performance itself. It is not worked out from having no composition, because tuning may have none either. A free one-off jam is then a performance that is a jam and is of no composition. Spanish Jam is a jam too, but of a composition.
 
 It does not need a show: a soundcheck or a studio session can have performances in it.
@@ -250,6 +251,5 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 ## Still open
 
 1. **Who belongs to a band.** One rule is proposed above.
-2. **Where a jam inside a song belongs, and whether it counts as a one-off jam.** One answer: it belongs to the performance it grew out of, is not a performance of its own, and question 2 does not count it. A jam that stands alone with nothing settled or kept is settled: it is a performance of no composition.
-3. **How much has to be settled beforehand** for music to be a composition, and where tuning and the Main Ten fall.
-4. **When something happened.** Question 2 asks about summers. No concept here says when a performance or a show took place.
+2. **How much has to be settled beforehand** for music to be a composition, and where tuning and the Main Ten fall.
+3. **When something happened.** Question 2 asks about summers. No concept here says when a performance or a show took place, or whether a song played after midnight belongs to the date the show started.
