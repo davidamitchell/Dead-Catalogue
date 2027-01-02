@@ -35,7 +35,8 @@ It holds even if nobody ever named it. It need not have been written down, and n
 - **Out**: a free one-off jam, with nothing settled beforehand and nothing kept from it. It is a performance of no composition.
 - **Open**: how much has to be settled beforehand. No settled rule says. A [Jimmy Stewart](https://umphreys.com/faq) by Umphrey's McGee can start from as little as [a key and a tempo](https://glidemagazine.com/140981/umphreys-mcgee-the-jimmy-stewart-story).
 - **Open**: tuning. No settled rule decides it. The band did it again and again. The rule does not say whether what was repeated is music.
-- **Open**: the Main Ten, a ten-beat riff of Mickey Hart's, was played for a couple of years and then [became part of Playing in the Band](https://deadessays.blogspot.com/2010/01/deads-early-thematic-jams.html). It was kept, so it counts. No settled rule says whether the two are one composition or two.
+- **One composition** (*settled*): the Main Ten, a ten-beat riff of Mickey Hart's, was played for a couple of years and then [became part of Playing in the Band](https://deadessays.blogspot.com/2010/01/deads-early-thematic-jams.html). They are one composition. The Main Ten was an early Playing in the Band, and the history of that song starts with the riff.
+- **While it develops** (*proposed*): a composition stays the same one as it grows.
 
 ### Performance
 
@@ -266,8 +267,7 @@ These are left open on purpose. Pick one up when using the ontology runs into it
 3. **Carrying on**: whether a band can carry on one that is still going (9), or set out to follow two at once.
 4. **How much has to be settled beforehand** for music to be a composition.
 5. **Tuning.**
-6. **Main Ten and Playing in the Band**: one composition or two.
-7. **A credit to a band**: which people it stands for (15).
-8. **A work layered from many performances**: what kind of thing it is.
-9. **A change of name**: what makes it the same band.
-10. **Played only inside another performance**, as the Main Ten was inside Dark Star: whether that counts as played.
+6. **A credit to a band**: which people it stands for (15).
+7. **A work layered from many performances**: what kind of thing it is.
+8. **A change of name**: what makes it the same band.
+9. **Played only inside another performance**, as the Main Ten was inside Dark Star: whether that counts as played.

@@ -4628,6 +4628,7 @@ The page lists 17 places where the parts clash or miss a case. They are being se
 - 2027-01-02: Undecided cases are listed on the page as open, to be picked up when using the ontology runs into one. An independent review found nine points (one wording of a settled point that took in part of a proposed rule, and stale or unclear wording); fixed, not yet re-read. The item stays active.
 - 2027-01-02: Settled: a show is a person or a band performing for an audience, in one place, as one event. Someone playing a concert alone gives a show. It does not make one person a band. Settles contradiction 13.
 - 2027-01-02: Settled: a work layered from many performances is something new made from them, and hearing it is not hearing any of them. Settles contradiction 17. What kind of thing it is stays open.
+- 2027-01-02: Settled: the Main Ten and Playing in the Band are one composition, and that song's history starts with the riff. Proposed with it: a composition stays the same one as it develops.
 
 ---
 
