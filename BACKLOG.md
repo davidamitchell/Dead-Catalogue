@@ -4602,7 +4602,7 @@ The concepts were worked out one at a time on 2026-12-30. Three things were stil
 
 status: active
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 
 ### Outcome
 
@@ -4620,6 +4620,7 @@ The page lists 17 places where the parts clash or miss a case. They are being se
 - 2027-01-01: 1 settled. What counts is which band the new one set out to follow, not whose songs it plays. "Carries on" and "covers" are both reworded to say so, and now differ only in whether someone who belonged to the first band was there at the start. Run on the page's cases: the invented band carries on Dead & Company and has no relation of its own to the Dead; every other band stays where it was. Two weak spots are noted under "carries on": intention is a judgement when nobody said, and the rule does not say if a band can follow two. Checked by its author only.
 - 2027-01-01: 11 settled. "A member's own band" was a kind of band. It is replaced by a relation between a person and a band: a person formed a band. Forming a band and that band carrying on another are different relations, so Phil Lesh and Friends can have both. The wording of the "formed" rule is a proposal. Checked by its author only.
 - 2027-01-01: 2 settled, by use. Two answers were consistent: a one-off jam is a piece played once, or a performance of no piece. It should not be on a list of what was played only once, so it is a performance of no piece. The page now opens with the questions the ontology has to answer, two so far. Proposed with it: being a jam is said of the performance, not worked out from having no piece. Two things came to light. As the rule in 3 stands, a band's own song, played once and by nobody else, would be missing from a list of what was played only once. And no concept says when anything happened, which a question about summers needs. Checked by its author only.
+- 2027-01-02: 3 settled. The thing a performance is of is a composition, and Drums and Space are both compositions. "Piece" goes because it says too little. The rule is proposed: music settled beforehand, or kept from one playing to the next, so a song written and played once counts, and a free one-off jam does not. Run on the page's cases: Casey Jones, Dark Star, Spanish Jam, Drums and Space stay in; a free one-off jam stays out. Left open: how much must be settled beforehand, tuning, the Main Ten, and whether a jam inside a song counts as a one-off jam. Checked by its author only.
 
 ---
 

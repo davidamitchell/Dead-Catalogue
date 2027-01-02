@@ -516,3 +516,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-02 — ADR instructions name the `adr` skill (W-0187)
 
 - The instructions named a `decisions` skill that does not exist. They now name `adr`, with `research` first when options are open.
+
+## 2027-01-02 — The thing a performance is of is a composition (W-0185)
+
+- `docs/ontology.md` names it a composition in place of "piece", which says too little, and counts Drums and Space as compositions. The proposed rule is music settled beforehand, or kept from one playing to the next, so a song written and played once counts. That settles contradiction 3. Nothing on the site or in the data changes.
