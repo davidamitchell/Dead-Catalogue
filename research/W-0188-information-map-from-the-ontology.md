@@ -37,7 +37,7 @@ A thing gets its own page when all three hold: the ontology says when two mentio
 
 Composition is settled as the thing performed; the wording of its rule is proposed. The band rule is proposed.
 
-**Drums and Space are compositions.** The ontology page states this as settled for Drums; for Space it follows from the proposed rule. Today they have no page and are left out of song counts. Under this map each gets a page and is counted, listed under Songs, because that is the word listeners use for the list. That changes the song counts and positions shown on several pages.
+**Drums and Space are compositions.** That is settled for both; the ontology page at that commit says so outright only for Drums. Today they have no page and are left out of song counts. Under this map each gets a page and is counted, listed under Songs, because that is the word listeners use for the list. That changes the song counts and positions shown on several pages.
 
 **A free one-off jam is a performance of no composition** (settled), so it gets a line on its show's page and no composition page. The data has one entry, "Jam", at 499 shows, and cannot say which were free, which sat inside a song and which were planned. "Jam" has no page today; it stays that way, and the site does not claim to count one-off jams. That something is a jam is said of the performance (proposed), and the data does not record it.
 
