@@ -109,6 +109,7 @@ One performance can run into the next.
 > A recording captures performances. One performance can have many recordings.
 
 - **Test**: two people taping the same night from different seats made two recordings of the same performances.
+- **A work layered from many performances** (*settled*) is something new made from them, and hearing it is not hearing any of them. What kind of thing it is is open.
 
 ---
 
@@ -223,7 +224,7 @@ The other choice was one performance in two parts. "Unfinished" is proposed word
 
 ## Where the parts contradict each other
 
-Found while writing this down. Each keeps its number once settled. Settled so far: 1, 2, 3, 8, 10, 11, 12, 13 and 16. Proposed answers: 4, 5, 14, part of 15 and part of 17. Open: 6, 7, 9 and the rest of 15 and 17.
+Found while writing this down. Each keeps its number once settled. Settled so far: 1, 2, 3, 8, 10, 11, 12, 13, 16 and 17. Proposed answers: 4, 5, 14 and part of 15. Open: 6, 7, 9 and the rest of 15.
 
 ### Parts that cannot both stand, or that miss a case
 
@@ -252,7 +253,7 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 14. **"In a city."** A festival in a field is a place where a show happens. *Proposed*: a venue does not have to be in a city. This would change a settled rule.
 15. **"A person wrote."** The credits for Dark Star differ even within [one article](https://en.wikipedia.org/wiki/Dark_Star_(song)): the box at the top names the Grateful Dead and Robert Hunter, the text says Jerry Garcia composed it. If a band can write, the rule needs to say so. Drums is a harder case. It was first treated as having no known writer, but [one box set](https://en.wikipedia.org/wiki/30_Trips_Around_the_Sun) credits it to the drummers who played it, so the credit changes with the line-up. That sits badly with Drums being one composition, kept from one playing to the next. *Proposed*, from the settled "a person wrote" rule: writers are people, so a credit to a band does not make the band a writer. Drums is a composition, which is settled, and the composition rule, which is proposed, does not look at who is credited. *Open*: which people a credit to a band stands for.
 16. **"One after another."** The Main Ten turned up [inside two versions of Dark Star in 1969](https://deadessays.blogspot.com/2010/01/deads-early-thematic-jams.html). Either one performance sat within another, or the riff was part of Dark Star. The order rule had no room for the first. *Settled*: like a jam inside a song, it was part of that performance of Dark Star, and not a performance of its own.
-17. **"A recording captures performances."** The release Grayfolded was [layered from many performances of Dark Star](https://en.wikipedia.org/wiki/Dark_Star_(song)). It is not clear that hearing it is hearing any one of them. *Proposed*, from the settled "recording" rule: Grayfolded is a recording that captures many performances. *Open*: whether someone who hears it has heard each of them.
+17. **"A recording captures performances."** The release Grayfolded was [layered from many performances of Dark Star](https://en.wikipedia.org/wiki/Dark_Star_(song)), and it was not clear whether hearing it was hearing any of them. *Settled*: a work layered from many performances is something new made from them, and hearing it is not hearing any of them. *Proposed*: it is not a recording in the sense above, because hearing a performance through a recording counts as hearing it. *Open*: what kind of thing it is.
 
 ---
 
@@ -267,6 +268,6 @@ These are left open on purpose. Pick one up when using the ontology runs into it
 5. **Tuning.**
 6. **Main Ten and Playing in the Band**: one composition or two.
 7. **A credit to a band**: which people it stands for (15).
-8. **A recording made of many performances**: whether hearing it is hearing each (17).
+8. **A work layered from many performances**: what kind of thing it is.
 9. **A change of name**: what makes it the same band.
 10. **Played only inside another performance**, as the Main Ten was inside Dark Star: whether that counts as played.

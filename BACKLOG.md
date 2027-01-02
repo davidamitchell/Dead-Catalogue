@@ -4627,6 +4627,7 @@ The page lists 17 places where the parts clash or miss a case. They are being se
 - 2027-01-02: Proposed: Fare Thee Well is a band and its concerts are shows, and five concerts does not count against it. The proposed belonging rule left all its members out, because they took each other on with an end in view. Reworded: taken on as part of the band, with no end set for the person short of the band's own, with no count of shows or years. Run on the page's cases: Constanten, Godchaux, Welnick, Mayer and Hunter stay in, Hornsby and Hart in his gap stay out of the Grateful Dead, Warren Haynes stays unsettled, and the seven in Fare Thee Well come in. Two cases it may get wrong are noted on the page. Checked by its author only.
 - 2027-01-02: Undecided cases are listed on the page as open, to be picked up when using the ontology runs into one. An independent review found nine points (one wording of a settled point that took in part of a proposed rule, and stale or unclear wording); fixed, not yet re-read. The item stays active.
 - 2027-01-02: Settled: a show is a person or a band performing for an audience, in one place, as one event. Someone playing a concert alone gives a show. It does not make one person a band. Settles contradiction 13.
+- 2027-01-02: Settled: a work layered from many performances is something new made from them, and hearing it is not hearing any of them. Settles contradiction 17. What kind of thing it is stays open.
 
 ---
 
