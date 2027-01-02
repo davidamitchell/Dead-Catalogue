@@ -39,7 +39,14 @@ Composition is settled as the thing performed; the wording of its rule is propos
 
 **Drums and Space are compositions.** That is settled for both. Today they have no page and are left out of song counts. Under this map each gets a page and is counted, listed under Songs, because that is the word listeners use for the list. That changes the song counts and positions shown on several pages.
 
-**The Main Ten and Playing in the Band are one composition** (settled). The site has a page for each: The Main Ten at 9 shows, 1969 to 1970, and Playing in the Band at 595, with no show on both. Under this map there is one page, Playing in the Band, counting both. Setlists keep showing "The Main Ten" where that was played, linked to the shared page, and `songs/the-main-ten.html` forwards there. The catalogue lists them as two songs, so this needs a recorded merge and a name kept per performance; today's song aliases only match spellings. Playing in the Band Reprise also has its own page; the ontology does not name it, so it is listed as open below.
+**The Main Ten and Playing in the Band are one composition** (settled). The site has a page for each: The Main Ten at 9 shows, 1969 to 1970, and Playing in the Band at 595, with no show on both. Under this map there is one page, Playing in the Band, counting both. Setlists keep showing "The Main Ten" where that was played, linked to the shared page, and `songs/the-main-ten.html` forwards there. The catalogue lists them as two songs, so this needs a recorded merge and a name kept per performance; today's song aliases only match spellings.
+
+**A composition that is left and comes back later to be finished is two performances of it**, the second resuming the first (settled; that the song was left "unfinished" is proposed wording, and so is resuming at a later show). Two pages for reprises fit this and merge, as The Main Ten does:
+
+- **Playing in the Band Reprise**, 17 shows, 1984 to 1993. Playing in the Band is not in the same setlist at any of them, and was played between one and five shows earlier at every one. This leans on the proposed line that resuming can cross shows.
+- **Not Fade Away Reprise**, 26 shows, each with Not Fade Away earlier the same night.
+
+Each keeps "Reprise" as its name in setlists, and its old address forwards to the song's page. Playing in the Band then counts 621 shows and Not Fade Away stays at 556. The map does not build the link from a reprise to the performance it resumes. **Hey Jude Reprise** does not fit: Hey Jude was played that night at only 1 of its 28 shows. It keeps its page and is listed as open below.
 
 **A free one-off jam is a performance of no composition** (settled), so it gets a line on its show's page and no composition page. The data has one entry, "Jam", at 302 shows in the setlists the site uses (499 across all sources), and cannot say which were free, which sat inside a song and which were planned. "Jam" has no page today; it stays that way, and the site does not claim to count one-off jams. That something is a jam is said of the performance (proposed), and the data does not record it.
 
@@ -132,6 +139,7 @@ Every old file stays and forwards, keeping the part of the address after `?` or 
 | `turnover.html`, with or without `io` and `per` | New and dropped songs, keeping them |
 | `suites.html`, `affinity.html` with or without `from` and `to` | Songs played together, keeping the years |
 | `lineup.html` | People |
+| `songs/the-main-ten.html`, `songs/playing-in-the-band-reprise.html`, `songs/not-fade-away-reprise.html`, and any older address above that names one of those three, except `show.html?song=X#DATE`, which still goes to the show | The merged song's page |
 | `oddities.html`, `showmap.html`, `runs.html`, with or without `#` | The same file under its new title; nothing forwards |
 | `search.html` with its fields, `glossary.html#entry` | The same file |
 
@@ -208,7 +216,7 @@ Phase 4's Done when would be rewritten. 1 and 6 name 18 pages. 3 would read: eve
 
 | # | Slice | Why here |
 |---|---|---|
-| 1 | Merge The Main Ten into Playing in the Band; old address forwards | The trial page must be the real one |
+| 1 | Merge The Main Ten and Playing in the Band Reprise into Playing in the Band, and Not Fade Away Reprise into Not Fade Away; old addresses forward; setlists keep the names | The trial page must be the real one |
 | 2 | Drums and Space as compositions; the Songs list can be ordered by number of performances | Changes counts and positions, so it comes before any figure moves |
 | 3 | Trial one song page holding everything, on a preview: Playing in the Band, the heaviest of them | The longest page is the biggest risk, and it decides the shape of every song page |
 | 4 | The menu and Home, with today's pages behind them: Songs, Shows, Years (Year in review), People, Places (States), Charts (a page listing today's chart pages), Setlist search; Shows links Months and Seasons | Cheap, visible, and fixes the menu at once |
@@ -282,7 +290,7 @@ Taps and screens are measured as in W-0179, so before and after compare.
 | Question | If yes | If no |
 |---|---|---|
 | Are Feedback and named jams such as Blues Jam compositions? It turns on how much must be settled beforehand, which is open | Each has a page and is counted (the named jams already do) | Feedback stays a line in setlists, and named jams other than Spanish Jam lose their pages and become lines |
-| Is Playing in the Band Reprise (or another reprise) part of its song's composition? | Its page merges as The Main Ten's does | It keeps its own page, as now |
+| Is Hey Jude Reprise part of Hey Jude? It is mostly played without it | Its page merges into Hey Jude's | It keeps its own page, as now |
 | Is the proposed rule for belonging accepted? | Person pages say who was a member and who played with the band | Pages show stints and no label, which is the plan until then |
 
 No other open point changes a page the catalogue can build with what it holds.
