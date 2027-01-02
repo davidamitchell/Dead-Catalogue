@@ -4671,3 +4671,21 @@ The `decisions` folder in Skills holds one decision record and no skill, so an i
 ### Notes
 
 - 2027-01-02: Done. Three lines changed, in `.github/copilot-instructions.md` and `docs-adr/README.md`; a search finds no other live one. Past backlog notes are left as written. On this branch because one pull request is open at a time.
+
+---
+
+## W-0189
+
+status: active
+created: 2027-01-02
+updated: 2027-01-02
+
+### Outcome
+
+A pull request whose commits or title carry an AI session link or AI credit line fails a check, and those lines are taken out of its description. A push to main carrying one shows a failed run.
+
+### Context
+
+AI tools add session links and AI credit lines to commits and pull request text by default, so each repository needs the refusal enforced, not only written down. The check itself is the reusable workflow in the Research repository (W-0101 there). Copilot adds its own log link to each commit, so its pull requests will fail this check until those lines are removed.
+
+### Notes
