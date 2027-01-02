@@ -532,3 +532,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-02 — Open points on the ontology page worked through (W-0185)
 
 - `docs/ontology.md` settles that The Other Ones and The Dead are two bands and that a renamed band is the same band, and that the Main Ten inside Dark Star was part of that performance. It answers what the settled rules decide, marked proposed, and lists the rest as open. Nothing on the site or in the data changes.
+
+## 2027-01-02 — Fare Thee Well and belonging (W-0185)
+
+- `docs/ontology.md` proposes that Fare Thee Well is a band, and rewords the proposed belonging rule so a band with a fixed run has members. Nothing on the site or in the data changes.

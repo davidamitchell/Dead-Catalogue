@@ -71,7 +71,7 @@ It does not need a show: a soundcheck or a studio session can have performances 
 > A group that people belong to, and that stays the same group as they join and leave.
 
 - **Test**: the Grateful Dead stayed one band while its [keyboard players changed](https://en.wikipedia.org/wiki/Grateful_Dead).
-- **Hard** (if it was not a band, its concerts were not shows under the rule): [Fare Thee Well](https://en.wikipedia.org/wiki/Fare_Thee_Well:_Celebrating_50_Years_of_the_Grateful_Dead) in 2015 was four former members and three others, for five concerts. Whether that was a band is not settled.
+- **Fare Thee Well** (*proposed*): [Fare Thee Well](https://en.wikipedia.org/wiki/Fare_Thee_Well:_Celebrating_50_Years_of_the_Grateful_Dead) in 2015, four former members and three others for five concerts, was a band, and those concerts were shows. Lasting only five concerts does not count against it, as no number of members settles "carries on".
 
 ### Person
 
@@ -126,15 +126,18 @@ One performance can run into the next.
 
 *Open. This rule is proposed.*
 
-> A person belongs to a band when the two have taken each other on with no end in view. It lasts until the person leaves, is let go or dies, or the band ends.
+> A person belongs to a band when the two have taken each other on as part of it, with no end set for the person short of the band's own. It lasts until the person leaves, is let go or dies, or the band ends.
 
 - **Who decides**: the person and the band, together, at the time. This is the hard part, more than where the line falls.
 - **Why not "both say they joined"**: it fails where nothing was ever said.
-- **In**: Tom Constanten, Donna Jean Godchaux, Vince Welnick, John Mayer in Dead & Company, and Robert Hunter, who never performed with the band.
-- **Out**: Bruce Hornsby, and Mickey Hart from 1971 to 1974.
+- **A band with a fixed run**: its members are taken on for all of it, so no end is set for them short of the band's own.
+- **Standing in**: someone taken on to cover for a while, or until another is ready, has a shorter end, and does not belong.
+- **In**: Tom Constanten, Donna Jean Godchaux, Vince Welnick, John Mayer in Dead & Company, Robert Hunter, who never performed with the band, and the seven in Fare Thee Well.
+- **Out**: Bruce Hornsby from the Grateful Dead, and Mickey Hart from 1971 to 1974. Hornsby does belong to Fare Thee Well.
 - **Not settled**: Warren Haynes in The Dead.
+- **Hard**: someone who joins saying they will leave after a year has an end of their own, and the rule leaves them out. Someone hired for the whole of a fixed run to back the band is let in, unless "as part of it" rules them out, which is a judgement.
 
-Evidence and weak points are in [W-0183](../research/W-0183-who-belongs-to-a-band.md). Belonging and performing are separate: either can be true without the other.
+Evidence for the cases is in [W-0183](../research/W-0183-who-belongs-to-a-band.md), which words the rule differently. Belonging and performing are separate: either can be true without the other.
 
 ### One band is another, renamed
 
@@ -256,7 +259,7 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 ## Still open
 
 1. **Who belongs to a band.** One rule is proposed above. Warren Haynes in The Dead is not settled by it, and contradiction 7 waits on it.
-2. **What makes a group a band** (contradiction 6), including whether one person can be one, and whether Fare Thee Well was one.
+2. **What makes a group a band** (contradiction 6), including whether one person can be one.
 3. **Whether a band can carry on another that is still going** (contradiction 9).
 4. **How much has to be settled beforehand** for music to be a composition.
 5. **Tuning.**
