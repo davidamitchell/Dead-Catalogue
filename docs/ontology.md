@@ -57,7 +57,7 @@ It does not need a show: a soundcheck or a studio session can have performances 
 
 *Settled.*
 
-> An occasion when a band performs for an audience, in one place, as one event.
+> An occasion when a person or a band performs for an audience, in one place, as one event.
 
 - **When** (*settled*): a show starts at one time and ends at another. Its date is the day it started.
 - **Two shows**: the early and late shows at Fillmore East on [14 February 1970](https://archive.org/details/gd1970-02-14.sbd.miller.97644.flac16).
@@ -223,7 +223,7 @@ The other choice was one performance in two parts. "Unfinished" is proposed word
 
 ## Where the parts contradict each other
 
-Found while writing this down. Each keeps its number once settled. Settled so far: 1, 2, 3, 8, 10, 11, 12 and 16. Proposed answers: 4, 5, 14, part of 15 and part of 17. Open: 6, 7, 9, 13 and the rest of 15 and 17.
+Found while writing this down. Each keeps its number once settled. Settled so far: 1, 2, 3, 8, 10, 11, 12, 13 and 16. Proposed answers: 4, 5, 14, part of 15 and part of 17. Open: 6, 7, 9 and the rest of 15 and 17.
 
 ### Parts that cannot both stand, or that miss a case
 
@@ -245,7 +245,7 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 10. **The Other Ones and The Dead were listed as two bands that carry on, and one source says they changed name.** *Settled*: they are two bands, and each carries on the Grateful Dead.
 11. **Phil Lesh and Friends was a member's own band and also carried on.** *Settled*: a person forming a band and that band carrying on another are two different relations, so both can hold. RatDog also [played some Dead songs](https://en.wikipedia.org/wiki/RatDog). It does not carry on the Dead, because it did not set out to follow them.
 12. **The cover rule was too wide.** It let in any band that played one song linked to another band, so the Dead covered every band whose songs they played. *Settled*: one band covers another only when it set out to follow that band and play what it played. Like "carries on", it looks at who was there at the start, so it now matches 8.
-13. **A show needs a band and an audience. A performance needs neither.** This is not a contradiction. It does mean "at a show", in the sentence at the top, describes most performances and not all. A person playing alone to an audience gives a performance. *Open*: whether that is a show, which turns on whether one person can be a band (6).
+13. **A show needs an audience.** It does mean "at a show", in the sentence at the top, describes most performances and not all. *Settled*: a person playing alone to an audience gives a show, as a band does. That does not make one person a band.
 
 ### Words in the rules that are too narrow
 
@@ -261,7 +261,7 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 These are left open on purpose. Pick one up when using the ontology runs into it.
 
 1. **Who belongs to a band**: the rule above is proposed. Warren Haynes in The Dead is not settled by it.
-2. **What makes a group a band**, including whether one person can be one (6, 13).
+2. **What makes a group a band**, including whether one person can be one (6).
 3. **Carrying on**: whether a band can carry on one that is still going (9), or set out to follow two at once.
 4. **How much has to be settled beforehand** for music to be a composition.
 5. **Tuning.**
