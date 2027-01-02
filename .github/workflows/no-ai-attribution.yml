@@ -1,0 +1,15 @@
+name: No AI attribution
+
+# Refuses AI session links and AI credit lines. The check itself lives in the Research repository.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+jobs:
+  attribution:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: davidamitchell/Research/.github/workflows/no-ai-attribution.yml@main
