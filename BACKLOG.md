@@ -143,6 +143,7 @@
   - W-0184 The whole ontology on one page: each concept and relation, its rule, and where the parts contradict each other (added 2026-12-30)
   - W-0185 Settle the contradictions on the ontology page, one at a time (added 2027-01-01)
   - W-0186 How Roon and the Music Genome Project treat compositions, performances and improvising (added 2027-01-01)
+  - W-0188 A proposed information map drawn from the ontology: pages, links, today's pages, and the build in slices (added 2027-01-02)
 - **Already open elsewhere**: whether One show stays a page or its arcs move to the show pages (W-0160) is a question for the map.
 - **No build items yet**: they are added when the map is agreed, not before. No menu, page or name changes on the strength of a spike alone.
 - **Not in this phase**: converting pages to complete HTML (phase 4), new views, venues (W-0068, then W-0091), indoor or outdoor (W-0101), enrichment, MCP, Last.fm and the data pipeline.
@@ -4671,3 +4672,27 @@ The `decisions` folder in Skills holds one decision record and no skill, so an i
 ### Notes
 
 - 2027-01-02: Done. Three lines changed, in `.github/copilot-instructions.md` and `docs-adr/README.md`; a search finds no other live one. Past backlog notes are left as written. On this branch because one pull request is open at a time.
+
+---
+
+## W-0188
+
+status: done
+created: 2027-01-02
+updated: 2027-01-02
+
+### Outcome
+
+A plan in research/ says, starting from `docs/ontology.md`, which concepts and relations get a page, what each page is for and holds, how pages link, what happens to every page the site has now, how that relates to the four ways in W-0179, how it changes phase 4, and the next phase's outcome and items as thin slices in order. It marks where it leans on an ontology line that is not settled, where data is not held, and where a trial on a phone would test it.
+
+### Context
+
+The information map was paused while the ontology was worked out. The ontology now says what things exist and how they relate, which is what a map of pages needs. Planning only: nothing on the site or in the data changes, and no build item is added until a map is agreed. It moves the phase's Discovery done when 2.
+
+### Notes
+
+- 2027-01-02: Added, refined and started. The ontology is read at commit 984c004 on pull request 15. Review call: independent, because the build phase would follow this map.
+- 2027-01-02: Reviewed by an independent reviewer, twice; all findings fixed. The plan is in research/W-0188-information-map-from-the-ontology.md.
+- 2027-01-02: Pull request 15 has merged. The plan now reads the ontology on main; the only change to it since 984c004 is that Drums and Space are stated as settled.
+- 2027-01-02: Revised after a second review: the Main Ten merge, controls, old addresses, a script table by page and a mockup test before the first slice. Reviewed independently; findings fixed.
+- 2027-01-02: Two reprise pages join the first slice under the resumes rule: Playing in the Band Reprise and Not Fade Away Reprise. Hey Jude Reprise is mostly played without Hey Jude and stays open. Reviewed independently.

@@ -540,3 +540,7 @@ Preserved both branches' backlog items and journal entries. The audit item was r
 ## 2027-01-02 — Last settled points (W-0185)
 
 - `docs/ontology.md` records that one person playing to an audience gives a show, that hearing a layered work is not hearing its sources, and that the Main Ten and Playing in the Band are one composition. The undecided cases are listed as open. Nothing on the site or in the data changes.
+
+## 2027-01-02 — A proposed information map from the ontology (W-0188)
+
+- Added `research/W-0188-information-map-from-the-ontology.md`: which things in the ontology get a page, what becomes of each page the site has now, what changes in phase 4, and the next phase as slices. No build item is on the backlog yet, and nothing on the site or in the data changes. It reads `docs/ontology.md` as it stands on main.
