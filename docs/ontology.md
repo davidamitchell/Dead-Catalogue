@@ -26,7 +26,7 @@ The sentence it all hangs on: **a person performed in a performance of a composi
 
 > A composition is music settled beforehand, or kept from one playing to the next.
 
-It holds even if nobody ever named it. It need not have been written down, and nobody has to have sat down to write it. It has no date of its own.
+It holds even if nobody ever named it. It need not have been written down, and nobody has to have sat down to write it. It has no date of its own (*settled*).
 
 - **Why**: "a performance of" has to be finished by something that rules some playing in and some out.
 - **Why the word**: "piece" says too little. [W-0182](../research/W-0182-what-others-say-is-performed.md) compares the words others use, and [W-0186](../research/W-0186-roon-and-the-music-genome-project.md) how Roon and the Music Genome Project treat it.
@@ -46,7 +46,7 @@ It holds even if nobody ever named it. It need not have been written down, and n
 - **Of no composition**: a free one-off jam. Counting it as a composition is just as consistent, and [the library standard does](../research/W-0181-prior-art-for-the-ontology.md). It would then be on the list for question 1, which is the wrong answer.
 - **When** (*settled*): a performance happens at a time. One played at 1am, at a show that started on 31 December, happened on 1 January, at the 31 December show.
 - **A jam inside a song** (*settled*) is part of that performance of the song. It is not a performance of its own, so the long jam in a Playing in the Band is not a one-off jam. Question 2 counts only jams that stand alone.
-- **Between a song left and resumed** (*proposed*, from the settled "resumes" rule, whose word "unfinished" is proposed): leaving a song unfinished ends that performance, so a jam played before the band comes back is not inside it. It stands alone unless it is the end of the performance that stopped or the start of the one that resumes. Where a song stops and a jam starts is a judgement.
+- **Between a song left and resumed** (*proposed*, from the settled "resumes" rule, whose word "unfinished" is proposed): leaving a song unfinished ends that performance, so a jam between then and the band coming back stands alone, unless it belongs to the end of the performance that stopped or the start of the one that resumes. Where a song stops and a jam starts is a judgement.
 - **Being a jam** (*proposed*) is said of the performance itself. It is not worked out from having no composition, because tuning may have none either. A free one-off jam is then a performance that is a jam and is of no composition. Spanish Jam is a jam too, but of a composition.
 
 It does not need a show: a soundcheck or a studio session can have performances in it.
@@ -71,7 +71,7 @@ It does not need a show: a soundcheck or a studio session can have performances 
 > A group that people belong to, and that stays the same group as they join and leave.
 
 - **Test**: the Grateful Dead stayed one band while its [keyboard players changed](https://en.wikipedia.org/wiki/Grateful_Dead).
-- **Fare Thee Well** (*proposed*): [Fare Thee Well](https://en.wikipedia.org/wiki/Fare_Thee_Well:_Celebrating_50_Years_of_the_Grateful_Dead) in 2015, four former members and three others for five concerts, was a band, and those concerts were shows. Lasting only five concerts does not count against it, as no number of members settles "carries on".
+- **Fare Thee Well** (*proposed*): [Fare Thee Well](https://en.wikipedia.org/wiki/Fare_Thee_Well:_Celebrating_50_Years_of_the_Grateful_Dead) in 2015, four former members and three others for five concerts, was a band, and those concerts were shows. Lasting only five concerts does not count against it: the proposed band rule asks for no length of time.
 
 ### Person
 
@@ -137,7 +137,7 @@ One performance can run into the next.
 - **Not settled**: Warren Haynes in The Dead.
 - **Hard**: someone who joins saying they will leave after a year has an end of their own, and the rule leaves them out. Someone hired for the whole of a fixed run to back the band is let in, unless "as part of it" rules them out, which is a judgement.
 
-Evidence for the cases is in [W-0183](../research/W-0183-who-belongs-to-a-band.md), which words the rule differently. Belonging and performing are separate: either can be true without the other.
+Evidence for the cases other than Fare Thee Well is in [W-0183](../research/W-0183-who-belongs-to-a-band.md), which words the rule differently. Belonging and performing are separate: either can be true without the other.
 
 ### One band is another, renamed
 
@@ -154,7 +154,7 @@ Evidence for the cases is in [W-0183](../research/W-0183-who-belongs-to-a-band.m
 
 > Someone who belonged to the first band is there when the second one forms, and the second sets out to follow the first and play what it played.
 
-"Belonged" ties this to the rule above, which is open.
+"Belonged" ties this to the belonging rule, which is open.
 
 - **How many members**: membership matters, and no number of members settles it.
 - **Why intention counts**: Phil Lesh and Friends is in because it set out to follow the Dead and play their songs. Whose songs they are does not decide it. Which band the new one set out to follow does.
@@ -229,7 +229,7 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 
 1. **The invented band both covered the Dead and did not.** It was formed to play Dead music, and nobody who belonged to the Dead was there. By the earlier rule, it covered the Dead. *Settled*: what counts is which band it set out to follow, not whose songs it plays. It set out to follow Dead & Company, so it carries them on and does not cover the Dead.
 2. **A one-off jam had no place in a set.** A set is made of performances, and a performance had to be of something handed on. *Settled*: a free one-off jam is a performance of no composition. So it is in the set, and it is not among the things played only once.
-3. **A song could exist before anything was handed on.** A person writes it first. An earlier rule needed something handed on from one playing to the next, so a song nobody else ever played was lost from question 1 if the band played it once. *Settled*: the thing performed is a composition, and music settled beforehand is one without a second playing. The wording of the rule is proposed.
+3. **A song could exist before anything was handed on.** A person writes it first. An earlier rule needed something handed on from one playing to the next, so a song nobody else ever played was lost from question 1 if the band played it once. *Settled*: the thing performed is a composition, so one played only once is still counted. The wording of the composition rule is proposed.
 4. **"Resumes" may cross from one show to another.** It was settled as part of order within a show. A reader on the band's site says the band once [finished Playing in the Band the following evening](https://dead.net/node/360852). *Proposed*: the "resumes" rule, word for word, asks for a composition left unfinished and finished later, and not for one show, though "unfinished" is proposed wording. So these are two performances, each at its own show, and the second resumes the first. If the ending was played in the middle of another song, this would meet 16, and that has not been checked.
 5. **There is a third way to hear a performance.** Fare Thee Well was [shown live in cinemas](https://en.wikipedia.org/wiki/Fare_Thee_Well:_Celebrating_50_Years_of_the_Grateful_Dead). People there were not at the show and were not playing a recording. Someone in the room for a soundcheck is missed too, because a soundcheck is not a show. *Proposed*: hearing is live or through a recording, and live does not need a show. This would change a settled rule.
 
@@ -250,7 +250,7 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 ### Words in the rules that are too narrow
 
 14. **"In a city."** A festival in a field is a place where a show happens. *Proposed*: a venue does not have to be in a city. This would change a settled rule.
-15. **"A person wrote."** The credits for Dark Star differ even within [one article](https://en.wikipedia.org/wiki/Dark_Star_(song)): the box at the top credits the Grateful Dead, the text says Jerry Garcia composed it. If a band can write, the rule needs to say so. Drums is a harder case. It was first treated as having no known writer, but [one box set](https://en.wikipedia.org/wiki/30_Trips_Around_the_Sun) credits it to the drummers who played it, so the credit changes with the line-up. That sits badly with Drums being one composition, kept from one playing to the next. *Proposed*, from the settled "a person wrote" rule: writers are people, so a credit to a band does not make the band a writer. Drums is a composition, which is settled, and the composition rule, which is proposed, does not look at who is credited. *Open*: which people a credit to a band stands for.
+15. **"A person wrote."** The credits for Dark Star differ even within [one article](https://en.wikipedia.org/wiki/Dark_Star_(song)): the box at the top names the Grateful Dead and Robert Hunter, the text says Jerry Garcia composed it. If a band can write, the rule needs to say so. Drums is a harder case. It was first treated as having no known writer, but [one box set](https://en.wikipedia.org/wiki/30_Trips_Around_the_Sun) credits it to the drummers who played it, so the credit changes with the line-up. That sits badly with Drums being one composition, kept from one playing to the next. *Proposed*, from the settled "a person wrote" rule: writers are people, so a credit to a band does not make the band a writer. Drums is a composition, which is settled, and the composition rule, which is proposed, does not look at who is credited. *Open*: which people a credit to a band stands for.
 16. **"One after another."** The Main Ten turned up [inside two versions of Dark Star in 1969](https://deadessays.blogspot.com/2010/01/deads-early-thematic-jams.html). Either one performance sat within another, or the riff was part of Dark Star. The order rule had no room for the first. *Settled*: like a jam inside a song, it was part of that performance of Dark Star, and not a performance of its own.
 17. **"A recording captures performances."** The release Grayfolded was [layered from many performances of Dark Star](https://en.wikipedia.org/wiki/Dark_Star_(song)). It is not clear that hearing it is hearing any one of them. *Proposed*, from the settled "recording" rule: Grayfolded is a recording that captures many performances. *Open*: whether someone who hears it has heard each of them.
 
@@ -258,14 +258,15 @@ Found while writing this down. Each keeps its number once settled. Settled so fa
 
 ## Still open
 
-1. **Who belongs to a band.** One rule is proposed above. Warren Haynes in The Dead is not settled by it, and contradiction 7 waits on it.
-2. **What makes a group a band** (contradiction 6), including whether one person can be one.
-3. **Whether a band can carry on another that is still going** (contradiction 9).
+These are left open on purpose. Pick one up when using the ontology runs into it.
+
+1. **Who belongs to a band**: the rule above is proposed. Warren Haynes in The Dead is not settled by it.
+2. **What makes a group a band**, including whether one person can be one (6, 13).
+3. **Carrying on**: whether a band can carry on one that is still going (9), or set out to follow two at once.
 4. **How much has to be settled beforehand** for music to be a composition.
 5. **Tuning.**
-6. **Whether the Main Ten and Playing in the Band are one composition or two.**
-7. **Which people a credit to a band stands for** (contradiction 15).
-8. **Whether hearing a recording made of many performances is hearing each of them** (contradiction 17).
-9. **Whether a band can set out to follow two bands at once.**
-10. **What makes a change of name the same band.**
-11. **Whether a composition heard only inside another's performance counts as played**, for the question of what was played only once.
+6. **Main Ten and Playing in the Band**: one composition or two.
+7. **A credit to a band**: which people it stands for (15).
+8. **A recording made of many performances**: whether hearing it is hearing each (17).
+9. **A change of name**: what makes it the same band.
+10. **Played only inside another performance**, as the Main Ten was inside Dark Star: whether that counts as played.
