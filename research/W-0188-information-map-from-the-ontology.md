@@ -1,8 +1,8 @@
 # What goes on which page, starting from the ontology (W-0188)
 
-Plan, 2027-01-02. Question: if the site follows the [ontology](https://github.com/davidamitchell/Dead-Catalogue/blob/984c004/docs/ontology.md), which things get a page, what does each hold, how do they link, what happens to today's pages, and in what order is it built? It proposes an information map. It builds nothing and changes no page, name or address.
+Plan, 2027-01-02. Question: if the site follows the [ontology](../docs/ontology.md), which things get a page, what does each hold, how do they link, what happens to today's pages, and in what order is it built? It proposes an information map. It builds nothing and changes no page, name or address.
 
-It reads the ontology as it stands at commit 984c004 (pull request 15, not yet merged). Where it leans on a line marked proposed or open there, it says so. Today's pages and sections are taken from [W-0178](W-0178-what-the-site-holds-now.md), and the four ways from [W-0179](W-0179-ways-to-organise-the-site.md).
+Where it leans on a line marked proposed or open there, it says so. Today's pages and sections are taken from [W-0178](W-0178-what-the-site-holds-now.md), and the four ways from [W-0179](W-0179-ways-to-organise-the-site.md).
 
 ---
 
@@ -37,7 +37,7 @@ A thing gets its own page when all three hold: the ontology says when two mentio
 
 Composition is settled as the thing performed; the wording of its rule is proposed. The band rule is proposed.
 
-**Drums and Space are compositions.** That is settled for both; the ontology page at that commit says so outright only for Drums. Today they have no page and are left out of song counts. Under this map each gets a page and is counted, listed under Songs, because that is the word listeners use for the list. That changes the song counts and positions shown on several pages.
+**Drums and Space are compositions.** That is settled for both. Today they have no page and are left out of song counts. Under this map each gets a page and is counted, listed under Songs, because that is the word listeners use for the list. That changes the song counts and positions shown on several pages.
 
 **A free one-off jam is a performance of no composition** (settled), so it gets a line on its show's page and no composition page. The data has one entry, "Jam", at 499 shows, and cannot say which were free, which sat inside a song and which were planned. "Jam" has no page today; it stays that way, and the site does not claim to count one-off jams. That something is a jam is said of the performance (proposed), and the data does not record it.
 
