@@ -22,7 +22,7 @@ The sentence it all hangs on: **a person performed in a performance of a composi
 
 ### Composition
 
-*Settled that the thing a performance is of is a composition. The rule is proposed.*
+*Settled that the thing a performance is of is a composition, and that Drums and Space are compositions. The rule is proposed.*
 
 > A composition is music settled beforehand, or kept from one playing to the next.
 
