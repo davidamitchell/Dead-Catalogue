@@ -4694,3 +4694,4 @@ The information map was paused while the ontology was worked out. The ontology n
 - 2027-01-02: Added, refined and started. The ontology is read at commit 984c004 on pull request 15. Review call: independent, because the build phase would follow this map.
 - 2027-01-02: Reviewed by an independent reviewer, twice; all findings fixed. The plan is in research/W-0188-information-map-from-the-ontology.md.
 - 2027-01-02: Pull request 15 has merged. The plan now reads the ontology on main; the only change to it since 984c004 is that Drums and Space are stated as settled.
+- 2027-01-02: Revised after a second review: the Main Ten merge, controls, old addresses, a script table by page and a mockup test before the first slice. Reviewed independently; findings fixed.

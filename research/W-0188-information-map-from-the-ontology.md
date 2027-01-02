@@ -39,7 +39,9 @@ Composition is settled as the thing performed; the wording of its rule is propos
 
 **Drums and Space are compositions.** That is settled for both. Today they have no page and are left out of song counts. Under this map each gets a page and is counted, listed under Songs, because that is the word listeners use for the list. That changes the song counts and positions shown on several pages.
 
-**A free one-off jam is a performance of no composition** (settled), so it gets a line on its show's page and no composition page. The data has one entry, "Jam", at 499 shows, and cannot say which were free, which sat inside a song and which were planned. "Jam" has no page today; it stays that way, and the site does not claim to count one-off jams. That something is a jam is said of the performance (proposed), and the data does not record it.
+**The Main Ten and Playing in the Band are one composition** (settled). The site has a page for each: The Main Ten at 9 shows, 1969 to 1970, and Playing in the Band at 595, with no show on both. Under this map there is one page, Playing in the Band, counting both. Setlists keep showing "The Main Ten" where that was played, linked to the shared page, and `songs/the-main-ten.html` forwards there. The catalogue lists them as two songs, so this needs a recorded merge and a name kept per performance; today's song aliases only match spellings. Playing in the Band Reprise also has its own page; the ontology does not name it, so it is listed as open below.
+
+**A free one-off jam is a performance of no composition** (settled), so it gets a line on its show's page and no composition page. The data has one entry, "Jam", at 302 shows in the setlists the site uses (499 across all sources), and cannot say which were free, which sat inside a song and which were planned. "Jam" has no page today; it stays that way, and the site does not claim to count one-off jams. That something is a jam is said of the performance (proposed), and the data does not record it.
 
 **Performances without a show**, at a soundcheck or a studio session, are allowed by the ontology. The data holds some such sets and the site leaves them out. They stay out in this phase, because every page here is reached through shows.
 
@@ -78,29 +80,94 @@ A link says what it means: the words around it name the relation ("comes after",
 
 | Today | Under this map |
 |---|---|
-| Home | Stays. Shorter list, in the menu's order |
+| Home | Stays. Shorter list, in the menu's order, changed with the menu |
 | Songs, and Bustouts | Stay. Songs gains Drums and Space, and its four charts |
 | Each song | Stays; gains the sections from Song walker, Slots and Song length |
 | Shows, and each show | Stay; a show gains One show's sections, its unusualness score and its nearest shows |
 | People, and each person | Stay; gain Lineup's sections |
-| States, each state | Stay, under Places |
+| States, each state | Stay, under Places, including the page for the 66 shows with no state or province recorded |
 | Months, seasons, each one | Stay, under Shows |
 | Year in review | Becomes a page per year, with a list of years |
 | Weekdays | A list, and a page per weekday, under Shows |
 | One show | Folded into the show pages; its date picker and Random show go to the Shows page |
 | Song walker | Before, after and never: to song pages. Chain from one song to another: to Songs played together. Most typical show of each year: to year pages |
-| Slots, Set two | One chart, Openers, closers and encores; a year's openers to its year page |
+| Slots, Set two | One chart, Openers, closers and encores; a year's openers to its year page; Set two's tables of songs into and out of Drums or Space, the two combined as they are today, also to both the Drums and Space pages |
 | Song length | To song pages; how much is timed to What the numbers mean |
 | Suites, Affinity | One chart, Songs played together |
 | Across the years | Its song charts to Songs by year; its show charts to Shows over the years |
-| Repertoire | Songs by year; its top 25 to the Songs list |
+| Repertoire | Songs by year, with its top 25 |
 | Turnover | New and dropped songs; its river to Songs by year |
 | Oddities, Show map, Runs | Charts, renamed Unusual shows, Similar shows and eras, Runs of shows |
 | Lineup | Stints and changes to the People list; keyboard chair and with and without to person pages |
 | Setlist search | Search, in the menu |
 | Measures | What the numbers mean |
 
-Every old address keeps working: the old file stays and forwards, as W-0178 describes. No section is dropped; W-0179's table places all 54.
+No section is dropped; W-0179's table places all 54, and this map follows it except for Repertoire's top 25, which stays with Songs by year.
+
+### Pages that move in more than one step
+
+Song walker, Slots, Across the years and Turnover are emptied over several slices. The old page stays until its last section has moved. Each section that has gone is replaced there by a link to where it went, so nothing shows twice. Where the address names a song, a small script points that link at the song's page. The forwards below start with the last move.
+
+### Where old addresses lead
+
+Every old file stays and forwards, keeping the part of the address after `?` or `#`, which needs a small script (W-0178). Without scripts the old file shows a plain link.
+
+| Old address | Leads to |
+|---|---|
+| `show.html`, `show.html#DATE` or `#DATE-2` | The Shows page; with a date, that show's page |
+| `show.html?song=X#DATE` | That show's page, at the performance of X |
+| `walker.html?song=X`, with or without `from` and `to` | Song X's page, at before and after, keeping the years |
+| `walker.html`, with or without `from` and `to` | Songs played together, keeping the years |
+| `slots.html?song=X` | Song X's page, at where it sat in a show |
+| `slots.html` with `year` or `closer`, with or without `song` | Openers, closers and encores, keeping all of them |
+| `slots.html`, `settwo.html` | Openers, closers and encores; Set two at its section |
+| `lengths.html#Name` | That song's page, at length |
+| `lengths.html` | Songs |
+| `years.html#YYYY`, `years.html` | That year's page; the list of years |
+| `weekdays.html?day=saturday`, `weekdays.html` | That weekday's page; the list of weekdays |
+| `repertoire.html`, with or without `song` | Songs by year, keeping the song |
+| `across.html` with `rank`, `as`, `from` or `to` | Songs by year, keeping them |
+| `across.html` | Shows over the years, which links Songs by year |
+| `turnover.html?river=share`, with or without `io` and `per` (`river` decides) | Songs by year, keeping the setting |
+| `turnover.html`, with or without `io` and `per` | New and dropped songs, keeping them |
+| `suites.html`, `affinity.html` with or without `from` and `to` | Songs played together, keeping the years |
+| `lineup.html` | People |
+| `oddities.html`, `showmap.html`, `runs.html`, with or without `#` | The same file under its new title; nothing forwards |
+| `search.html` with its fields, `glossary.html#entry` | The same file |
+
+## Controls
+
+Every control stays, moved with its section, unless this table names it as dropped.
+
+| Page and control | Where it goes |
+|---|---|
+| Song walker: From and To year menus; "Most often" and "Most above chance" | Both, on the song page's before and after, and on the chain in Songs played together |
+| Song walker: song find box | On the chain, to choose where it starts. Dropped on song pages, which are one song |
+| Song walker: "To" find box | The chain |
+| Song walker: setlists that open under the most typical shows | Dropped: the year page links to the show page, which holds the setlist |
+| Slots: year and set-one closer menus | Openers, closers and encores |
+| Slots: table view of where a song sat | Song page |
+| Slots: song find box | Dropped: the Songs page's find box reaches the song |
+| Set two: decade buttons | Openers, closers and encores; the Drums and Space pages show the combined table with the same buttons |
+| One show: date picker, Random show | Shows page |
+| Year in review: calendar, press and hold then drag | Year page |
+| Year in review: "Go to a year" menu | Dropped: the list of years, and previous and next |
+| Year in review: "Every show this year, as a list" | Year page |
+| Song length: song find box | Dropped, as for Slots |
+| Song length: "Median and spread" and "Every performance"; press and hold | Song page, length |
+| Weekdays: day buttons; "Every show" for the day | Links to the weekday pages; the list on each |
+| Repertoire: four orders, find box, paging, and its top 25 in the chosen order | Songs by year |
+| Across: "All shows" and "Officially released"; released shows by year | Shows over the years |
+| Across: rank song menu; Rise and fall's two years and its switch | Songs by year |
+| Turnover: Count or Share, Year or Decade, table view | New and dropped songs |
+| Turnover: Activity or Share of plays | Songs by year, with the river |
+| Suites: Suites or Returns, Most shows or Longest, find box | Songs played together |
+| Affinity: From and To; leave out pairs that segue | Songs played together |
+| Lineup: include songs played only once | People |
+| Lineup: keyboard chair breakdowns | Person pages |
+| Oddities, Show map, Runs, glossary, Search | Unchanged |
+
+The "About this page" text on each page goes with its content; a merged page gets one new one.
 
 ## How this relates to the four ways
 
@@ -114,13 +181,13 @@ Phase 4 converts 18 older pages to complete HTML, one item each. Several would b
 
 | Item | Change |
 |---|---|
-| W-0160 One show, W-0163 Song walker, W-0164 Song length, W-0165 Lineup | Not converted as pages. Their content is built complete into the show, song and person pages and the People list, and their recorded faults move with it |
+| W-0160 One show, W-0163 Song walker, W-0164 Song length, W-0165 Lineup | Not converted as pages. Their content is built complete into the show, song and person pages, the People list and Songs played together, and their recorded faults move with it |
 | W-0162 Slots with W-0167 Set two; W-0168 Suites with W-0173 Affinity | One item per pair |
 | W-0157 Year in review, W-0159 Weekdays | Become the year and weekday pages, as phase 4 already intends |
 | W-0169 Across the years, W-0170 Turnover, W-0161 Repertoire | Converted as the charts named above |
 | W-0158, W-0166, W-0171, W-0172, W-0174, W-0175 | As written |
 
-Phase 4's Done when would be rewritten: 1 and 6 name 18 pages; 3 would have the date picker and Random show keep working on the Shows page instead of One show; 4 and 5 name pages and faults that move.
+Phase 4's Done when would be rewritten. 1 and 6 name 18 pages. 3 would read: every control these pages have today still works wherever its section now is, except those the controls table names as dropped. 4 and 5 name pages and faults that move.
 
 ## The next phase
 
@@ -129,46 +196,84 @@ Phase 4's Done when would be rewritten: 1 and 6 name 18 pages; 3 would have the 
 **Done when** (proposed):
 
 1. Each composition, Drums and Space included, each show, person, year, month, season, state and weekday has one page, and each performance has an address on its show's page.
-2. No page needs a pick from a box to show what has its own page. Find boxes, Search and a chart's own picker for comparing two stay.
-3. Every relation the tables above mark as held is a link from both ends.
+2. No page needs a pick from a box to show what has its own page. Find boxes, Search and a chart's own picker for comparing two stay, and every control not named as dropped still works.
+3. Every relation the tables above mark as held is a link from both ends, added by the slice that builds that relation.
 4. The menu shows all its entries on a 390 pixel screen without sideways scrolling. This needs the menu to wrap, which it does not today, over two rows, or three with the link home.
-5. Every old address still leads to its content.
+5. Every old address leads where the address table says.
 6. The pages are built complete, as phase 4 requires.
+
+**Before slice 1, a cheap test.** A static mockup of the whole Playing in the Band page at 390 pixels wide, against the same page with a summary and links to its sections at the top. Find three things on each: what followed the song in a chosen span of years, its longest performance, and one particular performance. It is a step of this plan and has not been made.
 
 **Items**, in order. Each is one slice that can be previewed on a phone and stopped after. None is added to the backlog until the map is agreed.
 
 | # | Slice | Why here |
 |---|---|---|
-| 1 | Trial one song page holding everything, on a preview: Playing in the Band, the heaviest of them | The longest page is the biggest risk, and it decides the shape of every song page |
-| 2 | The menu, with today's pages behind it: Songs, Shows, Years (Year in review), People, Places (States), Charts (a page listing today's chart pages), Search; Shows links Months and Seasons | Cheap, visible, and fixes the menu at once |
-| 3 | Every performance has an address | Later slices link to it |
-| 4 | Show pages take One show's sections; old addresses forward; the date picker and Random show move to Shows | The clearest duplicate |
-| 5 | A page per year and a list of years, without the two sections that come from other pages | Takes Year in review's seven sections |
-| 6 | Song pages take Song walker's before, after and never | Follows the shape slice 1 settled |
-| 7 | Song pages take Slots' one song | Same |
-| 8 | Song pages take Song length | Same |
-| 9 | Year pages take the most typical show and that year's openers | Closes Song walker's and Slots' year sections |
-| 10 | Drums and Space as compositions; the Songs list can be ordered by number of performances | A counting change, reviewed on its own |
-| 11 | Person pages and the People list take Lineup | Small |
-| 12 | One chart: Openers, closers and encores, from Slots and Set two | Merge |
-| 13 | One chart: Songs played together, from Suites, Affinity and Song walker's chain | Merge |
-| 14 | Songs by year, from Repertoire, Turnover's river and the song charts of Across the years | Splits Across the years |
-| 15 | Shows over the years, and New and dropped songs | The rest of Across the years and Turnover |
-| 16 | Rename Unusual shows, Similar shows and eras and Runs of shows; each show page gets its unusualness score and nearest shows | The chart and the show then agree |
-| 17 | Every thing page links the charts it appears in, and each band, before-and-after and person link goes both ways | Closes the pages nothing links to |
-| 18 | Weekday pages | Small |
-| 19 to 24 | The rest of phase 4, one item a slice: the glossary (W-0158), key figures (W-0175), Runs (W-0166), Unusual shows (W-0171), Similar shows (W-0172), Search (W-0174) | Pages that keep their shape |
+| 1 | Merge The Main Ten into Playing in the Band; old address forwards | The trial page must be the real one |
+| 2 | Drums and Space as compositions; the Songs list can be ordered by number of performances | Changes counts and positions, so it comes before any figure moves |
+| 3 | Trial one song page holding everything, on a preview: Playing in the Band, the heaviest of them | The longest page is the biggest risk, and it decides the shape of every song page |
+| 4 | The menu and Home, with today's pages behind them: Songs, Shows, Years (Year in review), People, Places (States), Charts (a page listing today's chart pages), Setlist search; Shows links Months and Seasons | Cheap, visible, and fixes the menu at once |
+| 5 | Every performance has an address | Later slices link to it |
+| 6 | Show pages take One show; the date picker and Random show move to Shows | The clearest duplicate |
+| 7 | A page per year and a list of years, without the two sections that come from other pages | Takes Year in review's seven sections |
+| 8 | Song pages take Song walker's before, after and never, with their controls and links to the shows | Follows the shape slice 3 settled |
+| 9 | Song pages take Slots' one song | Same |
+| 10 | Song pages take Song length | Same |
+| 11 | Year pages take the most typical show and that year's openers | Closes those year sections |
+| 12 | Person pages and the People list take Lineup; Home and the people link each other | Small |
+| 13 | One chart: Openers, closers and encores, from Slots and Set two; Drums and Space tables on their pages | Merge |
+| 14 | One chart: Songs played together, from Suites, Affinity and Song walker's chain | Merge |
+| 15 | Songs by year, from Repertoire, Turnover's river and the song charts of Across the years | Splits Across the years |
+| 16 | Shows over the years | The rest of Across the years |
+| 17 | New and dropped songs | The rest of Turnover |
+| 18 | Unusual shows, renamed and complete; each show page gets its unusualness score | Chart and show agree |
+| 19 | Similar shows and eras, renamed and complete; each show page gets its nearest shows | Same |
+| 20 | Runs of shows, renamed and complete | Same |
+| 21 | Weekday pages | Small |
+| 22 | The glossary | Keeps its shape |
+| 23 | Key figures on the home and songs pages | Keeps its shape |
+| 24 | Setlist search says it needs a script and links onward | Keeps its shape |
 
-Later, each needing data first: venue pages (W-0068, W-0091), writers, more bands and their relations, listening.
+A slice that builds a chart also links it from the thing pages that appear in it.
+
+## When each page stops loading by script
+
+ADR-0036 asks for content in the page as built, with scripts only for what needs one. After the slice named, nothing on that page waits for a script to appear. `links.js`, which turns names into links, stays only where a setting redraws names. `lead.js`, which writes each page's opening figures, goes from every page.
+
+| Older page | Slice | What script remains, and why |
+|---|---|---|
+| Year in review | 7 | Reading the calendar by touch, and redrawing it to fit the screen |
+| What the numbers mean | 22 | Find box |
+| Weekdays | 21 | None |
+| One show | 6 | Date picker and Random show, on Shows; on a show page, redrawing its arcs to fit the screen |
+| Repertoire | 15 | Orders, find, paging, reading the chart by touch |
+| Slots | 13 | Year and closer menus |
+| Song walker | 14 | Year menus, the order switch, and the chain's find boxes |
+| Song length | 10 | Chart switch and reading by touch |
+| Runs | 20 | Choosing a run on the chart |
+| Lineup | 12 | The played-once setting, reading by touch |
+| Set two | 13 | Decade buttons |
+| Suites | 14 | Lists, order, find |
+| Across the years | 16 | Released setting, rank and year menus, reading by touch (song charts end at 15) |
+| Turnover | 17 | Count, share and period settings, reading by touch (the river ends at 15) |
+| Oddities | 18 | Measure, form and fragment settings, reading by touch |
+| Show map | 19 | Reading the map by touch, the "?" buttons |
+| Affinity | 14 | Year menus, the segue setting, reading by touch |
+| Search | 24 | All of it: results depend on what is typed, the exception phase 4 names |
+
+## Left out for now
+
+The map has no link for these, because nothing held can fill them: who wrote a composition; a band formed, renamed, carried on or covered; membership; who played on a single performance; a performance resuming another; that a performance was a jam; performances without a show; recordings; who heard what.
+
+Later, each needing data first: venue pages (W-0068, W-0091) with cities under Places, writers, more bands and their relations, listening.
 
 ## Where a phone tests the map
 
 The ontology says what exists, not what is usable. Each of these can send the map back for a change:
 
-- **Song page** (slice 1): can a reader reach the section they want without scrolling through the others? Today Bertha's page is 8.7 phone screens before gaining anything. If not, the page splits into a few addresses under the one song, and "everything on one page" is wrong.
-- **Menu and Charts** (slice 2): can a reader find which songs opened shows in two taps from home? If not, the charts belong under Songs and Shows only, which is way 2.
-- **Show page** (slice 4): does the setlist stay first on the screen with the added sections?
-- **Names** (slices 2 and 12 to 16): does each say what the page holds to someone who has not seen it?
+- **Song page** (the mockup, then slice 3): can a reader reach the section they want without scrolling through the others? Today Bertha's page is 8.7 phone screens before gaining anything. If not, the page splits into a few addresses under the one song, and "everything on one page" is wrong.
+- **Menu and Charts** (slice 4): can a reader find which songs opened shows in two taps from home? If not, the charts belong under Songs and Shows only, which is way 2.
+- **Show page** (slice 6): does the setlist stay first on the screen with the added sections?
+- **Names** (slices 4 and 13 to 20): does each say what the page holds to someone who has not seen it?
 
 Taps and screens are measured as in W-0179, so before and after compare.
 
@@ -177,6 +282,7 @@ Taps and screens are measured as in W-0179, so before and after compare.
 | Question | If yes | If no |
 |---|---|---|
 | Are Feedback and named jams such as Blues Jam compositions? It turns on how much must be settled beforehand, which is open | Each has a page and is counted (the named jams already do) | Feedback stays a line in setlists, and named jams other than Spanish Jam lose their pages and become lines |
+| Is Playing in the Band Reprise (or another reprise) part of its song's composition? | Its page merges as The Main Ten's does | It keeps its own page, as now |
 | Is the proposed rule for belonging accepted? | Person pages say who was a member and who played with the band | Pages show stints and no label, which is the plan until then |
 
 No other open point changes a page the catalogue can build with what it holds.
